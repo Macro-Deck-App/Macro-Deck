@@ -8216,6 +8216,12 @@ Esta copia portátil no se actualiza sola. Descarga el ZIP portátil desde el si
   <data name="Integrations.HomeAssistant.Issues.CertificateUntrustedTitle" xml:space="preserve">
     <value>El certificado de Home Assistant no es de confianza</value>
   </data>
+  <data name="Integrations.HomeAssistant.Issues.LimitedEventAccessDescription" xml:space="preserve">
+    <value>Este usuario de Home Assistant no es administrador, así que Home Assistant solo le envía cambios de estado y algunos eventos del sistema. Las entidades, acciones y variables funcionan, pero el disparador «Evento de Home Assistant» no se activa con automatizaciones, scripts, pulsaciones de botones ni eventos personalizados. Haz administrador al usuario en Home Assistant para recibir todos los eventos.</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Issues.LimitedEventAccessTitle" xml:space="preserve">
+    <value>Eventos de Home Assistant limitados</value>
+  </data>
   <data name="Integrations.HomeAssistant.Issues.MissingEntitiesDescription" xml:space="preserve">
     <value>Home Assistant no reconoce {entities}. Ejecuta la configuración de nuevo para actualizar la selección.</value>
   </data>

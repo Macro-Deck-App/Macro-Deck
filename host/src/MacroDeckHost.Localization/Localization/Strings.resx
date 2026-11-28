@@ -8218,6 +8218,12 @@ This portable copy does not update itself. Download the portable ZIP from the Ma
   <data name="Integrations.HomeAssistant.Issues.CertificateUntrustedTitle" xml:space="preserve">
     <value>The Home Assistant certificate is not trusted</value>
   </data>
+  <data name="Integrations.HomeAssistant.Issues.LimitedEventAccessDescription" xml:space="preserve">
+    <value>This Home Assistant user is not an administrator, so Home Assistant only sends it state changes and a few system events. Entities, actions and variables work, but the Home Assistant Event trigger does not fire for automations, scripts, button presses or custom events. Make the user an administrator in Home Assistant to receive every event.</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Issues.LimitedEventAccessTitle" xml:space="preserve">
+    <value>Limited Home Assistant events</value>
+  </data>
   <data name="Integrations.HomeAssistant.Issues.MissingEntitiesDescription" xml:space="preserve">
     <value>Home Assistant does not know {entities}. Run the setup again to update the selection.</value>
   </data>

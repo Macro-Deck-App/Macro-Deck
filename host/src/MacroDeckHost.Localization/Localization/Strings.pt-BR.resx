@@ -8217,6 +8217,12 @@ Esta cópia portátil não se atualiza sozinha. Baixe o ZIP portátil no site do
   <data name="Integrations.HomeAssistant.Issues.CertificateUntrustedTitle" xml:space="preserve">
     <value>O certificado do Home Assistant não é confiável</value>
   </data>
+  <data name="Integrations.HomeAssistant.Issues.LimitedEventAccessDescription" xml:space="preserve">
+    <value>Este usuário do Home Assistant não é administrador, então o Home Assistant envia a ele apenas mudanças de estado e alguns eventos do sistema. Entidades, ações e variáveis funcionam, mas o gatilho "Evento do Home Assistant" não dispara para automações, scripts, pressionamentos de botões ou eventos personalizados. Torne o usuário administrador no Home Assistant para receber todos os eventos.</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Issues.LimitedEventAccessTitle" xml:space="preserve">
+    <value>Eventos do Home Assistant limitados</value>
+  </data>
   <data name="Integrations.HomeAssistant.Issues.MissingEntitiesDescription" xml:space="preserve">
     <value>O Home Assistant não conhece {entities}. Execute a configuração novamente para atualizar a seleção.</value>
   </data>

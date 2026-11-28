@@ -8216,6 +8216,12 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
   <data name="Integrations.HomeAssistant.Issues.CertificateUntrustedTitle" xml:space="preserve">
     <value>Le certificat Home Assistant n'est pas fiable</value>
   </data>
+  <data name="Integrations.HomeAssistant.Issues.LimitedEventAccessDescription" xml:space="preserve">
+    <value>Cet utilisateur Home Assistant n'est pas administrateur : Home Assistant ne lui envoie que les changements d'état et quelques événements système. Les entités, actions et variables fonctionnent, mais le déclencheur « Événement Home Assistant » ne réagit pas aux automatisations, scripts, appuis sur des boutons ni événements personnalisés. Rends l'utilisateur administrateur dans Home Assistant pour recevoir tous les événements.</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Issues.LimitedEventAccessTitle" xml:space="preserve">
+    <value>Événements Home Assistant limités</value>
+  </data>
   <data name="Integrations.HomeAssistant.Issues.MissingEntitiesDescription" xml:space="preserve">
     <value>Home Assistant ne connaît pas {entities}. Relance la configuration pour mettre à jour la sélection.</value>
   </data>

@@ -8217,6 +8217,12 @@ Macro Deck 웹사이트에서 다운로드한 후 설치한 AppImage, DEB 또는
   <data name="Integrations.HomeAssistant.Issues.CertificateUntrustedTitle" xml:space="preserve">
     <value>Home Assistant 인증서가 신뢰되지 않습니다</value>
   </data>
+  <data name="Integrations.HomeAssistant.Issues.LimitedEventAccessDescription" xml:space="preserve">
+    <value>이 Home Assistant 사용자는 관리자가 아니므로 Home Assistant가 상태 변경과 일부 시스템 이벤트만 보냅니다. 엔터티, 동작, 변수는 작동하지만 'Home Assistant 이벤트' 트리거는 자동화, 스크립트, 버튼 누름, 사용자 지정 이벤트에는 실행되지 않습니다. 모든 이벤트를 받으려면 Home Assistant에서 이 사용자를 관리자로 지정하세요.</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Issues.LimitedEventAccessTitle" xml:space="preserve">
+    <value>제한된 Home Assistant 이벤트</value>
+  </data>
   <data name="Integrations.HomeAssistant.Issues.MissingEntitiesDescription" xml:space="preserve">
     <value>Home Assistant에 다음 엔터티가 없습니다: {entities}. 설정을 다시 실행해 선택 항목을 업데이트하세요.</value>
   </data>

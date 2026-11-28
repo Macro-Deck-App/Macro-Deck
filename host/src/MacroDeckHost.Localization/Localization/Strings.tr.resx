@@ -8217,6 +8217,12 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
   <data name="Integrations.HomeAssistant.Issues.CertificateUntrustedTitle" xml:space="preserve">
     <value>Home Assistant sertifikasına güvenilmiyor</value>
   </data>
+  <data name="Integrations.HomeAssistant.Issues.LimitedEventAccessDescription" xml:space="preserve">
+    <value>Bu Home Assistant kullanıcısı yönetici değil, bu yüzden Home Assistant ona yalnızca durum değişikliklerini ve birkaç sistem olayını gönderir. Varlıklar, eylemler ve değişkenler çalışır, ancak "Home Assistant olayı" tetikleyicisi otomasyonlar, betikler, düğme basmaları veya özel olaylar için çalışmaz. Tüm olayları almak için Home Assistant'ta kullanıcıyı yönetici yapın.</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Issues.LimitedEventAccessTitle" xml:space="preserve">
+    <value>Sınırlı Home Assistant olayları</value>
+  </data>
   <data name="Integrations.HomeAssistant.Issues.MissingEntitiesDescription" xml:space="preserve">
     <value>Home Assistant {entities} öğesini tanımıyor. Seçimi güncellemek için kurulumu yeniden çalıştırın.</value>
   </data>

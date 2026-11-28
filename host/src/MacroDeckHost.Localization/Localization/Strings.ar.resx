@@ -8217,6 +8217,12 @@
   <data name="Integrations.HomeAssistant.Issues.CertificateUntrustedTitle" xml:space="preserve">
     <value>شهادة Home Assistant غير موثوقة</value>
   </data>
+  <data name="Integrations.HomeAssistant.Issues.LimitedEventAccessDescription" xml:space="preserve">
+    <value>مستخدم Home Assistant هذا ليس مسؤولًا، لذلك لا يرسل إليه Home Assistant إلا تغييرات الحالة وبعض أحداث النظام. تعمل الكيانات والإجراءات والمتغيرات، لكن مشغّل «حدث Home Assistant» لا يعمل مع الأتمتة أو البرامج النصية أو ضغطات الأزرار أو الأحداث المخصصة. اجعل المستخدم مسؤولًا في Home Assistant لتلقي جميع الأحداث.</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Issues.LimitedEventAccessTitle" xml:space="preserve">
+    <value>أحداث Home Assistant محدودة</value>
+  </data>
   <data name="Integrations.HomeAssistant.Issues.MissingEntitiesDescription" xml:space="preserve">
     <value>لا يعرف Home Assistant {entities}. شغّل الإعداد مجدداً لتحديث الاختيار.</value>
   </data>

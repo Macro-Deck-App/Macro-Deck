@@ -8217,6 +8217,12 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
   <data name="Integrations.HomeAssistant.Issues.CertificateUntrustedTitle" xml:space="preserve">
     <value>Home Assistant 憑證不受信任</value>
   </data>
+  <data name="Integrations.HomeAssistant.Issues.LimitedEventAccessDescription" xml:space="preserve">
+    <value>此 Home Assistant 使用者不是管理員，因此 Home Assistant 只會傳送狀態變更和少數系統事件給它。實體、動作和變數都能正常使用，但「Home Assistant 事件」觸發條件不會回應自動化、腳本、按鈕按下或自訂事件。在 Home Assistant 中將該使用者設為管理員，即可接收所有事件。</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Issues.LimitedEventAccessTitle" xml:space="preserve">
+    <value>Home Assistant 事件受限</value>
+  </data>
   <data name="Integrations.HomeAssistant.Issues.MissingEntitiesDescription" xml:space="preserve">
     <value>Home Assistant 不認識 {entities}。請重新執行設定以更新選擇的項目。</value>
   </data>

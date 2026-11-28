@@ -8217,6 +8217,12 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
   <data name="Integrations.HomeAssistant.Issues.CertificateUntrustedTitle" xml:space="preserve">
     <value>Home Assistant का सर्टिफ़िकेट भरोसेमंद नहीं है</value>
   </data>
+  <data name="Integrations.HomeAssistant.Issues.LimitedEventAccessDescription" xml:space="preserve">
+    <value>यह Home Assistant उपयोगकर्ता व्यवस्थापक नहीं है, इसलिए Home Assistant इसे केवल स्थिति परिवर्तन और कुछ सिस्टम इवेंट भेजता है। एंटिटी, क्रियाएँ और वेरिएबल काम करते हैं, लेकिन 'Home Assistant इवेंट' ट्रिगर ऑटोमेशन, स्क्रिप्ट, बटन दबाने या कस्टम इवेंट पर नहीं चलता। सभी इवेंट पाने के लिए Home Assistant में इस उपयोगकर्ता को व्यवस्थापक बनाएँ।</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Issues.LimitedEventAccessTitle" xml:space="preserve">
+    <value>Home Assistant इवेंट सीमित हैं</value>
+  </data>
   <data name="Integrations.HomeAssistant.Issues.MissingEntitiesDescription" xml:space="preserve">
     <value>Home Assistant {entities} को नहीं जानता। चयन अद्यतन करने के लिए सेटअप फिर से चलाएँ।</value>
   </data>

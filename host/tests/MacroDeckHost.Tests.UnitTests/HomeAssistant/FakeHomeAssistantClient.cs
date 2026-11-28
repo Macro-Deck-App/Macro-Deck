@@ -17,6 +17,8 @@ internal sealed class FakeHomeAssistantClient : IHomeAssistantClient
 
 	public HashSet<string> TimingOutRequests { get; } = new(StringComparer.Ordinal);
 
+	public HashSet<string> FailingSubscriptions { get; } = new(StringComparer.Ordinal);
+
 	public List<(string Command, IReadOnlyDictionary<string, object?>? Payload)> Requests { get; } = [];
 
 	public string? Version { get; set; } = "2026.8.0";
@@ -71,6 +73,22 @@ internal sealed class FakeHomeAssistantClient : IHomeAssistantClient
 		if (TimingOutRequests.Contains(type))
 		{
 			return Task.FromException<JsonElement>(new TimeoutException($"'{type}' timed out."));
+		}
+
+		if (type == "subscribe_events"
+			&& payload?.ContainsKey("event_type") != true
+			&& Responses.GetValueOrDefault("auth/current_user") is { } currentUser
+			&& Parse(currentUser).TryGetProperty("is_admin", out var isAdmin)
+			&& isAdmin.ValueKind == JsonValueKind.False)
+		{
+			return Task.FromException<JsonElement>(new HomeAssistantRequestException("unauthorized", "Unauthorized"));
+		}
+
+		if (type == "subscribe_events"
+			&& payload?.GetValueOrDefault("event_type") is string eventType
+			&& FailingSubscriptions.Contains(eventType))
+		{
+			return Task.FromException<JsonElement>(new HomeAssistantRequestException("unauthorized", "Unauthorized"));
 		}
 
 		if (FailingRequests.Contains(type))

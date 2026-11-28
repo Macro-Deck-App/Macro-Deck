@@ -8217,6 +8217,12 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
   <data name="Integrations.HomeAssistant.Issues.CertificateUntrustedTitle" xml:space="preserve">
     <value>Het Home Assistant-certificaat is niet vertrouwd</value>
   </data>
+  <data name="Integrations.HomeAssistant.Issues.LimitedEventAccessDescription" xml:space="preserve">
+    <value>Deze Home Assistant-gebruiker is geen beheerder, dus Home Assistant stuurt alleen statuswijzigingen en enkele systeemgebeurtenissen. Entiteiten, acties en variabelen werken, maar de trigger Home Assistant-gebeurtenis reageert niet op automatiseringen, scripts, knopdrukken of aangepaste gebeurtenissen. Maak de gebruiker beheerder in Home Assistant om alle gebeurtenissen te ontvangen.</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Issues.LimitedEventAccessTitle" xml:space="preserve">
+    <value>Beperkte Home Assistant-gebeurtenissen</value>
+  </data>
   <data name="Integrations.HomeAssistant.Issues.MissingEntitiesDescription" xml:space="preserve">
     <value>Home Assistant kent {entities} niet meer. Voer de installatie opnieuw uit om de selectie bij te werken.</value>
   </data>
