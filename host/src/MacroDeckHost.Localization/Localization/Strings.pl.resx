@@ -8216,6 +8216,12 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
   <data name="Integrations.HomeAssistant.Issues.CertificateUntrustedTitle" xml:space="preserve">
     <value>Certyfikat Home Assistant nie jest zaufany</value>
   </data>
+  <data name="Integrations.HomeAssistant.Issues.LimitedEventAccessDescription" xml:space="preserve">
+    <value>Ten użytkownik Home Assistant nie jest administratorem, dlatego Home Assistant wysyła mu tylko zmiany stanu i kilka zdarzeń systemowych. Encje, akcje i zmienne działają, ale wyzwalacz „Zdarzenie Home Assistant” nie reaguje na automatyzacje, skrypty, naciśnięcia przycisków ani zdarzenia niestandardowe. Aby odbierać wszystkie zdarzenia, nadaj użytkownikowi uprawnienia administratora w Home Assistant.</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Issues.LimitedEventAccessTitle" xml:space="preserve">
+    <value>Ograniczone zdarzenia Home Assistant</value>
+  </data>
   <data name="Integrations.HomeAssistant.Issues.MissingEntitiesDescription" xml:space="preserve">
     <value>Home Assistant nie zna {entities}. Uruchom konfigurację ponownie, aby zaktualizować wybór.</value>
   </data>

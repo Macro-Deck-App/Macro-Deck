@@ -8217,6 +8217,12 @@ Macro Deck встановлено з репозиторію APT, тож післ
   <data name="Integrations.HomeAssistant.Issues.CertificateUntrustedTitle" xml:space="preserve">
     <value>Сертифікат Home Assistant не довірено</value>
   </data>
+  <data name="Integrations.HomeAssistant.Issues.LimitedEventAccessDescription" xml:space="preserve">
+    <value>Цей користувач Home Assistant не є адміністратором, тому Home Assistant надсилає йому лише зміни станів і деякі системні події. Сутності, дії та змінні працюють, але тригер «Подія Home Assistant» не спрацьовує на автоматизації, скрипти, натискання кнопок і власні події. Щоб отримувати всі події, зробіть користувача адміністратором у Home Assistant.</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Issues.LimitedEventAccessTitle" xml:space="preserve">
+    <value>Обмежені події Home Assistant</value>
+  </data>
   <data name="Integrations.HomeAssistant.Issues.MissingEntitiesDescription" xml:space="preserve">
     <value>Home Assistant не знає {entities}. Запустіть налаштування знову, щоб оновити вибір.</value>
   </data>

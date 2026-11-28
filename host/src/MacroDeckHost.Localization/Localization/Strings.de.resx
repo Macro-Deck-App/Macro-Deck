@@ -8215,6 +8215,12 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
   <data name="Integrations.HomeAssistant.Issues.CertificateUntrustedTitle" xml:space="preserve">
     <value>Dem Home-Assistant-Zertifikat wird nicht vertraut</value>
   </data>
+  <data name="Integrations.HomeAssistant.Issues.LimitedEventAccessDescription" xml:space="preserve">
+    <value>Dieser Home-Assistant-Benutzer ist kein Administrator, deshalb sendet Home Assistant ihm nur Zustandsänderungen und einige Systemereignisse. Entitäten, Aktionen und Variablen funktionieren, aber der Auslöser „Home-Assistant-Ereignis“ reagiert nicht auf Automationen, Skripte, Tastendrücke oder eigene Ereignisse. Mach den Benutzer in Home Assistant zum Administrator, um alle Ereignisse zu empfangen.</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Issues.LimitedEventAccessTitle" xml:space="preserve">
+    <value>Eingeschränkte Home-Assistant-Ereignisse</value>
+  </data>
   <data name="Integrations.HomeAssistant.Issues.MissingEntitiesDescription" xml:space="preserve">
     <value>Home Assistant kennt {entities} nicht. Führe die Einrichtung erneut aus, um die Auswahl zu aktualisieren.</value>
   </data>

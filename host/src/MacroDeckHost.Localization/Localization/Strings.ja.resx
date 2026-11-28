@@ -8217,6 +8217,12 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
   <data name="Integrations.HomeAssistant.Issues.CertificateUntrustedTitle" xml:space="preserve">
     <value>Home Assistant の証明書が信頼されていません</value>
   </data>
+  <data name="Integrations.HomeAssistant.Issues.LimitedEventAccessDescription" xml:space="preserve">
+    <value>この Home Assistant ユーザーは管理者ではないため、Home Assistant は状態の変化と一部のシステムイベントのみを送信します。エンティティ、アクション、変数は動作しますが、「Home Assistant イベント」トリガーはオートメーション、スクリプト、ボタンの押下、カスタムイベントでは発動しません。すべてのイベントを受け取るには、Home Assistant でこのユーザーを管理者にしてください。</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Issues.LimitedEventAccessTitle" xml:space="preserve">
+    <value>Home Assistant のイベントが制限されています</value>
+  </data>
   <data name="Integrations.HomeAssistant.Issues.MissingEntitiesDescription" xml:space="preserve">
     <value>Home Assistant は {entities} を認識していません。設定をもう一度実行して、選択内容を更新してください。</value>
   </data>

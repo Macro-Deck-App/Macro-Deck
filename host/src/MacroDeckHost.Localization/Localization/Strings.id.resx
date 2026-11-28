@@ -8217,6 +8217,12 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
   <data name="Integrations.HomeAssistant.Issues.CertificateUntrustedTitle" xml:space="preserve">
     <value>Sertifikat Home Assistant tidak tepercaya</value>
   </data>
+  <data name="Integrations.HomeAssistant.Issues.LimitedEventAccessDescription" xml:space="preserve">
+    <value>Pengguna Home Assistant ini bukan administrator, sehingga Home Assistant hanya mengirim perubahan status dan beberapa peristiwa sistem. Entitas, tindakan, dan variabel berfungsi, tetapi pemicu Peristiwa Home Assistant tidak berjalan untuk otomatisasi, skrip, penekanan tombol, atau peristiwa kustom. Jadikan pengguna ini administrator di Home Assistant untuk menerima semua peristiwa.</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Issues.LimitedEventAccessTitle" xml:space="preserve">
+    <value>Peristiwa Home Assistant terbatas</value>
+  </data>
   <data name="Integrations.HomeAssistant.Issues.MissingEntitiesDescription" xml:space="preserve">
     <value>Home Assistant tidak mengenal {entities}. Jalankan penyiapan lagi untuk memperbarui pilihan.</value>
   </data>

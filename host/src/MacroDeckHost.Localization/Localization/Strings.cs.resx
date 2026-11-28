@@ -8216,6 +8216,12 @@ Tato přenosná kopie se neaktualizuje sama. Stáhněte přenosný ZIP z webu Ma
   <data name="Integrations.HomeAssistant.Issues.CertificateUntrustedTitle" xml:space="preserve">
     <value>Certifikát Home Assistant není důvěryhodný</value>
   </data>
+  <data name="Integrations.HomeAssistant.Issues.LimitedEventAccessDescription" xml:space="preserve">
+    <value>Tento uživatel Home Assistantu není správce, proto mu Home Assistant posílá jen změny stavu a několik systémových událostí. Entity, akce a proměnné fungují, ale spouštěč „Událost Home Assistant“ nereaguje na automatizace, skripty, stisky tlačítek ani vlastní události. Pro příjem všech událostí nastavte uživatele v Home Assistantu jako správce.</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Issues.LimitedEventAccessTitle" xml:space="preserve">
+    <value>Omezené události Home Assistantu</value>
+  </data>
   <data name="Integrations.HomeAssistant.Issues.MissingEntitiesDescription" xml:space="preserve">
     <value>Home Assistant nezná {entities}. Aktualizujte výběr opětovným spuštěním nastavení.</value>
   </data>

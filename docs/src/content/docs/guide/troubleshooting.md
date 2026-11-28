@@ -434,6 +434,18 @@ under **HTTP User-Agent**. **Restore default** puts the standard value back.
 - The integrations for OBS Studio and the Twitch API do not send this header, so the setting has no effect
   on them.
 
+## A Home Assistant Event trigger never fires
+
+Home Assistant sends every event only to a user who is an administrator. If the token Macro Deck uses
+belongs to a user without administrator rights, the integration still connects: entities, actions and
+variables work, and the integration shows a notice that its events are limited. Home Assistant then sends
+only state changes and a few system events, so a **Home Assistant Event** trigger for an automation, a
+script, a button press or a custom event never fires. An **Entity State Changed** trigger is not affected.
+
+To receive every event, open **Settings > People** in Home Assistant, select the user and turn on
+**Administrator**. Macro Deck picks the change up the next time it connects to Home Assistant, for
+example after a restart.
+
 ## Discord cannot be connected
 
 If the Discord setup says that only a Discord Rich Presence service was found, or Discord stays

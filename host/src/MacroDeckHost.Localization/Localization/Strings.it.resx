@@ -8216,6 +8216,12 @@ Questa copia portatile non si aggiorna da sola. Scarica lo ZIP portatile dal sit
   <data name="Integrations.HomeAssistant.Issues.CertificateUntrustedTitle" xml:space="preserve">
     <value>Il certificato di Home Assistant non è attendibile</value>
   </data>
+  <data name="Integrations.HomeAssistant.Issues.LimitedEventAccessDescription" xml:space="preserve">
+    <value>Questo utente di Home Assistant non è un amministratore, quindi Home Assistant gli invia solo i cambi di stato e alcuni eventi di sistema. Entità, azioni e variabili funzionano, ma il trigger «Evento di Home Assistant» non si attiva per automazioni, script, pressioni di pulsanti o eventi personalizzati. Rendi l'utente amministratore in Home Assistant per ricevere tutti gli eventi.</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Issues.LimitedEventAccessTitle" xml:space="preserve">
+    <value>Eventi di Home Assistant limitati</value>
+  </data>
   <data name="Integrations.HomeAssistant.Issues.MissingEntitiesDescription" xml:space="preserve">
     <value>Home Assistant non conosce {entities}. Esegui di nuovo la configurazione per aggiornare la selezione.</value>
   </data>

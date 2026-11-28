@@ -272,6 +272,51 @@ internal sealed class HomeAssistantIntegrationTests
 	}
 
 	[Test]
+	public async Task A_non_administrator_session_reports_an_informational_limited_events_issue()
+	{
+		using var connection = await FailingAsync(client
+				=> client.Responses["auth/current_user"] = """{ "is_admin": false }""",
+			c => c.IsConnected);
+
+		InjectConnection(connection);
+		var issue = (await _integration.GetIssuesAsync())
+			.Single(i => i.Id == HomeAssistantIntegration.LimitedEventAccessIssueId);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(issue.Severity, Is.EqualTo(IntegrationIssueSeverity.Info));
+			Assert.That(issue.ActionLabel.IsEmpty, Is.True);
+		});
+	}
+
+	[Test]
+	public async Task A_disconnected_non_administrator_session_reports_no_limited_events_issue()
+	{
+		using var connection = await FailingAsync(client
+				=> client.Responses["auth/current_user"] = """{ "is_admin": false }""",
+			c => c.IsConnected);
+		connection.Dispose();
+
+		InjectConnection(connection);
+		var issues = await _integration.GetIssuesAsync();
+
+		Assert.That(issues.Select(i => i.Id), Has.No.Member(HomeAssistantIntegration.LimitedEventAccessIssueId));
+	}
+
+	[Test]
+	public async Task An_administrator_session_reports_no_limited_events_issue()
+	{
+		using var connection = await FailingAsync(client
+				=> client.Responses["auth/current_user"] = """{ "is_admin": true }""",
+			c => c.IsConnected);
+
+		InjectConnection(connection);
+		var issues = await _integration.GetIssuesAsync();
+
+		Assert.That(issues.Select(i => i.Id), Has.No.Member(HomeAssistantIntegration.LimitedEventAccessIssueId));
+	}
+
+	[Test]
 	public void The_brand_icon_is_a_non_empty_svg()
 	{
 		var icon = Encoding.UTF8.GetString(_integration.GetIcon());
