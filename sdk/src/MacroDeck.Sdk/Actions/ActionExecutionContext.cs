@@ -48,6 +48,24 @@ public sealed class ActionExecutionContext
 	public string? AutomationId { get; init; }
 
 	/// <summary>
+	/// Trigger of the flow this step belongs to, as the flow stores it: "onTouchStart" when the press starts,
+	/// "onTouchEnd" when it ends, "onShortPress", "onLongPress" or "onDoublePress" for a recognised press, and
+	/// any other trigger name such as "onStateChange", "onEvent" or "onRun" (a step inside a script, whatever
+	/// started the script). Compare it ignoring case. Null for an action run on its own outside a flow, and on
+	/// a host that predates it.
+	/// </summary>
+	public string? TriggerType { get; init; }
+
+	/// <summary>
+	/// Stored id of the flow block this step runs as. It stays the same across restarts, edits and moves, so
+	/// an action can keep state per placed block; a duplicated or cut-and-pasted block gets a new id. Ids are
+	/// only meaningful within the widget, script or automation that owns the flow, so combine it with
+	/// <see cref="OwnerWidgetId" />, <see cref="ScriptId" /> or <see cref="AutomationId" /> for a wider key.
+	/// Null for an action run on its own outside a flow, and on a host that predates it.
+	/// </summary>
+	public string? BlockId { get; init; }
+
+	/// <summary>
 	/// Cancellation token for the running flow. Long-running actions (key sequences, delays, network
 	/// calls) should honour it so the execution can be aborted. Defaults to <see cref="CancellationToken.None"/>.
 	/// </summary>

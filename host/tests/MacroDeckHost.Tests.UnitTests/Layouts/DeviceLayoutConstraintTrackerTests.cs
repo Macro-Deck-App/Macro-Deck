@@ -73,6 +73,55 @@ public class DeviceLayoutConstraintTrackerTests
 		Assert.That(tracker.Get(profileId), Is.Null);
 	}
 
+	[Test]
+	public async Task Reassigning_a_device_reports_the_profile_it_left_and_the_profile_it_claims()
+	{
+		var oldProfileId = Guid.NewGuid().ToString();
+		var newProfileId = Guid.NewGuid().ToString();
+		var devices = new InMemoryDeviceRepository();
+		var device = Device("Deck A", oldProfileId, FixedGrid(3, 5));
+		devices.Devices.Add(device);
+		var tracker = TestDeviceLayoutConstraintTracker.Build(devices);
+		await tracker.RefreshAsync();
+
+		device.StartupProfileId = newProfileId;
+		var changed = await tracker.RefreshAsync();
+
+		Assert.That(changed, Is.EquivalentTo(new[] { oldProfileId, newProfileId }));
+	}
+
+	[Test]
+	public async Task A_refresh_that_changes_no_constraint_reports_nothing()
+	{
+		var profileId = Guid.NewGuid().ToString();
+		var devices = new InMemoryDeviceRepository();
+		devices.Devices.Add(Device("Deck A", profileId, FixedGrid(3, 5)));
+		devices.Devices.Add(Device("Deck B", profileId, FixedGrid(4, 8)));
+		var tracker = TestDeviceLayoutConstraintTracker.Build(devices);
+		await tracker.RefreshAsync();
+		Assert.That(tracker.Get(profileId)!.ConflictingDeviceNames, Is.Not.Empty);
+
+		var changed = await tracker.RefreshAsync();
+
+		Assert.That(changed, Is.Empty);
+	}
+
+	[Test]
+	public async Task Renaming_the_claiming_device_reports_its_profile()
+	{
+		var profileId = Guid.NewGuid().ToString();
+		var devices = new InMemoryDeviceRepository();
+		var device = Device("Deck A", profileId, FixedGrid(3, 5));
+		devices.Devices.Add(device);
+		var tracker = TestDeviceLayoutConstraintTracker.Build(devices);
+		await tracker.RefreshAsync();
+
+		device.Name = "Deck B";
+		var changed = await tracker.RefreshAsync();
+
+		Assert.That(changed, Is.EqualTo(new[] { profileId }));
+	}
+
 	private static DeviceEntity Device(string name, string startupProfileId, LayoutDescriptor layout)
 	{
 		return new DeviceEntity

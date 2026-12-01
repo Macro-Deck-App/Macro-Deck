@@ -437,6 +437,12 @@ What did **not** need a major:
   methods, `null` arguments included, resolve as before. An older host never sends the new `execute` fields
   and ignores them on `apply` and `create`, so a plugin gets widget and global behaviour there; an older
   plugin never sends them and gets the same on a new host. See [Scopes](/features/variables/#scopes).
+- Press phases and blocks added `ActionExecutionContext.TriggerType` and `BlockId`, the optional
+  `triggerType` and `blockId` fields on the `actions` `execute` arguments, and
+  `ActionsTestClient.ExecuteInFlowAsync`, all within major `3` and the `actions` capability version `1`.
+  An older plugin skips the unknown fields and runs as before; an older host never sends them, which a newer
+  plugin reads as `null`, the same as an action run outside a flow. See
+  [Press phases and blocks](/features/actions/#press-phases-and-blocks).
 - Script and automation variables are another one-way step for the host's own data: once a variable local
   to a script or an automation exists, the persisted user-variables file cannot be read by a Macro Deck
   release from before them, which then starts without any user variables. Downgrading the host is

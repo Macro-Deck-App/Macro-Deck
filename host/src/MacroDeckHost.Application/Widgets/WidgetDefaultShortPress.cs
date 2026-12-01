@@ -23,6 +23,8 @@ public interface IWidgetDefaultShortPress
 
 public sealed class WidgetDefaultShortPress : IWidgetDefaultShortPress
 {
+	private const string DefaultBlockId = "default-short-press";
+
 	private const string WeatherInstanceKey = "instanceId";
 
 	private readonly Func<IWidgetTypeRegistry> _widgetTypes;
@@ -76,7 +78,8 @@ public sealed class WidgetDefaultShortPress : IWidgetDefaultShortPress
 			action,
 			declared.Parameters ?? new Dictionary<string, string>(),
 			_localization,
-			null);
+			null,
+			DefaultBlockId);
 
 		return new JsonObject { ["flows"] = flows }.ToJsonString();
 	}

@@ -26,11 +26,12 @@ public static class ShortPressFlowJson
 		IActionDefinition action,
 		IReadOnlyDictionary<string, string> values,
 		ILocalizationResolver localization,
-		string? culture)
+		string? culture,
+		string? blockId = null)
 	{
 		var block = new JsonObject
 		{
-			["id"] = NewBlockId(),
+			["id"] = blockId ?? NewBlockId(),
 			["type"] = "action",
 			["blockType"] = $"{integrationId}.{action.Id}",
 			["label"] = localization.Resolve(action.Name, culture) ?? string.Empty,
