@@ -2,6 +2,7 @@ using MacroDeckHost.Application.Events;
 using MacroDeckHost.Application.Events.Handlers;
 using System.Text.Json;
 using MacroDeck.Sdk.Devices;
+using MacroDeckHost.Application.Ui.Transport.Messages.Folders;
 using MacroDeckHost.Application.Ui.Transport.Messages.Widgets;
 using MacroDeckHost.Domain.Enums;
 using MacroDeckHost.Domain.Widgets;
@@ -419,8 +420,54 @@ internal sealed class DeviceSurfaceProjectionTests
 	}
 
 	[Test]
-	public async Task A_device_with_no_assigned_profile_still_gets_a_session_and_an_empty_surface()
+	public async Task A_device_with_no_assigned_profile_shows_the_first_profile()
 	{
+		var deviceId = await _fixture.OpenDeviceAsync("DeckA", null);
+
+		var surface = _fixture.Provider.Latest(deviceId);
+		Assert.Multiple(() =>
+		{
+			Assert.That(_fixture.Service.IsOpen(deviceId), Is.True);
+			Assert.That(surface.Profile?.Id, Is.EqualTo(DeviceSurfaceFixture.StudioProfileId));
+			Assert.That(surface.Folder?.Id, Is.EqualTo(DeviceSurfaceFixture.HomeFolderId));
+		});
+	}
+
+	[Test]
+	public async Task A_dangling_assigned_profile_shows_the_first_profile()
+	{
+		var deviceId = await _fixture.OpenDeviceAsync("DeckA", "deleted-profile");
+
+		Assert.That(_fixture.Provider.Latest(deviceId).Profile?.Id, Is.EqualTo(DeviceSurfaceFixture.StudioProfileId));
+	}
+
+	[Test]
+	public async Task Deleting_the_assigned_profile_moves_an_open_device_to_the_first_profile()
+	{
+		_fixture.Home.Widgets.Add(DeviceSurfaceFixture.Button("w1", 0, 0));
+		var deviceId = await _fixture.OpenDeviceAsync("DeckA", DeviceSurfaceFixture.StageProfileId);
+
+		await _fixture.MutateAsync(() =>
+		{
+			_fixture.Profiles.RemoveProfile(DeviceSurfaceFixture.StageProfileId);
+			_fixture.Devices.Devices.Single(device => device.Id == deviceId).StartupProfileId = null;
+		});
+
+		var surface = _fixture.Provider.Latest(deviceId);
+		Assert.Multiple(() =>
+		{
+			Assert.That(surface.Revision, Is.GreaterThan(1));
+			Assert.That(surface.Profile?.Id, Is.EqualTo(DeviceSurfaceFixture.StudioProfileId));
+			Assert.That(surface.Widgets.Select(widget => widget.Id), Is.EqualTo(new[] { "w1" }));
+		});
+	}
+
+	[Test]
+	public async Task A_device_gets_an_empty_surface_only_when_there_is_no_profile_at_all()
+	{
+		_fixture.Profiles.RemoveProfile(DeviceSurfaceFixture.StudioProfileId);
+		_fixture.Profiles.RemoveProfile(DeviceSurfaceFixture.StageProfileId);
+
 		var deviceId = await _fixture.OpenDeviceAsync("DeckA", null);
 
 		var surface = _fixture.Provider.Latest(deviceId);
@@ -435,17 +482,79 @@ internal sealed class DeviceSurfaceProjectionTests
 	}
 
 	[Test]
-	public async Task A_dangling_assigned_profile_is_the_same_as_none()
+	public async Task Assigning_a_profile_to_a_device_showing_the_first_profile_switches_to_it()
 	{
-		var deviceId = await _fixture.OpenDeviceAsync("DeckA", "deleted-profile");
+		var deviceId = await _fixture.OpenDeviceAsync("DeckA", null);
+
+		await _fixture.MutateAsync(() => _fixture.Devices.Devices.Single(device => device.Id == deviceId)
+			.StartupProfileId = DeviceSurfaceFixture.StageProfileId);
+
+		Assert.That(_fixture.Provider.Latest(deviceId).Profile?.Id, Is.EqualTo(DeviceSurfaceFixture.StageProfileId));
+	}
+
+	[Test]
+	public async Task An_assigned_profile_that_becomes_available_replaces_the_first_profile()
+	{
+		const string virtualProfileId = "com.example.integration::live";
+		var deviceId = await _fixture.OpenDeviceAsync("DeckA", virtualProfileId);
+		var before = _fixture.Provider.Latest(deviceId).Profile?.Id;
+
+		await _fixture.MutateAsync(() =>
+		{
+			_fixture.Profiles.AddProfile(virtualProfileId, "Live");
+			_fixture.SetFolders(virtualProfileId,
+				new Folder { Id = "live-home", Name = "Live", ProfileId = virtualProfileId, IsDefault = true });
+		});
 
 		var surface = _fixture.Provider.Latest(deviceId);
 		Assert.Multiple(() =>
 		{
-			Assert.That(_fixture.Service.IsOpen(deviceId), Is.True);
-			Assert.That(surface.Profile, Is.Null);
-			Assert.That(surface.Widgets, Is.Empty);
+			Assert.That(before, Is.EqualTo(DeviceSurfaceFixture.StudioProfileId));
+			Assert.That(surface.Profile?.Id, Is.EqualTo(virtualProfileId));
+			Assert.That(surface.Folder?.Id, Is.EqualTo("live-home"));
 		});
+	}
+
+	[Test]
+	public async Task Navigating_back_into_the_first_profile_after_leaving_it_lands_where_navigated()
+	{
+		const string virtualProfileId = "com.example.integration::live";
+		var deviceId = await _fixture.OpenDeviceAsync("DeckA", virtualProfileId);
+		await _fixture.ChangeToAsync(deviceId,
+			DeviceSurfaceFixture.StageHomeFolderId,
+			DeviceSurfaceFixture.StageProfileId);
+		await _fixture.MutateAsync(() =>
+		{
+			_fixture.Profiles.AddProfile(virtualProfileId, "Live");
+			_fixture.SetFolders(virtualProfileId,
+				new Folder { Id = "live-home", Name = "Live", ProfileId = virtualProfileId, IsDefault = true });
+		});
+
+		await _fixture.ChangeToAsync(deviceId,
+			DeviceSurfaceFixture.LightsFolderId,
+			DeviceSurfaceFixture.StudioProfileId);
+
+		var surface = _fixture.Provider.Latest(deviceId);
+		Assert.Multiple(() =>
+		{
+			Assert.That(surface.Profile?.Id, Is.EqualTo(DeviceSurfaceFixture.StudioProfileId));
+			Assert.That(surface.Folder?.Id, Is.EqualTo(DeviceSurfaceFixture.LightsFolderId));
+		});
+	}
+
+	[Test]
+	public async Task Navigating_away_from_the_first_profile_is_kept_across_rebuilds()
+	{
+		var deviceId = await _fixture.OpenDeviceAsync("DeckA", null);
+
+		await _fixture.ChangeToAsync(deviceId,
+			DeviceSurfaceFixture.StageHomeFolderId,
+			DeviceSurfaceFixture.StageProfileId);
+		await _fixture.MutateAsync(() =>
+		{
+		});
+
+		Assert.That(_fixture.Provider.Latest(deviceId).Profile?.Id, Is.EqualTo(DeviceSurfaceFixture.StageProfileId));
 	}
 
 	private static Widget Weather(string id, int x, int y, string backgroundColor)

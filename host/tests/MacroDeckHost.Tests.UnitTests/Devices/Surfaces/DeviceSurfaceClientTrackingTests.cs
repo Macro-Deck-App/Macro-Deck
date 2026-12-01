@@ -108,9 +108,20 @@ internal sealed class DeviceSurfaceClientTrackingTests
 	}
 
 	[Test]
-	public async Task A_device_whose_profile_does_not_resolve_is_not_listed()
+	public async Task A_device_whose_profile_does_not_resolve_is_listed_on_the_first_profile()
 	{
 		await _fixture.OpenDeviceAsync("DeckC", "no-such-profile");
+
+		Assert.That(Listed().Single().FolderId, Is.EqualTo(_fixture.Home.Id));
+	}
+
+	[Test]
+	public async Task A_device_with_no_profile_to_show_is_not_listed()
+	{
+		_fixture.Profiles.RemoveProfile(DeviceSurfaceFixture.StudioProfileId);
+		_fixture.Profiles.RemoveProfile(DeviceSurfaceFixture.StageProfileId);
+
+		await _fixture.OpenDeviceAsync("DeckC", null);
 
 		Assert.That(Listed(), Is.Empty);
 	}

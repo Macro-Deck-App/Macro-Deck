@@ -57,6 +57,8 @@ public sealed class DeviceSurfaceSession : IDisposable
 
 	public bool HasProjected { get; set; }
 
+	public string? FallbackProfileId { get; set; }
+
 	public string? FolderId { get; set; }
 
 	public bool Online { get; set; } = true;

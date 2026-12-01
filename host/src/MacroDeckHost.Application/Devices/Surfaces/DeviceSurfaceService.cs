@@ -623,10 +623,12 @@ public sealed class DeviceSurfaceService : IDeviceSurfaceService, IDeviceSurface
 		// Reassigning the device has to win over wherever a cross-profile navigation left the session,
 		// so a changed assignment resets the session back to the new profile's start folder.
 		if (session.HasProjected
-			&& !string.Equals(session.AssignedProfileId, device.StartupProfileId, StringComparison.Ordinal))
+			&& (!string.Equals(session.AssignedProfileId, device.StartupProfileId, StringComparison.Ordinal)
+				|| ShowsFallbackWhileAssignmentResolves(session, device.StartupProfileId)))
 		{
 			session.ProfileId = null;
 			session.FolderId = null;
+			session.FallbackProfileId = null;
 			session.ClearHistory();
 		}
 
@@ -635,6 +637,15 @@ public sealed class DeviceSurfaceService : IDeviceSurfaceService, IDeviceSurface
 
 		var builder = scope.ServiceProvider.GetRequiredService<DeviceSurfaceBuilder>();
 		return await builder.BuildAsync(device, session.ProfileId, session.FolderId, cancellationToken);
+	}
+
+	private bool ShowsFallbackWhileAssignmentResolves(DeviceSurfaceSession session, string? assignedProfileId)
+	{
+		return session.FallbackProfileId is { } fallbackProfileId
+			&& string.Equals(session.ProfileId, fallbackProfileId, StringComparison.Ordinal)
+			&& assignedProfileId is not null
+			&& _profiles.GetProfiles()
+				.Any(profile => string.Equals(profile.Id, assignedProfileId, StringComparison.Ordinal));
 	}
 
 	private async Task ApplyAsync(
@@ -650,6 +661,15 @@ public sealed class DeviceSurfaceService : IDeviceSurfaceService, IDeviceSurface
 
 		session.ProfileId = projection.ProfileId;
 		session.FolderId = projection.FolderId;
+		if (projection.IsFallbackProfile)
+		{
+			session.FallbackProfileId = projection.ProfileId;
+		}
+		else if (!string.Equals(projection.ProfileId, session.FallbackProfileId, StringComparison.Ordinal))
+		{
+			session.FallbackProfileId = null;
+		}
+
 		if (fellBack && projection.ProfileId is { } profileId)
 		{
 			session.PruneHistory(profileId,
