@@ -8,8 +8,10 @@ import {
   Input,
   ViewChild,
   afterNextRender,
+  afterRenderEffect,
   inject,
   signal,
+  viewChild,
 } from '@angular/core';
 
 import { AppStrings } from '@macro-deck/runtime';
@@ -33,6 +35,7 @@ export class WidgetEditorShellComponent implements AfterViewInit {
   @ViewChild('toggleButton') private toggleButtonRef?: ElementRef<HTMLButtonElement>;
   @ViewChild('closeButton') private closeButtonRef?: ElementRef<HTMLButtonElement>;
   @ViewChild('sidebarScroll') private sidebarScrollRef?: ElementRef<HTMLElement>;
+  private readonly sidebar = viewChild<ElementRef<HTMLElement>>('sidebar');
 
   private readonly host = inject(ElementRef<HTMLElement>);
   private readonly injector = inject(Injector);
@@ -40,12 +43,20 @@ export class WidgetEditorShellComponent implements AfterViewInit {
 
   private readonly compactState = signal(false);
   private readonly drawerOpenState = signal(false);
+  private readonly sidebarModalOpenState = signal(false);
 
   readonly isCompact = this.compactState.asReadonly();
   readonly drawerOpen = this.drawerOpenState.asReadonly();
+  protected readonly sidebarModalOpen = this.sidebarModalOpenState.asReadonly();
 
   constructor() {
     inject(DestroyRef).onDestroy(() => this.resizeObserver?.disconnect());
+
+    // A dialog the host opens in the sidebar must stay operable while the drawer is parked.
+    afterRenderEffect(() => {
+      ModalComponent.openCount();
+      this.sidebarModalOpenState.set(this.sidebar()?.nativeElement.querySelector('shared-modal') != null);
+    });
   }
 
   ngAfterViewInit(): void {

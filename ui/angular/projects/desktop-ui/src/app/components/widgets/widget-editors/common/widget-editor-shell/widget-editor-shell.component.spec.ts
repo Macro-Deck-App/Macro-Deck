@@ -1,4 +1,4 @@
-import { Component, provideZonelessChangeDetection, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { Component, provideZonelessChangeDetection, signal, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import {
@@ -6,6 +6,7 @@ import {
   SIDEBAR_COLLAPSED_WIDTH,
   SIDEBAR_EXPANDED_WIDTH,
 } from '../../../../../services/navigation.service';
+import { ModalComponent } from '@shared';
 import { WidgetEditorShellComponent } from './widget-editor-shell.component';
 import {
   EDITOR_LAYOUT_GAP_REM,
@@ -280,5 +281,97 @@ describe('WidgetEditorShellComponent', () => {
       filler.remove();
       shell.style.removeProperty('height');
     }
+  });
+});
+
+@Component({
+  standalone: true,
+  imports: [ModalComponent, WidgetEditorShellComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: `
+    <app-widget-editor-shell>
+      <ng-container editorSidebar>
+        <button id="panel-control" type="button">appearance</button>
+        @if (sidebarDialog()) {
+          <shared-modal heading="Offer">
+            <button id="dialog-answer" type="button">answer</button>
+          </shared-modal>
+        }
+      </ng-container>
+      @if (mainDialog()) {
+        <shared-modal heading="Add action">picker</shared-modal>
+      }
+    </app-widget-editor-shell>
+  `,
+})
+class DialogHostComponent {
+  @ViewChild(WidgetEditorShellComponent) shell!: WidgetEditorShellComponent;
+  readonly sidebarDialog = signal(false);
+  readonly mainDialog = signal(false);
+}
+
+describe('WidgetEditorShellComponent with a dialog opened while the drawer is closed', () => {
+  let fixture: ComponentFixture<DialogHostComponent>;
+  let host: DialogHostComponent;
+
+  const query = (selector: string): HTMLElement | null => fixture.nativeElement.querySelector(selector);
+  // The drawer turns hidden only once its closing slide has finished.
+  const parked = async (): Promise<void> => {
+    while (getComputedStyle(query('.editor-shell-sidebar')!).visibility !== 'hidden') {
+      await new Promise(resolve => setTimeout(resolve, 20));
+    }
+  };
+  const takesFocus = (element: HTMLElement): boolean => {
+    element.focus();
+    return document.activeElement === element;
+  };
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [DialogHostComponent],
+      providers: [provideZonelessChangeDetection(), ...provideLocalizationTesting()],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(DialogHostComponent);
+    host = fixture.componentInstance;
+    document.body.appendChild(fixture.nativeElement);
+    fixture.detectChanges();
+
+    const rootFontSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    host.shell.applyAvailableWidth(compactThreshold(rootFontSize) - 200);
+    await fixture.whenStable();
+    await parked();
+  });
+
+  afterEach(() => fixture.nativeElement.remove());
+
+  it('shows a dialog from the appearance pane on its own and lets it be answered', async () => {
+    host.sidebarDialog.set(true);
+    await fixture.whenStable();
+
+    expect(getComputedStyle(query('.modal-overlay')!).visibility).toBe('visible');
+    expect(takesFocus(query('#dialog-answer')!)).toBeTrue();
+
+    expect(host.shell.drawerOpen()).toBeFalse();
+    expect(getComputedStyle(query('#panel-control')!).visibility).toBe('hidden');
+    expect(takesFocus(query('#panel-control')!)).toBeFalse();
+  });
+
+  it('parks the appearance pane again once that dialog is answered', async () => {
+    host.sidebarDialog.set(true);
+    await fixture.whenStable();
+    host.sidebarDialog.set(false);
+    await fixture.whenStable();
+
+    expect(query('.editor-shell-sidebar')?.hasAttribute('inert')).toBeTrue();
+    expect(host.shell.drawerOpen()).toBeFalse();
+  });
+
+  it('keeps the appearance pane parked while a dialog of the main pane is open', async () => {
+    host.mainDialog.set(true);
+    await fixture.whenStable();
+
+    expect(query('.editor-shell-sidebar')?.hasAttribute('inert')).toBeTrue();
+    expect(takesFocus(query('#panel-control')!)).toBeFalse();
   });
 });
