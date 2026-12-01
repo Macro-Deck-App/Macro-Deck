@@ -111,6 +111,8 @@ public sealed class PluginCallbackRouter : IPluginCallbackRouter
 	private readonly IVariableRefreshSignal? _variableRefresh;
 	private readonly UiEventOrigins? _eventOrigins;
 	private readonly IWidgetDataReader? _widgetData;
+	private readonly IWidgetDataWriter? _widgetDataWriter;
+	private readonly WidgetDataWriteThrottle _widgetDataWriteThrottle;
 	private readonly PluginVariableHistoryWindows? _variableHistory;
 	private readonly VariableHistoryReadThrottle _variableHistoryReadThrottle;
 	private readonly KeyImageFetchThrottle _keyImageFetchThrottle;
@@ -181,8 +183,12 @@ public sealed class PluginCallbackRouter : IPluginCallbackRouter
 		IMusicPlayerAlbumColor? albumColor = null,
 		PluginDesktopNotificationCallbacks? desktopNotifications = null,
 		IMcpVariableWriteGuard? mcpWriteGuard = null,
-		KeyImageFetchThrottle? keyImageFetchThrottle = null)
+		KeyImageFetchThrottle? keyImageFetchThrottle = null,
+		IWidgetDataWriter? widgetDataWriter = null,
+		WidgetDataWriteThrottle? widgetDataWriteThrottle = null)
 	{
+		_widgetDataWriter = widgetDataWriter;
+		_widgetDataWriteThrottle = widgetDataWriteThrottle ?? new WidgetDataWriteThrottle(TimeProvider.System);
 		_mcpWriteGuard = mcpWriteGuard;
 		_keyImageFetchThrottle = keyImageFetchThrottle ?? new KeyImageFetchThrottle(TimeProvider.System);
 		_desktopNotifications = desktopNotifications;
@@ -440,6 +446,15 @@ public sealed class PluginCallbackRouter : IPluginCallbackRouter
 			return _keyImageFetchThrottle.TryConsume(pluginId, _deviceSurfaces?.KeyImageCellCount(pluginId) ?? 0)
 				? null
 				: CallingTooQuickly();
+		}
+
+		if (string.Equals(payload.Api, HostApis.Widgets, StringComparison.Ordinal)
+			&& payload.Operation == HostOperations.Widgets.SetData
+			&& !_widgetDataWriteThrottle.TryConsume(pluginId))
+		{
+			return HostCallbackResult.Fail(ProtocolErrorCodes.RateLimited,
+				"This plugin is writing widget data too quickly.",
+				true);
 		}
 
 		// The ui api is deliberately exempt. Its traffic is a per-session tree and patch stream whose rate
@@ -958,6 +973,27 @@ public sealed class PluginCallbackRouter : IPluginCallbackRouter
 				: HostCallbackResult.Ok();
 		}
 
+		if (payload.Operation == HostOperations.Widgets.SetData)
+		{
+			var setData = Deserialize<WidgetsSetDataArguments>(payload.Arguments);
+			if (setData is null)
+			{
+				return MissingArguments();
+			}
+
+			if (_widgetDataWriter is null)
+			{
+				return UnknownOperation(payload);
+			}
+
+			// pluginId comes from the connection, so a plugin only ever writes widgets of its own types.
+			var written = await _widgetDataWriter.WriteAsync(pluginId,
+				setData.WidgetId,
+				setData.Data,
+				cancellationToken);
+			return written.Success ? HostCallbackResult.Ok() : WidgetDataWriteFailure(written);
+		}
+
 		if (payload.Operation != HostOperations.Widgets.Apply)
 		{
 			return UnknownOperation(payload);
@@ -994,6 +1030,20 @@ public sealed class PluginCallbackRouter : IPluginCallbackRouter
 
 		var applied = await _widgetApi.ApplyAsync(request, cancellationToken);
 		return HostCallbackResult.Ok(applied);
+	}
+
+	private static HostCallbackResult WidgetDataWriteFailure(WidgetDataWriteResult result)
+	{
+		var code = result.Error switch
+		{
+			WidgetDataWriteError.NotFound => ProtocolErrorCodes.WidgetNotFound,
+			WidgetDataWriteError.NotOwned => ProtocolErrorCodes.WidgetNotOwned,
+			WidgetDataWriteError.TooLarge => ProtocolErrorCodes.PayloadTooLarge,
+			WidgetDataWriteError.RateLimited => ProtocolErrorCodes.RateLimited,
+			_ => ProtocolErrorCodes.WidgetDataInvalid
+		};
+
+		return HostCallbackResult.Fail(code, result.Message ?? ProtocolErrorMessages.For(code));
 	}
 
 	private async Task<HostCallbackResult> RouteNotificationsAsync(

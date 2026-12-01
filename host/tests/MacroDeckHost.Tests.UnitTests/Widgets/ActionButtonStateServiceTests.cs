@@ -10,6 +10,7 @@ using MacroDeckHost.Domain.Enums;
 using MacroDeckHost.Domain.Widgets;
 using MacroDeckHost.Tests.UnitTests.TestSupport;
 using MacroDeck.Sdk.Widgets;
+using MacroDeckHost.Application.Events;
 
 namespace MacroDeckHost.Tests.UnitTests.Widgets;
 
@@ -551,6 +552,14 @@ public class ActionButtonStateServiceTests
 
 	private sealed class RecordingWidgetService : IWidgetService
 	{
+		public Task<Result<WidgetEntity, WidgetError>> UpdateData(
+			Guid widgetId,
+			string data,
+			WidgetUpdateSource source)
+		{
+			throw new NotSupportedException();
+		}
+
 		public List<WidgetEntity> Updated { get; } = [];
 
 		public Task<Result<WidgetEntity, WidgetError>> Update(WidgetEntity widget)

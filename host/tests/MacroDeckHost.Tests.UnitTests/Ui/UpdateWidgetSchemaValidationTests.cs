@@ -12,6 +12,7 @@ using MacroDeckHost.Domain.Enums;
 using MacroDeckHost.Domain.Widgets;
 using MacroDeckHost.Tests.UnitTests.TestSupport;
 using MacroDeck.Sdk.Widgets;
+using MacroDeckHost.Application.Events;
 
 namespace MacroDeckHost.Tests.UnitTests.Ui;
 
@@ -404,6 +405,14 @@ public class UpdateWidgetSchemaValidationTests
 
 	private sealed class RecordingWidgetService : IWidgetService
 	{
+		public Task<Result<WidgetEntity, WidgetError>> UpdateData(
+			Guid widgetId,
+			string data,
+			WidgetUpdateSource source)
+		{
+			throw new NotSupportedException();
+		}
+
 		public WidgetEntity? Updated { get; private set; }
 
 		public Task<Result<WidgetEntity, WidgetError>> Update(WidgetEntity widget)

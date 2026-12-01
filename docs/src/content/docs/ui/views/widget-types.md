@@ -132,6 +132,51 @@ It answers `null` for a widget that does not exist, for another provider's or a 
 Macro Deck that predates it, so treat `null` as "not known" and do the safe thing. The data is the saved
 configuration as stored, never a draft and without resolved colour references.
 
+## Writing a stored widget
+
+```csharp
+var widget = await context.Widgets.GetWidgetDataAsync(widgetId, cancellationToken);
+if (widget is not null)
+{
+    var data = JsonNode.Parse(widget.Data.GetRawText())!.AsObject();
+    data["count"] = (data["count"]?.GetValue<int>() ?? 0) + 1;
+
+    var result = await context.Widgets.SetWidgetDataAsync(widgetId,
+        JsonSerializer.SerializeToElement(data),
+        cancellationToken);
+}
+```
+
+`SetWidgetDataAsync` stores state that belongs to one placed widget of your own type with the widget itself,
+so it travels with a profile export, a widget copy and a backup, and every client sees the change. It
+replaces the stored object as a whole; there is no partial update.
+
+- **Read, change, write.** The stored object also carries keys Macro Deck writes, such as the widget's
+  appearance. Start from `GetWidgetDataAsync` and change only your own keys. Never write back the data a
+  `widget` surface was opened with: it is a snapshot from when the session opened, with colour references
+  already resolved, so writing it back would flatten the user's colour variables into fixed colours.
+- **Nothing guards the gap between the read and the write.** A change the user saves in the editor, or an
+  appearance change, that lands in between is overwritten by your write. Keep writes short and infrequent.
+- **Only your own widgets.** Another provider's widget or a built-in widget answers `NotOwned`, an unknown
+  id `NotFound`.
+- **The type's data schema applies.** Data that is not a JSON object, violates your `DataSchema`, or
+  references a secret (`{"$secret": "..."}`) the widget did not already reference answers `InvalidData`.
+  `Message` names the first problems, for your logs.
+- **Bounded.** The data may be at most `maxWidgetDataBytes` (64 KiB) and a plugin may write about
+  `maxWidgetDataWritesPerSecond` (2) times a second, with a burst of `maxWidgetDataWriteBurst` (5); beyond that
+  the answer is `TooLarge` or `RateLimited`. Every write saves the profile and reaches every client, so write
+  when the state changes, not on a timer. A widget whose stored data, appearance included, is already larger
+  than the limit cannot be written back.
+
+Nothing is stored when the answer is not `Success`. On a Macro Deck that predates the operation, and from an
+`IWidgetApi` written before it, the answer is `Unsupported`.
+
+Your own write does not rebuild your open `widget` sessions for that widget: you already know the new data,
+so update the session's tree yourself. Any other change to the stored data, such as the user saving the
+widget's configuration, still ends the session and opens a new one built from the saved data. A widget
+editor that is open while you write keeps the user's unsaved edits and takes your changed keys, the same
+way it follows any other change to the stored widget.
+
 ## Configuration
 
 ```csharp
@@ -349,8 +394,8 @@ Registering and withdrawing a type travels the other way as the `widget-types` h
 | `unregister` | Withdraws a widget type. Widgets already using it keep their stored type and data and wait for it to return. |
 
 The widgets themselves are drawn, previewed and configured over the `ui` capability, like every other
-Macro Deck UI surface. `GetWidgetDataAsync` crosses as the `widgets` host API's `get-data` operation; the host
-takes the owner from the connection, never from the request.
+Macro Deck UI surface. `GetWidgetDataAsync` and `SetWidgetDataAsync` cross as the `widgets` host API's
+`get-data` and `set-data` operations; the host takes the owner from the connection, never from the request.
 
 ## See also
 

@@ -87,6 +87,9 @@ x-macrodeck-limits:
   maxEmailSenderLength: 320
   maxEmailInboxes: 32
   maxEmailMessages: 50
+  maxWidgetDataBytes: 65536
+  maxWidgetDataWritesPerSecond: 2
+  maxWidgetDataWriteBurst: 5
 
 # Drift anchor: MacroDeck.Plugin.Protocol.Limits.ProtocolTimeouts (camelCase + Ms suffix, whole milliseconds)
 x-macrodeck-timeouts:
@@ -181,6 +184,9 @@ x-macrodeck-error-codes:
   - ICON_NOT_FOUND
   - COMPANION_DEVICES_NOT_ALLOWED
   - DESKTOP_NOTIFICATIONS_NOT_ALLOWED
+  - WIDGET_NOT_FOUND
+  - WIDGET_NOT_OWNED
+  - WIDGET_DATA_INVALID
 
 servers:
   - url: /
@@ -556,6 +562,9 @@ components:
         - ICON_NOT_FOUND
         - COMPANION_DEVICES_NOT_ALLOWED
         - DESKTOP_NOTIFICATIONS_NOT_ALLOWED
+        - WIDGET_NOT_FOUND
+        - WIDGET_NOT_OWNED
+        - WIDGET_DATA_INVALID
 
     ProtocolError:
       type: object

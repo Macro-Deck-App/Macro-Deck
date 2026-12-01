@@ -47,6 +47,9 @@ x-macrodeck-error-codes:
   - ICON_NOT_FOUND
   - COMPANION_DEVICES_NOT_ALLOWED
   - DESKTOP_NOTIFICATIONS_NOT_ALLOWED
+  - WIDGET_NOT_FOUND
+  - WIDGET_NOT_OWNED
+  - WIDGET_DATA_INVALID
 
 # Drift anchor: MacroDeck.Plugin.Protocol.Errors.ProtocolCloseCodes
 x-macrodeck-close-codes:
@@ -86,7 +89,7 @@ x-macrodeck-host-operations:
   config: [entries, get-string, get-secret, set-string, set-secret]
   deck: [change-folder, change-profile, parent, back]
   scripts: [run]
-  widgets: [apply, invalidate-icon, get-data]
+  widgets: [apply, invalidate-icon, get-data, set-data]
   notifications: [notify, dismiss, show, update, close]
   action-interactions: [request-item-picker, request-device-picker, show-modal]
   ui: [snapshot, patch, fault, reload, register-resource, remove-resource, register-music-player-artwork, origin.report-failure, origin.show-modal, origin.open-url,
