@@ -190,6 +190,11 @@ are listed in the descriptor's `capabilityKinds`:
   (`ActionExecutionContext.ScriptId` and `AutomationId`), additively in major `3` and within capability
   version `1`. A host that predates them leaves them out, which a plugin reads as a step outside a script
   or automation; an older plugin ignores them.
+- `actions` `execute` arguments gained the optional `triggerType` and `blockId`
+  (`ActionExecutionContext.TriggerType` and `BlockId`), additively in major `3` and within capability
+  version `1`. The host sends them for a step of a flow and leaves them out for an action run on its own,
+  and `state` and `icon` never carry them. A host that predates them leaves them out, which a plugin reads
+  as `null`; an older plugin ignores them. See [Press phases and blocks](/features/actions/#press-phases-and-blocks).
 - `calendar` was added as a new kind at capability version `1`, additively in major `3`. A host that
   predates it rejects the declaration non-fatally (`accepted: false`) and the session goes on without it.
   Its operations and reply limits are in the [WebSocket reference](/reference/websocket/#calendar).

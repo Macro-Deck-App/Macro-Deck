@@ -13,35 +13,35 @@ public sealed class DeviceLayoutConstraintTrackerHandler :
 	INotificationHandler<DevicePresenceChangedNotification>,
 	INotificationHandler<LayoutCatalogChangedNotification>
 {
-	private readonly DeviceLayoutConstraintTracker _tracker;
+	private readonly DeviceLayoutConstraintRefresher _refresher;
 
-	public DeviceLayoutConstraintTrackerHandler(DeviceLayoutConstraintTracker tracker)
+	public DeviceLayoutConstraintTrackerHandler(DeviceLayoutConstraintRefresher refresher)
 	{
-		_tracker = tracker;
+		_refresher = refresher;
 	}
 
 	public ValueTask Handle(DeviceChangedNotification notification, CancellationToken cancellationToken)
 	{
-		return new ValueTask(_tracker.RefreshAsync(cancellationToken));
+		return new ValueTask(_refresher.RefreshAsync(cancellationToken));
 	}
 
 	public ValueTask Handle(DeviceRemovedNotification notification, CancellationToken cancellationToken)
 	{
-		return new ValueTask(_tracker.RefreshAsync(cancellationToken));
+		return new ValueTask(_refresher.RefreshAsync(cancellationToken));
 	}
 
 	public ValueTask Handle(DeviceUnregisteredNotification notification, CancellationToken cancellationToken)
 	{
-		return new ValueTask(_tracker.RefreshAsync(cancellationToken));
+		return new ValueTask(_refresher.RefreshAsync(cancellationToken));
 	}
 
 	public ValueTask Handle(DevicePresenceChangedNotification notification, CancellationToken cancellationToken)
 	{
-		return new ValueTask(_tracker.RefreshAsync(cancellationToken));
+		return new ValueTask(_refresher.RefreshAsync(cancellationToken));
 	}
 
 	public ValueTask Handle(LayoutCatalogChangedNotification notification, CancellationToken cancellationToken)
 	{
-		return new ValueTask(_tracker.RefreshAsync(cancellationToken));
+		return new ValueTask(_refresher.RefreshAsync(cancellationToken));
 	}
 }

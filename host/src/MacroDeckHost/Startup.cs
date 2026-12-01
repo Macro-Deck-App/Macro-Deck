@@ -527,6 +527,7 @@ public class Startup
 		services.AddHostedService<VideoStreamShutdownService>();
 		services.AddSingleton<WidgetTypeProviderHost>();
 		services.AddSingleton<DeviceLayoutConstraintTracker>();
+		services.AddSingleton<DeviceLayoutConstraintRefresher>();
 		services.AddSingleton<ProviderDeviceGates>();
 		services.AddSingleton<ProviderDeviceStarterProfiles>();
 		services.AddSingleton<IPluginDeviceRegistry, PluginDeviceRegistry>();

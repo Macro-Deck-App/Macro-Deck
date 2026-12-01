@@ -109,6 +109,21 @@ public class WidgetDefaultShortPressTests
 	}
 
 	[Test]
+	public void The_default_action_runs_as_the_same_block_on_every_press()
+	{
+		var widget = Widget(WidgetTypeIds.Weather, $$"""{"instanceId":"{{Station}}"}""");
+
+		var first = SingleBlock(_defaults.FlowsSourceFor(widget, false)).GetProperty("id").GetString();
+		var second = SingleBlock(_defaults.FlowsSourceFor(widget, false)).GetProperty("id").GetString();
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(first, Is.Not.Null.And.Not.Empty);
+			Assert.That(second, Is.EqualTo(first));
+		});
+	}
+
+	[Test]
 	public void A_plugin_station_opens_the_details_action_its_own_provider_declares()
 	{
 		RooftopPlugin(true);

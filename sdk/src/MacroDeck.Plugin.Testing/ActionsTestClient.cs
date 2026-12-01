@@ -90,6 +90,39 @@ public sealed class ActionsTestClient
 			options);
 	}
 
+	/// <summary>
+	/// Runs the action declared under <paramref name="localId" /> as a block of a flow, so the action sees
+	/// <paramref name="triggerType" /> and <paramref name="blockId" /> on its <c>ActionExecutionContext</c>, next
+	/// to the other context fields, the way the host sends them. A null argument is left off the wire, as a host
+	/// that predates the field leaves it off.
+	/// </summary>
+	public Task<CapabilityInvocationOutcome> ExecuteInFlowAsync(
+		string localId,
+		IReadOnlyDictionary<string, object?>? parameters = null,
+		string? originClientId = null,
+		string? ownerWidgetId = null,
+		string? scriptId = null,
+		string? automationId = null,
+		string? triggerType = null,
+		string? blockId = null,
+		CapabilityInvokeOptions? options = null)
+	{
+		return _invoker.InvokeAsync(CapabilityKinds.Actions,
+			localId,
+			CapabilityOperations.Actions.Execute,
+			new ActionExecuteArguments
+			{
+				Parameters = ToElements(parameters),
+				OriginClientId = originClientId,
+				OwnerWidgetId = ownerWidgetId,
+				ScriptId = scriptId,
+				AutomationId = automationId,
+				TriggerType = triggerType,
+				BlockId = blockId
+			},
+			options);
+	}
+
 	/// <summary>Asks a dynamic-options action declared under <paramref name="localId" /> for its current options.</summary>
 	public Task<CapabilityInvocationOutcome> GetOptionsAsync(
 		string localId,

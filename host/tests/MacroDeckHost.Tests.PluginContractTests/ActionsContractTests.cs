@@ -307,6 +307,32 @@ internal sealed class ActionsContractTests : CapabilityContractFixture
 	}
 
 	[Test]
+	public async Task Trigger_type_and_block_id_reach_the_plugin_action_through_the_host_adapter()
+	{
+		var action = new TestAction("hold");
+		var integration = await ConnectAsync([new ActionsCapabilityHandler([new TestIntegration(action)])],
+			[Action("hold")],
+			[CapabilityKinds.Actions]);
+
+		await integration.Actions.Single()
+			.CreateExecutor()
+			.ExecuteAsync(new ActionExecutionContext
+			{
+				Parameters = new Dictionary<string, object>(),
+				OwnerWidgetId = "widget-1",
+				TriggerType = "onTouchStart",
+				BlockId = "block-1"
+			});
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(action.LastContext!.TriggerType, Is.EqualTo("onTouchStart"));
+			Assert.That(action.LastContext!.BlockId, Is.EqualTo("block-1"));
+			Assert.That(action.LastContext!.OwnerWidgetId, Is.EqualTo("widget-1"));
+		});
+	}
+
+	[Test]
 	public async Task A_timeout_degrades_to_a_failed_action_result_never_an_exception()
 	{
 		var integration = await ConnectAsync(
