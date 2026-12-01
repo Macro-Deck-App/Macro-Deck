@@ -219,6 +219,7 @@ internal sealed class CallbackContractTests
 	public async Task TearDown()
 	{
 		_weatherTrigger.Dispose();
+		_widgets.Dispose();
 
 		if (_run is not null)
 		{
@@ -322,6 +323,29 @@ internal sealed class CallbackContractTests
 			Assert.That(own?.Data.GetProperty("allowModeration").GetBoolean(), Is.False);
 			Assert.That(unknown, Is.Null);
 		});
+	}
+
+	[Test]
+	public async Task A_plugin_reads_where_its_own_widget_is_placed_over_the_wire()
+	{
+		var widgetId = Guid.NewGuid().ToString();
+		var placement = new WidgetGridPlacement
+		{
+			ProfileId = Guid.NewGuid().ToString(),
+			FolderId = Guid.NewGuid().ToString(),
+			Column = 4,
+			Row = 2,
+			ColumnSpan = 2,
+			RowSpan = 1,
+			FolderColumns = 6,
+			FolderRows = 3,
+			IsPinned = true
+		};
+		_widgetData.Store(PluginId, widgetId, PluginId + "::board", "{}", placement);
+
+		var own = await _context.Widgets.GetWidgetDataAsync(widgetId);
+
+		Assert.That(own?.Placement, Is.EqualTo(placement));
 	}
 
 	[Test]
@@ -1155,10 +1179,18 @@ internal sealed class RecordingWidgetDataReader : IWidgetDataReader, IWidgetData
 		return Task.FromResult(WidgetDataWriteResult.Succeeded());
 	}
 
-	public void Store(string ownerId, string widgetId, string widgetTypeId, string json)
+	public void Store(
+		string ownerId,
+		string widgetId,
+		string widgetTypeId,
+		string json,
+		WidgetGridPlacement? placement = null)
 	{
 		using var document = JsonDocument.Parse(json);
-		_stored[(ownerId, widgetId)] = new WidgetDataSnapshot(widgetId, widgetTypeId, document.RootElement.Clone());
+		_stored[(ownerId, widgetId)] = new WidgetDataSnapshot(widgetId, widgetTypeId, document.RootElement.Clone())
+		{
+			Placement = placement
+		};
 	}
 
 	public WidgetDataSnapshot? Read(string ownerId, string widgetId)

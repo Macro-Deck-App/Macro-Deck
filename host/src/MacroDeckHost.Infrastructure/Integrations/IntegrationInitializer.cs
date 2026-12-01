@@ -104,6 +104,8 @@ public sealed class IntegrationInitializer
 	private readonly ConcurrentDictionary<string, InProcessMusicPlayerApi> _musicPlayerApis
 		= new(StringComparer.Ordinal);
 
+	private readonly ConcurrentDictionary<string, IntegrationWidgetApi> _widgetApis = new(StringComparer.Ordinal);
+
 	public IntegrationInitializer(
 		IServiceScopeFactory serviceScopeFactory,
 		IDeckNavigator deckNavigator,
@@ -217,11 +219,9 @@ public sealed class IntegrationInitializer
 			_variableHistory,
 			new VariableBindingAppender(_bindingStore, _timeProvider),
 			mcpWriteGuard);
-		var widgetApi = new IntegrationWidgetApi(integration.Id,
-			_widgetApi,
-			_widgetIconInvalidator,
-			_widgetData,
-			_widgetDataWriter);
+		// After the message channel: renewing it releases every per-integration API, this one included.
+		var messages = await RenewMessageChannelAsync(integration.Id);
+		var widgetApi = RenewWidgetApi(integration.Id);
 		var config = new IntegrationConfig(integration.Id, _serviceScopeFactory);
 
 		var events = _eventPublishers.GetOrAdd(integration.Id,
@@ -237,7 +237,7 @@ public sealed class IntegrationInitializer
 			widgetApi,
 			events,
 			new IntegrationUserNotifier(integration.Id, integrationName, _userNotificationStore, _logger),
-			await RenewMessageChannelAsync(integration.Id),
+			messages,
 			await RenewColorApiAsync(integration.Id),
 			_notificationManager is null
 				? UnavailableNotificationService.Instance
@@ -353,6 +353,11 @@ public sealed class IntegrationInitializer
 		{
 			musicPlayers.Dispose();
 		}
+
+		if (_widgetApis.TryRemove(integrationId, out var widgets))
+		{
+			widgets.Dispose();
+		}
 	}
 
 	public void ReleaseUiResources(string integrationId)
@@ -397,6 +402,22 @@ public sealed class IntegrationInitializer
 		var colors = new InProcessColorApi(_colorWatches, _logger);
 		_colorApis[integrationId] = colors;
 		return colors;
+	}
+
+	private IntegrationWidgetApi RenewWidgetApi(string integrationId)
+	{
+		if (_widgetApis.TryRemove(integrationId, out var previous))
+		{
+			previous.Dispose();
+		}
+
+		var widgets = new IntegrationWidgetApi(integrationId,
+			_widgetApi,
+			_widgetIconInvalidator,
+			_widgetData,
+			_widgetDataWriter);
+		_widgetApis[integrationId] = widgets;
+		return widgets;
 	}
 
 	private InProcessBatteryApi? RenewBatteryApi(string integrationId)

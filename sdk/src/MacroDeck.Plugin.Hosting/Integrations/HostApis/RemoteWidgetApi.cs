@@ -4,20 +4,61 @@ using MacroDeck.Plugin.Protocol.Callbacks;
 using MacroDeck.Plugin.Protocol.Errors;
 using MacroDeck.Plugin.Protocol.Serialization;
 using MacroDeck.Sdk.Widgets;
+using Serilog;
 
 namespace MacroDeck.Plugin.Hosting.Integrations.HostApis;
 
 /// <summary>Proxies <see cref="IWidgetApi"/> over <c>host.invoke</c> against <see cref="HostApis.Widgets"/>.
 /// <see cref="GetWidgets"/> and <see cref="Exists"/> are served from <see cref="HostStateCache"/>;
 /// <see cref="ApplyAsync"/> is a real round trip.</summary>
-internal sealed class RemoteWidgetApi(
-	IHostInvoker invoker,
-	PluginConnectionState connectionState,
-	HostStateCache stateCache) : IWidgetApi
+internal sealed class RemoteWidgetApi : IWidgetApi, IDisposable
 {
+	private readonly IHostInvoker _invoker;
+	private readonly PluginConnectionState _connectionState;
+	private readonly HostStateCache _stateCache;
+	private readonly ILogger _logger;
+	private readonly Lock _gate = new();
+	private readonly List<Subscription> _subscriptions = [];
+	private Task _raising = Task.CompletedTask;
+
+	public RemoteWidgetApi(
+		IHostInvoker invoker,
+		PluginConnectionState connectionState,
+		HostStateCache stateCache,
+		ILogger? logger = null)
+	{
+		_invoker = invoker;
+		_connectionState = connectionState;
+		_stateCache = stateCache;
+		_logger = (logger ?? Log.Logger).ForContext<RemoteWidgetApi>();
+		Lifecycle = new LifecycleView(this);
+		_stateCache.WidgetsChanged += OnWidgetsChanged;
+	}
+
+	public IWidgetApi Lifecycle { get; }
+
+	public event EventHandler? WidgetsChanged
+	{
+		add => Subscribe(value, false);
+		remove => Unsubscribe(value, false);
+	}
+
+	public void ReleaseLifecycleHandlers()
+	{
+		lock (_gate)
+		{
+			_subscriptions.RemoveAll(subscription => subscription.Lifecycle);
+		}
+	}
+
+	public void Dispose()
+	{
+		_stateCache.WidgetsChanged -= OnWidgetsChanged;
+	}
+
 	public IReadOnlyList<WidgetTargetInfo> GetWidgets()
 	{
-		return stateCache.GetList<WidgetTargetInfo>(Protocol.Callbacks.HostApis.Widgets);
+		return _stateCache.GetList<WidgetTargetInfo>(Protocol.Callbacks.HostApis.Widgets);
 	}
 
 	public bool Exists(string widgetId)
@@ -29,11 +70,11 @@ internal sealed class RemoteWidgetApi(
 	{
 		// Negotiated null (no session yet) is treated as v1, defensively - the older, narrower shape a
 		// host that has not yet told us its version can be assumed to still understand.
-		object arguments = connectionState.NegotiatedVersion is >= 2
+		object arguments = _connectionState.NegotiatedVersion is >= 2
 			? ToV2(request)
 			: ToV1(request);
 
-		var result = await invoker.InvokeAsync(Protocol.Callbacks.HostApis.Widgets,
+		var result = await _invoker.InvokeAsync(Protocol.Callbacks.HostApis.Widgets,
 			HostOperations.Widgets.Apply,
 			arguments,
 			cancellationToken);
@@ -46,7 +87,7 @@ internal sealed class RemoteWidgetApi(
 
 	public Task InvalidateIconAsync(string actionId, CancellationToken cancellationToken = default)
 	{
-		return invoker.InvokeAsync(Protocol.Callbacks.HostApis.Widgets,
+		return _invoker.InvokeAsync(Protocol.Callbacks.HostApis.Widgets,
 			HostOperations.Widgets.InvalidateIcon,
 			new WidgetsInvalidateIconArguments { ActionId = actionId },
 			cancellationToken);
@@ -61,7 +102,7 @@ internal sealed class RemoteWidgetApi(
 		JsonElement? result;
 		try
 		{
-			result = await invoker.InvokeAsync(Protocol.Callbacks.HostApis.Widgets,
+			result = await _invoker.InvokeAsync(Protocol.Callbacks.HostApis.Widgets,
 					HostOperations.Widgets.GetData,
 					new WidgetsGetDataArguments { WidgetId = widgetId },
 					cancellationToken)
@@ -75,6 +116,9 @@ internal sealed class RemoteWidgetApi(
 
 		return result?.Deserialize<WidgetDataDto?>(PluginProtocolJson.Options) is { } data
 			? new WidgetDataSnapshot(data.WidgetId, data.WidgetTypeId, data.Data.Clone())
+			{
+				Placement = ToPlacement(data.Placement)
+			}
 			: null;
 	}
 
@@ -87,7 +131,7 @@ internal sealed class RemoteWidgetApi(
 
 		try
 		{
-			await invoker.InvokeAsync(Protocol.Callbacks.HostApis.Widgets,
+			await _invoker.InvokeAsync(Protocol.Callbacks.HostApis.Widgets,
 					HostOperations.Widgets.SetData,
 					new WidgetsSetDataArguments { WidgetId = widgetId, Data = data },
 					cancellationToken)
@@ -113,6 +157,88 @@ internal sealed class RemoteWidgetApi(
 			ProtocolErrorCodes.RateLimited => WidgetDataWriteError.RateLimited,
 			_ => null
 		};
+	}
+
+	private static WidgetGridPlacement? ToPlacement(WidgetGridPlacementDto? dto)
+	{
+		return dto is null
+			? null
+			: new WidgetGridPlacement
+			{
+				ProfileId = dto.ProfileId,
+				FolderId = dto.FolderId,
+				Column = dto.Column,
+				Row = dto.Row,
+				ColumnSpan = dto.ColumnSpan,
+				RowSpan = dto.RowSpan,
+				FolderColumns = dto.FolderColumns,
+				FolderRows = dto.FolderRows,
+				IsPinned = dto.IsPinned
+			};
+	}
+
+	private void OnWidgetsChanged()
+	{
+		// Raised off the receive loop and in push order, so a slow or throwing handler cannot stall the connection.
+		lock (_gate)
+		{
+			_raising = _raising.ContinueWith(_ => Raise(),
+				CancellationToken.None,
+				TaskContinuationOptions.None,
+				TaskScheduler.Default);
+		}
+	}
+
+	private void Raise()
+	{
+		Subscription[] subscriptions;
+		lock (_gate)
+		{
+			subscriptions = [.. _subscriptions];
+		}
+
+		foreach (var subscription in subscriptions)
+		{
+			try
+			{
+				subscription.Handler(this, EventArgs.Empty);
+			}
+			catch (Exception exception) when (exception is not OutOfMemoryException)
+			{
+				_logger.Warning(exception, "A WidgetsChanged handler failed");
+			}
+		}
+	}
+
+	private void Subscribe(EventHandler? handler, bool lifecycle)
+	{
+		if (handler is null)
+		{
+			return;
+		}
+
+		lock (_gate)
+		{
+			_subscriptions.Add(new Subscription(handler, lifecycle));
+		}
+	}
+
+	private void Unsubscribe(EventHandler? handler, bool lifecycle)
+	{
+		if (handler is null)
+		{
+			return;
+		}
+
+		lock (_gate)
+		{
+			var index = _subscriptions.FindLastIndex(subscription =>
+				subscription.Lifecycle == lifecycle && subscription.Handler == handler);
+			if (index >= 0)
+			{
+				_subscriptions.RemoveAt(index);
+			}
+		}
 	}
 
 	private static WidgetsApplyArgumentsV1 ToV1(WidgetAppearanceRequest request)
@@ -204,5 +330,51 @@ internal sealed class RemoteWidgetApi(
 		On,
 		Off,
 		Both
+	}
+
+	private sealed record Subscription(EventHandler Handler, bool Lifecycle);
+
+	private sealed class LifecycleView(RemoteWidgetApi api) : IWidgetApi
+	{
+		public event EventHandler? WidgetsChanged
+		{
+			add => api.Subscribe(value, true);
+			remove => api.Unsubscribe(value, true);
+		}
+
+		public IReadOnlyList<WidgetTargetInfo> GetWidgets()
+		{
+			return api.GetWidgets();
+		}
+
+		public bool Exists(string widgetId)
+		{
+			return api.Exists(widgetId);
+		}
+
+		public Task<bool> ApplyAsync(WidgetAppearanceRequest request, CancellationToken cancellationToken = default)
+		{
+			return api.ApplyAsync(request, cancellationToken);
+		}
+
+		public Task InvalidateIconAsync(string actionId, CancellationToken cancellationToken = default)
+		{
+			return api.InvalidateIconAsync(actionId, cancellationToken);
+		}
+
+		public Task<WidgetDataSnapshot?> GetWidgetDataAsync(
+			string widgetId,
+			CancellationToken cancellationToken = default)
+		{
+			return api.GetWidgetDataAsync(widgetId, cancellationToken);
+		}
+
+		public Task<WidgetDataWriteResult> SetWidgetDataAsync(
+			string widgetId,
+			JsonElement data,
+			CancellationToken cancellationToken = default)
+		{
+			return api.SetWidgetDataAsync(widgetId, data, cancellationToken);
+		}
 	}
 }

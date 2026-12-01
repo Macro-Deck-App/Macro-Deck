@@ -984,6 +984,7 @@ public class Startup
 		services.AddSingleton<IScriptCache>(sp => sp.GetRequiredService<ScriptCache>());
 		services.AddSingleton<IScriptApi, ScriptApi>();
 		services.AddSingleton<IWidgetDataWriteLock, WidgetDataWriteLock>();
+		services.AddSingleton<WidgetListChanges>();
 		services.AddSingleton<IWidgetApi, WidgetApi>();
 		services.AddSingleton<IWidgetDataSchemaProvider, WidgetDataSchemaProvider>();
 		services.AddSingleton<IWidgetTypeRegistry, WidgetTypeRegistry>();

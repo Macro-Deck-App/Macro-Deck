@@ -114,6 +114,24 @@ public interface IWidgetApi
 	{
 		return Task.FromResult(WidgetDataWriteResult.Failed(WidgetDataWriteError.Unsupported));
 	}
+
+	/// <summary>
+	/// Raised after a widget was added, removed, changed, moved or resized, and after a folder or profile
+	/// changed in a way that can move a widget or change its folder grid. It carries no details, and one user
+	/// action can raise it more than once: call <see cref="GetWidgetDataAsync" /> again for the placement.
+	/// Moving a widget to another folder removes it and adds a copy under a new id.
+	///
+	/// <para>
+	/// Never raised by the default implementation. A plugin on a Macro Deck that predates it still sees it for
+	/// widget changes, but not for a changed folder grid. Handlers run one at a time, off the host's and the
+	/// connection's own threads, and an asynchronous handler gives that up at its first await.
+	/// </para>
+	/// </summary>
+	event EventHandler? WidgetsChanged
+	{
+		add { }
+		remove { }
+	}
 }
 
 /// <summary>A widget exposed to integration pickers.</summary>

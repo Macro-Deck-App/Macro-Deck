@@ -968,7 +968,10 @@ public sealed class PluginCallbackRouter : IPluginCallbackRouter
 			return _widgetData.Read(pluginId, getData.WidgetId) is { } data
 				? HostCallbackResult.Ok(new WidgetDataDto
 				{
-					WidgetId = data.WidgetId, WidgetTypeId = data.WidgetTypeId, Data = data.Data
+					WidgetId = data.WidgetId,
+					WidgetTypeId = data.WidgetTypeId,
+					Data = data.Data,
+					Placement = ToDto(data.Placement)
 				})
 				: HostCallbackResult.Ok();
 		}
@@ -2917,6 +2920,24 @@ public sealed class PluginCallbackRouter : IPluginCallbackRouter
 	private static HostCallbackResult MissingArguments()
 	{
 		return HostCallbackResult.Fail(ProtocolErrorCodes.InvalidPayload, "This operation requires arguments.");
+	}
+
+	private static WidgetGridPlacementDto? ToDto(WidgetGridPlacement? placement)
+	{
+		return placement is null
+			? null
+			: new WidgetGridPlacementDto
+			{
+				ProfileId = placement.ProfileId,
+				FolderId = placement.FolderId,
+				Column = placement.Column,
+				Row = placement.Row,
+				ColumnSpan = placement.ColumnSpan,
+				RowSpan = placement.RowSpan,
+				FolderColumns = placement.FolderColumns,
+				FolderRows = placement.FolderRows,
+				IsPinned = placement.IsPinned
+			};
 	}
 
 	private static HostCallbackResult UnknownOperation(HostInvokePayload payload)

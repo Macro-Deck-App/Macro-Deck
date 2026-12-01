@@ -128,6 +128,7 @@ internal sealed class IntegrationLifecycleHostedService(
 		var colors = services.GetService<RemoteColorApi>();
 		var batteries = services.GetService<RemoteBatteryApi>();
 		var musicPlayers = services.GetService<RemoteMusicPlayerApi>();
+		var widgets = services.GetService<RemoteWidgetApi>();
 		try
 		{
 			// Before ShutdownAsync: an integration disposing its registrations there must not hand
@@ -136,6 +137,7 @@ internal sealed class IntegrationLifecycleHostedService(
 			colors?.ReleaseLifecycleWatches();
 			batteries?.ReleaseLifecycleHandlers();
 			musicPlayers?.ReleaseLifecycleHandlers();
+			widgets?.ReleaseLifecycleHandlers();
 			await ReleaseVideoStreamsAsync(videoStreams => videoStreams.ReleaseAllAsync(true));
 
 			if (_initialized.Count > 0)

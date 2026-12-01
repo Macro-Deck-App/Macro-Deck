@@ -57,7 +57,7 @@ public class WidgetDataWriterTests
 			new WidgetDataSchemaProvider(registry),
 			new WidgetDataWriteLock(),
 			_services.GetRequiredService<IServiceScopeFactory>());
-		_reader = new WidgetDataReader(_folders);
+		_reader = new WidgetDataReader(_folders, _cache);
 
 		var profileId = Guid.NewGuid();
 		_folderId = Guid.NewGuid();

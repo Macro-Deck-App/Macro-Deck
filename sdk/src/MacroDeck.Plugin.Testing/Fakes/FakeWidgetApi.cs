@@ -59,6 +59,18 @@ public sealed class FakeWidgetApi : IWidgetApi
 		}
 	}
 
+	/// <inheritdoc />
+	public event EventHandler? WidgetsChanged;
+
+	/// <summary>
+	/// Raises <see cref="WidgetsChanged" /> on the calling thread, the way the host does after a widget moved
+	/// or its folder grid changed. Seed the new placement with <see cref="SeedData" /> first.
+	/// </summary>
+	public void RaiseWidgetsChanged()
+	{
+		WidgetsChanged?.Invoke(this, EventArgs.Empty);
+	}
+
 	/// <summary>Answers the data seeded with <see cref="SeedData" />, or <c>null</c>.</summary>
 	public Task<WidgetDataSnapshot?> GetWidgetDataAsync(string widgetId, CancellationToken cancellationToken = default)
 	{

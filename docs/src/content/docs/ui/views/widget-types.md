@@ -132,6 +132,63 @@ It answers `null` for a widget that does not exist, for another provider's or a 
 Macro Deck that predates it, so treat `null` as "not known" and do the safe thing. The data is the saved
 configuration as stored, never a draft and without resolved colour references.
 
+### Where the widget is placed
+
+A provider that lays its widgets out as a set, for example a board game spread over several keys, reads
+where each one sits from `Placement` on the same answer, and listens to `WidgetsChanged` to learn when to
+read it again:
+
+```csharp
+var latest = 0;
+context.Widgets.WidgetsChanged += async (_, _) =>
+{
+    var read = Interlocked.Increment(ref latest);
+    try
+    {
+        var placement = (await context.Widgets.GetWidgetDataAsync(widgetId))?.Placement;
+        if (placement is not null && read == Volatile.Read(ref latest))
+        {
+            board.Place(widgetId, placement.Column, placement.Row, placement.FolderColumns, placement.FolderRows);
+        }
+    }
+    catch (Exception exception)
+    {
+        logger.Warning(exception, "Could not read where {WidgetId} is placed", widgetId);
+    }
+};
+```
+
+Handlers are raised one at a time, but an `async` handler gives that up at its first `await`, so two quick
+changes can overlap. The sample applies only the newest read and catches a failed one: an exception that
+leaves an `async` handler ends the plugin.
+
+| Member | Meaning |
+| --- | --- |
+| `ProfileId`, `FolderId` | The profile and the folder the widget is defined in. |
+| `Column`, `Row` | The widget's top-left cell, counted from `0` at the top-left corner of the folder grid. |
+| `ColumnSpan`, `RowSpan` | How many cells the widget covers, at least `1` each. |
+| `FolderColumns`, `FolderRows` | The folder's grid size as the deck lays it out: the folder's own size, else the nearest parent folder's, else the profile default. A widget left behind when the grid shrank can reach past it. |
+| `IsPinned` | Whether the widget is pinned. |
+
+- A pinned widget reports the folder it is defined in, even where it is also shown in the folders below it
+  or across its profile. Which folders and clients show it is not reported.
+- `WidgetsChanged` is raised after a widget was added, removed, changed, moved or resized, and after a
+  folder or profile changed in a way that can move a widget or change a folder grid. It carries no details,
+  and one user action can raise it more than once, so read the placement again instead of counting events.
+  Your own `SetWidgetDataAsync` raises it too; it is a notice only and never rebuilds a session.
+- Moving a widget to another folder removes it and adds a copy under a new widget id; the old id then
+  answers `null`.
+- A widget in a [virtual profile](/features/virtual-profiles/) answers `null`, data and placement alike.
+- Placement is not part of the surface a widget view is drawn from, see
+  [Deck widget views](/ui/views/widget/#what-the-surface-carries), and it does not say which clients show the
+  widget.
+- On a Macro Deck that predates it, `Placement` is `null`, and a plugin still sees `WidgetsChanged` for
+  widget changes, but not for a changed folder grid.
+
+In a plugin, `WidgetsChanged` handlers run off the connection's receive loop. A handler
+subscribed in `InitializeAsync` through the context is dropped when the integration is initialized again,
+so subscribe there every time.
+
 ## Writing a stored widget
 
 ```csharp
@@ -397,7 +454,9 @@ Registering and withdrawing a type travels the other way as the `widget-types` h
 
 The widgets themselves are drawn, previewed and configured over the `ui` capability, like every other
 Macro Deck UI surface. `GetWidgetDataAsync` and `SetWidgetDataAsync` cross as the `widgets` host API's
-`get-data` and `set-data` operations; the host takes the owner from the connection, never from the request.
+`get-data` and `set-data` operations, and the `get-data` answer carries the optional `placement`; the host
+takes the owner from the connection, never from the request. `WidgetsChanged` is raised for each `widgets`
+`host.state` push.
 
 ## See also
 

@@ -1207,7 +1207,23 @@ internal static class HostInvokeDispatcher
 				? HostInvokeOutcome.Ok((JsonElement?)null)
 				: HostInvokeOutcome.Ok(new WidgetDataDto
 				{
-					WidgetId = data.WidgetId, WidgetTypeId = data.WidgetTypeId, Data = data.Data
+					WidgetId = data.WidgetId,
+					WidgetTypeId = data.WidgetTypeId,
+					Data = data.Data,
+					Placement = data.Placement is { } placement
+						? new WidgetGridPlacementDto
+						{
+							ProfileId = placement.ProfileId,
+							FolderId = placement.FolderId,
+							Column = placement.Column,
+							Row = placement.Row,
+							ColumnSpan = placement.ColumnSpan,
+							RowSpan = placement.RowSpan,
+							FolderColumns = placement.FolderColumns,
+							FolderRows = placement.FolderRows,
+							IsPinned = placement.IsPinned
+						}
+						: null
 				});
 		}
 

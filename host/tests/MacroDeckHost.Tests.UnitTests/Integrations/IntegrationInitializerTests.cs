@@ -7,6 +7,7 @@ using MacroDeckHost.Application.Messaging;
 using MacroDeckHost.Application.Services;
 using MacroDeckHost.Application.Triggers;
 using MacroDeckHost.Application.Variables;
+using MacroDeckHost.Application.Widgets;
 using MacroDeckHost.Infrastructure.BackgroundServices;
 using MacroDeckHost.Infrastructure.Integrations;
 using MacroDeckHost.Infrastructure.Notifications;
@@ -17,6 +18,7 @@ using MacroDeckHost.Tests.UnitTests.VideoStreams;
 using MacroDeck.Sdk.VideoStreams;
 using MacroDeck.Sdk;
 using MacroDeck.Sdk.Actions;
+using MacroDeck.Sdk.Widgets;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Serilog;
@@ -298,6 +300,34 @@ internal sealed class IntegrationInitializerTests
 	}
 
 	[Test]
+	public async Task A_widget_change_reaches_a_reinitialized_integration_once_and_a_released_one_not_at_all()
+	{
+		using var serviceProvider = BuildScopeServices();
+		var changes = new WidgetListChanges(Serilog.Core.Logger.None);
+		var initializer = CreateInitializer(serviceProvider,
+			TimeProvider.System,
+			widgetApi: new WidgetApi(null!, changes));
+		var integration = new WidgetWatchingIntegration();
+
+		await initializer.InitializeAsync(integration, "Board");
+		await initializer.InitializeAsync(integration, "Board");
+		changes.Raise();
+		await integration.FirstChange.Task.WaitAsync(TimeSpan.FromSeconds(5));
+		await Task.Delay(TimeSpan.FromMilliseconds(200));
+		var afterReinitialize = integration.ChangeCount;
+
+		await initializer.ReleaseMessagingAsync(integration.Id);
+		changes.Raise();
+		await Task.Delay(TimeSpan.FromMilliseconds(200));
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(afterReinitialize, Is.EqualTo(1));
+			Assert.That(integration.ChangeCount, Is.EqualTo(1));
+		});
+	}
+
+	[Test]
 	public async Task An_initialized_built_in_video_integration_serves_the_providers_it_registered()
 	{
 		using var serviceProvider = BuildScopeServices();
@@ -399,12 +429,13 @@ internal sealed class IntegrationInitializerTests
 		VideoStreamProviderHost? videoStreams = null,
 		IntegrationStorageProvider? storage = null,
 		ILocaleApi? locale = null,
-		IHostHttp? http = null)
+		IHostHttp? http = null,
+		IWidgetApi? widgetApi = null)
 	{
 		return new IntegrationInitializer(serviceProvider.GetRequiredService<IServiceScopeFactory>(),
 			new FakeDeckNavigator(),
 			new FakeScriptApi(),
-			new FakeWidgetApi(),
+			widgetApi ?? new FakeWidgetApi(),
 			new FakeWidgetIconInvalidator(),
 			new FakeUserVariableApi(),
 			new RecordingEventBus(),
@@ -466,6 +497,37 @@ internal sealed class IntegrationInitializerTests
 		{
 			Interlocked.Increment(ref _raised);
 			FirstRaise.TrySetResult();
+		}
+	}
+
+	private sealed class WidgetWatchingIntegration : IIntegration
+	{
+		private int _changes;
+
+		public string Id => "com.board";
+		public LocalizedText Name => Id;
+		public string Version => "1.0.0";
+		public IReadOnlyList<IActionDefinition> Actions => [];
+		public bool IsInitialized { get; private set; }
+		public int ChangeCount => Volatile.Read(ref _changes);
+		public TaskCompletionSource FirstChange { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
+
+		public Task InitializeAsync(IIntegrationContext context)
+		{
+			context.Widgets.WidgetsChanged += OnWidgetsChanged;
+			IsInitialized = true;
+			return Task.CompletedTask;
+		}
+
+		public Task ShutdownAsync()
+		{
+			return Task.CompletedTask;
+		}
+
+		private void OnWidgetsChanged(object? sender, EventArgs e)
+		{
+			Interlocked.Increment(ref _changes);
+			FirstChange.TrySetResult();
 		}
 	}
 

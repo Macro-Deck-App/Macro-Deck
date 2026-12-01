@@ -186,22 +186,22 @@ public sealed class HostStatePusher(
 
 	public ValueTask Handle(FolderCreatedNotification notification, CancellationToken cancellationToken)
 	{
-		return BroadcastDeckAsync(cancellationToken);
+		return BroadcastDeckAndWidgetsAsync(cancellationToken);
 	}
 
 	public ValueTask Handle(FolderUpdatedNotification notification, CancellationToken cancellationToken)
 	{
-		return BroadcastDeckAsync(cancellationToken);
+		return BroadcastDeckAndWidgetsAsync(cancellationToken);
 	}
 
 	public ValueTask Handle(FolderDeletedNotification notification, CancellationToken cancellationToken)
 	{
-		return BroadcastDeckAsync(cancellationToken);
+		return BroadcastDeckAndWidgetsAsync(cancellationToken);
 	}
 
 	public ValueTask Handle(FoldersReorderedNotification notification, CancellationToken cancellationToken)
 	{
-		return BroadcastDeckAsync(cancellationToken);
+		return BroadcastDeckAndWidgetsAsync(cancellationToken);
 	}
 
 	public ValueTask Handle(ProfileCreatedNotification notification, CancellationToken cancellationToken)
@@ -211,12 +211,12 @@ public sealed class HostStatePusher(
 
 	public ValueTask Handle(ProfileUpdatedNotification notification, CancellationToken cancellationToken)
 	{
-		return BroadcastDeckAsync(cancellationToken);
+		return BroadcastDeckAndWidgetsAsync(cancellationToken);
 	}
 
 	public ValueTask Handle(ProfileDeletedNotification notification, CancellationToken cancellationToken)
 	{
-		return BroadcastDeckAsync(cancellationToken);
+		return BroadcastDeckAndWidgetsAsync(cancellationToken);
 	}
 
 	public ValueTask Handle(VirtualProfilesAnnouncedNotification notification, CancellationToken cancellationToken)
@@ -280,6 +280,12 @@ public sealed class HostStatePusher(
 	{
 		_ = PushWidgetsAfterCatalogChangeAsync();
 		return ValueTask.CompletedTask;
+	}
+
+	private async ValueTask BroadcastDeckAndWidgetsAsync(CancellationToken cancellationToken)
+	{
+		await BroadcastDeckAsync(cancellationToken);
+		await BroadcastWidgetsAsync(cancellationToken);
 	}
 
 	private async ValueTask BroadcastDeckAsync(CancellationToken cancellationToken)
