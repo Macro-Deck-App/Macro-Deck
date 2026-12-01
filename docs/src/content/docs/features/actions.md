@@ -423,6 +423,26 @@ old behaviour.
 `PluginTestHarness.Actions` drives each operation the way the host does - see
 [Testing](/features/testing/).
 
+### Changing the action list at runtime
+
+A plugin declares its actions when it connects, one per action. If `Actions` changes after that, for
+example once the user configured something, tell the host to read the list again:
+
+```csharp
+using MacroDeck.Plugin.Hosting.Integrations.HostApis; // IPluginCatalogNotifier, injected
+using MacroDeck.Plugin.Protocol.Handshake;             // CapabilityKinds
+
+catalogNotifier.CatalogChanged(CapabilityKinds.Actions);
+```
+
+This also works for a plugin that had no actions when it connected: the host accepts its actions once
+the announcement brings at least one. That acceptance lasts for the session. On a new session the
+host lists only the actions the plugin declares when it connects, so an action added later is missing
+until the plugin announces it again. Announce whenever the list changes after connecting, and once in
+`InitializeAsync` to cover a change made while connecting. Older Macro Deck versions list and run an
+announced action too, but do not show the plugin as providing actions and keep listing the action after
+a reconnect, even when the plugin no longer has it.
+
 ## See also
 
 - [Button states](/features/button-states/) and [Button icons](/features/button-icons/)
