@@ -70,6 +70,24 @@ public class WidgetDataAndVariableHistoryWireTests
 	}
 
 	[Test]
+	public void A_widget_data_write_keeps_its_shape()
+	{
+		using var data = JsonDocument.Parse("""{"count":2}""");
+
+		var request = JsonSerializer.Serialize(new WidgetsSetDataArguments { WidgetId = "w1", Data = data.RootElement },
+			PluginProtocolJson.Options);
+		var parsed = JsonSerializer.Deserialize<WidgetsSetDataArguments>("""{"widgetId":"w1","data":{"count":2}}""",
+			PluginProtocolJson.Options);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(request, Is.EqualTo("""{"widgetId":"w1","data":{"count":2}}"""));
+			Assert.That(parsed?.WidgetId, Is.EqualTo("w1"));
+			Assert.That(parsed?.Data.GetProperty("count").GetInt32(), Is.EqualTo(2));
+		});
+	}
+
+	[Test]
 	public void An_answer_from_a_host_without_placement_reads_with_none()
 	{
 		const string olderHost = """{"widgetId":"w1","widgetTypeId":"com.example::board","data":{}}""";

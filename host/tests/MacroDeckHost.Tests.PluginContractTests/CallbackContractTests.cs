@@ -134,6 +134,7 @@ internal sealed class CallbackContractTests
 			variableRefresh: _refreshSignal,
 			weatherTrigger: _weatherTrigger,
 			widgetData: _widgetData,
+			widgetDataWriter: _widgetData,
 			variableHistory: new PluginVariableHistoryWindows(
 				new OwnedVariableHistory(_history, new VariableRegistry()),
 				sessions),
@@ -345,6 +346,52 @@ internal sealed class CallbackContractTests
 		var own = await _context.Widgets.GetWidgetDataAsync(widgetId);
 
 		Assert.That(own?.Placement, Is.EqualTo(placement));
+	}
+
+	[Test]
+	public async Task A_plugin_writes_the_data_of_its_own_widget_over_the_wire_and_reads_it_back()
+	{
+		var widgetId = Guid.NewGuid().ToString();
+		_widgetData.Store(PluginId, widgetId, PluginId + "::counter", """{"count":1}""");
+
+		var written = await _context.Widgets.SetWidgetDataAsync(widgetId, Json("""{"count":2}"""));
+		var read = await _context.Widgets.GetWidgetDataAsync(widgetId);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(written.Success, Is.True);
+			Assert.That(read?.Data.GetProperty("count").GetInt32(), Is.EqualTo(2));
+			Assert.That(_widgetData.Owners, Is.All.EqualTo(PluginId), "the owner is the connection, never the payload");
+		});
+	}
+
+	[Test]
+	public async Task A_plugin_is_refused_another_owners_widget_and_data_the_type_does_not_accept_over_the_wire()
+	{
+		var own = Guid.NewGuid().ToString();
+		var builtIn = Guid.NewGuid().ToString();
+		_widgetData.Store(PluginId, own, PluginId + "::counter", """{"count":1}""");
+		_widgetData.Store("macrodeck", builtIn, "ActionButton", """{"label":"Mute"}""");
+
+		var foreign = await _context.Widgets.SetWidgetDataAsync(builtIn, Json("""{"label":"x"}"""));
+		var invalid = await _context.Widgets.SetWidgetDataAsync(own, Json("""{"count":"many"}"""));
+		var unknown = await _context.Widgets.SetWidgetDataAsync(Guid.NewGuid().ToString(), Json("{}"));
+		var stored = await _context.Widgets.GetWidgetDataAsync(own);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(foreign.Error, Is.EqualTo(WidgetDataWriteError.NotOwned));
+			Assert.That(invalid.Error, Is.EqualTo(WidgetDataWriteError.InvalidData));
+			Assert.That(invalid.Message, Does.Contain("/count"));
+			Assert.That(unknown.Error, Is.EqualTo(WidgetDataWriteError.NotFound));
+			Assert.That(stored?.Data.GetProperty("count").GetInt32(), Is.EqualTo(1));
+		});
+	}
+
+	private static JsonElement Json(string text)
+	{
+		using var document = JsonDocument.Parse(text);
+		return document.RootElement.Clone();
 	}
 
 	[Test]
@@ -1093,11 +1140,44 @@ internal sealed class RecordingUiSessionSink : IUiSessionSink
 	}
 }
 
-internal sealed class RecordingWidgetDataReader : IWidgetDataReader
+internal sealed class RecordingWidgetDataReader : IWidgetDataReader, IWidgetDataWriter
 {
 	private readonly Dictionary<(string Owner, string WidgetId), WidgetDataSnapshot> _stored = [];
 
 	public List<string> Owners { get; } = [];
+
+	public Task<WidgetDataWriteResult> WriteAsync(
+		string ownerId,
+		string widgetId,
+		JsonElement data,
+		CancellationToken cancellationToken = default)
+	{
+		lock (Owners)
+		{
+			Owners.Add(ownerId);
+		}
+
+		var stored = _stored.FirstOrDefault(entry => entry.Key.WidgetId == widgetId);
+		if (stored.Value is null)
+		{
+			return Task.FromResult(WidgetDataWriteResult.Failed(WidgetDataWriteError.NotFound));
+		}
+
+		if (stored.Key.Owner != ownerId)
+		{
+			return Task.FromResult(WidgetDataWriteResult.Failed(WidgetDataWriteError.NotOwned, "not yours"));
+		}
+
+		if (data.ValueKind != JsonValueKind.Object
+			|| data.TryGetProperty("count", out var count)
+			&& count.ValueKind != JsonValueKind.Number)
+		{
+			return Task.FromResult(WidgetDataWriteResult.Failed(WidgetDataWriteError.InvalidData, "/count: number"));
+		}
+
+		_stored[stored.Key] = stored.Value with { Data = data.Clone() };
+		return Task.FromResult(WidgetDataWriteResult.Succeeded());
+	}
 
 	public void Store(
 		string ownerId,

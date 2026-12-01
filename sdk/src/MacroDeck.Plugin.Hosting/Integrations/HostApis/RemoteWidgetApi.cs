@@ -122,6 +122,43 @@ internal sealed class RemoteWidgetApi : IWidgetApi, IDisposable
 			: null;
 	}
 
+	public async Task<WidgetDataWriteResult> SetWidgetDataAsync(
+		string widgetId,
+		JsonElement data,
+		CancellationToken cancellationToken = default)
+	{
+		ArgumentException.ThrowIfNullOrEmpty(widgetId);
+
+		try
+		{
+			await _invoker.InvokeAsync(Protocol.Callbacks.HostApis.Widgets,
+					HostOperations.Widgets.SetData,
+					new WidgetsSetDataArguments { WidgetId = widgetId, Data = data },
+					cancellationToken)
+				.ConfigureAwait(false);
+		}
+		catch (HostInvocationException exception) when (WriteErrorOf(exception.Code) is { } error)
+		{
+			return WidgetDataWriteResult.Failed(error, exception.Message);
+		}
+
+		return WidgetDataWriteResult.Succeeded();
+	}
+
+	private static WidgetDataWriteError? WriteErrorOf(string code)
+	{
+		return code switch
+		{
+			ProtocolErrorCodes.CapabilityUnsupported => WidgetDataWriteError.Unsupported,
+			ProtocolErrorCodes.WidgetNotFound => WidgetDataWriteError.NotFound,
+			ProtocolErrorCodes.WidgetNotOwned => WidgetDataWriteError.NotOwned,
+			ProtocolErrorCodes.WidgetDataInvalid => WidgetDataWriteError.InvalidData,
+			ProtocolErrorCodes.PayloadTooLarge => WidgetDataWriteError.TooLarge,
+			ProtocolErrorCodes.RateLimited => WidgetDataWriteError.RateLimited,
+			_ => null
+		};
+	}
+
 	private static WidgetGridPlacement? ToPlacement(WidgetGridPlacementDto? dto)
 	{
 		return dto is null
@@ -330,6 +367,14 @@ internal sealed class RemoteWidgetApi : IWidgetApi, IDisposable
 			CancellationToken cancellationToken = default)
 		{
 			return api.GetWidgetDataAsync(widgetId, cancellationToken);
+		}
+
+		public Task<WidgetDataWriteResult> SetWidgetDataAsync(
+			string widgetId,
+			JsonElement data,
+			CancellationToken cancellationToken = default)
+		{
+			return api.SetWidgetDataAsync(widgetId, data, cancellationToken);
 		}
 	}
 }

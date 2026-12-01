@@ -1227,12 +1227,36 @@ internal static class HostInvokeDispatcher
 				});
 		}
 
+		if (payload.Operation == HostOperations.Widgets.SetData)
+		{
+			var arguments = Require<WidgetsSetDataArguments>(payload);
+			var result = await context.Widgets.SetWidgetDataAsync(arguments.WidgetId, arguments.Data, cancellationToken)
+				.ConfigureAwait(false);
+			return result.Success
+				? HostInvokeOutcome.Ok((JsonElement?)null)
+				: HostInvokeOutcome.Failed(WireCodeOf(result.Error),
+					result.Message ?? "The widget data was not stored.");
+		}
+
 		var request = negotiatedVersion >= 2
 			? FromWire(Require<WidgetsApplyArgumentsV2>(payload))
 			: FromWire(Require<WidgetsApplyArgumentsV1>(payload));
 
 		var applied = await context.Widgets.ApplyAsync(request, cancellationToken).ConfigureAwait(false);
 		return HostInvokeOutcome.Ok(applied);
+	}
+
+	private static string WireCodeOf(WidgetDataWriteError? error)
+	{
+		return error switch
+		{
+			WidgetDataWriteError.NotFound => ProtocolErrorCodes.WidgetNotFound,
+			WidgetDataWriteError.NotOwned => ProtocolErrorCodes.WidgetNotOwned,
+			WidgetDataWriteError.InvalidData => ProtocolErrorCodes.WidgetDataInvalid,
+			WidgetDataWriteError.TooLarge => ProtocolErrorCodes.PayloadTooLarge,
+			WidgetDataWriteError.RateLimited => ProtocolErrorCodes.RateLimited,
+			_ => ProtocolErrorCodes.CapabilityUnsupported
+		};
 	}
 
 	private static WidgetAppearanceRequest FromWire(WidgetsApplyArgumentsV1 v1)

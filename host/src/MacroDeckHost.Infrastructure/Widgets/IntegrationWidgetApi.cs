@@ -1,3 +1,4 @@
+using System.Text.Json;
 using MacroDeckHost.Application.Rendering;
 using MacroDeckHost.Application.Widgets;
 using MacroDeck.Sdk.Widgets;
@@ -17,6 +18,7 @@ public sealed class IntegrationWidgetApi : IWidgetApi, IWidgetAppearanceOutcomeA
 	private readonly IWidgetApi _inner;
 	private readonly IWidgetIconInvalidator _iconInvalidator;
 	private readonly IWidgetDataReader? _data;
+	private readonly IWidgetDataWriter? _writer;
 	private readonly Lock _gate = new();
 	private EventHandler? _changed;
 	private bool _disposed;
@@ -25,8 +27,10 @@ public sealed class IntegrationWidgetApi : IWidgetApi, IWidgetAppearanceOutcomeA
 		string integrationId,
 		IWidgetApi inner,
 		IWidgetIconInvalidator iconInvalidator,
-		IWidgetDataReader? data = null)
+		IWidgetDataReader? data = null,
+		IWidgetDataWriter? writer = null)
 	{
+		_writer = writer;
 		_integrationId = integrationId;
 		_inner = inner;
 		_iconInvalidator = iconInvalidator;
@@ -99,6 +103,15 @@ public sealed class IntegrationWidgetApi : IWidgetApi, IWidgetAppearanceOutcomeA
 	{
 		cancellationToken.ThrowIfCancellationRequested();
 		return Task.FromResult(_data?.Read(_integrationId, widgetId));
+	}
+
+	public Task<WidgetDataWriteResult> SetWidgetDataAsync(
+		string widgetId,
+		JsonElement data,
+		CancellationToken cancellationToken = default)
+	{
+		return _writer?.WriteAsync(_integrationId, widgetId, data, cancellationToken)
+			?? Task.FromResult(WidgetDataWriteResult.Failed(WidgetDataWriteError.Unsupported));
 	}
 
 	public IReadOnlyList<WidgetTargetInfo> GetWidgets()

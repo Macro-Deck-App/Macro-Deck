@@ -156,6 +156,59 @@ public class RemoteWidgetDataAndHistoryTests
 	}
 
 	[Test]
+	public async Task A_widget_data_write_sends_the_widget_and_its_data_to_the_host()
+	{
+		var host = new ScriptedHost();
+
+		var result = await Widgets(host).SetWidgetDataAsync("w1", JsonSerializer.SerializeToElement(new { count = 2 }));
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(result.Success, Is.True);
+			Assert.That(host.Calls.Single(), Is.EqualTo((HostApis.Widgets, HostOperations.Widgets.SetData)));
+			Assert.That(host.Arguments.Single(), Is.EqualTo("""{"widgetId":"w1","data":{"count":2}}"""));
+		});
+	}
+
+	[TestCase(ProtocolErrorCodes.CapabilityUnsupported, WidgetDataWriteError.Unsupported)]
+	[TestCase(ProtocolErrorCodes.WidgetNotFound, WidgetDataWriteError.NotFound)]
+	[TestCase(ProtocolErrorCodes.WidgetNotOwned, WidgetDataWriteError.NotOwned)]
+	[TestCase(ProtocolErrorCodes.WidgetDataInvalid, WidgetDataWriteError.InvalidData)]
+	[TestCase(ProtocolErrorCodes.PayloadTooLarge, WidgetDataWriteError.TooLarge)]
+	[TestCase(ProtocolErrorCodes.RateLimited, WidgetDataWriteError.RateLimited)]
+	public async Task A_refused_widget_data_write_reports_why(string code, WidgetDataWriteError expected)
+	{
+		var host = new ScriptedHost { Failure = HostInvocationException.CreateNonRetryable(code, "/count: too small") };
+
+		var result = await Widgets(host)
+			.SetWidgetDataAsync("w1", JsonSerializer.SerializeToElement(new { count = -1 }));
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(result.Success, Is.False);
+			Assert.That(result.Error, Is.EqualTo(expected));
+			Assert.That(result.Message, Is.EqualTo("/count: too small"));
+		});
+	}
+
+	[Test]
+	public void A_widget_data_write_that_fails_for_another_reason_throws_as_every_host_call_does()
+	{
+		var host = new ScriptedHost
+		{
+			Failure = HostInvocationException.CreateNonRetryable(ProtocolErrorCodes.InternalError, "disk")
+		};
+
+		Assert.ThrowsAsync<HostInvocationException>(()
+			=> Widgets(host).SetWidgetDataAsync("w1", JsonSerializer.SerializeToElement(new { count = 1 })));
+	}
+
+	private static RemoteWidgetApi Widgets(ScriptedHost host)
+	{
+		return new RemoteWidgetApi(host, new PluginConnectionState(), new HostStateCache(new PluginConnectionState()));
+	}
+
+	[Test]
 	public async Task A_history_window_reads_the_hosts_samples_and_closes_its_window_when_disposed()
 	{
 		var host = new ScriptedHost
@@ -239,6 +292,18 @@ public class RemoteWidgetDataAndHistoryTests
 	{
 		private readonly Lock _gate = new();
 		private readonly List<(string Api, string Operation)> _calls = [];
+		private readonly List<string> _arguments = [];
+
+		public IReadOnlyList<string> Arguments
+		{
+			get
+			{
+				lock (_gate)
+				{
+					return [.. _arguments];
+				}
+			}
+		}
 
 		public Func<string, string, JsonElement?> Answer { get; init; } = (_, _) => null;
 
@@ -264,6 +329,7 @@ public class RemoteWidgetDataAndHistoryTests
 			lock (_gate)
 			{
 				_calls.Add((api, operation));
+				_arguments.Add(JsonSerializer.Serialize(arguments, PluginProtocolJson.Options));
 			}
 
 			return Failure is { } failure

@@ -336,6 +336,14 @@ What did **not** need a major:
   `get-data`; an older host answers no data. `IVariableApi` gained `OpenHistoryAsync`, whose default throws a
   `VariableHistoryException` with `Unsupported`, and the `variables` host API gained `history.open`,
   `history.read` and `history.close`; against an older host the SDK reports the history as unsupported.
+- `IWidgetApi` gained `SetWidgetDataAsync`, defaulting to `WidgetDataWriteError.Unsupported`, with the new
+  `WidgetDataWriteResult` and `WidgetDataWriteError` types, and the `widgets` host API gained `set-data` with
+  the error codes `WIDGET_NOT_FOUND`, `WIDGET_NOT_OWNED` and `WIDGET_DATA_INVALID` and the limits
+  `maxWidgetDataBytes`, `maxWidgetDataWritesPerSecond` and `maxWidgetDataWriteBurst`. An implementation
+  written against an earlier SDK keeps compiling and answers `Unsupported`; against an older host the SDK
+  answers `Unsupported` too. A plugin that never writes sees one change: a widget data change made by the
+  type's own provider no longer rebuilds that provider's open widget sessions, and only the provider can
+  make one.
 - `UiWidgetSurfaceAttributes` gained `culture`, with the reader `UiWidgetSurface.Culture`. A provider that
   ignores it, or reads a surface from an older host without it, draws its own text in its default language.
 - While the host is locked, a client's events to a plugin's `widget` or `dialog` session are refused with

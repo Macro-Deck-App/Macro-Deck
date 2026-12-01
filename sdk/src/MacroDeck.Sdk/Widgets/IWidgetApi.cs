@@ -1,3 +1,4 @@
+using System.Text.Json;
 using MacroDeck.Sdk.Deprecation;
 
 namespace MacroDeck.Sdk.Widgets;
@@ -77,6 +78,41 @@ public interface IWidgetApi
 	Task<WidgetDataSnapshot?> GetWidgetDataAsync(string widgetId, CancellationToken cancellationToken = default)
 	{
 		return Task.FromResult<WidgetDataSnapshot?>(null);
+	}
+
+	/// <summary>
+	/// Replaces the stored data of a widget whose type the calling integration registered, as a whole, for
+	/// state that belongs to one placed widget. The data is stored with the profile, so it travels with a
+	/// profile export, a widget copy and a backup, and every client sees the change. The host checks
+	/// ownership, validates against the type's data schema when it declares one, and stores nothing when it
+	/// refuses.
+	///
+	/// <para>
+	/// Build the data from <see cref="GetWidgetDataAsync" /> and change only the keys you own: the stored
+	/// object also carries keys Macro Deck writes, such as appearance. Never write back the data a widget
+	/// surface was opened with, which is a snapshot with colour references resolved.
+	/// </para>
+	///
+	/// <para>
+	/// A widget session of the calling integration stays open across its own write and is not handed the new
+	/// data, since the caller already knows it. A change from anyone else, such as the user saving the
+	/// widget's configuration, still rebuilds the session.
+	/// </para>
+	///
+	/// <para>
+	/// Defaults to <see cref="WidgetDataWriteError.Unsupported" /> so an implementation written against an
+	/// earlier SDK keeps compiling and running. A Macro Deck that predates the operation answers the same.
+	/// </para>
+	/// </summary>
+	/// <param name="widgetId">The widget instance.</param>
+	/// <param name="data">The new data, a JSON object.</param>
+	/// <param name="cancellationToken">Cancels the call.</param>
+	Task<WidgetDataWriteResult> SetWidgetDataAsync(
+		string widgetId,
+		JsonElement data,
+		CancellationToken cancellationToken = default)
+	{
+		return Task.FromResult(WidgetDataWriteResult.Failed(WidgetDataWriteError.Unsupported));
 	}
 
 	/// <summary>

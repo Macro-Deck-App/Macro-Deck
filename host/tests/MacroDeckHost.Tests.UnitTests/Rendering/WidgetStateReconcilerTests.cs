@@ -13,6 +13,7 @@ using MacroDeckHost.Domain.Widgets;
 using MacroDeckHost.Infrastructure.BackgroundServices;
 using MacroDeckHost.Tests.UnitTests.TestSupport;
 using MacroDeck.Sdk.Identity;
+using MacroDeckHost.Application.Events;
 using Microsoft.Extensions.DependencyInjection;
 using Serilog;
 using Serilog.Events;
@@ -713,6 +714,14 @@ public class WidgetStateReconcilerTests
 
 	private sealed class NotSupportedWidgetService : IWidgetService
 	{
+		public Task<Result<WidgetEntity, WidgetError>> UpdateData(
+			Guid widgetId,
+			string data,
+			WidgetUpdateSource source)
+		{
+			throw new NotSupportedException();
+		}
+
 		public Task<Result<WidgetEntity, WidgetError>> Update(WidgetEntity widget)
 		{
 			throw new NotSupportedException();

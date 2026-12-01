@@ -54,7 +54,7 @@ public class HostApiStabilityTests
 			[HostApis.Config] = ["entries", "get-string", "get-secret", "set-string", "set-secret"],
 			[HostApis.Deck] = ["change-folder", "change-profile", "parent", "back"],
 			[HostApis.Scripts] = ["run"],
-			[HostApis.Widgets] = ["apply", "invalidate-icon", "get-data"],
+			[HostApis.Widgets] = ["apply", "invalidate-icon", "get-data", "set-data"],
 			[HostApis.Notifications] = ["notify", "dismiss", "show", "update", "close"],
 			[HostApis.ActionInteractions] = ["request-item-picker", "request-device-picker", "show-modal"],
 			[HostApis.Ui] =

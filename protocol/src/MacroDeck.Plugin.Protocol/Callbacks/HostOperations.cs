@@ -113,7 +113,13 @@ public static class HostOperations
 		/// <c>CAPABILITY_UNSUPPORTED</c>; the SDK reports that as no data.</summary>
 		public const string GetData = "get-data";
 
-		public static readonly IReadOnlyList<string> All = [Apply, InvalidateIcon, GetData];
+		/// <summary>Replaces the stored data of a widget whose type the calling plugin registered. Refused with
+		/// <c>WIDGET_NOT_FOUND</c>, <c>WIDGET_NOT_OWNED</c>, <c>WIDGET_DATA_INVALID</c>,
+		/// <c>PAYLOAD_TOO_LARGE</c> or <c>RATE_LIMITED</c>, and nothing is stored then. A host that predates the
+		/// operation answers <c>CAPABILITY_UNSUPPORTED</c>; the SDK reports that as unsupported.</summary>
+		public const string SetData = "set-data";
+
+		public static readonly IReadOnlyList<string> All = [Apply, InvalidateIcon, GetData, SetData];
 	}
 
 	public static class Notifications

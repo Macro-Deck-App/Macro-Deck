@@ -1,5 +1,7 @@
 using System.Text.Json;
+using MacroDeck.Plugin.Hosting;
 using MacroDeck.Plugin.Testing.Fakes;
+using MacroDeck.Plugin.Testing.Tests.UnitTests.Support;
 using MacroDeck.Sdk.Widgets;
 
 namespace MacroDeck.Plugin.Testing.Tests.UnitTests;
@@ -54,6 +56,57 @@ public class A36WidgetDataAndHistoryFakeTests
 		{
 			Assert.That(changes, Is.EqualTo(1));
 			Assert.That(read?.Placement, Is.EqualTo(placement));
+		});
+	}
+
+	[Test]
+	public async Task A_write_replaces_a_seeded_widgets_data_and_an_unseeded_widget_is_not_found()
+	{
+		var api = new FakeWidgetApi();
+		using var seeded = JsonDocument.Parse("""{"count":1}""");
+		using var written = JsonDocument.Parse("""{"count":2}""");
+		api.SeedData(new WidgetDataSnapshot("widget-1", "com.example::counter", seeded.RootElement.Clone()));
+
+		var own = await api.SetWidgetDataAsync("widget-1", written.RootElement);
+		var unknown = await api.SetWidgetDataAsync("widget-2", written.RootElement);
+		var read = await api.GetWidgetDataAsync("widget-1");
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(own.Success, Is.True);
+			Assert.That(unknown.Error, Is.EqualTo(WidgetDataWriteError.NotFound));
+			Assert.That(read?.WidgetTypeId, Is.EqualTo("com.example::counter"));
+			Assert.That(read?.Data.GetProperty("count").GetInt32(), Is.EqualTo(2));
+		});
+	}
+
+	[Test]
+	public async Task A_refused_write_over_the_wire_reaches_the_plugin_as_the_same_refusal()
+	{
+		var integration = new TestIntegration("test.a36");
+		await using var host = await MacroDeckTestHost.StartAsync();
+		await using var plugin = await host.HostAsync(MacroDeckPlugin.CreatePlugin()
+			.RegisterIntegration(_ => integration));
+		await host.WaitForSessionAsync();
+		var deadline = DateTime.UtcNow.AddSeconds(10);
+		while (integration.Context is null && DateTime.UtcNow < deadline)
+		{
+			await Task.Delay(10);
+		}
+
+		Assert.That(integration.Context, Is.Not.Null, "the integration was never initialized");
+
+		using var array = JsonDocument.Parse("[1]");
+		using var data = JsonDocument.Parse("""{"count":1}""");
+
+		var widgets = integration.Context!.Widgets;
+		var unknown = await widgets.SetWidgetDataAsync("widget-1", data.RootElement);
+		var invalid = await widgets.SetWidgetDataAsync("widget-1", array.RootElement);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(unknown.Error, Is.EqualTo(WidgetDataWriteError.NotFound));
+			Assert.That(invalid.Error, Is.EqualTo(WidgetDataWriteError.InvalidData));
 		});
 	}
 

@@ -158,6 +158,16 @@ public sealed record WidgetsGetDataArguments
 	public required string WidgetId { get; init; }
 }
 
+/// <summary>Arguments for <c>set-data</c> on <see cref="HostApis.Widgets" />. <see cref="Data" /> replaces the
+/// widget's stored data as a whole; it must be a JSON object of at most
+/// <see cref="Limits.ProtocolLimits.MaxWidgetDataBytes" /> bytes.</summary>
+public sealed record WidgetsSetDataArguments
+{
+	public required string WidgetId { get; init; }
+
+	public required JsonElement Data { get; init; }
+}
+
 /// <summary>Result of <c>get-data</c>: the stored data of a widget whose type the calling plugin
 /// registered. Any other widget answers no result.</summary>
 public sealed record WidgetDataDto

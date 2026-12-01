@@ -1,3 +1,4 @@
+using System.Text.Json;
 using MacroDeck.Sdk.Widgets;
 
 namespace MacroDeck.Plugin.Testing.Fakes;
@@ -76,6 +77,34 @@ public sealed class FakeWidgetApi : IWidgetApi
 		lock (_gate)
 		{
 			return Task.FromResult(_data.GetValueOrDefault(widgetId));
+		}
+	}
+
+	/// <summary>
+	/// Replaces the data of a widget seeded with <see cref="SeedData" />, keeping its type, so a later
+	/// <see cref="GetWidgetDataAsync" /> reads it back. A widget without seeded data answers
+	/// <see cref="WidgetDataWriteError.NotFound" />, and data that is not a JSON object
+	/// <see cref="WidgetDataWriteError.InvalidData" />. No schema is checked.
+	/// </summary>
+	public Task<WidgetDataWriteResult> SetWidgetDataAsync(
+		string widgetId,
+		JsonElement data,
+		CancellationToken cancellationToken = default)
+	{
+		if (data.ValueKind != JsonValueKind.Object)
+		{
+			return Task.FromResult(WidgetDataWriteResult.Failed(WidgetDataWriteError.InvalidData));
+		}
+
+		lock (_gate)
+		{
+			if (!_data.TryGetValue(widgetId, out var stored))
+			{
+				return Task.FromResult(WidgetDataWriteResult.Failed(WidgetDataWriteError.NotFound));
+			}
+
+			_data[widgetId] = stored with { Data = data.Clone() };
+			return Task.FromResult(WidgetDataWriteResult.Succeeded());
 		}
 	}
 

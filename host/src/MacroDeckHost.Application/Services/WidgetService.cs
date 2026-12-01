@@ -192,6 +192,44 @@ public class WidgetService : IWidgetService
 		return Result.Ok<WidgetEntity, WidgetError>(widget);
 	}
 
+	public async Task<Result<WidgetEntity, WidgetError>> UpdateData(
+		Guid widgetId,
+		string data,
+		WidgetUpdateSource source)
+	{
+		using var lease = await _layoutGate.Enter();
+		var existing = _folderCache.GetAllFolders()
+			.SelectMany(folder => folder.Widgets)
+			.FirstOrDefault(widget => widget.Id == widgetId);
+		if (existing is null)
+		{
+			return Result.Fail<WidgetEntity, WidgetError>(WidgetError.NotFound, "Widget not found");
+		}
+
+		var widget = new WidgetEntity
+		{
+			Id = existing.Id,
+			CreatedAt = existing.CreatedAt,
+			FolderId = existing.FolderId,
+			Type = existing.Type,
+			PositionX = existing.PositionX,
+			PositionY = existing.PositionY,
+			Width = existing.Width,
+			Height = existing.Height,
+			IsPinned = existing.IsPinned,
+			PinScope = existing.PinScope,
+			Data = data
+		};
+		var dataChanged = !string.Equals(existing.Data, data, StringComparison.Ordinal);
+
+		_folderCache.UpdateWidget(widget.FolderId, widget, Approval);
+		lease.Dispose();
+
+		await _mediator.Publish(new WidgetUpdatedNotification(widget, dataChanged, source));
+
+		return Result.Ok<WidgetEntity, WidgetError>(widget);
+	}
+
 	public async Task<Result<List<WidgetEntity>, WidgetError>> UpdatePositions(
 		Guid folderId,
 		IReadOnlyList<WidgetPlacement> placements)

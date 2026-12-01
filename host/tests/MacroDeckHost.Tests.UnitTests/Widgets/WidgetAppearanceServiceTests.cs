@@ -14,6 +14,7 @@ using MacroDeckHost.Integrations.Twitch.Connections;
 using MacroDeckHost.Widgets.ActionButton;
 using MacroDeckHost.Tests.UnitTests.TestSupport;
 using MacroDeck.Ui.Config;
+using MacroDeckHost.Application.Events;
 using MacroDeckHost.Integrations.Twitch;
 using MacroDeckHost.Tests.UnitTests.Twitch;
 using MacroDeckHost.Tests.UnitTests.Twitch.Chat;
@@ -1029,6 +1030,14 @@ public class WidgetAppearanceServiceTests
 
 	private sealed class RecordingWidgetService : IWidgetService
 	{
+		public Task<Result<WidgetEntity, WidgetError>> UpdateData(
+			Guid widgetId,
+			string data,
+			WidgetUpdateSource source)
+		{
+			throw new NotSupportedException();
+		}
+
 		public List<WidgetEntity> Updated { get; } = [];
 
 		public bool FailWrites { get; set; }
