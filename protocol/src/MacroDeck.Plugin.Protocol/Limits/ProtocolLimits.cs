@@ -263,4 +263,17 @@ public static class ProtocolLimits
 	/// <summary>The burst of <c>widgets</c>/<c>set-data</c> calls one plugin may make above
 	/// <see cref="MaxWidgetDataWritesPerSecond" />. Further calls are refused with <c>RATE_LIMITED</c>.</summary>
 	public const int MaxWidgetDataWriteBurst = 5;
+
+	/// <summary>The sustained rate of <c>widget-types</c> calls, <c>register</c> and <c>unregister</c> together,
+	/// one plugin may make. They are charged to this budget instead of the per-plugin callback throttle.</summary>
+	public const int MaxWidgetTypeRegistrationsPerSecond = 32;
+
+	/// <summary>The burst of <c>widget-types</c> calls one plugin may make above
+	/// <see cref="MaxWidgetTypeRegistrationsPerSecond" />. Further calls are refused with
+	/// <c>RATE_LIMITED</c>.</summary>
+	public const int MaxWidgetTypeRegistrationBurst = 256;
+
+	/// <summary>How many widget types one plugin may have registered at a time. Registering a new id beyond it
+	/// is refused with <c>WIDGET_TYPE_QUOTA_EXCEEDED</c>; replacing a registered type is not.</summary>
+	public const int MaxWidgetTypesPerPlugin = 1024;
 }

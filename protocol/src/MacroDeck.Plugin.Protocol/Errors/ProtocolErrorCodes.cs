@@ -103,6 +103,11 @@ public static class ProtocolErrorCodes
 	/// data schema or references a secret the widget did not already reference.</summary>
 	public const string WidgetDataInvalid = "WIDGET_DATA_INVALID";
 
+	/// <summary>A <c>widget-types</c>/<c>register</c> of a new widget type id refused because the plugin already has
+	/// <see cref="Limits.ProtocolLimits.MaxWidgetTypesPerPlugin" /> types registered. Nothing is registered;
+	/// replacing a type the plugin already registered is never refused this way.</summary>
+	public const string WidgetTypeQuotaExceeded = "WIDGET_TYPE_QUOTA_EXCEEDED";
+
 	public static readonly IReadOnlyList<string> All =
 	[
 		ProtocolVersionUnsupported, UnknownMessageType, MalformedEnvelope, InvalidPayload, Unauthenticated,
@@ -112,6 +117,7 @@ public static class ProtocolErrorCodes
 		Timeout, Cancelled, CorrelationUnknown, DuplicateIdempotencyKey, InternalError,
 		AdbNotEnabled, AdbNotAllowed, AdbFailed, UiResourceQuotaExceeded,
 		PluginIconNotFound, IconPackInvalid, IconPackSyncNotAllowed, IconNotFound, CompanionDevicesNotAllowed,
-		DesktopNotificationsNotAllowed, WidgetNotFound, WidgetNotOwned, WidgetDataInvalid
+		DesktopNotificationsNotAllowed, WidgetNotFound, WidgetNotOwned, WidgetDataInvalid,
+		WidgetTypeQuotaExceeded
 	];
 }

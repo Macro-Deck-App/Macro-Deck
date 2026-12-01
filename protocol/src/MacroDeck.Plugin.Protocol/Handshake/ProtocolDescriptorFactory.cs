@@ -61,7 +61,10 @@ public static class ProtocolDescriptorFactory
 			MaxUiAttachmentsPerSession = ProtocolLimits.MaxUiAttachmentsPerSession,
 			MaxUiSessionsPerProvider = ProtocolLimits.MaxUiSessionsPerProvider,
 			MaxUiWidgetSessionsPerProvider = ProtocolLimits.MaxUiWidgetSessionsPerProvider,
-			MaxColorWatches = ProtocolLimits.MaxColorWatches
+			MaxColorWatches = ProtocolLimits.MaxColorWatches,
+			MaxWidgetTypeRegistrationsPerSecond = ProtocolLimits.MaxWidgetTypeRegistrationsPerSecond,
+			MaxWidgetTypeRegistrationBurst = ProtocolLimits.MaxWidgetTypeRegistrationBurst,
+			MaxWidgetTypesPerPlugin = ProtocolLimits.MaxWidgetTypesPerPlugin
 		};
 	}
 
