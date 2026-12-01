@@ -16,11 +16,12 @@
   }
 
   <aside
+    #sidebar
     class="editor-shell-sidebar"
     [id]="sidebarId"
     [attr.role]="isCompact() ? 'region' : null"
     [attr.aria-label]="isCompact() ? sidebarLabel : null"
-    [attr.inert]="isCompact() && !drawerOpen() ? '' : null"
+    [attr.inert]="isCompact() && !drawerOpen() && !sidebarModalOpen() ? '' : null"
     (keydown.escape)="onSidebarEscape()">
     @if (isCompact()) {
       <div class="editor-shell-drawer-header">
