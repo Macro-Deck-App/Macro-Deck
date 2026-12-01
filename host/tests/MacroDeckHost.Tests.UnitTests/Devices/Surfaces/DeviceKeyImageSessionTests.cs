@@ -366,6 +366,24 @@ internal sealed class DeviceKeyImageSessionTests
 	}
 
 	[Test]
+	public async Task A_device_whose_assigned_profile_is_deleted_draws_the_first_profile()
+	{
+		_fixture.Home.Widgets.Add(DeviceSurfaceFixture.Button("w1", 0, 0));
+		var deviceId = _fixture.AddDevice("DeckA", DeviceSurfaceFixture.StageProfileId, layoutSnapshot: Snapshot());
+		await _fixture.Service.OpenAsync(deviceId, _fixture.Provider.ProviderId, "DeckA");
+		await SettleUntilAsync(() => Batches(deviceId).Count > 0, "No key image was ever pushed.");
+
+		await _fixture.MutateAsync(() =>
+		{
+			_fixture.Profiles.RemoveProfile(DeviceSurfaceFixture.StageProfileId);
+			_fixture.Devices.Devices.Single(device => device.Id == deviceId).StartupProfileId = null;
+		});
+		await SettleUntilAsync(() => Batches(deviceId).Count > 1, "The device was never redrawn.");
+
+		Assert.That(Text(Cell(Batches(deviceId)[^1], 0, 0)), Does.StartWith("Widget|ActionButton|"));
+	}
+
+	[Test]
 	public async Task Keys_a_smaller_folder_or_no_profile_frees_are_drawn_as_background()
 	{
 		var small = new Folder
@@ -391,9 +409,13 @@ internal sealed class DeviceKeyImageSessionTests
 		await SettleUntilAsync(() => Batches(deviceId).Count > 1, "The smaller folder was never drawn.");
 		var navigated = Batches(deviceId)[1];
 
-		await _fixture.MutateAsync(() => _fixture.Devices.Devices.Single(device => device.Id == deviceId)
-			.StartupProfileId = null);
-		await SettleUntilAsync(() => Batches(deviceId).Count > 2, "The unassigned device was never drawn.");
+		await _fixture.MutateAsync(() =>
+		{
+			_fixture.Profiles.RemoveProfile(DeviceSurfaceFixture.StudioProfileId);
+			_fixture.Profiles.RemoveProfile(DeviceSurfaceFixture.StageProfileId);
+			_fixture.Devices.Devices.Single(device => device.Id == deviceId).StartupProfileId = null;
+		});
+		await SettleUntilAsync(() => Batches(deviceId).Count > 2, "The device without any profile was never drawn.");
 		var unassigned = Batches(deviceId)[2];
 
 		await Assert.MultipleAsync(async () =>

@@ -120,7 +120,29 @@ internal sealed class DeviceRegistrationOpenContractTests : CapabilityContractFi
 		});
 	}
 
-	private async Task<(DeviceSurfaceWorld World, Guid DeviceId)> ConnectPluginAsync(RegisteringProvider provider)
+	[Test]
+	public async Task A_plugin_whose_device_lost_its_assigned_profile_is_sent_the_first_profile()
+	{
+		var provider = new RegisteringProvider();
+		var (world, deviceId) = await ConnectPluginAsync(provider, "deleted-profile");
+
+		await provider.InitializeAsync(new RemoteDeviceProviderContext(CreatePluginHostInvoker())).WaitAsync(_deadline);
+		await WaitForAsync(() => provider.Opened.Task.IsCompleted, "The session never opened.", _deadline);
+		await WaitForAsync(() => provider.Surfaces.Count > 0, "The first surface never arrived.", _deadline);
+
+		var surface = provider.Surfaces[^1];
+		Assert.Multiple(() =>
+		{
+			Assert.That(surface.Revision, Is.GreaterThanOrEqualTo(1));
+			Assert.That(surface.Profile?.Id, Is.EqualTo(ContractDeck.ProfileId));
+			Assert.That(surface.Folder?.Id, Is.EqualTo(ContractDeck.FolderId));
+		});
+		AssertEveryKeyArrived(world, provider, deviceId, provider.Registration!);
+	}
+
+	private async Task<(DeviceSurfaceWorld World, Guid DeviceId)> ConnectPluginAsync(
+		RegisteringProvider provider,
+		string? startupProfileId = ContractDeck.ProfileId)
 	{
 		var sessionOwners = new RemoteDeviceSessionRegistry();
 		PluginCallbackRouter? router = null;
@@ -146,7 +168,7 @@ internal sealed class DeviceRegistrationOpenContractTests : CapabilityContractFi
 
 		_providers = new RemoteDeviceProviderRegistry(SessionRegistry, Invoker, sessionOwners, HostAssetSender);
 		var (world, registry) = World(_providers.Resolve(PluginId)!, PluginId);
-		var deviceId = await AssignedDeviceAsync(world, PluginId);
+		var deviceId = await AssignedDeviceAsync(world, PluginId, startupProfileId);
 		router = CreateRouter(world, registry, sessionOwners);
 		_router = router;
 		return (world, deviceId);
@@ -253,10 +275,14 @@ internal sealed class DeviceRegistrationOpenContractTests : CapabilityContractFi
 		return (world, registry);
 	}
 
-	private static async Task<Guid> AssignedDeviceAsync(DeviceSurfaceWorld world, string providerId)
+	private static async Task<Guid> AssignedDeviceAsync(
+		DeviceSurfaceWorld world,
+		string providerId,
+		string? startupProfileId = ContractDeck.ProfileId)
 	{
 		var deviceId = Guid.NewGuid();
 		var device = ContractDeck.Device(deviceId, providerId, ProviderDeviceId);
+		device.StartupProfileId = startupProfileId;
 		device.LayoutSnapshot = LayoutSnapshotSerializer.Serialize(new LayoutDescriptor(ContractDeck.LayoutReference,
 			"Key Deck",
 			[

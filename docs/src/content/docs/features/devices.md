@@ -108,7 +108,14 @@ startup profile, so the first surface a rendering provider receives is a deck ra
 This happens once per device. Re-registering, a restart or a reconnect never creates another profile, and
 a device whose profile the user later changes, unassigns or deletes keeps that choice. A device the user
 deletes in device settings is new when it registers again. Devices registered before this behaviour
-existed are left as they are. Nothing is needed from the provider for any of this.
+existed get no starter profile. Nothing is needed from the provider for any of this.
+
+**A device without a usable profile shows the first one.** When a device has no profile assigned, or its
+assigned profile was deleted or is not available (for example a virtual profile whose integration is
+stopped), the host renders the user's first profile, the same one a browser deck opens. The assignment
+itself stays empty or unchanged, and no profile is created. Once the assigned profile is available again,
+or the user assigns one, the device switches to it. Only when the user has no profile at all does the
+device get a surface without a profile.
 
 **Nothing you do deletes a device.** Unregistering takes it offline and stops offering it; the device stays
 so a reconnect is a reuse, not a new row. The same happens when your integration stops or your plugin's
@@ -446,7 +453,7 @@ public async Task OnSessionOpenedAsync(IDeviceSession session, CancellationToken
   always `KeySize`.
 - **Cells are the hardware grid**: `Row` and `Column` count from 0 at the top left over the layout's
   single grid region, rows x columns. Every cell has a picture, an empty key included, and a key the
-  current folder does not reach (a smaller folder, no profile assigned) is drawn as background. A widget
+  current folder does not reach (a smaller folder, or no profile at all) is drawn as background. A widget
   outside the hardware grid is not rendered. A layout with no grid region, or several, gets no key images.
 - **First paint:** `GetKeyImageAsync` answers for every cell from the moment the session exists, inside
   `OnSessionOpenedAsync` included, so a device can paint all keys on connect instead of waiting for changes. It returns null for a session without key
@@ -482,7 +489,7 @@ public async Task OnSessionOpenedAsync(IDeviceSession session, CancellationToken
   physical keys whatever the profile says. It replaces the profile's widget corner radius and the visual
   capability `CornerRadius` for every shape that is rounded today: widget tiles, empty keys and the border
   ring. A widget spanning several keys is one shape, so it is rounded at its outer corners. A key drawn as
-  plain background (no profile assigned, or outside the folder's grid) has no shape and stays a full
+  plain background (no profile at all, or outside the folder's grid) has no shape and stays a full
   square picture. `0` draws square keys, a value above half the smaller side of the key is clamped to it,
   and the editor shows the profile's corner radius setting as having no effect on the device. Null, the
   default, keeps the profile's radius. A host that predates the property ignores it and rounds by the
