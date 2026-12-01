@@ -1667,7 +1667,6 @@ internal static class ActionButtonWidgetConfigView
 			};
 		}
 
-		// Says why Add went away (issue #673), since UiConfigButton has no disabled state to show instead.
 		// At or above the limit, not exactly on it: a button predating the limit can hold far more.
 		UiElement BuildStateLimitLine()
 		{

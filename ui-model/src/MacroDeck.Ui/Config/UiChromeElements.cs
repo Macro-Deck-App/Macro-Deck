@@ -590,6 +590,13 @@ public sealed record UiConfigButton : UiLeaf
 	/// icon alone.</summary>
 	public UiValue<bool> IconWithLabel { get; init; }
 
+	/// <summary>Whether the button is drawn disabled and refuses to raise <c>activate</c>, wherever it is drawn: on
+	/// its own, in a status line, a menu or a dialog. Bind it to state to enable the button once a condition holds;
+	/// the change reaches the client as a property update, not a new tree. Absent or <c>false</c> means enabled. A
+	/// reader that predates the key draws the button enabled and raises <c>activate</c>, so the handler still has
+	/// to check the condition itself.</summary>
+	public UiValue<bool> Disabled { get; init; }
+
 	/// <inheritdoc />
 	public override string Type => UiConfigPrimitives.Button;
 
@@ -610,6 +617,7 @@ public sealed record UiConfigButton : UiLeaf
 		properties.Set(UiConfigProperties.Placeholder, Placeholder.Value);
 		properties.Set(UiConfigProperties.Variant, Variant);
 		properties.Set(UiConfigProperties.IconWithLabel, IconWithLabel);
+		properties.Set(UiConfigProperties.Disabled, Disabled);
 	}
 }
 

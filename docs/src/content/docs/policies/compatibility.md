@@ -610,6 +610,11 @@ badge.
 (`UiConfigEvents.Reset`); `UiModelVersions` did not move. An older reader declines the type and draws the
 node's explicit fallback, and never sends `reset`.
 
+[Disabling a button](/ui/views/configuration/#disabling-a-button) added `disabled` on `button`
+(`UiConfigButton.Disabled`), reusing the property name inputs already carry; `UiModelVersions` did not move.
+An older reader ignores it, draws the button enabled and raises `activate`, so the handler still checks the
+condition.
+
 ### What "maintained per major" means in practice
 
 - **Within an SDK major**, nothing frozen is removed or changed incompatibly. A minor or patch may add,
