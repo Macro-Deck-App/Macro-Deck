@@ -25,6 +25,41 @@ internal sealed class OldestSdkPluginCompatibilityTests : SystemTestFixture
 		await host.RestartAsync();
 		await host.WaitUntilHealthyAsync(PluginId, (int)running["processId"]!);
 		await RememberAndObserveAsync(host, integrationId, "after restart");
+		await RememberFromAFlowAndObserveAsync(host, integrationId, "from a press-start flow block");
+	}
+
+	private static async Task RememberFromAFlowAndObserveAsync(HostInstance host, string integrationId, string text)
+	{
+		var flows = new JsonArray(new JsonObject
+		{
+			["triggerId"] = "press-start",
+			["triggerType"] = "onTouchStart",
+			["children"] = new JsonArray(new JsonObject
+			{
+				["id"] = "remember-block",
+				["type"] = "action",
+				["blockType"] = $"{integrationId}.remember-text",
+				["integrationId"] = integrationId,
+				["actionId"] = "remember-text",
+				["parameters"] = new JsonArray(new JsonObject
+				{
+					["name"] = "text",
+					["type"] = "string",
+					["value"] = text
+				})
+			})
+		});
+
+		using var response = await host.PostAsync("/api/actions/run-flow",
+			new { flows = flows.ToJsonString(), triggerId = "press-start" });
+		response.EnsureSuccessStatusCode();
+		var result = JsonNode.Parse(await response.Content.ReadAsStringAsync())!;
+		Assert.That((bool?)result["success"], Is.True, result.ToJsonString());
+
+		await Poll.UntilAsync(async () => await host.VariableAsync(VariableName) is { } variable
+				&& (string?)variable["value"] == text,
+			TimeSpan.FromSeconds(60),
+			$"{VariableName} reads {text}");
 	}
 
 	private static async Task RememberAndObserveAsync(HostInstance host, string integrationId, string text)

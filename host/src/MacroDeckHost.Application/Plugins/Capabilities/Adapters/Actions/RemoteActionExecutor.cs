@@ -25,7 +25,9 @@ public sealed class RemoteActionExecutor(
 				OriginClientId = context.OriginClientId,
 				OwnerWidgetId = context.OwnerWidgetId,
 				ScriptId = context.ScriptId,
-				AutomationId = context.AutomationId
+				AutomationId = context.AutomationId,
+				TriggerType = context.TriggerType,
+				BlockId = context.BlockId
 			}
 		};
 

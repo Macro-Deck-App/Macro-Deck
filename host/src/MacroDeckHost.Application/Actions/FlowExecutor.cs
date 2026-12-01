@@ -158,6 +158,7 @@ public sealed class FlowExecutor : IFlowExecutor
 			request.FlowsSource,
 			request.Scope == VariableScope.Script ? request.ScopeRefId : null,
 			request.Scope == VariableScope.Automation ? request.ScopeRefId : null,
+			NullIfEmpty(matchingFlows[0].TriggerType),
 			request.Owner,
 			request.TrustedDraft);
 
@@ -526,6 +527,8 @@ public sealed class FlowExecutor : IFlowExecutor
 				OwnerWidgetId = run.OwnerWidgetId?.ToString(),
 				ScriptId = run.ScriptId,
 				AutomationId = run.AutomationId,
+				TriggerType = run.TriggerType,
+				BlockId = NullIfEmpty(block.Id),
 				Interactions = _interactions,
 				Ui = _uiInteractions.ForIntegration(integrationId),
 				CancellationToken = cancellationToken,
@@ -1156,6 +1159,11 @@ public sealed class FlowExecutor : IFlowExecutor
 		return 0d;
 	}
 
+	private static string? NullIfEmpty(string? value)
+	{
+		return string.IsNullOrEmpty(value) ? null : value;
+	}
+
 	private static bool TryGetDouble(object? value, out double number)
 	{
 		return ActionConditionEvaluator.TryGetDouble(value, out number);
@@ -1177,9 +1185,11 @@ public sealed class FlowExecutor : IFlowExecutor
 			string? flowsSource,
 			string? scriptId,
 			string? automationId,
+			string? triggerType,
 			FlowOwner? owner,
 			bool trustedDraft)
 		{
+			TriggerType = triggerType;
 			Owner = owner;
 			TrustedDraft = trustedDraft;
 			ScriptId = scriptId;
@@ -1202,6 +1212,7 @@ public sealed class FlowExecutor : IFlowExecutor
 		public Guid? OwnerWidgetId { get; }
 		public string? ScriptId { get; }
 		public string? AutomationId { get; }
+		public string? TriggerType { get; }
 		public ExecutionOrigin Origin { get; }
 		public string? ProviderBlockId => _providerBlockId.Value;
 		public FlowOwner? Owner { get; }

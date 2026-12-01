@@ -56,4 +56,35 @@ public class A1ActionOutcomeTests
 			Assert.That(failed.Error!.Code, Is.EqualTo(ActionErrorCodes.NotConnected));
 		});
 	}
+
+	[Test]
+	public async Task An_action_run_as_a_flow_block_sees_its_trigger_and_block()
+	{
+		ActionExecutionContext? seen = null;
+		var integration = new TestIntegration("test.a1.flow").WithAction(new DelegateAction("hold",
+			context =>
+			{
+				seen = context;
+				return Task.FromResult(ActionResult.Success());
+			}));
+		await using var harness = PluginTestHarness.Create(builder => builder.RegisterIntegration(_ => integration));
+		await harness.InitializeIntegrationsAsync();
+
+		var outcome = await harness.Actions.ExecuteInFlowAsync("hold",
+			null,
+			null,
+			"widget-1",
+			null,
+			null,
+			"onTouchEnd",
+			"block-1");
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(outcome.Succeeded, Is.True);
+			Assert.That(seen?.TriggerType, Is.EqualTo("onTouchEnd"));
+			Assert.That(seen?.BlockId, Is.EqualTo("block-1"));
+			Assert.That(seen?.OwnerWidgetId, Is.EqualTo("widget-1"));
+		});
+	}
 }

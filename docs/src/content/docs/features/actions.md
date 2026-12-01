@@ -247,12 +247,58 @@ A Macro Deck release from before `TemplatedItems` ignores it and passes the item
 | `OwnerWidgetId` | The widget whose flow is running, also inside a script that runs on a widget; `null` for automations, other scripts and other widget-less runs. |
 | `ScriptId` | The script whose flow is running; for a nested **Run Script**, the called script. `null` outside a script, and on a host that predates it. |
 | `AutomationId` | The automation whose flow is running; `null` outside one, inside a script it started, and on a host that predates it. |
+| `TriggerType` | The trigger of the flow this step belongs to, such as `onTouchStart`; see [Press phases and blocks](#press-phases-and-blocks). `null` for an action run on its own, and on a host that predates it. |
+| `BlockId` | The stored id of the block this step runs as; see [Press phases and blocks](#press-phases-and-blocks). `null` for an action run on its own, and on a host that predates it. |
 | `OriginClientId` | The client that pressed, or `null` for a backend-initiated run. |
 | `Interactions`, `Ui` | Ask the originating client a question or open a [modal](/ui/views/modal/). `null` when nobody is there to ask - handle it. |
 | `CallDepth` | Script hops this run is nested behind. Pass it on, incremented, when handing work to another Macro Deck. |
 
 To write the user's variables as this step sees them, script and automation locals included, pass
 `UserVariableContext.From(context)`; see [Scopes](/features/variables/#scopes).
+
+### Press phases and blocks
+
+`TriggerType` names the trigger of the flow the step belongs to, so one action can behave differently while
+a key is held:
+
+| `TriggerType` | The flow runs |
+| --- | --- |
+| `onTouchStart` | when the press starts |
+| `onTouchEnd` | when the press ends |
+| `onShortPress`, `onLongPress`, `onDoublePress` | for a recognised short, long or double press |
+| `onRun` | as a script, whatever started the script |
+| others, such as `onStateChange` or `onEvent` | for that widget, automation or event trigger |
+
+How a press becomes these triggers is described under [Reporting interactions](/features/devices/#reporting-interactions).
+Compare the value ignoring case, and treat a name you do not know like any other trigger.
+
+`BlockId` is the id the flow stores for the block, so an action can keep state per placed block: two blocks
+of your action on one button get different ids, and each keeps its id across restarts, edits and moves.
+A duplicated or cut-and-pasted block gets a new id. An id is only meaningful within the widget, script or
+automation that owns the flow, so key per-block state by `OwnerWidgetId`, `ScriptId` or `AutomationId`
+together with `BlockId`.
+
+```csharp
+public Task<ActionResult> ExecuteAsync(ActionExecutionContext context)
+{
+	var key = (context.OwnerWidgetId, context.BlockId);
+	if (string.Equals(context.TriggerType, "onTouchStart", StringComparison.OrdinalIgnoreCase))
+	{
+		_held.Add(key);
+	}
+	else if (string.Equals(context.TriggerType, "onTouchEnd", StringComparison.OrdinalIgnoreCase))
+	{
+		_held.Remove(key);
+	}
+
+	return ActionResult.SucceededTask;
+}
+```
+
+Both are `null` when the action runs on its own, outside a flow: a test run of a single action in the
+editor, `POST /api/actions/run` and the MCP run-action tool. A host that predates them never sends them, so
+handle `null` the same way. A widget type's [default action](/ui/views/widget-types/#a-default-short-press-action)
+runs as an `onShortPress` block with a fixed id until the user gives the widget its own Short Press flow.
 
 ## Options that depend on provider state
 
@@ -371,7 +417,8 @@ What that means for an executor:
 - **Failures propagate.** The flow engine does not treat every invoked action as successful: a `Failed`
   result (or an exception) is recorded and the originating client is told.
 - **Cancellation stops the flow.** Pass `context.CancellationToken` to every await.
-- **Widget-less runs are normal.** `OwnerWidgetId`, `Interactions` and `Ui` can all be `null`.
+- **Widget-less runs are normal.** `OwnerWidgetId`, `Interactions` and `Ui` can all be `null`, and so can
+  `TriggerType` and `BlockId` for an action run outside a flow.
 
 ### Long-running work
 
