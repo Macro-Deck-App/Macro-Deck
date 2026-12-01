@@ -1,4 +1,5 @@
 using MacroDeck.Localization;
+using MacroDeck.Plugin.Protocol.Limits;
 using MacroDeck.Plugin.Testing.Fakes;
 using MacroDeck.Sdk.Widgets;
 
@@ -93,6 +94,27 @@ public class A26WidgetTypeProviderFakeTests
 
 		Assert.That(() => context.RegisterWidgetTypeAsync(Type("gauge", true)),
 			Throws.ArgumentException);
+	}
+
+	[Test]
+	public async Task A_new_type_past_the_hosts_quota_is_rejected_while_replacing_one_still_works()
+	{
+		var context = new FakeWidgetTypeProviderContext();
+		for (var index = 0; index < ProtocolLimits.MaxWidgetTypesPerPlugin; index++)
+		{
+			await context.RegisterWidgetTypeAsync(Type($"type-{index}"));
+		}
+
+		await Assert.MultipleAsync(async () =>
+		{
+			Assert.That(() => context.RegisterWidgetTypeAsync(Type("one-too-many")),
+				Throws.InvalidOperationException);
+			Assert.That(context.WidgetTypes.ContainsKey("one-too-many"), Is.False);
+			Assert.That(() => context.RegisterWidgetTypeAsync(Type("type-0")), Throws.Nothing);
+
+			await context.UnregisterWidgetTypeAsync("type-1");
+			Assert.That(() => context.RegisterWidgetTypeAsync(Type("one-too-many")), Throws.Nothing);
+		});
 	}
 
 	[Test]

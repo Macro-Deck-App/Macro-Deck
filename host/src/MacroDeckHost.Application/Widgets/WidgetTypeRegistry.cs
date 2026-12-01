@@ -1,6 +1,7 @@
 using System.Collections.Concurrent;
 using System.Text.Json;
 using Json.Schema;
+using MacroDeck.Plugin.Protocol.Limits;
 using MacroDeck.Sdk.Identity;
 using MacroDeck.Sdk.Widgets;
 using MacroDeck.Ui.Model.Surfaces;
@@ -25,6 +26,7 @@ public sealed class WidgetTypeRegistry : IWidgetTypeRegistry
 
 	private readonly IPublisher _publisher;
 	private readonly IIntegrationRegistry? _integrations;
+	private readonly Lock _writes = new();
 
 	// The providers are optional and defaulted rather than required: a test builds a registry with none of
 	// the built-in providers around at all, and every built-in type simply reports no configuration then -
@@ -144,7 +146,16 @@ public sealed class WidgetTypeRegistry : IWidgetTypeRegistry
 			return new WidgetTypeRegistration(qualifiedId, ownerId);
 		}
 
-		_byQualifiedId[qualifiedId] = new WidgetTypeCatalogEntry(qualifiedId, ownerId, widgetType);
+		lock (_writes)
+		{
+			if (!_byQualifiedId.ContainsKey(qualifiedId)
+				&& CountOwnedBy(ownerId) >= ProtocolLimits.MaxWidgetTypesPerPlugin)
+			{
+				throw new WidgetTypeQuotaExceededException(ownerId, ProtocolLimits.MaxWidgetTypesPerPlugin);
+			}
+
+			_byQualifiedId[qualifiedId] = new WidgetTypeCatalogEntry(qualifiedId, ownerId, widgetType);
+		}
 
 		await _publisher.Publish(new WidgetTypeCatalogChangedNotification(), cancellationToken);
 
@@ -179,6 +190,11 @@ public sealed class WidgetTypeRegistry : IWidgetTypeRegistry
 		{
 			await _publisher.Publish(new WidgetTypeCatalogChangedNotification(), cancellationToken);
 		}
+	}
+
+	private int CountOwnedBy(string ownerId)
+	{
+		return _byQualifiedId.Values.Count(entry => string.Equals(entry.ProviderId, ownerId, StringComparison.Ordinal));
 	}
 
 	private static void ValidateDefaultData(WidgetTypeDescriptor widgetType)

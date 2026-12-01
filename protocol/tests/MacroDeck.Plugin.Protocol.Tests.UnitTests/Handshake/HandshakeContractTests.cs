@@ -444,6 +444,60 @@ public class HandshakeContractTests
 		Assert.That(actual!.Pairing, Is.Null);
 	}
 
+	[Test]
+	public void The_host_advertises_its_widget_type_limits_in_the_descriptor()
+	{
+		var limits = ProtocolDescriptorFactory.CreateLimitsDescriptor();
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(limits.MaxWidgetTypeRegistrationsPerSecond,
+				Is.EqualTo(ProtocolLimits.MaxWidgetTypeRegistrationsPerSecond));
+			Assert.That(limits.MaxWidgetTypeRegistrationBurst,
+				Is.EqualTo(ProtocolLimits.MaxWidgetTypeRegistrationBurst));
+			Assert.That(limits.MaxWidgetTypesPerPlugin, Is.EqualTo(ProtocolLimits.MaxWidgetTypesPerPlugin));
+			Assert.That(limits.MaxWidgetTypeRegistrationBurst, Is.GreaterThanOrEqualTo(200));
+		});
+	}
+
+	[Test]
+	public void An_older_hosts_limits_without_the_widget_type_limits_still_deserialize()
+	{
+		var json = JsonSerializer.Serialize(SampleLimits(), PluginProtocolJson.Options);
+
+		var actual = JsonSerializer.Deserialize<PluginProtocolLimitsDescriptor>(json, PluginProtocolJson.Options);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(json, Does.Not.Contain("WidgetType"));
+			Assert.That(actual!.MaxWidgetTypeRegistrationsPerSecond, Is.Null);
+			Assert.That(actual.MaxWidgetTypeRegistrationBurst, Is.Null);
+			Assert.That(actual.MaxWidgetTypesPerPlugin, Is.Null);
+		});
+	}
+
+	[Test]
+	public void An_older_plugins_limits_type_reads_a_descriptor_carrying_the_widget_type_limits()
+	{
+		var json = JsonSerializer.Serialize(ProtocolDescriptorFactory.CreateLimitsDescriptor(),
+			PluginProtocolJson.Options);
+
+		var actual = JsonSerializer.Deserialize<OlderLimitsDescriptor>(json, PluginProtocolJson.Options);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(json, Does.Contain("\"maxWidgetTypesPerPlugin\""));
+			Assert.That(actual!.MaxMessageBytes, Is.EqualTo(ProtocolLimits.MaxMessageBytes));
+		});
+	}
+
+	private sealed record OlderLimitsDescriptor
+	{
+		public required int MaxMessageBytes { get; init; }
+
+		public int? MaxColorWatches { get; init; }
+	}
+
 	private static PluginProtocolLimitsDescriptor SampleLimits()
 	{
 		return new PluginProtocolLimitsDescriptor

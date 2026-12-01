@@ -50,6 +50,7 @@ x-macrodeck-error-codes:
   - WIDGET_NOT_FOUND
   - WIDGET_NOT_OWNED
   - WIDGET_DATA_INVALID
+  - WIDGET_TYPE_QUOTA_EXCEEDED
 
 # Drift anchor: MacroDeck.Plugin.Protocol.Errors.ProtocolCloseCodes
 x-macrodeck-close-codes:

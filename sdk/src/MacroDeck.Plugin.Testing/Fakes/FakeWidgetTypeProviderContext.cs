@@ -1,6 +1,7 @@
 using System.Collections.Concurrent;
 using System.Text.Json;
 using Json.Schema;
+using MacroDeck.Plugin.Protocol.Limits;
 using MacroDeck.Sdk.Widgets;
 
 namespace MacroDeck.Plugin.Testing.Fakes;
@@ -33,7 +34,8 @@ public sealed record WidgetTypeProviderCall
 /// In-memory <see cref="IWidgetTypeProviderContext" />, standing in for the host's widget type registry.
 /// It keeps the same identity and validation rules the host has - a re-registration under a known
 /// provider-local id replaces the existing type rather than duplicating it, unregistering an unknown id is
-/// a silent no-op, and a descriptor that would leave a widget unreadable is rejected up front - so a
+/// a silent no-op, a descriptor that would leave a widget unreadable is rejected up front, and a new id past
+/// the host's limit of widget types per provider throws <see cref="InvalidOperationException" /> - so a
 /// provider tested against it sees the same behaviour it would see for real.
 /// </summary>
 public sealed class FakeWidgetTypeProviderContext : IWidgetTypeProviderContext
@@ -85,9 +87,19 @@ public sealed class FakeWidgetTypeProviderContext : IWidgetTypeProviderContext
 				nameof(widgetType));
 		}
 
-		// Reusing the id a previous registration was given is what makes this a replace rather than a new
-		// type - the host resolves the very same way, by (provider, provider-local id).
-		_widgetTypes[widgetType.Id] = widgetType;
+		lock (_sync)
+		{
+			if (!_widgetTypes.ContainsKey(widgetType.Id)
+				&& _widgetTypes.Count >= ProtocolLimits.MaxWidgetTypesPerPlugin)
+			{
+				throw new InvalidOperationException(
+					$"A provider can have at most {ProtocolLimits.MaxWidgetTypesPerPlugin} widget types registered.");
+			}
+
+			// Reusing the id a previous registration was given is what makes this a replace rather than a new
+			// type - the host resolves the very same way, by (provider, provider-local id).
+			_widgetTypes[widgetType.Id] = widgetType;
+		}
 
 		lock (_sync)
 		{

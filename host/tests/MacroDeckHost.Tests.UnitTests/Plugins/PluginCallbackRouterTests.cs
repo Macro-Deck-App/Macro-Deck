@@ -88,7 +88,8 @@ public class PluginCallbackRouterTests
 		IDeviceSurfaceService? deviceSurfaces = null,
 		KeyImageFetchThrottle? keyImageFetchThrottle = null,
 		IWidgetDataWriter? widgetDataWriter = null,
-		WidgetDataWriteThrottle? widgetDataWriteThrottle = null)
+		WidgetDataWriteThrottle? widgetDataWriteThrottle = null,
+		WidgetTypeCallbackThrottle? widgetTypeThrottle = null)
 	{
 		var services = new ServiceCollection();
 		services.AddSingleton<IVariableService>(variableService);
@@ -134,7 +135,8 @@ public class PluginCallbackRouterTests
 			variableHistoryReadThrottle: variableHistoryReadThrottle,
 			keyImageFetchThrottle: keyImageFetchThrottle,
 			widgetDataWriter: widgetDataWriter,
-			widgetDataWriteThrottle: widgetDataWriteThrottle);
+			widgetDataWriteThrottle: widgetDataWriteThrottle,
+			widgetTypeThrottle: widgetTypeThrottle);
 	}
 
 	[SetUp]
@@ -874,6 +876,128 @@ public class PluginCallbackRouterTests
 			Assert.That(widgetTypes.TryResolve("plugin.a::panel", out var entry), Is.True);
 			Assert.That(entry.Descriptor.DefaultShortPressAction?.ActionId, Is.EqualTo(expected));
 		});
+	}
+
+	[Test]
+	public async Task Two_hundred_widget_types_register_at_once_and_withdraw_later_without_being_rate_limited()
+	{
+		var widgetTypes = new WidgetTypeRegistry(new RecordingMediator());
+		var router = Router(_variableService,
+			_actionInteractions,
+			_invoker,
+			new HostCallbackThrottle(_time),
+			widgetTypes: widgetTypes,
+			widgetTypeThrottle: new WidgetTypeCallbackThrottle(_time));
+
+		var registered = new List<HostCallbackResult>();
+		for (var index = 0; index < 200; index++)
+		{
+			registered.Add(await RouteAsPluginAAsync(router, WidgetTypeRegister($"type-{index}")));
+		}
+
+		var registeredCount = widgetTypes.All.Count(entry => entry.ProviderId == "plugin.a");
+		var otherCallback = router.Admit("plugin.a",
+			new HostInvokePayload { Api = HostApis.Variables, Operation = HostOperations.Variables.List });
+
+		_time.Advance(TimeSpan.FromSeconds((200.0 - (ProtocolLimits.MaxWidgetTypeRegistrationBurst - 200))
+			/ ProtocolLimits.MaxWidgetTypeRegistrationsPerSecond));
+		var withdrawn = new List<HostCallbackResult>();
+		for (var index = 0; index < 200; index++)
+		{
+			withdrawn.Add(await RouteAsPluginAAsync(router, WidgetTypeUnregister($"type-{index}")));
+		}
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(registered.Select(result => result.Error?.Code), Is.All.Null);
+			Assert.That(registeredCount, Is.EqualTo(200));
+			Assert.That(otherCallback, Is.Null);
+			Assert.That(withdrawn.Select(result => result.Error?.Code), Is.All.Null);
+			Assert.That(widgetTypes.All.Count(entry => entry.ProviderId == "plugin.a"), Is.Zero);
+		});
+	}
+
+	[Test]
+	public void Widget_type_calls_beyond_their_burst_are_refused_and_refill_at_their_own_rate()
+	{
+		var router = Router(_variableService,
+			_actionInteractions,
+			_invoker,
+			new HostCallbackThrottle(_time, 1, 0),
+			widgetTypeThrottle: new WidgetTypeCallbackThrottle(_time));
+		var register = WidgetTypeRegister("gauge");
+		var unregister = WidgetTypeUnregister("gauge");
+
+		var burst = Enumerable.Range(0, ProtocolLimits.MaxWidgetTypeRegistrationBurst + 1)
+			.Select(index => router.Admit("plugin.a", index % 2 == 0 ? register : unregister))
+			.ToList();
+		var otherPlugin = router.Admit("plugin.b", register);
+		var sharedCallback = router.Admit("plugin.a",
+			new HostInvokePayload { Api = HostApis.Variables, Operation = HostOperations.Variables.List });
+		_time.Advance(TimeSpan.FromSeconds(1));
+		var afterASecond = Enumerable.Range(0, ProtocolLimits.MaxWidgetTypeRegistrationsPerSecond + 1)
+			.Select(_ => router.Admit("plugin.a", register))
+			.ToList();
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(burst.Take(ProtocolLimits.MaxWidgetTypeRegistrationBurst), Is.All.Null);
+			Assert.That(burst[^1]?.Error?.Code, Is.EqualTo(ProtocolErrorCodes.RateLimited));
+			Assert.That(burst[^1]?.Error?.Retryable, Is.True);
+			Assert.That(otherPlugin, Is.Null);
+			Assert.That(sharedCallback, Is.Null);
+			Assert.That(afterASecond.Take(ProtocolLimits.MaxWidgetTypeRegistrationsPerSecond), Is.All.Null);
+			Assert.That(afterASecond[^1]?.Error?.Code, Is.EqualTo(ProtocolErrorCodes.RateLimited));
+		});
+	}
+
+	[Test]
+	public async Task A_new_widget_type_past_the_plugins_quota_is_refused_as_quota_exceeded()
+	{
+		var widgetTypes = new WidgetTypeRegistry(new RecordingMediator());
+		for (var index = 0; index < ProtocolLimits.MaxWidgetTypesPerPlugin; index++)
+		{
+			await widgetTypes.Register("plugin.a",
+				new WidgetTypeDescriptor($"type-{index}", LocalizedText.FromLiteral("Type")));
+		}
+
+		var router = Router(widgetTypes: widgetTypes);
+
+		var refused = await RouteAsPluginAAsync(router, WidgetTypeRegister("one-too-many"));
+		var replaced = await RouteAsPluginAAsync(router, WidgetTypeRegister("type-0"));
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(refused.Error?.Code, Is.EqualTo(ProtocolErrorCodes.WidgetTypeQuotaExceeded));
+			Assert.That(refused.Error?.Retryable, Is.False);
+			Assert.That(widgetTypes.IsRegistered("plugin.a::one-too-many"), Is.False);
+			Assert.That(replaced.Error, Is.Null);
+		});
+	}
+
+	private static Task<HostCallbackResult> RouteAsPluginAAsync(PluginCallbackRouter router, HostInvokePayload payload)
+	{
+		return router.RouteAsync("plugin.a", "c1", payload, CancellationToken.None);
+	}
+
+	private static HostInvokePayload WidgetTypeRegister(string id)
+	{
+		return new HostInvokePayload
+		{
+			Api = HostApis.WidgetTypes,
+			Operation = HostOperations.WidgetTypes.Register,
+			Arguments = JsonDocument.Parse($$$"""{"widgetType":{"id":"{{{id}}}","name":"Type"}}""").RootElement.Clone()
+		};
+	}
+
+	private static HostInvokePayload WidgetTypeUnregister(string id)
+	{
+		return new HostInvokePayload
+		{
+			Api = HostApis.WidgetTypes,
+			Operation = HostOperations.WidgetTypes.Unregister,
+			Arguments = JsonDocument.Parse($$$"""{"widgetTypeId":"{{{id}}}"}""").RootElement.Clone()
+		};
 	}
 
 	[Test]
