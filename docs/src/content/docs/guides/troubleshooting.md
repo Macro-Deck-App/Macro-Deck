@@ -376,8 +376,8 @@ already isolated.
 
 ### The UI shows a stale catalogue after something changed
 
-`GetInstances`, `GetProfiles`, `DeclaredVariables`, `EventDefinitions` and similar are served from a cached
-`describe`. Tell the host when they change outside a host-initiated invocation:
+`Actions`, `GetInstances`, `GetProfiles`, `DeclaredVariables`, `EventDefinitions` and similar are served
+from a cached `describe` (see [changing the action list](/features/actions/#changing-the-action-list-at-runtime)). Tell the host when they change outside a host-initiated invocation:
 
 ```csharp
 notifier.CatalogChanged(kind); // IPluginCatalogNotifier, injected

@@ -83,7 +83,7 @@ public sealed class RemotePluginIntegrationRegistrar : IRemotePluginIntegrationR
 
 	private readonly Lock _registrationGate = new();
 	private readonly Dictionary<string, HashSet<string>> _stateUpdatesDuringRegistration = new(StringComparer.Ordinal);
-	private readonly ConcurrentDictionary<string, string> _undeclaredVariablesSessions = new(StringComparer.Ordinal);
+	private readonly ConcurrentDictionary<(string PluginId, string Kind), string> _undeclaredKindSessions = new();
 
 	public RemotePluginIntegrationRegistrar(
 		IPluginSessionRegistry sessionRegistry,
@@ -249,7 +249,11 @@ public sealed class RemotePluginIntegrationRegistrar : IRemotePluginIntegrationR
 
 	private async Task RefreshAndApplyKindAsync(string pluginId, string kind, CancellationToken cancellationToken)
 	{
-		var result = await _refresher.RefreshKindAsync(pluginId, kind, cancellationToken).ConfigureAwait(false);
+		var result = await _refresher.RefreshKindAsync(pluginId,
+				kind,
+				cancellationToken,
+				snapshot => WithoutUnacceptedActions(AcceptAnnounced(pluginId, kind, snapshot)))
+			.ConfigureAwait(false);
 		if (!result.AllSucceeded)
 		{
 			return;
@@ -261,17 +265,6 @@ public sealed class RemotePluginIntegrationRegistrar : IRemotePluginIntegrationR
 			&& !EmailInboxesChanged(result.Previous, snapshot))
 		{
 			return;
-		}
-
-		if (string.Equals(kind, CapabilityKinds.Variables, StringComparison.Ordinal)
-			&& AcceptsUndeclaredVariables(pluginId, snapshot)
-			&& CurrentSessionId(pluginId) is { } sessionId)
-		{
-			// Kept per session: a resume or capability.declare re-registers from the negotiated kinds, and
-			// the SDK sends no second announcement after a resume.
-			_undeclaredVariablesSessions[pluginId] = sessionId;
-			snapshot = snapshot with { AcceptedKinds = [.. snapshot.AcceptedKinds, CapabilityKinds.Variables] };
-			await _snapshotStore.SaveAsync(snapshot, cancellationToken).ConfigureAwait(false);
 		}
 
 		await ApplyRefreshedSnapshotAsync(pluginId, snapshot, cancellationToken).ConfigureAwait(false);
@@ -307,17 +300,45 @@ public sealed class RemotePluginIntegrationRegistrar : IRemotePluginIntegrationR
 			|| !previous.EmailInboxes.SequenceEqual(current.EmailInboxes);
 	}
 
-	// The SDK declares variables per eager item, so a provider that is empty at hello never negotiated the
-	// kind; a describe that answered with variables proves it serves it. Accepted without a negotiated version.
-	private bool AcceptsUndeclaredVariables(string pluginId, RemotePluginCapabilitySnapshot snapshot)
+	// The SDK declares actions and variables per item, so a plugin that is empty at hello never negotiated the
+	// kind; a describe that answered with items proves it serves it. Accepted without a negotiated version.
+	private bool AcceptsUndeclared(string pluginId, string kind, RemotePluginCapabilitySnapshot snapshot)
 	{
-		if (snapshot.AcceptedKinds.Contains(CapabilityKinds.Variables, StringComparer.Ordinal)
-			|| snapshot is { Variables.Count: 0, DeclaredVariables.Count: 0, SupportsVariableCatalog: false })
+		if (snapshot.AcceptedKinds.Contains(kind, StringComparer.Ordinal) || !Offers(snapshot, kind))
 		{
 			return false;
 		}
 
-		return _sessionRegistry.GetCapabilities(pluginId) is { } session && NeverDeclaredVariables(session);
+		return _sessionRegistry.GetCapabilities(pluginId) is { } session && NeverDeclared(session, kind);
+	}
+
+	private static bool Offers(RemotePluginCapabilitySnapshot snapshot, string kind)
+	{
+		return kind switch
+		{
+			CapabilityKinds.Actions => snapshot.Actions.Count > 0,
+			CapabilityKinds.Variables => snapshot is not
+				{ Variables.Count: 0, DeclaredVariables.Count: 0, SupportsVariableCatalog: false },
+			_ => false
+		};
+	}
+
+	// Kept per session: a resume or capability.declare re-registers from the negotiated kinds, and the SDK
+	// sends no second announcement after a resume.
+	private RemotePluginCapabilitySnapshot AcceptAnnounced(
+		string pluginId,
+		string kind,
+		RemotePluginCapabilitySnapshot snapshot)
+	{
+		if (!_perItemKinds.Contains(kind)
+			|| !AcceptsUndeclared(pluginId, kind, snapshot)
+			|| CurrentSessionId(pluginId) is not { } sessionId)
+		{
+			return snapshot;
+		}
+
+		_undeclaredKindSessions[(pluginId, kind)] = sessionId;
+		return snapshot with { AcceptedKinds = [.. snapshot.AcceptedKinds, kind] };
 	}
 
 	private RemotePluginCapabilitySnapshot AcceptProbedVariables(
@@ -328,20 +349,30 @@ public sealed class RemotePluginIntegrationRegistrar : IRemotePluginIntegrationR
 	{
 		if (sessionId is null
 			|| !answered.Contains(CapabilityKinds.Variables)
-			|| !AcceptsUndeclaredVariables(pluginId, snapshot))
+			|| !AcceptsUndeclared(pluginId, CapabilityKinds.Variables, snapshot))
 		{
 			return snapshot;
 		}
 
-		_undeclaredVariablesSessions[pluginId] = sessionId;
+		_undeclaredKindSessions[(pluginId, CapabilityKinds.Variables)] = sessionId;
 		return snapshot with { AcceptedKinds = [.. snapshot.AcceptedKinds, CapabilityKinds.Variables] };
 	}
 
-	private static bool NeverDeclaredVariables(PluginSessionCapabilities session)
+	// Actions are never probed, so the store would otherwise keep a previous session's actions that this
+	// session neither negotiated nor announced, and list them as runnable.
+	private static RemotePluginCapabilitySnapshot WithoutUnacceptedActions(RemotePluginCapabilitySnapshot snapshot)
 	{
-		return !session.Capabilities.ContainsKey(CapabilityKinds.Variables)
+		return snapshot.Actions.Count == 0
+			|| snapshot.AcceptedKinds.Contains(CapabilityKinds.Actions, StringComparer.Ordinal)
+				? snapshot
+				: snapshot with { Actions = [] };
+	}
+
+	private static bool NeverDeclared(PluginSessionCapabilities session, string kind)
+	{
+		return !session.Capabilities.ContainsKey(kind)
 			&& session.DeclaredCapabilities.All(capability =>
-				!string.Equals(capability.Kind, CapabilityKinds.Variables, StringComparison.Ordinal));
+				!string.Equals(capability.Kind, kind, StringComparison.Ordinal));
 	}
 
 	private string? CurrentSessionId(string pluginId)
@@ -351,10 +382,10 @@ public sealed class RemotePluginIntegrationRegistrar : IRemotePluginIntegrationR
 			?.SessionId;
 	}
 
-	private bool AcceptedVariablesInCurrentSession(string pluginId, PluginSessionCapabilities session)
+	private bool AcceptedInCurrentSession(string pluginId, string kind, PluginSessionCapabilities session)
 	{
-		return _undeclaredVariablesSessions.TryGetValue(pluginId, out var acceptedIn)
-			&& NeverDeclaredVariables(session)
+		return _undeclaredKindSessions.TryGetValue((pluginId, kind), out var acceptedIn)
+			&& NeverDeclared(session, kind)
 			&& string.Equals(acceptedIn, CurrentSessionId(pluginId), StringComparison.Ordinal);
 	}
 
@@ -372,9 +403,12 @@ public sealed class RemotePluginIntegrationRegistrar : IRemotePluginIntegrationR
 			.Select(pair => pair.Key)
 			.ToList();
 
-		if (AcceptedVariablesInCurrentSession(pluginId, capabilities))
+		foreach (var kind in _perItemKinds)
 		{
-			acceptedKinds.Add(CapabilityKinds.Variables);
+			if (!acceptedKinds.Contains(kind) && AcceptedInCurrentSession(pluginId, kind, capabilities))
+			{
+				acceptedKinds.Add(kind);
+			}
 		}
 
 		var conflicts = Validate(pluginId, capabilities.DeclaredCapabilities, acceptedKinds);
@@ -388,7 +422,8 @@ public sealed class RemotePluginIntegrationRegistrar : IRemotePluginIntegrationR
 			return false;
 		}
 
-		var probeVariables = !acceptedKinds.Contains(CapabilityKinds.Variables) && NeverDeclaredVariables(capabilities);
+		var probeVariables = !acceptedKinds.Contains(CapabilityKinds.Variables)
+			&& NeverDeclared(capabilities, CapabilityKinds.Variables);
 		var sessionId = probeVariables ? CurrentSessionId(pluginId) : null;
 
 		var hadPriorSnapshot = _snapshotStore.Has(pluginId);
@@ -396,9 +431,9 @@ public sealed class RemotePluginIntegrationRegistrar : IRemotePluginIntegrationR
 				acceptedKinds,
 				cancellationToken,
 				probeVariables ? [CapabilityKinds.Variables] : null,
-				probeVariables
-					? (snapshot, answered) => AcceptProbedVariables(pluginId, sessionId, snapshot, answered)
-					: null)
+				(snapshot, answered) => WithoutUnacceptedActions(probeVariables
+					? AcceptProbedVariables(pluginId, sessionId, snapshot, answered)
+					: snapshot))
 			.ConfigureAwait(false);
 
 		if (refreshResult.TimedOutProbes.Count > 0)
@@ -1284,7 +1319,11 @@ public sealed class RemotePluginIntegrationRegistrar : IRemotePluginIntegrationR
 			return;
 		}
 
-		_undeclaredVariablesSessions.TryRemove(new KeyValuePair<string, string>(e.PluginId, e.SessionId));
+		foreach (var kind in _perItemKinds)
+		{
+			_undeclaredKindSessions.TryRemove(
+				new KeyValuePair<(string PluginId, string Kind), string>((e.PluginId, kind), e.SessionId));
+		}
 
 		_notificationManager?.CloseOwner(e.PluginId);
 

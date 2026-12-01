@@ -172,7 +172,8 @@ public sealed class RemotePluginSnapshotRefresher
 	public async Task<RemotePluginSnapshotRefreshResult> RefreshKindAsync(
 		string pluginId,
 		string kind,
-		CancellationToken cancellationToken)
+		CancellationToken cancellationToken,
+		Func<RemotePluginCapabilitySnapshot, RemotePluginCapabilitySnapshot>? adjust = null)
 	{
 		ArgumentException.ThrowIfNullOrEmpty(pluginId);
 		ArgumentException.ThrowIfNullOrEmpty(kind);
@@ -209,6 +210,11 @@ public sealed class RemotePluginSnapshotRefresher
 		catch (Exception exception) when (exception is RemoteCapabilityException or OperationCanceledException)
 		{
 			return new RemotePluginSnapshotRefreshResult(snapshot, [kind]) { Previous = previous };
+		}
+
+		if (adjust is not null)
+		{
+			snapshot = adjust(snapshot);
 		}
 
 		await _store.SaveAsync(snapshot, cancellationToken).ConfigureAwait(false);
