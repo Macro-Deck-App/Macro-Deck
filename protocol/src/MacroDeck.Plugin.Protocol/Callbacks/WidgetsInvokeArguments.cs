@@ -168,4 +168,30 @@ public sealed record WidgetDataDto
 
 	/// <summary>The stored data, always a JSON object.</summary>
 	public required JsonElement Data { get; init; }
+
+	/// <summary>Optional and additive: where the widget is placed. A host that predates it leaves it out,
+	/// and a plugin that predates it ignores it.</summary>
+	public WidgetGridPlacementDto? Placement { get; init; }
+}
+
+/// <summary>Wire mirror of <c>MacroDeck.Sdk.Widgets.WidgetGridPlacement</c>, in <see cref="WidgetDataDto" />.</summary>
+public sealed record WidgetGridPlacementDto
+{
+	public required string ProfileId { get; init; }
+
+	public required string FolderId { get; init; }
+
+	public required int Column { get; init; }
+
+	public required int Row { get; init; }
+
+	public required int ColumnSpan { get; init; }
+
+	public required int RowSpan { get; init; }
+
+	public required int FolderColumns { get; init; }
+
+	public required int FolderRows { get; init; }
+
+	public bool IsPinned { get; init; }
 }

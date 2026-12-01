@@ -1,3 +1,4 @@
+using System.Text.Json;
 using MacroDeck.Sdk.Widgets;
 
 namespace MacroDeck.Sdk.Tests.UnitTests.Widgets;
@@ -21,6 +22,31 @@ public class WidgetApiTests
 		var task = widgets.InvalidateIconAsync("current-track");
 
 		Assert.That(task.IsCompletedSuccessfully, Is.True);
+	}
+
+	[Test]
+	public void WidgetsChanged_can_be_subscribed_and_removed_on_an_implementer_that_predates_it()
+	{
+		IWidgetApi widgets = new Minimal();
+		EventHandler handler = (_, _) =>
+		{
+		};
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(() => widgets.WidgetsChanged += handler, Throws.Nothing);
+			Assert.That(() => widgets.WidgetsChanged -= handler, Throws.Nothing);
+		});
+	}
+
+	[Test]
+	public void A_snapshot_built_the_way_an_earlier_sdk_built_it_has_no_placement()
+	{
+		using var data = JsonDocument.Parse("{}");
+
+		var snapshot = new WidgetDataSnapshot("w1", "com.example::board", data.RootElement.Clone());
+
+		Assert.That(snapshot.Placement, Is.Null);
 	}
 
 	private sealed class Minimal : IWidgetApi

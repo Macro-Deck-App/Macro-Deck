@@ -56,20 +56,26 @@ internal sealed class ThrowingConfigFlowManager : IConfigFlowManager
 internal sealed class FakeFolderCache : IFolderCache
 {
 	private readonly FolderEntity _folder = new() { Id = Guid.NewGuid(), Name = "folder", Order = 0 };
+	private readonly List<FolderEntity> _otherFolders = [];
 
 	public void AddWidget(WidgetEntity widget)
 	{
 		_folder.Widgets.Add(widget);
 	}
 
+	public void AddFolder(FolderEntity folder)
+	{
+		_otherFolders.Add(folder);
+	}
+
 	public List<FolderEntity> GetAllFolders()
 	{
-		return [_folder];
+		return [_folder, .. _otherFolders];
 	}
 
 	public FolderEntity? GetFolderById(Guid id)
 	{
-		return id == _folder.Id ? _folder : null;
+		return id == _folder.Id ? _folder : _otherFolders.FirstOrDefault(folder => folder.Id == id);
 	}
 
 	public Task InitializeCache()
@@ -84,7 +90,7 @@ internal sealed class FakeFolderCache : IFolderCache
 
 	public List<FolderEntity> GetFoldersByProfileId(Guid profileId)
 	{
-		return [_folder];
+		return [_folder, .. _otherFolders.Where(folder => folder.ProfileId == profileId)];
 	}
 
 	public Task AddOrUpdate(FolderEntity folder)

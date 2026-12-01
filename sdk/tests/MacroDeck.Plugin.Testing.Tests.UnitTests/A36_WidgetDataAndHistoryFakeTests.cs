@@ -25,6 +25,39 @@ public class A36WidgetDataAndHistoryFakeTests
 	}
 
 	[Test]
+	public async Task A_seeded_move_is_announced_and_read_back_with_its_placement()
+	{
+		var api = new FakeWidgetApi();
+		using var document = JsonDocument.Parse("{}");
+		var changes = 0;
+		api.WidgetsChanged += (_, _) => changes++;
+		var placement = new WidgetGridPlacement
+		{
+			ProfileId = "p1",
+			FolderId = "f1",
+			Column = 2,
+			Row = 0,
+			ColumnSpan = 1,
+			RowSpan = 1,
+			FolderColumns = 5,
+			FolderRows = 3
+		};
+
+		api.SeedData(new WidgetDataSnapshot("widget-1", "com.example::board", document.RootElement.Clone())
+		{
+			Placement = placement
+		});
+		api.RaiseWidgetsChanged();
+		var read = await api.GetWidgetDataAsync("widget-1");
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(changes, Is.EqualTo(1));
+			Assert.That(read?.Placement, Is.EqualTo(placement));
+		});
+	}
+
+	[Test]
 	public async Task A_history_window_follows_the_recorded_samples_up_to_its_capacity()
 	{
 		var api = new FakeVariableApi();

@@ -62,7 +62,7 @@ internal sealed class RemoteIntegrationContext(
 
 	public IScriptApi Scripts { get; } = scripts;
 
-	public IWidgetApi Widgets { get; } = widgets;
+	public IWidgetApi Widgets { get; } = widgets.Lifecycle;
 
 	public IEventPublisher Events { get; } = events;
 

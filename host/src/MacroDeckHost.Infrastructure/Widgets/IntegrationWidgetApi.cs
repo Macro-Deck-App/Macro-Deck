@@ -11,12 +11,15 @@ namespace MacroDeckHost.Infrastructure.Widgets;
 /// calling, so <see cref="InvalidateIconAsync" /> - which must trust only the calling integration - needs
 /// the integration id bound at construction rather than threaded through every call.
 /// </summary>
-public sealed class IntegrationWidgetApi : IWidgetApi, IWidgetAppearanceOutcomeApi
+public sealed class IntegrationWidgetApi : IWidgetApi, IWidgetAppearanceOutcomeApi, IDisposable
 {
 	private readonly string _integrationId;
 	private readonly IWidgetApi _inner;
 	private readonly IWidgetIconInvalidator _iconInvalidator;
 	private readonly IWidgetDataReader? _data;
+	private readonly Lock _gate = new();
+	private EventHandler? _changed;
+	private bool _disposed;
 
 	public IntegrationWidgetApi(
 		string integrationId,
@@ -28,6 +31,68 @@ public sealed class IntegrationWidgetApi : IWidgetApi, IWidgetAppearanceOutcomeA
 		_inner = inner;
 		_iconInvalidator = iconInvalidator;
 		_data = data;
+	}
+
+	public event EventHandler? WidgetsChanged
+	{
+		add
+		{
+			lock (_gate)
+			{
+				if (_disposed || value is null)
+				{
+					return;
+				}
+
+				if (_changed is null)
+				{
+					_inner.WidgetsChanged += OnInnerWidgetsChanged;
+				}
+
+				_changed += value;
+			}
+		}
+		remove
+		{
+			lock (_gate)
+			{
+				if (_changed is null)
+				{
+					return;
+				}
+
+				_changed -= value;
+				if (_changed is null)
+				{
+					_inner.WidgetsChanged -= OnInnerWidgetsChanged;
+				}
+			}
+		}
+	}
+
+	public void Dispose()
+	{
+		lock (_gate)
+		{
+			if (_changed is not null)
+			{
+				_inner.WidgetsChanged -= OnInnerWidgetsChanged;
+			}
+
+			_disposed = true;
+			_changed = null;
+		}
+	}
+
+	private void OnInnerWidgetsChanged(object? sender, EventArgs e)
+	{
+		EventHandler? changed;
+		lock (_gate)
+		{
+			changed = _changed;
+		}
+
+		changed?.Invoke(this, EventArgs.Empty);
 	}
 
 	public Task<WidgetDataSnapshot?> GetWidgetDataAsync(string widgetId, CancellationToken cancellationToken = default)

@@ -6,6 +6,7 @@ using MacroDeck.Plugin.Protocol.Envelope;
 using MacroDeck.Plugin.Protocol.Errors;
 using MacroDeck.Plugin.Protocol.Serialization;
 using MacroDeck.Sdk.Variables;
+using MacroDeck.Sdk.Widgets;
 
 namespace MacroDeck.Plugin.Hosting.Tests.UnitTests;
 
@@ -37,6 +38,108 @@ public class RemoteWidgetDataAndHistoryTests
 			Assert.That(data?.WidgetTypeId, Is.EqualTo("com.example::chat"));
 			Assert.That(data?.Data.GetProperty("allowModeration").GetBoolean(), Is.False);
 		});
+	}
+
+	[Test]
+	public async Task A_widgets_placement_arrives_as_the_host_answered_it()
+	{
+		var host = new ScriptedHost
+		{
+			Answer = (_, _) => JsonSerializer.SerializeToElement(new WidgetDataDto
+				{
+					WidgetId = "w1",
+					WidgetTypeId = "com.example::board",
+					Data = JsonSerializer.SerializeToElement(new { }),
+					Placement = new WidgetGridPlacementDto
+					{
+						ProfileId = "p1",
+						FolderId = "f1",
+						Column = 3,
+						Row = 1,
+						ColumnSpan = 2,
+						RowSpan = 1,
+						FolderColumns = 8,
+						FolderRows = 4,
+						IsPinned = true
+					}
+				},
+				PluginProtocolJson.Options)
+		};
+
+		var data = await new RemoteWidgetApi(host,
+				new PluginConnectionState(),
+				new HostStateCache(new PluginConnectionState()))
+			.GetWidgetDataAsync("w1");
+
+		Assert.That(data?.Placement,
+			Is.EqualTo(new WidgetGridPlacement
+			{
+				ProfileId = "p1",
+				FolderId = "f1",
+				Column = 3,
+				Row = 1,
+				ColumnSpan = 2,
+				RowSpan = 1,
+				FolderColumns = 8,
+				FolderRows = 4,
+				IsPinned = true
+			}));
+	}
+
+	[Test]
+	public async Task A_macro_deck_that_predates_placement_answers_the_data_without_one()
+	{
+		var host = new ScriptedHost
+		{
+			Answer = (_, _) => JsonSerializer.SerializeToElement(new WidgetDataDto
+				{
+					WidgetId = "w1", WidgetTypeId = "com.example::board",
+					Data = JsonSerializer.SerializeToElement(new { })
+				},
+				PluginProtocolJson.Options)
+		};
+
+		var data = await new RemoteWidgetApi(host,
+				new PluginConnectionState(),
+				new HostStateCache(new PluginConnectionState()))
+			.GetWidgetDataAsync("w1");
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(data, Is.Not.Null);
+			Assert.That(data?.Placement, Is.Null);
+		});
+	}
+
+	[Test]
+	public async Task A_widgets_push_raises_WidgetsChanged()
+	{
+		var cache = new HostStateCache(new PluginConnectionState());
+		using var api = new RemoteWidgetApi(new ScriptedHost(), new PluginConnectionState(), cache);
+		var raised = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+		api.Lifecycle.WidgetsChanged += (_, _) => raised.TrySetResult();
+
+		cache.Apply(WidgetsPush());
+		await raised.Task.WaitAsync(TimeSpan.FromSeconds(5));
+
+		Assert.That(raised.Task.IsCompletedSuccessfully, Is.True);
+	}
+
+	[Test]
+	public async Task WidgetsChanged_handlers_subscribed_through_the_context_are_released_on_reinitialization()
+	{
+		var cache = new HostStateCache(new PluginConnectionState());
+		using var api = new RemoteWidgetApi(new ScriptedHost(), new PluginConnectionState(), cache);
+		var lifecycle = 0;
+		var injected = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+		api.Lifecycle.WidgetsChanged += (_, _) => Interlocked.Increment(ref lifecycle);
+		api.WidgetsChanged += (_, _) => injected.TrySetResult();
+
+		api.ReleaseLifecycleHandlers();
+		cache.Apply(WidgetsPush());
+		await injected.Task.WaitAsync(TimeSpan.FromSeconds(5));
+
+		Assert.That(Volatile.Read(ref lifecycle), Is.Zero);
 	}
 
 	[Test]
@@ -111,6 +214,20 @@ public class RemoteWidgetDataAndHistoryTests
 			=> new RemoteVariableApi(host).OpenHistoryAsync("someone_elses_count", 40));
 
 		Assert.That(exception!.ErrorCode, Is.EqualTo(VariableHistoryErrorCode.NotOwned));
+	}
+
+	private static ProtocolEnvelope WidgetsPush()
+	{
+		return new ProtocolEnvelope
+		{
+			Type = MessageTypes.HostState,
+			Id = Guid.NewGuid().ToString(),
+			Payload = JsonSerializer.SerializeToElement(new HostStatePayload
+				{
+					Api = HostApis.Widgets, Data = JsonSerializer.SerializeToElement(Array.Empty<object>())
+				},
+				PluginProtocolJson.Options)
+		};
 	}
 
 	private static HostInvocationException Unsupported()

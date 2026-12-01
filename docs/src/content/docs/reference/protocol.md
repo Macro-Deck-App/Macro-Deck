@@ -276,6 +276,10 @@ ignores, reading every declared variable instead. A newer host also reads the bo
 `CAPABILITY_UNSUPPORTED`, which `MacroDeck.Plugin.Hosting` turns into `false`, the same answer a client that
 cannot open links gets; see
 [Opening a link on the client that pressed](/ui/views/sessions/#opening-a-link-on-the-client-that-pressed).
+The `widgets` `get-data` answer later gained an optional `placement`, additively in major `3`, and the
+`widgets` `host.state` push now also follows folder and profile changes. A host that predates them leaves
+`placement` out, which `MacroDeck.Plugin.Hosting` reports as a `null` `Placement`, and an older plugin
+ignores it; see [Where the widget is placed](/ui/views/widget-types/#where-the-widget-is-placed).
 
 The `user-variables` `apply` and `create` arguments gained the optional `scriptId` and `automationId`
 next to `ownerWidgetId`, additively in major `3`, behind `IUserVariableApi.ApplyInContextAsync` and

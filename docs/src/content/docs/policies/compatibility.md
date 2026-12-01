@@ -220,6 +220,12 @@ What did **not** need a major:
   host ignores the field, so a patch carrying only it applies nothing there and `ApplyAsync` returns
   `false`. While a Slider's or History Graph's colour thresholds are on, a stored accent has no visible
   effect.
+- `WidgetDataSnapshot` gained `Placement` (the new `WidgetGridPlacement`), an init property that keeps the
+  record's constructor and deconstruction, and `IWidgetApi` gained the `WidgetsChanged` event, whose default
+  never raises. The `widgets` `get-data` answer gained an optional `placement`, and the `widgets`
+  `host.state` push now also follows folder and profile changes. An older host leaves `placement` out, which
+  the SDK reports as `null`, and pushes no widgets for a changed folder grid; an older plugin ignores the
+  field and receives the same push shape more often. `FakeWidgetApi` gained `RaiseWidgetsChanged`.
 - A provider's widget type can declare `WidgetAppearanceProperty.IconColor` in `AppearanceProperties`, and
   `UiWidgetAppearanceKeys`, `UiWidgetAppearanceValues` and `UiWidgetAppearanceFields` gained `IconColor`.
   Nothing on the wire changed: the declaration is a list of numbers and the patch already carried
