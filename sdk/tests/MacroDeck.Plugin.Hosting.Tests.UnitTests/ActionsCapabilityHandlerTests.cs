@@ -274,6 +274,40 @@ public class ActionsCapabilityHandlerTests
 	}
 
 	[Test]
+	public async Task The_trigger_type_and_block_id_are_bound_from_the_wire()
+	{
+		var action = new TestAction("play");
+		var handler = Handler(new TestIntegration(action));
+
+		await handler.InvokeAsync(
+			Invocation("play", arguments: new { triggerType = "onTouchStart", blockId = "block-1" }),
+			CancellationToken.None);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(action.LastContext!.TriggerType, Is.EqualTo("onTouchStart"));
+			Assert.That(action.LastContext!.BlockId, Is.EqualTo("block-1"));
+		});
+	}
+
+	[Test]
+	public async Task An_execute_from_a_host_that_predates_trigger_and_block_binds_none()
+	{
+		var action = new TestAction("play");
+		var handler = Handler(new TestIntegration(action));
+
+		await handler.InvokeAsync(
+			Invocation("play", arguments: new { ownerWidgetId = "widget-1", scriptId = "script-1" }),
+			CancellationToken.None);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(action.LastContext!.TriggerType, Is.Null);
+			Assert.That(action.LastContext!.BlockId, Is.Null);
+		});
+	}
+
+	[Test]
 	public async Task Origin_and_owner_widget_ids_are_bound_from_the_wire()
 	{
 		var action = new TestAction("play");

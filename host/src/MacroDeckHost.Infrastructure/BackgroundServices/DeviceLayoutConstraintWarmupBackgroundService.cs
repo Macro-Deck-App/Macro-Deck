@@ -7,18 +7,18 @@ namespace MacroDeckHost.Infrastructure.BackgroundServices;
 /// is not empty until the first device event arrives.</summary>
 public sealed class DeviceLayoutConstraintWarmupBackgroundService : HostReadyBackgroundService
 {
-	private readonly DeviceLayoutConstraintTracker _tracker;
+	private readonly DeviceLayoutConstraintRefresher _refresher;
 
 	public DeviceLayoutConstraintWarmupBackgroundService(
 		IHostApplicationLifetime lifetime,
-		DeviceLayoutConstraintTracker tracker)
+		DeviceLayoutConstraintRefresher refresher)
 		: base(lifetime)
 	{
-		_tracker = tracker;
+		_refresher = refresher;
 	}
 
 	protected override Task ExecuteWhenReady(CancellationToken stoppingToken)
 	{
-		return _tracker.RefreshAsync(stoppingToken);
+		return _refresher.RefreshAsync(stoppingToken);
 	}
 }
