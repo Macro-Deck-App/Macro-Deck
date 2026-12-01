@@ -188,6 +188,11 @@ $sidebar-width: 300px;
     visibility 0s;
 }
 
+// A modal is fixed to the viewport, so it shows on its own while the drawer around it stays parked.
+.editor-shell--compact .editor-shell-sidebar ::ng-deep shared-modal {
+  visibility: visible;
+}
+
 @media (prefers-reduced-motion: reduce) {
   // `transition: none` rather than a zeroed duration: the closed state delays `visibility` until
   // the slide has finished, and zeroing only the duration would leave that delay behind.
