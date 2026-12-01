@@ -516,6 +516,39 @@ covers it. Opening a page on someone's phone is visible and can be abused, so th
 The desktop UI runs on the computer Macro Deck runs on, so a press there opens the page in that computer's
 browser. What the page itself does is up to the site, as with any link the user follows.
 
+## Plugin pages in the configuration UI
+
+A plugin can show a page it serves itself inside its configuration with
+[`web-content`](/ui/views/configuration/#showing-a-page-your-plugin-serves). The page is the plugin's code
+running inside the desktop UI's window, so it is fenced in:
+
+- **Only the port the plugin's own session reported.** The element names a path; Macro Deck builds the
+  address from the loopback port the providing plugin's own session reported, never from a URL in the tree,
+  and only while that session is connected. A tree cannot point the frame at another plugin's session or at a
+  remote origin, and a port Macro Deck itself listens on is refused. The host does not check which process
+  owns the reported port: a plugin that reports another local service's port frames it in its own
+  configuration, still sandboxed, which grants nothing a process running as the user does not already have.
+- **Only on the computer that runs Macro Deck.** The host answers the address only to a request from that
+  computer (not through a USB bridge or a reverse proxy) and only for the session's own client. Everywhere
+  else the element draws its fallback.
+- **A sandboxed frame.** `sandbox="allow-scripts allow-forms"` and nothing more: an opaque origin, so no access
+  to the desktop UI's page, storage or cookies and no use of the user's session with the API; no top-level
+  navigation, no popups, no referrer (the desktop UI document also sets a `same-origin` referrer policy,
+  because the macOS webview sent the UI's address despite the frame's own policy), no permission-gated
+  features. The frame is loaded under the other
+  loopback name (`localhost` or `127.0.0.1`) than the UI's, because cookies ignore ports and the desktop
+  session cookie would otherwise reach the plugin's listener. The desktop UI's own document refuses to be
+  framed (`frame-ancestors 'none'`), so a page that navigates its own frame cannot load it there.
+- **Plugins serve the page sandboxed too.** A plugin must send `Content-Security-Policy: sandbox allow-scripts
+  allow-forms` with the page, so opening its address directly gives the same isolation.
+- **Not in desktop shells that cannot keep frames apart.** The desktop shell's channel to the native side
+  must not be reachable from a frame. That was verified on macOS. Windows' webview runs the shell's start
+  scripts in every frame, and Linux has not been verified, so the desktop app on those platforms draws the
+  fallback instead; a browser on that computer, which has no shell channel, draws the page.
+
+A plugin already runs as the user, so this does not defend against a hostile plugin's process. It keeps the
+page, which may load content the plugin did not write, from reaching Macro Deck.
+
 ## Battery devices
 
 Every plugin can read every [battery device](/features/batteries/) in Macro Deck: the ones other plugins

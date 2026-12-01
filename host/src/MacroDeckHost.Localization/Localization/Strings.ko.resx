@@ -20100,6 +20100,18 @@ Macro Deck 웹사이트에서 다운로드한 후 설치한 AppImage, DEB 또는
   <data name="UiRender.UnsupportedField" xml:space="preserve">
     <value>이 필드는 이 버전의 Macro Deck에서 지원되지 않습니다</value>
   </data>
+  <data name="UiRender.WebContentNotLocal" xml:space="preserve">
+    <value>이 페이지는 Macro Deck이 실행 중인 컴퓨터에서만 표시할 수 있습니다.</value>
+  </data>
+  <data name="UiRender.WebContentTitle" xml:space="preserve">
+    <value>플러그인 페이지</value>
+  </data>
+  <data name="UiRender.WebContentUnavailable" xml:space="preserve">
+    <value>이 페이지는 지금 사용할 수 없습니다.</value>
+  </data>
+  <data name="UiRender.WebContentUnsupportedPlatform" xml:space="preserve">
+    <value>이 페이지는 이 운영 체제의 Macro Deck 앱에서 아직 표시할 수 없습니다.</value>
+  </data>
   <data name="Update.Details.VersionHeading" xml:space="preserve">
     <value>Macro Deck {version}</value>
     <comment>[version:string]</comment>

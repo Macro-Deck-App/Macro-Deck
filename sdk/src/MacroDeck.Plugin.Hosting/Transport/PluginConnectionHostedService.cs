@@ -14,6 +14,8 @@ using MacroDeck.Plugin.Protocol.Reconnection;
 using MacroDeck.Plugin.Hosting.Localization;
 using MacroDeck.Plugin.Protocol.Limits;
 using MacroDeck.Plugin.Protocol.Versioning;
+using Microsoft.AspNetCore.Hosting.Server;
+using Microsoft.AspNetCore.Hosting.Server.Features;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
 using Serilog;
@@ -46,7 +48,8 @@ internal sealed class PluginConnectionHostedService(
 	IHostInvoker hostInvoker,
 	HostStateCache hostStateCache,
 	IPluginAssetUploader assetUploader,
-	IPluginHostAssetReceiver hostAssets) : IHostedService, IAsyncDisposable
+	IPluginHostAssetReceiver hostAssets,
+	IServer server) : IHostedService, IAsyncDisposable
 {
 	// The const names compile into this assembly, so a newer Protocol package next to an older Hosting
 	// cannot opt it into a behaviour it does not implement.
@@ -392,8 +395,12 @@ internal sealed class PluginConnectionHostedService(
 
 		state.DeclaredCapabilities = declared.Count;
 
+		var listenerPort = await ResolveListenerPortAsync(cancellationToken);
 		var response = await registrationClient.CreateSessionAsync(credentials,
-			BuildSessionRequest(declared, metadata, SdkUsageManifestReader.Read(Assembly.GetEntryAssembly())),
+			BuildSessionRequest(declared,
+				metadata,
+				SdkUsageManifestReader.Read(Assembly.GetEntryAssembly()),
+				listenerPort),
 			cancellationToken);
 
 		foreach (var rejected in response.Capabilities.Where(capability => !capability.Accepted))
@@ -427,7 +434,8 @@ internal sealed class PluginConnectionHostedService(
 	internal static PluginSessionRequest BuildSessionRequest(
 		IReadOnlyList<DeclaredCapability> declared,
 		PluginMetadata metadata,
-		PluginSdkUsage? sdkUsage)
+		PluginSdkUsage? sdkUsage,
+		int? listenerPort = null)
 	{
 		return new PluginSessionRequest
 		{
@@ -440,8 +448,43 @@ internal sealed class PluginConnectionHostedService(
 			DeclaredName = metadata.Name,
 			DeclaredVersion = metadata.Version,
 			Sdk = sdkUsage,
-			HostApiFeatures = _implementedHostApiFeatures
+			HostApiFeatures = _implementedHostApiFeatures,
+			ListenerPort = listenerPort
 		};
+	}
+
+	internal static int? LoopbackListenerPort(IEnumerable<string> addresses)
+	{
+		foreach (var address in addresses)
+		{
+			if (Uri.TryCreate(address, UriKind.Absolute, out var uri)
+				&& uri.Scheme == Uri.UriSchemeHttp
+				&& uri.IsLoopback
+				&& uri.HostNameType != UriHostNameType.IPv6
+				&& uri.Port is > 0 and <= IPEndPoint.MaxPort)
+			{
+				return uri.Port;
+			}
+		}
+
+		return null;
+	}
+
+	// Kestrel publishes the bound port only once the application has started, and a session opened earlier
+	// would go without it until the next reconnect.
+	private async Task<int?> ResolveListenerPortAsync(CancellationToken cancellationToken)
+	{
+		if (!lifetime.ApplicationStarted.IsCancellationRequested)
+		{
+			var started = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+			await using (lifetime.ApplicationStarted.Register(() => started.TrySetResult()))
+			{
+				await started.Task.WaitAsync(cancellationToken);
+			}
+		}
+
+		var addresses = server.Features.Get<IServerAddressesFeature>()?.Addresses;
+		return addresses is null ? null : LoopbackListenerPort(addresses);
 	}
 
 	private static bool SameHost(string left, string right)

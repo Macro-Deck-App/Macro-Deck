@@ -20100,6 +20100,18 @@ Macro Deck установлен из репозитория APT, поэтому 
   <data name="UiRender.UnsupportedField" xml:space="preserve">
     <value>Это поле не поддерживается этой версией Macro Deck</value>
   </data>
+  <data name="UiRender.WebContentNotLocal" xml:space="preserve">
+    <value>Эту страницу можно показать только на компьютере, на котором работает Macro Deck.</value>
+  </data>
+  <data name="UiRender.WebContentTitle" xml:space="preserve">
+    <value>Страница плагина</value>
+  </data>
+  <data name="UiRender.WebContentUnavailable" xml:space="preserve">
+    <value>Эта страница сейчас недоступна.</value>
+  </data>
+  <data name="UiRender.WebContentUnsupportedPlatform" xml:space="preserve">
+    <value>Эту страницу пока нельзя показать в приложении Macro Deck в этой операционной системе.</value>
+  </data>
   <data name="Update.Details.VersionHeading" xml:space="preserve">
     <value>Macro Deck {version}</value>
     <comment>[version:string]</comment>

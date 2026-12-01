@@ -72,6 +72,8 @@ public sealed class PluginSessionRecord
 
 	public IReadOnlyList<string> HostApiFeatures { get; init; } = [];
 
+	public int? ListenerPort { get; init; }
+
 	public required IReadOnlyDictionary<string, CapabilityNegotiationResult> Capabilities { get; set; }
 
 	public required IReadOnlyList<DeclaredCapability> DeclaredCapabilities { get; set; }
@@ -164,6 +166,11 @@ public interface IPluginSessionRegistry
 	bool HasHostApiFeature(string pluginId, string feature)
 	{
 		return false;
+	}
+
+	int? GetListenerPort(string pluginId)
+	{
+		return null;
 	}
 
 	IReadOnlyDictionary<string, CapabilityNegotiationResult>? UpdateDeclaredCapabilities(
@@ -444,6 +451,18 @@ public class PluginSessionRegistry : IPluginSessionRegistry
 			return _sessionIdByPluginId.TryGetValue(pluginId, out var sessionId)
 				&& _bySessionId.TryGetValue(sessionId, out var record)
 					? record.NegotiatedVersion
+					: null;
+		}
+	}
+
+	public int? GetListenerPort(string pluginId)
+	{
+		lock (_gate)
+		{
+			return _sessionIdByPluginId.TryGetValue(pluginId, out var sessionId)
+				&& _bySessionId.TryGetValue(sessionId, out var record)
+				&& record.State == PluginSessionState.Connected
+					? record.ListenerPort
 					: null;
 		}
 	}

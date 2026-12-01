@@ -884,6 +884,14 @@ components:
             so a self-updating plugin reports its new version without re-enrolling.
         sdk:
           $ref: "#/components/schemas/PluginSdkUsage"
+        listenerPort:
+          type: integer
+          nullable: true
+          minimum: 1
+          maximum: 65535
+          description: >-
+            The loopback port of the plugin's own HTTP listener. Optional and additive - the host frames a page the
+            plugin serves on this port only, while the session is connected; a value outside 1..65535 is ignored.
 
     PluginSdkUsage:
       type: object

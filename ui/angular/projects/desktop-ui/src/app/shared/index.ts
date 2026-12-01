@@ -31,6 +31,7 @@ export {
   type UiSessionOpenRequestSource,
   type UiSessionRejection,
   UiSessionService,
+  type UiWebContentAvailability,
 } from './services/ui-session.service';
 export { VariableService } from './services/variable.service';
 export { WidgetClipboardService } from './services/widget-clipboard.service';

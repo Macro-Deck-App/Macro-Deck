@@ -202,6 +202,15 @@ with `Configure` runs after the SDK's and cannot answer them, and a constant pat
 MDP2005. The plugin's own listener defaults to loopback; exposing custom endpoints to the network is a
 separate, explicit security decision.
 
+## The plugin's own listener
+
+The SDK reports the loopback port its listener is bound to when it opens a session
+(`PluginSessionRequest.listenerPort`), after the application has started. Only an `http` address on
+`127.0.0.1` or `localhost` is reported, because the page is addressed by one of those two names; a listener
+bound only to `[::1]` or to a network address reports none. The
+host uses the port for one thing: to frame a page the plugin serves in its configuration, see
+[Showing a page your plugin serves](/ui/views/configuration/#showing-a-page-your-plugin-serves).
+
 ## Errors and connection loss
 
 | Option | Default | Effect |

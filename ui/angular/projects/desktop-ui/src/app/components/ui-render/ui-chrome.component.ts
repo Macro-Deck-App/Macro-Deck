@@ -11,6 +11,7 @@ import { CopyValueComponent } from '../copy-value/copy-value.component';
 import { UiRenderContext } from './ui-render-context';
 import { UI_CHROME_TYPES } from './ui-chrome-types.util';
 import { UiNodeComponent } from './ui-node.component';
+import { UiWebContentComponent } from './ui-web-content.component';
 import { ExternalLinkService } from '../../services/external-link.service';
 
 const Primitives = UiConfigPrimitives;
@@ -70,6 +71,7 @@ function isExternalUrl(url: string): boolean {
     RailPageComponent,
     SegmentedControlComponent,
     ToggleSwitchComponent,
+    UiWebContentComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -367,6 +369,9 @@ function isExternalUrl(url: string): boolean {
             </div>
           }
         </shared-empty-state>
+      }
+      @case (types.WebContent) {
+        <shared-ui-web-content [node]="node()" />
       }
       @case (types.WidgetConfiguration) {
         <div class="config-chrome-widget-configuration">

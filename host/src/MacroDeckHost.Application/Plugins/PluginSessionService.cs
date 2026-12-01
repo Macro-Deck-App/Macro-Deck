@@ -1,3 +1,4 @@
+using System.Net;
 using MacroDeck.Plugin.Protocol.Callbacks;
 using MacroDeck.Plugin.Protocol.Handshake;
 using MacroDeck.Plugin.Protocol.Limits;
@@ -180,6 +181,9 @@ public class PluginSessionService : IPluginSessionService
 			DeclaredName = request.DeclaredName,
 			DeclaredVersion = request.DeclaredVersion,
 			HostApiFeatures = KnownFeatures(request.HostApiFeatures),
+			ListenerPort = request.ListenerPort is > IPEndPoint.MinPort and <= IPEndPoint.MaxPort
+				? request.ListenerPort
+				: null,
 			Capabilities = capabilityResults.ToDictionary(c => c.Kind, StringComparer.Ordinal),
 			DeclaredCapabilities = request.Capabilities,
 			State = PluginSessionState.Awaiting,

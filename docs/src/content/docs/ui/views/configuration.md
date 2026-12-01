@@ -567,6 +567,52 @@ new UiConfigSection
 A renderer that predates `section` declines it and draws the node's `Fallback`, so give it one that shows the
 same fields unless the form is only ever drawn by a renderer you know.
 
+## Showing a page your plugin serves
+
+`UiWebContent` (`web-content`) frames a page your plugin serves from its own listener, for a settings
+surface that already exists as a web page: an embedded device UI, an existing web configuration, an
+authorization helper. It names a **path** on your listener, never a URL; Macro Deck builds the address from
+the loopback port your plugin's session reported, so the element can only ever show your own listener.
+
+```csharp
+new UiWebContent
+{
+    Key = "device-page",
+    Path = "/device/settings",
+    Height = 480,
+    Label = "Device settings",
+    Fallback = new UiProse { Text = "Open Macro Deck on the computer it runs on to change the device settings." },
+}
+```
+
+```csharp
+// The listener is the plugin's own WebApplication.
+app.WebApplication.MapGet("/device/settings", (HttpContext context) =>
+{
+    context.Response.Headers.ContentSecurityPolicy = "sandbox allow-scripts allow-forms";
+    return Results.Content(settingsHtml, "text/html");
+});
+```
+
+| Contract | |
+| --- | --- |
+| `Path` | Starts with `/` and may carry a query. A value with a scheme, a host, a leading `//` or a backslash is not drawn. |
+| `Height` | Pixels, clamped to 120..1200; absent draws 360. The frame always takes the available width. |
+| `Label` | The frame's accessible name. Absent uses a generic one. |
+| Isolation | The frame is sandboxed with `allow-scripts allow-forms` and nothing else: an opaque origin, no access to the page around it, no referrer, none of Macro Deck's cookies or storage, no top-level navigation, no popups. |
+| Talking to your plugin | The page reaches your listener like any other page would, for example with a WebSocket to the same port. Its requests carry `Origin: null`, so accept that origin on the routes the page uses. Do not rely on the host name: the page is loaded as `localhost` or `127.0.0.1`. |
+| Where it is drawn | Only by the desktop UI, only on the computer that runs Macro Deck, and inside the desktop app only on macOS for now; a browser on that computer draws it on any platform. The web client, the Companion app and hardware keys never draw it. |
+| Otherwise | The node's `Fallback`, or a short explanation when there is none: not on this computer, not in the app on this operating system, or not available (your session reported no listener, an in-process provider, a path that is not drawn). |
+
+**Serve the page with `Content-Security-Policy: sandbox allow-scripts allow-forms`.** This is a requirement,
+not a suggestion: someone who opens the address directly then gets the same isolation as the frame. Your
+listener binds loopback by default; keep it that way - see [the security policy](/policies/security/#plugin-pages-in-the-configuration-ui).
+
+The port comes from `PluginSessionRequest.listenerPort`, which `MacroDeck.Plugin.Hosting` fills in from the
+listener it is actually bound to - see [Plugin hosting](/reference/plugin-hosting/#the-plugins-own-listener).
+A plugin built against an older SDK sends no port, so its elements draw their fallback. A renderer that
+predates `web-content` declines it and draws the fallback too, so give the element one.
+
 ## Putting a question to the user
 
 `UiConfigDialog` is a modal dialog shown for as long as the node is in the tree, so a provider opens it by

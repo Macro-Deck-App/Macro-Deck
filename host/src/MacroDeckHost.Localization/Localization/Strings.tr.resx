@@ -20100,6 +20100,18 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
   <data name="UiRender.UnsupportedField" xml:space="preserve">
     <value>Bu alan, bu Macro Deck sürümünde desteklenmiyor</value>
   </data>
+  <data name="UiRender.WebContentNotLocal" xml:space="preserve">
+    <value>Bu sayfa yalnızca Macro Deck'in çalıştığı bilgisayarda gösterilebilir.</value>
+  </data>
+  <data name="UiRender.WebContentTitle" xml:space="preserve">
+    <value>Eklenti sayfası</value>
+  </data>
+  <data name="UiRender.WebContentUnavailable" xml:space="preserve">
+    <value>Bu sayfa şu anda kullanılamıyor.</value>
+  </data>
+  <data name="UiRender.WebContentUnsupportedPlatform" xml:space="preserve">
+    <value>Bu sayfa bu işletim sisteminde Macro Deck uygulamasında henüz gösterilemiyor.</value>
+  </data>
   <data name="Update.Details.VersionHeading" xml:space="preserve">
     <value>Macro Deck {version}</value>
     <comment>[version:string]</comment>

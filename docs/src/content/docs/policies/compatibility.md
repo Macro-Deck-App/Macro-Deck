@@ -590,6 +590,13 @@ badge.
 (`UiConfigEvents.Reset`); `UiModelVersions` did not move. An older reader declines the type and draws the
 node's explicit fallback, and never sends `reset`.
 
+[Plugin pages in the configuration UI](/ui/views/configuration/#showing-a-page-your-plugin-serves) added
+the configuration type `web-content` (`UiWebContent`) and the properties `path` and `height`, and an optional
+`listenerPort` on the session request (`PluginSessionRequest.ListenerPort`), which `MacroDeck.Plugin.Hosting`
+fills in automatically; `UiModelVersions` and the protocol version did not move. An older reader declines the
+type and draws the node's explicit fallback. A plugin built against an older SDK sends no port and its
+elements draw their fallback; an older host ignores the port.
+
 ### What "maintained per major" means in practice
 
 - **Within an SDK major**, nothing frozen is removed or changed incompatibly. A minor or patch may add,

@@ -20099,6 +20099,18 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
   <data name="UiRender.UnsupportedField" xml:space="preserve">
     <value>To pole nie jest obsługiwane w tej wersji Macro Deck</value>
   </data>
+  <data name="UiRender.WebContentNotLocal" xml:space="preserve">
+    <value>Tę stronę można wyświetlić tylko na komputerze, na którym działa Macro Deck.</value>
+  </data>
+  <data name="UiRender.WebContentTitle" xml:space="preserve">
+    <value>Strona wtyczki</value>
+  </data>
+  <data name="UiRender.WebContentUnavailable" xml:space="preserve">
+    <value>Ta strona jest obecnie niedostępna.</value>
+  </data>
+  <data name="UiRender.WebContentUnsupportedPlatform" xml:space="preserve">
+    <value>Tej strony nie można jeszcze wyświetlić w aplikacji Macro Deck w tym systemie operacyjnym.</value>
+  </data>
   <data name="Update.Details.VersionHeading" xml:space="preserve">
     <value>Macro Deck {version}</value>
     <comment>[version:string]</comment>

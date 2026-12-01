@@ -20099,6 +20099,18 @@ Esta copia portátil no se actualiza sola. Descarga el ZIP portátil desde el si
   <data name="UiRender.UnsupportedField" xml:space="preserve">
     <value>Esta versión de Macro Deck no admite este campo</value>
   </data>
+  <data name="UiRender.WebContentNotLocal" xml:space="preserve">
+    <value>Esta página solo se puede mostrar en el ordenador donde se ejecuta Macro Deck.</value>
+  </data>
+  <data name="UiRender.WebContentTitle" xml:space="preserve">
+    <value>Página del plugin</value>
+  </data>
+  <data name="UiRender.WebContentUnavailable" xml:space="preserve">
+    <value>Esta página no está disponible en este momento.</value>
+  </data>
+  <data name="UiRender.WebContentUnsupportedPlatform" xml:space="preserve">
+    <value>Esta página aún no se puede mostrar en la app de Macro Deck en este sistema operativo.</value>
+  </data>
   <data name="Update.Details.VersionHeading" xml:space="preserve">
     <value>Macro Deck {version}</value>
     <comment>[version:string]</comment>

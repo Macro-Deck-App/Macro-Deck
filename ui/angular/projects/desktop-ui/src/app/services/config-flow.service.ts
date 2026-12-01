@@ -1,7 +1,7 @@
 import { Injectable, computed, effect, inject, signal, untracked } from '@angular/core';
 import { filter, take } from 'rxjs';
 import { ActionParameterType, AppStrings, ConfigFlowAuthorizedNotification, ConfigFlowStepDto, LocalizedText, UiConfigEntryPoints, UiConfigEvents, resolveLocalizedText } from '@macro-deck/runtime';
-import { ApiService, LocalizationService, UiSessionHandle, UiSessionService } from '@shared';
+import { ApiService, LocalizationService, UiSessionHandle, UiSessionService, type UiWebContentAvailability } from '@shared';
 import type { UiNode, UiNodeEvent } from '@macro-deck/runtime';
 import { isFieldVisible } from '../domain/parameter-visibility.util';
 import { ExternalLinkService } from './external-link.service';
@@ -25,6 +25,13 @@ export class ConfigFlowService {
   private readonly session = signal<UiSessionHandle | null>(null);
 
   readonly root = computed<UiNode | null>(() => this.session()?.root() ?? null);
+
+  readonly resolveWebContent = computed(() => {
+    const session = this.session();
+    session?.generation();
+    return (): Promise<UiWebContentAvailability> =>
+      session?.resolveWebContent?.() ?? Promise.resolve({ kind: 'unavailable' });
+  });
 
   readonly integrationId = signal<string | null>(null);
   readonly flowId = signal<string | null>(null);

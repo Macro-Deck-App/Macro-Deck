@@ -362,6 +362,18 @@ after the next prompt and the exit code is lost. Run it from a batch file, which
 `& "Macro Deck.exe" --version | Out-String` for the output. On macOS, run the program inside the app
 bundle directly, not with `open`.
 
+## A plugin's settings page is not shown
+
+Some plugins show a page of their own inside their settings. Instead of the page you see a short note:
+
+- **"This page can only be shown on the computer that runs Macro Deck."** You are configuring Macro Deck from
+  another computer. Open the settings in the Macro Deck app on the computer it runs on.
+- **"This page can't be shown in the Macro Deck app on this operating system yet."** The Macro Deck app shows
+  plugin pages on macOS only for now. The plugin's own documentation may name another way to reach the same
+  settings.
+- **"This page isn't available right now."** The plugin is not running or not connected, or it is too old to
+  offer the page. Check the plugin under Plugins and update it.
+
 ## Plugins show up as dotnet in Task Manager
 
 Most plugins run on the .NET runtime that comes with Macro Deck, so Task Manager and Activity Monitor

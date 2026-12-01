@@ -92,6 +92,8 @@ export const UiConfigProperties = {
   Rows: 'rows',
   Modified: 'modified',
   MemoryKey: 'memoryKey',
+  Path: 'path',
+  Height: 'height',
 } as const;
 
 export interface UiNodeOption {

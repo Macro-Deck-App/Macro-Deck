@@ -62,6 +62,8 @@ public class UiConfigVocabularyTests
 
 	private static readonly string[] _expectedSections = ["section"];
 
+	private static readonly string[] _expectedWebContent = ["web-content"];
+
 	private static readonly string[] _expectedEvents =
 	[
 		"change", "submit", "cancel", "back", "activate", "expand", "collapse", "open", "filter", "reload",
@@ -95,6 +97,7 @@ public class UiConfigVocabularyTests
 			.Concat(_expectedLaterChrome)
 			.Concat(_expectedPageLayout)
 			.Concat(_expectedSections)
+			.Concat(_expectedWebContent)
 			.ToArray();
 
 		Assert.Multiple(() =>
@@ -103,10 +106,10 @@ public class UiConfigVocabularyTests
 				Is.EqualTo(expected).AsCollection,
 				"the primitive vocabulary is the 27 control names, then the 8 high-level controls, then the "
 				+ "17 chrome names, then the 3 widget configuration regions, then later chrome, then the 4 page "
-				+ "layout types, then the collapsible section, in order");
-			Assert.That(UiConfigPrimitives.WellKnown, Has.Count.EqualTo(63));
+				+ "layout types, then the collapsible section, then web content, in order");
+			Assert.That(UiConfigPrimitives.WellKnown, Has.Count.EqualTo(64));
 			Assert.That(UiConfigPrimitives.WellKnown.Distinct(StringComparer.Ordinal).Count(),
-				Is.EqualTo(63));
+				Is.EqualTo(64));
 
 			foreach (var forbidden in _forbiddenPrimitives)
 			{
@@ -673,7 +676,8 @@ public class UiConfigVocabularyTests
 									Key = "nothing", Icon = "file", Title = "No script", Text = "Pick one."
 								}
 							]
-						}
+						},
+						new UiWebContent { Key = "device-page", Path = "/settings", Height = 480, Label = "Device" }
 					]
 				}
 			]

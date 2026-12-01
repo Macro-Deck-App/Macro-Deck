@@ -6,7 +6,7 @@ import type { UiNode, UiNodeEvent } from '@macro-deck/runtime';
 import { ButtonComponent, TranslatePipe, UiSessionHandle, UiSessionRejection, UiSessionService } from '@shared';
 import { EmptyStateComponent } from '../../feedback/empty-state/empty-state.component';
 import { LoadingStateComponent } from '../../feedback/loading-state/loading-state.component';
-import { UiContentUploader } from '../../ui-render/ui-render-context';
+import { UiContentUploader, UiWebContentResolver } from '../../ui-render/ui-render-context';
 import { UiTreeComponent } from '../../ui-render/ui-tree.component';
 
 @Component({
@@ -31,7 +31,11 @@ import { UiTreeComponent } from '../../ui-render/ui-tree.component';
           </shared-button>
         </shared-empty-state>
       } @else if (root(); as node) {
-        <shared-ui-tree [root]="node" [contentUploader]="contentUploader" (nodeEvent)="onNodeEvent($event)" />
+        <shared-ui-tree
+          [root]="node"
+          [contentUploader]="contentUploader"
+          [webContentResolver]="resolveWebContent()"
+          (nodeEvent)="onNodeEvent($event)" />
       } @else {
         <shared-loading-state />
       }
@@ -57,6 +61,12 @@ export class IntegrationUiPagePanelComponent {
 
   protected readonly contentUploader: UiContentUploader = (nodeId, text) =>
     this.session()?.uploadContent?.(nodeId, text) ?? Promise.resolve(null);
+
+  protected readonly resolveWebContent = computed<UiWebContentResolver>(() => {
+    const session = this.session();
+    session?.generation();
+    return () => session?.resolveWebContent?.() ?? Promise.resolve({ kind: 'unavailable' });
+  });
 
   constructor() {
     effect(() => {

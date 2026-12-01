@@ -20100,6 +20100,18 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
   <data name="UiRender.UnsupportedField" xml:space="preserve">
     <value>此版本的 Macro Deck 不支援此欄位</value>
   </data>
+  <data name="UiRender.WebContentNotLocal" xml:space="preserve">
+    <value>此頁面只能在執行 Macro Deck 的電腦上顯示。</value>
+  </data>
+  <data name="UiRender.WebContentTitle" xml:space="preserve">
+    <value>外掛頁面</value>
+  </data>
+  <data name="UiRender.WebContentUnavailable" xml:space="preserve">
+    <value>此頁面目前無法使用。</value>
+  </data>
+  <data name="UiRender.WebContentUnsupportedPlatform" xml:space="preserve">
+    <value>此頁面目前還無法在此作業系統的 Macro Deck 應用程式中顯示。</value>
+  </data>
   <data name="Update.Details.VersionHeading" xml:space="preserve">
     <value>Macro Deck {version}</value>
     <comment>[version:string]</comment>

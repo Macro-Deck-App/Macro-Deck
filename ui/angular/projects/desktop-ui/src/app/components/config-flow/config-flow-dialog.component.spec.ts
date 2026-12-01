@@ -36,6 +36,7 @@ function makeFlowStub(step: ConfigFlowStepDto | null) {
     canSubmitWith: (current: Record<string, unknown>) => (step?.fields ?? []).every(field =>
       !(field as { required?: boolean }).required || ![undefined, null, ''].includes(current[(field as { name: string }).name] as never)),
     canGoBack: signal(false),
+    resolveWebContent: signal(() => Promise.resolve({ kind: 'unavailable' as const })),
     back: () => { backCalls++; },
     setValue: (name: string, value: unknown) => {
       setValues.push([name, value]);

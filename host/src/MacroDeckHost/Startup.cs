@@ -370,6 +370,7 @@ public class Startup
 		services.AddSingleton<IUiSessionSink>(provider => provider.GetRequiredService<UiSessionBroker>());
 		services.AddSingleton<IUiEventOriginTracker>(provider => provider.GetRequiredService<UiSessionBroker>());
 		services.AddSingleton<UiUploadStore>();
+		services.AddSingleton<UiWebContentResolver>();
 		services.AddSingleton<UiEventOrigins>();
 		services.AddSingleton<UiClientFeatures>();
 		services.AddSingleton<IConfigUiSessionOpener, ConfigUiSessionOpener>();

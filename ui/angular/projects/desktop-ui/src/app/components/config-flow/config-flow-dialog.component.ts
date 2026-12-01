@@ -68,7 +68,7 @@ const COPY_FALLBACK_Z_INDEX = 1100;
         @if (flow.message()) {
           <div class="cfd-banner">{{ flow.message() }}</div>
         }
-        <shared-ui-tree [root]="node" (nodeEvent)="onTreeEvent($event)" />
+        <shared-ui-tree [root]="node" [webContentResolver]="flow.resolveWebContent()" (nodeEvent)="onTreeEvent($event)" />
       } @else if (flow.step(); as step) {
         @if (step.description) {
           <p class="cfd-description">{{ step.description | localizedText }}</p>

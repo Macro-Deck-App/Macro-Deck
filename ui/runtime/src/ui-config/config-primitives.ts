@@ -65,6 +65,7 @@ export const UiConfigPrimitives = {
   ListItem: 'list-item',
   EmptyState: 'empty-state',
   Section: 'section',
+  WebContent: 'web-content',
 } as const;
 
 export const UI_CONFIG_PRIMITIVES_WELL_KNOWN: readonly string[] = [
@@ -87,5 +88,5 @@ export const UI_CONFIG_PRIMITIVES_WELL_KNOWN: readonly string[] = [
   UiConfigPrimitives.WidgetConfiguration, UiConfigPrimitives.WidgetProperties,
   UiConfigPrimitives.WidgetEditor, UiConfigPrimitives.Status, UiConfigPrimitives.Menu,
   UiConfigPrimitives.Dialog, UiConfigPrimitives.Split, UiConfigPrimitives.List, UiConfigPrimitives.ListItem,
-  UiConfigPrimitives.EmptyState, UiConfigPrimitives.Section,
+  UiConfigPrimitives.EmptyState, UiConfigPrimitives.Section, UiConfigPrimitives.WebContent,
 ];

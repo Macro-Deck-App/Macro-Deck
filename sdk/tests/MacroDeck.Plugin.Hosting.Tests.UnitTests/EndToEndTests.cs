@@ -105,6 +105,25 @@ public class EndToEndTests
 	}
 
 	[Test]
+	public async Task The_session_request_reports_the_loopback_port_the_plugins_own_listener_serves_on()
+	{
+		await using var plugin = Builder().Build();
+		await plugin.StartAsync();
+
+		await _host.ConnectedAsync().WaitAsync(TimeSpan.FromSeconds(10));
+
+		var served = new Uri(plugin.WebApplication.Services.GetRequiredService<IServer>()
+			.Features.Get<IServerAddressesFeature>()!
+			.Addresses.First());
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(served.IsLoopback, Is.True);
+			Assert.That(_host.Sessions.Single().ListenerPort, Is.EqualTo(served.Port));
+		});
+	}
+
+	[Test]
 	public async Task The_upgrade_carries_the_session_token_and_the_subprotocol_but_never_the_secret()
 	{
 		await using var plugin = Builder().Build();

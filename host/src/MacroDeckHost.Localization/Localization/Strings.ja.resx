@@ -20100,6 +20100,18 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
   <data name="UiRender.UnsupportedField" xml:space="preserve">
     <value>このフィールドはこのバージョンの Macro Deck ではサポートされていません</value>
   </data>
+  <data name="UiRender.WebContentNotLocal" xml:space="preserve">
+    <value>このページは Macro Deck を実行しているコンピューターでのみ表示できます。</value>
+  </data>
+  <data name="UiRender.WebContentTitle" xml:space="preserve">
+    <value>プラグインのページ</value>
+  </data>
+  <data name="UiRender.WebContentUnavailable" xml:space="preserve">
+    <value>このページは現在利用できません。</value>
+  </data>
+  <data name="UiRender.WebContentUnsupportedPlatform" xml:space="preserve">
+    <value>このページは、このオペレーティングシステムの Macro Deck アプリではまだ表示できません。</value>
+  </data>
   <data name="Update.Details.VersionHeading" xml:space="preserve">
     <value>Macro Deck {version}</value>
     <comment>[version:string]</comment>

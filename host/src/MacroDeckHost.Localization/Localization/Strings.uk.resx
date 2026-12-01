@@ -20100,6 +20100,18 @@ Macro Deck встановлено з репозиторію APT, тож післ
   <data name="UiRender.UnsupportedField" xml:space="preserve">
     <value>Це поле не підтримується цією версією Macro Deck</value>
   </data>
+  <data name="UiRender.WebContentNotLocal" xml:space="preserve">
+    <value>Цю сторінку можна показати лише на комп'ютері, на якому працює Macro Deck.</value>
+  </data>
+  <data name="UiRender.WebContentTitle" xml:space="preserve">
+    <value>Сторінка плагіна</value>
+  </data>
+  <data name="UiRender.WebContentUnavailable" xml:space="preserve">
+    <value>Ця сторінка зараз недоступна.</value>
+  </data>
+  <data name="UiRender.WebContentUnsupportedPlatform" xml:space="preserve">
+    <value>Цю сторінку поки не можна показати в застосунку Macro Deck у цій операційній системі.</value>
+  </data>
   <data name="Update.Details.VersionHeading" xml:space="preserve">
     <value>Macro Deck {version}</value>
     <comment>[version:string]</comment>

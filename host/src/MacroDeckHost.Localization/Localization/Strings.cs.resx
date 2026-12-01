@@ -20099,6 +20099,18 @@ Tato přenosná kopie se neaktualizuje sama. Stáhněte přenosný ZIP z webu Ma
   <data name="UiRender.UnsupportedField" xml:space="preserve">
     <value>Toto pole není v této verzi Macro Deck podporováno</value>
   </data>
+  <data name="UiRender.WebContentNotLocal" xml:space="preserve">
+    <value>Tuto stránku lze zobrazit pouze na počítači, na kterém běží Macro Deck.</value>
+  </data>
+  <data name="UiRender.WebContentTitle" xml:space="preserve">
+    <value>Stránka pluginu</value>
+  </data>
+  <data name="UiRender.WebContentUnavailable" xml:space="preserve">
+    <value>Tato stránka teď není k dispozici.</value>
+  </data>
+  <data name="UiRender.WebContentUnsupportedPlatform" xml:space="preserve">
+    <value>Tuto stránku zatím nelze v aplikaci Macro Deck v tomto operačním systému zobrazit.</value>
+  </data>
   <data name="Update.Details.VersionHeading" xml:space="preserve">
     <value>Macro Deck {version}</value>
     <comment>[version:string]</comment>

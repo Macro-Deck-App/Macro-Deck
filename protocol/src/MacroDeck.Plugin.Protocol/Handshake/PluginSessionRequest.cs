@@ -45,4 +45,14 @@ public sealed record PluginSessionRequest
 	/// know.
 	/// </summary>
 	public IReadOnlyList<string>? HostApiFeatures { get; init; }
+
+	/// <summary>
+	/// The port of the plugin's own HTTP listener on the loopback interface, so the host can build the address
+	/// of a page the plugin serves (a <c>web-content</c> configuration element) without ever taking a URL from
+	/// the plugin. The host uses it only as <c>http://127.0.0.1</c> or <c>http://localhost</c> on this port, and
+	/// only while the session is connected. Optional and additive, for the same reason as
+	/// <see cref="DeclaredVersion" />: a plugin that sends nothing negotiates normally and its web content
+	/// elements show their fallback. A value outside 1..65535 is ignored rather than failing the session.
+	/// </summary>
+	public int? ListenerPort { get; init; }
 }

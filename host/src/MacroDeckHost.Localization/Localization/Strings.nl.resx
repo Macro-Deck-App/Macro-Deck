@@ -20100,6 +20100,18 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
   <data name="UiRender.UnsupportedField" xml:space="preserve">
     <value>Dit veld wordt niet ondersteund door deze versie van Macro Deck</value>
   </data>
+  <data name="UiRender.WebContentNotLocal" xml:space="preserve">
+    <value>Deze pagina kan alleen worden getoond op de computer waarop Macro Deck draait.</value>
+  </data>
+  <data name="UiRender.WebContentTitle" xml:space="preserve">
+    <value>Pluginpagina</value>
+  </data>
+  <data name="UiRender.WebContentUnavailable" xml:space="preserve">
+    <value>Deze pagina is nu niet beschikbaar.</value>
+  </data>
+  <data name="UiRender.WebContentUnsupportedPlatform" xml:space="preserve">
+    <value>Deze pagina kan in de Macro Deck-app op dit besturingssysteem nog niet worden getoond.</value>
+  </data>
   <data name="Update.Details.VersionHeading" xml:space="preserve">
     <value>Macro Deck {version}</value>
     <comment>[version:string]</comment>

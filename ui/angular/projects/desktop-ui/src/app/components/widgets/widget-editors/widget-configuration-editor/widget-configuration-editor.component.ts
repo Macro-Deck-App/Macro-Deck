@@ -184,6 +184,13 @@ export class WidgetConfigurationEditorComponent implements IWidgetEditorComponen
 
   constructor() {
     effect(() => this.context.setRoot(this.root()));
+    effect(() => {
+      const handle = this.handle();
+      handle?.generation();
+      this.context.setWebContentResolver(
+        () => handle?.resolveWebContent?.() ?? Promise.resolve({ kind: 'unavailable' }),
+      );
+    });
 
     // A provider writes some keys itself rather than in response to a value edit - applying a preset,
     // adopting a state provider. Those arrive as patches to the tree's values and never as `change`,

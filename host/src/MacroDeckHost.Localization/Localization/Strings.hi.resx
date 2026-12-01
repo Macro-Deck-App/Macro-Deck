@@ -20100,6 +20100,18 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
   <data name="UiRender.UnsupportedField" xml:space="preserve">
     <value>यह फ़ील्ड इस Macro Deck संस्करण में समर्थित नहीं है</value>
   </data>
+  <data name="UiRender.WebContentNotLocal" xml:space="preserve">
+    <value>यह पेज केवल उसी कंप्यूटर पर दिखाया जा सकता है जिस पर Macro Deck चल रहा है।</value>
+  </data>
+  <data name="UiRender.WebContentTitle" xml:space="preserve">
+    <value>प्लगइन पेज</value>
+  </data>
+  <data name="UiRender.WebContentUnavailable" xml:space="preserve">
+    <value>यह पेज अभी उपलब्ध नहीं है।</value>
+  </data>
+  <data name="UiRender.WebContentUnsupportedPlatform" xml:space="preserve">
+    <value>यह पेज इस ऑपरेटिंग सिस्टम पर Macro Deck ऐप में अभी नहीं दिखाया जा सकता।</value>
+  </data>
   <data name="Update.Details.VersionHeading" xml:space="preserve">
     <value>Macro Deck {version}</value>
     <comment>[version:string]</comment>

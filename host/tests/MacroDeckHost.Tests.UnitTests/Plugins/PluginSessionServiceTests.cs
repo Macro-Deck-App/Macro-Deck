@@ -115,6 +115,32 @@ public class PluginSessionServiceTests
 		});
 	}
 
+	[TestCase(47811, 47811)]
+	[TestCase(null, null)]
+	[TestCase(0, null)]
+	[TestCase(70000, null)]
+	public async Task A_connected_session_vouches_only_for_a_valid_listener_port_and_never_fails_over_it(
+		int? reported,
+		int? expected)
+	{
+		var result = await _service.Create(Identity(), Request() with { ListenerPort = reported });
+		_registry.TryAttach(result.Response!.SessionId, new FakePluginConnection(), null);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(result.Succeeded, Is.True);
+			Assert.That(_registry.GetListenerPort("com.example.plugin"), Is.EqualTo(expected));
+		});
+	}
+
+	[Test]
+	public async Task A_session_that_never_connected_vouches_for_no_listener_port()
+	{
+		await _service.Create(Identity(), Request() with { ListenerPort = 47811 });
+
+		Assert.That(_registry.GetListenerPort("com.example.plugin"), Is.Null);
+	}
+
 	[Test]
 	public async Task Version_Negotiation_Succeeds()
 	{

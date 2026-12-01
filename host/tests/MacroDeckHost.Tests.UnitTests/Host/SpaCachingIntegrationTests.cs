@@ -105,6 +105,29 @@ public class SpaCachingIntegrationTests
 		Assert.That(CacheControlOf(response), Does.Contain("no-cache"));
 	}
 
+	[Test]
+	public async Task The_desktop_ui_document_refuses_to_be_framed()
+	{
+		var response = await _client.GetAsync(new Uri("/admin/deck", UriKind.Relative));
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+			Assert.That(response.Headers.TryGetValues("Content-Security-Policy", out var values)
+					? string.Join(", ", values)
+					: string.Empty,
+				Is.EqualTo("frame-ancestors 'none'"));
+		});
+	}
+
+	[Test]
+	public async Task A_document_outside_the_desktop_ui_keeps_its_framing_rules()
+	{
+		var response = await _client.GetAsync(new Uri("/some/route", UriKind.Relative));
+
+		Assert.That(response.Headers.Contains("Content-Security-Policy"), Is.False);
+	}
+
 	private static string CacheControlOf(HttpResponseMessage response)
 	{
 		return response.Headers.TryGetValues("Cache-Control", out var values)

@@ -327,6 +327,14 @@ public static class UiConfigProperties
 	/// per-client.</summary>
 	public const string MemoryKey = "memoryKey";
 
+	/// <summary>The path a web content element frames on the providing plugin's own listener - see
+	/// <see cref="UiWebContent.Path" />.</summary>
+	public const string Path = "path";
+
+	/// <summary>The height a web content element is drawn at, in pixels - see <see cref="UiWebContent.Height" />.
+	/// </summary>
+	public const string Height = "height";
+
 #pragma warning restore CA1720
 
 	/// <summary>The property keys this package ships names for, in declaration order. Not exhaustive - see the
@@ -344,6 +352,6 @@ public static class UiConfigProperties
 		Reorderable, Searchable, OffersStateProvider, OffersIconProvider, StateProviderBlockId, IconProviderBlockId,
 		ConfirmTitle, ConfirmMessage, ConfirmLabel, ConfirmDanger, PromptValue, AllowTransparent, AllowVariables, Unit,
 		FixedCount, FixedColors, MaxCount, Spans, Variant, Accent, RailTitle, Selected, Badge, IconWithLabel, Align,
-		Gap, Rows, Modified, MemoryKey
+		Gap, Rows, Modified, MemoryKey, Path, Height
 	];
 }

@@ -9311,6 +9311,10 @@ export const AppStrings = {
 		ReloadOptions: 'macrodeck.app:UiRender.ReloadOptions',
 		SectionModified: 'macrodeck.app:UiRender.SectionModified',
 		UnsupportedField: 'macrodeck.app:UiRender.UnsupportedField',
+		WebContentNotLocal: 'macrodeck.app:UiRender.WebContentNotLocal',
+		WebContentTitle: 'macrodeck.app:UiRender.WebContentTitle',
+		WebContentUnavailable: 'macrodeck.app:UiRender.WebContentUnavailable',
+		WebContentUnsupportedPlatform: 'macrodeck.app:UiRender.WebContentUnsupportedPlatform',
 	},
 	Update: {
 		Details: {
@@ -18179,6 +18183,10 @@ export const AppStringsDefaults: Readonly<Record<string, string>> = {
 	'macrodeck.app:UiRender.ReloadOptions': 'Reload options',
 	'macrodeck.app:UiRender.SectionModified': 'Changed from the default',
 	'macrodeck.app:UiRender.UnsupportedField': 'This field isn\'t supported by this version of Macro Deck',
+	'macrodeck.app:UiRender.WebContentNotLocal': 'This page can only be shown on the computer that runs Macro Deck.',
+	'macrodeck.app:UiRender.WebContentTitle': 'Plugin page',
+	'macrodeck.app:UiRender.WebContentUnavailable': 'This page isn\'t available right now.',
+	'macrodeck.app:UiRender.WebContentUnsupportedPlatform': 'This page can\'t be shown in the Macro Deck app on this operating system yet.',
 	'macrodeck.app:Update.Details.CancelDownloadAction': 'Cancel download',
 	'macrodeck.app:Update.Details.ChangelogHeading': 'What\'s new',
 	'macrodeck.app:Update.Details.CheckFailed': 'Couldn\'t check for updates. {error}',

@@ -20100,6 +20100,18 @@
   <data name="UiRender.UnsupportedField" xml:space="preserve">
     <value>هذا الحقل غير مدعوم في هذا الإصدار من Macro Deck</value>
   </data>
+  <data name="UiRender.WebContentNotLocal" xml:space="preserve">
+    <value>لا يمكن عرض هذه الصفحة إلا على الحاسوب الذي يعمل عليه Macro Deck.</value>
+  </data>
+  <data name="UiRender.WebContentTitle" xml:space="preserve">
+    <value>صفحة المكوّن الإضافي</value>
+  </data>
+  <data name="UiRender.WebContentUnavailable" xml:space="preserve">
+    <value>هذه الصفحة غير متاحة حاليًا.</value>
+  </data>
+  <data name="UiRender.WebContentUnsupportedPlatform" xml:space="preserve">
+    <value>لا يمكن بعد عرض هذه الصفحة في تطبيق Macro Deck على نظام التشغيل هذا.</value>
+  </data>
   <data name="Update.Details.VersionHeading" xml:space="preserve">
     <value>Macro Deck {version}</value>
     <comment>[version:string]</comment>

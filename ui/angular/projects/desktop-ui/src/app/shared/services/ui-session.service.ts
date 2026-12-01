@@ -52,7 +52,13 @@ export interface UiSessionHandle {
   // Events sent while an upload is in flight are held until its content-uploaded or content-upload-failed
   // event went out, so the provider reads the edited text before anything the user did afterwards.
   uploadContent?(nodeId: string, text: string): Promise<UiContentUploadResponse | null>;
+  resolveWebContent?(): Promise<UiWebContentAvailability>;
 }
+
+export type UiWebContentAvailability =
+  | { kind: 'available'; listenerPort: number }
+  | { kind: 'not-local' }
+  | { kind: 'unavailable' };
 
 export interface UiSessionOpenOptions {
   notifyFault?: boolean;
@@ -182,6 +188,20 @@ class LiveUiSessionHandle implements UiSessionHandle {
       return;
     }
     this.dispatch(event);
+  }
+
+  async resolveWebContent(): Promise<UiWebContentAvailability> {
+    const sessionId = this.sessionId;
+    if (this.closed || !sessionId) return { kind: 'unavailable' };
+    try {
+      const response = await this.api.getUiWebContent(sessionId);
+      if (response === null) return { kind: 'unavailable' };
+      if (response.local === false) return { kind: 'not-local' };
+      const port = response.listenerPort;
+      return typeof port === 'number' ? { kind: 'available', listenerPort: port } : { kind: 'unavailable' };
+    } catch {
+      return { kind: 'unavailable' };
+    }
   }
 
   async uploadContent(nodeId: string, text: string): Promise<UiContentUploadResponse | null> {

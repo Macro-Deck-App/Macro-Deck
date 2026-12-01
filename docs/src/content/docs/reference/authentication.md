@@ -306,7 +306,8 @@ X-MacroDeck-Plugin-Secret: <plugin-secret>
   ],
   "declaredName": "Ref Probe",
   "declaredVersion": "1.0.0",
-  "sdk": { "sdkVersion": "3.0.0", "deprecatedApis": [] }
+  "sdk": { "sdkVersion": "3.0.0", "deprecatedApis": [] },
+  "listenerPort": 51234
 }
 ```
 

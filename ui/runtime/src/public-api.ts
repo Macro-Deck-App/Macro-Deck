@@ -1417,6 +1417,7 @@ export {
   type UiAttachSessionRequest,
   type UiAttachSessionResponse,
   type UiContentUploadResponse,
+  type UiWebContentResponse,
   type UiSendEventRequest,
   type UiSendEventResponse,
   type UiSessionClosedEvent,

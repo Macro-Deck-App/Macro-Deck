@@ -240,6 +240,10 @@ public static class UiConfigPrimitives
 	/// <summary>What a region shows while it has nothing to show: an icon, a title and a line of text.</summary>
 	public const string EmptyState = "empty-state";
 
+	/// <summary>A page the providing plugin serves from its own loopback listener, framed in place - see
+	/// <see cref="UiWebContent" />.</summary>
+	public const string WebContent = "web-content";
+
 #pragma warning restore CA1720
 
 	/// <summary>The types this package ships names for, inputs first and then chrome, each in the order they
@@ -258,6 +262,6 @@ public static class UiConfigPrimitives
 		DevicePicker, IntegrationPicker, IconDisplay, StateMappingEditor, Thresholds, Flow, Step, Stack, Tabs,
 		Tab, Heading, Prose, Instructions, Instruction, CopyValue, Link, AdvancedSection, Divider, Banner,
 		ValidationMessage, Busy, Button, WidgetConfiguration, WidgetProperties, WidgetEditor, Status,
-		Menu, Dialog, Split, List, ListItem, EmptyState, Section
+		Menu, Dialog, Split, List, ListItem, EmptyState, Section, WebContent
 	];
 }

@@ -20100,6 +20100,18 @@ Macro Deck 是通过 APT 软件源安装的，因此新版本在那里发布后�
   <data name="UiRender.UnsupportedField" xml:space="preserve">
     <value>此版本的 Macro Deck 不支持该字段</value>
   </data>
+  <data name="UiRender.WebContentNotLocal" xml:space="preserve">
+    <value>此页面只能在运行 Macro Deck 的电脑上显示。</value>
+  </data>
+  <data name="UiRender.WebContentTitle" xml:space="preserve">
+    <value>插件页面</value>
+  </data>
+  <data name="UiRender.WebContentUnavailable" xml:space="preserve">
+    <value>此页面当前不可用。</value>
+  </data>
+  <data name="UiRender.WebContentUnsupportedPlatform" xml:space="preserve">
+    <value>此页面暂时无法在此操作系统的 Macro Deck 应用中显示。</value>
+  </data>
   <data name="Update.Details.VersionHeading" xml:space="preserve">
     <value>Macro Deck {version}</value>
     <comment>[version:string]</comment>

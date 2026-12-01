@@ -2,10 +2,12 @@ import { Injectable, effect, inject, signal } from '@angular/core';
 
 import { UiConfigEvents, UiConfigPrimitives, UiConfigProperties, UiNode, nodeString, nodeText, nodeVisibleWhen } from '@macro-deck/runtime';
 import type { UiContentUploadResponse } from '@macro-deck/runtime';
-import { LocalizationService, UiNodeEventBus } from '@shared';
+import { LocalizationService, UiNodeEventBus, type UiWebContentAvailability } from '@shared';
 import { UI_CHROME_TYPES } from './ui-chrome-types.util';
 
 export type UiContentUploader = (nodeId: string, text: string) => Promise<UiContentUploadResponse | null>;
+
+export type UiWebContentResolver = () => Promise<UiWebContentAvailability>;
 
 export interface UiHoistedMessage {
   id: string;
@@ -34,6 +36,7 @@ export class UiRenderContext {
   private readonly scopeRefIdSignal = signal<string | undefined>(undefined);
   private readonly unsavedChangesSignal = signal(false);
   private contentUploader: UiContentUploader | null = null;
+  private readonly webContentResolverSignal = signal<UiWebContentResolver | null>(null);
   private readonly contentFlushers = new Set<() => void>();
 
   readonly events$ = this.eventBus.events$;
@@ -94,6 +97,12 @@ export class UiRenderContext {
   setContentUploader(uploader: UiContentUploader | null): void {
     this.contentUploader = uploader;
   }
+
+  setWebContentResolver(resolver: UiWebContentResolver | null): void {
+    this.webContentResolverSignal.set(resolver);
+  }
+
+  readonly webContentResolver = this.webContentResolverSignal.asReadonly();
 
   uploadContent(node: UiNode, text: string): Promise<UiContentUploadResponse | null> {
     if (!this.contentUploader) {

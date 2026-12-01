@@ -343,6 +343,7 @@ import {
   TriggerEventResponse,
   UiAttachSessionResponse,
   UiContentUploadResponse,
+  UiWebContentResponse,
   UiModalOpenedEvent,
   UiOpenUrlEvent,
   UI_CLIENT_FEATURE_OPEN_URL,
@@ -2207,6 +2208,13 @@ export class ApiService {
       body: new TextEncoder().encode(text),
     });
     return ApiService.parseResponse<UiContentUploadResponse>(response);
+  }
+
+  async getUiWebContent(sessionId: string): Promise<UiWebContentResponse | null> {
+    const path = `/api/ui/sessions/${encodeURIComponent(sessionId)}/web-content`;
+    const response = await this.fetchWithAuth(path, { method: 'GET' });
+    if (response.status === 404) return null;
+    return ApiService.parseResponse<UiWebContentResponse>(response);
   }
 
   async getUiResourceText(resource: UiResource): Promise<string> {

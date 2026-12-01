@@ -81,6 +81,11 @@ export interface UiContentUploadResponse {
   contentHash: string;
 }
 
+export interface UiWebContentResponse {
+  local?: boolean;
+  listenerPort?: number | null;
+}
+
 export interface UiAttachSessionRequest {
   sessionId: string;
 }

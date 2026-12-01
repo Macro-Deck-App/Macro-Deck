@@ -70,4 +70,29 @@ public class PluginConnectionHostedServiceTests
 		Assert.That(request.HostApiFeatures,
 			Does.Contain(Protocol.Callbacks.HostApiFeatures.EventBindingResolvedValue));
 	}
+
+	[TestCase("http://127.0.0.1:5123", 5123)]
+	[TestCase("http://localhost:5123", 5123)]
+	public void A_loopback_http_listener_is_reported(string address, int expected)
+	{
+		Assert.That(PluginConnectionHostedService.LoopbackListenerPort([address]), Is.EqualTo(expected));
+	}
+
+	[TestCase("http://0.0.0.0:5123")]
+	[TestCase("http://192.168.1.20:5123")]
+	[TestCase("https://127.0.0.1:5123")]
+	[TestCase("http://127.0.0.1:0")]
+	[TestCase("http://[::1]:5123")]
+	public void A_listener_the_host_could_not_frame_from_loopback_is_not_reported(string address)
+	{
+		Assert.That(PluginConnectionHostedService.LoopbackListenerPort([address]), Is.Null);
+	}
+
+	[Test]
+	public void The_first_loopback_listener_wins_over_a_network_one_listed_before_it()
+	{
+		Assert.That(
+			PluginConnectionHostedService.LoopbackListenerPort(["http://0.0.0.0:6000", "http://127.0.0.1:6001"]),
+			Is.EqualTo(6001));
+	}
 }

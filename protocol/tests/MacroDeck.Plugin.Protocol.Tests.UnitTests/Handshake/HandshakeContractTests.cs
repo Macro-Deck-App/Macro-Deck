@@ -190,6 +190,50 @@ public class HandshakeContractTests
 	}
 
 	[Test]
+	public void Plugin_session_request_carries_the_listener_port_when_present()
+	{
+		var request = new PluginSessionRequest
+		{
+			RequestedVersion = new ProtocolVersionRange
+				{ Minimum = ProtocolVersions.Minimum, Maximum = ProtocolVersions.Current },
+			Capabilities = [],
+			ListenerPort = 51234
+		};
+
+		var json = JsonSerializer.Serialize(request, PluginProtocolJson.Options);
+		var actual = JsonSerializer.Deserialize<PluginSessionRequest>(json, PluginProtocolJson.Options);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(json, Does.Contain("\"listenerPort\":51234"));
+			Assert.That(actual!.ListenerPort, Is.EqualTo(51234));
+		});
+	}
+
+	[Test]
+	public void Plugin_session_request_from_a_plugin_that_reports_no_listener_omits_the_field()
+	{
+		var request = new PluginSessionRequest
+		{
+			RequestedVersion = new ProtocolVersionRange
+				{ Minimum = ProtocolVersions.Minimum, Maximum = ProtocolVersions.Current },
+			Capabilities = []
+		};
+
+		var json = JsonSerializer.Serialize(request, PluginProtocolJson.Options);
+		var older = JsonSerializer.Deserialize<PluginSessionRequest>("""
+																	 { "requestedVersion": { "minimum": 1, "maximum": 1 }, "capabilities": [] }
+																	 """,
+			PluginProtocolJson.Options);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(json, Does.Not.Contain("listenerPort"));
+			Assert.That(older!.ListenerPort, Is.Null);
+		});
+	}
+
+	[Test]
 	public void Plugin_session_response_carries_negotiated_version_capabilities_limits_and_timeouts()
 	{
 		var response = new PluginSessionResponse
