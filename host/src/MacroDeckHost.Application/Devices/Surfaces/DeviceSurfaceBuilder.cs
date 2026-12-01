@@ -58,6 +58,8 @@ public sealed record DeviceSurfaceProjection
 	public IReadOnlyList<DeviceSurfaceRenderWidget> RenderWidgets { get; init; } = [];
 
 	public bool EmptyCellsTransparent { get; init; }
+
+	public bool IsFallbackProfile { get; init; }
 }
 
 public sealed record DeviceSurfaceRenderWidget(
@@ -181,6 +183,8 @@ public sealed class DeviceSurfaceBuilder
 			ProfileId = profile.Id,
 			FolderId = folder.Id,
 			FolderName = folder.Name,
+			IsFallbackProfile = !string.Equals(profileId, currentProfileId, StringComparison.Ordinal)
+				&& !string.Equals(profileId, device.StartupProfileId, StringComparison.Ordinal),
 			Subscriptions = subscriptions,
 			WidgetFolderIds = widgetFolderIds,
 			RenderWidgets = renderWidgets,
@@ -518,9 +522,18 @@ public sealed class DeviceSurfaceBuilder
 	// own profile wins while it still resolves; the assignment is only the starting point.
 	private string? ResolveProfileId(string? currentProfileId, string? startupProfileId)
 	{
-		return currentProfileId is not null && ResolveProfile(currentProfileId) is not null
-			? currentProfileId
-			: startupProfileId;
+		if (currentProfileId is not null && ResolveProfile(currentProfileId) is not null)
+		{
+			return currentProfileId;
+		}
+
+		if (startupProfileId is not null && ResolveProfile(startupProfileId) is not null)
+		{
+			return startupProfileId;
+		}
+
+		var profiles = _profiles.GetProfiles();
+		return profiles.Count > 0 ? profiles[0].Id : null;
 	}
 
 	private Ui.Transport.Messages.Profiles.Profile? ResolveProfile(string profileId)
