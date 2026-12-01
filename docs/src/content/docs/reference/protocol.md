@@ -421,11 +421,12 @@ keyed by `code`; localise from the code. `details` is a string-to-string map, at
 | `WIDGET_NOT_FOUND` | No widget matches this id. |
 | `WIDGET_NOT_OWNED` | The widget's type is not provided by this plugin. |
 | `WIDGET_DATA_INVALID` | The widget data is not valid for its type. |
+| `WIDGET_TYPE_QUOTA_EXCEEDED` | The plugin's widget type quota is exhausted. |
 
 The list is append-only within a major. The three `ADB_*` codes answer only the `adb` host API, and
 `COMPANION_DEVICES_NOT_ALLOWED` only the `companion-devices` host API, and
 `DESKTOP_NOTIFICATIONS_NOT_ALLOWED` only the `desktop-notifications` host API, and the three `WIDGET_*` codes
-only `widgets`/`set-data`; see
+only `widgets`/`set-data`, and `WIDGET_TYPE_QUOTA_EXCEEDED` only `widget-types`/`register`; see
 [the WebSocket reference](/reference/websocket/#adb). A `reason` in `details` refines a deliberately generic
 code, for example `developer_mode_disabled`, `host_locked`, one of the `adb_` reasons of `ADB_FAILED`, or
 one of the `video_stream_` reasons of `CAPABILITY_UNAVAILABLE` (see

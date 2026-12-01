@@ -802,6 +802,7 @@ public sealed class RemotePluginIntegrationRegistrar : IRemotePluginIntegrationR
 				return;
 			}
 
+			var overQuota = 0;
 			foreach (var widgetType in result.WidgetTypes)
 			{
 				try
@@ -817,6 +818,18 @@ public sealed class RemotePluginIntegrationRegistrar : IRemotePluginIntegrationR
 						"Rejected a widget type declared by plugin '{PluginId}' after it connected",
 						pluginId);
 				}
+				catch (WidgetTypeQuotaExceededException)
+				{
+					overQuota++;
+				}
+			}
+
+			if (overQuota > 0)
+			{
+				_logger.Warning(
+					"Skipped {Count} widget types declared by plugin '{PluginId}' after it connected: quota reached",
+					overQuota,
+					pluginId);
 			}
 		}
 		catch (Exception exception) when (exception is not OutOfMemoryException)

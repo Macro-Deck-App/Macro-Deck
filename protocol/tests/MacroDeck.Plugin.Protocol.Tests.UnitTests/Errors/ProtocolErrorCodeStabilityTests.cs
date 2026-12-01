@@ -47,7 +47,8 @@ public class ProtocolErrorCodeStabilityTests
 		"UNKNOWN_MESSAGE_TYPE",
 		"WIDGET_DATA_INVALID",
 		"WIDGET_NOT_FOUND",
-		"WIDGET_NOT_OWNED"
+		"WIDGET_NOT_OWNED",
+		"WIDGET_TYPE_QUOTA_EXCEEDED"
 	];
 
 	[Test]

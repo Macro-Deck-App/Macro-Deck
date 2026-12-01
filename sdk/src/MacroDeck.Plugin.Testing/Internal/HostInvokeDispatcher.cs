@@ -703,9 +703,17 @@ internal static class HostInvokeDispatcher
 		if (string.Equals(payload.Operation, HostOperations.WidgetTypes.Register, StringComparison.Ordinal))
 		{
 			var arguments = Require<WidgetTypesRegisterArguments>(payload);
-			var registration = await context.WidgetTypes
-				.RegisterWidgetTypeAsync(ToDescriptor(arguments.WidgetType), cancellationToken)
-				.ConfigureAwait(false);
+			WidgetTypeRegistration registration;
+			try
+			{
+				registration = await context.WidgetTypes
+					.RegisterWidgetTypeAsync(ToDescriptor(arguments.WidgetType), cancellationToken)
+					.ConfigureAwait(false);
+			}
+			catch (InvalidOperationException exception)
+			{
+				return HostInvokeOutcome.Failed(ProtocolErrorCodes.WidgetTypeQuotaExceeded, exception.Message);
+			}
 
 			return HostInvokeOutcome.Ok(new WidgetTypesRegisterResult
 			{

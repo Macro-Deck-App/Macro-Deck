@@ -515,6 +515,12 @@ What did **not** need a major:
 - [UI resources](/ui/reference/resources/) accept `text/plain`, served as UTF-8, for the text of a code
   input. Nothing changed for the image types. An older host refuses a text registration, which throws
   `UiResourceException` with `Failed`.
+- [Widget type registration](/ui/views/widget-types/#how-many-types-and-how-fast) moved `widget-types`
+  `register` and `unregister` off the per-plugin callback throttle onto a budget of their own, added a
+  quota of widget types per plugin with the error code `WIDGET_TYPE_QUOTA_EXCEEDED`, and the optional
+  `maxWidgetTypeRegistrationsPerSecond`, `maxWidgetTypeRegistrationBurst` and `maxWidgetTypesPerPlugin`
+  descriptor limits, all within major `3`. A plugin built before it gets more room and keeps working; an
+  older host omits the limits and refuses past the callback throttle as before.
 - Localization moved the **UI model** major, not this one - see [the localization major](#the-localization-major).
 
 **Negotiation happens exactly once**, in `POST /api/plugins/sessions`:

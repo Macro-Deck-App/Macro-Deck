@@ -113,6 +113,7 @@ public sealed class PluginCallbackRouter : IPluginCallbackRouter
 	private readonly IWidgetDataReader? _widgetData;
 	private readonly IWidgetDataWriter? _widgetDataWriter;
 	private readonly WidgetDataWriteThrottle _widgetDataWriteThrottle;
+	private readonly WidgetTypeCallbackThrottle _widgetTypeThrottle;
 	private readonly PluginVariableHistoryWindows? _variableHistory;
 	private readonly VariableHistoryReadThrottle _variableHistoryReadThrottle;
 	private readonly KeyImageFetchThrottle _keyImageFetchThrottle;
@@ -185,8 +186,10 @@ public sealed class PluginCallbackRouter : IPluginCallbackRouter
 		IMcpVariableWriteGuard? mcpWriteGuard = null,
 		KeyImageFetchThrottle? keyImageFetchThrottle = null,
 		IWidgetDataWriter? widgetDataWriter = null,
-		WidgetDataWriteThrottle? widgetDataWriteThrottle = null)
+		WidgetDataWriteThrottle? widgetDataWriteThrottle = null,
+		WidgetTypeCallbackThrottle? widgetTypeThrottle = null)
 	{
+		_widgetTypeThrottle = widgetTypeThrottle ?? new WidgetTypeCallbackThrottle(TimeProvider.System);
 		_widgetDataWriter = widgetDataWriter;
 		_widgetDataWriteThrottle = widgetDataWriteThrottle ?? new WidgetDataWriteThrottle(TimeProvider.System);
 		_mcpWriteGuard = mcpWriteGuard;
@@ -446,6 +449,15 @@ public sealed class PluginCallbackRouter : IPluginCallbackRouter
 			return _keyImageFetchThrottle.TryConsume(pluginId, _deviceSurfaces?.KeyImageCellCount(pluginId) ?? 0)
 				? null
 				: CallingTooQuickly();
+		}
+
+		if (string.Equals(payload.Api, HostApis.WidgetTypes, StringComparison.Ordinal))
+		{
+			return _widgetTypeThrottle.TryConsume(pluginId)
+				? null
+				: HostCallbackResult.Fail(ProtocolErrorCodes.RateLimited,
+					"This plugin is registering widget types too quickly.",
+					true);
 		}
 
 		if (string.Equals(payload.Api, HostApis.Widgets, StringComparison.Ordinal)
@@ -1554,6 +1566,10 @@ public sealed class PluginCallbackRouter : IPluginCallbackRouter
 		catch (ArgumentException exception)
 		{
 			return HostCallbackResult.Fail(ProtocolErrorCodes.InvalidPayload, exception.Message);
+		}
+		catch (WidgetTypeQuotaExceededException exception)
+		{
+			return HostCallbackResult.Fail(ProtocolErrorCodes.WidgetTypeQuotaExceeded, exception.Message);
 		}
 	}
 

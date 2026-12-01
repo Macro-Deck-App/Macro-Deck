@@ -87,6 +87,33 @@ the name, default data, schema or configuration flag; placed widgets pick the ne
 `ShutdownAsync` here: release what `InitializeAsync` acquired in your integration's own `ShutdownAsync`,
 and Macro Deck withdraws your types itself.
 
+### How many types and how fast
+
+A provider whose types come from data it loads, such as one type per catalog entry, can register them in
+a loop or all at once:
+
+```csharp
+await Task.WhenAll(catalog.Select(entry => context.RegisterWidgetTypeAsync(ToDescriptor(entry), cancellationToken)));
+```
+
+- **Rate.** Registering and withdrawing types have their own budget, separate from every other call your
+  plugin makes into Macro Deck: a burst of 256 calls, refilling 32 per second. So 200 types register at
+  once without a refusal, but withdrawing and re-registering a whole catalog of more than about 128 types
+  inside one second exceeds the burst. Beyond it a call fails with `RATE_LIMITED`; wait and retry it.
+- **Count.** You can have at most 1024 types registered at a time. Registering a new id beyond that
+  registers nothing and fails: in process with `InvalidOperationException`, from a plugin process as a
+  `HostInvocationException` whose `Code` is `WIDGET_TYPE_QUOTA_EXCEEDED`. Replacing a type you already
+  registered is never refused, and withdrawing one frees its place. The same limit applies when Macro
+  Deck recovers your catalog through `GetWidgetTypes()`: types past it are skipped, later replacements
+  still apply.
+- **Each call stands alone.** There is no batch call; every registration succeeds or fails on its own,
+  so a refused one does not undo the others.
+
+A Macro Deck release that predates this budget charges these calls to the general per-plugin limit of
+20 calls with 10 more per second, so register in smaller steps and retry `RATE_LIMITED` there. The
+[protocol descriptor](/reference/websocket/#limits-and-timeouts) carries the current values, absent on
+such a release.
+
 ## Default data and schema
 
 ```csharp
