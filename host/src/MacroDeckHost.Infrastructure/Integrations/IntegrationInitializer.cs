@@ -74,6 +74,7 @@ public sealed class IntegrationInitializer
 	private readonly IUiResourceStore? _uiResourceStore;
 	private readonly IMusicPlayerArtworkService? _musicPlayerArtwork;
 	private readonly IWidgetDataReader? _widgetData;
+	private readonly IWidgetDataWriter? _widgetDataWriter;
 	private readonly OwnedVariableHistory? _variableHistory;
 	private readonly EmailHostServices? _emailServices;
 	private readonly ConcurrentDictionary<string, BuiltInUiResources> _uiResources = new(StringComparer.Ordinal);
@@ -145,8 +146,10 @@ public sealed class IntegrationInitializer
 		IMusicPlayerRegistry? musicPlayerRegistry = null,
 		IMusicPlayerStateNotifier? musicPlayerNotifier = null,
 		EmailHostServices? emailServices = null,
-		IDesktopNotifier? desktopNotifications = null)
+		IDesktopNotifier? desktopNotifications = null,
+		IWidgetDataWriter? widgetDataWriter = null)
 	{
+		_widgetDataWriter = widgetDataWriter;
 		_desktopNotifications = desktopNotifications;
 		_weatherProvider = weatherTrigger is null ? null : new IntegrationWeatherProviderApi(weatherTrigger);
 		_musicPlayerRegistry = musicPlayerRegistry;
@@ -214,7 +217,11 @@ public sealed class IntegrationInitializer
 			_variableHistory,
 			new VariableBindingAppender(_bindingStore, _timeProvider),
 			mcpWriteGuard);
-		var widgetApi = new IntegrationWidgetApi(integration.Id, _widgetApi, _widgetIconInvalidator, _widgetData);
+		var widgetApi = new IntegrationWidgetApi(integration.Id,
+			_widgetApi,
+			_widgetIconInvalidator,
+			_widgetData,
+			_widgetDataWriter);
 		var config = new IntegrationConfig(integration.Id, _serviceScopeFactory);
 
 		var events = _eventPublishers.GetOrAdd(integration.Id,

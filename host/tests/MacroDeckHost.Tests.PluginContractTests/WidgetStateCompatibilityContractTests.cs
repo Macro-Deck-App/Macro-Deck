@@ -11,6 +11,7 @@ using MacroDeckHost.Domain.Enums;
 using MacroDeckHost.Domain.Widgets;
 using MacroDeckHost.Plugins.Capabilities.Callbacks;
 using MacroDeck.Sdk.Widgets;
+using MacroDeckHost.Application.Events;
 using MacroDeckHost.Tests.PluginContractTests.Harness;
 using Serilog;
 
@@ -498,6 +499,14 @@ internal sealed class WidgetStateCompatibilityContractTests
 
 	private sealed class RecordingWidgetService : IWidgetService
 	{
+		public Task<Result<WidgetEntity, WidgetError>> UpdateData(
+			Guid widgetId,
+			string data,
+			WidgetUpdateSource source)
+		{
+			throw new NotSupportedException();
+		}
+
 		public Task<Result<WidgetEntity, WidgetError>> Update(WidgetEntity widget)
 		{
 			return Task.FromResult(Result.Ok<WidgetEntity, WidgetError>(widget));

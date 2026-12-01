@@ -462,6 +462,8 @@ public class Startup
 		services.AddSingleton<OwnedVariableHistory>();
 		services.AddSingleton<PluginVariableHistoryWindows>();
 		services.AddSingleton<IWidgetDataReader, WidgetDataReader>();
+		services.AddSingleton<IWidgetDataWriter, WidgetDataWriter>();
+		services.AddSingleton(provider => new WidgetDataWriteThrottle(provider.GetRequiredService<TimeProvider>()));
 		services.AddSingleton<VariableInterestTracker>();
 		services.AddSingleton<VariableBroadcaster>();
 		services.AddSingleton<WidgetDerivedStateStore>();

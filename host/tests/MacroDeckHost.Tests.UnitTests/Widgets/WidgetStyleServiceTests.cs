@@ -1,7 +1,7 @@
-using System.Text.Json;
 using System.Text.Json.Nodes;
 using MacroDeck.Sdk.Widgets;
 using MacroDeckHost.Application.Caching;
+using MacroDeckHost.Application.Events;
 using MacroDeckHost.Application.Rendering;
 using MacroDeckHost.Application.Services;
 using MacroDeckHost.Application.Widgets;
@@ -556,6 +556,14 @@ public class WidgetStyleServiceTests
 
 	private sealed class RecordingWidgetService : IWidgetService
 	{
+		public Task<Result<WidgetEntity, WidgetError>> UpdateData(
+			Guid widgetId,
+			string data,
+			WidgetUpdateSource source)
+		{
+			throw new NotSupportedException();
+		}
+
 		public List<WidgetEntity> Updated { get; } = [];
 
 		public bool FailWrites { get; set; }

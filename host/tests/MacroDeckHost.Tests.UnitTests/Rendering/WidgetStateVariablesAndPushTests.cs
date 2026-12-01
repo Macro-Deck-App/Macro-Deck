@@ -1,5 +1,6 @@
 using MacroDeckHost.Application.Actions;
 using MacroDeckHost.Application.Caching;
+using MacroDeckHost.Application.Events;
 using MacroDeckHost.Application.Persistence;
 using MacroDeckHost.Application.Rendering;
 using MacroDeckHost.Application.Services;
@@ -359,6 +360,14 @@ public class WidgetStateVariablesAndPushTests
 
 	private sealed class NotSupportedWidgetService : IWidgetService
 	{
+		public Task<Result<WidgetEntity, WidgetError>> UpdateData(
+			Guid widgetId,
+			string data,
+			WidgetUpdateSource source)
+		{
+			throw new NotSupportedException();
+		}
+
 		public Task<Result<WidgetEntity, WidgetError>> Update(WidgetEntity widget)
 		{
 			throw new NotSupportedException();

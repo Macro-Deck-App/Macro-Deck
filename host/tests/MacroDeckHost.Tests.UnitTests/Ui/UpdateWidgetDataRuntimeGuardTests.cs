@@ -14,6 +14,7 @@ using MacroDeckHost.Infrastructure.Notifications;
 using MacroDeckHost.Tests.UnitTests.TestSupport;
 using MacroDeck.Sdk.Actions;
 using MacroDeck.Sdk.MusicPlayer;
+using MacroDeckHost.Application.Events;
 
 namespace MacroDeckHost.Tests.UnitTests.Ui;
 
@@ -297,6 +298,14 @@ public class UpdateWidgetDataRuntimeGuardTests
 
 	private sealed class RecordingWidgetService : IWidgetService
 	{
+		public Task<Result<WidgetEntity, WidgetError>> UpdateData(
+			Guid widgetId,
+			string data,
+			WidgetUpdateSource source)
+		{
+			throw new NotSupportedException();
+		}
+
 		public WidgetEntity? Updated { get; private set; }
 
 		public Task<Result<WidgetEntity, WidgetError>> Update(WidgetEntity widget)

@@ -20,6 +20,7 @@ using MacroDeck.Sdk;
 using MacroDeck.Sdk.Actions;
 using Serilog;
 using MacroDeck.Localization;
+using MacroDeckHost.Application.Events;
 
 namespace MacroDeckHost.Tests.UnitTests.Widgets;
 
@@ -532,6 +533,14 @@ public class CreateWidgetFromApplicationRequestMessageHandlerTests
 
 	private sealed class RecordingWidgetService : IWidgetService
 	{
+		public Task<Result<WidgetEntity, WidgetError>> UpdateData(
+			Guid widgetId,
+			string data,
+			WidgetUpdateSource source)
+		{
+			throw new NotSupportedException();
+		}
+
 		private readonly StubFolderCache _folders;
 
 		public RecordingWidgetService(StubFolderCache folders)

@@ -36,16 +36,11 @@ public sealed class WidgetUpdatedNotificationHandler : INotificationHandler<Widg
 
 		_renderQueue.Enqueue(widget.Id);
 
-		// Also how a plugin's WidgetAppearanceService recolouring reaches an open session's tile: the
-		// stored data changed, so a session re-reads and re-parses it itself rather than this handler
-		// trying to compute what changed.
-		//
-		// Not every session can. A session that built the configuration into its own tree - which is
-		// every widget type that does not subscribe here, plugin widgets among them, since a plugin has
-		// no way to observe stored data at all - would go on drawing the configuration it opened with,
-		// leaving a saved edit sitting unapplied on every deck until something happened to reopen it.
-		// Rebuilding is the only way that tree comes up to date, and reopening is how a client rebuilds.
-		if (notification.DataChanged && !_renderSignals.RaiseDataChanged(_colors.Resolved(widget)))
+		// A session that built its configuration into its tree only comes up to date by reopening, except
+		// after its own type provider wrote the data: that provider already knows what it wrote.
+		if (notification.DataChanged
+			&& !_renderSignals.RaiseDataChanged(_colors.Resolved(widget))
+			&& notification.Source != WidgetUpdateSource.TypeProvider)
 		{
 			_sessions.InvalidateWidgetSessions(widget.Id);
 		}

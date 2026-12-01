@@ -1,3 +1,4 @@
+using MacroDeckHost.Application.Events;
 using MacroDeckHost.Domain.Common;
 using MacroDeckHost.Domain.Entities;
 using MacroDeckHost.Domain.Enums;
@@ -8,6 +9,8 @@ public interface IWidgetService
 {
 	Task<Result<WidgetEntity, WidgetError>> Create(Guid folderId, WidgetEntity widget, Guid? sourceWidgetId = null);
 	Task<Result<WidgetEntity, WidgetError>> Update(WidgetEntity widget);
+
+	Task<Result<WidgetEntity, WidgetError>> UpdateData(Guid widgetId, string data, WidgetUpdateSource source);
 
 	Task<Result<List<WidgetEntity>, WidgetError>> UpdatePositions(
 		Guid folderId,

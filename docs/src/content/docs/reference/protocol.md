@@ -299,6 +299,15 @@ number or boolean by type, when found), `text` (the value as a template renders 
 which `MacroDeck.Plugin.Hosting` reports as `NotSupported`; a transport failure or an empty reply is
 reported as `Unavailable`.
 
+`widgets` later gained `set-data` (`widgetId`, `data`), additively in major `3`, behind
+`IWidgetApi.SetWidgetDataAsync`. It replaces the stored data of a widget whose type the plugin registered and
+answers no data. It is refused with `WIDGET_NOT_FOUND`, `WIDGET_NOT_OWNED`, `WIDGET_DATA_INVALID` (not an
+object, against the type's data schema, or a secret reference the widget did not already hold),
+`PAYLOAD_TOO_LARGE` (over `maxWidgetDataBytes`) or `RATE_LIMITED` (over `maxWidgetDataWritesPerSecond` with a
+burst of `maxWidgetDataWriteBurst`), and nothing is stored then. A host that predates it answers
+`CAPABILITY_UNSUPPORTED`, which `MacroDeck.Plugin.Hosting` reports as `Unsupported`. See
+[Writing a stored widget](/ui/views/widget-types/#writing-a-stored-widget).
+
 <a id="ui-uploads"></a>`ui` later gained `origin.read-upload`, additively in major `3`. A
 [code input](/ui/views/configuration/#code-input) whose text is a content resource uploads its edits to the
 host over HTTP and raises `content-uploaded` with an `uploadId`; the plugin then reads the bytes with
@@ -405,10 +414,14 @@ keyed by `code`; localise from the code. `details` is a string-to-string map, at
 | `ICON_NOT_FOUND` | No installed icon pack contains an icon with this id. |
 | `COMPANION_DEVICES_NOT_ALLOWED` | This plugin is not allowed to use Companion devices. |
 | `DESKTOP_NOTIFICATIONS_NOT_ALLOWED` | This plugin is not allowed to show desktop notifications. |
+| `WIDGET_NOT_FOUND` | No widget matches this id. |
+| `WIDGET_NOT_OWNED` | The widget's type is not provided by this plugin. |
+| `WIDGET_DATA_INVALID` | The widget data is not valid for its type. |
 
 The list is append-only within a major. The three `ADB_*` codes answer only the `adb` host API, and
 `COMPANION_DEVICES_NOT_ALLOWED` only the `companion-devices` host API, and
-`DESKTOP_NOTIFICATIONS_NOT_ALLOWED` only the `desktop-notifications` host API; see
+`DESKTOP_NOTIFICATIONS_NOT_ALLOWED` only the `desktop-notifications` host API, and the three `WIDGET_*` codes
+only `widgets`/`set-data`; see
 [the WebSocket reference](/reference/websocket/#adb). A `reason` in `details` refines a deliberately generic
 code, for example `developer_mode_disabled`, `host_locked`, one of the `adb_` reasons of `ADB_FAILED`, or
 one of the `video_stream_` reasons of `CAPABILITY_UNAVAILABLE` (see
@@ -454,7 +467,10 @@ again in the session response (`limits`, `timeouts`). Read them at runtime; do n
 plugin logic. The full current table is in the [WebSocket reference](/reference/websocket/#limits-and-timeouts),
 which also says how the host queues calls past `maxConcurrentInvocations`.
 A message over `maxMessageBytes` is `MALFORMED_ENVELOPE`; a payload over a specific cap (UI tree, asset)
-is `PAYLOAD_TOO_LARGE` or `ASSET_TOO_LARGE`.
+is `PAYLOAD_TOO_LARGE` or `ASSET_TOO_LARGE`. A few operation-specific caps are fixed in `ProtocolLimits` rather
+than advertised, among them `maxWidgetDataBytes` (64 KiB), `maxWidgetDataWritesPerSecond` (2) and
+`maxWidgetDataWriteBurst` (5) for `widgets`/`set-data`; the
+[OpenAPI document](/specs/openapi.yaml) lists every one.
 
 ## Backpressure
 

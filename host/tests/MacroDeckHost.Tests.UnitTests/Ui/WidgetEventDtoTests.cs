@@ -78,6 +78,27 @@ public class WidgetEventDtoTests
 	}
 
 	[Test]
+	public async Task WidgetUpdated_KeepsTheSessionsOfAWidgetItsTypeProviderWroteItself()
+	{
+		var broker = new RecordingUiSessionBroker();
+		var widget = PinnedWidget();
+		var handler = new WidgetUpdatedNotificationHandler(_transport,
+			_renderQueue,
+			new WidgetRenderSignals(),
+			broker,
+			TestColors.None);
+
+		await handler.Handle(new WidgetUpdatedNotification(widget, true, WidgetUpdateSource.TypeProvider),
+			CancellationToken.None);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(broker.InvalidatedWidgets, Is.Empty);
+			Assert.That(_transport.Sent.OfType<WidgetUpdatedEvent>().Single().Widget!.Data, Is.EqualTo(widget.Data));
+		});
+	}
+
+	[Test]
 	public async Task WidgetUpdated_LeavesASessionThatAppliedTheChangeItselfAlone()
 	{
 		var broker = new RecordingUiSessionBroker();

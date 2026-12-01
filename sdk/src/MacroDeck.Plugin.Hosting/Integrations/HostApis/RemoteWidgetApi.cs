@@ -78,6 +78,43 @@ internal sealed class RemoteWidgetApi(
 			: null;
 	}
 
+	public async Task<WidgetDataWriteResult> SetWidgetDataAsync(
+		string widgetId,
+		JsonElement data,
+		CancellationToken cancellationToken = default)
+	{
+		ArgumentException.ThrowIfNullOrEmpty(widgetId);
+
+		try
+		{
+			await invoker.InvokeAsync(Protocol.Callbacks.HostApis.Widgets,
+					HostOperations.Widgets.SetData,
+					new WidgetsSetDataArguments { WidgetId = widgetId, Data = data },
+					cancellationToken)
+				.ConfigureAwait(false);
+		}
+		catch (HostInvocationException exception) when (WriteErrorOf(exception.Code) is { } error)
+		{
+			return WidgetDataWriteResult.Failed(error, exception.Message);
+		}
+
+		return WidgetDataWriteResult.Succeeded();
+	}
+
+	private static WidgetDataWriteError? WriteErrorOf(string code)
+	{
+		return code switch
+		{
+			ProtocolErrorCodes.CapabilityUnsupported => WidgetDataWriteError.Unsupported,
+			ProtocolErrorCodes.WidgetNotFound => WidgetDataWriteError.NotFound,
+			ProtocolErrorCodes.WidgetNotOwned => WidgetDataWriteError.NotOwned,
+			ProtocolErrorCodes.WidgetDataInvalid => WidgetDataWriteError.InvalidData,
+			ProtocolErrorCodes.PayloadTooLarge => WidgetDataWriteError.TooLarge,
+			ProtocolErrorCodes.RateLimited => WidgetDataWriteError.RateLimited,
+			_ => null
+		};
+	}
+
 	private static WidgetsApplyArgumentsV1 ToV1(WidgetAppearanceRequest request)
 	{
 		return new WidgetsApplyArgumentsV1

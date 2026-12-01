@@ -205,6 +205,10 @@ public class RemoteIntegrationContextTests
 		yield return Case(HostApis.Widgets,
 			HostOperations.Widgets.GetData,
 			(context, invoker) => context.Widgets.GetWidgetDataAsync("w1"));
+		yield return Case(HostApis.Widgets,
+			HostOperations.Widgets.SetData,
+			(context, invoker)
+				=> context.Widgets.SetWidgetDataAsync("w1", JsonSerializer.SerializeToElement(new { count = 1 })));
 
 		yield return Case(HostApis.Notifications,
 			HostOperations.Notifications.Notify,
