@@ -208,7 +208,9 @@ press opens its details.
   stored, so a template in one is resolved. A parameter you leave out gets its declared default.
 - **The action runs like one from the widget's own flow**: `ActionExecutionContext.OwnerWidgetId` names the
   pressed widget and `OriginClientId` the client that pressed it, so the default can open a
-  [modal](/ui/views/modal/) on that screen.
+  [modal](/ui/views/modal/) on that screen. `TriggerType` is `onShortPress` and `BlockId` a fixed id that
+  is the same on every press of the widget
+  ([Press phases and blocks](/features/actions/#press-phases-and-blocks)).
 - **Every client runs it**: the desktop app, the web client, the Companion app and hardware decks. A
   hardware deck is offered a press for a tile of your type even when the widget has no flow. It has no screen
   for a modal, so keep a default that opens one for widgets meant for a screen: the built-in Weather default

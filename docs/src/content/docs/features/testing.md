@@ -64,6 +64,16 @@ Every client call returns a `CapabilityInvocationOutcome`: `Succeeded`, `Error`,
 concurrency limiting and idempotency replay. `harness.Actions` also has `GetOptionsAsync`,
 `GetActionStateAsync` and `GetActionIconAsync`.
 
+`ExecuteInFlowAsync` runs the action as a block of a flow, with the `TriggerType` and `BlockId` the host
+would send ([Press phases and blocks](/features/actions/#press-phases-and-blocks)):
+
+```csharp
+var pressed = await harness.Actions.ExecuteInFlowAsync("hold",
+	ownerWidgetId: "widget-1", triggerType: "onTouchStart", blockId: "block-1");
+var released = await harness.Actions.ExecuteInFlowAsync("hold",
+	ownerWidgetId: "widget-1", triggerType: "onTouchEnd", blockId: "block-1");
+```
+
 ## Testing variables
 
 ```csharp

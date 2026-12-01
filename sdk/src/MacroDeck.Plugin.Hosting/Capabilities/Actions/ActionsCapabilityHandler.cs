@@ -122,6 +122,8 @@ internal sealed class ActionsCapabilityHandler(IEnumerable<IPluginIntegration> i
 			OwnerWidgetId = arguments?.OwnerWidgetId,
 			ScriptId = arguments?.ScriptId,
 			AutomationId = arguments?.AutomationId,
+			TriggerType = arguments?.TriggerType,
+			BlockId = arguments?.BlockId,
 
 			// Built from this invocation's own correlation id, so the host can verify a picker request
 			// names a live actions/execute of this same plugin before honouring it - see
