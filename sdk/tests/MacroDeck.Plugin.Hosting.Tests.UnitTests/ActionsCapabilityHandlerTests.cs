@@ -103,6 +103,27 @@ public class ActionsCapabilityHandlerTests
 	}
 
 	[Test]
+	public async Task Describe_lists_exactly_the_declared_actions_when_one_is_restricted_to_other_platforms()
+	{
+		var otherPlatforms = MacroDeckPlatform.All & ~MacroDeckIntegrationAttribute.Current;
+		var handler = Handler(new TestIntegration(new TestAction("hibernate") { Platforms = otherPlatforms },
+			new TestAction("play")));
+
+		var result = await handler.InvokeAsync(Invocation("play", "describe"), CancellationToken.None);
+
+		var described = result.Data!.Value.Deserialize<ActionCatalogPayload>(PluginProtocolJson.Options)!
+			.Actions
+			.Select(action => action.LocalId)
+			.ToList();
+		Assert.Multiple(() =>
+		{
+			Assert.That(described, Is.EqualTo(new[] { "play" }));
+			Assert.That(described,
+				Is.EqualTo(handler.DeclareCapabilities().Select(capability => capability.LocalId)));
+		});
+	}
+
+	[Test]
 	public async Task A_successful_action_succeeds()
 	{
 		var handler = Handler(new TestIntegration(new TestAction("play")));
