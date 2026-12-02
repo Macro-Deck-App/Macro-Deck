@@ -184,9 +184,10 @@ UiResource? cover = await player.GetArtworkAsUiResourceAsync(
 - Use one fixed name per place the cover appears, not one per track. Registering the name again replaces
   its bytes, while a name per track keeps every cover in your quota for the whole session.
 - The registry's rules apply to the artwork. An invalid name, empty data, more than 2 MiB, or a media type
-  Macro Deck does not accept is an `ArgumentException`. Only PNG, JPEG, WebP and GIF are accepted, so SVG
-  is refused. The deck widget copes with some of these by re-encoding on the host, so a cover that shows
-  there can still be refused here.
+  Macro Deck does not accept is an `ArgumentException`. PNG, JPEG, WebP and GIF are registered as they are;
+  an SVG cover is drawn into a PNG by Macro Deck under the rules for
+  [SVG resources](/ui/reference/resources/#svg-images). The deck widget copes with some covers by
+  re-encoding on the host, so a cover that shows there can still be refused here.
 - Exceptions from your own `GetArtworkAsync`, including an `OperationCanceledException`, reach the caller
   unchanged.
 - Await one call before starting the next for the same name. Two overlapping calls can finish out of

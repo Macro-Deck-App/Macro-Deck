@@ -13,6 +13,7 @@ using MacroDeckHost.Application.ScreenSavers;
 using MacroDeckHost.Application.Ui.Modals;
 using MacroDeckHost.Application.Ui.Resources;
 using MacroDeckHost.Application.Widgets;
+using MacroDeckHost.Infrastructure.Rendering;
 using MacroDeckHost.Plugins.Capabilities.Callbacks;
 using MacroDeckHost.Tests.PluginContractTests.Harness;
 using Microsoft.Extensions.DependencyInjection;
@@ -29,6 +30,7 @@ internal sealed class UiResourceContractTests : CapabilityContractFixture
 {
 	private UiResourceStore _store = null!;
 	private PluginUiResources _resources = null!;
+	private Func<ReadOnlyMemory<byte>, SvgRasterization> _draw = null!;
 	private int _uiResourceCommits;
 	private readonly Dictionary<(string InstanceId, string ArtworkId), ArtworkImageResult> _artwork = new();
 
@@ -36,7 +38,12 @@ internal sealed class UiResourceContractTests : CapabilityContractFixture
 	public void UiResourceSetUp()
 	{
 		_store = new UiResourceStore();
-		_resources = new PluginUiResources(_store, AssetReceiver, SessionRegistry);
+		_uiResourceCommits = 0;
+		_draw = new SvgUiResourceRasterizer().Rasterize;
+		_resources = new PluginUiResources(_store,
+			AssetReceiver,
+			SessionRegistry,
+			new DelegatingSvgRasterizer(svg => _draw(svg)));
 		AssetReceiver.AssetCommitted += (_, e) =>
 		{
 			if (e.Kind == AssetKinds.UiResource)
@@ -138,6 +145,76 @@ internal sealed class UiResourceContractTests : CapabilityContractFixture
 				=> registry.RegisterAsync("one-more", Image(99, 10), "image/png"));
 
 		Assert.That(exception!.ErrorCode, Is.EqualTo(UiResourceErrorCode.QuotaExceeded));
+	}
+
+	[Test]
+	public async Task A_plugin_registering_an_svg_gets_a_png_drawn_by_the_host_and_resends_nothing_for_the_same_svg()
+	{
+		var registry = await ConnectPluginAsync();
+		var svg = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2 1"><rect width="2" height="1"/></svg>"""u8
+			.ToArray();
+
+		var handle = await registry.RegisterAsync("logo", svg, "image/svg+xml");
+		var commitsBeforeRepeat = _uiResourceCommits;
+		var repeat = await registry.RegisterAsync("logo", svg, "image/svg+xml");
+
+		Assert.That(_store.TryGet(handle.ResourceId, out var served), Is.True);
+		Assert.Multiple(() =>
+		{
+			Assert.That(handle.MediaType, Is.EqualTo("image/png"));
+			Assert.That(served.MediaType, Is.EqualTo("image/png"));
+			Assert.That(handle.ContentHash, Is.EqualTo(served.ContentHash));
+			Assert.That(handle.ByteLength, Is.EqualTo(served.Content.Length));
+			Assert.That(repeat, Is.EqualTo(handle));
+			Assert.That(_uiResourceCommits, Is.EqualTo(commitsBeforeRepeat));
+		});
+	}
+
+	[Test]
+	public async Task A_hostile_svg_is_a_permanent_failure_over_the_wire()
+	{
+		var registry = await ConnectPluginAsync();
+		var svg = """<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>"""u8.ToArray();
+
+		var exception
+			= Assert.ThrowsAsync<UiResourceException>(() => registry.RegisterAsync("logo", svg, "image/svg+xml"));
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(exception!.ErrorCode, Is.EqualTo(UiResourceErrorCode.Failed));
+			Assert.That(exception.Message, Does.Contain("script"));
+		});
+	}
+
+	[Test]
+	public async Task A_host_busy_drawing_svgs_asks_the_plugin_to_retry_later()
+	{
+		_draw = _ => SvgRasterization.Busy;
+		var registry = await ConnectPluginAsync();
+		var svg = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"/>"""u8.ToArray();
+
+		var exception
+			= Assert.ThrowsAsync<UiResourceException>(() => registry.RegisterAsync("logo", svg, "image/svg+xml"));
+
+		Assert.That(exception!.ErrorCode, Is.EqualTo(UiResourceErrorCode.RateLimited));
+	}
+
+	[Test]
+	public async Task A_host_from_before_svg_refuses_it_before_any_bytes_are_sent()
+	{
+		HostInvokeHandler = (_, _, _) => Task.FromResult(HostCallbackResult.Fail(ProtocolErrorCodes.InvalidPayload,
+			"A UI resource must be one of: image/png, image/jpeg, image/webp, image/gif, text/plain."));
+		var registry = await ConnectPluginAsync();
+		var svg = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"/>"""u8.ToArray();
+
+		var exception
+			= Assert.ThrowsAsync<UiResourceException>(() => registry.RegisterAsync("logo", svg, "image/svg+xml"));
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(exception!.ErrorCode, Is.EqualTo(UiResourceErrorCode.Failed));
+			Assert.That(_uiResourceCommits, Is.Zero);
+		});
 	}
 
 	[Test]
@@ -248,6 +325,15 @@ internal sealed class UiResourceContractTests : CapabilityContractFixture
 		var bytes = new byte[length];
 		new Random(seed).NextBytes(bytes);
 		return bytes;
+	}
+
+	private sealed class DelegatingSvgRasterizer(Func<ReadOnlyMemory<byte>, SvgRasterization> rasterize)
+		: ISvgUiResourceRasterizer
+	{
+		public SvgRasterization Rasterize(ReadOnlyMemory<byte> svg)
+		{
+			return rasterize(svg);
+		}
 	}
 
 	private sealed class StubArtworkService(

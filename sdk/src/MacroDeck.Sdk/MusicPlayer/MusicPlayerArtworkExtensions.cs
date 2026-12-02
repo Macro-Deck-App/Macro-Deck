@@ -19,7 +19,7 @@ public static class MusicPlayerArtworkExtensions
 	/// <see cref="IMusicPlayer.GetArtworkAsync" />, including cancellation, reach the caller unchanged.
 	/// </remarks>
 	/// <exception cref="ArgumentException">The name is not valid, or the artwork is empty, larger than one
-	/// resource may be, or of a media type Macro Deck does not accept, such as SVG. Nothing was sent.</exception>
+	/// resource may be, or of a media type Macro Deck does not accept. Nothing was sent.</exception>
 	/// <exception cref="UiResourceException">Macro Deck refused or could not complete the registration.</exception>
 	public static async Task<UiResource?> GetArtworkAsUiResourceAsync(
 		this IMusicPlayer player,

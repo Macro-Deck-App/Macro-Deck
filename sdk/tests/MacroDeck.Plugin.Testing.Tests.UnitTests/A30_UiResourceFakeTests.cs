@@ -64,8 +64,18 @@ public class A30UiResourceFakeTests
 		Assert.DoesNotThrowAsync(() => registry.RegisterAsync("other", _second, "image/png"));
 	}
 
+	[Test]
+	public async Task An_svg_is_accepted_and_kept_as_given()
+	{
+		var registry = new FakeUiResourceRegistry();
+
+		var handle = await registry.RegisterAsync("logo", "<svg/>"u8.ToArray(), "image/svg+xml");
+
+		Assert.That(handle.MediaType, Is.EqualTo("image/svg+xml"));
+	}
+
 	[TestCase("has.dot", "image/png")]
-	[TestCase("photo", "image/svg+xml")]
+	[TestCase("photo", "text/html")]
 	public void An_invalid_name_or_media_type_is_rejected_the_way_the_host_rejects_it(string name, string mediaType)
 	{
 		var registry = new FakeUiResourceRegistry();

@@ -26,10 +26,17 @@ public enum PluginUiResourceOutcome
 
 	QuotaExceeded,
 
-	TooLarge
+	TooLarge,
+
+	InvalidSvg,
+
+	RateLimited
 }
 
-public sealed record PluginUiResourceResult(PluginUiResourceOutcome Outcome, UiResource? Resource = null);
+public sealed record PluginUiResourceResult(
+	PluginUiResourceOutcome Outcome,
+	UiResource? Resource = null,
+	string? Reason = null);
 
 public interface IPluginUiResources
 {
@@ -55,14 +62,21 @@ public sealed class PluginUiResources : IPluginUiResources, IDisposable
 	private readonly IUiResourceStore _store;
 	private readonly IPluginAssetReceiver _assets;
 	private readonly IPluginSessionRegistry _sessions;
+	private readonly ISvgUiResourceRasterizer _svgRasterizer;
 	private readonly Dictionary<string, PluginResources> _byPlugin = new(StringComparer.Ordinal);
+	private readonly HashSet<string> _rasterizing = new(StringComparer.Ordinal);
 	private readonly Lock _lock = new();
 
-	public PluginUiResources(IUiResourceStore store, IPluginAssetReceiver assets, IPluginSessionRegistry sessions)
+	public PluginUiResources(
+		IUiResourceStore store,
+		IPluginAssetReceiver assets,
+		IPluginSessionRegistry sessions,
+		ISvgUiResourceRasterizer svgRasterizer)
 	{
 		_store = store;
 		_assets = assets;
 		_sessions = sessions;
+		_svgRasterizer = svgRasterizer;
 		_assets.AssetCommitted += OnAssetCommitted;
 		_sessions.SessionEnded += OnSessionEnded;
 	}
@@ -79,10 +93,13 @@ public sealed class PluginUiResources : IPluginUiResources, IDisposable
 			return new PluginUiResourceResult(PluginUiResourceOutcome.InvalidName);
 		}
 
-		if (!UiResourceRules.IsSupportedMediaType(mediaType))
+		if (!UiResourceRules.IsRegistrableMediaType(mediaType))
 		{
 			return new PluginUiResourceResult(PluginUiResourceOutcome.UnsupportedMediaType);
 		}
+
+		var isSvg = string.Equals(mediaType, UiResourceRules.SvgMediaType, StringComparison.OrdinalIgnoreCase);
+		byte[] svg;
 
 		lock (_lock)
 		{
@@ -94,8 +111,8 @@ public sealed class PluginUiResources : IPluginUiResources, IDisposable
 			var plugin = ForSession(pluginId, sessionId);
 
 			if (plugin.Entries.TryGetValue(name, out var existing)
-				&& string.Equals(existing.Handle.ContentHash, contentHash, StringComparison.Ordinal)
-				&& string.Equals(existing.Handle.MediaType, mediaType, StringComparison.OrdinalIgnoreCase))
+				&& string.Equals(existing.SourceHash, contentHash, StringComparison.Ordinal)
+				&& string.Equals(existing.SourceMediaType, mediaType, StringComparison.OrdinalIgnoreCase))
 			{
 				return new PluginUiResourceResult(PluginUiResourceOutcome.Registered, existing.Handle);
 			}
@@ -110,16 +127,93 @@ public sealed class PluginUiResources : IPluginUiResources, IDisposable
 				return new PluginUiResourceResult(PluginUiResourceOutcome.MediaTypeMismatch);
 			}
 
-			var committed = Commit(pluginId, plugin, name, upload.Bytes, contentHash, mediaType);
-			if (committed.Outcome != PluginUiResourceOutcome.Registered)
+			if (!isSvg)
 			{
-				return committed;
+				return CommitPending(pluginId,
+					plugin,
+					name,
+					upload.Bytes,
+					contentHash,
+					mediaType,
+					contentHash,
+					mediaType);
 			}
 
-			plugin.Pending.Remove(contentHash);
-			plugin.PendingBytes -= upload.Bytes.Length;
+			if (!_rasterizing.Add(pluginId))
+			{
+				return new PluginUiResourceResult(PluginUiResourceOutcome.RateLimited);
+			}
 
-			return committed;
+			svg = upload.Bytes;
+		}
+
+		SvgRasterization drawn;
+		try
+		{
+			drawn = _svgRasterizer.Rasterize(svg);
+		}
+		finally
+		{
+			lock (_lock)
+			{
+				_rasterizing.Remove(pluginId);
+			}
+		}
+
+		lock (_lock)
+		{
+			if (!IsCurrentSession(pluginId, sessionId))
+			{
+				return new PluginUiResourceResult(PluginUiResourceOutcome.SessionNotCurrent);
+			}
+
+			var plugin = ForSession(pluginId, sessionId);
+
+			switch (drawn.Outcome)
+			{
+				case SvgRasterizationOutcome.Busy:
+					return new PluginUiResourceResult(PluginUiResourceOutcome.RateLimited);
+				case SvgRasterizationOutcome.Refused:
+					DropPending(plugin, contentHash);
+					return new PluginUiResourceResult(PluginUiResourceOutcome.InvalidSvg, null, drawn.Reason);
+			}
+
+			var png = drawn.Png!;
+			return CommitPending(pluginId,
+				plugin,
+				name,
+				png,
+				AssetContentHash.Compute(png),
+				"image/png",
+				contentHash,
+				mediaType);
+		}
+	}
+
+	private PluginUiResourceResult CommitPending(
+		string pluginId,
+		PluginResources plugin,
+		string name,
+		byte[] content,
+		string contentHash,
+		string mediaType,
+		string sourceHash,
+		string sourceMediaType)
+	{
+		var committed = Commit(pluginId, plugin, name, content, contentHash, mediaType, sourceHash, sourceMediaType);
+		if (committed.Outcome == PluginUiResourceOutcome.Registered)
+		{
+			DropPending(plugin, sourceHash);
+		}
+
+		return committed;
+	}
+
+	private static void DropPending(PluginResources plugin, string sourceHash)
+	{
+		if (plugin.Pending.Remove(sourceHash, out var upload))
+		{
+			plugin.PendingBytes -= upload.Bytes.Length;
 		}
 	}
 
@@ -145,6 +239,8 @@ public sealed class PluginUiResources : IPluginUiResources, IDisposable
 			return new PluginUiResourceResult(PluginUiResourceOutcome.TooLarge);
 		}
 
+		var contentHash = AssetContentHash.Compute(content);
+
 		lock (_lock)
 		{
 			return IsCurrentSession(pluginId, sessionId)
@@ -152,7 +248,9 @@ public sealed class PluginUiResources : IPluginUiResources, IDisposable
 					ForSession(pluginId, sessionId),
 					name,
 					content,
-					AssetContentHash.Compute(content),
+					contentHash,
+					mediaType,
+					contentHash,
 					mediaType)
 				: new PluginUiResourceResult(PluginUiResourceOutcome.SessionNotCurrent);
 		}
@@ -164,7 +262,9 @@ public sealed class PluginUiResources : IPluginUiResources, IDisposable
 		string name,
 		byte[] content,
 		string contentHash,
-		string mediaType)
+		string mediaType,
+		string sourceHash,
+		string sourceMediaType)
 	{
 		plugin.Entries.TryGetValue(name, out var existing);
 
@@ -172,6 +272,7 @@ public sealed class PluginUiResources : IPluginUiResources, IDisposable
 			&& string.Equals(existing.Handle.ContentHash, contentHash, StringComparison.Ordinal)
 			&& string.Equals(existing.Handle.MediaType, mediaType, StringComparison.OrdinalIgnoreCase))
 		{
+			plugin.Entries[name] = existing with { SourceHash = sourceHash, SourceMediaType = sourceMediaType };
 			return new PluginUiResourceResult(PluginUiResourceOutcome.Registered, existing.Handle);
 		}
 
@@ -191,7 +292,7 @@ public sealed class PluginUiResources : IPluginUiResources, IDisposable
 			Content = content
 		});
 
-		plugin.Entries[name] = new Entry(handle, content.Length);
+		plugin.Entries[name] = new Entry(handle, content.Length, sourceHash, sourceMediaType);
 		plugin.Bytes = bytes;
 
 		return new PluginUiResourceResult(PluginUiResourceOutcome.Registered, handle);
@@ -326,7 +427,7 @@ public sealed class PluginUiResources : IPluginUiResources, IDisposable
 		}
 	}
 
-	private sealed record Entry(UiResource Handle, int ByteLength);
+	private sealed record Entry(UiResource Handle, int ByteLength, string SourceHash, string SourceMediaType);
 
 	private sealed record PendingUpload(byte[] Bytes, string MediaType);
 
