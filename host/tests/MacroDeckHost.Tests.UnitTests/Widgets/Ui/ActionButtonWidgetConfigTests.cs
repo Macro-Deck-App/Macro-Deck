@@ -862,7 +862,7 @@ public class ActionButtonWidgetConfigTests
 	}
 
 	// Issue #673: a button with hundreds of states stops being editable at all, so the editor stops
-	// offering to add one at the limit. UiConfigButton has no disabled state, hence gone rather than dimmed.
+	// offering to add one at the limit.
 	[Test]
 	public void A_state_can_still_be_added_one_below_the_limit()
 	{

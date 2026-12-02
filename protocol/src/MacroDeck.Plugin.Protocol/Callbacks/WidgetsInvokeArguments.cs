@@ -184,6 +184,25 @@ public sealed record WidgetDataDto
 	public WidgetGridPlacementDto? Placement { get; init; }
 }
 
+/// <summary>Result of <c>list-owned</c>: the stored widgets whose types the calling plugin registered. Widgets
+/// of other plugins, built-in widgets and widgets in a virtual profile are never listed.</summary>
+public sealed record WidgetsListOwnedResult
+{
+	public required IReadOnlyList<OwnedWidgetDto> Widgets { get; init; }
+
+	/// <summary>Set when the list stopped at <see cref="Limits.ProtocolLimits.MaxOwnedWidgetListBytes" /> and
+	/// leaves widgets out.</summary>
+	public bool Truncated { get; init; }
+}
+
+/// <summary>One entry of <see cref="WidgetsListOwnedResult" />.</summary>
+public sealed record OwnedWidgetDto
+{
+	public required string WidgetId { get; init; }
+
+	public required string WidgetTypeId { get; init; }
+}
+
 /// <summary>Wire mirror of <c>MacroDeck.Sdk.Widgets.WidgetGridPlacement</c>, in <see cref="WidgetDataDto" />.</summary>
 public sealed record WidgetGridPlacementDto
 {

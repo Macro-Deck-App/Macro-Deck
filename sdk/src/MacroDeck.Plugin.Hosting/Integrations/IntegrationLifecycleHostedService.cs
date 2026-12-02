@@ -128,6 +128,7 @@ internal sealed class IntegrationLifecycleHostedService(
 		var colors = services.GetService<RemoteColorApi>();
 		var batteries = services.GetService<RemoteBatteryApi>();
 		var musicPlayers = services.GetService<RemoteMusicPlayerApi>();
+		var locale = services.GetService<RemoteLocaleApi>();
 		var widgets = services.GetService<RemoteWidgetApi>();
 		try
 		{
@@ -137,6 +138,7 @@ internal sealed class IntegrationLifecycleHostedService(
 			colors?.ReleaseLifecycleWatches();
 			batteries?.ReleaseLifecycleHandlers();
 			musicPlayers?.ReleaseLifecycleHandlers();
+			locale?.ReleaseLifecycleHandlers();
 			widgets?.ReleaseLifecycleHandlers();
 			await ReleaseVideoStreamsAsync(videoStreams => videoStreams.ReleaseAllAsync(true));
 

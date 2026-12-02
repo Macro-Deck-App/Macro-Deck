@@ -47,7 +47,8 @@ public static class ProtocolErrorMessages
 				= "This plugin is not allowed to show desktop notifications.",
 			[ProtocolErrorCodes.WidgetNotFound] = "No widget matches this id.",
 			[ProtocolErrorCodes.WidgetNotOwned] = "The widget's type is not provided by this plugin.",
-			[ProtocolErrorCodes.WidgetDataInvalid] = "The widget data is not valid for its type."
+			[ProtocolErrorCodes.WidgetDataInvalid] = "The widget data is not valid for its type.",
+			[ProtocolErrorCodes.WidgetTypeQuotaExceeded] = "The plugin's widget type quota is exhausted."
 		};
 
 	public static string For(string code)

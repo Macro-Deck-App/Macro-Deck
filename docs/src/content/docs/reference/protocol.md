@@ -312,6 +312,16 @@ burst of `maxWidgetDataWriteBurst`), and nothing is stored then. A host that pre
 `CAPABILITY_UNSUPPORTED`, which `MacroDeck.Plugin.Hosting` reports as `Unsupported`. See
 [Writing a stored widget](/ui/views/widget-types/#writing-a-stored-widget).
 
+`widgets` later gained `list-owned` (no arguments), additively in major `3`, behind
+`IWidgetApi.GetOwnedWidgetsAsync`. It answers `widgets`, one `widgetId` and `widgetTypeId` for each stored
+widget whose type the plugin registered (a widget in a virtual profile is not listed), and `truncated`, set when the list stopped at `maxOwnedWidgetListBytes`
+(192 KiB) and leaves widgets out. Widgets of other plugins and built-in widgets are never listed. It is
+charged to the per-plugin callback throttle. A host that predates it answers `CAPABILITY_UNSUPPORTED`, which
+`MacroDeck.Plugin.Hosting` reports as `null`. The `widgets` `host.state` push, the full widget list behind
+`GetWidgets`, now always fits `maxMessageBytes`: a list that would not fit puts the receiving plugin's own
+widgets first and leaves out the rest, where an older host sent a message the plugin had to drop. See
+[Knowing which widgets are yours](/ui/views/widget-types/#knowing-which-widgets-are-yours).
+
 <a id="ui-uploads"></a>`ui` later gained `origin.read-upload`, additively in major `3`. A
 [code input](/ui/views/configuration/#code-input) whose text is a content resource uploads its edits to the
 host over HTTP and raises `content-uploaded` with an `uploadId`; the plugin then reads the bytes with
@@ -326,7 +336,9 @@ The `locale` host API (`time-of-day-format`) and the push-only `http` host API w
 host that predates `locale` answers `CAPABILITY_UNSUPPORTED`, which `MacroDeck.Plugin.Hosting` turns into the
 plugin's current culture with a 24-hour clock; a host that predates `http` pushes nothing, so the SDK reports
 its default User-Agent. Integration storage is not a host API: the SDK keeps it in the plugin's own data
-directory.
+directory. `locale` later gained `language` and a revisioned `locale` `host.state` push of the language the
+same way; a host that predates them answers `CAPABILITY_UNSUPPORTED`, which the SDK turns into the plugin's
+current UI culture, and pushes nothing.
 
 The `deck` snapshot carries `folders`, `profiles`, `clients` and `revision`. Each entry in `folders` has
 `id` and `label`, plus `profileId`, `parentId` (absent for a top-level folder) and `order`, its sort key among
@@ -421,11 +433,12 @@ keyed by `code`; localise from the code. `details` is a string-to-string map, at
 | `WIDGET_NOT_FOUND` | No widget matches this id. |
 | `WIDGET_NOT_OWNED` | The widget's type is not provided by this plugin. |
 | `WIDGET_DATA_INVALID` | The widget data is not valid for its type. |
+| `WIDGET_TYPE_QUOTA_EXCEEDED` | The plugin's widget type quota is exhausted. |
 
 The list is append-only within a major. The three `ADB_*` codes answer only the `adb` host API, and
 `COMPANION_DEVICES_NOT_ALLOWED` only the `companion-devices` host API, and
 `DESKTOP_NOTIFICATIONS_NOT_ALLOWED` only the `desktop-notifications` host API, and the three `WIDGET_*` codes
-only `widgets`/`set-data`; see
+only `widgets`/`set-data`, and `WIDGET_TYPE_QUOTA_EXCEEDED` only `widget-types`/`register`; see
 [the WebSocket reference](/reference/websocket/#adb). A `reason` in `details` refines a deliberately generic
 code, for example `developer_mode_disabled`, `host_locked`, one of the `adb_` reasons of `ADB_FAILED`, or
 one of the `video_stream_` reasons of `CAPABILITY_UNAVAILABLE` (see
@@ -473,7 +486,8 @@ which also says how the host queues calls past `maxConcurrentInvocations`.
 A message over `maxMessageBytes` is `MALFORMED_ENVELOPE`; a payload over a specific cap (UI tree, asset)
 is `PAYLOAD_TOO_LARGE` or `ASSET_TOO_LARGE`. A few operation-specific caps are fixed in `ProtocolLimits` rather
 than advertised, among them `maxWidgetDataBytes` (64 KiB), `maxWidgetDataWritesPerSecond` (2) and
-`maxWidgetDataWriteBurst` (5) for `widgets`/`set-data`; the
+`maxWidgetDataWriteBurst` (5) for `widgets`/`set-data` and `maxOwnedWidgetListBytes` (192 KiB) for
+`widgets`/`list-owned`; the
 [OpenAPI document](/specs/openapi.yaml) lists every one.
 
 ## Backpressure

@@ -145,6 +145,37 @@ internal sealed class RemoteWidgetApi : IWidgetApi, IDisposable
 		return WidgetDataWriteResult.Succeeded();
 	}
 
+	public async Task<OwnedWidgetList?> GetOwnedWidgetsAsync(CancellationToken cancellationToken = default)
+	{
+		JsonElement? result;
+		try
+		{
+			result = await _invoker.InvokeAsync(Protocol.Callbacks.HostApis.Widgets,
+					HostOperations.Widgets.ListOwned,
+					null,
+					cancellationToken)
+				.ConfigureAwait(false);
+		}
+		catch (HostInvocationException exception) when (exception.Code == ProtocolErrorCodes.CapabilityUnsupported)
+		{
+			return null;
+		}
+
+		return result?.Deserialize<WidgetsListOwnedResult?>(PluginProtocolJson.Options) is { } list
+			? new OwnedWidgetList
+			{
+				Widgets =
+				[
+					.. list.Widgets.Select(widget => new OwnedWidget
+					{
+						WidgetId = widget.WidgetId, WidgetTypeId = widget.WidgetTypeId
+					})
+				],
+				IsTruncated = list.Truncated
+			}
+			: null;
+	}
+
 	private static WidgetDataWriteError? WriteErrorOf(string code)
 	{
 		return code switch
@@ -375,6 +406,11 @@ internal sealed class RemoteWidgetApi : IWidgetApi, IDisposable
 			CancellationToken cancellationToken = default)
 		{
 			return api.SetWidgetDataAsync(widgetId, data, cancellationToken);
+		}
+
+		public Task<OwnedWidgetList?> GetOwnedWidgetsAsync(CancellationToken cancellationToken = default)
+		{
+			return api.GetOwnedWidgetsAsync(cancellationToken);
 		}
 	}
 }

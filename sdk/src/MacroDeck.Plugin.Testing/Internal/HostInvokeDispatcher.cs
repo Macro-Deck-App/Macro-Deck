@@ -113,6 +113,8 @@ internal static class HostInvokeDispatcher
 				HostApis.Colors when colors is not null && pluginId is not null => colors.Dispatch(pluginId, payload),
 				HostApis.Batteries => await BatteriesAsync(context, payload, cancellationToken).ConfigureAwait(false),
 				HostApis.Weather => await WeatherAsync(context, accepted, cancellationToken).ConfigureAwait(false),
+				HostApis.Locale when payload.Operation == HostOperations.Locale.Language
+					=> await LanguageAsync(context, cancellationToken).ConfigureAwait(false),
 				HostApis.Locale => await LocaleAsync(context, cancellationToken).ConfigureAwait(false),
 				HostApis.MusicPlayers => await MusicPlayersAsync(context, payload, cancellationToken)
 					.ConfigureAwait(false),
@@ -178,6 +180,14 @@ internal static class HostInvokeDispatcher
 		var format = await context.Locale.GetTimeOfDayFormatAsync(cancellationToken).ConfigureAwait(false);
 		return HostInvokeOutcome.Ok(new LocaleTimeOfDayFormatResult
 			{ Culture = format.Culture.Name, HourCycle = format.HourCycle });
+	}
+
+	private static async Task<HostInvokeOutcome> LanguageAsync(
+		FakeIntegrationContext context,
+		CancellationToken cancellationToken)
+	{
+		var language = await context.Locale.GetLanguageAsync(cancellationToken).ConfigureAwait(false);
+		return HostInvokeOutcome.Ok(new LocaleLanguageResult { Culture = language.Name });
 	}
 
 	private static async Task<HostInvokeOutcome> DesktopNotificationsAsync(
@@ -703,9 +713,17 @@ internal static class HostInvokeDispatcher
 		if (string.Equals(payload.Operation, HostOperations.WidgetTypes.Register, StringComparison.Ordinal))
 		{
 			var arguments = Require<WidgetTypesRegisterArguments>(payload);
-			var registration = await context.WidgetTypes
-				.RegisterWidgetTypeAsync(ToDescriptor(arguments.WidgetType), cancellationToken)
-				.ConfigureAwait(false);
+			WidgetTypeRegistration registration;
+			try
+			{
+				registration = await context.WidgetTypes
+					.RegisterWidgetTypeAsync(ToDescriptor(arguments.WidgetType), cancellationToken)
+					.ConfigureAwait(false);
+			}
+			catch (InvalidOperationException exception)
+			{
+				return HostInvokeOutcome.Failed(ProtocolErrorCodes.WidgetTypeQuotaExceeded, exception.Message);
+			}
 
 			return HostInvokeOutcome.Ok(new WidgetTypesRegisterResult
 			{
@@ -1236,6 +1254,24 @@ internal static class HostInvokeDispatcher
 				? HostInvokeOutcome.Ok((JsonElement?)null)
 				: HostInvokeOutcome.Failed(WireCodeOf(result.Error),
 					result.Message ?? "The widget data was not stored.");
+		}
+
+		if (payload.Operation == HostOperations.Widgets.ListOwned)
+		{
+			var owned = await context.Widgets.GetOwnedWidgetsAsync(cancellationToken).ConfigureAwait(false);
+			return owned is null
+				? HostInvokeOutcome.Failed(ProtocolErrorCodes.CapabilityUnsupported, "The widget list is not known.")
+				: HostInvokeOutcome.Ok(new WidgetsListOwnedResult
+				{
+					Widgets =
+					[
+						.. owned.Widgets.Select(widget => new OwnedWidgetDto
+						{
+							WidgetId = widget.WidgetId, WidgetTypeId = widget.WidgetTypeId
+						})
+					],
+					Truncated = owned.IsTruncated
+				});
 		}
 
 		var request = negotiatedVersion >= 2

@@ -99,7 +99,8 @@ public static class HostApis
 
 	/// <summary>
 	/// The <c>locale</c> host api: the user's language and time format preferences, for text a plugin formats
-	/// itself. A host that predates it answers <c>CAPABILITY_UNSUPPORTED</c>.
+	/// itself, plus a revisioned <c>host.state</c> push of the language as <see cref="LocaleStateDto" />. A host
+	/// that predates it answers <c>CAPABILITY_UNSUPPORTED</c>; one that predates the push pushes nothing.
 	/// </summary>
 	public const string Locale = "locale";
 

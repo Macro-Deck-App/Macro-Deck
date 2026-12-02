@@ -191,7 +191,7 @@ internal sealed class CallbackContractTests
 				_state,
 				new MacroDeck.Plugin.Hosting.Capabilities.Ui.NotificationResultStore()),
 			weatherProvider: new RemoteWeatherProviderApi(_hostInvoker),
-			locale: new RemoteLocaleApi(_hostInvoker));
+			locale: new RemoteLocaleApi(_hostInvoker, _stateCache, Serilog.Core.Logger.None));
 	}
 
 	[Test]
@@ -207,11 +207,24 @@ internal sealed class CallbackContractTests
 		});
 	}
 
+	[Test]
+	public async Task The_language_a_plugin_reads_over_the_wire_is_the_one_set_in_macro_deck()
+	{
+		var language = await _context.Locale.GetLanguageAsync();
+
+		Assert.That(language.Name, Is.EqualTo("de-DE"));
+	}
+
 	private sealed class FixedLocale(TimeOfDayFormat format) : ILocaleApi
 	{
 		public Task<TimeOfDayFormat> GetTimeOfDayFormatAsync(CancellationToken cancellationToken = default)
 		{
 			return Task.FromResult(format);
+		}
+
+		public Task<CultureInfo> GetLanguageAsync(CancellationToken cancellationToken = default)
+		{
+			return Task.FromResult(format.Culture);
 		}
 	}
 
@@ -322,6 +335,24 @@ internal sealed class CallbackContractTests
 			Assert.That(own?.WidgetTypeId, Is.EqualTo(PluginId + "::chat"));
 			Assert.That(own?.Data.GetProperty("allowModeration").GetBoolean(), Is.False);
 			Assert.That(unknown, Is.Null);
+		});
+	}
+
+	[Test]
+	public async Task A_plugin_lists_only_its_own_widgets_over_the_wire()
+	{
+		var own = Guid.NewGuid().ToString();
+		_widgetData.Store(PluginId, own, PluginId + "::board", "{}");
+		_widgetData.Store("com.example.other", Guid.NewGuid().ToString(), "com.example.other::board", "{}");
+
+		var owned = await _context.Widgets.GetOwnedWidgetsAsync();
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(_widgetData.Owners, Is.All.EqualTo(PluginId), "the owner is the connection, never the payload");
+			Assert.That(owned?.Widgets.Select(widget => (widget.WidgetId, widget.WidgetTypeId)),
+				Is.EqualTo(new[] { (own, PluginId + "::board") }));
+			Assert.That(owned?.IsTruncated, Is.False);
 		});
 	}
 
@@ -1201,6 +1232,23 @@ internal sealed class RecordingWidgetDataReader : IWidgetDataReader, IWidgetData
 		}
 
 		return _stored.GetValueOrDefault((ownerId, widgetId));
+	}
+
+	public IReadOnlyList<OwnedWidget> ListOwned(string ownerId)
+	{
+		lock (Owners)
+		{
+			Owners.Add(ownerId);
+		}
+
+		return
+		[
+			.. _stored.Where(entry => entry.Key.Owner == ownerId)
+				.Select(entry => new OwnedWidget
+				{
+					WidgetId = entry.Key.WidgetId, WidgetTypeId = entry.Value.WidgetTypeId
+				})
+		];
 	}
 }
 

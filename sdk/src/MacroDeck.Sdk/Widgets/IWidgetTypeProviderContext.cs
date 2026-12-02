@@ -12,9 +12,15 @@ public interface IWidgetTypeProviderContext
 	/// Replacing is how a type's name, description, default data, schema or configuration flag changes:
 	/// widgets already placed on a deck pick the new descriptor up without being touched.
 	/// </summary>
-	/// <remarks>While the user has turned the integration off, the widget type is validated and its identity
+	/// <remarks>
+	/// <para>While the user has turned the integration off, the widget type is validated and its identity
 	/// returned, but Macro Deck does not keep it; the provider is initialized again when the integration is
-	/// turned back on.</remarks>
+	/// turned back on.</para>
+	/// <para>A provider may have at most 1024 widget types registered at a time. Registering a new id beyond
+	/// that is refused and registers nothing: in process with <see cref="InvalidOperationException" />, from a
+	/// plugin process as a host error with the code <c>WIDGET_TYPE_QUOTA_EXCEEDED</c>. Replacing a type that is
+	/// already registered is never refused this way, and withdrawing one frees its place.</para>
+	/// </remarks>
 	/// <returns>The host-assigned identity, whose
 	/// <see cref="WidgetTypeRegistration.WidgetTypeId" /> is what a widget stores as its type.</returns>
 	/// <exception cref="ArgumentException">

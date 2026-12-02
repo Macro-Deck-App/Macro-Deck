@@ -113,6 +113,7 @@ public sealed class PluginCallbackRouter : IPluginCallbackRouter
 	private readonly IWidgetDataReader? _widgetData;
 	private readonly IWidgetDataWriter? _widgetDataWriter;
 	private readonly WidgetDataWriteThrottle _widgetDataWriteThrottle;
+	private readonly WidgetTypeCallbackThrottle _widgetTypeThrottle;
 	private readonly PluginVariableHistoryWindows? _variableHistory;
 	private readonly VariableHistoryReadThrottle _variableHistoryReadThrottle;
 	private readonly KeyImageFetchThrottle _keyImageFetchThrottle;
@@ -185,8 +186,10 @@ public sealed class PluginCallbackRouter : IPluginCallbackRouter
 		IMcpVariableWriteGuard? mcpWriteGuard = null,
 		KeyImageFetchThrottle? keyImageFetchThrottle = null,
 		IWidgetDataWriter? widgetDataWriter = null,
-		WidgetDataWriteThrottle? widgetDataWriteThrottle = null)
+		WidgetDataWriteThrottle? widgetDataWriteThrottle = null,
+		WidgetTypeCallbackThrottle? widgetTypeThrottle = null)
 	{
+		_widgetTypeThrottle = widgetTypeThrottle ?? new WidgetTypeCallbackThrottle(TimeProvider.System);
 		_widgetDataWriter = widgetDataWriter;
 		_widgetDataWriteThrottle = widgetDataWriteThrottle ?? new WidgetDataWriteThrottle(TimeProvider.System);
 		_mcpWriteGuard = mcpWriteGuard;
@@ -312,7 +315,7 @@ public sealed class PluginCallbackRouter : IPluginCallbackRouter
 				HostApis.Colors => RouteColors(pluginId, payload),
 				HostApis.Batteries => RouteBatteries(pluginId, sessionId, payload),
 				HostApis.Weather => RouteWeather(pluginId, payload),
-				HostApis.Locale => await RouteLocaleAsync(cancellationToken),
+				HostApis.Locale => await RouteLocaleAsync(payload, cancellationToken),
 				HostApis.MusicPlayers => await RouteMusicPlayerAlbumColorAsync(payload, cancellationToken),
 				HostApis.DesktopNotifications => await RouteDesktopNotificationsAsync(pluginId,
 					payload,
@@ -348,12 +351,20 @@ public sealed class PluginCallbackRouter : IPluginCallbackRouter
 			?? await _desktopNotifications.ExecuteAsync(payload, cancellationToken);
 	}
 
-	private async Task<HostCallbackResult> RouteLocaleAsync(CancellationToken cancellationToken)
+	private async Task<HostCallbackResult> RouteLocaleAsync(
+		HostInvokePayload payload,
+		CancellationToken cancellationToken)
 	{
 		if (_locale is null)
 		{
 			return HostCallbackResult.Fail(ProtocolErrorCodes.CapabilityUnsupported,
-				"This host does not report the user's time format.");
+				"This host does not report the user's language and time format.");
+		}
+
+		if (payload.Operation == HostOperations.Locale.Language)
+		{
+			var language = await _locale.GetLanguageAsync(cancellationToken);
+			return HostCallbackResult.Ok(new LocaleLanguageResult { Culture = language.Name });
 		}
 
 		var format = await _locale.GetTimeOfDayFormatAsync(cancellationToken);
@@ -446,6 +457,15 @@ public sealed class PluginCallbackRouter : IPluginCallbackRouter
 			return _keyImageFetchThrottle.TryConsume(pluginId, _deviceSurfaces?.KeyImageCellCount(pluginId) ?? 0)
 				? null
 				: CallingTooQuickly();
+		}
+
+		if (string.Equals(payload.Api, HostApis.WidgetTypes, StringComparison.Ordinal))
+		{
+			return _widgetTypeThrottle.TryConsume(pluginId)
+				? null
+				: HostCallbackResult.Fail(ProtocolErrorCodes.RateLimited,
+					"This plugin is registering widget types too quickly.",
+					true);
 		}
 
 		if (string.Equals(payload.Api, HostApis.Widgets, StringComparison.Ordinal)
@@ -974,6 +994,17 @@ public sealed class PluginCallbackRouter : IPluginCallbackRouter
 					Placement = ToDto(data.Placement)
 				})
 				: HostCallbackResult.Ok();
+		}
+
+		if (payload.Operation == HostOperations.Widgets.ListOwned)
+		{
+			if (_widgetData is null)
+			{
+				return UnknownOperation(payload);
+			}
+
+			// pluginId comes from the connection, so a plugin only ever lists widgets of its own types.
+			return HostCallbackResult.Ok(OwnedWidgetListWire.ToResult(_widgetData.ListOwned(pluginId)));
 		}
 
 		if (payload.Operation == HostOperations.Widgets.SetData)
@@ -1554,6 +1585,10 @@ public sealed class PluginCallbackRouter : IPluginCallbackRouter
 		catch (ArgumentException exception)
 		{
 			return HostCallbackResult.Fail(ProtocolErrorCodes.InvalidPayload, exception.Message);
+		}
+		catch (WidgetTypeQuotaExceededException exception)
+		{
+			return HostCallbackResult.Fail(ProtocolErrorCodes.WidgetTypeQuotaExceeded, exception.Message);
 		}
 	}
 

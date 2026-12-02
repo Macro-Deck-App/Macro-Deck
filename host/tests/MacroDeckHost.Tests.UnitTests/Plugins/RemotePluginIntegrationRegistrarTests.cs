@@ -4,6 +4,7 @@ using MacroDeck.Plugin.Packaging.Manifest;
 using MacroDeck.Plugin.Protocol.Capabilities;
 using MacroDeck.Plugin.Protocol.Capabilities.Actions;
 using MacroDeck.Plugin.Protocol.Capabilities.Localization;
+using MacroDeck.Plugin.Protocol.Capabilities.WidgetTypeProvider;
 using MacroDeck.Plugin.Protocol.Envelope;
 using MacroDeck.Plugin.Protocol.Errors;
 using MacroDeck.Plugin.Protocol.Handshake;
@@ -1203,6 +1204,41 @@ public class RemotePluginIntegrationRegistrarTests
 	}
 
 	[Test]
+	public async Task Recovering_more_widget_types_than_the_quota_keeps_registering_the_ones_that_fit()
+	{
+		var pluginId = "com.example.plugin";
+		await _widgetTypeRegistry.Register(pluginId,
+			new WidgetTypeDescriptor("late", LocalizedText.FromLiteral("Old")));
+		_invoker.WidgetTypesResult = new WidgetTypeProviderWidgetTypesResult
+		{
+			WidgetTypes =
+			[
+				.. Enumerable.Range(0, ProtocolLimits.MaxWidgetTypesPerPlugin)
+					.Select(index => new WidgetTypeDescriptorDto
+					{
+						Id = $"type-{index}", Name = LocalizedText.FromLiteral("Type")
+					}),
+				new WidgetTypeDescriptorDto { Id = "late", Name = LocalizedText.FromLiteral("New") }
+			]
+		};
+
+		await ConnectSessionAsync(pluginId,
+			[Action("play"), Provider(CapabilityKinds.WidgetTypeProvider)],
+			Accepted(CapabilityKinds.Actions, CapabilityKinds.WidgetTypeProvider));
+		await _registrar.RegisterAsync(pluginId);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(_widgetTypeRegistry.All.Count(entry => entry.ProviderId == pluginId),
+				Is.EqualTo(ProtocolLimits.MaxWidgetTypesPerPlugin));
+			Assert.That(_widgetTypeRegistry.IsRegistered($"{pluginId}::type-0"), Is.True);
+			Assert.That(_widgetTypeRegistry.IsRegistered($"{pluginId}::type-1023"), Is.False);
+			Assert.That(_widgetTypeRegistry.TryResolve($"{pluginId}::late", out var late), Is.True);
+			Assert.That(late.Descriptor.Name.Literal, Is.EqualTo("New"));
+		});
+	}
+
+	[Test]
 	public async Task Uninstalling_a_plugin_withdraws_its_widget_types_folder_views_and_layouts()
 	{
 		var pluginId = "com.example.plugin";
@@ -1358,6 +1394,8 @@ public class RemotePluginIntegrationRegistrarTests
 
 		public HashSet<string> AbsentPluginIds { get; } = new(StringComparer.Ordinal);
 
+		public WidgetTypeProviderWidgetTypesResult? WidgetTypesResult { get; set; }
+
 		public Task<JsonElement?> InvokeAsync(
 			string pluginId,
 			CapabilityInvokeRequest request,
@@ -1366,6 +1404,14 @@ public class RemotePluginIntegrationRegistrarTests
 			if (AbsentPluginIds.Contains(pluginId))
 			{
 				throw RemoteCapabilityException.CreateRetryable(ProtocolErrorCodes.Timeout, "No attached connection.");
+			}
+
+			if (request.Kind == CapabilityKinds.WidgetTypeProvider
+				&& request.Operation == CapabilityOperations.WidgetTypeProvider.WidgetTypes)
+			{
+				return Task.FromResult<JsonElement?>(WidgetTypesResult is null
+					? null
+					: JsonSerializer.SerializeToElement(WidgetTypesResult, PluginProtocolJson.Options));
 			}
 
 			if (request.Kind == CapabilityKinds.Localization

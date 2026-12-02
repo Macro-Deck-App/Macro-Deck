@@ -88,8 +88,12 @@ x-macrodeck-limits:
   maxEmailInboxes: 32
   maxEmailMessages: 50
   maxWidgetDataBytes: 65536
+  maxOwnedWidgetListBytes: 196608
   maxWidgetDataWritesPerSecond: 2
   maxWidgetDataWriteBurst: 5
+  maxWidgetTypeRegistrationsPerSecond: 32
+  maxWidgetTypeRegistrationBurst: 256
+  maxWidgetTypesPerPlugin: 1024
 
 # Drift anchor: MacroDeck.Plugin.Protocol.Limits.ProtocolTimeouts (camelCase + Ms suffix, whole milliseconds)
 x-macrodeck-timeouts:
@@ -187,6 +191,7 @@ x-macrodeck-error-codes:
   - WIDGET_NOT_FOUND
   - WIDGET_NOT_OWNED
   - WIDGET_DATA_INVALID
+  - WIDGET_TYPE_QUOTA_EXCEEDED
 
 servers:
   - url: /
@@ -565,6 +570,7 @@ components:
         - WIDGET_NOT_FOUND
         - WIDGET_NOT_OWNED
         - WIDGET_DATA_INVALID
+        - WIDGET_TYPE_QUOTA_EXCEEDED
 
     ProtocolError:
       type: object
@@ -637,6 +643,22 @@ components:
           description: >-
             How many colours one plugin may watch through the colors host api. Absent from a host
             that predates that api.
+        maxWidgetTypeRegistrationsPerSecond:
+          type: integer
+          description: >-
+            Sustained rate of widget-types register and unregister calls one plugin may make,
+            charged to their own budget instead of the per-plugin callback throttle. Absent from a
+            host that predates that budget.
+        maxWidgetTypeRegistrationBurst:
+          type: integer
+          description: >-
+            Burst of widget-types calls above the sustained rate. Absent from a host that predates
+            that budget.
+        maxWidgetTypesPerPlugin:
+          type: integer
+          description: >-
+            How many widget types one plugin may have registered at a time. Absent from a host that
+            predates the quota.
 
     PluginProtocolTimeoutsDescriptor:
       type: object

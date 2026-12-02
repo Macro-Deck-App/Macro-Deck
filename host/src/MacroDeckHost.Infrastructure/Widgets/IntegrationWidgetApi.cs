@@ -105,6 +105,14 @@ public sealed class IntegrationWidgetApi : IWidgetApi, IWidgetAppearanceOutcomeA
 		return Task.FromResult(_data?.Read(_integrationId, widgetId));
 	}
 
+	public Task<OwnedWidgetList?> GetOwnedWidgetsAsync(CancellationToken cancellationToken = default)
+	{
+		cancellationToken.ThrowIfCancellationRequested();
+		return Task.FromResult(_data is null
+			? null
+			: new OwnedWidgetList { Widgets = _data.ListOwned(_integrationId) });
+	}
+
 	public Task<WidgetDataWriteResult> SetWidgetDataAsync(
 		string widgetId,
 		JsonElement data,

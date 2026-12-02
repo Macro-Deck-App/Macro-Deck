@@ -252,6 +252,11 @@ public static class ProtocolLimits
 	/// ask for.</summary>
 	public const int MaxEmailMessages = 50;
 
+	/// <summary>Bounds the serialized widget list of one <c>widgets</c>/<c>list-owned</c> reply, below
+	/// <see cref="MaxMessageBytes" /> so the reply plus its envelope fits one frame. A list that would exceed
+	/// it leaves the remaining widgets out and says so in <c>Truncated</c>.</summary>
+	public const int MaxOwnedWidgetListBytes = 192 * 1024;
+
 	/// <summary>Bounds the data one <c>widgets</c>/<c>set-data</c> may store, in UTF-8 bytes of its JSON.
 	/// Larger data is refused with <c>PAYLOAD_TOO_LARGE</c>.</summary>
 	public const int MaxWidgetDataBytes = 64 * 1024;
@@ -263,4 +268,17 @@ public static class ProtocolLimits
 	/// <summary>The burst of <c>widgets</c>/<c>set-data</c> calls one plugin may make above
 	/// <see cref="MaxWidgetDataWritesPerSecond" />. Further calls are refused with <c>RATE_LIMITED</c>.</summary>
 	public const int MaxWidgetDataWriteBurst = 5;
+
+	/// <summary>The sustained rate of <c>widget-types</c> calls, <c>register</c> and <c>unregister</c> together,
+	/// one plugin may make. They are charged to this budget instead of the per-plugin callback throttle.</summary>
+	public const int MaxWidgetTypeRegistrationsPerSecond = 32;
+
+	/// <summary>The burst of <c>widget-types</c> calls one plugin may make above
+	/// <see cref="MaxWidgetTypeRegistrationsPerSecond" />. Further calls are refused with
+	/// <c>RATE_LIMITED</c>.</summary>
+	public const int MaxWidgetTypeRegistrationBurst = 256;
+
+	/// <summary>How many widget types one plugin may have registered at a time. Registering a new id beyond it
+	/// is refused with <c>WIDGET_TYPE_QUOTA_EXCEEDED</c>; replacing a registered type is not.</summary>
+	public const int MaxWidgetTypesPerPlugin = 1024;
 }

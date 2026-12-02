@@ -464,6 +464,7 @@ public class Startup
 		services.AddSingleton<IWidgetDataReader, WidgetDataReader>();
 		services.AddSingleton<IWidgetDataWriter, WidgetDataWriter>();
 		services.AddSingleton(provider => new WidgetDataWriteThrottle(provider.GetRequiredService<TimeProvider>()));
+		services.AddSingleton(provider => new WidgetTypeCallbackThrottle(provider.GetRequiredService<TimeProvider>()));
 		services.AddSingleton<VariableInterestTracker>();
 		services.AddSingleton<VariableBroadcaster>();
 		services.AddSingleton<WidgetDerivedStateStore>();
@@ -928,7 +929,8 @@ public class Startup
 		services.AddSingleton<ISystemHourCycleReader>(
 			new SystemTimePatternHourCycleReader(SystemHourCycleReaderFactory.CreatePatternReader()));
 		services.AddScoped<TimeFormatResolver>();
-		services.AddSingleton<ILocaleApi, HostLocaleApi>();
+		services.AddSingleton<HostLocaleApi>();
+		services.AddSingleton<ILocaleApi>(provider => provider.GetRequiredService<HostLocaleApi>());
 		services.AddSingleton<IntegrationStorageProvider>();
 		services.AddSingleton(AutostartRegistrarFactory.Create());
 		services.AddSingleton<IAutostartService, AutostartService>();

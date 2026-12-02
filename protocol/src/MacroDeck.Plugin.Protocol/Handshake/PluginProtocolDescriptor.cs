@@ -121,6 +121,15 @@ public sealed record PluginProtocolLimitsDescriptor
 	/// <summary>How many colours one plugin may watch. Absent from a host that predates the <c>colors</c>
 	/// host api.</summary>
 	public int? MaxColorWatches { get; init; }
+
+	/// <summary>The <c>widget-types</c> limits: the sustained rate and burst of <c>register</c> and
+	/// <c>unregister</c> calls, and how many widget types one plugin may have registered. Absent from a host
+	/// that charges those calls to the per-plugin callback throttle and has no such quota.</summary>
+	public int? MaxWidgetTypeRegistrationsPerSecond { get; init; }
+
+	public int? MaxWidgetTypeRegistrationBurst { get; init; }
+
+	public int? MaxWidgetTypesPerPlugin { get; init; }
 }
 
 /// <summary>Wire copy of <c>Limits.ProtocolTimeouts</c>.</summary>

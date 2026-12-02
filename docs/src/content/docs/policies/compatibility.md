@@ -226,6 +226,13 @@ What did **not** need a major:
   `host.state` push now also follows folder and profile changes. An older host leaves `placement` out, which
   the SDK reports as `null`, and pushes no widgets for a changed folder grid; an older plugin ignores the
   field and receives the same push shape more often. `FakeWidgetApi` gained `RaiseWidgetsChanged`.
+- `IWidgetApi` gained `GetOwnedWidgetsAsync` and the new `OwnedWidgetList` and `OwnedWidget`, crossing as the
+  new `widgets` `list-owned` operation. The default implementation and an older host answer `null`. The
+  `widgets` `host.state` push now always fits `maxMessageBytes`, putting the receiving plugin's own widgets
+  first when it has to leave widgets out; an older host sent such a list whole and the plugin dropped it, so
+  an older plugin on a newer host now gets a partial list and `WidgetsChanged` on a very large deck instead of
+  a stale list and no event. `FakeWidgetApi` answers `GetOwnedWidgetsAsync` from the widgets seeded with
+  `SeedData` and gained `RemoveData`.
 - A provider's widget type can declare `WidgetAppearanceProperty.IconColor` in `AppearanceProperties`, and
   `UiWidgetAppearanceKeys`, `UiWidgetAppearanceValues` and `UiWidgetAppearanceFields` gained `IconColor`.
   Nothing on the wire changed: the declaration is a list of numbers and the patch already carried
@@ -521,6 +528,19 @@ What did **not** need a major:
   meaning the types a resource is served as, so clients never receive SVG from a plugin. An older host
   refuses an SVG registration with `INVALID_PAYLOAD`, which throws `UiResourceException` with `Failed`; a
   plugin built against an older SDK refuses the media type itself with an `ArgumentException`.
+- [Widget type registration](/ui/views/widget-types/#how-many-types-and-how-fast) moved `widget-types`
+  `register` and `unregister` off the per-plugin callback throttle onto a budget of their own, added a
+  quota of widget types per plugin with the error code `WIDGET_TYPE_QUOTA_EXCEEDED`, and the optional
+  `maxWidgetTypeRegistrationsPerSecond`, `maxWidgetTypeRegistrationBurst` and `maxWidgetTypesPerPlugin`
+  descriptor limits, all within major `3`. A plugin built before it gets more room and keeps working; an
+  older host omits the limits and refuses past the callback throttle as before.
+- [Reading the language](/features/localization/#reading-the-language) added `ILocaleApi.GetLanguageAsync`,
+  a default interface member answering the process's `CultureInfo.CurrentUICulture`, the
+  `ILocaleApi.LanguageChanged` event, a default that never raises, and `LanguageChangedEventArgs`; the
+  `locale` host API gained `language` and a revisioned `locale` `host.state` push, all within major `3`. An
+  `ILocaleApi` implemented before it keeps compiling and loading. An older host answers `language` with
+  `CAPABILITY_UNSUPPORTED`, which the SDK turns into the process's UI culture, and pushes nothing, so the
+  event never fires; an older SDK ignores the push. `FakeLocaleApi` gained `Language` and `ChangeLanguage`.
 - Localization moved the **UI model** major, not this one - see [the localization major](#the-localization-major).
 
 **Negotiation happens exactly once**, in `POST /api/plugins/sessions`:
@@ -615,6 +635,11 @@ badge.
 (`UiConfigSection`), the properties `modified` and `memoryKey`, and the `reset` config event
 (`UiConfigEvents.Reset`); `UiModelVersions` did not move. An older reader declines the type and draws the
 node's explicit fallback, and never sends `reset`.
+
+[Disabling a button](/ui/views/configuration/#disabling-a-button) added `disabled` on `button`
+(`UiConfigButton.Disabled`), reusing the property name inputs already carry; `UiModelVersions` did not move.
+An older reader ignores it, draws the button enabled and raises `activate`, so the handler still checks the
+condition.
 
 ### What "maintained per major" means in practice
 
