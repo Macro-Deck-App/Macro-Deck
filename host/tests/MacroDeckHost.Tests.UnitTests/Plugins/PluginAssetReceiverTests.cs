@@ -257,7 +257,7 @@ public class PluginAssetReceiverTests
 		});
 	}
 
-	[TestCase("image/svg+xml", 3, "INVALID_PAYLOAD")]
+	[TestCase("application/xml", 3, "INVALID_PAYLOAD")]
 	[TestCase("text/html", 3, "INVALID_PAYLOAD")]
 	[TestCase("image/png", 0, "INVALID_PAYLOAD")]
 	[TestCase("image/png", ProtocolLimits.MaxUiResourceBytes + 1, "ASSET_TOO_LARGE")]
@@ -273,6 +273,14 @@ public class PluginAssetReceiverTests
 			Assert.That(result.Accepted, Is.False);
 			Assert.That(result.ErrorCode, Is.EqualTo(expectedCode));
 		});
+	}
+
+	[Test]
+	public void An_svg_ui_resource_is_accepted_at_begin_for_the_host_to_draw()
+	{
+		var result = Begin("a1", 3, kind: AssetKinds.UiResource, mimeType: "image/svg+xml");
+
+		Assert.That(result.Accepted, Is.True);
 	}
 
 	[Test]

@@ -203,7 +203,7 @@ public sealed class PluginAssetReceiver : IPluginAssetReceiver
 
 	private static AssetOperationResult? CheckUiResource(string assetId, string mimeType, int totalBytes)
 	{
-		if (!UiResourceRules.IsSupportedMediaType(mimeType))
+		if (!UiResourceRules.IsRegistrableMediaType(mimeType))
 		{
 			return AssetOperationResult.Fail(ProtocolErrorCodes.InvalidPayload,
 				$"Asset '{assetId}' has media type '{mimeType}', which a UI resource cannot have.");

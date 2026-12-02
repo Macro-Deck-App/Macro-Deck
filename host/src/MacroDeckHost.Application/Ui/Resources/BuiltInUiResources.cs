@@ -25,6 +25,7 @@ public sealed class BuiltInUiResources : IUiResourceRegistry
 	private readonly Assembly? _iconAssembly;
 	private readonly string? _iconPrefix;
 	private readonly IMusicPlayerArtworkService? _artwork;
+	private readonly ISvgUiResourceRasterizer? _svgRasterizer;
 	private readonly Lock _gate = new();
 	private readonly Dictionary<string, Entry> _entries = new(StringComparer.Ordinal);
 	private readonly Dictionary<string, UiResource> _bundledIcons = new(StringComparer.Ordinal);
@@ -35,7 +36,8 @@ public sealed class BuiltInUiResources : IUiResourceRegistry
 		string ownerId,
 		IUiResourceStore store,
 		Type? integrationType = null,
-		IMusicPlayerArtworkService? artwork = null)
+		IMusicPlayerArtworkService? artwork = null,
+		ISvgUiResourceRasterizer? svgRasterizer = null)
 	{
 		ArgumentException.ThrowIfNullOrEmpty(ownerId);
 		ArgumentNullException.ThrowIfNull(store);
@@ -43,6 +45,7 @@ public sealed class BuiltInUiResources : IUiResourceRegistry
 		_ownerId = ownerId;
 		_store = store;
 		_artwork = artwork;
+		_svgRasterizer = svgRasterizer;
 		_iconAssembly = integrationType?.Assembly;
 		_iconPrefix = integrationType?.Namespace is { Length: > 0 } ns ? ns + ".Icons." : null;
 	}
@@ -57,10 +60,13 @@ public sealed class BuiltInUiResources : IUiResourceRegistry
 	{
 		Validate(name);
 
-		if (!UiResourceRules.IsSupportedMediaType(mediaType))
+		var accepted = _svgRasterizer is null
+			? UiResourceRules.SupportedMediaTypes
+			: UiResourceRules.RegistrableMediaTypes;
+
+		if (!accepted.Contains(mediaType, StringComparer.OrdinalIgnoreCase))
 		{
-			throw new ArgumentException(
-				"A UI resource must be one of: " + string.Join(", ", UiResourceRules.SupportedMediaTypes) + ".",
+			throw new ArgumentException("A UI resource must be one of: " + string.Join(", ", accepted) + ".",
 				nameof(mediaType));
 		}
 
@@ -72,7 +78,46 @@ public sealed class BuiltInUiResources : IUiResourceRegistry
 
 		cancellationToken.ThrowIfCancellationRequested();
 
-		return Task.FromResult(Commit(name, content.ToArray(), mediaType.ToLowerInvariant()));
+		var bytes = content.ToArray();
+		var type = mediaType.ToLowerInvariant();
+
+		return _svgRasterizer is not null && type == UiResourceRules.SvgMediaType
+			? Task.Run(() => RegisterSvg(name, bytes, _svgRasterizer), cancellationToken)
+			: Task.FromResult(Commit(name, bytes, type, AssetContentHash.Compute(bytes), type));
+	}
+
+	private UiResource RegisterSvg(string name, byte[] svg, ISvgUiResourceRasterizer rasterizer)
+	{
+		var sourceHash = AssetContentHash.Compute(svg);
+
+		lock (_gate)
+		{
+			if (_released)
+			{
+				throw Released();
+			}
+
+			if (_entries.TryGetValue(name, out var existing)
+				&& string.Equals(existing.SourceHash, sourceHash, StringComparison.Ordinal)
+				&& string.Equals(existing.SourceMediaType, UiResourceRules.SvgMediaType, StringComparison.Ordinal))
+			{
+				return existing.Handle;
+			}
+		}
+
+		var drawn = rasterizer.Rasterize(svg);
+
+		return drawn.Outcome switch
+		{
+			SvgRasterizationOutcome.Rasterized => Commit(name,
+				drawn.Png!,
+				"image/png",
+				sourceHash,
+				UiResourceRules.SvgMediaType),
+			SvgRasterizationOutcome.Busy => throw new UiResourceException(UiResourceErrorCode.RateLimited,
+				"Macro Deck is busy drawing other SVGs; try again later."),
+			_ => throw new UiResourceException(UiResourceErrorCode.Failed, "The SVG was refused: " + drawn.Reason)
+		};
 	}
 
 	public Task RemoveAsync(string name, CancellationToken cancellationToken = default)
@@ -211,7 +256,8 @@ public sealed class BuiltInUiResources : IUiResourceRegistry
 				"The artwork cannot be registered as a UI resource.");
 		}
 
-		return Commit(name, image.Content, image.ContentType.ToLowerInvariant());
+		var artworkType = image.ContentType.ToLowerInvariant();
+		return Commit(name, image.Content, artworkType, AssetContentHash.Compute(image.Content), artworkType);
 	}
 
 	public void Release()
@@ -235,7 +281,7 @@ public sealed class BuiltInUiResources : IUiResourceRegistry
 		}
 	}
 
-	private UiResource Commit(string name, byte[] content, string mediaType)
+	private UiResource Commit(string name, byte[] content, string mediaType, string sourceHash, string sourceMediaType)
 	{
 		var contentHash = AssetContentHash.Compute(content);
 
@@ -252,6 +298,7 @@ public sealed class BuiltInUiResources : IUiResourceRegistry
 				&& string.Equals(existing.Handle.ContentHash, contentHash, StringComparison.Ordinal)
 				&& string.Equals(existing.Handle.MediaType, mediaType, StringComparison.Ordinal))
 			{
+				_entries[name] = existing with { SourceHash = sourceHash, SourceMediaType = sourceMediaType };
 				return existing.Handle;
 			}
 
@@ -272,7 +319,7 @@ public sealed class BuiltInUiResources : IUiResourceRegistry
 				Content = content
 			});
 
-			_entries[name] = new Entry(handle, content.Length);
+			_entries[name] = new Entry(handle, content.Length, sourceHash, sourceMediaType);
 			_bytes = bytes;
 
 			return handle;
@@ -353,7 +400,7 @@ public sealed class BuiltInUiResources : IUiResourceRegistry
 			$"The integration has no bundled icon '{name}' in the icon folder '{key}'.");
 	}
 
-	private sealed record Entry(UiResource Handle, int ByteLength);
+	private sealed record Entry(UiResource Handle, int ByteLength, string SourceHash, string SourceMediaType);
 
 	private sealed record BundledIcon(byte[] Content, string MediaType);
 }

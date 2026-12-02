@@ -1,8 +1,10 @@
+using System.Text;
 using MacroDeck.Plugin.Protocol.Assets;
 using MacroDeck.Plugin.Protocol.Limits;
 using MacroDeckHost.Application.Plugins;
 using MacroDeckHost.Application.Plugins.Assets;
 using MacroDeckHost.Application.Ui.Resources;
+using MacroDeckHost.Infrastructure.Rendering;
 using MacroDeckHost.Tests.UnitTests.Plugins;
 using MacroDeckHost.Tests.UnitTests.TestSupport;
 
@@ -16,12 +18,15 @@ public class PluginUiResourcesTests
 
 	private static readonly byte[] _first = [1, 2, 3];
 	private static readonly byte[] _second = [4, 5, 6, 7];
+	private static readonly byte[] _pngSignature = [0x89, 0x50, 0x4E, 0x47];
 
 	private PluginSessionRegistry _sessions = null!;
 	private InMemoryPluginAssetCache _cache = null!;
 	private PluginAssetReceiver _assets = null!;
 	private UiResourceStore _store = null!;
 	private PluginUiResources _resources = null!;
+	private StubSvgRasterizer _rasterizer = null!;
+	private Func<ReadOnlyMemory<byte>, SvgRasterization> _draw = null!;
 	private int _assetIds;
 
 	[SetUp]
@@ -31,7 +36,9 @@ public class PluginUiResourcesTests
 		_cache = new InMemoryPluginAssetCache();
 		_assets = new PluginAssetReceiver(_cache);
 		_store = new UiResourceStore();
-		_resources = new PluginUiResources(_store, _assets, _sessions);
+		_draw = new SvgUiResourceRasterizer().Rasterize;
+		_rasterizer = new StubSvgRasterizer(svg => _draw(svg));
+		_resources = new PluginUiResources(_store, _assets, _sessions, _rasterizer);
 	}
 
 	[TearDown]
@@ -284,7 +291,8 @@ public class PluginUiResourcesTests
 
 	[TestCase("has.dot", "image/png", PluginUiResourceOutcome.InvalidName)]
 	[TestCase("", "image/png", PluginUiResourceOutcome.InvalidName)]
-	[TestCase("photo", "image/svg+xml", PluginUiResourceOutcome.UnsupportedMediaType)]
+	[TestCase("photo", "text/html", PluginUiResourceOutcome.UnsupportedMediaType)]
+	[TestCase("photo", "image/svg+xml", PluginUiResourceOutcome.MediaTypeMismatch)]
 	[TestCase("photo", "image/jpeg", PluginUiResourceOutcome.MediaTypeMismatch)]
 	public async Task An_unusable_registration_is_refused(
 		string name,
@@ -345,6 +353,135 @@ public class PluginUiResourcesTests
 		var hash = Upload(PluginA, _first);
 
 		Assert.That(_cache.TryRead(hash, out _, out _), Is.False);
+	}
+
+	[Test]
+	public async Task An_uploaded_svg_is_served_as_a_png_drawn_from_it()
+	{
+		await StartSessionAsync(PluginA, "s1");
+		var hash = Upload(PluginA, Svg("red"), "image/svg+xml");
+
+		var result = _resources.Register(PluginA, "s1", "logo", hash, "image/svg+xml");
+
+		Assert.That(result.Outcome, Is.EqualTo(PluginUiResourceOutcome.Registered));
+		Assert.That(_store.TryGet(result.Resource!.ResourceId, out var served), Is.True);
+		Assert.Multiple(() =>
+		{
+			Assert.That(served.MediaType, Is.EqualTo("image/png"));
+			Assert.That(served.Content.Span[..4].ToArray(), Is.EqualTo(_pngSignature));
+			Assert.That(result.Resource.MediaType, Is.EqualTo("image/png"));
+			Assert.That(result.Resource.ContentHash, Is.EqualTo(served.ContentHash));
+		});
+	}
+
+	[Test]
+	public async Task The_same_svg_registered_again_answers_the_existing_handle_without_an_upload()
+	{
+		await StartSessionAsync(PluginA, "s1");
+		var hash = Upload(PluginA, Svg("red"), "image/svg+xml");
+		var first = _resources.Register(PluginA, "s1", "logo", hash, "image/svg+xml");
+
+		var repeat = _resources.Register(PluginA, "s1", "logo", hash, "image/svg+xml");
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(repeat.Outcome, Is.EqualTo(PluginUiResourceOutcome.Registered));
+			Assert.That(repeat.Resource, Is.EqualTo(first.Resource));
+			Assert.That(_rasterizer.Calls, Is.EqualTo(1));
+		});
+	}
+
+	[Test]
+	public async Task An_svg_that_draws_the_same_picture_as_the_last_one_needs_no_upload_when_repeated()
+	{
+		await StartSessionAsync(PluginA, "s1");
+		var a = Upload(PluginA, Svg("red"), "image/svg+xml");
+		_resources.Register(PluginA, "s1", "logo", a, "image/svg+xml");
+		var b = Upload(PluginA, Svg("red", "<!-- generated 12:00 -->"), "image/svg+xml");
+		var second = _resources.Register(PluginA, "s1", "logo", b, "image/svg+xml");
+
+		var repeat = _resources.Register(PluginA, "s1", "logo", b, "image/svg+xml");
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(repeat.Outcome, Is.EqualTo(PluginUiResourceOutcome.Registered));
+			Assert.That(repeat.Resource, Is.EqualTo(second.Resource));
+		});
+	}
+
+	[Test]
+	public async Task A_refused_svg_is_reported_with_its_reason_and_its_upload_is_dropped()
+	{
+		await StartSessionAsync(PluginA, "s1");
+		var hostile = Encoding.UTF8.GetBytes(
+			"""<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8"><script>alert(1)</script></svg>""");
+		var hash = Upload(PluginA, hostile, "image/svg+xml");
+
+		var refused = _resources.Register(PluginA, "s1", "logo", hash, "image/svg+xml");
+		var retry = _resources.Register(PluginA, "s1", "logo", hash, "image/svg+xml");
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(refused.Outcome, Is.EqualTo(PluginUiResourceOutcome.InvalidSvg));
+			Assert.That(refused.Reason, Does.Contain("script"));
+			Assert.That(retry.Outcome, Is.EqualTo(PluginUiResourceOutcome.UploadRequired));
+		});
+	}
+
+	[Test]
+	public async Task A_busy_rasterizer_asks_the_plugin_to_retry_later_and_the_upload_stays_for_the_retry()
+	{
+		await StartSessionAsync(PluginA, "s1");
+		var hash = Upload(PluginA, Svg("red"), "image/svg+xml");
+		var real = _draw;
+		_draw = _ => SvgRasterization.Busy;
+
+		var busy = _resources.Register(PluginA, "s1", "logo", hash, "image/svg+xml");
+		_draw = real;
+		var retry = _resources.Register(PluginA, "s1", "logo", hash, "image/svg+xml");
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(busy.Outcome, Is.EqualTo(PluginUiResourceOutcome.RateLimited));
+			Assert.That(retry.Outcome, Is.EqualTo(PluginUiResourceOutcome.Registered));
+		});
+	}
+
+	[Test]
+	public async Task A_plugin_has_at_most_one_svg_being_drawn_at_a_time()
+	{
+		await StartSessionAsync(PluginA, "s1");
+		var first = Upload(PluginA, Svg("red"), "image/svg+xml");
+		var second = Upload(PluginA, Svg("blue"), "image/svg+xml");
+		var entered = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+		var release = new ManualResetEventSlim();
+		var real = _draw;
+		_draw = svg =>
+		{
+			entered.TrySetResult();
+			release.Wait();
+			return real(svg);
+		};
+
+		var drawing = Task.Run(() => _resources.Register(PluginA, "s1", "first", first, "image/svg+xml"));
+		await entered.Task;
+		var concurrent = _resources.Register(PluginA, "s1", "second", second, "image/svg+xml");
+		release.Set();
+
+		await Assert.MultipleAsync(async () =>
+		{
+			Assert.That(concurrent.Outcome, Is.EqualTo(PluginUiResourceOutcome.RateLimited));
+			Assert.That((await drawing).Outcome, Is.EqualTo(PluginUiResourceOutcome.Registered));
+		});
+	}
+
+	private static byte[] Svg(string fill, string extra = "")
+	{
+		return Encoding.UTF8.GetBytes($"""
+									   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10">
+									   {extra}<rect width="10" height="10" fill="{fill}"/>
+									   </svg>
+									   """);
 	}
 
 	private async Task StartSessionAsync(string pluginId, string sessionId)

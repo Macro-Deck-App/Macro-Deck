@@ -515,6 +515,12 @@ What did **not** need a major:
 - [UI resources](/ui/reference/resources/) accept `text/plain`, served as UTF-8, for the text of a code
   input. Nothing changed for the image types. An older host refuses a text registration, which throws
   `UiResourceException` with `Failed`.
+- [UI resources](/ui/reference/resources/#svg-images) accept `image/svg+xml`, which the host checks and
+  draws into a PNG, with `UiResourceRules.SvgMediaType`, `RegistrableMediaTypes` and
+  `IsRegistrableMediaType` added to the protocol package, all within major `3`. `SupportedMediaTypes` keeps
+  meaning the types a resource is served as, so clients never receive SVG from a plugin. An older host
+  refuses an SVG registration with `INVALID_PAYLOAD`, which throws `UiResourceException` with `Failed`; a
+  plugin built against an older SDK refuses the media type itself with an `ArgumentException`.
 - Localization moved the **UI model** major, not this one - see [the localization major](#the-localization-major).
 
 **Negotiation happens exactly once**, in `POST /api/plugins/sessions`:

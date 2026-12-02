@@ -72,6 +72,7 @@ public sealed class IntegrationInitializer
 	private readonly IMusicPlayerStateNotifier? _musicPlayerNotifier;
 	private readonly INotificationManager? _notificationManager;
 	private readonly IUiResourceStore? _uiResourceStore;
+	private readonly ISvgUiResourceRasterizer? _svgRasterizer;
 	private readonly IMusicPlayerArtworkService? _musicPlayerArtwork;
 	private readonly IWidgetDataReader? _widgetData;
 	private readonly IWidgetDataWriter? _widgetDataWriter;
@@ -149,9 +150,11 @@ public sealed class IntegrationInitializer
 		IMusicPlayerStateNotifier? musicPlayerNotifier = null,
 		EmailHostServices? emailServices = null,
 		IDesktopNotifier? desktopNotifications = null,
-		IWidgetDataWriter? widgetDataWriter = null)
+		IWidgetDataWriter? widgetDataWriter = null,
+		ISvgUiResourceRasterizer? svgRasterizer = null)
 	{
 		_widgetDataWriter = widgetDataWriter;
+		_svgRasterizer = svgRasterizer;
 		_desktopNotifications = desktopNotifications;
 		_weatherProvider = weatherTrigger is null ? null : new IntegrationWeatherProviderApi(weatherTrigger);
 		_musicPlayerRegistry = musicPlayerRegistry;
@@ -381,7 +384,11 @@ public sealed class IntegrationInitializer
 		return _uiResourceStore is null
 			? null
 			: _uiResources.GetOrAdd(integration.Id,
-				id => new BuiltInUiResources(id, _uiResourceStore, integration.GetType(), _musicPlayerArtwork));
+				id => new BuiltInUiResources(id,
+					_uiResourceStore,
+					integration.GetType(),
+					_musicPlayerArtwork,
+					_svgRasterizer));
 	}
 
 	public async Task ReleaseAllMessagingAsync()

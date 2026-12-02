@@ -48,9 +48,26 @@ public class UiResourceRulesTests
 	[TestCase("image/svg+xml")]
 	[TestCase("text/html")]
 	[TestCase("application/octet-stream")]
-	public void Other_media_types_are_not_supported(string? mediaType)
+	public void Other_media_types_are_not_served(string? mediaType)
 	{
 		Assert.That(UiResourceRules.IsSupportedMediaType(mediaType), Is.False);
+	}
+
+	[TestCase("image/png")]
+	[TestCase("text/plain")]
+	[TestCase("image/svg+xml")]
+	[TestCase("IMAGE/SVG+XML")]
+	public void Served_types_and_svg_can_be_registered(string mediaType)
+	{
+		Assert.That(UiResourceRules.IsRegistrableMediaType(mediaType), Is.True);
+	}
+
+	[TestCase(null)]
+	[TestCase("text/html")]
+	[TestCase("application/xml")]
+	public void Other_media_types_cannot_be_registered(string? mediaType)
+	{
+		Assert.That(UiResourceRules.IsRegistrableMediaType(mediaType), Is.False);
 	}
 
 	[Test]

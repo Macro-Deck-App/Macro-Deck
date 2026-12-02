@@ -39,6 +39,21 @@ public class RemoteUiResourceRegistryTests
 	}
 
 	[Test]
+	public async Task An_svg_is_uploaded_as_svg_for_the_host_to_draw()
+	{
+		var host = new FakeResourceHost();
+		var registry = new RemoteUiResourceRegistry(host, host);
+
+		await registry.RegisterAsync("logo", "<svg/>"u8.ToArray(), "image/svg+xml");
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(host.Uploads, Has.Count.EqualTo(1));
+			Assert.That(host.Uploads[0].MimeType, Is.EqualTo("image/svg+xml"));
+		});
+	}
+
+	[Test]
 	public async Task Bytes_the_host_already_holds_under_that_name_are_not_uploaded_again()
 	{
 		var host = new FakeResourceHost();
@@ -95,7 +110,7 @@ public class RemoteUiResourceRegistryTests
 
 	[TestCase("", "image/png", 3)]
 	[TestCase("has.dot", "image/png", 3)]
-	[TestCase("photo", "image/svg+xml", 3)]
+	[TestCase("photo", "application/xml", 3)]
 	[TestCase("photo", "text/html", 3)]
 	[TestCase("photo", "image/png", 0)]
 	[TestCase("photo", "image/png", ProtocolLimits.MaxUiResourceBytes + 1)]
