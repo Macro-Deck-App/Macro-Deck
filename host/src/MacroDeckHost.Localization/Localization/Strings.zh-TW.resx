@@ -10434,7 +10434,7 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
     <value>要解除安裝外掛嗎？</value>
   </data>
   <data name="Integrations.Page.UninstallHint" xml:space="preserve">
-    <value>保持關閉即可保留外掛自身的設定，以及為其設定的帳戶和連線，之後重新安裝時會從上次的狀態繼續。開啟後會一併刪除這些內容，包括已儲存的登入憑證。這不會影響 Macro Deck 其他地方中 {name} 的設定。</value>
+    <value>保持關閉即可保留外掛自身的設定、為其設定的帳戶和連線，以及它新增的裝置，之後重新安裝時會從上次的狀態繼續。開啟後會一併刪除這些內容，包括已儲存的登入憑證。其裝置會連同設定檔指派一起從裝置清單中移除，設定檔本身則會保留。{name} 在 Macro Deck 中的其他設定不受影響。</value>
   </data>
   <data name="Integrations.Page.UninstallMenuAction" xml:space="preserve">
     <value>解除安裝…</value>

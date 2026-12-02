@@ -10433,7 +10433,7 @@ Questa copia portatile non si aggiorna da sola. Scarica lo ZIP portatile dal sit
     <value>Disinstallare il plugin?</value>
   </data>
   <data name="Integrations.Page.UninstallHint" xml:space="preserve">
-    <value>Lascia questa opzione disattivata per mantenere le impostazioni del plugin e gli account e le connessioni configurati per esso, così una futura reinstallazione riprende da dove eri rimasto. Attivala per eliminare anche questi, credenziali salvate incluse. Non influisce su come {name} è configurato altrove in Macro Deck.</value>
+    <value>Lascia questa opzione disattivata per mantenere le impostazioni del plugin, gli account e le connessioni configurati per esso e i dispositivi che ha aggiunto, così una futura reinstallazione riprende da dove eri rimasto. Attivala per eliminare anche questi, credenziali salvate incluse. I suoi dispositivi vengono quindi rimossi dall'elenco dei dispositivi insieme all'assegnazione del profilo, mentre i profili stessi restano. Per il resto la configurazione di {name} in Macro Deck non cambia.</value>
   </data>
   <data name="Integrations.Page.UninstallMenuAction" xml:space="preserve">
     <value>Disinstalla…</value>

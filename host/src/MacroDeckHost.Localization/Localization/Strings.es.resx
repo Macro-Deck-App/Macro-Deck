@@ -10433,7 +10433,7 @@ Esta copia portátil no se actualiza sola. Descarga el ZIP portátil desde el si
     <value>¿Desinstalar el complemento?</value>
   </data>
   <data name="Integrations.Page.UninstallHint" xml:space="preserve">
-    <value>Déjalo desactivado para conservar la configuración propia del complemento y las cuentas y conexiones configuradas para él, de modo que al reinstalarlo más adelante continúe donde lo dejaste. Actívalo para eliminarlas también, incluidas las credenciales guardadas. No afecta a cómo está configurado {name} en el resto de Macro Deck.</value>
+    <value>Déjalo desactivado para conservar la configuración propia del complemento, las cuentas y conexiones configuradas para él y los dispositivos que añadió, de modo que al reinstalarlo más adelante continúe donde lo dejaste. Actívalo para eliminarlos también, incluidas las credenciales guardadas. Sus dispositivos se quitan entonces de la lista de dispositivos junto con su asignación de perfil, mientras que los perfiles en sí se conservan. Por lo demás, la configuración de {name} en Macro Deck no cambia.</value>
   </data>
   <data name="Integrations.Page.UninstallMenuAction" xml:space="preserve">
     <value>Desinstalar…</value>

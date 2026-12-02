@@ -10433,7 +10433,7 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
     <value>Désinstaller l'extension ?</value>
   </data>
   <data name="Integrations.Page.UninstallHint" xml:space="preserve">
-    <value>Laisse cette option désactivée pour conserver les propres paramètres de l'extension ainsi que les comptes et connexions configurés pour elle, afin que la réinstaller plus tard reprenne là où tu t'es arrêté. Active-la pour les supprimer aussi, identifiants enregistrés compris. Cela n'affecte pas la configuration de {name} ailleurs dans Macro Deck.</value>
+    <value>Laisse cette option désactivée pour conserver les propres paramètres de l'extension, les comptes et connexions configurés pour elle et les appareils qu'elle a ajoutés, afin que la réinstaller plus tard reprenne là où tu t'es arrêté. Active-la pour les supprimer aussi, identifiants enregistrés compris. Ses appareils sont alors retirés de la liste des appareils avec leur attribution de profil, mais les profils eux-mêmes sont conservés. Le reste de la configuration de {name} dans Macro Deck ne change pas.</value>
   </data>
   <data name="Integrations.Page.UninstallMenuAction" xml:space="preserve">
     <value>Désinstaller…</value>

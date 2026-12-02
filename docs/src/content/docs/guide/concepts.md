@@ -1116,8 +1116,9 @@ installed icon pack's page has **Open in Library**. The other way round, a plugi
 description and release notes. An installed plugin is uninstalled from the **General** details of its page
 under **Integrations**, or from its Store page. Uninstalling a plugin also removes the variables it provided.
 On its **Integrations** page you can also tick **Also delete the plugin's stored data**: that deletes the
-plugin's own files and the accounts and connections set up for it, saved sign-ins included. Uninstalling from
-the Store keeps them, so a later reinstall picks up where you left off. If one of its files is still in use, the
+plugin's own files and the accounts and connections set up for it, saved sign-ins included, and removes the
+devices it added from **Settings > Devices** (see [Devices](#devices)). Uninstalling from the Store keeps them,
+so a later reinstall picks up where you left off. If one of its files is still in use, the
 plugin stays installed and a message says its data could not be deleted; close whatever uses it and try again.
 
 A `macrodeck://` link to an item opens its page in Macro Deck, and a message appears if the item is no longer
@@ -1370,8 +1371,14 @@ time: Macro Deck creates a profile named after the deck with exactly its keys, p
 and a button labelled **Edit me** on it, and sets it as the profile the deck opens with. Edit or replace it
 like any other profile. A deck whose plugin describes no key grid opens your first profile instead. This
 happens once per deck: if you later choose another profile, remove the assignment or delete the profile,
-reconnecting or restarting does not bring it back. Only a deck you delete under **Settings > Devices** and
-connect again counts as new and gets a new profile.
+reconnecting or restarting does not bring it back. Only a deck that was removed from **Settings > Devices**
+and connects again counts as new and gets a new profile.
+
+A deck stays listed while its plugin is stopped or disconnected, and after you uninstall the plugin but keep
+its data, so a reinstall finds it with its name and profile. Uninstalling the plugin with **Also delete the
+plugin's stored data** ticked removes its decks from **Settings > Devices**, and with them the profile each
+one was set to open with; the profiles themselves stay. Installed again, the plugin brings them back as new
+decks.
 
 For a deck in a browser, choose **Hide settings button** in its menu there to take the settings button
 off its screen, and **Show settings button** to bring it back. The deck's own settings have the same
