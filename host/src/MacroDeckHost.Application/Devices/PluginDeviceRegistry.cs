@@ -262,6 +262,24 @@ public sealed class PluginDeviceRegistry : IPluginDeviceRegistry
 		}
 	}
 
+	public async Task RemoveAllAsync(string providerId, CancellationToken cancellationToken = default)
+	{
+		ArgumentException.ThrowIfNullOrWhiteSpace(providerId);
+
+		await using var scope = _scopeFactory.CreateAsyncScope();
+		var repository = scope.ServiceProvider.GetRequiredService<IDeviceRepository>();
+
+		var deviceIds = await Serialized(providerId,
+			async () => (await repository.GetByProviderId(providerId)).Select(device => device.Id).ToList(),
+			cancellationToken);
+
+		var deviceService = scope.ServiceProvider.GetRequiredService<IDeviceService>();
+		foreach (var deviceId in deviceIds)
+		{
+			await deviceService.RemoveDevice(deviceId);
+		}
+	}
+
 	private void Apply(DeviceEntity entity, DeviceDescriptor device, string proposedName, DateTime now)
 	{
 		entity.ProposedName = proposedName;

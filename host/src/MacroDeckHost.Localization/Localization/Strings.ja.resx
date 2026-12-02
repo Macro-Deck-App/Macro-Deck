@@ -10434,7 +10434,7 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
     <value>プラグインをアンインストールしますか？</value>
   </data>
   <data name="Integrations.Page.UninstallHint" xml:space="preserve">
-    <value>オフのままにすると、プラグイン独自の設定と、プラグイン用に設定したアカウントや接続が保持されるため、後で再インストールしたときに続きから利用できます。オンにすると、保存されたサインイン情報も含めてそれらも削除されます。これは Macro Deck 内の {name} の他の設定には影響しません。</value>
+    <value>オフのままにすると、プラグイン独自の設定、プラグイン用に設定したアカウントや接続、プラグインが追加したデバイスが保持されるため、後で再インストールしたときに続きから利用できます。オンにすると、保存されたサインイン情報も含めてそれらも削除されます。そのデバイスはプロファイルの割り当てとともにデバイス一覧から削除されますが、プロファイル自体は残ります。Macro Deck 内の {name} のその他の設定は変わりません。</value>
   </data>
   <data name="Integrations.Page.UninstallMenuAction" xml:space="preserve">
     <value>アンインストール…</value>

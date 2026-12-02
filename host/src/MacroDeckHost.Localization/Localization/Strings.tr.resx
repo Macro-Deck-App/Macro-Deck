@@ -10434,7 +10434,7 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
     <value>Eklenti kaldırılsın mı?</value>
   </data>
   <data name="Integrations.Page.UninstallHint" xml:space="preserve">
-    <value>Eklentinin kendi ayarlarını ve onun için kurulan hesapları ve bağlantıları korumak için bunu kapalı bırakın; böylece daha sonra yeniden yüklediğinizde kaldığınız yerden devam eder. Açarsanız kayıtlı oturum açma bilgileri dahil bunlar da silinir. Bu, {name} öğesinin Macro Deck'teki diğer kurulumlarını etkilemez.</value>
+    <value>Eklentinin kendi ayarlarını, onun için kurulan hesapları ve bağlantıları ve eklediği aygıtları korumak için bunu kapalı bırakın; böylece daha sonra yeniden yüklediğinizde kaldığınız yerden devam eder. Açarsanız kayıtlı oturum açma bilgileri dahil bunlar da silinir. Bu durumda aygıtları profil atamalarıyla birlikte aygıt listesinden kaldırılır, profillerin kendisi ise korunur. {name} öğesinin Macro Deck'teki diğer ayarları değişmez.</value>
   </data>
   <data name="Integrations.Page.UninstallMenuAction" xml:space="preserve">
     <value>Kaldır…</value>

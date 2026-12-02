@@ -10434,7 +10434,7 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
     <value>Copot plugin?</value>
   </data>
   <data name="Integrations.Page.UninstallHint" xml:space="preserve">
-    <value>Biarkan tidak dicentang untuk menyimpan pengaturan plugin ini beserta akun dan koneksi yang diatur untuknya, sehingga saat dipasang ulang nanti, plugin melanjutkan dari titik terakhir. Centang untuk menghapusnya juga, termasuk kredensial masuk yang tersimpan. Ini tidak memengaruhi cara {name} diatur di tempat lain di Macro Deck.</value>
+    <value>Biarkan tidak dicentang untuk menyimpan pengaturan plugin ini, akun dan koneksi yang diatur untuknya, serta perangkat yang ditambahkannya, sehingga saat dipasang ulang nanti, plugin melanjutkan dari titik terakhir. Centang untuk menghapusnya juga, termasuk kredensial masuk yang tersimpan. Perangkatnya kemudian dihapus dari daftar perangkat beserta penetapan profilnya, sedangkan profilnya sendiri tetap ada. Pengaturan {name} lainnya di Macro Deck tidak berubah.</value>
   </data>
   <data name="Integrations.Page.UninstallMenuAction" xml:space="preserve">
     <value>Copot…</value>

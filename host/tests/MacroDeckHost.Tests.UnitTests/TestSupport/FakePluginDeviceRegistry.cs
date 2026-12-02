@@ -89,4 +89,16 @@ internal sealed class FakePluginDeviceRegistry : IPluginDeviceRegistry
 
 		return Task.CompletedTask;
 	}
+
+	public Task RemoveAllAsync(string providerId, CancellationToken cancellationToken = default)
+	{
+		foreach (var key in _ids.Keys.Where(key => key.Provider == providerId).ToArray())
+		{
+			_ids.Remove(key);
+			_devices.Remove(key);
+			_online.Remove(key);
+		}
+
+		return Task.CompletedTask;
+	}
 }

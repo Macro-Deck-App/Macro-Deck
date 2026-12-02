@@ -120,7 +120,9 @@ device get a surface without a profile.
 **Nothing you do deletes a device.** Unregistering takes it offline and stops offering it; the device stays
 so a reconnect is a reuse, not a new row. The same happens when your integration stops or your plugin's
 session drops, so you do not have to unregister everything on the way out. Deleting a device for good is
-the user's decision, in device settings.
+the user's decision: in device settings, or by uninstalling your plugin with its stored data deleted, which
+removes every device it registered together with its profile assignment. An uninstall that keeps the data
+keeps the devices, so a reinstall that registers the same ids finds them again.
 
 A provider-registered device never signs in: it holds no credential or session, sign-out is not offered,
 and its presence is whatever you last reported.

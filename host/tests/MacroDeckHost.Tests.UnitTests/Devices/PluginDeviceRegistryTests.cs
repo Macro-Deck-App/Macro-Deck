@@ -54,6 +54,7 @@ public class PluginDeviceRegistryTests
 		services.AddSingleton<IDeviceRepository>(_devices);
 		_mediator = new RecordingMediator();
 		services.AddSingleton<IMediator>(_mediator);
+		services.AddScoped<IDeviceService>(_ => CreateDeviceService(_mediator));
 		_scopeFactory = services.BuildServiceProvider().GetRequiredService<IServiceScopeFactory>();
 
 		var layouts = new LayoutRegistry(new RecordingMediator());
@@ -70,10 +71,10 @@ public class PluginDeviceRegistryTests
 				new StartupReadiness(),
 				Serilog.Core.Logger.None),
 			_time);
-		_service = CreateDeviceService();
+		_service = CreateDeviceService(new RecordingMediator());
 	}
 
-	private DeviceService CreateDeviceService()
+	private DeviceService CreateDeviceService(IMediator mediator)
 	{
 		var readiness = new StartupReadiness();
 		readiness.MarkCachesReady();
@@ -83,7 +84,7 @@ public class PluginDeviceRegistryTests
 			_tokens,
 			_tracker,
 			new RecordingUiTransport(),
-			new RecordingMediator(),
+			mediator,
 			_time,
 			_profileRegistry,
 			new FakeDeviceDeckNavigator(),
@@ -330,6 +331,36 @@ public class PluginDeviceRegistryTests
 				Is.All.False);
 			Assert.That(devices.Single(device => device.ProviderId == "com.example.other").Online, Is.True);
 		});
+	}
+
+	[Test]
+	public async Task Removing_a_providers_devices_deletes_them_and_leaves_other_providers_alone()
+	{
+		var first = await _registry.RegisterAsync(ProviderId, Descriptor("SERIAL-1"));
+		var second = await _registry.RegisterAsync(ProviderId, Descriptor("SERIAL-2"));
+		await _registry.RegisterAsync("com.example.other", Descriptor("SERIAL-9"));
+
+		await _registry.RemoveAllAsync(ProviderId);
+
+		var devices = await _service.GetAll();
+		var removed = _mediator.Published.OfType<DeviceRemovedNotification>().Select(n => n.DeviceId.ToString());
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(devices.Select(device => device.ProviderId), Is.EqualTo(new[] { "com.example.other" }));
+			Assert.That(removed, Is.EquivalentTo(new[] { first.DeviceId, second.DeviceId }));
+		});
+	}
+
+	[Test]
+	public async Task Hardware_registered_again_after_its_provider_was_removed_is_a_new_device()
+	{
+		var before = await _registry.RegisterAsync(ProviderId, Descriptor());
+
+		await _registry.RemoveAllAsync(ProviderId);
+		var after = await _registry.RegisterAsync(ProviderId, Descriptor());
+
+		Assert.That(after.DeviceId, Is.Not.EqualTo(before.DeviceId));
 	}
 
 	[Test]
