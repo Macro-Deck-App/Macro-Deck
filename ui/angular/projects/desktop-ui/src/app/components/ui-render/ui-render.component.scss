@@ -161,7 +161,7 @@
   padding: 0;
   color: var(--color-text-secondary);
 
-  &:hover {
+  &:hover:not(:disabled) {
     color: var(--color-text-primary);
   }
 }
@@ -193,7 +193,7 @@
   text-align: start;
   transition: background-color var(--transition-fast), color var(--transition-fast);
 
-  &:hover {
+  &:hover:not(:disabled) {
     background-color: var(--color-bg-tertiary);
     color: var(--color-text-primary);
   }
@@ -202,9 +202,14 @@
     color: var(--color-danger);
   }
 
-  &.is-danger:hover {
+  &.is-danger:hover:not(:disabled) {
     background-color: var(--color-danger-muted);
     color: var(--color-danger);
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
   }
 }
 

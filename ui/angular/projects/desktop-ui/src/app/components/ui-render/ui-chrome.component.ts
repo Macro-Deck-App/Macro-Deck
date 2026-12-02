@@ -217,7 +217,11 @@ function isExternalUrl(url: string): boolean {
       }
       @case (types.Button) {
         @if (buttonIcon() && iconWithLabel()) {
-          <shared-button [variant]="buttonVariant()" size="compact" (click)="requestActivate(node())">
+          <shared-button
+            [variant]="buttonVariant()"
+            size="compact"
+            [disabled]="isButtonDisabled(node())"
+            (click)="requestActivate(node())">
             <span class="icon icon-{{ buttonIcon() }} icon-xs" aria-hidden="true"></span>
             {{ label() ?? '' }}
           </shared-button>
@@ -227,6 +231,7 @@ function isExternalUrl(url: string): boolean {
             size="icon"
             [title]="label() ?? ''"
             [ariaLabel]="label() ?? ''"
+            [disabled]="isButtonDisabled(node())"
             (click)="requestActivate(node())">
             <span class="icon icon-{{ buttonIcon() }} icon-sm" aria-hidden="true"></span>
           </shared-button>
@@ -236,11 +241,16 @@ function isExternalUrl(url: string): boolean {
             class="config-chrome-icon-button"
             [title]="label() ?? ''"
             [attr.aria-label]="label() ?? ''"
+            [disabled]="isButtonDisabled(node())"
             (click)="requestActivate(node())">
             <span class="icon icon-{{ icon }} icon-xs" aria-hidden="true"></span>
           </button>
         } @else {
-          <shared-button [variant]="buttonVariant()" size="compact" (click)="requestActivate(node())">{{ label() ?? '' }}</shared-button>
+          <shared-button
+            [variant]="buttonVariant()"
+            size="compact"
+            [disabled]="isButtonDisabled(node())"
+            (click)="requestActivate(node())">{{ label() ?? '' }}</shared-button>
         }
       }
       @case (types.Status) {
@@ -256,6 +266,7 @@ function isExternalUrl(url: string): boolean {
                 size="icon-compact"
                 [title]="labelOf(child)"
                 [attr.aria-label]="labelOf(child)"
+                [disabled]="isButtonDisabled(child)"
                 (click)="requestActivate(child)">
                 <span class="icon icon-{{ icon }} icon-xs" aria-hidden="true"></span>
               </shared-button>
@@ -280,6 +291,7 @@ function isExternalUrl(url: string): boolean {
                     type="button"
                     class="config-chrome-menu-item"
                     [class.is-danger]="isDangerButton(child)"
+                    [disabled]="isButtonDisabled(child)"
                     (click)="requestActivate(child)">
                     @if (iconOf(child); as icon) {
                       <span class="icon icon-{{ icon }} icon-sm" aria-hidden="true"></span>
@@ -304,6 +316,7 @@ function isExternalUrl(url: string): boolean {
             @for (answer of dialogAnswers(); track answer.id; let last = $last) {
               <shared-button
                 [variant]="isDangerButton(answer) ? 'danger' : last ? 'primary' : 'secondary'"
+                [disabled]="isButtonDisabled(answer)"
                 (click)="requestActivate(answer)">{{ labelOf(answer) }}</shared-button>
             }
           </div>
@@ -570,8 +583,12 @@ export class UiChromeComponent {
     return nodeBoolean(node, Properties.ConfirmDanger) === true;
   }
 
+  protected isButtonDisabled(node: UiNode): boolean {
+    return nodeBoolean(node, Properties.Disabled) === true || this.context.disabled;
+  }
+
   protected requestActivate(node: UiNode): void {
-    if (!emitsEvent(node, UiConfigEvents.Activate)) return;
+    if (this.isButtonDisabled(node) || !emitsEvent(node, UiConfigEvents.Activate)) return;
     const prompt = nodeRaw(node, Properties.PromptValue) !== undefined;
     if (prompt || nodeRaw(node, Properties.ConfirmMessage) !== undefined) {
       this.pending.set({ node, prompt, text: nodeString(node, Properties.PromptValue) ?? '' });
@@ -584,7 +601,9 @@ export class UiChromeComponent {
     const asking = this.pending();
     this.pending.set(null);
     if (!asking) return;
-    this.context.emit(asking.node, UiConfigEvents.Activate, asking.prompt ? asking.text : undefined);
+    const current = [this.node(), ...this.children()].find(candidate => candidate.id === asking.node.id);
+    if (!current || this.isButtonDisabled(current)) return;
+    this.context.emit(current, UiConfigEvents.Activate, asking.prompt ? asking.text : undefined);
   }
 
 

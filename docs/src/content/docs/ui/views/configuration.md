@@ -519,6 +519,44 @@ new UiConfigButton
 A renderer that predates these properties raises `activate` at once and without a payload, so a handler
 has to tolerate a missing answer, and an action that cannot be undone should not rely on the question alone.
 
+## Disabling a button
+
+`Disabled` keeps a `UiConfigButton` from acting until a condition holds, such as a box the user has to tick
+first. The renderer draws the button disabled, wherever it appears (on its own, in a status line, a menu or a
+dialog), and raises no `activate` while it is. Bind it to state, and the button turns enabled as soon as the
+state does: the change arrives as a property update, so the page keeps its tree, its scroll position and its
+focus.
+
+```csharp
+var understood = new UiState<bool>(false);
+
+new UiBooleanInput
+{
+    Key = "understood",
+    Label = "I understand that this deletes every profile",
+    Transient = true,
+    Binding = Bind.To(understood),
+},
+new UiConfigButton
+{
+    Key = "delete-all",
+    Label = "Delete all profiles",
+    Variant = UiButtonVariants.Danger,
+    Disabled = UiValue.From(() => !understood.Value),
+    Events = [UiEventHandler.On(UiConfigEvents.Activate, () =>
+    {
+        if (understood.Value)
+        {
+            DeleteAllProfiles();
+        }
+    })],
+}
+```
+
+A renderer that predates the property draws the button enabled and raises `activate` when it is clicked, so
+the handler checks the condition itself, as above, instead of trusting that a disabled button is never
+pressed.
+
 ## Grouping actions in a menu
 
 `UiConfigMenu` is a compact trigger (`Icon`, with `Label` as its accessible name) that opens a list of its
@@ -637,6 +675,7 @@ The presentation properties change how existing types are drawn:
 | --- | --- | --- | --- |
 | `Variant` | `UiConfigButton` | `UiButtonVariants`: `primary`, `secondary`, `danger`, `ghost` | `secondary`, as before |
 | `IconWithLabel` | `UiConfigButton` | `true` draws the `Label` beside the `Icon` | icon-only when `Icon` is set, as before |
+| `Disabled` | `UiConfigButton` | `true` draws the button disabled and raises no `activate`; see [Disabling a button](#disabling-a-button) | enabled, as before |
 | `Align` | `UiConfigStack` | `UiStackAlignments`: `start`, `center`, `end`, `space-between` | `start`, as before |
 | `Gap` | `UiConfigStack` | `UiStackGaps`: `none`, `small`, `medium`, `large` | `medium`, as before |
 | `Variant` | `UiConfigStack` | `UiStackVariants.Card` (`card`): a framed section on the theme's card surface | a plain stack |

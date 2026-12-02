@@ -5,9 +5,11 @@ using MacroDeck.Ui.Config.Options;
 using MacroDeck.Ui.Config.Validation;
 using MacroDeck.Ui.Dsl;
 using MacroDeck.Ui.Model.Nodes;
+using MacroDeck.Ui.Model.Patches;
 using MacroDeck.Ui.Model.Resources;
 using MacroDeck.Ui.Model.Surfaces;
 using MacroDeck.Ui.Runtime;
+using MacroDeck.Ui.Testing;
 
 namespace MacroDeck.Ui.Tests.UnitTests.Config;
 
@@ -294,6 +296,46 @@ public class UiConfigVocabularyTests
 
 		Assert.That(node.Properties.Keys,
 			Is.EquivalentTo(new[] { UiConfigProperties.Events, UiConfigProperties.Label, UiConfigProperties.Icon }));
+	}
+
+	[Test]
+	public void A_button_bound_to_state_turns_enabled_through_a_property_update_and_keeps_its_activate_event()
+	{
+		var confirmed = new UiState<bool>(false);
+		var host = UiTestHost.Render(new UiConfigButton
+			{
+				Key = "run",
+				Label = "Run",
+				Disabled = UiValue.From(() => !confirmed.Value),
+				Events =
+				[
+					UiEventHandler.On(UiConfigEvents.Activate,
+						() =>
+						{
+						})
+				]
+			},
+			ConfigSurface());
+
+		var before = host.SingleByType(UiConfigPrimitives.Button);
+
+		Assert.That(before.Flag(UiConfigProperties.Disabled), Is.True);
+
+		host.ClearPatches();
+		confirmed.Set(true);
+
+		var operations = host.Patches.SelectMany(patch => patch.Operations).ToList();
+		var after = host.SingleByType(UiConfigPrimitives.Button);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(operations.Select(operation => operation.Op),
+				Is.All.EqualTo(UiPatchOperations.SetProperties));
+			Assert.That(operations.Select(operation => operation.NodeId), Is.All.EqualTo(before.Id));
+			Assert.That(after.Flag(UiConfigProperties.Disabled), Is.False);
+			Assert.That(after.Property(UiConfigProperties.Events)?.EnumerateArray().Select(name => name.GetString()),
+				Is.EquivalentTo(new[] { UiConfigEvents.Activate }));
+		});
 	}
 
 	[Test]
