@@ -10431,7 +10431,7 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
     <value>Plugin deinstallieren?</value>
   </data>
   <data name="Integrations.Page.UninstallHint" xml:space="preserve">
-    <value>Lass dies deaktiviert, um die eigenen Einstellungen des Plugins und die dafür eingerichteten Konten und Verbindungen zu behalten, damit eine spätere Neuinstallation dort weitermacht. Aktiviere es, um auch sie samt gespeicherter Anmeldedaten zu löschen. Es hat keinen Einfluss darauf, wie {name} an anderer Stelle in Macro Deck eingerichtet ist.</value>
+    <value>Lass dies deaktiviert, um die eigenen Einstellungen des Plugins, die dafür eingerichteten Konten und Verbindungen und die von ihm hinzugefügten Geräte zu behalten, damit eine spätere Neuinstallation dort weitermacht. Aktiviere es, um auch sie samt gespeicherter Anmeldedaten zu löschen. Seine Geräte werden dann mitsamt ihrer Profilzuweisung aus der Geräteliste entfernt, die Profile selbst bleiben erhalten. Sonst ändert sich nichts daran, wie {name} in Macro Deck eingerichtet ist.</value>
   </data>
   <data name="Integrations.Page.UninstallMenuAction" xml:space="preserve">
     <value>Deinstallieren …</value>

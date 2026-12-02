@@ -10434,7 +10434,7 @@ Macro Deck 是通过 APT 软件源安装的，因此新版本在那里发布后�
     <value>要卸载插件吗？</value>
   </data>
   <data name="Integrations.Page.UninstallHint" xml:space="preserve">
-    <value>不勾选则保留插件自身的设置以及为其设置的账户和连接，这样以后重新安装时可以接着之前的状态使用。勾选后会将它们一并删除，包括已保存的登录凭据。这不会影响{name}在 Macro Deck 其他位置的设置。</value>
+    <value>不勾选则保留插件自身的设置、为其设置的账户和连接以及它添加的设备，这样以后重新安装时可以接着之前的状态使用。勾选后会将它们一并删除，包括已保存的登录凭据。其设备会连同配置文件分配一起从设备列表中移除，配置文件本身会保留。{name}在 Macro Deck 中的其他设置不受影响。</value>
   </data>
   <data name="Integrations.Page.UninstallMenuAction" xml:space="preserve">
     <value>卸载…</value>

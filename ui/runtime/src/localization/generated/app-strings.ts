@@ -14446,7 +14446,7 @@ export const AppStringsDefaults: Readonly<Record<string, string>> = {
 	'macrodeck.app:Integrations.Page.UninstallAction': 'Uninstall',
 	'macrodeck.app:Integrations.Page.UninstallFailed': 'The plugin could not be uninstalled',
 	'macrodeck.app:Integrations.Page.UninstallHeading': 'Uninstall plugin?',
-	'macrodeck.app:Integrations.Page.UninstallHint': 'Leave this off to keep the plugin\'s own settings and the accounts and connections set up for it, so reinstalling it later picks up where you left off. Turn it on to delete them as well, saved sign-ins included. It does not affect how {name} is set up elsewhere in Macro Deck.',
+	'macrodeck.app:Integrations.Page.UninstallHint': 'Leave this off to keep the plugin\'s own settings, the accounts and connections set up for it and the devices it added, so reinstalling it later picks up where you left off. Turn it on to delete them as well, saved sign-ins included. Its devices are then removed from the device list along with their profile assignments, while the profiles themselves stay. Nothing else about how {name} is set up in Macro Deck changes.',
 	'macrodeck.app:Integrations.Page.UninstallMenuAction': 'Uninstall…',
 	'macrodeck.app:Integrations.Page.UninstallMessage': 'Uninstalling removes {name} from Macro Deck. Its actions and variables stop working, and buttons and automations that use them will no longer run.',
 	'macrodeck.app:Integrations.Page.UninstallNote': 'This is not the same as disabling it. Disabling stops the plugin but leaves it installed; uninstalling removes it from Macro Deck.',

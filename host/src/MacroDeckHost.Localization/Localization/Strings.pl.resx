@@ -10433,7 +10433,7 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
     <value>Odinstalować wtyczkę?</value>
   </data>
   <data name="Integrations.Page.UninstallHint" xml:space="preserve">
-    <value>Pozostaw wyłączone, aby zachować własne ustawienia wtyczki oraz skonfigurowane dla niej konta i połączenia, dzięki czemu ponowna instalacja będzie kontynuowana od tego miejsca. Po włączeniu zostaną one również usunięte, łącznie z zapisanymi danymi logowania. Nie wpływa to na sposób skonfigurowania {name} gdzie indziej w Macro Deck.</value>
+    <value>Pozostaw wyłączone, aby zachować własne ustawienia wtyczki, skonfigurowane dla niej konta i połączenia oraz dodane przez nią urządzenia, dzięki czemu ponowna instalacja będzie kontynuowana od tego miejsca. Po włączeniu zostaną one również usunięte, łącznie z zapisanymi danymi logowania. Jej urządzenia zostaną wtedy usunięte z listy urządzeń wraz z przypisaniem profilu, a same profile pozostaną. Poza tym konfiguracja {name} w Macro Deck się nie zmienia.</value>
   </data>
   <data name="Integrations.Page.UninstallMenuAction" xml:space="preserve">
     <value>Odinstaluj…</value>

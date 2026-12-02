@@ -10434,7 +10434,7 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
     <value>Plug-in verwijderen?</value>
   </data>
   <data name="Integrations.Page.UninstallHint" xml:space="preserve">
-    <value>Laat dit uitgeschakeld om de eigen instellingen van de plug-in en de accounts en verbindingen die ervoor zijn ingesteld te bewaren, zodat je bij opnieuw installeren verdergaat waar je gebleven was. Schakel het in om ook die te verwijderen, opgeslagen aanmeldgegevens inbegrepen. Dit heeft geen invloed op hoe {name} elders in Macro Deck is ingesteld.</value>
+    <value>Laat dit uitgeschakeld om de eigen instellingen van de plug-in, de accounts en verbindingen die ervoor zijn ingesteld en de apparaten die hij heeft toegevoegd te bewaren, zodat je bij opnieuw installeren verdergaat waar je gebleven was. Schakel het in om ook die te verwijderen, opgeslagen aanmeldgegevens inbegrepen. Zijn apparaten worden dan samen met hun profieltoewijzing uit de apparatenlijst verwijderd, de profielen zelf blijven bestaan. Verder verandert er niets aan hoe {name} in Macro Deck is ingesteld.</value>
   </data>
   <data name="Integrations.Page.UninstallMenuAction" xml:space="preserve">
     <value>Verwijderen…</value>

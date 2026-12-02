@@ -10433,7 +10433,7 @@ Tato přenosná kopie se neaktualizuje sama. Stáhněte přenosný ZIP z webu Ma
     <value>Odinstalovat plugin?</value>
   </data>
   <data name="Integrations.Page.UninstallHint" xml:space="preserve">
-    <value>Ponechte vypnuté pro zachování vlastního nastavení pluginu a účtů a připojení, která jsou pro něj nastavena, aby na ně mohl navázat při pozdější opětovné instalaci. Po zapnutí se smažou i ty, včetně uložených přihlašovacích údajů. Nemá to vliv na to, jak je {name} nastaven jinde v Macro Deck.</value>
+    <value>Ponechte vypnuté pro zachování vlastního nastavení pluginu, účtů a připojení, která jsou pro něj nastavena, a zařízení, která přidal, aby na ně mohl navázat při pozdější opětovné instalaci. Po zapnutí se smažou i ty, včetně uložených přihlašovacích údajů. Jeho zařízení se pak odeberou ze seznamu zařízení i s přiřazením profilu, samotné profily zůstanou. Jinak se nastavení {name} v Macro Deck nemění.</value>
   </data>
   <data name="Integrations.Page.UninstallMenuAction" xml:space="preserve">
     <value>Odinstalovat…</value>

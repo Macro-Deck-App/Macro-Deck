@@ -9,6 +9,7 @@ using MacroDeck.Plugin.Analyzers;
 using MacroDeck.Plugin.Protocol.Errors;
 using MacroDeck.Plugin.Protocol.Handshake;
 using MacroDeck.Plugin.Protocol.Versioning;
+using MacroDeckHost.Application.Devices;
 using MacroDeckHost.Application.Integrations.ConfigFlow;
 using MacroDeckHost.Application.Paths;
 using MacroDeckHost.Application.Persistence.Repositories;
@@ -73,6 +74,7 @@ public sealed class PluginInstaller : IPluginInstaller
 	private readonly IPluginAdbConsentNotifier? _adbConsent;
 	private readonly IPluginIconPackSync? _iconPackSync;
 	private readonly IPluginCompanionDeviceConsentNotifier? _companionConsent;
+	private readonly IPluginDeviceRegistry? _devices;
 
 	public PluginInstaller(
 		IMacroDeckPaths paths,
@@ -93,9 +95,11 @@ public sealed class PluginInstaller : IPluginInstaller
 		ILogger logger,
 		IPluginAdbConsentNotifier? adbConsent = null,
 		IPluginIconPackSync? iconPackSync = null,
-		IPluginCompanionDeviceConsentNotifier? companionConsent = null)
+		IPluginCompanionDeviceConsentNotifier? companionConsent = null,
+		IPluginDeviceRegistry? devices = null)
 	{
 		_adbConsent = adbConsent;
+		_devices = devices;
 		_companionConsent = companionConsent;
 		_iconPackSync = iconPackSync;
 		_paths = paths;
@@ -583,6 +587,11 @@ public sealed class PluginInstaller : IPluginInstaller
 			if (!request.KeepData)
 			{
 				await DeleteStoredConfiguration(pluginId, cancellationToken);
+
+				if (_devices is not null)
+				{
+					await _devices.RemoveAllAsync(pluginId, cancellationToken);
+				}
 			}
 
 			_adbConsent?.Dismiss(pluginId);
