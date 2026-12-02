@@ -17258,6 +17258,9 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
   <data name="Settings.Devices.ProvidedBy" xml:space="preserve">
     <value>Bereitgestellt von {provider}</value>
   </data>
+  <data name="Settings.Devices.ProviderMissing" xml:space="preserve">
+    <value>Bereitgestellt von {provider} (nicht mehr installiert)</value>
+  </data>
   <data name="Settings.Devices.RemoveAction" xml:space="preserve">
     <value>Gerät entfernen</value>
   </data>

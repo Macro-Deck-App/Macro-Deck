@@ -17261,6 +17261,9 @@ Macro Deck 웹사이트에서 다운로드한 후 설치한 AppImage, DEB 또는
   <data name="Settings.Devices.ProvidedBy" xml:space="preserve">
     <value>제공: {provider}</value>
   </data>
+  <data name="Settings.Devices.ProviderMissing" xml:space="preserve">
+    <value>제공: {provider} (더 이상 설치되어 있지 않음)</value>
+  </data>
   <data name="Settings.Devices.RemoveAction" xml:space="preserve">
     <value>기기 제거</value>
   </data>

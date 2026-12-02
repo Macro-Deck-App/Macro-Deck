@@ -1360,6 +1360,11 @@ Every phone, tablet or browser that connects shows up in **Settings > Devices**.
 profile each device opens with. If you delete the profile a device is showing, the device switches to
 the profile it opens with, or to your first profile if that one is gone too.
 
+A device that a plugin or integration adds shows *Provided by* with that plugin's or integration's icon and
+name. Choose the name to open its page under **Integrations**, for example to check its settings when the
+device misbehaves, or to find the plugin to uninstall. If the plugin is no longer installed, the device
+says so and shows the plugin's ID instead of a link.
+
 A hardware deck that a plugin adds, such as a Stream Deck, works as soon as it is connected for the first
 time: Macro Deck creates a profile named after the deck with exactly its keys, puts a clock, a stopwatch
 and a button labelled **Edit me** on it, and sets it as the profile the deck opens with. Edit or replace it

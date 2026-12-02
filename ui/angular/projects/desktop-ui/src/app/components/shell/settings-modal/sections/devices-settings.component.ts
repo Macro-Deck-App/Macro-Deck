@@ -1,8 +1,9 @@
 import { ChangeDetectionStrategy, Component, OnInit, ViewChild, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { formatRelativeTime } from '../relative-time.util';
 import { AppStrings, BUILT_IN_CLOCK_SCREENSAVER_ID, Device, DeviceClientType, DeviceFormFactor, resolveLocalizedText } from '@macro-deck/runtime';
-import { AuthService, ButtonComponent, ButtonGroupComponent, DeviceIdentityService, ErrorBannerComponent, InputComponent, LocalizationService, LocalizedTextPipe, ModalComponent, ProfileService, ScreenSaverService, ToastService, ToggleSwitchComponent, TranslatePipe, dismissModal, LocalizationKey } from '@shared';
+import { ApiService, AuthService, ButtonComponent, ButtonGroupComponent, DeviceIdentityService, ErrorBannerComponent, InputComponent, LocalizationService, ModalComponent, ProfileService, ScreenSaverService, ToastService, ToggleSwitchComponent, TranslatePipe, dismissModal, LocalizationKey } from '@shared';
 import { EmptyStateComponent } from '../../../feedback/empty-state/empty-state.component';
 import { SelectComponent, SelectOption } from '../../../forms/select/select.component';
 import { ConfirmationModalComponent } from '../../../overlay/confirmation-modal/confirmation-modal.component';
@@ -10,6 +11,8 @@ import { DropdownMenuComponent } from '../../../overlay/dropdown-menu/dropdown-m
 import { ScreenSaverPickerComponent } from '../../../widgets/screensaver-picker/screensaver-picker.component';
 import { DeviceService } from '../../../../services/device.service';
 import { ActionConfigSessionFlusher } from '../../../action-builder/services/action-config-session-flusher.service';
+import { IntegrationService } from '../../../../services/integration.service';
+import { SettingsModalService } from '../../../../services/settings-modal.service';
 
 const FORM_FACTOR_ICONS: Record<DeviceFormFactor, string> = {
   phone: 'device-phone',
@@ -28,6 +31,13 @@ const CLIENT_TYPE_LABEL_KEYS: Record<DeviceClientType, LocalizationKey> = {
 
 export type DeviceSessionState = 'online' | 'offline' | 'signedOut';
 
+export interface DeviceProviderView {
+  id: string;
+  name: string;
+  iconUrl: string | null;
+  state: 'linked' | 'pending' | 'missing';
+}
+
 const SCREENSAVER_IDLE_MINUTES = [1, 2, 5, 10, 15, 30, 60];
 
 @Component({
@@ -35,6 +45,7 @@ const SCREENSAVER_IDLE_MINUTES = [1, 2, 5, 10, 15, 30, 60];
   standalone: true,
   imports: [
     FormsModule,
+    RouterLink,
     ButtonComponent,
     ButtonGroupComponent,
     ConfirmationModalComponent,
@@ -47,7 +58,6 @@ const SCREENSAVER_IDLE_MINUTES = [1, 2, 5, 10, 15, 30, 60];
     ScreenSaverPickerComponent,
     ToggleSwitchComponent,
     TranslatePipe,
-    LocalizedTextPipe,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './devices-settings.component.html',
@@ -62,6 +72,9 @@ export class DevicesSettingsComponent implements OnInit {
   private readonly localization = inject(LocalizationService);
   private readonly screenSavers = inject(ScreenSaverService);
   private readonly flusher = inject(ActionConfigSessionFlusher);
+  private readonly integrationService = inject(IntegrationService);
+  private readonly api = inject(ApiService);
+  private readonly settingsModal = inject(SettingsModalService);
 
   readonly thisDeviceId = computed(() => this.authService.currentDeviceId() ?? this.deviceIdentity.deviceId);
 
@@ -76,6 +89,35 @@ export class DevicesSettingsComponent implements OnInit {
 
   readonly devices = computed(() =>
     [...this.deviceService.devices()].sort((a, b) => this.compareDevices(a, b)));
+
+  readonly providers = computed(() => {
+    const integrations = new Map(this.integrationService.integrations().map(i => [i.id, i]));
+    const loaded = this.integrationService.loaded();
+    const views = new Map<string, DeviceProviderView>();
+    for (const device of this.deviceService.devices()) {
+      const id = device.providerId;
+      if (!id) {
+        continue;
+      }
+      const integration = integrations.get(id);
+      if (integration) {
+        views.set(device.id, {
+          id,
+          name: integration.name || id,
+          iconUrl: integration.hasIcon ? this.api.getIntegrationIconUrl(id, integration.iconVersion) : null,
+          state: 'linked',
+        });
+        continue;
+      }
+      views.set(device.id, {
+        id,
+        name: resolveLocalizedText(device.providerName, this.localization) || id,
+        iconUrl: null,
+        state: loaded ? 'missing' : 'pending',
+      });
+    }
+    return views;
+  });
 
   readonly openMenuDeviceId = signal<string | null>(null);
 
@@ -105,7 +147,15 @@ export class DevicesSettingsComponent implements OnInit {
   ]);
 
   async ngOnInit(): Promise<void> {
-    await Promise.all([this.deviceService.load(), this.screenSavers.load()]);
+    await Promise.all([
+      this.deviceService.load(),
+      this.screenSavers.load(),
+      this.integrationService.loadIntegrations(),
+    ]);
+  }
+
+  closeSettings(): void {
+    this.settingsModal.close();
   }
 
   canHaveScreenSaver(device: Device): boolean {

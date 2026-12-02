@@ -17261,6 +17261,9 @@
   <data name="Settings.Devices.ProvidedBy" xml:space="preserve">
     <value>مقدَّم من {provider}</value>
   </data>
+  <data name="Settings.Devices.ProviderMissing" xml:space="preserve">
+    <value>مقدَّم من {provider} (لم يعد مثبّتًا)</value>
+  </data>
   <data name="Settings.Devices.RemoveAction" xml:space="preserve">
     <value>إزالة الجهاز</value>
   </data>

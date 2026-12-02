@@ -34,15 +34,39 @@
                 @if (isThisDevice(device)) {
                   <span class="devices-this-marker">{{ 'macrodeck.app:Settings.Devices.ThisDeviceMarker' | translate }}</span>
                 }
-                @if (isProvidedDevice(device) && device.providerName) {
-                  <span class="devices-provider-badge">
-                    {{ 'macrodeck.app:Settings.Devices.ProvidedBy' | translate:{ provider: (device.providerName | localizedText) } }}
-                  </span>
-                }
                 @if (!isProvidedDevice(device) && sessionState(device) === 'signedOut') {
                   <span class="devices-signedout-marker">{{ 'macrodeck.app:Settings.Devices.SignedOutMarker' | translate }}</span>
                 }
               </span>
+              @if (providers().get(device.id); as provider) {
+                @switch (provider.state) {
+                  @case ('linked') {
+                    <a
+                      class="devices-provider-line devices-provider-link"
+                      [routerLink]="['/integrations', provider.id]"
+                      (click)="closeSettings()">
+                      @if (provider.iconUrl) {
+                        <img class="devices-provider-icon" [src]="provider.iconUrl" alt="">
+                      } @else {
+                        <span class="icon icon-puzzle icon-sm devices-provider-icon"></span>
+                      }
+                      <span>{{ 'macrodeck.app:Settings.Devices.ProvidedBy' | translate:{ provider: provider.name } }}</span>
+                    </a>
+                  }
+                  @case ('pending') {
+                    <span class="devices-provider-line">
+                      <span class="icon icon-puzzle icon-sm devices-provider-icon"></span>
+                      <span>{{ 'macrodeck.app:Settings.Devices.ProvidedBy' | translate:{ provider: provider.name } }}</span>
+                    </span>
+                  }
+                  @case ('missing') {
+                    <span class="devices-provider-line devices-provider-missing">
+                      <span class="icon icon-alert-triangle icon-sm devices-provider-icon"></span>
+                      <span>{{ 'macrodeck.app:Settings.Devices.ProviderMissing' | translate:{ provider: provider.name } }}</span>
+                    </span>
+                  }
+                }
+              }
               <span class="devices-secondary">{{ secondaryLine(device) }}</span>
               <span class="devices-startup-line">
                 {{ 'macrodeck.app:Settings.Devices.StartupProfilePrefix' | translate }}

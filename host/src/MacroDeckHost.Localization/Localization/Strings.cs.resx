@@ -17260,6 +17260,9 @@ Tato přenosná kopie se neaktualizuje sama. Stáhněte přenosný ZIP z webu Ma
   <data name="Settings.Devices.ProvidedBy" xml:space="preserve">
     <value>Poskytuje {provider}</value>
   </data>
+  <data name="Settings.Devices.ProviderMissing" xml:space="preserve">
+    <value>Poskytuje {provider} (již není nainstalováno)</value>
+  </data>
   <data name="Settings.Devices.RemoveAction" xml:space="preserve">
     <value>Odebrat zařízení</value>
   </data>
