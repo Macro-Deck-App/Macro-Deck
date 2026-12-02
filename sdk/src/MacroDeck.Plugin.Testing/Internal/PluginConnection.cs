@@ -412,7 +412,7 @@ internal sealed class PluginConnection : IAsyncDisposable
 			})
 			.ConfigureAwait(false);
 
-		// Macro Deck pushes this on registration. A test session is self-registered, which counts as declaring
+		// Macro Deck pushes these on registration. A test session is self-registered, which counts as declaring
 		// host:desktop-notifications.
 		await SendUnpromptedAsync(new ProtocolEnvelope
 			{
@@ -428,6 +428,24 @@ internal sealed class PluginConnection : IAsyncDisposable
 					PluginProtocolJson.Options)
 			})
 			.ConfigureAwait(false);
+		await PushLocaleAsync().ConfigureAwait(false);
+	}
+
+	private Task PushLocaleAsync()
+	{
+		return SendUnpromptedAsync(new ProtocolEnvelope
+		{
+			Type = MessageTypes.HostState,
+			Id = NewId(),
+			Payload = JsonSerializer.SerializeToElement(new HostStatePayload
+				{
+					Api = HostApis.Locale,
+					Data = JsonSerializer.SerializeToElement(
+						new LocaleStateDto { Revision = 1, Culture = _context.Locale.Language.Name },
+						PluginProtocolJson.Options)
+				},
+				PluginProtocolJson.Options)
+		});
 	}
 
 	private void RecordEvent(ProtocolEnvelope envelope)

@@ -1,6 +1,8 @@
 using System.Globalization;
 using System.Text;
 using MacroDeck.Sdk.Locale;
+using MacroDeckHost.Application.Events;
+using Mediator;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace MacroDeckHost.Application.Services;
@@ -20,9 +22,99 @@ public sealed class SystemTimePatternHourCycleReader(Func<string?> readPattern) 
 
 public sealed class HostLocaleApi(IServiceScopeFactory scopeFactory) : ILocaleApi
 {
+	private readonly Lock _gate = new();
+	private readonly List<EventHandler<LanguageChangedEventArgs>> _handlers = [];
+	private string? _lastCulture;
+
+	public event EventHandler<LanguageChangedEventArgs>? LanguageChanged
+	{
+		add
+		{
+			if (value is null)
+			{
+				return;
+			}
+
+			var seed = Volatile.Read(ref _lastCulture) is null
+				? Task.Run(ReadCultureAsync).GetAwaiter().GetResult()
+				: null;
+			lock (_gate)
+			{
+				_lastCulture ??= seed;
+				_handlers.Add(value);
+			}
+		}
+		remove
+		{
+			if (value is null)
+			{
+				return;
+			}
+
+			lock (_gate)
+			{
+				var index = _handlers.LastIndexOf(value);
+				if (index >= 0)
+				{
+					_handlers.RemoveAt(index);
+				}
+			}
+		}
+	}
+
 	public Task<TimeOfDayFormat> GetTimeOfDayFormatAsync(CancellationToken cancellationToken = default)
 	{
 		return TimeFormatResolver.ResolveAsync(scopeFactory);
+	}
+
+	public async Task<CultureInfo> GetLanguageAsync(CancellationToken cancellationToken = default)
+	{
+		var culture = await ReadCultureAsync();
+		lock (_gate)
+		{
+			_lastCulture ??= culture;
+		}
+
+		return CultureInfo.GetCultureInfo(culture);
+	}
+
+	// Every settings save reports the culture, a time format change included, so only a different culture
+	// counts. Before anyone read or subscribed there is nobody to tell, so an unseeded save only records it.
+	public void OnCultureSaved(string culture)
+	{
+		ArgumentException.ThrowIfNullOrEmpty(culture);
+
+		lock (_gate)
+		{
+			var previous = _lastCulture;
+			_lastCulture = culture;
+			if (previous is null || string.Equals(previous, culture, StringComparison.OrdinalIgnoreCase))
+			{
+				return;
+			}
+
+			var args = new LanguageChangedEventArgs(CultureInfo.GetCultureInfo(culture));
+			foreach (var handler in _handlers.ToArray())
+			{
+				handler(this, args);
+			}
+		}
+	}
+
+	private async Task<string> ReadCultureAsync()
+	{
+		await using var scope = scopeFactory.CreateAsyncScope();
+		return (await scope.ServiceProvider.GetRequiredService<IAppPreferenceService>().GetLocalization()).Culture;
+	}
+}
+
+public sealed class HostLocaleLanguageHandler(HostLocaleApi locale)
+	: INotificationHandler<LocalizationCultureChangedNotification>
+{
+	public ValueTask Handle(LocalizationCultureChangedNotification notification, CancellationToken cancellationToken)
+	{
+		locale.OnCultureSaved(notification.Culture);
+		return ValueTask.CompletedTask;
 	}
 }
 

@@ -315,7 +315,7 @@ public sealed class PluginCallbackRouter : IPluginCallbackRouter
 				HostApis.Colors => RouteColors(pluginId, payload),
 				HostApis.Batteries => RouteBatteries(pluginId, sessionId, payload),
 				HostApis.Weather => RouteWeather(pluginId, payload),
-				HostApis.Locale => await RouteLocaleAsync(cancellationToken),
+				HostApis.Locale => await RouteLocaleAsync(payload, cancellationToken),
 				HostApis.MusicPlayers => await RouteMusicPlayerAlbumColorAsync(payload, cancellationToken),
 				HostApis.DesktopNotifications => await RouteDesktopNotificationsAsync(pluginId,
 					payload,
@@ -351,12 +351,20 @@ public sealed class PluginCallbackRouter : IPluginCallbackRouter
 			?? await _desktopNotifications.ExecuteAsync(payload, cancellationToken);
 	}
 
-	private async Task<HostCallbackResult> RouteLocaleAsync(CancellationToken cancellationToken)
+	private async Task<HostCallbackResult> RouteLocaleAsync(
+		HostInvokePayload payload,
+		CancellationToken cancellationToken)
 	{
 		if (_locale is null)
 		{
 			return HostCallbackResult.Fail(ProtocolErrorCodes.CapabilityUnsupported,
-				"This host does not report the user's time format.");
+				"This host does not report the user's language and time format.");
+		}
+
+		if (payload.Operation == HostOperations.Locale.Language)
+		{
+			var language = await _locale.GetLanguageAsync(cancellationToken);
+			return HostCallbackResult.Ok(new LocaleLanguageResult { Culture = language.Name });
 		}
 
 		var format = await _locale.GetTimeOfDayFormatAsync(cancellationToken);

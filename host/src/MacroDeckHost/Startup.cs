@@ -928,7 +928,8 @@ public class Startup
 		services.AddSingleton<ISystemHourCycleReader>(
 			new SystemTimePatternHourCycleReader(SystemHourCycleReaderFactory.CreatePatternReader()));
 		services.AddScoped<TimeFormatResolver>();
-		services.AddSingleton<ILocaleApi, HostLocaleApi>();
+		services.AddSingleton<HostLocaleApi>();
+		services.AddSingleton<ILocaleApi>(provider => provider.GetRequiredService<HostLocaleApi>());
 		services.AddSingleton<IntegrationStorageProvider>();
 		services.AddSingleton(AutostartRegistrarFactory.Create());
 		services.AddSingleton<IAutostartService, AutostartService>();

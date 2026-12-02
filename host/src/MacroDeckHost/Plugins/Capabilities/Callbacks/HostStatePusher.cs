@@ -14,6 +14,7 @@ using MacroDeckHost.Infrastructure.Notifications.Shell;
 using MacroDeck.Sdk.Batteries;
 using MacroDeck.Sdk.Companion;
 using MacroDeck.Sdk.Decks;
+using MacroDeck.Sdk.Locale;
 using MacroDeck.Sdk.Scripts;
 using MacroDeck.Sdk.Widgets;
 using Mediator;
@@ -38,7 +39,8 @@ public sealed class HostStatePusher(
 	IMusicPlayerRegistry? musicPlayers = null,
 	IMusicPlayerStateNotifier? musicPlayerNotifier = null,
 	PluginDesktopNotificationCallbacks? desktopNotifications = null,
-	IShellNotificationBridge? shellNotifications = null) :
+	IShellNotificationBridge? shellNotifications = null,
+	ILocaleApi? locale = null) :
 	INotificationHandler<FolderCreatedNotification>,
 	INotificationHandler<FolderUpdatedNotification>,
 	INotificationHandler<FolderDeletedNotification>,
@@ -83,6 +85,8 @@ public sealed class HostStatePusher(
 	private IReadOnlyList<MusicPlayerInstanceStateDto>? _musicPlayersBroadcast;
 	private readonly SemaphoreSlim _desktopNotificationsPush = new(1, 1);
 	private readonly Dictionary<string, bool> _desktopNotificationsPushed = new(StringComparer.Ordinal);
+	private readonly SemaphoreSlim _localePush = new(1, 1);
+	private long _localeRevision;
 
 	public void Dispose()
 	{
@@ -93,6 +97,7 @@ public sealed class HostStatePusher(
 		_companionPush.Dispose();
 		_musicPlayersPush.Dispose();
 		_desktopNotificationsPush.Dispose();
+		_localePush.Dispose();
 		if (Volatile.Read(ref _subscribedToBindings) == 1)
 		{
 			if (shellNotifications is not null)
@@ -124,6 +129,11 @@ public sealed class HostStatePusher(
 			{
 				userAgent.Changed -= OnUserAgentChanged;
 			}
+
+			if (locale is not null)
+			{
+				locale.LanguageChanged -= OnLanguageChanged;
+			}
 		}
 	}
 
@@ -143,6 +153,11 @@ public sealed class HostStatePusher(
 			if (userAgent is not null)
 			{
 				userAgent.Changed += OnUserAgentChanged;
+			}
+
+			if (locale is not null)
+			{
+				locale.LanguageChanged += OnLanguageChanged;
 			}
 
 			if (companionDevices is not null)
@@ -175,7 +190,8 @@ public sealed class HostStatePusher(
 			PushHttpAsync(pluginId, cancellationToken),
 			PushCompanionDevicesAsync(pluginId, true, cancellationToken),
 			PushMusicPlayersAsync(pluginId, cancellationToken),
-			PushDesktopNotificationsAsync(pluginId, true, cancellationToken));
+			PushDesktopNotificationsAsync(pluginId, true, cancellationToken),
+			PushLocaleAsync([pluginId], cancellationToken));
 	}
 
 	public ValueTask Handle(AdbSettingsChangedNotification notification, CancellationToken cancellationToken)
@@ -896,6 +912,60 @@ public sealed class HostStatePusher(
 		catch (Exception exception) when (exception is not OutOfMemoryException)
 		{
 			logger.ForContext<HostStatePusher>().Error(exception, "Failed to push the HTTP user agent to plugins");
+		}
+	}
+
+	private void OnLanguageChanged(object? sender, LanguageChangedEventArgs args)
+	{
+		_ = BroadcastLocaleAsync();
+	}
+
+	private async Task BroadcastLocaleAsync()
+	{
+		try
+		{
+			var pluginIds = sessionRegistry.Snapshot()
+				.Where(session => session.State == PluginSessionState.Connected)
+				.Select(session => session.PluginId)
+				.Distinct(StringComparer.Ordinal)
+				.ToList();
+
+			await PushLocaleAsync(pluginIds, CancellationToken.None);
+		}
+		catch (Exception exception) when (exception is not OutOfMemoryException)
+		{
+			logger.ForContext<HostStatePusher>().Error(exception, "Failed to push the language to plugins");
+		}
+	}
+
+	// One gate for the registration push and the broadcast, each reading the language inside it, so a push
+	// read before a change never carries a higher revision than the one read after it.
+	private async Task<bool> PushLocaleAsync(IReadOnlyList<string> pluginIds, CancellationToken cancellationToken)
+	{
+		if (locale is null)
+		{
+			return false;
+		}
+
+		await _localePush.WaitAsync(cancellationToken);
+		try
+		{
+			var language = await locale.GetLanguageAsync(cancellationToken);
+			var envelope = BuildEnvelope(HostApis.Locale,
+				new LocaleStateDto { Revision = ++_localeRevision, Culture = language.Name });
+			var sent = false;
+			foreach (var pluginId in pluginIds)
+			{
+				sent |= await sessionRegistry.SendToPlugin(pluginId,
+					envelope with { Id = Guid.CreateVersion7().ToString() },
+					cancellationToken);
+			}
+
+			return sent;
+		}
+		finally
+		{
+			_localePush.Release();
 		}
 	}
 

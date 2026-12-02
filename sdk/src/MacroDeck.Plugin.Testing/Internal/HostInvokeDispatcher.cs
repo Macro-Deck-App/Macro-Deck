@@ -113,6 +113,8 @@ internal static class HostInvokeDispatcher
 				HostApis.Colors when colors is not null && pluginId is not null => colors.Dispatch(pluginId, payload),
 				HostApis.Batteries => await BatteriesAsync(context, payload, cancellationToken).ConfigureAwait(false),
 				HostApis.Weather => await WeatherAsync(context, accepted, cancellationToken).ConfigureAwait(false),
+				HostApis.Locale when payload.Operation == HostOperations.Locale.Language
+					=> await LanguageAsync(context, cancellationToken).ConfigureAwait(false),
 				HostApis.Locale => await LocaleAsync(context, cancellationToken).ConfigureAwait(false),
 				HostApis.MusicPlayers => await MusicPlayersAsync(context, payload, cancellationToken)
 					.ConfigureAwait(false),
@@ -178,6 +180,14 @@ internal static class HostInvokeDispatcher
 		var format = await context.Locale.GetTimeOfDayFormatAsync(cancellationToken).ConfigureAwait(false);
 		return HostInvokeOutcome.Ok(new LocaleTimeOfDayFormatResult
 			{ Culture = format.Culture.Name, HourCycle = format.HourCycle });
+	}
+
+	private static async Task<HostInvokeOutcome> LanguageAsync(
+		FakeIntegrationContext context,
+		CancellationToken cancellationToken)
+	{
+		var language = await context.Locale.GetLanguageAsync(cancellationToken).ConfigureAwait(false);
+		return HostInvokeOutcome.Ok(new LocaleLanguageResult { Culture = language.Name });
 	}
 
 	private static async Task<HostInvokeOutcome> DesktopNotificationsAsync(
