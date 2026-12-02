@@ -611,7 +611,9 @@ public sealed class DeviceKeyImageSession : IAsyncDisposable
 		var holds = new Dictionary<string, DateTimeOffset>(StringComparer.Ordinal);
 		var heldResources = new List<(string ResourceId, int? DisplayPx)>();
 		var missing = new List<DeviceKeyImageResourceRequest>();
-		var pictures = new (ReadOnlyMemory<byte> Content, string ContentType)?[_layout.Rows, _layout.Columns];
+		var pictures =
+			new (ReadOnlyMemory<byte> Content, string ContentType, DeviceKeyImageSlider? Slider)?[_layout.Rows,
+				_layout.Columns];
 		foreach (var unit in units)
 		{
 			if (Render(unit, environment, now, forceRender, missing) is not { } result)
@@ -645,7 +647,7 @@ public sealed class DeviceKeyImageSession : IAsyncDisposable
 				var column = unit.Column + picture.ColumnOffset;
 				if (Contains(row, column))
 				{
-					pictures[row, column] = (picture.Content, picture.ContentType);
+					pictures[row, column] = (picture.Content, picture.ContentType, SliderOf(unit, picture));
 				}
 			}
 		}
@@ -684,6 +686,7 @@ public sealed class DeviceKeyImageSession : IAsyncDisposable
 					if (current is null
 						|| current.ContentType != picture.ContentType
 						|| !current.Content.Span.SequenceEqual(picture.Content.Span)
+						|| current.Slider != picture.Slider
 						|| forcePush)
 					{
 						current = new DeviceKeyImage
@@ -692,7 +695,8 @@ public sealed class DeviceKeyImageSession : IAsyncDisposable
 							Column = column,
 							Revision = ++_revisions[row, column],
 							ContentType = picture.ContentType,
-							Content = picture.Content
+							Content = picture.Content,
+							Slider = picture.Slider
 						};
 						_cells[row, column] = current;
 					}
@@ -829,6 +833,12 @@ public sealed class DeviceKeyImageSession : IAsyncDisposable
 				pressed[unitId] = widget.Id;
 			}
 
+			var sliderNodeId = DeviceAnalog.SliderNodeId(widget.Type,
+				view?.Current,
+				widget.Columns,
+				widget.Rows,
+				layout.WidgetSpacing);
+
 			units.Add(new RenderUnit(unitId,
 				string.Join('|',
 					"widget",
@@ -838,6 +848,7 @@ public sealed class DeviceKeyImageSession : IAsyncDisposable
 					widget.Data.GetRawText(),
 					(view?.TreeVersion ?? 0).ToString(CultureInfo.InvariantCulture),
 					isPressed ? "pressed" : "resting",
+					sliderNodeId,
 					shared),
 				widget.Row,
 				widget.Column,
@@ -849,8 +860,10 @@ public sealed class DeviceKeyImageSession : IAsyncDisposable
 					WidgetType = widget.Type,
 					WidgetData = widget.Data,
 					Tree = view?.Current,
+					SliderNodeId = sliderNodeId,
 					Pressed = isPressed
-				}));
+				},
+				widget.Id));
 			for (var row = Math.Max(0, widget.Row); row < Math.Min(_layout.Rows, widget.Row + widget.Rows); row++)
 			{
 				for (var column = Math.Max(0, widget.Column);
@@ -984,9 +997,33 @@ public sealed class DeviceKeyImageSession : IAsyncDisposable
 		}
 	}
 
+	private static DeviceKeyImageSlider? SliderOf(RenderUnit unit, DeviceKeyImagePicture picture)
+	{
+		return picture.Slider is { } slider && unit.WidgetId is { } widgetId
+			? new DeviceKeyImageSlider
+			{
+				WidgetId = widgetId,
+				StartX = slider.StartX,
+				StartY = slider.StartY,
+				EndX = slider.EndX,
+				EndY = slider.EndY,
+				Left = slider.Left,
+				Top = slider.Top,
+				Width = slider.Width,
+				Height = slider.Height
+			}
+			: null;
+	}
+
 	private sealed record RenderEnvironment(int Version, DeviceKeyImageAppearance Appearance, string Culture);
 
-	private sealed record RenderUnit(string Id, string Key, int Row, int Column, DeviceKeyImageRenderRequest Request);
+	private sealed record RenderUnit(
+		string Id,
+		string Key,
+		int Row,
+		int Column,
+		DeviceKeyImageRenderRequest Request,
+		string? WidgetId = null);
 
 	private sealed record RenderedUnit(
 		string Key,

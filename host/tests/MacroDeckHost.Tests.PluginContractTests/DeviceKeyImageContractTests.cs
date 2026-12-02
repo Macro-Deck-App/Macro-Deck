@@ -125,6 +125,38 @@ internal sealed class DeviceKeyImageContractTests : CapabilityContractFixture
 	}
 
 	[Test]
+	public async Task A_slider_s_geometry_reaches_a_version_three_plugin_pushed_inline_by_transfer_and_fetched()
+	{
+		var surfaceProvider = await ConnectProviderAsync(3, 3);
+		await surfaceProvider.OpenAsync(Descriptor(), CancellationToken.None);
+		var slider = new DeviceKeyImageSlider
+		{
+			WidgetId = "slider-1",
+			StartX = -40.5,
+			StartY = 36,
+			EndX = 72,
+			EndY = 36,
+			Left = 0,
+			Top = 20,
+			Width = 72,
+			Height = 32
+		};
+		var small = Image(0, 0, 1, 1024) with { Slider = slider };
+		var large = Image(0, 1, 1, RemoteDeviceSurfaceProvider.MaxInlineKeyImageBytes + 1) with { Slider = slider };
+
+		await surfaceProvider.PushKeyImagesAsync(_deviceId.ToString(), [small, large], CancellationToken.None);
+		await WaitForAsync(() => _provider.Painted.Count == 2, "Both pictures should have reached the provider.");
+		_surfaces.NextKeyImage = Image(1, 2, 4, 2048) with { Slider = slider };
+		var fetched = await _provider.Session!.GetKeyImageAsync(1, 2);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(_provider.Painted.Select(image => image.Slider), Is.All.EqualTo(slider));
+			Assert.That(fetched!.Slider, Is.EqualTo(slider));
+		});
+	}
+
+	[Test]
 	public async Task Pictures_are_batched_up_to_the_inline_budget_per_push()
 	{
 		var surfaceProvider = await ConnectProviderAsync(3, 3);

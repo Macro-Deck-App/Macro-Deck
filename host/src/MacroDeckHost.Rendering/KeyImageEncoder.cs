@@ -74,6 +74,48 @@ public static class KeyImageEncoder
 		return result;
 	}
 
+	// The continuous form of the pixel Transform below: a point in a width x height picture lands where its
+	// pixel lands once the picture is mirrored and turned. Both must change together.
+	public static KeySlider Transform(KeySlider slider, int width, int height, bool mirrorHorizontal, int rotation)
+	{
+		ArgumentNullException.ThrowIfNull(slider);
+		var (startX, startY) = Transform(slider.StartX, slider.StartY, width, height, mirrorHorizontal, rotation);
+		var (endX, endY) = Transform(slider.EndX, slider.EndY, width, height, mirrorHorizontal, rotation);
+		var (cornerX, cornerY) = Transform(slider.Left, slider.Top, width, height, mirrorHorizontal, rotation);
+		var (oppositeX, oppositeY) = Transform(slider.Left + slider.Width,
+			slider.Top + slider.Height,
+			width,
+			height,
+			mirrorHorizontal,
+			rotation);
+		return new KeySlider(startX,
+			startY,
+			endX,
+			endY,
+			Math.Min(cornerX, oppositeX),
+			Math.Min(cornerY, oppositeY),
+			Math.Abs(oppositeX - cornerX),
+			Math.Abs(oppositeY - cornerY));
+	}
+
+	private static (double X, double Y) Transform(
+		double x,
+		double y,
+		int width,
+		int height,
+		bool mirror,
+		int rotation)
+	{
+		var mirroredX = mirror ? width - x : x;
+		return rotation switch
+		{
+			90 => (height - y, mirroredX),
+			180 => (width - mirroredX, height - y),
+			270 => (y, width - mirroredX),
+			_ => (mirroredX, y)
+		};
+	}
+
 	private static (byte[] Pixels, int Width, int Height) Transform(
 		byte[] source,
 		int width,

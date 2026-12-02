@@ -543,7 +543,21 @@ internal static class HostInvokeDispatcher
 						Column = image.Column,
 						Revision = image.Revision,
 						ContentType = image.ContentType,
-						Content = image.Content.ToArray()
+						Content = image.Content.ToArray(),
+						Slider = image.Slider is { } slider
+							? new DeviceKeyImageSliderDto
+							{
+								WidgetId = slider.WidgetId,
+								StartX = slider.StartX,
+								StartY = slider.StartY,
+								EndX = slider.EndX,
+								EndY = slider.EndY,
+								Left = slider.Left,
+								Top = slider.Top,
+								Width = slider.Width,
+								Height = slider.Height
+							}
+							: null
 					})
 					: HostInvokeOutcome.Failed(ProtocolErrorCodes.CapabilityUnavailable,
 						"This test host cannot transfer a key image this large to a plugin.");

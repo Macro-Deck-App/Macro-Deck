@@ -14,6 +14,8 @@ public sealed record NodeLayout(string Type, LayoutBox Box, IReadOnlyList<TextLa
 
 public sealed record TileLayoutResult(IReadOnlyDictionary<string, NodeLayout> Nodes);
 
+public sealed record TileSlider(LayoutBox Box, bool Vertical);
+
 public sealed record TileRenderOutput
 {
 	public required byte[] Pixels { get; init; }
@@ -25,4 +27,6 @@ public sealed record TileRenderOutput
 	public DateTimeOffset? NextChangeAt { get; init; }
 
 	public required IReadOnlyList<string> MissingResources { get; init; }
+
+	public TileSlider? Slider { get; init; }
 }

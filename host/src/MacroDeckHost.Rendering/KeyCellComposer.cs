@@ -48,6 +48,8 @@ public sealed record KeyCellInput
 
 	public JsonElement? Tree { get; init; }
 
+	public string? SliderNodeId { get; init; }
+
 	public RenderTheme Theme { get; init; } = RenderTheme.Dark;
 
 	public string Culture { get; init; } = "en-US";
@@ -63,7 +65,17 @@ public sealed record KeyCellInput
 	public IRenderFonts? Fonts { get; init; }
 }
 
-public sealed record KeyPicture(int Row, int Column, byte[] Pixels, int Width, int Height);
+public sealed record KeyPicture(int Row, int Column, byte[] Pixels, int Width, int Height, KeySlider? Slider = null);
+
+public sealed record KeySlider(
+	double StartX,
+	double StartY,
+	double EndX,
+	double EndY,
+	double Left,
+	double Top,
+	double Width,
+	double Height);
 
 public sealed record KeyCellOutput
 {
@@ -127,6 +139,7 @@ public static class KeyCellComposer
 		var bounds = new SKRect(0, 0, width, height);
 		DateTimeOffset? next = null;
 		IReadOnlyList<string> missing = [];
+		TileSlider? slider = null;
 		switch (input.Kind)
 		{
 			case KeyCellKind.Empty when input.EmptyCellVisible:
@@ -139,7 +152,7 @@ public static class KeyCellComposer
 					canvas.Scale((float)Motion.PressScale, (float)Motion.PressScale, width / 2f, height / 2f);
 				}
 
-				(next, missing) = PaintTile(canvas, input, bounds, radius, scale, renderer, tokens);
+				(next, missing, slider) = PaintTile(canvas, input, bounds, radius, scale, renderer, tokens);
 				canvas.Restore();
 				break;
 		}
@@ -152,18 +165,38 @@ public static class KeyCellComposer
 		{
 			for (var column = 0; column < columns; column++)
 			{
-				keys.Add(Slice(pixels,
-					width,
-					row,
-					column,
-					column * (input.KeyWidth + gap),
-					row * (input.KeyHeight + gap),
-					input.KeyWidth,
-					input.KeyHeight));
+				var x = column * (input.KeyWidth + gap);
+				var y = row * (input.KeyHeight + gap);
+				keys.Add(Slice(pixels, width, row, column, x, y, input.KeyWidth, input.KeyHeight) with
+				{
+					Slider = slider is null ? null : SliderIn(slider, scale, x, y, input.KeyWidth, input.KeyHeight)
+				});
 			}
 		}
 
 		return new KeyCellOutput { Keys = keys, NextChangeAt = next, MissingResources = missing };
+	}
+
+	private static KeySlider? SliderIn(TileSlider slider, double scale, int x, int y, int width, int height)
+	{
+		var left = slider.Box.X * scale - x;
+		var top = slider.Box.Y * scale - y;
+		var right = left + slider.Box.Width * scale;
+		var bottom = top + slider.Box.Height * scale;
+		var visibleLeft = Math.Max(left, 0);
+		var visibleTop = Math.Max(top, 0);
+		var visibleWidth = Math.Min(right, width) - visibleLeft;
+		var visibleHeight = Math.Min(bottom, height) - visibleTop;
+		if (visibleWidth <= 0 || visibleHeight <= 0)
+		{
+			return null;
+		}
+
+		var centreX = (left + right) / 2;
+		var centreY = (top + bottom) / 2;
+		return slider.Vertical
+			? new KeySlider(centreX, bottom, centreX, top, visibleLeft, visibleTop, visibleWidth, visibleHeight)
+			: new KeySlider(left, centreY, right, centreY, visibleLeft, visibleTop, visibleWidth, visibleHeight);
 	}
 
 	private static void PaintEmptyCell(SKCanvas canvas, SKRect bounds, float radius, SKColor color)
@@ -176,7 +209,7 @@ public static class KeyCellComposer
 		canvas.DrawRoundRect(new SKRoundRect(bounds, radius, radius), paint);
 	}
 
-	private static (DateTimeOffset? Next, IReadOnlyList<string> Missing) PaintTile(
+	private static (DateTimeOffset? Next, IReadOnlyList<string> Missing, TileSlider? Slider) PaintTile(
 		SKCanvas canvas,
 		KeyCellInput input,
 		SKRect bounds,
@@ -215,6 +248,7 @@ public static class KeyCellComposer
 
 		DateTimeOffset? next = null;
 		IReadOnlyList<string> missing = [];
+		TileSlider? slider = null;
 		if (root is not null)
 		{
 			var output = (renderer ?? new TileRenderer(input.Fonts)).Render(new TileRenderInput
@@ -233,11 +267,13 @@ public static class KeyCellComposer
 				Scale = scale,
 				AnimatedImages = input.AnimatedImages,
 				OwnsRootBorder = true,
-				TransparentTile = true
+				TransparentTile = true,
+				SliderNodeId = input.SliderNodeId
 			});
 			DrawPixels(canvas, output);
 			next = output.NextChangeAt;
 			missing = output.MissingResources;
+			slider = output.Slider;
 		}
 
 		if (input.Pressed)
@@ -263,7 +299,7 @@ public static class KeyCellComposer
 			}
 		}
 
-		return (next, missing);
+		return (next, missing, slider);
 	}
 
 	private static void DrawPixels(SKCanvas canvas, TileRenderOutput output)

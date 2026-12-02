@@ -259,7 +259,8 @@ internal sealed class RemoteDeviceSession : IDeviceSession
 			Column = result.Column,
 			Revision = result.Revision,
 			ContentType = result.ContentType,
-			Content = content
+			Content = content,
+			Slider = DeviceSurfaceMapper.ToSlider(result.Slider)
 		};
 	}
 
@@ -393,7 +394,8 @@ internal sealed class RemoteDeviceSession : IDeviceSession
 					Column = image.Column,
 					Revision = image.Revision,
 					ContentType = image.ContentType,
-					Content = content
+					Content = content,
+					Slider = DeviceSurfaceMapper.ToSlider(image.Slider)
 				}));
 		}
 	}

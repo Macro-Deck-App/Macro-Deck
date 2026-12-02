@@ -22,6 +22,8 @@ internal sealed partial class FakeKeyImageRenderer : IDeviceKeyImageRenderer
 
 	public HashSet<string> FramedTypes { get; } = new(StringComparer.Ordinal);
 
+	public DeviceKeyImageSliderBox SliderBox { get; set; } = new(0, 36, 72, 36, 0, 24, 72, 24);
+
 	public IReadOnlyList<DeviceKeyImageRenderRequest> Requests
 	{
 		get
@@ -110,7 +112,11 @@ internal sealed partial class FakeKeyImageRenderer : IDeviceKeyImageRenderer
 			for (var column = 0; column < request.Columns; column++)
 			{
 				var text = Describe(request, row, column) + shown + (ticking ? $"|{second}" : string.Empty);
-				keys.Add(new DeviceKeyImagePicture(row, column, Encoding.UTF8.GetBytes(text), ContentType));
+				keys.Add(new DeviceKeyImagePicture(row,
+					column,
+					Encoding.UTF8.GetBytes(text),
+					ContentType,
+					request.SliderNodeId is null ? null : SliderBox));
 			}
 		}
 

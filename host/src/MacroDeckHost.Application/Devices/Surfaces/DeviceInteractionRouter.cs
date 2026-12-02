@@ -26,6 +26,10 @@ public sealed class DeviceInteractionRouter
 	// running flows under a control that may be shown as disabled.
 	private static readonly TimeSpan _treeDeadline = TimeSpan.FromSeconds(1);
 
+	// Matches the on-screen slider, which sends at most one adjust per 100 ms.
+	private static readonly TimeSpan _dragAdjustInterval = TimeSpan.FromMilliseconds(100);
+	private static readonly TimeSpan _dragIdleCommit = TimeSpan.FromMilliseconds(300);
+
 	private static readonly string[] _shortPressPhases =
 		[WidgetTriggerTypes.TouchStart, WidgetTriggerTypes.TouchEnd, WidgetTriggerTypes.ShortPress];
 
@@ -37,6 +41,8 @@ public sealed class DeviceInteractionRouter
 	private readonly TimeProvider _timeProvider;
 	private readonly ILogger _logger;
 	private readonly IProfileRegistry _profiles;
+	private readonly Lock _dragGate = new();
+	private readonly Dictionary<(DeviceSurfaceSession Session, string WidgetId), AnalogDrag> _drags = [];
 
 	public DeviceInteractionRouter(
 		IServiceScopeFactory scopeFactory,
@@ -94,9 +100,119 @@ public sealed class DeviceInteractionRouter
 			case DeviceInteractionKind.LongPress:
 				session.KeyImages?.Flash(widgetId);
 				return await ExecuteWholePressAsync(session, widgetId, WidgetTriggerTypes.LongPress, _longPressPhases);
+			case DeviceInteractionKind.Analog when interaction.Value is { } position
+				&& double.IsFinite(position)
+				&& DeviceAnalog.TakesAnalog(surface.Widgets
+					.First(widget => string.Equals(widget.Id, widgetId, StringComparison.Ordinal))
+					.Type):
+				SubmitAnalog(session, widgetId, position);
+				return DeviceInteractionOutcome.Accepted;
 			default:
 				return DeviceInteractionOutcome.NotSupported;
 		}
+	}
+
+	private void SubmitAnalog(DeviceSurfaceSession session, string widgetId, double position)
+	{
+		var key = (session, widgetId);
+		AnalogDrag drag;
+		lock (_dragGate)
+		{
+			if (_drags.TryGetValue(key, out var running))
+			{
+				running.Report(position, _timeProvider.GetUtcNow());
+				return;
+			}
+
+			drag = new AnalogDrag();
+			drag.Report(position, _timeProvider.GetUtcNow());
+			_drags[key] = drag;
+		}
+
+		_ = DragAsync(session, widgetId, key, drag);
+	}
+
+	private async Task DragAsync(
+		DeviceSurfaceSession session,
+		string widgetId,
+		(DeviceSurfaceSession Session, string WidgetId) key,
+		AnalogDrag drag)
+	{
+		DevicePressClaim? claim = null;
+		try
+		{
+			claim = await ClaimAsync(session, widgetId);
+			double? last = null;
+			while (CanMove(session, widgetId))
+			{
+				double? position;
+				DateTimeOffset lastReportAt;
+				Task woken;
+				lock (_dragGate)
+				{
+					(position, lastReportAt, woken) = drag.Take();
+				}
+
+				if (position is { } next)
+				{
+					last = next;
+					claim.DispatchAnalog(next, false);
+					await Task.Delay(_dragAdjustInterval, _timeProvider);
+					continue;
+				}
+
+				var idle = _dragIdleCommit - (_timeProvider.GetUtcNow() - lastReportAt);
+				if (idle > TimeSpan.Zero)
+				{
+					await Task.WhenAny(woken, Task.Delay(idle, _timeProvider));
+					continue;
+				}
+
+				lock (_dragGate)
+				{
+					if (drag.HasPending)
+					{
+						continue;
+					}
+
+					_drags.Remove(key);
+				}
+
+				if (last is { } level)
+				{
+					claim.DispatchAnalog(level, true);
+				}
+
+				return;
+			}
+		}
+		catch (Exception exception) when (exception is not OutOfMemoryException)
+		{
+			_logger.Warning(exception,
+				"Failed to move widget {WidgetId} to the position device {DeviceId} reported",
+				widgetId,
+				session.DeviceId);
+		}
+		finally
+		{
+			lock (_dragGate)
+			{
+				if (_drags.TryGetValue(key, out var current) && current == drag)
+				{
+					_drags.Remove(key);
+				}
+			}
+
+			if (claim is not null)
+			{
+				await claim.DisposeAsync();
+			}
+		}
+	}
+
+	private bool CanMove(DeviceSurfaceSession session, string widgetId)
+	{
+		return !_lockState.IsLocked && !session.Closed && session.OwningFolderIdOf(widgetId) is not null;
 	}
 
 	public async Task<DevicePressClaim> ClaimAsync(DeviceSurfaceSession session, string widgetId)
@@ -301,5 +417,29 @@ public sealed class DeviceInteractionRouter
 	internal static double SpanInCells(int span, int spacing)
 	{
 		return span + Math.Max(0, span - 1) * spacing / UiLength.Cell;
+	}
+
+	private sealed class AnalogDrag
+	{
+		private double? _next;
+		private DateTimeOffset _lastReportAt;
+		private TaskCompletionSource _woken = new(TaskCreationOptions.RunContinuationsAsynchronously);
+
+		public bool HasPending => _next is not null;
+
+		public void Report(double position, DateTimeOffset at)
+		{
+			_next = position;
+			_lastReportAt = at;
+			_woken.TrySetResult();
+		}
+
+		public (double? Position, DateTimeOffset LastReportAt, Task Woken) Take()
+		{
+			var position = _next;
+			_next = null;
+			_woken = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+			return (position, _lastReportAt, _woken.Task);
+		}
 	}
 }

@@ -48,6 +48,8 @@ public sealed record TileRenderInput
 
 	public bool OwnsRootBorder { get; init; }
 
+	public string? SliderNodeId { get; init; }
+
 	// A deck key paints the tile face itself, so the tree is drawn onto a transparent tile.
 	internal bool TransparentTile { get; init; }
 }

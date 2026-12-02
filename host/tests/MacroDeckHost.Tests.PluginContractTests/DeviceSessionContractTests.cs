@@ -218,6 +218,50 @@ internal sealed class DeviceSessionContractTests : CapabilityContractFixture
 	}
 
 	[Test]
+	public async Task A_provider_on_the_first_session_version_reads_an_advertised_analog_and_reports_a_position()
+	{
+		var surfaceProvider = await ConnectSessionCapablePluginAsync();
+		await surfaceProvider.OpenAsync(new DeviceSurfaceSessionDescriptor(_deviceId.ToString(), ProviderDeviceId),
+			CancellationToken.None);
+		var surface = SurfaceFor(_deviceId);
+		await surfaceProvider.PushAsync(_deviceId.ToString(),
+			surface with
+			{
+				Widgets =
+				[
+					surface.Widgets[0] with
+					{
+						SupportedInteractions =
+						[
+							DeviceInteractionKind.Press, DeviceInteractionKind.Release,
+							DeviceInteractionKind.ShortPress, DeviceInteractionKind.Analog
+						]
+					}
+				]
+			},
+			CancellationToken.None);
+
+		var result = await _provider.Session!.SendInteractionAsync(new DeviceInteraction
+		{
+			Kind = DeviceInteractionKind.Analog,
+			Target = new DeviceInteractionTarget { WidgetId = ContractDeck.WidgetId.ToString() },
+			Value = 0.375,
+			SurfaceRevision = _provider.Session.CurrentSurface.Revision
+		});
+
+		var interaction = _surfaces.Interactions.Single().Interaction;
+		Assert.Multiple(() =>
+		{
+			Assert.That(LastSurfaceFrame().GetRawText(), Does.Contain("\"Analog\""));
+			Assert.That(_provider.Surfaces[^1].Widgets.Single().SupportedInteractions,
+				Does.Contain(DeviceInteractionKind.Analog));
+			Assert.That(interaction.Kind, Is.EqualTo(DeviceInteractionKind.Analog));
+			Assert.That(interaction.Value, Is.EqualTo(0.375));
+			Assert.That(result.Status, Is.EqualTo(DeviceInteractionStatus.Accepted));
+		});
+	}
+
+	[Test]
 	public async Task Disposing_the_session_closes_it_on_the_host_and_raises_closed_once()
 	{
 		var surfaceProvider = await ConnectSessionCapablePluginAsync();

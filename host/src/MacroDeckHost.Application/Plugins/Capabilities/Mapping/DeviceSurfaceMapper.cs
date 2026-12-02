@@ -85,4 +85,22 @@ public static class DeviceSurfaceMapper
 			SupportedInteractions = [.. widget.SupportedInteractions.Select(kind => kind.ToString())]
 		};
 	}
+
+	public static DeviceKeyImageSliderDto? ToDto(DeviceKeyImageSlider? slider)
+	{
+		return slider is null
+			? null
+			: new DeviceKeyImageSliderDto
+			{
+				WidgetId = slider.WidgetId,
+				StartX = slider.StartX,
+				StartY = slider.StartY,
+				EndX = slider.EndX,
+				EndY = slider.EndY,
+				Left = slider.Left,
+				Top = slider.Top,
+				Width = slider.Width,
+				Height = slider.Height
+			};
+	}
 }

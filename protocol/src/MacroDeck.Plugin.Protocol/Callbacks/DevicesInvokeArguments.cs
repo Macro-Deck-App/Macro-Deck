@@ -200,4 +200,8 @@ public sealed record DevicesKeyImageResult
 
 	/// <summary>Correlates the picture with the <c>host.asset.*</c> transfer that follows this result.</summary>
 	public string? TransferId { get; init; }
+
+	/// <summary>The slider this picture shows, if any; absent from a host that predates it. See
+	/// <see cref="DeviceKeyImageSliderDto" />.</summary>
+	public DeviceKeyImageSliderDto? Slider { get; init; }
 }

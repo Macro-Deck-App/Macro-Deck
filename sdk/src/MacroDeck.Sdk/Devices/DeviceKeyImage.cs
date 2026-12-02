@@ -21,4 +21,11 @@ public sealed record DeviceKeyImage
 
 	/// <summary>The encoded picture, already mirrored and rotated as the format asks.</summary>
 	public required ReadOnlyMemory<byte> Content { get; init; }
+
+	/// <summary>
+	/// The slider this picture shows and how to turn a touch on it into a position, or null when the picture
+	/// shows nothing a touch can drag, and always from a host that predates it. A slider is drawn on every
+	/// picture it covers, pressed or not, with the same geometry.
+	/// </summary>
+	public DeviceKeyImageSlider? Slider { get; init; }
 }

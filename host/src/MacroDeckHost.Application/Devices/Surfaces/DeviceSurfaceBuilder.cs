@@ -236,7 +236,8 @@ public sealed class DeviceSurfaceBuilder
 				DeviceInteractionKind.Press,
 				DeviceInteractionKind.Release,
 				DeviceInteractionKind.ShortPress,
-				DeviceInteractionKind.LongPress
+				DeviceInteractionKind.LongPress,
+				DeviceInteractionKind.Analog
 			];
 		}
 
