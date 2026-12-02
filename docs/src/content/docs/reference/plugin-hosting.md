@@ -188,6 +188,49 @@ Out of process the value comes from the host's `http` `host.state` push, so it i
 `MacroDeck/` and the SDK version, until the first push arrives, and always on a Macro Deck that predates the
 push. In process it is the live setting. `IHostHttp` is also registered for dependency injection.
 
+### Pacing calls to Macro Deck
+
+Macro Deck refuses calls past a per-plugin budget with `RATE_LIMITED`, which the SDK surfaces as the
+member's own error, for example `UiResourceException` with `RateLimited`. `context.RateLimits` reports
+those budgets, so an integration that animates images or writes data in a loop can pace itself instead of
+being refused. Each property is a `HostRateLimit` with `Burst` and `PerSecond`, or `null` when this Macro
+Deck does not report that budget; a missing budget is unknown, not unlimited.
+
+| Property | Pays for |
+| --- | --- |
+| `HostCallbacks` | Every call into Macro Deck that no other budget covers, widget data writes included |
+| `UiResourceRegistrations` | `UiResources.RegisterAsync` and `RemoveAsync`, and music player artwork |
+| `MusicPlayerArtworkRegistrations` | Music player artwork, on top of `UiResourceRegistrations` |
+| `WidgetDataWrites` | Writing a stored widget's data, on top of `HostCallbacks` |
+| `WidgetTypeRegistrations` | Registering and withdrawing widget types |
+| `VideoStreamCalls` | Every video stream provider call: registering, reporting streams and session changes |
+| `MessagingCalls` | `IMessageChannel` publish, send and request |
+
+The budgets count calls to Macro Deck, not SDK operations. `RegisterAsync` costs one call, or two when Macro
+Deck does not hold the bytes yet, so new images can be registered at half of
+`UiResourceRegistrations.PerSecond`; replacing an image by removing it first costs one more. Updating a UI
+tree is not charged here. The [WebSocket reference](/reference/websocket/#rate-budgets) has the values
+and the full list of what each budget charges.
+
+```csharp
+// Registers a fresh frame for every tile, spread so the budget never runs dry.
+var budget = context.RateLimits.UiResourceRegistrations;
+var perFrame = budget is null
+	? TimeSpan.FromSeconds(1)
+	: TimeSpan.FromSeconds(2.0 / budget.PerSecond);
+foreach (var tile in tiles)
+{
+	await context.UiResources.RegisterAsync(tile.ResourceName, tile.RenderFrame(), "image/png", cancellationToken);
+	await Task.Delay(perFrame, cancellationToken);
+}
+```
+
+Out of process the value follows the current session, so read it when you pace rather than caching it: a
+reconnect to an updated Macro Deck can change it, and it is `HostRateLimits.Unknown` until the first session
+opens. An integration built into Macro Deck is not held to these budgets, but reports the ones a plugin gets,
+so its pacing stays right when it moves out of process. `FakeIntegrationContext.RateLimits` starts with the
+real values and can be set in a test.
+
 ## Reserved routes
 
 | Route | Answers |

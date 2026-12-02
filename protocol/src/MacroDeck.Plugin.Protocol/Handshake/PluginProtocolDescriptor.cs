@@ -1,3 +1,5 @@
+using MacroDeck.Sdk.Limits;
+
 namespace MacroDeck.Plugin.Protocol.Handshake;
 
 /// <summary>
@@ -130,6 +132,55 @@ public sealed record PluginProtocolLimitsDescriptor
 	public int? MaxWidgetTypeRegistrationBurst { get; init; }
 
 	public int? MaxWidgetTypesPerPlugin { get; init; }
+
+	/// <summary>The per-plugin rate budgets: the general callback throttle, UI resource and music player
+	/// artwork registration, widget data writes, video stream calls and messaging calls. Absent from a host
+	/// that does not advertise them; the budgets may still apply there.</summary>
+	public int? MaxHostCallbacksPerSecond { get; init; }
+
+	public int? MaxHostCallbackBurst { get; init; }
+
+	public int? MaxUiResourceRegistrationsPerSecond { get; init; }
+
+	public int? MaxUiResourceRegistrationBurst { get; init; }
+
+	public int? MaxMusicPlayerArtworkRegistrationsPerSecond { get; init; }
+
+	public int? MaxMusicPlayerArtworkRegistrationBurst { get; init; }
+
+	public int? MaxWidgetDataWritesPerSecond { get; init; }
+
+	public int? MaxWidgetDataWriteBurst { get; init; }
+
+	public int? MaxVideoStreamCallsPerSecond { get; init; }
+
+	public int? MaxVideoStreamCallBurst { get; init; }
+
+	public int? MaxMessagingCallsPerSecond { get; init; }
+
+	public int? MaxMessagingCallBurst { get; init; }
+
+	/// <summary>The rate budgets this descriptor advertises, in the shape <c>IIntegrationContext.RateLimits</c>
+	/// reports them. A budget missing either its burst or its rate is <c>null</c>.</summary>
+	public HostRateLimits ToHostRateLimits()
+	{
+		return new HostRateLimits
+		{
+			HostCallbacks = RateLimit(MaxHostCallbackBurst, MaxHostCallbacksPerSecond),
+			UiResourceRegistrations = RateLimit(MaxUiResourceRegistrationBurst, MaxUiResourceRegistrationsPerSecond),
+			MusicPlayerArtworkRegistrations = RateLimit(MaxMusicPlayerArtworkRegistrationBurst,
+				MaxMusicPlayerArtworkRegistrationsPerSecond),
+			WidgetDataWrites = RateLimit(MaxWidgetDataWriteBurst, MaxWidgetDataWritesPerSecond),
+			WidgetTypeRegistrations = RateLimit(MaxWidgetTypeRegistrationBurst, MaxWidgetTypeRegistrationsPerSecond),
+			VideoStreamCalls = RateLimit(MaxVideoStreamCallBurst, MaxVideoStreamCallsPerSecond),
+			MessagingCalls = RateLimit(MaxMessagingCallBurst, MaxMessagingCallsPerSecond)
+		};
+	}
+
+	private static HostRateLimit? RateLimit(int? burst, int? perSecond)
+	{
+		return burst is { } capacity && perSecond is { } rate ? new HostRateLimit(capacity, rate) : null;
+	}
 }
 
 /// <summary>Wire copy of <c>Limits.ProtocolTimeouts</c>.</summary>

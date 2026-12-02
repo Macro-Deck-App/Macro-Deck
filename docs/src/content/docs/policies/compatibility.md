@@ -528,6 +528,14 @@ What did **not** need a major:
   `maxWidgetTypeRegistrationsPerSecond`, `maxWidgetTypeRegistrationBurst` and `maxWidgetTypesPerPlugin`
   descriptor limits, all within major `3`. A plugin built before it gets more room and keeps working; an
   older host omits the limits and refuses past the callback throttle as before.
+- [Rate budgets](/reference/websocket/#rate-budgets) added the optional descriptor limits
+  `maxHostCallbacksPerSecond` / `maxHostCallbackBurst`, `maxUiResourceRegistrationsPerSecond` /
+  `maxUiResourceRegistrationBurst`, `maxMusicPlayerArtworkRegistrationsPerSecond` /
+  `maxMusicPlayerArtworkRegistrationBurst`, `maxWidgetDataWritesPerSecond` / `maxWidgetDataWriteBurst`,
+  `maxVideoStreamCallsPerSecond` / `maxVideoStreamCallBurst` and `maxMessagingCallsPerSecond` /
+  `maxMessagingCallBurst`, and `IIntegrationContext.RateLimits`, a default interface member answering
+  `HostRateLimits.Unknown`, all within major `3`. The budgets themselves did not change. An older plugin
+  ignores the limits; an older host omits them and the SDK reports each budget as unknown.
 - Localization moved the **UI model** major, not this one - see [the localization major](#the-localization-major).
 
 **Negotiation happens exactly once**, in `POST /api/plugins/sessions`:

@@ -55,6 +55,28 @@ public class OpenApiDriftTests
 	}
 
 	[Test]
+	public void The_limits_descriptor_schema_matches_the_limits_record()
+	{
+		var schema = SpecificationDocuments.Map(SpecificationDocuments.OpenApi,
+			"components",
+			"schemas",
+			"PluginProtocolLimitsDescriptor");
+		var properties
+			= typeof(PluginProtocolLimitsDescriptor).GetProperties(BindingFlags.Public | BindingFlags.Instance);
+		var required = properties
+			.Where(property => property.GetCustomAttributes()
+				.Any(attribute => attribute.GetType().Name == "RequiredMemberAttribute"))
+			.Select(property => CamelCase(property.Name));
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(SpecificationDocuments.Map(schema, "properties").Keys,
+				Is.EquivalentTo(properties.Select(property => CamelCase(property.Name))));
+			Assert.That(SpecificationDocuments.AsStrings(schema["required"]), Is.EquivalentTo(required));
+		});
+	}
+
+	[Test]
 	public void Every_timeout_appears_in_milliseconds()
 	{
 		var documented = SpecificationDocuments.AsMap(SpecificationDocuments.OpenApi["x-macrodeck-timeouts"]);

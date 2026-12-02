@@ -296,7 +296,7 @@ Macro Deck also bounds what it asks of one plugin at once. Opens, suspends, resu
 at most eight at a time per plugin, and up to 256 more wait, each for at most the capability invoke
 timeout; beyond that, the consumer is told the provider is busy. Closes have their own slots and are never
 dropped. `video-streams` calls from your plugin have their own rate limit, apart from other host calls, so
-a burst of updates cannot delay a button press. When Macro Deck rate limits a `RegisterProviderAsync`,
+a burst of updates cannot delay a button press; `context.RateLimits.VideoStreamCalls` reports it. When Macro Deck rate limits a `RegisterProviderAsync`,
 `NotifyStreamsChangedAsync`, `UpdateSessionAsync` or `CloseSessionAsync`, the SDK retries it a few times
 over about a second and a half, keeping the session's messages in order, and then throws a
 `VideoStreamException` with `Busy`. A session accepts no further updates once you call

@@ -262,14 +262,16 @@ injected `IMusicPlayerApi`. `Set(players)` replaces the players and raises `Inst
 your code still listens. See
 [Reading every provider's players](/features/music-players/#reading-every-providers-players).
 
-## Storage, time format and User-Agent
+## Storage, time format, User-Agent and call budgets
 
 `harness.Context.Storage` is a `FakeIntegrationStorage` with Macro Deck's key rules and read outcomes:
 `Set` seeds a document, `SetUnreadable` makes a key hold damaged copies, and `Get` reads what your
 integration wrote - see [Integration storage](/features/integration-storage/#testing).
 `harness.Context.Locale.TimeOfDayFormat` sets the time format `IIntegrationContext.Locale` answers, by default
 the invariant culture with a 24-hour clock, and `harness.Context.Http.UserAgent` the User-Agent
-`IIntegrationContext.Http` and an injected `IHostHttp` report.
+`IIntegrationContext.Http` and an injected `IHostHttp` report. `harness.Context.RateLimits` is what
+`IIntegrationContext.RateLimits` reports, by default the budgets a real Macro Deck advertises; set it to test
+how your integration paces itself, see [Pacing calls to Macro Deck](/reference/plugin-hosting/#pacing-calls-to-macro-deck).
 
 ## Testing calendars
 

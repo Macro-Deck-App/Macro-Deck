@@ -187,7 +187,10 @@ In tests, `FakeUiResourceRegistry.AddIcon(iconId, bytes, mediaType)` makes an ic
 `maxUiResourceBytes` bounds both a `UiResource`'s **declared** `byteLength` and the bytes the host's
 resource store accepts for one resource, so a declaration can never promise more than the host will
 serve. A `byteLength` of `null` is accepted. `maxUiResourceBytesPerPlugin` and `maxUiResourcesPerPlugin`
-bound what one plugin may have registered at once. They are `maxUi*` limits, listed with every other
+bound what one plugin may have registered at once. `maxUiResourceRegistrationsPerSecond` and
+`maxUiResourceRegistrationBurst` bound how fast one plugin may register and remove resources; a
+registration of bytes Macro Deck does not hold yet counts twice, see
+[Pacing calls to Macro Deck](/reference/plugin-hosting/#pacing-calls-to-macro-deck). They are `maxUi*` limits, listed with every other
 protocol limit in [Plugin WebSocket protocol](/reference/websocket/#limits-and-timeouts); read them from the
 protocol descriptor or the session response rather than hard-coding them - see
 [Serving a view](/ui/views/sessions/#limits) for the rest of the `maxUi*` family.

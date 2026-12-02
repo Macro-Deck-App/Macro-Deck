@@ -7,7 +7,9 @@ public sealed class UiResourceCallbackThrottle
 	private readonly HostCallbackThrottle _bucket;
 
 	public UiResourceCallbackThrottle(TimeProvider timeProvider)
-		: this(timeProvider, 2 * ProtocolLimits.MaxUiResourcesPerPlugin, 64)
+		: this(timeProvider,
+			ProtocolLimits.MaxUiResourceRegistrationBurst,
+			ProtocolLimits.MaxUiResourceRegistrationsPerSecond)
 	{
 	}
 

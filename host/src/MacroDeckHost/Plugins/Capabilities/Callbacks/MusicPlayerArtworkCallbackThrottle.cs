@@ -1,3 +1,5 @@
+using MacroDeck.Plugin.Protocol.Limits;
+
 namespace MacroDeckHost.Plugins.Capabilities.Callbacks;
 
 public sealed class MusicPlayerArtworkCallbackThrottle
@@ -5,7 +7,9 @@ public sealed class MusicPlayerArtworkCallbackThrottle
 	private readonly HostCallbackThrottle _bucket;
 
 	public MusicPlayerArtworkCallbackThrottle(TimeProvider timeProvider)
-		: this(timeProvider, 16, 4)
+		: this(timeProvider,
+			ProtocolLimits.MaxMusicPlayerArtworkRegistrationBurst,
+			ProtocolLimits.MaxMusicPlayerArtworkRegistrationsPerSecond)
 	{
 	}
 

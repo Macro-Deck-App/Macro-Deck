@@ -325,9 +325,9 @@ APIs: `variables`, `user-variables`, `config`, `deck`, `scripts`, `widgets`, `no
 | --- | --- |
 | `action-interactions` | `show-modal` answers with a modal id as soon as the modal opens; the user's answer arrives later as a `ui`/`modal.result` `capability.invoke` naming that modal. Exactly one result per modal. `request-item-picker` and `request-device-picker` are honoured only while the `actions/execute` named by `executeCorrelationId` is still pending, so a plugin answers that execute only after the host acknowledged the request; the .NET SDK waits for it even when the action returns without awaiting the picker. |
 | `notifications` | `show` answers with the notification id as soon as it is open; how it ended arrives later as a `ui`/`notification.result` `capability.invoke` (`notificationId`, `closeReason`, `actionId`, `clientId`, `values`), exactly once per notification. `update` and `close` name the id and only reach the plugin's own notifications. A result the plugin could not take while detached is sent after it reattaches. `notify` and `dismiss` are unchanged - see [Notifications](/features/notifications/). |
-| `widgets` | The `apply` payload differs by protocol major - see below. `get-data` (`widgetId`) answers `widgetId`, `widgetTypeId`, the stored `data` and, from a host that has it, `placement` (`profileId`, `folderId`, `column`, `row`, `columnSpan`, `rowSpan`, `folderColumns`, `folderRows`, `isPinned`) of a widget whose type the plugin registered, and no result for any other widget. `set-data` (`widgetId`, `data`) replaces that stored data as a whole and answers no data; it is refused with `WIDGET_NOT_FOUND`, `WIDGET_NOT_OWNED`, `WIDGET_DATA_INVALID`, `PAYLOAD_TOO_LARGE` (over `maxWidgetDataBytes`, 64 KiB) or `RATE_LIMITED` (over `maxWidgetDataWritesPerSecond`, 2, with a burst of `maxWidgetDataWriteBurst`, 5, per plugin), and stores nothing then. See [Writing a stored widget](/ui/views/widget-types/#writing-a-stored-widget). `list-owned` (no arguments) answers `widgets`, a `widgetId` and `widgetTypeId` for each stored widget whose type the plugin registered and nothing else (no widget in a virtual profile), and `truncated` when the list stopped at `maxOwnedWidgetListBytes` (192 KiB); a host that predates it answers `CAPABILITY_UNSUPPORTED`. See [Knowing which widgets are yours](/ui/views/widget-types/#knowing-which-widgets-are-yours). The `widgets` `host.state` push follows widget changes and, on a host that has `placement`, folder and profile changes too. It always fits `maxMessageBytes`: a list that would not fit carries the receiving plugin's own widgets first and leaves out the rest, so `GetWidgets` and `Exists` can miss other widgets on a very large deck. An older host sends such a list whole, and the plugin drops it as too large. |
+| `widgets` | The `apply` payload differs by protocol major - see below. `get-data` (`widgetId`) answers `widgetId`, `widgetTypeId`, the stored `data` and, from a host that has it, `placement` (`profileId`, `folderId`, `column`, `row`, `columnSpan`, `rowSpan`, `folderColumns`, `folderRows`, `isPinned`) of a widget whose type the plugin registered, and no result for any other widget. `set-data` (`widgetId`, `data`) replaces that stored data as a whole and answers no data; it is refused with `WIDGET_NOT_FOUND`, `WIDGET_NOT_OWNED`, `WIDGET_DATA_INVALID`, `PAYLOAD_TOO_LARGE` (over `maxWidgetDataBytes`, 64 KiB) or `RATE_LIMITED` (over `maxWidgetDataWritesPerSecond`, 2, with a burst of `maxWidgetDataWriteBurst`, 5, per plugin, and over the callback throttle, which a write pays as well), and stores nothing then. See [Writing a stored widget](/ui/views/widget-types/#writing-a-stored-widget). `list-owned` (no arguments) answers `widgets`, a `widgetId` and `widgetTypeId` for each stored widget whose type the plugin registered and nothing else (no widget in a virtual profile), and `truncated` when the list stopped at `maxOwnedWidgetListBytes` (192 KiB); a host that predates it answers `CAPABILITY_UNSUPPORTED`. See [Knowing which widgets are yours](/ui/views/widget-types/#knowing-which-widgets-are-yours). The `widgets` `host.state` push follows widget changes and, on a host that has `placement`, folder and profile changes too. It always fits `maxMessageBytes`: a list that would not fit carries the receiving plugin's own widgets first and leaves out the rest, so `GetWidgets` and `Exists` can miss other widgets on a very large deck. An older host sends such a list whole, and the plugin drops it as too large. |
 | `widget-types` | `register` and `unregister` are not charged to the per-plugin callback throttle. They share a per-plugin budget of their own: `maxWidgetTypeRegistrationsPerSecond` (32) with a burst of `maxWidgetTypeRegistrationBurst` (256), so a plugin can register 200 types at once; beyond it is `RATE_LIMITED`. One plugin may have at most `maxWidgetTypesPerPlugin` (1024) types registered at a time: a `register` of a new id beyond that answers `WIDGET_TYPE_QUOTA_EXCEEDED`, not retryable, and registers nothing, while replacing a registered type and `unregister` are never refused this way. Each call registers or withdraws one type and is answered on its own. A host that predates the budget omits the three limits from the descriptor and charges these calls to the callback throttle. See [Widget types](/ui/views/widget-types/#how-many-types-and-how-fast). |
-| `ui` | Not charged to the per-plugin callback throttle, except `origin.report-failure`, `origin.show-modal`, `origin.open-url` and `origin.read-upload`, which are charged like any other callback. `snapshot`, `patch` and `fault` are bounded per session by `maxUiUpdatesPerSecond` / `maxUiUpdateBurst`; `report-parameter-values` is bounded by `maxUiTreeBytes` per call and relayed only for an action configuration session; `reload` ends its session, and one for a session that already ended is ignored; `register-resource`, `remove-resource` and `register-music-player-artwork` have their own per-plugin rate limit, and `register-music-player-artwork` a tighter one on top. |
+| `ui` | Not charged to the per-plugin callback throttle, except `origin.report-failure`, `origin.show-modal`, `origin.open-url` and `origin.read-upload`, which are charged like any other callback. `snapshot`, `patch` and `fault` are bounded per session by `maxUiUpdatesPerSecond` / `maxUiUpdateBurst`; `report-parameter-values` is bounded by `maxUiTreeBytes` per call and relayed only for an action configuration session; `reload` ends its session, and one for a session that already ended is ignored; `register-resource`, `remove-resource` and `register-music-player-artwork` share `maxUiResourceRegistrationsPerSecond` / `maxUiResourceRegistrationBurst` instead of the callback throttle, and `register-music-player-artwork` pays `maxMusicPlayerArtworkRegistrationsPerSecond` / `maxMusicPlayerArtworkRegistrationBurst` on top; see [Rate budgets](#rate-budgets). |
 | `variables` | `refresh` without arguments makes the host read every declared variable of the plugin on its next poll; with `definitionIds` (at most `maxVariableRefreshDefinitionIds`) only those, declared variables and polled catalog resources a user bound alike. Requests that arrive while one is pending are merged. A host that predates it answers `CAPABILITY_UNSUPPORTED`, which the SDK treats as a no-op, and a host that predates `definitionIds` ignores them and reads every declared variable; an older host ignores catalog resource ids, which keep their refresh interval. `bind` (`bindings`: `localResourceId`, `name`, `type`, optional `decimalPlaces` and `migratedFrom`, at most `maxVariableBindingsPerCall`) records bindings from the plugin's own catalog resources to variables, owned by the calling plugin, all or nothing, and answers `outcomes`, one `bound` or `already-bound` per binding in request order; an invalid name, resource id or type answers `INVALID_PAYLOAD`, and a store that cannot be read or written `INTERNAL_ERROR`. `history.open` (`name`, `capacity`) opens a window on one of the plugin's own global variables and answers its `windowId`; a name that is not the plugin's own answers `INVALID_PAYLOAD`, and too many open windows `CAPABILITY_UNAVAILABLE`. `history.read` (`windowId`) answers the `values`, oldest first, and is not charged to the per-plugin callback throttle; `history.close` (`windowId`) closes it. A plugin's windows end with its connection. |
 | `variable-values` | Data-carrying push for the catalog half only; eager variables are always polled via `variables`/`get`. |
 | `event-bindings` | Push-only `host.state`, no `host.invoke` operations. `data` lists the triggers bound to this plugin's own events, each an `eventId` and `parameters` keyed by name (`value`, absent for a state operator, and `operator`). Sent on registration and whenever that list changes. A session that declares the host API feature `event-bindings.resolved-value` also gets `resolvedValue`, what a `{"$var":...}` in `value` currently resolves to (absent otherwise), and a push whenever only such a resolved value changed; every other session gets neither. The .NET SDK declares the feature. |
@@ -553,8 +553,8 @@ The SDK side is [Messaging between plugins](/features/messaging/).
   `CAPABILITY_UNAVAILABLE` with reason `messaging_not_declared` for every operation. A `subscriptions`
   call from a session that has since been replaced is `SESSION_NOT_FOUND`: send it again from the new
   session.
-- **Limits.** `publish`, `send` and `request` share a per-plugin budget of 100 calls, refilled at 50 a
-  second, separate from the callback throttle; `subscriptions` is not rate-limited. At most 16 `send`
+- **Limits.** `publish`, `send` and `request` share a per-plugin budget of `maxMessagingCallBurst` (100)
+  calls, refilled at `maxMessagingCallsPerSecond` (50) a second, separate from the callback throttle; `subscriptions` is not rate-limited. At most 16 `send`
   and `request` calls per plugin wait at once, and a handler receives at most 8 at once; beyond either is
   a retryable `RATE_LIMITED`, never queued. `host.cancel` ends a waiting `send` or `request`.
 - **Lifetime.** A plugin's `subscriptions` survive a resume and are removed when its session is replaced
@@ -616,8 +616,8 @@ The SDK side is [Video streams](/features/video-streams/).
   `VideoStreamSessionReason`. A reader maps a name it does not know to `Reconnecting` and `None`.
 - **Limits.** Values past a
   [`VideoStreamLimits`](https://github.com/Macro-Deck-App/Macro-Deck/blob/main/protocol/src/MacroDeck.Plugin.Protocol/Limits/VideoStreamLimits.cs)
-  bound are `INVALID_PAYLOAD`. The api has its own per-plugin budget of 64 calls, refilled at 32 a second,
-  separate from the callback throttle; beyond it is `RATE_LIMITED`.
+  bound are `INVALID_PAYLOAD`. The api has its own per-plugin budget of `maxVideoStreamCallBurst` (64)
+  calls, refilled at `maxVideoStreamCallsPerSecond` (32) a second, separate from the callback throttle; beyond it is `RATE_LIMITED`.
 
 A host without this api answers every `video-streams` invoke with `CAPABILITY_UNSUPPORTED`, and does not
 list `video-stream-provider` in the descriptor's `capabilityKinds`.
@@ -1089,6 +1089,12 @@ Advertised at runtime in the protocol descriptor and again in the session respon
 | `maxUiWidgetSessionsPerProvider` | 128 |
 | `maxWidgetTypeRegistrationsPerSecond` / `maxWidgetTypeRegistrationBurst` | 32 / 256 |
 | `maxWidgetTypesPerPlugin` | 1024 |
+| `maxHostCallbacksPerSecond` / `maxHostCallbackBurst` | 10 / 20 |
+| `maxUiResourceRegistrationsPerSecond` / `maxUiResourceRegistrationBurst` | 64 / 2048 |
+| `maxMusicPlayerArtworkRegistrationsPerSecond` / `maxMusicPlayerArtworkRegistrationBurst` | 4 / 16 |
+| `maxWidgetDataWritesPerSecond` / `maxWidgetDataWriteBurst` | 2 / 5 |
+| `maxVideoStreamCallsPerSecond` / `maxVideoStreamCallBurst` | 32 / 64 |
+| `maxMessagingCallsPerSecond` / `maxMessagingCallBurst` | 50 / 100 |
 
 `maxConcurrentInvocations` is how many `capability.invoke` calls the host keeps outstanding to one plugin at
 a time. A call the host stopped waiting on, because its caller cancelled it or it timed out, no longer
@@ -1113,6 +1119,31 @@ provider; see [how the UI session limits are measured](/ui/views/sessions/#limit
 | Keep-alive timeout | 60s |
 | Session resume window | 60s |
 | Graceful close | 5s |
+
+### Rate budgets
+
+Every `PerSecond` / `Burst` pair in the limits table except `maxUiUpdatesPerSecond` / `maxUiUpdateBurst`,
+which is per session, is a per-plugin token bucket: it holds up to `Burst` calls and
+regains `PerSecond` a second, and a call it cannot pay for is a retryable `RATE_LIMITED` that does nothing.
+`maxHostCallback*` is the general callback throttle, which every `host.invoke` pays unless its row under
+[Host callbacks](#host-callbacks) names a budget of its own. A budget counts `host.invoke` calls, not SDK operations,
+and some calls pay two:
+
+- `ui`/`register-resource` and `ui`/`remove-resource` pay `maxUiResourceRegistration*`. The .NET SDK's
+  `RegisterAsync` makes one call, or two when the host does not hold the bytes yet (register, upload,
+  register again), so a plugin that only registers new images can register half of
+  `maxUiResourceRegistrationsPerSecond` a second.
+- `ui`/`register-music-player-artwork` pays both `maxUiResourceRegistration*` and
+  `maxMusicPlayerArtworkRegistration*`.
+- `widgets`/`set-data` pays both `maxWidgetDataWrite*` and `maxHostCallback*`.
+- `ui` tree traffic (`snapshot`, `patch`, `fault`) pays neither and is bounded per session by
+  `maxUiUpdatesPerSecond` / `maxUiUpdateBurst`; `ui`/`origin.*` pays `maxHostCallback*`.
+- `messaging`/`subscriptions` is not charged.
+
+Two budgets are not advertised because they grow with what the plugin has open: `devices`/`key-image` and
+`variables`/`history.read`, see their rows. The rate limits are optional in the descriptor. A host that
+omits one may still enforce it, so treat a missing pair as unknown, not unlimited. The .NET SDK reports them
+on `IIntegrationContext.RateLimits`, see [Pacing calls to Macro Deck](/reference/plugin-hosting/#pacing-calls-to-macro-deck).
 
 ## See also
 
