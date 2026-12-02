@@ -90,7 +90,7 @@ x-macrodeck-host-operations:
   config: [entries, get-string, get-secret, set-string, set-secret]
   deck: [change-folder, change-profile, parent, back]
   scripts: [run]
-  widgets: [apply, invalidate-icon, get-data, set-data]
+  widgets: [apply, invalidate-icon, get-data, set-data, list-owned]
   notifications: [notify, dismiss, show, update, close]
   action-interactions: [request-item-picker, request-device-picker, show-modal]
   ui: [snapshot, patch, fault, reload, register-resource, remove-resource, register-music-player-artwork, origin.report-failure, origin.show-modal, origin.open-url,

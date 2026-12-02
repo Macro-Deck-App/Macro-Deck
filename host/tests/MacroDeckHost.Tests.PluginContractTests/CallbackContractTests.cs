@@ -326,6 +326,24 @@ internal sealed class CallbackContractTests
 	}
 
 	[Test]
+	public async Task A_plugin_lists_only_its_own_widgets_over_the_wire()
+	{
+		var own = Guid.NewGuid().ToString();
+		_widgetData.Store(PluginId, own, PluginId + "::board", "{}");
+		_widgetData.Store("com.example.other", Guid.NewGuid().ToString(), "com.example.other::board", "{}");
+
+		var owned = await _context.Widgets.GetOwnedWidgetsAsync();
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(_widgetData.Owners, Is.All.EqualTo(PluginId), "the owner is the connection, never the payload");
+			Assert.That(owned?.Widgets.Select(widget => (widget.WidgetId, widget.WidgetTypeId)),
+				Is.EqualTo(new[] { (own, PluginId + "::board") }));
+			Assert.That(owned?.IsTruncated, Is.False);
+		});
+	}
+
+	[Test]
 	public async Task A_plugin_reads_where_its_own_widget_is_placed_over_the_wire()
 	{
 		var widgetId = Guid.NewGuid().ToString();
@@ -1201,6 +1219,23 @@ internal sealed class RecordingWidgetDataReader : IWidgetDataReader, IWidgetData
 		}
 
 		return _stored.GetValueOrDefault((ownerId, widgetId));
+	}
+
+	public IReadOnlyList<OwnedWidget> ListOwned(string ownerId)
+	{
+		lock (Owners)
+		{
+			Owners.Add(ownerId);
+		}
+
+		return
+		[
+			.. _stored.Where(entry => entry.Key.Owner == ownerId)
+				.Select(entry => new OwnedWidget
+				{
+					WidgetId = entry.Key.WidgetId, WidgetTypeId = entry.Value.WidgetTypeId
+				})
+		];
 	}
 }
 

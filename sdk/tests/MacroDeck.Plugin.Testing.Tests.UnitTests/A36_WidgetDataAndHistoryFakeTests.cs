@@ -9,6 +9,10 @@ namespace MacroDeck.Plugin.Testing.Tests.UnitTests;
 [TestFixture]
 public class A36WidgetDataAndHistoryFakeTests
 {
+	private static readonly string[] _bothWidgets = ["widget-1", "widget-2"];
+
+	private static readonly string[] _secondWidget = ["widget-2"];
+
 	[Test]
 	public async Task Only_a_seeded_widget_has_data()
 	{
@@ -56,6 +60,27 @@ public class A36WidgetDataAndHistoryFakeTests
 		{
 			Assert.That(changes, Is.EqualTo(1));
 			Assert.That(read?.Placement, Is.EqualTo(placement));
+		});
+	}
+
+	[Test]
+	public async Task The_owned_list_holds_the_seeded_widgets_and_loses_a_removed_one()
+	{
+		var api = new FakeWidgetApi();
+		using var document = JsonDocument.Parse("{}");
+		api.SeedData(new WidgetDataSnapshot("widget-1", "com.example::board", document.RootElement.Clone()));
+		api.SeedData(new WidgetDataSnapshot("widget-2", "com.example::board", document.RootElement.Clone()));
+
+		var before = await api.GetOwnedWidgetsAsync();
+		api.RemoveData("widget-1");
+		var after = await api.GetOwnedWidgetsAsync();
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(before?.Widgets.Select(widget => widget.WidgetId),
+				Is.EquivalentTo(_bothWidgets));
+			Assert.That(after?.Widgets.Select(widget => widget.WidgetId), Is.EqualTo(_secondWidget));
+			Assert.That(after?.IsTruncated, Is.False);
 		});
 	}
 

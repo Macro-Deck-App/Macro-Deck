@@ -252,6 +252,11 @@ public static class ProtocolLimits
 	/// ask for.</summary>
 	public const int MaxEmailMessages = 50;
 
+	/// <summary>Bounds the serialized widget list of one <c>widgets</c>/<c>list-owned</c> reply, below
+	/// <see cref="MaxMessageBytes" /> so the reply plus its envelope fits one frame. A list that would exceed
+	/// it leaves the remaining widgets out and says so in <c>Truncated</c>.</summary>
+	public const int MaxOwnedWidgetListBytes = 192 * 1024;
+
 	/// <summary>Bounds the data one <c>widgets</c>/<c>set-data</c> may store, in UTF-8 bytes of its JSON.
 	/// Larger data is refused with <c>PAYLOAD_TOO_LARGE</c>.</summary>
 	public const int MaxWidgetDataBytes = 64 * 1024;

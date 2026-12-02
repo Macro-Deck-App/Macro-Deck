@@ -1246,6 +1246,24 @@ internal static class HostInvokeDispatcher
 					result.Message ?? "The widget data was not stored.");
 		}
 
+		if (payload.Operation == HostOperations.Widgets.ListOwned)
+		{
+			var owned = await context.Widgets.GetOwnedWidgetsAsync(cancellationToken).ConfigureAwait(false);
+			return owned is null
+				? HostInvokeOutcome.Failed(ProtocolErrorCodes.CapabilityUnsupported, "The widget list is not known.")
+				: HostInvokeOutcome.Ok(new WidgetsListOwnedResult
+				{
+					Widgets =
+					[
+						.. owned.Widgets.Select(widget => new OwnedWidgetDto
+						{
+							WidgetId = widget.WidgetId, WidgetTypeId = widget.WidgetTypeId
+						})
+					],
+					Truncated = owned.IsTruncated
+				});
+		}
+
 		var request = negotiatedVersion >= 2
 			? FromWire(Require<WidgetsApplyArgumentsV2>(payload))
 			: FromWire(Require<WidgetsApplyArgumentsV1>(payload));

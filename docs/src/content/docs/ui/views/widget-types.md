@@ -216,6 +216,87 @@ In a plugin, `WidgetsChanged` handlers run off the connection's receive loop. A 
 subscribed in `InitializeAsync` through the context is dropped when the integration is initialized again,
 so subscribe there every time.
 
+## Knowing which widgets are yours
+
+A provider that keeps something per widget outside the widget's data, such as a cache, a connection or a
+slot it assigned, has to let go of it when the widget is deleted. A widget session closing does not mean
+that: sessions close whenever no client shows the widget. Compare which of your widgets exist instead:
+
+```csharp
+private readonly Lock _gate = new();
+private HashSet<string>? _listed;
+private int _latest;
+
+public Task InitializeAsync(IIntegrationContext context)
+{
+    context.Widgets.WidgetsChanged += async (_, _) => await ReconcileAsync(context.Widgets);
+    _ = ReconcileAsync(context.Widgets);
+    return Task.CompletedTask;
+}
+
+private async Task ReconcileAsync(IWidgetApi widgets)
+{
+    var read = Interlocked.Increment(ref _latest);
+    try
+    {
+        var owned = await widgets.GetOwnedWidgetsAsync();
+        if (owned is null || owned.IsTruncated)
+        {
+            return;
+        }
+
+        var listed = owned.Widgets.Select(widget => widget.WidgetId).ToHashSet();
+        List<string> deleted;
+        lock (_gate)
+        {
+            if (read != _latest)
+            {
+                return;
+            }
+
+            deleted = _listed is null ? [] : [.. _listed.Except(listed)];
+            _listed = listed;
+        }
+
+        foreach (var widgetId in deleted)
+        {
+            await ReleaseAsync(widgetId);
+        }
+    }
+    catch (Exception exception)
+    {
+        logger.Warning(exception, "Could not read which widgets are ours");
+    }
+}
+```
+
+`GetOwnedWidgetsAsync` answers every stored widget of the types you registered, with its id and qualified
+`WidgetTypeId`, and never a widget of another provider or a built-in one. Compare it with the list you read
+before:
+
+- an id that is new was created, an id that is gone was deleted, or changed to a type that is not yours;
+- an id whose `WidgetTypeId` changed went from one of your types to another;
+- moving a widget to another folder deletes it and creates a copy under a new id;
+- a widget in a [virtual profile](/features/virtual-profiles/) has no stored widget and is never listed.
+  Compare the list with the list, as the sample does, not with every id you hold state for: an id that
+  was never listed is not a deleted one. Tie the state of a virtual widget to its sessions.
+
+None of this needs a widget session. Read the list again after each `WidgetsChanged` and when your
+integration is initialized. While your plugin is not running nothing reaches it, so a provider that keeps
+state across restarts stores the last list next to it and compares the first list it reads with that. The
+sample applies only its newest read, because an `async` handler gives up running one at a time at its first
+`await`.
+
+- `null` means the list is not known: the default implementation and a Macro Deck that predates it answer
+  `null`. Never read it as "no widgets".
+- `IsTruncated` means the list stopped at its size bound, `maxOwnedWidgetListBytes` (192 KiB, about two
+  thousand widgets), and leaves widgets out. A widget missing from a truncated list may still exist.
+- A plugin's call is a round trip charged to its callback throttle. A failed or `RATE_LIMITED` read says
+  nothing about your widgets: try again later, or wait for the next event or initialization.
+- `GetWidgets` lists every widget of every provider for pickers, and on a deck too large for one message a
+  plugin's list, and `Exists` with it, leaves other widgets out, your own ones first in line to be kept. Use
+  `GetOwnedWidgetsAsync` to decide what was deleted, never `GetWidgets`.
+
 ## Writing a stored widget
 
 ```csharp
@@ -482,8 +563,8 @@ Registering and withdrawing a type travels the other way as the `widget-types` h
 The widgets themselves are drawn, previewed and configured over the `ui` capability, like every other
 Macro Deck UI surface. `GetWidgetDataAsync` and `SetWidgetDataAsync` cross as the `widgets` host API's
 `get-data` and `set-data` operations, and the `get-data` answer carries the optional `placement`; the host
-takes the owner from the connection, never from the request. `WidgetsChanged` is raised for each `widgets`
-`host.state` push.
+takes the owner from the connection, never from the request. `GetOwnedWidgetsAsync` crosses as `list-owned`,
+with the same owner rule. `WidgetsChanged` is raised for each `widgets` `host.state` push.
 
 ## See also
 

@@ -10,6 +10,8 @@ namespace MacroDeckHost.Application.Widgets;
 public interface IWidgetDataReader
 {
 	WidgetDataSnapshot? Read(string ownerId, string widgetId);
+
+	IReadOnlyList<OwnedWidget> ListOwned(string ownerId);
 }
 
 // The owner is the authenticated caller, never anything a request names, so a provider only ever reads
@@ -36,9 +38,7 @@ public sealed class WidgetDataReader : IWidgetDataReader
 			.SelectMany(candidate => candidate.Widgets.Select(entry => (Folder: candidate, Widget: entry)))
 			.FirstOrDefault(entry => entry.Widget.Id == id);
 
-		if (widget is null
-			|| !QualifiedId.TryParse(widget.Type, out var type)
-			|| !string.Equals(type.OwnerId, ownerId, StringComparison.Ordinal))
+		if (widget is null || !IsOwnedBy(widget, ownerId))
 		{
 			return null;
 		}
@@ -47,6 +47,28 @@ public sealed class WidgetDataReader : IWidgetDataReader
 		{
 			Placement = PlacementOf(folder, widget)
 		};
+	}
+
+	public IReadOnlyList<OwnedWidget> ListOwned(string ownerId)
+	{
+		if (string.IsNullOrEmpty(ownerId))
+		{
+			return [];
+		}
+
+		return
+		[
+			.. _folders.GetAllFolders()
+				.SelectMany(folder => folder.Widgets)
+				.Where(widget => IsOwnedBy(widget, ownerId))
+				.Select(widget => new OwnedWidget { WidgetId = widget.Id.ToString(), WidgetTypeId = widget.Type })
+		];
+	}
+
+	private static bool IsOwnedBy(WidgetEntity widget, string ownerId)
+	{
+		return QualifiedId.TryParse(widget.Type, out var type)
+			&& string.Equals(type.OwnerId, ownerId, StringComparison.Ordinal);
 	}
 
 	private WidgetGridPlacement PlacementOf(FolderEntity folder, WidgetEntity widget)

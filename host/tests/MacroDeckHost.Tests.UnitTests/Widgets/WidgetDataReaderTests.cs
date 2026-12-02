@@ -137,6 +137,51 @@ internal sealed class WidgetDataReaderTests
 		});
 	}
 
+	[Test]
+	public void The_owned_list_holds_only_the_callers_widgets_and_follows_a_delete_and_a_type_change()
+	{
+		var folder = AddFolder(null, null, null);
+		var kept = AddTo(folder, new WidgetEntity());
+		var deleted = AddTo(folder, new WidgetEntity());
+		var retyped = AddTo(folder, new WidgetEntity());
+		Add("app.macro-deck.youtube::chat", "{}");
+		Add("ActionButton", "{}");
+		Add(Owner + "-other::chat", "{}");
+
+		var before = _reader.ListOwned(Owner);
+		folder.Widgets.Remove(deleted);
+		retyped.Type = "ActionButton";
+		var after = _reader.ListOwned(Owner);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(before.Select(widget => widget.WidgetId),
+				Is.EquivalentTo(new[] { kept.Id.ToString(), deleted.Id.ToString(), retyped.Id.ToString() }));
+			Assert.That(before.Select(widget => widget.WidgetTypeId), Is.All.EqualTo(Owner + "::board"));
+			Assert.That(after.Select(widget => widget.WidgetId), Is.EqualTo(new[] { kept.Id.ToString() }));
+		});
+	}
+
+	[Test]
+	public async Task An_integration_lists_its_own_widgets_and_a_host_without_a_reader_answers_not_known()
+	{
+		var folder = AddFolder(null, null, null);
+		var own = AddTo(folder, new WidgetEntity());
+		Add("app.macro-deck.youtube::stats", "{}");
+		var api = new IntegrationWidgetApi(Owner, new WidgetApi(null!), new NoIconInvalidator(), _reader);
+		var withoutReader = new IntegrationWidgetApi(Owner, new WidgetApi(null!), new NoIconInvalidator());
+
+		var owned = await api.GetOwnedWidgetsAsync();
+		var unknown = await withoutReader.GetOwnedWidgetsAsync();
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(owned?.Widgets.Select(widget => widget.WidgetId), Is.EqualTo(new[] { own.Id.ToString() }));
+			Assert.That(owned?.IsTruncated, Is.False);
+			Assert.That(unknown, Is.Null);
+		});
+	}
+
 	private FolderEntity AddFolder(Guid? parentId, int? columns, int? rows)
 	{
 		var folder = new FolderEntity

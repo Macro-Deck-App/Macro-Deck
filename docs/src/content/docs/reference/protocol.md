@@ -312,6 +312,16 @@ burst of `maxWidgetDataWriteBurst`), and nothing is stored then. A host that pre
 `CAPABILITY_UNSUPPORTED`, which `MacroDeck.Plugin.Hosting` reports as `Unsupported`. See
 [Writing a stored widget](/ui/views/widget-types/#writing-a-stored-widget).
 
+`widgets` later gained `list-owned` (no arguments), additively in major `3`, behind
+`IWidgetApi.GetOwnedWidgetsAsync`. It answers `widgets`, one `widgetId` and `widgetTypeId` for each stored
+widget whose type the plugin registered (a widget in a virtual profile is not listed), and `truncated`, set when the list stopped at `maxOwnedWidgetListBytes`
+(192 KiB) and leaves widgets out. Widgets of other plugins and built-in widgets are never listed. It is
+charged to the per-plugin callback throttle. A host that predates it answers `CAPABILITY_UNSUPPORTED`, which
+`MacroDeck.Plugin.Hosting` reports as `null`. The `widgets` `host.state` push, the full widget list behind
+`GetWidgets`, now always fits `maxMessageBytes`: a list that would not fit puts the receiving plugin's own
+widgets first and leaves out the rest, where an older host sent a message the plugin had to drop. See
+[Knowing which widgets are yours](/ui/views/widget-types/#knowing-which-widgets-are-yours).
+
 <a id="ui-uploads"></a>`ui` later gained `origin.read-upload`, additively in major `3`. A
 [code input](/ui/views/configuration/#code-input) whose text is a content resource uploads its edits to the
 host over HTTP and raises `content-uploaded` with an `uploadId`; the plugin then reads the bytes with
@@ -474,7 +484,8 @@ which also says how the host queues calls past `maxConcurrentInvocations`.
 A message over `maxMessageBytes` is `MALFORMED_ENVELOPE`; a payload over a specific cap (UI tree, asset)
 is `PAYLOAD_TOO_LARGE` or `ASSET_TOO_LARGE`. A few operation-specific caps are fixed in `ProtocolLimits` rather
 than advertised, among them `maxWidgetDataBytes` (64 KiB), `maxWidgetDataWritesPerSecond` (2) and
-`maxWidgetDataWriteBurst` (5) for `widgets`/`set-data`; the
+`maxWidgetDataWriteBurst` (5) for `widgets`/`set-data` and `maxOwnedWidgetListBytes` (192 KiB) for
+`widgets`/`list-owned`; the
 [OpenAPI document](/specs/openapi.yaml) lists every one.
 
 ## Backpressure

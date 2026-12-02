@@ -226,6 +226,13 @@ What did **not** need a major:
   `host.state` push now also follows folder and profile changes. An older host leaves `placement` out, which
   the SDK reports as `null`, and pushes no widgets for a changed folder grid; an older plugin ignores the
   field and receives the same push shape more often. `FakeWidgetApi` gained `RaiseWidgetsChanged`.
+- `IWidgetApi` gained `GetOwnedWidgetsAsync` and the new `OwnedWidgetList` and `OwnedWidget`, crossing as the
+  new `widgets` `list-owned` operation. The default implementation and an older host answer `null`. The
+  `widgets` `host.state` push now always fits `maxMessageBytes`, putting the receiving plugin's own widgets
+  first when it has to leave widgets out; an older host sent such a list whole and the plugin dropped it, so
+  an older plugin on a newer host now gets a partial list and `WidgetsChanged` on a very large deck instead of
+  a stale list and no event. `FakeWidgetApi` answers `GetOwnedWidgetsAsync` from the widgets seeded with
+  `SeedData` and gained `RemoveData`.
 - A provider's widget type can declare `WidgetAppearanceProperty.IconColor` in `AppearanceProperties`, and
   `UiWidgetAppearanceKeys`, `UiWidgetAppearanceValues` and `UiWidgetAppearanceFields` gained `IconColor`.
   Nothing on the wire changed: the declaration is a list of numbers and the patch already carried

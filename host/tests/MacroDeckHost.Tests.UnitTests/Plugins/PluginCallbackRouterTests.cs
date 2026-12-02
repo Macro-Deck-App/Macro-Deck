@@ -1220,10 +1220,16 @@ public class PluginCallbackRouterTests
 			},
 			CancellationToken.None);
 
+		var owned = await router.RouteAsync("plugin.a",
+			"c3",
+			new HostInvokePayload { Api = HostApis.Widgets, Operation = HostOperations.Widgets.ListOwned },
+			CancellationToken.None);
+
 		Assert.Multiple(() =>
 		{
 			Assert.That(data.Error?.Code, Is.EqualTo(ProtocolErrorCodes.CapabilityUnsupported));
 			Assert.That(history.Error?.Code, Is.EqualTo(ProtocolErrorCodes.CapabilityUnsupported));
+			Assert.That(owned.Error?.Code, Is.EqualTo(ProtocolErrorCodes.CapabilityUnsupported));
 		});
 	}
 

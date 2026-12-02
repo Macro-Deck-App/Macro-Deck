@@ -329,10 +329,27 @@ public sealed class HostStatePusher(
 
 		foreach (var pluginId in pluginIds)
 		{
-			var payload = BuildEnvelope(HostApis.Widgets,
-				WidgetStateWireCompatibility.ToWirePayload(widgets, sessionRegistry.GetNegotiatedVersion(pluginId)));
-			await sessionRegistry.SendToPlugin(pluginId, payload, cancellationToken);
+			await sessionRegistry.SendToPlugin(pluginId, WidgetsEnvelope(pluginId, widgets), cancellationToken);
 		}
+	}
+
+	private ProtocolEnvelope WidgetsEnvelope(string pluginId, IReadOnlyList<WidgetTargetInfo> widgets)
+	{
+		var envelope = WidgetPushFit.Build(pluginId,
+			widgets,
+			sessionRegistry.GetNegotiatedVersion(pluginId),
+			data => BuildEnvelope(HostApis.Widgets, data),
+			out var dropped);
+		if (dropped > 0)
+		{
+			logger.ForContext<HostStatePusher>()
+				.Debug("Widgets state for {PluginId} leaves out {Dropped} of {Count} widgets to fit one message",
+					pluginId,
+					dropped,
+					widgets.Count);
+		}
+
+		return envelope;
 	}
 
 	private Task<bool> PushDeckAsync(string pluginId, CancellationToken cancellationToken)
@@ -352,9 +369,7 @@ public sealed class HostStatePusher(
 	private Task<bool> PushWidgetsAsync(string pluginId, CancellationToken cancellationToken)
 	{
 		return sessionRegistry.SendToPlugin(pluginId,
-			BuildEnvelope(HostApis.Widgets,
-				WidgetStateWireCompatibility.ToWirePayload(widgetApi.GetWidgets(),
-					sessionRegistry.GetNegotiatedVersion(pluginId))),
+			WidgetsEnvelope(pluginId, widgetApi.GetWidgets()),
 			cancellationToken);
 	}
 

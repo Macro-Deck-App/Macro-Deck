@@ -116,6 +116,25 @@ public interface IWidgetApi
 	}
 
 	/// <summary>
+	/// Lists the widgets of the types the calling integration registered, with their ids and type ids, so a
+	/// provider can tell which of its widgets were created, deleted or changed type since its last read, for
+	/// example to release per-widget state. Read it again after <see cref="WidgetsChanged" />. The host
+	/// takes the owner from the caller, so widgets of other providers and built-in widgets are never listed.
+	/// Only stored widgets are listed: a widget in a virtual profile is not, so compare a list with the
+	/// previous list rather than with every widget id you hold state for.
+	///
+	/// <para>
+	/// Answers <c>null</c> when the host cannot answer: the default implementation and a Macro Deck that
+	/// predates this operation. Treat <c>null</c> as "not known", never as "no widgets". A list with
+	/// <see cref="OwnedWidgetList.IsTruncated" /> set leaves widgets out.
+	/// </para>
+	/// </summary>
+	Task<OwnedWidgetList?> GetOwnedWidgetsAsync(CancellationToken cancellationToken = default)
+	{
+		return Task.FromResult<OwnedWidgetList?>(null);
+	}
+
+	/// <summary>
 	/// Raised after a widget was added, removed, changed, moved or resized, and after a folder or profile
 	/// changed in a way that can move a widget or change its folder grid. It carries no details, and one user
 	/// action can raise it more than once: call <see cref="GetWidgetDataAsync" /> again for the placement.
@@ -145,7 +164,10 @@ public sealed class WidgetTargetInfo
 	/// <summary>Profile and folder path used to distinguish similarly named widgets.</summary>
 	public required string Location { get; init; }
 
-	/// <summary>Widget type name.</summary>
+	/// <summary>
+	/// The widget type id: a built-in type's name, or the qualified id <c>&lt;owner&gt;::&lt;local id&gt;</c> of
+	/// a provider's type, the same value its registration answered.
+	/// </summary>
 	public required string Type { get; init; }
 
 	/// <summary>
