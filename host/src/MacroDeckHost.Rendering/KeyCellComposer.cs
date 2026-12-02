@@ -136,7 +136,9 @@ public static class KeyCellComposer
 				canvas.Save();
 				if (input.Pressed)
 				{
-					canvas.Scale((float)Motion.PressScale, (float)Motion.PressScale, width / 2f, height / 2f);
+					// A held key is its picture drawn smaller inside a black frame, as hardware decks show it.
+					canvas.Clear(SKColors.Black);
+					canvas.Scale((float)Motion.KeyPressScale, (float)Motion.KeyPressScale, width / 2f, height / 2f);
 				}
 
 				(next, missing) = PaintTile(canvas, input, bounds, radius, scale, renderer, tokens);

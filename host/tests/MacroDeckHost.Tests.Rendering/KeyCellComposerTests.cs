@@ -1,6 +1,4 @@
-using System.Globalization;
 using System.Text.Json;
-using System.Text.RegularExpressions;
 using MacroDeckHost.Rendering;
 using MacroDeckHost.Rendering.Animation;
 using MacroDeckHost.Rendering.Dom;
@@ -15,6 +13,8 @@ public sealed class KeyCellComposerTests
 	private static readonly (byte R, byte G, byte B) _bgPrimary = (0x12, 0x12, 0x12);
 
 	private static readonly (byte R, byte G, byte B) _bgSecondary = (0x1a, 0x1a, 0x1a);
+
+	private static readonly (byte R, byte G, byte B) _black = (0, 0, 0);
 
 	private static JsonElement Json(string json)
 	{
@@ -221,10 +221,11 @@ public sealed class KeyCellComposerTests
 	}
 
 	[Test]
-	public async Task A_pressed_tile_is_tinted_and_drawn_smaller_so_the_deck_shows_at_its_edge()
+	public async Task A_pressed_tile_is_tinted_and_drawn_smaller_inside_a_black_frame()
 	{
 		var input = Input(KeyCellKind.Tile) with
 		{
+			Background = "#204060",
 			WidgetType = "Clock",
 			Tree = Tree("""{"id":"r","type":"ui.stack"}""")
 		};
@@ -238,7 +239,10 @@ public sealed class KeyCellComposerTests
 			Assert.That(Pixel(resting, 36, 36), Is.EqualTo(_bgSecondary));
 			Assert.That(Pixel(pressed, 36, 36).R, Is.EqualTo(tinted).Within(1));
 			Assert.That(Pixel(resting, 0, 36), Is.EqualTo(_bgSecondary));
-			Assert.That(Pixel(pressed, 0, 36), Is.EqualTo(_bgPrimary), "the face moved in from the key edge");
+			Assert.That(Pixel(pressed, 0, 36), Is.EqualTo(_black), "the frame is black whatever the folder shows");
+			Assert.That(Pixel(pressed, 3, 36), Is.EqualTo(_black), "a frame wide enough to see on a 72 px key");
+			Assert.That(Pixel(pressed, 36, 3), Is.EqualTo(_black));
+			Assert.That(Pixel(pressed, 8, 36).R, Is.EqualTo(tinted).Within(1), "the face starts inside the frame");
 			await Task.CompletedTask;
 		});
 	}
@@ -258,10 +262,10 @@ public sealed class KeyCellComposerTests
 		var right = output.Keys.Single(key => key is { Row: 0, Column: 1 });
 		await Assert.MultipleAsync(async () =>
 		{
-			Assert.That(Pixel(left, 0, 36), Is.EqualTo(_bgPrimary));
-			Assert.That(Pixel(left, Key - 1, 36), Is.Not.EqualTo(_bgPrimary), "no gap at the inner edge");
-			Assert.That(Pixel(right, 0, 36), Is.Not.EqualTo(_bgPrimary));
-			Assert.That(Pixel(right, Key - 1, 36), Is.EqualTo(_bgPrimary));
+			Assert.That(Pixel(left, 0, 36), Is.EqualTo(_black));
+			Assert.That(Pixel(left, Key - 1, 36), Is.Not.EqualTo(_black), "no frame at the inner edge");
+			Assert.That(Pixel(right, 0, 36), Is.Not.EqualTo(_black));
+			Assert.That(Pixel(right, Key - 1, 36), Is.EqualTo(_black));
 			await Task.CompletedTask;
 		});
 	}
@@ -284,11 +288,11 @@ public sealed class KeyCellComposerTests
 			})
 			.Keys.Single();
 
-		var (red, _, blue) = Pixel(pressed, 24, 36);
+		var (red, _, blue) = Pixel(pressed, 25, 36);
 		await Assert.MultipleAsync(async () =>
 		{
-			Assert.That(red, Is.InRange(0x60, 0xf0), "the scaled edge falls inside this pixel and blends");
-			Assert.That(blue, Is.InRange(0x60, 0xf0));
+			Assert.That(red, Is.InRange(0x48, 0xf0), "the scaled edge falls inside this pixel and blends");
+			Assert.That(blue, Is.InRange(0x48, 0xf0));
 			await Task.CompletedTask;
 		});
 	}
@@ -308,15 +312,5 @@ public sealed class KeyCellComposerTests
 
 		Assert.That(colour!.Value.Alpha / 255.0, Is.EqualTo(Motion.PressTintAlpha).Within(0.5 / 255));
 		await Task.CompletedTask;
-	}
-
-	[Test]
-	public async Task The_press_scale_is_the_web_tile_s_pressed_scale()
-	{
-		var css = await File.ReadAllTextAsync(Path.Combine(Fixtures.RepoRoot, "ui", "runtime", "styles", "grid.css"));
-		var match = Regex.Match(css, @"\.deck-grid-tile-pressed\s*\{\s*transform:\s*scale\(([0-9.]+)\)");
-
-		Assert.That(match.Success, Is.True);
-		Assert.That(double.Parse(match.Groups[1].Value, CultureInfo.InvariantCulture), Is.EqualTo(Motion.PressScale));
 	}
 }
