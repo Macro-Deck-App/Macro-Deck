@@ -484,9 +484,11 @@ again in the session response (`limits`, `timeouts`). Read them at runtime; do n
 plugin logic. The full current table is in the [WebSocket reference](/reference/websocket/#limits-and-timeouts),
 which also says how the host queues calls past `maxConcurrentInvocations`.
 A message over `maxMessageBytes` is `MALFORMED_ENVELOPE`; a payload over a specific cap (UI tree, asset)
-is `PAYLOAD_TOO_LARGE` or `ASSET_TOO_LARGE`. A few operation-specific caps are fixed in `ProtocolLimits` rather
-than advertised, among them `maxWidgetDataBytes` (64 KiB), `maxWidgetDataWritesPerSecond` (2) and
-`maxWidgetDataWriteBurst` (5) for `widgets`/`set-data` and `maxOwnedWidgetListBytes` (192 KiB) for
+is `PAYLOAD_TOO_LARGE` or `ASSET_TOO_LARGE`. The per-plugin rate budgets, the general callback throttle and
+the budgets of UI resources, music player artwork, widget data writes, widget types, video streams and
+messaging, are advertised too; see [Rate budgets](/reference/websocket/#rate-budgets). A few
+operation-specific caps are fixed in `ProtocolLimits` rather than advertised, among them
+`maxWidgetDataBytes` (64 KiB) for `widgets`/`set-data` and `maxOwnedWidgetListBytes` (192 KiB) for
 `widgets`/`list-owned`; the
 [OpenAPI document](/specs/openapi.yaml) lists every one.
 

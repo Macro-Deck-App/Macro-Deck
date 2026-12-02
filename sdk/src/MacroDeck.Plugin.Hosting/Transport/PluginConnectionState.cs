@@ -1,3 +1,5 @@
+using MacroDeck.Plugin.Protocol.Handshake;
+
 namespace MacroDeck.Plugin.Hosting.Transport;
 
 /// <summary>Where the connection to the host currently is.</summary>
@@ -78,6 +80,8 @@ public sealed class PluginConnectionState
 	/// the same behaviour <c>PluginSessionRegistry.SendToPlugin</c> gives the opposite direction.
 	/// </summary>
 	internal PluginSessionConnection? ActiveConnection { get; set; }
+
+	internal PluginProtocolLimitsDescriptor? Limits { get; set; }
 
 	internal HostMessagingSupport HostMessaging { get; set; } = HostMessagingSupport.Unknown;
 

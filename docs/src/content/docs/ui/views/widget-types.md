@@ -328,8 +328,9 @@ replaces the stored object as a whole; there is no partial update.
   references a secret (`{"$secret": "..."}`) the widget did not already reference answers `InvalidData`.
   `Message` names the first problems, for your logs.
 - **Bounded.** The data may be at most `maxWidgetDataBytes` (64 KiB) and a plugin may write about
-  `maxWidgetDataWritesPerSecond` (2) times a second, with a burst of `maxWidgetDataWriteBurst` (5); beyond that
-  the answer is `TooLarge` or `RateLimited`. Every write saves the profile and reaches every client, so write
+  `maxWidgetDataWritesPerSecond` (2) times a second, with a burst of `maxWidgetDataWriteBurst` (5), and each write
+  also counts toward the general callback budget (`context.RateLimits.WidgetDataWrites` and `HostCallbacks`);
+  beyond that the answer is `TooLarge` or `RateLimited`. Every write saves the profile and reaches every client, so write
   when the state changes, not on a timer. A widget whose stored data, appearance included, is already larger
   than the limit cannot be written back.
 

@@ -541,6 +541,14 @@ What did **not** need a major:
   `ILocaleApi` implemented before it keeps compiling and loading. An older host answers `language` with
   `CAPABILITY_UNSUPPORTED`, which the SDK turns into the process's UI culture, and pushes nothing, so the
   event never fires; an older SDK ignores the push. `FakeLocaleApi` gained `Language` and `ChangeLanguage`.
+- [Rate budgets](/reference/websocket/#rate-budgets) added the optional descriptor limits
+  `maxHostCallbacksPerSecond` / `maxHostCallbackBurst`, `maxUiResourceRegistrationsPerSecond` /
+  `maxUiResourceRegistrationBurst`, `maxMusicPlayerArtworkRegistrationsPerSecond` /
+  `maxMusicPlayerArtworkRegistrationBurst`, `maxWidgetDataWritesPerSecond` / `maxWidgetDataWriteBurst`,
+  `maxVideoStreamCallsPerSecond` / `maxVideoStreamCallBurst` and `maxMessagingCallsPerSecond` /
+  `maxMessagingCallBurst`, and `IIntegrationContext.RateLimits`, a default interface member answering
+  `HostRateLimits.Unknown`, all within major `3`. The budgets themselves did not change. An older plugin
+  ignores the limits; an older host omits them and the SDK reports each budget as unknown.
 - Localization moved the **UI model** major, not this one - see [the localization major](#the-localization-major).
 
 **Negotiation happens exactly once**, in `POST /api/plugins/sessions`:

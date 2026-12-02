@@ -1,3 +1,4 @@
+using MacroDeck.Plugin.Protocol.Handshake;
 using MacroDeck.Sdk;
 using MacroDeck.Sdk.Android;
 using MacroDeck.Sdk.Batteries;
@@ -7,6 +8,7 @@ using MacroDeck.Sdk.ConfigFlow;
 using MacroDeck.Sdk.Decks;
 using MacroDeck.Sdk.Events;
 using MacroDeck.Sdk.Http;
+using MacroDeck.Sdk.Limits;
 using MacroDeck.Sdk.Locale;
 using MacroDeck.Sdk.Messaging;
 using MacroDeck.Sdk.MusicPlayer;
@@ -23,6 +25,9 @@ namespace MacroDeckHost.Infrastructure;
 
 public class IntegrationContext : IIntegrationContext
 {
+	private static readonly HostRateLimits _rateLimits
+		= ProtocolDescriptorFactory.CreateLimitsDescriptor().ToHostRateLimits();
+
 	public IntegrationContext(
 		IVariableApi variables,
 		IUserVariableApi userVariables,
@@ -136,4 +141,6 @@ public class IntegrationContext : IIntegrationContext
 	public IMusicPlayerApi MusicPlayers { get; }
 
 	public IDesktopNotifier DesktopNotifications { get; }
+
+	public HostRateLimits RateLimits => _rateLimits;
 }

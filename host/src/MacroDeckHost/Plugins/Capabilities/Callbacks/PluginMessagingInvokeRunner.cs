@@ -34,7 +34,9 @@ public sealed class PluginMessagingInvokeRunner
 	{
 		_broker = broker;
 		_registrations = registrations;
-		_throttle = new HostCallbackThrottle(timeProvider, 100, 50);
+		_throttle = new HostCallbackThrottle(timeProvider,
+			ProtocolLimits.MaxMessagingCallBurst,
+			ProtocolLimits.MaxMessagingCallsPerSecond);
 		_logger = logger.ForContext<PluginMessagingInvokeRunner>();
 	}
 

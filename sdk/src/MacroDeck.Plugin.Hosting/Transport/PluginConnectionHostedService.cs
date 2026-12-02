@@ -405,6 +405,7 @@ internal sealed class PluginConnectionHostedService(
 
 		state.SessionId = response.SessionId;
 		state.NegotiatedVersion = response.NegotiatedVersion;
+		state.Limits = response.Limits;
 
 		// Before any descriptor is built: whether a localized reference may cross the wire, or has to be
 		// flattened into the plugin's own language first, is settled here and nowhere else.

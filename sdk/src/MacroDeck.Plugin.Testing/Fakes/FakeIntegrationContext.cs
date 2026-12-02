@@ -1,3 +1,4 @@
+using MacroDeck.Plugin.Protocol.Handshake;
 using MacroDeck.Sdk;
 using MacroDeck.Sdk.Android;
 using MacroDeck.Sdk.Batteries;
@@ -7,6 +8,7 @@ using MacroDeck.Sdk.ConfigFlow;
 using MacroDeck.Sdk.Decks;
 using MacroDeck.Sdk.Events;
 using MacroDeck.Sdk.Http;
+using MacroDeck.Sdk.Limits;
 using MacroDeck.Sdk.Locale;
 using MacroDeck.Sdk.Messaging;
 using MacroDeck.Sdk.MusicPlayer;
@@ -229,6 +231,13 @@ public sealed class FakeIntegrationContext : IIntegrationContext
 
 	/// <inheritdoc />
 	IHostHttp IIntegrationContext.Http => Http;
+
+	/// <summary>
+	/// The call budgets <see cref="IIntegrationContext.RateLimits" /> reports. Starts with the budgets a real
+	/// Macro Deck advertises; set it to test how the integration paces itself against other ones.
+	/// </summary>
+	public HostRateLimits RateLimits { get; set; }
+		= ProtocolDescriptorFactory.CreateLimitsDescriptor().ToHostRateLimits();
 
 	/// <summary>
 	/// The Companion devices - see <see cref="FakeCompanionDeviceApi" />. <see cref="PluginTestHarness" /> also

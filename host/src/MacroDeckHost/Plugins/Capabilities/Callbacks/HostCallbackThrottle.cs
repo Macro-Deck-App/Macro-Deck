@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using MacroDeck.Plugin.Protocol.Limits;
 
 namespace MacroDeckHost.Plugins.Capabilities.Callbacks;
 
@@ -9,7 +10,10 @@ public sealed class HostCallbackThrottle
 	private readonly double _refillPerSecond;
 	private readonly ConcurrentDictionary<string, Bucket> _buckets = new(StringComparer.Ordinal);
 
-	public HostCallbackThrottle(TimeProvider timeProvider, int capacity = 20, double refillPerSecond = 10)
+	public HostCallbackThrottle(
+		TimeProvider timeProvider,
+		int capacity = ProtocolLimits.MaxHostCallbackBurst,
+		double refillPerSecond = ProtocolLimits.MaxHostCallbacksPerSecond)
 	{
 		_timeProvider = timeProvider;
 		_capacity = capacity;
