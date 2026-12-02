@@ -268,10 +268,14 @@ your code still listens. See
 `Set` seeds a document, `SetUnreadable` makes a key hold damaged copies, and `Get` reads what your
 integration wrote - see [Integration storage](/features/integration-storage/#testing).
 `harness.Context.Locale.TimeOfDayFormat` sets the time format `IIntegrationContext.Locale` answers, by default
-the invariant culture with a 24-hour clock, and `harness.Context.Http.UserAgent` the User-Agent
-`IIntegrationContext.Http` and an injected `IHostHttp` report. `harness.Context.RateLimits` is what
-`IIntegrationContext.RateLimits` reports, by default the budgets a real Macro Deck advertises; set it to test
-how your integration paces itself, see [Pacing calls to Macro Deck](/reference/plugin-hosting/#pacing-calls-to-macro-deck).
+the invariant culture with a 24-hour clock, and `harness.Context.Locale.Language` the language it answers,
+which follows that culture until set. `harness.Context.Locale.ChangeLanguage(culture)` sets the language and
+raises `LanguageChanged`, as Macro Deck does when the user picks another one - see
+[Reading the language](/features/localization/#reading-the-language). `harness.Context.Http.UserAgent` sets
+the User-Agent `IIntegrationContext.Http` and an injected `IHostHttp` report.
+`harness.Context.RateLimits` is what `IIntegrationContext.RateLimits` reports, by default the budgets a real
+Macro Deck advertises; set it to test how your integration paces itself, see
+[Pacing calls to Macro Deck](/reference/plugin-hosting/#pacing-calls-to-macro-deck).
 
 ## Testing calendars
 

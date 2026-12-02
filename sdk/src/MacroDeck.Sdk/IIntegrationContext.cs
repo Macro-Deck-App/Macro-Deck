@@ -114,7 +114,7 @@ public interface IIntegrationContext
 	/// <summary>
 	/// The user's language and time format preferences. A context from a Macro Deck that cannot report them,
 	/// and any implementation that does not override this member, answer the process's current culture with a
-	/// 24-hour clock.
+	/// 24-hour clock, and its current UI culture as the language, which never changes.
 	/// </summary>
 	ILocaleApi Locale => LocalLocaleApi.Instance;
 

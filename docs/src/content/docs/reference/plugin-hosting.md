@@ -209,7 +209,8 @@ Deck does not report that budget; a missing budget is unknown, not unlimited.
 The budgets count calls to Macro Deck, not SDK operations. `RegisterAsync` costs one call, or two when Macro
 Deck does not hold the bytes yet, so new images can be registered at half of
 `UiResourceRegistrations.PerSecond`; replacing an image by removing it first costs one more. Updating a UI
-tree is not charged here. The [WebSocket reference](/reference/websocket/#rate-budgets) has the values
+tree is not charged here. An SVG can still be refused with `RateLimited` while Macro Deck is busy drawing
+other SVGs, however you pace; retry it later. The [WebSocket reference](/reference/websocket/#rate-budgets) has the values
 and the full list of what each budget charges.
 
 ```csharp

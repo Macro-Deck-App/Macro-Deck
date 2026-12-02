@@ -647,6 +647,7 @@ public class Startup
 		services.AddSingleton<IPluginAssetReceiver, PluginAssetReceiver>();
 		services.AddSingleton<IPluginHostAssetSender, PluginHostAssetSender>();
 		services.AddSingleton<HostCallbackThrottle>();
+		services.AddSingleton<ISvgUiResourceRasterizer, SvgUiResourceRasterizer>();
 		services.AddSingleton<IPluginUiResources, PluginUiResources>();
 		services.AddSingleton<UiResourceCallbackThrottle>();
 		services.AddSingleton<MusicPlayerArtworkCallbackThrottle>();
@@ -928,7 +929,8 @@ public class Startup
 		services.AddSingleton<ISystemHourCycleReader>(
 			new SystemTimePatternHourCycleReader(SystemHourCycleReaderFactory.CreatePatternReader()));
 		services.AddScoped<TimeFormatResolver>();
-		services.AddSingleton<ILocaleApi, HostLocaleApi>();
+		services.AddSingleton<HostLocaleApi>();
+		services.AddSingleton<ILocaleApi>(provider => provider.GetRequiredService<HostLocaleApi>());
 		services.AddSingleton<IntegrationStorageProvider>();
 		services.AddSingleton(AutostartRegistrarFactory.Create());
 		services.AddSingleton<IAutostartService, AutostartService>();

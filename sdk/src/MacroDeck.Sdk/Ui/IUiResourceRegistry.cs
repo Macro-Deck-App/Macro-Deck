@@ -17,7 +17,14 @@ namespace MacroDeck.Sdk.Ui;
 /// <para>
 /// <b>Limits.</b> One resource is at most <c>maxUiResourceBytes</c> (2 MiB); all of a plugin's resources
 /// together are at most <c>maxUiResourceBytesPerPlugin</c> and <c>maxUiResourcesPerPlugin</c>. Media types
-/// are PNG, JPEG, WebP and GIF.
+/// are PNG, JPEG, WebP and GIF, plain text for a code input, and SVG.
+/// </para>
+/// <para>
+/// <b>SVG.</b> Macro Deck draws an SVG into a PNG 512 pixels on its longer side and serves that, so the
+/// handle's media type is <c>image/png</c> and its hash and length are the PNG's. A document with scripts,
+/// foreign objects, event handlers, entities, a reference to anything outside itself (other files, web
+/// addresses, <c>data:</c> URLs) or too much to draw is refused; a document type declaration is ignored and
+/// animations are not played.
 /// </para>
 /// <para>
 /// <b>Lifetime.</b> Resources are kept in memory by Macro Deck for as long as the plugin's session lasts,
@@ -35,7 +42,10 @@ public interface IUiResourceRegistry
 	/// <exception cref="ArgumentException">The name is not valid, the media type is not supported, or the
 	/// content is empty or larger than one resource may be. Nothing was sent.</exception>
 	/// <exception cref="UiResourceException">Macro Deck refused or could not complete the registration; see
-	/// <see cref="UiResourceException.ErrorCode" />. What the name held before is unchanged.</exception>
+	/// <see cref="UiResourceException.ErrorCode" />. What the name held before is unchanged. For an SVG,
+	/// <see cref="UiResourceErrorCode.Failed" /> means Macro Deck refused the document or predates SVG, which a
+	/// plugin cannot tell apart, and <see cref="UiResourceErrorCode.RateLimited" /> that it is busy drawing
+	/// other SVGs: retry later.</exception>
 	Task<UiResource> RegisterAsync(
 		string name,
 		ReadOnlyMemory<byte> content,

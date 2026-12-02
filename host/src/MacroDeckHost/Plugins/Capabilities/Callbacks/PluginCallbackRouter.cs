@@ -315,7 +315,7 @@ public sealed class PluginCallbackRouter : IPluginCallbackRouter
 				HostApis.Colors => RouteColors(pluginId, payload),
 				HostApis.Batteries => RouteBatteries(pluginId, sessionId, payload),
 				HostApis.Weather => RouteWeather(pluginId, payload),
-				HostApis.Locale => await RouteLocaleAsync(cancellationToken),
+				HostApis.Locale => await RouteLocaleAsync(payload, cancellationToken),
 				HostApis.MusicPlayers => await RouteMusicPlayerAlbumColorAsync(payload, cancellationToken),
 				HostApis.DesktopNotifications => await RouteDesktopNotificationsAsync(pluginId,
 					payload,
@@ -351,12 +351,20 @@ public sealed class PluginCallbackRouter : IPluginCallbackRouter
 			?? await _desktopNotifications.ExecuteAsync(payload, cancellationToken);
 	}
 
-	private async Task<HostCallbackResult> RouteLocaleAsync(CancellationToken cancellationToken)
+	private async Task<HostCallbackResult> RouteLocaleAsync(
+		HostInvokePayload payload,
+		CancellationToken cancellationToken)
 	{
 		if (_locale is null)
 		{
 			return HostCallbackResult.Fail(ProtocolErrorCodes.CapabilityUnsupported,
-				"This host does not report the user's time format.");
+				"This host does not report the user's language and time format.");
+		}
+
+		if (payload.Operation == HostOperations.Locale.Language)
+		{
+			var language = await _locale.GetLanguageAsync(cancellationToken);
+			return HostCallbackResult.Ok(new LocaleLanguageResult { Culture = language.Name });
 		}
 
 		var format = await _locale.GetTimeOfDayFormatAsync(cancellationToken);
@@ -2490,7 +2498,12 @@ public sealed class PluginCallbackRouter : IPluginCallbackRouter
 			PluginUiResourceOutcome.InvalidName => HostCallbackResult.Fail(ProtocolErrorCodes.InvalidPayload,
 				"A UI resource name is a letter or digit followed by up to 63 letters, digits, hyphens or underscores."),
 			PluginUiResourceOutcome.UnsupportedMediaType => HostCallbackResult.Fail(ProtocolErrorCodes.InvalidPayload,
-				"A UI resource must be one of: " + string.Join(", ", UiResourceRules.SupportedMediaTypes) + "."),
+				"A UI resource must be one of: " + string.Join(", ", UiResourceRules.RegistrableMediaTypes) + "."),
+			PluginUiResourceOutcome.InvalidSvg => HostCallbackResult.Fail(ProtocolErrorCodes.InvalidPayload,
+				"The SVG was refused: " + result.Reason),
+			PluginUiResourceOutcome.RateLimited => HostCallbackResult.Fail(ProtocolErrorCodes.RateLimited,
+				"Macro Deck is busy drawing other SVGs; try again later.",
+				true),
 			PluginUiResourceOutcome.MediaTypeMismatch => HostCallbackResult.Fail(ProtocolErrorCodes.InvalidPayload,
 				"The media type differs from the one the upload declared."),
 			PluginUiResourceOutcome.QuotaExceeded => HostCallbackResult.Fail(ProtocolErrorCodes.UiResourceQuotaExceeded,

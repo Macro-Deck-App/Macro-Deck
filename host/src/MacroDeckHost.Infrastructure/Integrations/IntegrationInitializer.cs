@@ -4,6 +4,7 @@ using MacroDeckHost.Application.Batteries;
 using MacroDeckHost.Application.Calendar;
 using MacroDeckHost.Application.Email;
 using MacroDeckHost.Application.Integrations;
+using MacroDeckHost.Application.Locale;
 using MacroDeckHost.Application.Messaging;
 using MacroDeckHost.Application.MusicPlayer;
 using MacroDeckHost.Application.Persistence;
@@ -72,6 +73,7 @@ public sealed class IntegrationInitializer
 	private readonly IMusicPlayerStateNotifier? _musicPlayerNotifier;
 	private readonly INotificationManager? _notificationManager;
 	private readonly IUiResourceStore? _uiResourceStore;
+	private readonly ISvgUiResourceRasterizer? _svgRasterizer;
 	private readonly IMusicPlayerArtworkService? _musicPlayerArtwork;
 	private readonly IWidgetDataReader? _widgetData;
 	private readonly IWidgetDataWriter? _widgetDataWriter;
@@ -100,6 +102,7 @@ public sealed class IntegrationInitializer
 	private readonly PluginColorWatches _colorWatches;
 	private readonly ConcurrentDictionary<string, InProcessColorApi> _colorApis = new(StringComparer.Ordinal);
 	private readonly ConcurrentDictionary<string, InProcessBatteryApi> _batteryApis = new(StringComparer.Ordinal);
+	private readonly ConcurrentDictionary<string, InProcessLocaleApi> _localeApis = new(StringComparer.Ordinal);
 
 	private readonly ConcurrentDictionary<string, InProcessMusicPlayerApi> _musicPlayerApis
 		= new(StringComparer.Ordinal);
@@ -149,9 +152,11 @@ public sealed class IntegrationInitializer
 		IMusicPlayerStateNotifier? musicPlayerNotifier = null,
 		EmailHostServices? emailServices = null,
 		IDesktopNotifier? desktopNotifications = null,
-		IWidgetDataWriter? widgetDataWriter = null)
+		IWidgetDataWriter? widgetDataWriter = null,
+		ISvgUiResourceRasterizer? svgRasterizer = null)
 	{
 		_widgetDataWriter = widgetDataWriter;
+		_svgRasterizer = svgRasterizer;
 		_desktopNotifications = desktopNotifications;
 		_weatherProvider = weatherTrigger is null ? null : new IntegrationWeatherProviderApi(weatherTrigger);
 		_musicPlayerRegistry = musicPlayerRegistry;
@@ -250,7 +255,7 @@ public sealed class IntegrationInitializer
 			_androidDevices,
 			_weatherProvider,
 			_storage?.For(integration.Id),
-			_locale,
+			RenewLocaleApi(integration.Id),
 			_http,
 			_companionDevices,
 			RenewMusicPlayerApi(integration.Id),
@@ -349,6 +354,11 @@ public sealed class IntegrationInitializer
 			batteries.Dispose();
 		}
 
+		if (_localeApis.TryRemove(integrationId, out var locale))
+		{
+			locale.Dispose();
+		}
+
 		if (_musicPlayerApis.TryRemove(integrationId, out var musicPlayers))
 		{
 			musicPlayers.Dispose();
@@ -381,7 +391,11 @@ public sealed class IntegrationInitializer
 		return _uiResourceStore is null
 			? null
 			: _uiResources.GetOrAdd(integration.Id,
-				id => new BuiltInUiResources(id, _uiResourceStore, integration.GetType(), _musicPlayerArtwork));
+				id => new BuiltInUiResources(id,
+					_uiResourceStore,
+					integration.GetType(),
+					_musicPlayerArtwork,
+					_svgRasterizer));
 	}
 
 	public async Task ReleaseAllMessagingAsync()
@@ -435,6 +449,23 @@ public sealed class IntegrationInitializer
 		var batteries = new InProcessBatteryApi(_batteries, _logger);
 		_batteryApis[integrationId] = batteries;
 		return batteries;
+	}
+
+	private InProcessLocaleApi? RenewLocaleApi(string integrationId)
+	{
+		if (_localeApis.TryRemove(integrationId, out var previous))
+		{
+			previous.Dispose();
+		}
+
+		if (_locale is null)
+		{
+			return null;
+		}
+
+		var locale = new InProcessLocaleApi(_locale, _logger);
+		_localeApis[integrationId] = locale;
+		return locale;
 	}
 
 	private InProcessMusicPlayerApi? RenewMusicPlayerApi(string integrationId)

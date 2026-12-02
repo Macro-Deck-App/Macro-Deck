@@ -87,7 +87,7 @@ public class HostApiStabilityTests
 			[HostApis.Colors] = ["resolve", "watches"],
 			[HostApis.Batteries] = ["publish", "remove", "sync", "withdraw"],
 			[HostApis.Weather] = ["snapshots-changed"],
-			[HostApis.Locale] = ["time-of-day-format"],
+			[HostApis.Locale] = ["time-of-day-format", "language"],
 			[HostApis.Http] = [],
 			[HostApis.CompanionDevices] = ["wait", "send", "request", "screenshot"],
 			[HostApis.MusicPlayers] = ["album-color"],

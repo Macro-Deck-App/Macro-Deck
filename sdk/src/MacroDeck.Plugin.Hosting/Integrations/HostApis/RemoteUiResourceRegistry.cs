@@ -27,9 +27,9 @@ internal sealed class RemoteUiResourceRegistry(IHostInvoker invoker, IPluginAsse
 	{
 		ThrowIfInvalidName(name);
 
-		if (!UiResourceRules.IsSupportedMediaType(mediaType))
+		if (!UiResourceRules.IsRegistrableMediaType(mediaType))
 		{
-			var supported = string.Join(", ", UiResourceRules.SupportedMediaTypes);
+			var supported = string.Join(", ", UiResourceRules.RegistrableMediaTypes);
 			throw new ArgumentException($"'{mediaType}' is not a supported media type. Use one of: {supported}.",
 				nameof(mediaType));
 		}

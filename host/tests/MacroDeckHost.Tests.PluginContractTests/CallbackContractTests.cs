@@ -191,7 +191,7 @@ internal sealed class CallbackContractTests
 				_state,
 				new MacroDeck.Plugin.Hosting.Capabilities.Ui.NotificationResultStore()),
 			weatherProvider: new RemoteWeatherProviderApi(_hostInvoker),
-			locale: new RemoteLocaleApi(_hostInvoker));
+			locale: new RemoteLocaleApi(_hostInvoker, _stateCache, Serilog.Core.Logger.None));
 	}
 
 	[Test]
@@ -207,11 +207,24 @@ internal sealed class CallbackContractTests
 		});
 	}
 
+	[Test]
+	public async Task The_language_a_plugin_reads_over_the_wire_is_the_one_set_in_macro_deck()
+	{
+		var language = await _context.Locale.GetLanguageAsync();
+
+		Assert.That(language.Name, Is.EqualTo("de-DE"));
+	}
+
 	private sealed class FixedLocale(TimeOfDayFormat format) : ILocaleApi
 	{
 		public Task<TimeOfDayFormat> GetTimeOfDayFormatAsync(CancellationToken cancellationToken = default)
 		{
 			return Task.FromResult(format);
+		}
+
+		public Task<CultureInfo> GetLanguageAsync(CancellationToken cancellationToken = default)
+		{
+			return Task.FromResult(format.Culture);
 		}
 	}
 
