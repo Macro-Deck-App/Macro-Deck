@@ -34,6 +34,7 @@ export class IntegrationService {
   readonly integrations = signal<Integration[]>([]);
   private readonly systemIntegrationNames = signal<ReadonlyMap<string, string>>(new Map());
   readonly isLoading = signal(false);
+  readonly loaded = signal(false);
   readonly loadError = signal<string | null>(null);
   readonly selectedIntegrationId = signal<string | null>(null);
 
@@ -128,6 +129,7 @@ export class IntegrationService {
         return;
       }
       this.integrations.set((response.integrations || []).map(this.mapIntegration));
+      this.loaded.set(true);
       this.systemIntegrationNames.set(new Map((response.systemIntegrations ?? []).map(entry =>
         [entry.id, resolveLocalizedText(entry.name, this.localization)])));
       for (const event of this.issuesDuringFetch.values()) {

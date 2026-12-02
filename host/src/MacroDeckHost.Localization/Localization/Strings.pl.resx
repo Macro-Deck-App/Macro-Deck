@@ -17260,6 +17260,9 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
   <data name="Settings.Devices.ProvidedBy" xml:space="preserve">
     <value>Dostarczone przez {provider}</value>
   </data>
+  <data name="Settings.Devices.ProviderMissing" xml:space="preserve">
+    <value>Dostarczone przez {provider} (nie jest już zainstalowane)</value>
+  </data>
   <data name="Settings.Devices.RemoveAction" xml:space="preserve">
     <value>Usuń urządzenie</value>
   </data>

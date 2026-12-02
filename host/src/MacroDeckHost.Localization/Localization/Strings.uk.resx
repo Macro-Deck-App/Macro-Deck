@@ -17261,6 +17261,9 @@ Macro Deck встановлено з репозиторію APT, тож післ
   <data name="Settings.Devices.ProvidedBy" xml:space="preserve">
     <value>Надано: {provider}</value>
   </data>
+  <data name="Settings.Devices.ProviderMissing" xml:space="preserve">
+    <value>Надано: {provider} (більше не встановлено)</value>
+  </data>
   <data name="Settings.Devices.RemoveAction" xml:space="preserve">
     <value>Видалити пристрій</value>
   </data>

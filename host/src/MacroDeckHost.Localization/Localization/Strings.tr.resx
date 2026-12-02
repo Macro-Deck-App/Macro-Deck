@@ -17261,6 +17261,9 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
   <data name="Settings.Devices.ProvidedBy" xml:space="preserve">
     <value>Sağlayan: {provider}</value>
   </data>
+  <data name="Settings.Devices.ProviderMissing" xml:space="preserve">
+    <value>Sağlayan: {provider} (artık yüklü değil)</value>
+  </data>
   <data name="Settings.Devices.RemoveAction" xml:space="preserve">
     <value>Aygıtı kaldır</value>
   </data>

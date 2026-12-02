@@ -17264,6 +17264,9 @@ This portable copy does not update itself. Download the portable ZIP from the Ma
   <data name="Settings.Devices.ProvidedBy" xml:space="preserve">
     <value>Provided by {provider}</value>
   </data>
+  <data name="Settings.Devices.ProviderMissing" xml:space="preserve">
+    <value>Provided by {provider} (no longer installed)</value>
+  </data>
   <data name="Settings.Devices.RemoveAction" xml:space="preserve">
     <value>Remove device</value>
   </data>

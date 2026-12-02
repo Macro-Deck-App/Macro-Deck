@@ -29,6 +29,7 @@ const ALLOWED = new Set([
   `${DESKTOP}/components/pages/store-page/store-page.component.scss :: .link-button`,
   `${DESKTOP}/components/shell/settings-modal/sections/about-settings.component.scss :: .about__link`,
   `${DESKTOP}/components/shell/settings-modal/sections/adb-settings.component.scss :: .adb__device-manufacturer, .adb__device-serial`,
+  `${DESKTOP}/components/shell/settings-modal/sections/devices-settings.component.scss :: .devices-provider-link`,
   `${DESKTOP}/components/shell/settings-modal/sections/third-party-notices-modal.component.scss :: .notices__link`,
   `${DESKTOP}/components/shell/settings-modal/sections/usb-settings.component.scss :: .usb__row-serial`,
   `${DESKTOP}/components/store/store-community-notice.component.scss :: .notice-link`,

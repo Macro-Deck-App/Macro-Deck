@@ -1,8 +1,11 @@
 import { WritableSignal, provideZonelessChangeDetection, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Router, provideRouter } from '@angular/router';
 import { Device, Profile } from '@macro-deck/runtime';
-import { AuthService, DeviceIdentityService, ProfileService, ScreenSaverService, ToastService } from '@shared';
+import { ApiService, AuthService, DeviceIdentityService, ProfileService, ScreenSaverService, ToastService } from '@shared';
 import { DeviceService } from '../../../../services/device.service';
+import { Integration, IntegrationService } from '../../../../services/integration.service';
+import { SettingsModalService } from '../../../../services/settings-modal.service';
 import { DevicesSettingsComponent } from './devices-settings.component';
 import { provideLocalizationTesting } from '../../../../../testing/localization-test-support';
 
@@ -38,6 +41,30 @@ function profile(id: string, name: string): Profile {
   };
 }
 
+function integration(id: string, name: string, overrides: Partial<Integration> = {}): Integration {
+  return {
+    id,
+    name,
+    version: '1.0.0',
+    isInternal: false,
+    enabled: true,
+    actionCount: 0,
+    variableCount: 0,
+    supportsConfigFlow: false,
+    allowsMultipleConfigurations: false,
+    requiresConfiguration: false,
+    configuredEntryCount: 0,
+    hasIcon: false,
+    iconVersion: null,
+    issueCount: 0,
+    issueSeverity: null,
+    isInitialized: true,
+    variablesDependOnConfiguration: false,
+    providedCapabilities: [],
+    ...overrides,
+  };
+}
+
 const CLOCK = { id: 'app.macro-deck.screensavers::clock', providerId: 'app.macro-deck.screensavers', name: { literal: 'Clock' }, hasConfiguration: true, interactive: false, isBuiltIn: true };
 
 describe('DevicesSettingsComponent', () => {
@@ -46,6 +73,9 @@ describe('DevicesSettingsComponent', () => {
   let authServiceSpy: jasmine.SpyObj<AuthService>;
   let devicesSignal: WritableSignal<Device[]>;
   let loadErrorSignal: WritableSignal<string | null>;
+  let integrationsSignal: WritableSignal<Integration[]>;
+  let integrationsLoadedSignal: WritableSignal<boolean>;
+  let settingsModalSpy: jasmine.SpyObj<SettingsModalService>;
 
   function configure(
     devices: Device[],
@@ -58,6 +88,9 @@ describe('DevicesSettingsComponent', () => {
     authServiceSpy = jasmine.createSpyObj<AuthService>('AuthService', ['logout']);
     devicesSignal = signal<Device[]>(devices);
     loadErrorSignal = signal<string | null>(null);
+    integrationsSignal = signal<Integration[]>([]);
+    integrationsLoadedSignal = signal(true);
+    settingsModalSpy = jasmine.createSpyObj<SettingsModalService>('SettingsModalService', ['close']);
     Object.defineProperty(deviceServiceSpy, 'devices', { value: devicesSignal });
     Object.defineProperty(deviceServiceSpy, 'isLoading', { value: signal(false) });
     Object.defineProperty(deviceServiceSpy, 'loadError', { value: loadErrorSignal });
@@ -75,7 +108,17 @@ describe('DevicesSettingsComponent', () => {
       imports: [DevicesSettingsComponent],
       providers: [
         provideZonelessChangeDetection(),
+        provideRouter([{ path: 'integrations/:integrationId', children: [] }]),
         ...provideLocalizationTesting(),
+        {
+          provide: IntegrationService,
+          useValue: {
+            integrations: integrationsSignal,
+            loaded: integrationsLoadedSignal,
+            loadIntegrations: () => Promise.resolve(),
+          },
+        },
+        { provide: SettingsModalService, useValue: settingsModalSpy },
         { provide: DeviceService, useValue: deviceServiceSpy },
         { provide: DeviceIdentityService, useValue: { deviceId: thisDeviceId } },
         { provide: AuthService, useValue: authServiceSpy },
@@ -213,22 +256,93 @@ describe('DevicesSettingsComponent', () => {
   });
 
   describe('provider-registered devices', () => {
-    it('names the providing integration and marks the row as a provided device', async () => {
-      configure([
-        device('d1', {
-          name: 'Stream Deck XL',
-          clientType: 'provider',
-          providerId: 'com.example.deck',
-          providerName: 'Stream Deck',
-          providerDeviceId: 'SERIAL-1',
-        }),
+    const providedDevice = (overrides: Partial<Device> = {}): Device => device('d1', {
+      name: 'Hardware Deck',
+      clientType: 'provider',
+      providerId: 'com.example.deck',
+      providerName: 'Example Deck Plugin',
+      providerDeviceId: 'SERIAL-1',
+      hasActiveSession: false,
+      ...overrides,
+    });
+
+    it('links the providing integration by name and icon', async () => {
+      configure([providedDevice()]);
+      integrationsSignal.set([
+        integration('com.example.deck', 'Example Deck Plugin', { hasIcon: true, iconVersion: 'v2' }),
       ]);
       fixture = await create();
 
-      const text = fixture.nativeElement.textContent as string;
-      expect(text).toContain('Provided device');
-      expect(text).toContain('Stream Deck');
-      expect(fixture.nativeElement.querySelector('.devices-provider-badge')).toBeTruthy();
+      const link = fixture.nativeElement.querySelector('a.devices-provider-link') as HTMLAnchorElement;
+      expect(link).toBeTruthy();
+      expect(link.getAttribute('href')).toBe('/integrations/com.example.deck');
+      expect(link.textContent).toContain('Provided by Example Deck Plugin');
+      expect((link.querySelector('img.devices-provider-icon') as HTMLImageElement).getAttribute('src'))
+        .toBe(TestBed.inject(ApiService).getIntegrationIconUrl('com.example.deck', 'v2'));
+      expect(fixture.nativeElement.textContent).toContain('Provided device');
+    });
+
+    it('shows the generic integration icon when the provider has none of its own', async () => {
+      configure([providedDevice()]);
+      integrationsSignal.set([integration('com.example.deck', 'Example Deck Plugin')]);
+      fixture = await create();
+
+      const link = fixture.nativeElement.querySelector('a.devices-provider-link') as HTMLAnchorElement;
+      expect(link.querySelector('img')).toBeNull();
+      expect(link.querySelector('.icon-puzzle')).toBeTruthy();
+    });
+
+    it('opens the integration page and closes the settings when the provider link is followed', async () => {
+      configure([providedDevice()]);
+      integrationsSignal.set([integration('com.example.deck', 'Example Deck Plugin')]);
+      fixture = await create();
+
+      (fixture.nativeElement.querySelector('a.devices-provider-link') as HTMLAnchorElement).click();
+      await fixture.whenStable();
+
+      expect(settingsModalSpy.close).toHaveBeenCalled();
+      expect(TestBed.inject(Router).url).toBe('/integrations/com.example.deck');
+    });
+
+    it('says the provider is no longer installed instead of linking to it', async () => {
+      configure([providedDevice({ providerName: null })]);
+      integrationsSignal.set([integration('com.example.other', 'Other Plugin')]);
+      fixture = await create();
+
+      expect(fixture.nativeElement.querySelector('a.devices-provider-link')).toBeNull();
+      const missing = fixture.nativeElement.querySelector('.devices-provider-missing') as HTMLElement;
+      expect(missing.textContent).toContain('Provided by com.example.deck (no longer installed)');
+    });
+
+    it('makes no claim about the provider before the integrations have loaded', async () => {
+      configure([providedDevice()]);
+      integrationsLoadedSignal.set(false);
+      fixture = await create();
+
+      expect(fixture.nativeElement.querySelector('a.devices-provider-link')).toBeNull();
+      expect(fixture.nativeElement.querySelector('.devices-provider-missing')).toBeNull();
+      expect(fixture.nativeElement.textContent).toContain('Provided by Example Deck Plugin');
+    });
+
+    it('stops linking once the provider is uninstalled while the list is open', async () => {
+      configure([providedDevice()]);
+      integrationsSignal.set([integration('com.example.deck', 'Example Deck Plugin')]);
+      fixture = await create();
+      expect(fixture.nativeElement.querySelector('a.devices-provider-link')).toBeTruthy();
+
+      integrationsSignal.set([]);
+      fixture.detectChanges();
+      await fixture.whenStable();
+
+      expect(fixture.nativeElement.querySelector('a.devices-provider-link')).toBeNull();
+      expect(fixture.nativeElement.querySelector('.devices-provider-missing')).toBeTruthy();
+    });
+
+    it('shows no provider line for a client device', async () => {
+      configure([device('d1')]);
+      fixture = await create();
+
+      expect(fixture.nativeElement.querySelector('.devices-provider-line')).toBeNull();
     });
 
     it('offers no Log out action, because the device never signed in', async () => {

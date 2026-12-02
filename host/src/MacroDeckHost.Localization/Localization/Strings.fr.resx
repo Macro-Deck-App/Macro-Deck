@@ -17260,6 +17260,9 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
   <data name="Settings.Devices.ProvidedBy" xml:space="preserve">
     <value>Fourni par {provider}</value>
   </data>
+  <data name="Settings.Devices.ProviderMissing" xml:space="preserve">
+    <value>Fourni par {provider} (n'est plus installé)</value>
+  </data>
   <data name="Settings.Devices.RemoveAction" xml:space="preserve">
     <value>Supprimer l’appareil</value>
   </data>

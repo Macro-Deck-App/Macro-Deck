@@ -17261,6 +17261,9 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
   <data name="Settings.Devices.ProvidedBy" xml:space="preserve">
     <value>Disediakan oleh {provider}</value>
   </data>
+  <data name="Settings.Devices.ProviderMissing" xml:space="preserve">
+    <value>Disediakan oleh {provider} (tidak lagi terpasang)</value>
+  </data>
   <data name="Settings.Devices.RemoveAction" xml:space="preserve">
     <value>Keluarkan perangkat</value>
   </data>

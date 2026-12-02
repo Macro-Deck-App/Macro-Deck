@@ -17261,6 +17261,9 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
   <data name="Settings.Devices.ProvidedBy" xml:space="preserve">
     <value>提供元: {provider}</value>
   </data>
+  <data name="Settings.Devices.ProviderMissing" xml:space="preserve">
+    <value>提供元: {provider}（アンインストール済み）</value>
+  </data>
   <data name="Settings.Devices.RemoveAction" xml:space="preserve">
     <value>デバイスを削除</value>
   </data>

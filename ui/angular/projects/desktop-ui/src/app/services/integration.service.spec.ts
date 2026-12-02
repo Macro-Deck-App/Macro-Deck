@@ -322,6 +322,33 @@ describe('IntegrationService catalogue refresh', () => {
     expect(service.loadError()).toBeNull();
   });
 
+  it('reports the list as loaded only once a response was applied', async () => {
+    const older = deferred<GetIntegrationsResponse>();
+    const newer = deferred<GetIntegrationsResponse>();
+    apiSpy.getIntegrations.and.returnValues(older.promise, newer.promise);
+
+    const explicitLoad = service.loadIntegrations();
+    integrationsChanged.next({ integrationId: 'com.example.repro' });
+    await settle();
+    older.resolve(response(ipc()));
+    await explicitLoad;
+
+    expect(service.loaded()).toBeFalse();
+
+    newer.resolve(response(ipc()));
+    await settle();
+
+    expect(service.loaded()).toBeTrue();
+  });
+
+  it('does not report the list as loaded when the first load fails', async () => {
+    apiSpy.getIntegrations.and.rejectWith(new Error('host restarting'));
+    await service.loadIntegrations();
+
+    expect(service.loaded()).toBeFalse();
+    expect(service.integrations()).toEqual([]);
+  });
+
   it('keeps an issue update that arrives while a refresh is in flight', async () => {
     apiSpy.getIntegrations.and.resolveTo(response(ipc()));
     await service.loadIntegrations();

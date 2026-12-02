@@ -17260,6 +17260,9 @@ Questa copia portatile non si aggiorna da sola. Scarica lo ZIP portatile dal sit
   <data name="Settings.Devices.ProvidedBy" xml:space="preserve">
     <value>Fornito da {provider}</value>
   </data>
+  <data name="Settings.Devices.ProviderMissing" xml:space="preserve">
+    <value>Fornito da {provider} (non più installato)</value>
+  </data>
   <data name="Settings.Devices.RemoveAction" xml:space="preserve">
     <value>Rimuovi dispositivo</value>
   </data>
