@@ -94,6 +94,7 @@ public sealed partial class SkiaDeviceKeyImageRenderer : IDeviceKeyImageRenderer
 				WidgetType = request.WidgetType,
 				WidgetData = request.WidgetData,
 				Tree = request.Tree,
+				SliderNodeId = request.SliderNodeId,
 				Theme = ThemeOf(request.Appearance),
 				Culture = request.Culture,
 				TimeZone = request.TimeZone,
@@ -114,10 +115,32 @@ public sealed partial class SkiaDeviceKeyImageRenderer : IDeviceKeyImageRenderer
 					format,
 					request.Format.MirrorHorizontal,
 					rotation);
-				return new DeviceKeyImagePicture(key.Row, key.Column, encoded.Data, encoded.ContentType);
+				return new DeviceKeyImagePicture(key.Row,
+					key.Column,
+					encoded.Data,
+					encoded.ContentType,
+					key.Slider is { } slider
+						? SliderBox(KeyImageEncoder.Transform(slider,
+							key.Width,
+							key.Height,
+							request.Format.MirrorHorizontal,
+							rotation))
+						: null);
 			})
 			.ToList();
 		return new DeviceKeyImageRenderResult(keys, output.NextChangeAt, resources.Missing);
+	}
+
+	private static DeviceKeyImageSliderBox SliderBox(KeySlider slider)
+	{
+		return new DeviceKeyImageSliderBox(slider.StartX,
+			slider.StartY,
+			slider.EndX,
+			slider.EndY,
+			slider.Left,
+			slider.Top,
+			slider.Width,
+			slider.Height);
 	}
 
 	private void OnUserFontsChanged(object? sender, EventArgs e)

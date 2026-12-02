@@ -11,6 +11,7 @@ public sealed class DevicePressClaim : IAsyncDisposable
 	private readonly JsonDocument? _tree;
 	private readonly JsonElement? _claimant;
 	private bool _disposed;
+	private double? _lastAdjustLevel;
 
 	private DevicePressClaim(
 		IUiSessionBroker? broker,
@@ -63,14 +64,40 @@ public sealed class DevicePressClaim : IAsyncDisposable
 		}
 	}
 
+	public void DispatchAnalog(double position, bool commit)
+	{
+		lock (_gate)
+		{
+			if (_claimant is not { } node || UiActivationClaim.AnalogEventFor(node, position, commit) is not { } analog)
+			{
+				return;
+			}
+
+			if (!commit)
+			{
+				if (analog.Level.Equals(_lastAdjustLevel))
+				{
+					return;
+				}
+
+				_lastAdjustLevel = analog.Level;
+			}
+
+			DispatchLocked(node, (analog.Name, analog.Level));
+		}
+	}
+
 	private void DispatchLocked(string triggerType)
 	{
-		if (_disposed
-			|| _claimant is not { } node
-			|| _tree is null
-			|| _broker is null
-			|| _sessionId is null
-			|| UiActivationClaim.EventFor(node, triggerType) is not { } uiEvent)
+		if (_claimant is { } node && UiActivationClaim.EventFor(node, triggerType) is { } uiEvent)
+		{
+			DispatchLocked(node, uiEvent);
+		}
+	}
+
+	private void DispatchLocked(JsonElement node, (string Name, object? Payload) uiEvent)
+	{
+		if (_disposed || _tree is null || _broker is null || _sessionId is null)
 		{
 			return;
 		}

@@ -169,6 +169,60 @@ public class DeviceKeyImagesWireCompatibilityTests
 			PluginProtocolJson.Options)!;
 	}
 
+	[Test]
+	public void A_key_image_from_a_host_that_predates_slider_geometry_carries_none()
+	{
+		const string json = """{"row":0,"column":1,"revision":3,"contentType":"image/png","content":"AID//w=="}""";
+
+		var pushed = JsonSerializer.Deserialize<DeviceSessionKeyImageDto>(json, PluginProtocolJson.Options)!;
+		var fetched = JsonSerializer.Deserialize<DevicesKeyImageResult>(json, PluginProtocolJson.Options)!;
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(pushed.Content, Is.EqualTo(_picture));
+			Assert.That(pushed.Slider, Is.Null);
+			Assert.That(fetched.Slider, Is.Null);
+		});
+	}
+
+	[Test]
+	public void A_plugin_that_predates_slider_geometry_still_reads_a_key_image_that_carries_it()
+	{
+		var image = new DeviceSessionKeyImageDto
+		{
+			Row = 0,
+			Column = 1,
+			Revision = 3,
+			ContentType = "image/png",
+			Content = _picture,
+			Slider = new DeviceKeyImageSliderDto
+			{
+				WidgetId = "w",
+				StartX = 0,
+				StartY = 36,
+				EndX = 72,
+				EndY = 36,
+				Left = 0,
+				Top = 24,
+				Width = 72,
+				Height = 24
+			}
+		};
+		var json = JsonSerializer.Serialize(image, PluginProtocolJson.Options);
+
+		var asOldPeer = JsonSerializer.Deserialize<KeyImageBeforeSlider>(json, PluginProtocolJson.Options)!;
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(json, Does.Contain("\"slider\":{\"widgetId\":\"w\""));
+			Assert.That((asOldPeer.Row, asOldPeer.Column, asOldPeer.Revision, asOldPeer.ContentType),
+				Is.EqualTo((0, 1, 3L, "image/png")));
+			Assert.That(asOldPeer.Content, Is.EqualTo(_picture));
+		});
+	}
+
+	private sealed record KeyImageBeforeSlider(int Row, int Column, long Revision, string ContentType, byte[]? Content);
+
 	private sealed record OpenBeforeKeyImages(string SessionId, string DeviceId, string ProviderDeviceId);
 
 	private sealed record FormatBeforeCornerRadius(string Encoding, int Rotation, bool MirrorHorizontal);

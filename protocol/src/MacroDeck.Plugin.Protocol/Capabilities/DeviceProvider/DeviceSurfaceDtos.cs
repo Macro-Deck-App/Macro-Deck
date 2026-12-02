@@ -72,6 +72,35 @@ public sealed record DeviceSessionKeyImageDto
 
 	/// <summary>Correlates the picture with the <c>host.asset.*</c> transfer that carries it.</summary>
 	public string? TransferId { get; init; }
+
+	/// <summary>The slider this picture shows, if any; absent from a host that predates it. See
+	/// <see cref="DeviceKeyImageSliderDto" />.</summary>
+	public DeviceKeyImageSliderDto? Slider { get; init; }
+}
+
+/// <summary>
+/// Mirrors the SDK's <c>DeviceKeyImageSlider</c>: where a slider lies on one key picture, in pixels of the
+/// picture as the device shows it, added additively within <c>device-provider</c> version 3.
+/// </summary>
+public sealed record DeviceKeyImageSliderDto
+{
+	public required string WidgetId { get; init; }
+
+	public required double StartX { get; init; }
+
+	public required double StartY { get; init; }
+
+	public required double EndX { get; init; }
+
+	public required double EndY { get; init; }
+
+	public required double Left { get; init; }
+
+	public required double Top { get; init; }
+
+	public required double Width { get; init; }
+
+	public required double Height { get; init; }
 }
 
 /// <summary>Arguments for the <c>device-provider</c> capability's <c>session.close</c> operation.</summary>

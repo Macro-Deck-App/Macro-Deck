@@ -207,7 +207,8 @@ public sealed class RemoteDeviceSurfaceProvider : IDeviceSurfaceProvider
 			Revision = image.Revision,
 			ContentType = image.ContentType,
 			Content = content,
-			TransferId = transferId
+			TransferId = transferId,
+			Slider = DeviceSurfaceMapper.ToDto(image.Slider)
 		};
 	}
 

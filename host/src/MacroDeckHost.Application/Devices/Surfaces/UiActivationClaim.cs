@@ -56,6 +56,29 @@ public readonly record struct UiActivationClaim(JsonElement? Claimant, bool Abso
 		return name is not null && Declares(node, name) ? (name, null) : null;
 	}
 
+	public static bool IsAnalogTarget(JsonElement node)
+	{
+		return IsType(node, UiComponents.Slider) && Declares(node, UiComponentEvents.Change);
+	}
+
+	public static (string Name, double Level)? AnalogEventFor(JsonElement node, double position, bool commit)
+	{
+		var name = commit ? UiComponentEvents.Change : UiComponentEvents.Adjust;
+		if (!IsAnalogTarget(node) || !Declares(node, name))
+		{
+			return null;
+		}
+
+		var level = Math.Clamp(position, 0, 1);
+		if (Property(node, UiComponentProperties.Step) is { ValueKind: JsonValueKind.Number } step
+			&& step.GetDouble() is var grid and > 0)
+		{
+			level = Math.Clamp(Math.Round(level / grid, MidpointRounding.AwayFromZero) * grid, 0, 1);
+		}
+
+		return (name, level);
+	}
+
 	private static JsonElement? Visit(JsonElement node, double? widthCells, double? heightCells, ref bool absorbed)
 	{
 		if (node.ValueKind != JsonValueKind.Object)

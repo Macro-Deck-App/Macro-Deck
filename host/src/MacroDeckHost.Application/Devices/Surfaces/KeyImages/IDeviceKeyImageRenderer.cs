@@ -72,6 +72,8 @@ public sealed record DeviceKeyImageRenderRequest
 
 	public JsonElement? Tree { get; init; }
 
+	public string? SliderNodeId { get; init; }
+
 	public IDeviceKeyImageResourceLookup? Resources { get; init; }
 }
 
@@ -79,7 +81,18 @@ public sealed record DeviceKeyImagePicture(
 	int RowOffset,
 	int ColumnOffset,
 	ReadOnlyMemory<byte> Content,
-	string ContentType);
+	string ContentType,
+	DeviceKeyImageSliderBox? Slider = null);
+
+public sealed record DeviceKeyImageSliderBox(
+	double StartX,
+	double StartY,
+	double EndX,
+	double EndY,
+	double Left,
+	double Top,
+	double Width,
+	double Height);
 
 public sealed record DeviceKeyImageRenderResult(
 	IReadOnlyList<DeviceKeyImagePicture> Keys,

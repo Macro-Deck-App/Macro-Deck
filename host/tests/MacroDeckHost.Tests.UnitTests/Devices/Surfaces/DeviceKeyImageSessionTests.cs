@@ -9,6 +9,7 @@ using MacroDeckHost.Application.Layouts;
 using MacroDeckHost.Application.Services;
 using MacroDeckHost.Application.Ui.Sessions;
 using MacroDeckHost.Application.Ui.Transport.Messages.Folders;
+using MacroDeckHost.Domain.Widgets;
 using MacroDeckHost.Tests.UnitTests.Ui.Sessions;
 
 namespace MacroDeckHost.Tests.UnitTests.Devices.Surfaces;
@@ -220,6 +221,123 @@ internal sealed class DeviceKeyImageSessionTests
 			Assert.That(images, Has.All.Not.Null);
 			Assert.That(Text(images[0]!), Does.Contain("Hello"), "drawn from the widget's tree");
 			Assert.That(await _fixture.Service.GetKeyImageAsync(deviceId, HardwareRows, 0), Is.Null);
+			await Task.CompletedTask;
+		});
+	}
+
+	private static UiRawJson SliderTree(int revision, string type = "ui.slider", string events = "\"change\"")
+	{
+		var root = $$$"""
+					  {"id":"root","type":"ui.stack","children":[
+					  	{"id":"root.track","type":"{{{type}}}","properties":{"level":0.5,"events":[{{{events}}}]}}]}
+					  """;
+		return new UiRawJson(UiPayloads.TreeWithRoot(revision, root));
+	}
+
+	private DeviceKeyImage? Current(Guid deviceId, int row, int column)
+	{
+		return Batches(deviceId)
+			.SelectMany(batch => batch)
+			.LastOrDefault(image => image.Row == row && image.Column == column);
+	}
+
+	[Test]
+	public async Task A_slider_s_picture_says_where_the_slider_lies_and_which_widget_it_drags()
+	{
+		var slider = DeviceSurfaceFixture.Button("s1", 0, 0, withFlows: false);
+		slider.Type = WidgetTypeIds.Slider;
+		_fixture.Home.Widgets.AddRange([slider, DeviceSurfaceFixture.Button("w1", 1, 0)]);
+		var deviceId = await OpenAsync();
+		await SettleUntilAsync(() => Batches(deviceId).Count > 0, "No key image was ever pushed.");
+
+		_fixture.UiBroker.PublishHostSnapshot(SessionOf("s1"), SliderTree(2), 2);
+		await SettleUntilAsync(() => Current(deviceId, 0, 0)?.Slider is not null, "The slider was never described.");
+
+		var pulled = await _fixture.Service.GetKeyImageAsync(deviceId, 0, 0);
+		await Assert.MultipleAsync(async () =>
+		{
+			Assert.That(Current(deviceId, 0, 0)!.Slider,
+				Is.EqualTo(new DeviceKeyImageSlider
+				{
+					WidgetId = "s1",
+					StartX = 0,
+					StartY = 36,
+					EndX = 72,
+					EndY = 36,
+					Left = 0,
+					Top = 24,
+					Width = 72,
+					Height = 24
+				}));
+			Assert.That(pulled!.Slider, Is.EqualTo(Current(deviceId, 0, 0)!.Slider));
+			Assert.That(Current(deviceId, 0, 1)!.Slider, Is.Null);
+			await Task.CompletedTask;
+		});
+	}
+
+	[TestCase("ui.slider", "\"change\"", true)]
+	[TestCase("ui.slider", "\"adjust\"", false)]
+	[TestCase("ui.button", "\"press\"", false)]
+	public async Task A_plugin_tile_describes_a_slider_only_when_its_press_drags_one(
+		string type,
+		string events,
+		bool described)
+	{
+		var tile = DeviceSurfaceFixture.Button("p1", 0, 0);
+		tile.Type = "com.example.mixer.channel";
+		_fixture.Home.Widgets.Add(tile);
+		var deviceId = await OpenAsync();
+		await SettleUntilAsync(() => Batches(deviceId).Count > 0, "No key image was ever pushed.");
+
+		_fixture.UiBroker.PublishHostSnapshot(SessionOf("p1"), SliderTree(2, type, events), 2);
+		await KeyShowsAsync(deviceId, 0, 0, type);
+
+		var image = await _fixture.Service.GetKeyImageAsync(deviceId, 0, 0);
+		Assert.That(image!.Slider?.WidgetId, Is.EqualTo(described ? "p1" : null));
+	}
+
+	[Test]
+	public async Task A_built_in_widget_other_than_the_slider_describes_none()
+	{
+		_fixture.Home.Widgets.Add(DeviceSurfaceFixture.Button("w1", 0, 0));
+		var deviceId = await OpenAsync();
+		await SettleUntilAsync(() => Batches(deviceId).Count > 0, "No key image was ever pushed.");
+
+		_fixture.UiBroker.PublishHostSnapshot(SessionOf("w1"), SliderTree(2), 2);
+		await KeyShowsAsync(deviceId, 0, 0, "ui.slider");
+
+		var image = await _fixture.Service.GetKeyImageAsync(deviceId, 0, 0);
+		Assert.That(image!.Slider, Is.Null);
+	}
+
+	[Test]
+	public async Task A_slider_redrawn_alike_is_not_pushed_again_but_a_moved_slider_is()
+	{
+		var slider = DeviceSurfaceFixture.Button("s1", 0, 0, withFlows: false);
+		slider.Type = WidgetTypeIds.Slider;
+		_fixture.Home.Widgets.Add(slider);
+		var deviceId = await OpenAsync();
+		_fixture.UiBroker.PublishHostSnapshot(SessionOf("s1"), SliderTree(2), 2);
+		await SettleUntilAsync(() => Current(deviceId, 0, 0)?.Slider is not null, "The slider was never described.");
+		var revision = Current(deviceId, 0, 0)!.Revision;
+
+		_fixture.UiBroker.PublishHostSnapshot(SessionOf("s1"), SliderTree(3), 3);
+		await SettleUntilAsync(() => _fixture.KeyImageRenderer.Requests.Count(request
+					=> request.SliderNodeId is not null)
+				>= 2,
+			"The same tree was never drawn again.");
+		await QuietAsync();
+		var afterSame = Current(deviceId, 0, 0)!.Revision;
+
+		_fixture.KeyImageRenderer.SliderBox = new DeviceKeyImageSliderBox(10, 36, 62, 36, 10, 24, 52, 24);
+		_fixture.UiBroker.PublishHostSnapshot(SessionOf("s1"), SliderTree(4), 4);
+		await SettleUntilAsync(() => Current(deviceId, 0, 0)!.Revision > afterSame,
+			"The moved slider was never pushed.");
+
+		await Assert.MultipleAsync(async () =>
+		{
+			Assert.That(afterSame, Is.EqualTo(revision));
+			Assert.That(Current(deviceId, 0, 0)!.Slider!.StartX, Is.EqualTo(10));
 			await Task.CompletedTask;
 		});
 	}

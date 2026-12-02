@@ -218,7 +218,7 @@ internal sealed class DeviceDoubleTapTests
 	}
 
 	[Test]
-	public async Task A_slider_offers_press_release_short_press_and_long_press_whatever_flows_it_carries()
+	public async Task A_slider_offers_press_release_short_and_long_press_and_analog_whatever_flows_it_carries()
 	{
 		_fixture.Home.Widgets.AddRange([
 			WithFlows("plain-slider", 2, WidgetTypeIds.Slider),
@@ -240,7 +240,8 @@ internal sealed class DeviceDoubleTapTests
 				DeviceInteractionKind.Press,
 				DeviceInteractionKind.Release,
 				DeviceInteractionKind.ShortPress,
-				DeviceInteractionKind.LongPress
+				DeviceInteractionKind.LongPress,
+				DeviceInteractionKind.Analog
 			}));
 	}
 }

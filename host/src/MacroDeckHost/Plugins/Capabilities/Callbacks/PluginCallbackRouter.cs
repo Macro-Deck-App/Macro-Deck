@@ -2684,7 +2684,8 @@ public sealed class PluginCallbackRouter : IPluginCallbackRouter
 				Column = image.Column,
 				Revision = image.Revision,
 				ContentType = image.ContentType,
-				Content = image.Content.ToArray()
+				Content = image.Content.ToArray(),
+				Slider = DeviceSurfaceMapper.ToDto(image.Slider)
 			});
 		}
 
@@ -2727,7 +2728,8 @@ public sealed class PluginCallbackRouter : IPluginCallbackRouter
 			Column = image.Column,
 			Revision = image.Revision,
 			ContentType = image.ContentType,
-			TransferId = transferId
+			TransferId = transferId,
+			Slider = DeviceSurfaceMapper.ToDto(image.Slider)
 		});
 	}
 

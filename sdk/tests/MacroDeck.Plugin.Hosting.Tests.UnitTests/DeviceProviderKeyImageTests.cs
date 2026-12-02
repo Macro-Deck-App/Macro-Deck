@@ -118,6 +118,77 @@ public class DeviceProviderKeyImageTests
 		});
 	}
 
+	private static readonly DeviceKeyImageSliderDto _sliderDto = new()
+	{
+		WidgetId = "slider-1",
+		StartX = -40,
+		StartY = 36,
+		EndX = 72,
+		EndY = 36,
+		Left = 0,
+		Top = 20,
+		Width = 72,
+		Height = 32
+	};
+
+	private static readonly DeviceKeyImageSlider _slider = new()
+	{
+		WidgetId = "slider-1",
+		StartX = -40,
+		StartY = 36,
+		EndX = 72,
+		EndY = 36,
+		Left = 0,
+		Top = 20,
+		Width = 72,
+		Height = 32
+	};
+
+	[Test]
+	public async Task A_pushed_picture_says_where_its_slider_lies_and_one_without_says_nothing()
+	{
+		var session = await OpenAsync(Rgba());
+		var raised = Record(session);
+
+		await PushAsync(Inline(0, 0, 1, _red) with { Slider = _sliderDto }, Inline(0, 1, 1, _blue));
+
+		Assert.That(raised.Select(image => image.Slider), Is.EqualTo(new[] { _slider, null }));
+	}
+
+	[Test]
+	public async Task A_picture_that_arrives_over_its_transfer_keeps_its_slider()
+	{
+		var session = await OpenAsync(Rgba());
+		var arrived = new TaskCompletionSource<DeviceKeyImage>(TaskCreationOptions.RunContinuationsAsynchronously);
+		session.KeyImageChanged += (_, e) => arrived.TrySetResult(e.Image);
+
+		await PushAsync(Transferred(0, 0, 1, "transfer-slider") with { Slider = _sliderDto });
+		Deliver("transfer-slider", new byte[200 * 1024]);
+
+		var image = await arrived.Task.WaitAsync(TimeSpan.FromSeconds(5));
+		Assert.That(image.Slider, Is.EqualTo(_slider));
+	}
+
+	[Test]
+	public async Task A_fetched_picture_says_where_its_slider_lies()
+	{
+		var session = await OpenAsync(Rgba());
+		_invoker.Result = JsonSerializer.SerializeToElement(new DevicesKeyImageResult
+			{
+				Row = 0,
+				Column = 0,
+				Revision = 1,
+				ContentType = KeyImageContentTypes.Rgba,
+				Content = _red,
+				Slider = _sliderDto
+			},
+			PluginProtocolJson.Options);
+
+		var image = await session.GetKeyImageAsync(0, 0);
+
+		Assert.That(image!.Slider, Is.EqualTo(_slider));
+	}
+
 	[Test]
 	public async Task A_picture_whose_revision_is_not_newer_than_the_last_one_for_its_cell_is_dropped()
 	{

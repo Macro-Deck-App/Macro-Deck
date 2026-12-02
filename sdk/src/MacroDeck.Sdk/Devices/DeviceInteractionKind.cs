@@ -4,10 +4,10 @@ namespace MacroDeck.Sdk.Devices;
 /// The kind of hardware interaction a device reports through <see cref="IDeviceSession.SendInteractionAsync" />.
 /// </summary>
 /// <remarks>
-/// Only <see cref="Press" />, <see cref="Release" />, <see cref="ShortPress" /> and <see cref="LongPress" />
-/// are executed today; the remaining kinds are accepted by the contract and reported unsupported until a
-/// widget model exists for them. The enum exists so adding kinds later is additive rather than a breaking
-/// change to a smaller one.
+/// Only <see cref="Press" />, <see cref="Release" />, <see cref="ShortPress" />, <see cref="LongPress" /> and, on a
+/// slider, <see cref="Analog" /> are executed today; the remaining kinds are accepted by the contract and reported
+/// unsupported until a widget model exists for them. The enum exists so adding kinds later is additive rather
+/// than a breaking change to a smaller one.
 ///
 /// <para>
 /// The host synthesizes <c>onShortPress</c>/<c>onLongPress</c> from a <see cref="Press" />/
@@ -49,5 +49,20 @@ public enum DeviceInteractionKind
 
 	TouchEnd = 10,
 
+	/// <summary>
+	/// Drags a slider to an absolute track position: <see cref="DeviceInteraction.Value" /> from <c>0</c> at its
+	/// minimum to <c>1</c> at its maximum, clamped and snapped to the slider's step. Report every position the
+	/// drag passes. The host moves the slider to the newest one at most every 100 ms and commits the last one
+	/// once no report has arrived for 300 ms, as when the user lets go of a slider on screen; a variable written
+	/// only on release is written then. Each report is answered <see cref="DeviceInteractionStatus.Accepted" />
+	/// without waiting for a write, and one without a finite <see cref="DeviceInteraction.Value" /> is answered
+	/// <see cref="DeviceInteractionStatus.NotSupported" />.
+	/// <para>
+	/// The built-in Slider lists this kind in <see cref="DeviceSurfaceWidget.SupportedInteractions" />. A tile a
+	/// plugin serves takes it without listing it when the control that claims its press is a slider. A host that
+	/// predates it lists it nowhere and answers <see cref="DeviceInteractionStatus.NotSupported" />. A device that
+	/// shows host-rendered key images turns a touch into the position with <see cref="DeviceKeyImage.Slider" />.
+	/// </para>
+	/// </summary>
 	Analog = 11
 }

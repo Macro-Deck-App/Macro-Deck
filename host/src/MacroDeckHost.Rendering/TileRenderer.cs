@@ -2,6 +2,7 @@ using MacroDeckHost.Rendering.Animation;
 using MacroDeckHost.Rendering.Dom;
 using MacroDeckHost.Rendering.Fit;
 using MacroDeckHost.Rendering.Layout;
+using MacroDeckHost.Rendering.Nodes;
 using MacroDeckHost.Rendering.Paint;
 
 namespace MacroDeckHost.Rendering;
@@ -48,8 +49,34 @@ public sealed class TileRenderer
 			PixelWidth = width,
 			PixelHeight = height,
 			NextChangeAt = NextChange.Of(pipeline),
-			MissingResources = pipeline.Host.MissingResources.Order(StringComparer.Ordinal).ToList()
+			MissingResources = pipeline.Host.MissingResources.Order(StringComparer.Ordinal).ToList(),
+			Slider = SliderOf(pipeline, input.SliderNodeId)
 		};
+	}
+
+	private static TileSlider? SliderOf(TilePipeline pipeline, string? nodeId)
+	{
+		if (nodeId is null)
+		{
+			return null;
+		}
+
+		var element = pipeline.Surface.Descendants()
+			.FirstOrDefault(candidate => string.Equals(candidate.NodeId, nodeId, StringComparison.Ordinal));
+		if (element is null
+			|| !element.Box.Displayed
+			|| !string.Equals(element.Attributes.GetValueOrDefault("data-node-type"),
+				Components.Slider,
+				StringComparison.Ordinal))
+		{
+			return null;
+		}
+
+		var rect = Geometry.BoundingRect(element, pipeline.Surface);
+		return rect.Width > 0 && rect.Height > 0
+			? new TileSlider(new LayoutBox(rect.X, rect.Y, rect.Width, rect.Height),
+				element.Classes.Contains("widget-slider-vertical"))
+			: null;
 	}
 
 	private static IEnumerable<Element> TextsOf(Element node)

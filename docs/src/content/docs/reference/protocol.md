@@ -232,6 +232,11 @@ are listed in the descriptor's `capabilityKinds`:
   `session.key-images` operation and the `devices` host API's `key-image`. The host sends the new operation
   and member only to a plugin that negotiated version `3`, and a host that predates them never sends them
   and answers `key-image` with `CAPABILITY_UNSUPPORTED`. See [Key images](/features/devices/#key-images).
+- A key picture (`DeviceSessionKeyImageDto` on `session.key-images`, `DevicesKeyImageResult` from
+  `key-image`) gained the optional `slider` (`DeviceKeyImageSliderDto`, the SDK's `DeviceKeyImage.Slider`),
+  additively in major `3` and within `device-provider` capability version `3`: where a slider a touch can
+  drag lies on that picture and which widget it reports for. A plugin that predates it ignores the member;
+  a host that predates it never sends it. See [Sliders on a picture](/features/devices/#key-images).
 - The key-image format (`LayoutKeyImageFormatDto`, on the `layout-provider` grid and on `session.open`)
   gained the optional `cornerRadius` (`LayoutKeyImageFormat.CornerRadius`), additively in major `3` and
   within `device-provider` capability version `3`: a fixed corner radius in pixels of one key picture. An
