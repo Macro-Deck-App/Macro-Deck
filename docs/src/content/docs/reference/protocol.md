@@ -336,7 +336,9 @@ The `locale` host API (`time-of-day-format`) and the push-only `http` host API w
 host that predates `locale` answers `CAPABILITY_UNSUPPORTED`, which `MacroDeck.Plugin.Hosting` turns into the
 plugin's current culture with a 24-hour clock; a host that predates `http` pushes nothing, so the SDK reports
 its default User-Agent. Integration storage is not a host API: the SDK keeps it in the plugin's own data
-directory.
+directory. `locale` later gained `language` and a revisioned `locale` `host.state` push of the language the
+same way; a host that predates them answers `CAPABILITY_UNSUPPORTED`, which the SDK turns into the plugin's
+current UI culture, and pushes nothing.
 
 The `deck` snapshot carries `folders`, `profiles`, `clients` and `revision`. Each entry in `folders` has
 `id` and `label`, plus `profileId`, `parentId` (absent for a top-level folder) and `order`, its sort key among

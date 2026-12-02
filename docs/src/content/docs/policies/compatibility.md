@@ -528,6 +528,13 @@ What did **not** need a major:
   `maxWidgetTypeRegistrationsPerSecond`, `maxWidgetTypeRegistrationBurst` and `maxWidgetTypesPerPlugin`
   descriptor limits, all within major `3`. A plugin built before it gets more room and keeps working; an
   older host omits the limits and refuses past the callback throttle as before.
+- [Reading the language](/features/localization/#reading-the-language) added `ILocaleApi.GetLanguageAsync`,
+  a default interface member answering the process's `CultureInfo.CurrentUICulture`, the
+  `ILocaleApi.LanguageChanged` event, a default that never raises, and `LanguageChangedEventArgs`; the
+  `locale` host API gained `language` and a revisioned `locale` `host.state` push, all within major `3`. An
+  `ILocaleApi` implemented before it keeps compiling and loading. An older host answers `language` with
+  `CAPABILITY_UNSUPPORTED`, which the SDK turns into the process's UI culture, and pushes nothing, so the
+  event never fires; an older SDK ignores the push. `FakeLocaleApi` gained `Language` and `ChangeLanguage`.
 - Localization moved the **UI model** major, not this one - see [the localization major](#the-localization-major).
 
 **Negotiation happens exactly once**, in `POST /api/plugins/sessions`:

@@ -495,7 +495,11 @@ public static class HostOperations
 		/// the Macro Deck interface and the hour cycle the user chose, or the operating system's.</summary>
 		public const string TimeOfDayFormat = "time-of-day-format";
 
-		public static readonly IReadOnlyList<string> All = [TimeOfDayFormat];
+		/// <summary>Takes no arguments and answers a <see cref="LocaleLanguageResult" />: the culture of the Macro
+		/// Deck interface. A host that predates it answers <c>CAPABILITY_UNSUPPORTED</c>.</summary>
+		public const string Language = "language";
+
+		public static readonly IReadOnlyList<string> All = [TimeOfDayFormat, Language];
 	}
 
 	/// <summary>The <c>http</c> host api is push-only, so it declares no operations.</summary>

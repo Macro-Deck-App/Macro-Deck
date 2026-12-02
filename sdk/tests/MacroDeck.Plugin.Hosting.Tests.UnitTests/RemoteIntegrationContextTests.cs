@@ -56,7 +56,7 @@ public class RemoteIntegrationContextTests
 			new RemoteColorApi(_invoker, new PluginConnectionState(), stateCache, Serilog.Core.Logger.None),
 			new RemoteNotificationService(_invoker, new PluginConnectionState(), new NotificationResultStore()),
 			weatherProvider: new RemoteWeatherProviderApi(_invoker),
-			locale: new RemoteLocaleApi(_invoker),
+			locale: new RemoteLocaleApi(_invoker, stateCache, Serilog.Core.Logger.None),
 			musicPlayers: new RemoteMusicPlayerApi(stateCache, _invoker, Serilog.Core.Logger.None));
 	}
 
@@ -153,6 +153,9 @@ public class RemoteIntegrationContextTests
 		yield return Case(HostApis.Locale,
 			HostOperations.Locale.TimeOfDayFormat,
 			(context, invoker) => context.Locale.GetTimeOfDayFormatAsync());
+		yield return Case(HostApis.Locale,
+			HostOperations.Locale.Language,
+			(context, invoker) => context.Locale.GetLanguageAsync());
 
 		yield return Case(HostApis.MusicPlayers,
 			HostOperations.MusicPlayers.AlbumColor,

@@ -110,7 +110,7 @@ x-macrodeck-host-operations:
   colors: [resolve, watches]
   batteries: [publish, remove, sync, withdraw]
   weather: [snapshots-changed]
-  locale: [time-of-day-format]
+  locale: [time-of-day-format, language]
   http: []
   companion-devices: [wait, send, request, screenshot]
   music-players: [album-color]
@@ -810,7 +810,7 @@ components:
             colors api it is a ColorWatchStateDto, for the batteries api a BatteryStateDto, for the adb
             api an AdbStateDto, for the http api an HttpStateDto, for the companion-devices api a
             CompanionDevicesStateDto, for the music-players api a MusicPlayersStateDto, for the
-            desktop-notifications api a DesktopNotificationsStateDto.
+            desktop-notifications api a DesktopNotificationsStateDto, for the locale api a LocaleStateDto.
 
     ColorsResolveArguments:
       type: object
@@ -1110,6 +1110,34 @@ components:
         hourCycle:
           type: string
           enum: [h12, h23]
+
+    LocaleLanguageResult:
+      type: object
+      description: >-
+        Mirrors MacroDeck.Plugin.Protocol.Callbacks.LocaleLanguageResult, the result of locale/language,
+        which takes no arguments: the culture of the Macro Deck interface, the language set in Macro Deck.
+        A culture the plugin cannot load falls back to the plugin's current UI culture. A host that
+        predates the operation answers CAPABILITY_UNSUPPORTED.
+      required: [culture]
+      properties:
+        culture:
+          type: string
+
+    LocaleStateDto:
+      type: object
+      description: >-
+        Mirrors MacroDeck.Plugin.Protocol.Callbacks.LocaleStateDto, the data of a locale host.state, the
+        same for every plugin, sent on registration and whenever the user changes the language: the
+        culture of the Macro Deck interface. A push whose revision is at or below the last one applied
+        in the same session is stale. A host that predates it pushes nothing, and an SDK that predates it
+        ignores the push.
+      required: [revision, culture]
+      properties:
+        revision:
+          type: integer
+          format: int64
+        culture:
+          type: string
 
     HttpStateDto:
       type: object

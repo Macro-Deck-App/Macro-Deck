@@ -60,6 +60,8 @@ internal sealed class HostStateCache
 
 	public event Action? MusicPlayersChanged;
 
+	public event Action? LocaleChanged;
+
 	public event Action? WidgetsChanged;
 
 	/// <summary>Applies one <c>host.state</c> push, replacing whatever was cached for its API.</summary>
@@ -116,6 +118,16 @@ internal sealed class HostStateCache
 			if (ApplyRevisioned(api, payload.Data))
 			{
 				MusicPlayersChanged?.Invoke();
+			}
+
+			return;
+		}
+
+		if (string.Equals(api, Protocol.Callbacks.HostApis.Locale, StringComparison.Ordinal))
+		{
+			if (ApplyRevisioned(api, payload.Data))
+			{
+				LocaleChanged?.Invoke();
 			}
 
 			return;
