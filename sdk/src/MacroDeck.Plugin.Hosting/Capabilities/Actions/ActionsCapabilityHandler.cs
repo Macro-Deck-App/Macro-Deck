@@ -41,9 +41,7 @@ internal sealed class ActionsCapabilityHandler(IEnumerable<IPluginIntegration> i
 	{
 		return
 		[
-			.. _integrations
-				.SelectMany(integration => integration.Actions)
-				.Where(action => action.RunsHere())
+			.. RunnableActions()
 				.Select(action => new DeclaredCapability
 				{
 					Kind = CapabilityKinds.Actions,
@@ -74,21 +72,13 @@ internal sealed class ActionsCapabilityHandler(IEnumerable<IPluginIntegration> i
 	}
 
 	/// <summary>
-	/// The declared catalogue for every action in the process, keyed the same way
+	/// The declared catalogue for every action in the process that runs on this platform, keyed the same way
 	/// <see cref="DeclareCapabilities" /> keys the plugin's declaration - see the class remarks on why
 	/// that has to be a plugin-wide, not per-integration, namespace.
 	/// </summary>
 	private CapabilityInvocationResult Describe()
 	{
-		var payload = new ActionCatalogPayload
-		{
-			Actions =
-			[
-				.. _integrations
-					.SelectMany(integration => integration.Actions)
-					.Select(ToDto)
-			]
-		};
+		var payload = new ActionCatalogPayload { Actions = [.. RunnableActions().Select(ToDto)] };
 
 		return CapabilityInvocationResult.Ok(payload);
 	}
@@ -336,10 +326,17 @@ internal sealed class ActionsCapabilityHandler(IEnumerable<IPluginIntegration> i
 
 	private IActionDefinition? Find(string localId)
 	{
+		return RunnableActions()
+			.FirstOrDefault(action => string.Equals(action.Id, localId, StringComparison.Ordinal));
+	}
+
+	// Declare, describe and every per-action operation must see the same set, or the host lists an action
+	// that then fails as unavailable.
+	private IEnumerable<IActionDefinition> RunnableActions()
+	{
 		return _integrations
 			.SelectMany(integration => integration.Actions)
-			.Where(action => action.RunsHere())
-			.FirstOrDefault(action => string.Equals(action.Id, localId, StringComparison.Ordinal));
+			.Where(action => action.RunsHere());
 	}
 
 	private static ActionDescriptorDto ToDto(IActionDefinition action)

@@ -153,7 +153,9 @@ before `AllowAlpha` ignores it.
 and **is still sent to the executor** - never infer anything from a field being hidden.
 
 Set `Platforms` on the definition only when the capability does not exist on other platforms at all
-(hibernation on macOS); the action is then neither listed nor executable there.
+(hibernation on macOS); the action is then neither listed nor executable there. A plugin built on an SDK
+released up to 3.1.0-beta.5 still lists such an action to Macro Deck, which then fails when it runs;
+rebuild on a newer SDK (see [behaviour changes](/ui/reference/compatibility/#behaviour-changes-that-moved-no-version)).
 
 `Role` names a job the action does for Macro Deck itself, one of the `ActionRoles` values, and is `null`
 for an ordinary action. A role fixes the parameters: `ActionRoles.LaunchApplication` takes a required
