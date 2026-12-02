@@ -156,6 +156,58 @@ public class RemoteWidgetDataAndHistoryTests
 	}
 
 	[Test]
+	public async Task The_owned_widget_list_arrives_as_the_host_answered_it()
+	{
+		var host = new ScriptedHost
+		{
+			Answer = (_, _) => JsonSerializer.SerializeToElement(new WidgetsListOwnedResult
+				{
+					Widgets =
+					[
+						new OwnedWidgetDto { WidgetId = "w1", WidgetTypeId = "com.example::board" },
+						new OwnedWidgetDto { WidgetId = "w2", WidgetTypeId = "com.example::dice" }
+					],
+					Truncated = true
+				},
+				PluginProtocolJson.Options)
+		};
+
+		var owned = await Widgets(host).GetOwnedWidgetsAsync();
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(host.Calls.Single(), Is.EqualTo((HostApis.Widgets, HostOperations.Widgets.ListOwned)));
+			Assert.That(owned?.Widgets.Select(widget => (widget.WidgetId, widget.WidgetTypeId)),
+				Is.EqualTo(new[] { ("w1", "com.example::board"), ("w2", "com.example::dice") }));
+			Assert.That(owned?.IsTruncated, Is.True);
+		});
+	}
+
+	[Test]
+	public async Task A_macro_deck_without_the_owned_widget_list_answers_not_known()
+	{
+		var host = new ScriptedHost { Failure = Unsupported() };
+
+		var owned = await Widgets(host).GetOwnedWidgetsAsync();
+
+		Assert.That(owned, Is.Null);
+	}
+
+	[Test]
+	public async Task The_owned_widget_list_is_reachable_through_the_context_view()
+	{
+		var host = new ScriptedHost
+		{
+			Answer = (_, _) => JsonSerializer.SerializeToElement(new WidgetsListOwnedResult { Widgets = [] },
+				PluginProtocolJson.Options)
+		};
+
+		var owned = await Widgets(host).Lifecycle.GetOwnedWidgetsAsync();
+
+		Assert.That(owned?.Widgets, Is.Empty);
+	}
+
+	[Test]
 	public async Task A_widget_data_write_sends_the_widget_and_its_data_to_the_host()
 	{
 		var host = new ScriptedHost();

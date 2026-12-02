@@ -88,6 +88,7 @@ x-macrodeck-limits:
   maxEmailInboxes: 32
   maxEmailMessages: 50
   maxWidgetDataBytes: 65536
+  maxOwnedWidgetListBytes: 196608
   maxWidgetDataWritesPerSecond: 2
   maxWidgetDataWriteBurst: 5
   maxWidgetTypeRegistrationsPerSecond: 32

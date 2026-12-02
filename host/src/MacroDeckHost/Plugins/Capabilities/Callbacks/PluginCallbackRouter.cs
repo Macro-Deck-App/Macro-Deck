@@ -988,6 +988,17 @@ public sealed class PluginCallbackRouter : IPluginCallbackRouter
 				: HostCallbackResult.Ok();
 		}
 
+		if (payload.Operation == HostOperations.Widgets.ListOwned)
+		{
+			if (_widgetData is null)
+			{
+				return UnknownOperation(payload);
+			}
+
+			// pluginId comes from the connection, so a plugin only ever lists widgets of its own types.
+			return HostCallbackResult.Ok(OwnedWidgetListWire.ToResult(_widgetData.ListOwned(pluginId)));
+		}
+
 		if (payload.Operation == HostOperations.Widgets.SetData)
 		{
 			var setData = Deserialize<WidgetsSetDataArguments>(payload.Arguments);

@@ -119,7 +119,12 @@ public static class HostOperations
 		/// operation answers <c>CAPABILITY_UNSUPPORTED</c>; the SDK reports that as unsupported.</summary>
 		public const string SetData = "set-data";
 
-		public static readonly IReadOnlyList<string> All = [Apply, InvalidateIcon, GetData, SetData];
+		/// <summary>Answers the ids and type ids of the widgets whose types the calling plugin registered,
+		/// within <c>ProtocolLimits.MaxOwnedWidgetListBytes</c>, and whether the list was cut there. A host that
+		/// predates the operation answers <c>CAPABILITY_UNSUPPORTED</c>; the SDK reports that as no list.</summary>
+		public const string ListOwned = "list-owned";
+
+		public static readonly IReadOnlyList<string> All = [Apply, InvalidateIcon, GetData, SetData, ListOwned];
 	}
 
 	public static class Notifications

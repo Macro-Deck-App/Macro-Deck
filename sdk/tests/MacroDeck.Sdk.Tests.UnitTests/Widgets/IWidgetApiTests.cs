@@ -40,6 +40,16 @@ public class WidgetApiTests
 	}
 
 	[Test]
+	public async Task GetOwnedWidgetsAsync_answers_not_known_for_an_implementer_that_predates_it()
+	{
+		IWidgetApi widgets = new Minimal();
+
+		var owned = await widgets.GetOwnedWidgetsAsync();
+
+		Assert.That(owned, Is.Null);
+	}
+
+	[Test]
 	public void A_snapshot_built_the_way_an_earlier_sdk_built_it_has_no_placement()
 	{
 		using var data = JsonDocument.Parse("{}");

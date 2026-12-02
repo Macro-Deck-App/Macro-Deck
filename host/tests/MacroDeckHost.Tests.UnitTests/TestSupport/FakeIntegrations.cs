@@ -1241,9 +1241,11 @@ internal sealed class FakeScriptApi : IScriptApi
 
 internal sealed class FakeWidgetApi : IWidgetApi
 {
+	public List<WidgetTargetInfo> Widgets { get; } = [];
+
 	public IReadOnlyList<WidgetTargetInfo> GetWidgets()
 	{
-		return [];
+		return [.. Widgets];
 	}
 
 	public bool Exists(string widgetId)
