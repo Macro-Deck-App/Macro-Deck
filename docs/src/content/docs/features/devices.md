@@ -476,7 +476,8 @@ public async Task OnSessionOpenedAsync(IDeviceSession session, CancellationToken
 - **Rate:** Macro Deck caps updates at the layout's `Visuals.MaxUpdatesPerSecond`, or 30 per second when
   that is unset.
 - **Press feedback:** a `Press` the host accepts redraws every key of that widget in the pressed look (the
-  tile slightly smaller and lightened, as in the web client) and raises those pictures through
+  tile lightened and drawn at 85% of its size inside a black frame, the way a hardware deck shows a held
+  key) and raises those pictures through
   `KeyImageChanged`; the `Release` raises the resting pictures again. The pressed look stays on the keys
   for at least 60 ms after it was raised, so a short tap is visible, and a `ShortPress` or `LongPress`
   shows it for that long. The pictures are drawn beside the press, never in its way: the interaction result

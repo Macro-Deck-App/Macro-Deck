@@ -6,7 +6,7 @@ internal static class Motion
 
 	public const double PressTintAlpha = 0.2;
 
-	public const double PressScale = 0.95;
+	public const double KeyPressScale = 0.85;
 
 	public const int CrossfadeMs = 220;
 
