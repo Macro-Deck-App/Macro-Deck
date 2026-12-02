@@ -251,4 +251,77 @@ public static class ProtocolLimits
 	/// <summary>Bounds the messages a <c>snapshot</c> reply carries, and the <c>maxMessages</c> a host may
 	/// ask for.</summary>
 	public const int MaxEmailMessages = 50;
+
+	/// <summary>Bounds the serialized widget list of one <c>widgets</c>/<c>list-owned</c> reply, below
+	/// <see cref="MaxMessageBytes" /> so the reply plus its envelope fits one frame. A list that would exceed
+	/// it leaves the remaining widgets out and says so in <c>Truncated</c>.</summary>
+	public const int MaxOwnedWidgetListBytes = 192 * 1024;
+
+	/// <summary>Bounds the data one <c>widgets</c>/<c>set-data</c> may store, in UTF-8 bytes of its JSON.
+	/// Larger data is refused with <c>PAYLOAD_TOO_LARGE</c>.</summary>
+	public const int MaxWidgetDataBytes = 64 * 1024;
+
+	/// <summary>The sustained rate of <c>widgets</c>/<c>set-data</c> calls one plugin may make. Every accepted
+	/// write persists the profile and reaches every connected client, so the bound is deliberately low.</summary>
+	public const int MaxWidgetDataWritesPerSecond = 2;
+
+	/// <summary>The burst of <c>widgets</c>/<c>set-data</c> calls one plugin may make above
+	/// <see cref="MaxWidgetDataWritesPerSecond" />. Further calls are refused with <c>RATE_LIMITED</c>.</summary>
+	public const int MaxWidgetDataWriteBurst = 5;
+
+	/// <summary>The sustained rate of <c>widget-types</c> calls, <c>register</c> and <c>unregister</c> together,
+	/// one plugin may make. They are charged to this budget instead of the per-plugin callback throttle.</summary>
+	public const int MaxWidgetTypeRegistrationsPerSecond = 32;
+
+	/// <summary>The burst of <c>widget-types</c> calls one plugin may make above
+	/// <see cref="MaxWidgetTypeRegistrationsPerSecond" />. Further calls are refused with
+	/// <c>RATE_LIMITED</c>.</summary>
+	public const int MaxWidgetTypeRegistrationBurst = 256;
+
+	/// <summary>How many widget types one plugin may have registered at a time. Registering a new id beyond it
+	/// is refused with <c>WIDGET_TYPE_QUOTA_EXCEEDED</c>; replacing a registered type is not.</summary>
+	public const int MaxWidgetTypesPerPlugin = 1024;
+
+	/// <summary>The sustained rate of host callbacks one plugin may make that no budget of their own covers.
+	/// Further calls are refused with <c>RATE_LIMITED</c>.</summary>
+	public const int MaxHostCallbacksPerSecond = 10;
+
+	/// <summary>The burst of host callbacks one plugin may make above
+	/// <see cref="MaxHostCallbacksPerSecond" />.</summary>
+	public const int MaxHostCallbackBurst = 20;
+
+	/// <summary>The sustained rate of <c>ui</c> <c>register-resource</c>, <c>remove-resource</c> and
+	/// <c>register-music-player-artwork</c> calls, together, one plugin may make. They are charged to this
+	/// budget instead of the per-plugin callback throttle.</summary>
+	public const int MaxUiResourceRegistrationsPerSecond = 64;
+
+	/// <summary>The burst of UI resource calls one plugin may make above
+	/// <see cref="MaxUiResourceRegistrationsPerSecond" />, enough to register a full
+	/// <see cref="MaxUiResourcesPerPlugin" /> quota twice over.</summary>
+	public const int MaxUiResourceRegistrationBurst = 2 * MaxUiResourcesPerPlugin;
+
+	/// <summary>The sustained rate of <c>ui</c> <c>register-music-player-artwork</c> calls one plugin may make,
+	/// charged on top of <see cref="MaxUiResourceRegistrationsPerSecond" />.</summary>
+	public const int MaxMusicPlayerArtworkRegistrationsPerSecond = 4;
+
+	/// <summary>The burst of <c>register-music-player-artwork</c> calls one plugin may make above
+	/// <see cref="MaxMusicPlayerArtworkRegistrationsPerSecond" />.</summary>
+	public const int MaxMusicPlayerArtworkRegistrationBurst = 16;
+
+	/// <summary>The sustained rate of <c>video-streams</c> calls one plugin may make. They are charged to this
+	/// budget instead of the per-plugin callback throttle.</summary>
+	public const int MaxVideoStreamCallsPerSecond = 32;
+
+	/// <summary>The burst of <c>video-streams</c> calls one plugin may make above
+	/// <see cref="MaxVideoStreamCallsPerSecond" />.</summary>
+	public const int MaxVideoStreamCallBurst = 64;
+
+	/// <summary>The sustained rate of <c>messaging</c> <c>publish</c>, <c>send</c> and <c>request</c> calls,
+	/// together, one plugin may make. They are charged to this budget instead of the per-plugin callback
+	/// throttle.</summary>
+	public const int MaxMessagingCallsPerSecond = 50;
+
+	/// <summary>The burst of <c>messaging</c> calls one plugin may make above
+	/// <see cref="MaxMessagingCallsPerSecond" />.</summary>
+	public const int MaxMessagingCallBurst = 100;
 }

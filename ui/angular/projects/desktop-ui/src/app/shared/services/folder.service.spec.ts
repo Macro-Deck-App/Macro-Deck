@@ -91,6 +91,8 @@ describe('FolderService widget layout', () => {
       'updateFolder',
       'updateWidget',
       'setWidgetsPinned',
+      'copyWidgetStyle',
+      'pasteWidgetStyle',
       'onWidgetTypeCatalogChanged',
       'getWidgetTypes',
     ]);
@@ -153,6 +155,60 @@ describe('FolderService widget layout', () => {
 
       expect(service.maxRows()).toBe(4);
       expect(service.maxCols()).toBe(6);
+    });
+  });
+
+  describe('device widget span limits', () => {
+    function limitedProfile(): Profile {
+      return stubProfile({
+        layout: {
+          rows: 3, columns: 5, rowsLocked: true, columnsLocked: true,
+          constraint: {
+            rows: 3, columns: 5, minRows: 3, maxRows: 3, minColumns: 5, maxColumns: 5,
+            rowsLocked: true, columnsLocked: true, deviceName: 'Stream Deck',
+            maxWidgetColumns: 1, maxWidgetRows: 2, maxWidgetColumnsDeviceName: 'Stream Deck',
+            maxWidgetRowsDeviceName: 'Macro Pad',
+          },
+        },
+      });
+    }
+
+    it('reports a size over a limit with the device of that axis', () => {
+      currentProfile = limitedProfile();
+
+      expect(service.widgetSpanError([{ w: 2, h: 1 }])?.message).toBe('Stream Deck can\'t show a widget this large.');
+      expect(service.widgetSpanError([{ w: 1, h: 3 }])?.message).toBe('Macro Pad can\'t show a widget this large.');
+      expect(service.widgetSpanError([{ w: 1, h: 2 }])).toBeNull();
+    });
+
+    it('reports nothing when no device limits spans', () => {
+      currentProfile = stubProfile();
+
+      expect(service.widgetSpanError([{ w: 4, h: 3 }])).toBeNull();
+    });
+
+    it('turns the host refusal of a resize into the localized message', async () => {
+      currentProfile = limitedProfile();
+      apiSpy.updateWidgetPositions.and.resolveTo({
+        success: false,
+        error: { code: 'SpanLimitedByDevice', message: 'Stream Deck limits widgets to 1 x 2' },
+      });
+
+      const result = await service.commitWidgetLayout(new Map([[widgetAId, { x: 2, y: 0, w: 2, h: 1 }]]));
+
+      expect(result.error?.message).toBe('Stream Deck can\'t show a widget this large.');
+    });
+
+    it('passes other host refusals through unchanged', async () => {
+      currentProfile = limitedProfile();
+      apiSpy.updateWidgetPositions.and.resolveTo({
+        success: false,
+        error: { code: 'PositionOccupied', message: 'nope' },
+      });
+
+      const result = await service.commitWidgetLayout(new Map([[widgetAId, { x: 2, y: 0, w: 1, h: 1 }]]));
+
+      expect(result.error).toEqual({ code: 'PositionOccupied', message: 'nope' });
     });
   });
 
@@ -913,6 +969,34 @@ describe('FolderService widget layout', () => {
       await service.setWidgetBorderRadius(null);
       expect(service.folders()[0].borderRadius).toBeNull();
       expect(apiSpy.updateFolder).toHaveBeenCalledWith({ id: folderId, widgetBorderRadius: -1 });
+    });
+  });
+
+  describe('widget style', () => {
+    const notFound = { code: 'NOT_FOUND', message: { $localized: { scope: 'macrodeck.app', key: 'Errors.Widgets.NotFound' } } };
+
+    it('hands back the copied style of a widget', async () => {
+      apiSpy.copyWidgetStyle.and.resolveTo({ success: true, style: 'style-1' });
+
+      expect(await service.copyWidgetStyle('w1')).toEqual({ success: true, data: 'style-1' });
+    });
+
+    it('reports a refused paste with the host message as readable text', async () => {
+      apiSpy.pasteWidgetStyle.and.resolveTo({ success: false, error: notFound as never });
+
+      const result = await service.pasteWidgetStyle('style-1', ['w1', 'w2']);
+
+      expect(apiSpy.pasteWidgetStyle).toHaveBeenCalledOnceWith({ widgetIds: ['w1', 'w2'], style: 'style-1' });
+      expect(result.success).toBeFalse();
+      expect(result.error?.message).toBe('Widget not found');
+    });
+
+    it('reports a failed request instead of throwing', async () => {
+      apiSpy.copyWidgetStyle.and.rejectWith(new Error('offline'));
+      apiSpy.pasteWidgetStyle.and.rejectWith(new Error('offline'));
+
+      expect((await service.copyWidgetStyle('w1')).success).toBeFalse();
+      expect((await service.pasteWidgetStyle('style-1', ['w1'])).success).toBeFalse();
     });
   });
 

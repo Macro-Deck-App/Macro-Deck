@@ -33,7 +33,10 @@ public sealed class PluginAssetReceiver : IPluginAssetReceiver
 
 		if (string.IsNullOrEmpty(assetId)
 			|| !AssetKinds.IsKnown(kind)
-			|| kind is AssetKinds.AndroidScreenshot or AssetKinds.CompanionScreenshot or AssetKinds.UiUpload
+			|| kind is AssetKinds.AndroidScreenshot
+				or AssetKinds.CompanionScreenshot
+				or AssetKinds.UiUpload
+				or AssetKinds.KeyImage
 			|| string.IsNullOrEmpty(mimeType)
 			|| string.IsNullOrEmpty(contentHash)
 			|| totalBytes < 0)
@@ -200,7 +203,7 @@ public sealed class PluginAssetReceiver : IPluginAssetReceiver
 
 	private static AssetOperationResult? CheckUiResource(string assetId, string mimeType, int totalBytes)
 	{
-		if (!UiResourceRules.IsSupportedMediaType(mimeType))
+		if (!UiResourceRules.IsRegistrableMediaType(mimeType))
 		{
 			return AssetOperationResult.Fail(ProtocolErrorCodes.InvalidPayload,
 				$"Asset '{assetId}' has media type '{mimeType}', which a UI resource cannot have.");

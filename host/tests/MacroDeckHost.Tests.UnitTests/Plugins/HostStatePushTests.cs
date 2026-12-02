@@ -4,12 +4,14 @@ using MacroDeck.Plugin.Protocol.Callbacks;
 using MacroDeck.Plugin.Protocol.Envelope;
 using MacroDeck.Plugin.Protocol.Serialization;
 using MacroDeck.Plugin.Protocol.Versioning;
+using MacroDeck.Sdk.Widgets;
 using MacroDeckHost.Application.Deck;
 using MacroDeckHost.Application.Events;
 using MacroDeckHost.Application.Logging;
 using MacroDeckHost.Application.Paths;
 using MacroDeckHost.Application.Plugins;
 using MacroDeckHost.Application.Services;
+using MacroDeckHost.Domain.Entities;
 using MacroDeckHost.Infrastructure.Persistence;
 using MacroDeckHost.Plugins.Capabilities.Callbacks;
 using Mediator;
@@ -99,6 +101,8 @@ public class HostStatePushTests
 			.SetName("A script change pushes the scripts state");
 		yield return new TestCaseData(new ProfileDeletedNotification(Guid.NewGuid()), HostApis.Deck)
 			.SetName("A deck change pushes the deck state");
+		yield return new TestCaseData(new VirtualProfilesAnnouncedNotification("com.example.plugin"), HostApis.Deck)
+			.SetName("A virtual profile change pushes the deck state");
 	}
 
 	[TestCaseSource(nameof(StateChanges))]
@@ -107,6 +111,49 @@ public class HostStatePushTests
 		await _host.Services.GetRequiredService<IPublisher>().Publish(notification);
 
 		Assert.That(PushedApis(), Does.Contain(api));
+	}
+
+	private static IEnumerable<TestCaseData> PlacementChanges()
+	{
+		var folder = new FolderEntity { Id = Guid.NewGuid(), Name = "Board", Order = 0, ProfileId = Guid.NewGuid() };
+		yield return new TestCaseData(new WidgetPositionsUpdatedNotification(folder.Id, [], [])).SetName(
+			"A widget move reaches plugins and integrations");
+		yield return new TestCaseData(new WidgetsDeletedNotification(folder.Id, [Guid.NewGuid()])).SetName(
+			"A widget leaving its folder reaches plugins and integrations");
+		yield return new TestCaseData(new FolderUpdatedNotification(folder)).SetName(
+			"A folder grid change reaches plugins and integrations");
+		yield return new TestCaseData(new FolderDeletedNotification(folder.Id)).SetName(
+			"A deleted folder reaches plugins and integrations");
+		yield return new TestCaseData(new FoldersReorderedNotification(folder.ProfileId, [folder])).SetName(
+			"A moved folder reaches plugins and integrations");
+		yield return new TestCaseData(new ProfileUpdatedNotification(new ProfileEntity
+			{
+				Id = folder.ProfileId, Name = "Stream"
+			}))
+			.SetName("A profile default grid change reaches plugins and integrations");
+		yield return new TestCaseData(new ProfileDeletedNotification(folder.ProfileId)).SetName(
+			"A deleted profile reaches plugins and integrations");
+	}
+
+	[TestCaseSource(nameof(PlacementChanges))]
+	public async Task A_change_that_can_move_a_widget_pushes_widgets_and_raises_WidgetsChanged(
+		INotification notification)
+	{
+		var raised = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+		var widgets = _host.Services.GetRequiredService<IWidgetApi>();
+		EventHandler handler = (_, _) => raised.TrySetResult();
+		widgets.WidgetsChanged += handler;
+		try
+		{
+			await _host.Services.GetRequiredService<IPublisher>().Publish(notification);
+			await raised.Task.WaitAsync(TimeSpan.FromSeconds(5));
+		}
+		finally
+		{
+			widgets.WidgetsChanged -= handler;
+		}
+
+		Assert.That(PushedApis(), Does.Contain(HostApis.Widgets));
 	}
 
 	[Test]
@@ -141,6 +188,24 @@ public class HostStatePushTests
 			Assert.That(afterMove.Revision, Is.GreaterThan(afterReport.Revision));
 			Assert.That(afterLeave.Revision, Is.GreaterThan(afterMove.Revision));
 			Assert.That(revisions, Is.Unique);
+		});
+	}
+
+	[Test]
+	public async Task A_device_session_is_pushed_to_plugins_as_one()
+	{
+		var clients = _host.Services.GetRequiredService<DeckClientTracker>();
+		var deviceId = Guid.NewGuid();
+
+		clients.Publish(clients.Report("push-tab", null, "p1", "f1"));
+		clients.Publish(clients.Report(DeviceOrigin.For(deviceId), deviceId, "p1", "f1"));
+		var state = await LatestDeckStateAsync(pushed => pushed.Clients.Count == 2);
+
+		var pushed = state.Clients.ToDictionary(client => client.ClientId, StringComparer.Ordinal);
+		Assert.Multiple(() =>
+		{
+			Assert.That(pushed["push-tab"].IsDeviceSession, Is.False);
+			Assert.That(pushed[DeviceOrigin.For(deviceId)].IsDeviceSession, Is.True);
 		});
 	}
 

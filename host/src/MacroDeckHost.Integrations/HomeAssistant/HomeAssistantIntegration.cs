@@ -43,6 +43,7 @@ public sealed class HomeAssistantIntegration
 	internal const string CertificateIssueId = "certificate-untrusted";
 	internal const string UnreachableIssueId = "unreachable";
 	internal const string MissingEntitiesIssueId = "missing-entities";
+	internal const string LimitedEventAccessIssueId = "limited-event-access";
 
 	private const int NamedMissingEntities = 5;
 
@@ -362,6 +363,17 @@ public sealed class HomeAssistantIntegration
 					connection.Uri.ToString()),
 				Severity = IntegrationIssueSeverity.Warning,
 				ActionLabel = AppStrings.Integrations.HomeAssistant.Issues.OpenSetupAction()
+			});
+		}
+
+		if (connection is { IsConnected: true, LimitedEventAccess: true })
+		{
+			issues.Add(new IntegrationIssue
+			{
+				Id = LimitedEventAccessIssueId,
+				Title = AppStrings.Integrations.HomeAssistant.Issues.LimitedEventAccessTitle(),
+				Description = AppStrings.Integrations.HomeAssistant.Issues.LimitedEventAccessDescription(),
+				Severity = IntegrationIssueSeverity.Info
 			});
 		}
 

@@ -92,6 +92,22 @@ public static class ProtocolErrorCodes
 	/// <c>host:desktop-notifications</c>.</summary>
 	public const string DesktopNotificationsNotAllowed = "DESKTOP_NOTIFICATIONS_NOT_ALLOWED";
 
+	/// <summary>A <c>widgets</c>/<c>set-data</c> naming a widget that does not exist.</summary>
+	public const string WidgetNotFound = "WIDGET_NOT_FOUND";
+
+	/// <summary>A <c>widgets</c>/<c>set-data</c> naming a widget whose type another provider or Macro Deck
+	/// itself provides.</summary>
+	public const string WidgetNotOwned = "WIDGET_NOT_OWNED";
+
+	/// <summary>A <c>widgets</c>/<c>set-data</c> whose data is not a JSON object, violates the type's declared
+	/// data schema or references a secret the widget did not already reference.</summary>
+	public const string WidgetDataInvalid = "WIDGET_DATA_INVALID";
+
+	/// <summary>A <c>widget-types</c>/<c>register</c> of a new widget type id refused because the plugin already has
+	/// <see cref="Limits.ProtocolLimits.MaxWidgetTypesPerPlugin" /> types registered. Nothing is registered;
+	/// replacing a type the plugin already registered is never refused this way.</summary>
+	public const string WidgetTypeQuotaExceeded = "WIDGET_TYPE_QUOTA_EXCEEDED";
+
 	public static readonly IReadOnlyList<string> All =
 	[
 		ProtocolVersionUnsupported, UnknownMessageType, MalformedEnvelope, InvalidPayload, Unauthenticated,
@@ -101,6 +117,7 @@ public static class ProtocolErrorCodes
 		Timeout, Cancelled, CorrelationUnknown, DuplicateIdempotencyKey, InternalError,
 		AdbNotEnabled, AdbNotAllowed, AdbFailed, UiResourceQuotaExceeded,
 		PluginIconNotFound, IconPackInvalid, IconPackSyncNotAllowed, IconNotFound, CompanionDevicesNotAllowed,
-		DesktopNotificationsNotAllowed
+		DesktopNotificationsNotAllowed, WidgetNotFound, WidgetNotOwned, WidgetDataInvalid,
+		WidgetTypeQuotaExceeded
 	];
 }

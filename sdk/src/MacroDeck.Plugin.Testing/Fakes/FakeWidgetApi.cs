@@ -1,3 +1,4 @@
+using System.Text.Json;
 using MacroDeck.Sdk.Widgets;
 
 namespace MacroDeck.Plugin.Testing.Fakes;
@@ -58,12 +59,86 @@ public sealed class FakeWidgetApi : IWidgetApi
 		}
 	}
 
+	/// <inheritdoc />
+	public event EventHandler? WidgetsChanged;
+
+	/// <summary>
+	/// Raises <see cref="WidgetsChanged" /> on the calling thread, the way the host does after a widget moved
+	/// or its folder grid changed. Seed the new placement with <see cref="SeedData" /> first.
+	/// </summary>
+	public void RaiseWidgetsChanged()
+	{
+		WidgetsChanged?.Invoke(this, EventArgs.Empty);
+	}
+
 	/// <summary>Answers the data seeded with <see cref="SeedData" />, or <c>null</c>.</summary>
 	public Task<WidgetDataSnapshot?> GetWidgetDataAsync(string widgetId, CancellationToken cancellationToken = default)
 	{
 		lock (_gate)
 		{
 			return Task.FromResult(_data.GetValueOrDefault(widgetId));
+		}
+	}
+
+	/// <summary>
+	/// Lists every widget seeded with <see cref="SeedData" />, the widgets of the integration's own types,
+	/// never truncated. Remove one with <see cref="RemoveData" /> to stand for a deleted widget.
+	/// </summary>
+	public Task<OwnedWidgetList?> GetOwnedWidgetsAsync(CancellationToken cancellationToken = default)
+	{
+		lock (_gate)
+		{
+			return Task.FromResult<OwnedWidgetList?>(new OwnedWidgetList
+			{
+				Widgets =
+				[
+					.. _data.Values.Select(data => new OwnedWidget
+					{
+						WidgetId = data.WidgetId, WidgetTypeId = data.WidgetTypeId
+					})
+				]
+			});
+		}
+	}
+
+	/// <summary>
+	/// Forgets the data seeded for a widget, as if the widget were deleted: <see cref="GetWidgetDataAsync" />
+	/// answers <c>null</c> and <see cref="GetOwnedWidgetsAsync" /> no longer lists it. Raise
+	/// <see cref="WidgetsChanged" /> afterwards the way the host would.
+	/// </summary>
+	public void RemoveData(string widgetId)
+	{
+		lock (_gate)
+		{
+			_data.Remove(widgetId);
+		}
+	}
+
+	/// <summary>
+	/// Replaces the data of a widget seeded with <see cref="SeedData" />, keeping its type, so a later
+	/// <see cref="GetWidgetDataAsync" /> reads it back. A widget without seeded data answers
+	/// <see cref="WidgetDataWriteError.NotFound" />, and data that is not a JSON object
+	/// <see cref="WidgetDataWriteError.InvalidData" />. No schema is checked.
+	/// </summary>
+	public Task<WidgetDataWriteResult> SetWidgetDataAsync(
+		string widgetId,
+		JsonElement data,
+		CancellationToken cancellationToken = default)
+	{
+		if (data.ValueKind != JsonValueKind.Object)
+		{
+			return Task.FromResult(WidgetDataWriteResult.Failed(WidgetDataWriteError.InvalidData));
+		}
+
+		lock (_gate)
+		{
+			if (!_data.TryGetValue(widgetId, out var stored))
+			{
+				return Task.FromResult(WidgetDataWriteResult.Failed(WidgetDataWriteError.NotFound));
+			}
+
+			_data[widgetId] = stored with { Data = data.Clone() };
+			return Task.FromResult(WidgetDataWriteResult.Succeeded());
 		}
 	}
 

@@ -134,7 +134,7 @@ hidden one keeps and submits its value. See [Conditional content](/ui/concepts/s
 
 | Name | Constant | Declared by | Fires | Payload |
 |---|---|---|---|---|
-| `change` | `UiComponentEvents.Change` | `ui.slider`, `ui.dial`, `ui.text-field`, `ui.toggle`, `ui.segmented` | The value the user settled on - released the drag, left the field, pressed Enter, flipped the switch, chose a segment. Always sent when an interaction ends, even if equal to the last `adjust` - except on a slider with `interaction: relative`, where an interaction that never moved the level, such as a tap, sends nothing. | The value: a number, the level fraction (slider, dial); a string (text field); a boolean, the new state, read with `TryGetBoolean` (toggle); a number, the zero-based segment index, read with `TryGetDouble` (segmented) |
+| `change` | `UiComponentEvents.Change` | `ui.slider`, `ui.dial`, `ui.text-field`, `ui.toggle`, `ui.segmented` | The value the user settled on - released the drag, left the field, pressed Enter, flipped the switch, chose a segment. Always sent when an interaction ends, even if equal to the last `adjust` - except on a slider with `interaction: relative`, where an interaction that never moved the level, such as a tap, sends nothing. A press on a hardware deck sends a slider the level one step up, a long press the level one step down, relative or not: see [Stepping a Slider](/features/devices/#stepping-a-slider). | The value: a number, the level fraction (slider, dial); a string (text field); a boolean, the new state, read with `TryGetBoolean` (toggle); a number, the zero-based segment index, read with `TryGetDouble` (segmented) |
 | `adjust` | `UiComponentEvents.Adjust` | `ui.slider`, `ui.dial`, `ui.text-field` | Continuously while the user works the control - every drag step or keystroke. At most ten a second, never after the `change` that ended it. | Same as `change` |
 | `press` | `UiComponentEvents.Press` | `ui.button` | A press completed without being held past the long-press threshold. The primary name a reader implements first. | None |
 | `long-press` | `UiComponentEvents.LongPress` | `ui.button` | The press was still held after 600 ms. At most once per interaction, never together with `press`. | None |
@@ -156,7 +156,8 @@ The thresholds and which of two nested nodes gets a gesture are on [Modifier](/u
 and the pointer family's rules on [Pointer streams and taps](/ui/components/modifier/#pointer-streams-and-taps).
 
 Configuration inputs use `change` from `UiConfigEvents`. An action list that lets the user adopt a provider
-action also raises `provide`; see [Widget configuration](/ui/views/widget-configuration/#letting-the-user-adopt-a-provider-action). See the [component reference](/ui/components/) for
+action also raises `provide`; see [Widget configuration](/ui/views/widget-configuration/#letting-the-user-adopt-a-provider-action). A
+[collapsible section](/ui/views/configuration/#collapsible-sections) raises `reset` when the user asks for its defaults. See the [component reference](/ui/components/) for
 each component's geometry and semantics, and [Modal views](/ui/views/modal/) for `modal.complete`, the one
 event that is not a component interaction but the answer that ends a dialog.
 

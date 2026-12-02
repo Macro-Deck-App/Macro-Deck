@@ -1,4 +1,5 @@
 using MacroDeck.Plugin.Hosting.Integrations.HostApis;
+using MacroDeck.Plugin.Hosting.Transport;
 using MacroDeck.Sdk;
 using MacroDeck.Sdk.Android;
 using MacroDeck.Sdk.Batteries;
@@ -8,6 +9,7 @@ using MacroDeck.Sdk.ConfigFlow;
 using MacroDeck.Sdk.Decks;
 using MacroDeck.Sdk.Events;
 using MacroDeck.Sdk.Http;
+using MacroDeck.Sdk.Limits;
 using MacroDeck.Sdk.Locale;
 using MacroDeck.Sdk.Messaging;
 using MacroDeck.Sdk.MusicPlayer;
@@ -50,7 +52,8 @@ internal sealed class RemoteIntegrationContext(
 	RemoteHostHttp? http = null,
 	RemoteCompanionDeviceApi? companionDevices = null,
 	RemoteMusicPlayerApi? musicPlayers = null,
-	RemoteDesktopNotifier? desktopNotifications = null) : IIntegrationContext
+	RemoteDesktopNotifier? desktopNotifications = null,
+	PluginConnectionState? connectionState = null) : IIntegrationContext
 {
 	public IVariableApi Variables { get; } = variables;
 
@@ -62,7 +65,7 @@ internal sealed class RemoteIntegrationContext(
 
 	public IScriptApi Scripts { get; } = scripts;
 
-	public IWidgetApi Widgets { get; } = widgets;
+	public IWidgetApi Widgets { get; } = widgets.Lifecycle;
 
 	public IEventPublisher Events { get; } = events;
 
@@ -96,4 +99,6 @@ internal sealed class RemoteIntegrationContext(
 
 	public IDesktopNotifier DesktopNotifications { get; } =
 		desktopNotifications ?? (IDesktopNotifier)UnsupportedDesktopNotifier.Instance;
+
+	public HostRateLimits RateLimits => connectionState?.Limits?.ToHostRateLimits() ?? HostRateLimits.Unknown;
 }

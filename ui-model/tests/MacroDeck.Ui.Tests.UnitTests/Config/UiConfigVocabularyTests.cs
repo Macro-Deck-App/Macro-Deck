@@ -5,9 +5,11 @@ using MacroDeck.Ui.Config.Options;
 using MacroDeck.Ui.Config.Validation;
 using MacroDeck.Ui.Dsl;
 using MacroDeck.Ui.Model.Nodes;
+using MacroDeck.Ui.Model.Patches;
 using MacroDeck.Ui.Model.Resources;
 using MacroDeck.Ui.Model.Surfaces;
 using MacroDeck.Ui.Runtime;
+using MacroDeck.Ui.Testing;
 
 namespace MacroDeck.Ui.Tests.UnitTests.Config;
 
@@ -60,10 +62,12 @@ public class UiConfigVocabularyTests
 
 	private static readonly string[] _expectedPageLayout = ["split", "list", "list-item", "empty-state"];
 
+	private static readonly string[] _expectedSections = ["section"];
+
 	private static readonly string[] _expectedEvents =
 	[
 		"change", "submit", "cancel", "back", "activate", "expand", "collapse", "open", "filter", "reload",
-		"add", "remove", "provide", "content-uploaded", "content-upload-failed"
+		"add", "remove", "provide", "content-uploaded", "content-upload-failed", "reset"
 	];
 
 	/// <summary>Regularised spellings a reasonable person would reach for and this vocabulary must not
@@ -92,6 +96,7 @@ public class UiConfigVocabularyTests
 			.Concat(_expectedWidgetChrome)
 			.Concat(_expectedLaterChrome)
 			.Concat(_expectedPageLayout)
+			.Concat(_expectedSections)
 			.ToArray();
 
 		Assert.Multiple(() =>
@@ -100,10 +105,10 @@ public class UiConfigVocabularyTests
 				Is.EqualTo(expected).AsCollection,
 				"the primitive vocabulary is the 27 control names, then the 8 high-level controls, then the "
 				+ "17 chrome names, then the 3 widget configuration regions, then later chrome, then the 4 page "
-				+ "layout types, in order");
-			Assert.That(UiConfigPrimitives.WellKnown, Has.Count.EqualTo(62));
+				+ "layout types, then the collapsible section, in order");
+			Assert.That(UiConfigPrimitives.WellKnown, Has.Count.EqualTo(63));
 			Assert.That(UiConfigPrimitives.WellKnown.Distinct(StringComparer.Ordinal).Count(),
-				Is.EqualTo(62));
+				Is.EqualTo(63));
 
 			foreach (var forbidden in _forbiddenPrimitives)
 			{
@@ -120,7 +125,7 @@ public class UiConfigVocabularyTests
 		Assert.Multiple(() =>
 		{
 			Assert.That(UiConfigEvents.WellKnown, Is.EqualTo(_expectedEvents).AsCollection);
-			Assert.That(UiConfigEvents.WellKnown, Has.Count.EqualTo(15));
+			Assert.That(UiConfigEvents.WellKnown, Has.Count.EqualTo(16));
 
 			foreach (var forbidden in _forbiddenEvents)
 			{
@@ -291,6 +296,46 @@ public class UiConfigVocabularyTests
 
 		Assert.That(node.Properties.Keys,
 			Is.EquivalentTo(new[] { UiConfigProperties.Events, UiConfigProperties.Label, UiConfigProperties.Icon }));
+	}
+
+	[Test]
+	public void A_button_bound_to_state_turns_enabled_through_a_property_update_and_keeps_its_activate_event()
+	{
+		var confirmed = new UiState<bool>(false);
+		var host = UiTestHost.Render(new UiConfigButton
+			{
+				Key = "run",
+				Label = "Run",
+				Disabled = UiValue.From(() => !confirmed.Value),
+				Events =
+				[
+					UiEventHandler.On(UiConfigEvents.Activate,
+						() =>
+						{
+						})
+				]
+			},
+			ConfigSurface());
+
+		var before = host.SingleByType(UiConfigPrimitives.Button);
+
+		Assert.That(before.Flag(UiConfigProperties.Disabled), Is.True);
+
+		host.ClearPatches();
+		confirmed.Set(true);
+
+		var operations = host.Patches.SelectMany(patch => patch.Operations).ToList();
+		var after = host.SingleByType(UiConfigPrimitives.Button);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(operations.Select(operation => operation.Op),
+				Is.All.EqualTo(UiPatchOperations.SetProperties));
+			Assert.That(operations.Select(operation => operation.NodeId), Is.All.EqualTo(before.Id));
+			Assert.That(after.Flag(UiConfigProperties.Disabled), Is.False);
+			Assert.That(after.Property(UiConfigProperties.Events)?.EnumerateArray().Select(name => name.GetString()),
+				Is.EquivalentTo(new[] { UiConfigEvents.Activate }));
+		});
 	}
 
 	[Test]
@@ -607,6 +652,15 @@ public class UiConfigVocabularyTests
 							Title = "Stop?",
 							Text = "Your states come back.",
 							Children = [new UiConfigButton { Key = "dialog-stop", Label = "Stop" }]
+						},
+						new UiConfigSection
+						{
+							Key = "section",
+							Label = "Appearance",
+							DefaultExpanded = false,
+							Modified = true,
+							MemoryKey = "sample.appearance",
+							Children = [new UiConfigButton { Key = "section-button", Label = "Inside" }]
 						},
 						new UiConfigMenu
 						{

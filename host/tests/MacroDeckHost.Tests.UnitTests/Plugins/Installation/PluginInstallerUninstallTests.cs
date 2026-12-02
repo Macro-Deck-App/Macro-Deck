@@ -2,6 +2,7 @@ using System.Text.Json;
 using MacroDeck.Plugin.Packaging.Artifacts;
 using MacroDeck.Plugin.Packaging.Manifest;
 using MacroDeck.Plugin.Protocol.Versioning;
+using MacroDeck.Sdk.Devices;
 using MacroDeckHost.Application.Integrations.ConfigFlow;
 using MacroDeckHost.Application.Persistence.Repositories;
 using MacroDeckHost.Application.Plugins;
@@ -44,6 +45,7 @@ internal sealed class PluginInstallerUninstallTests
 	private FakeSecretService _secrets = null!;
 	private IntegrationConfigStore _configStore = null!;
 	private RemotePluginSnapshotStore _snapshots = null!;
+	private FakePluginDeviceRegistry _devices = null!;
 
 	[SetUp]
 	public void SetUp()
@@ -100,6 +102,7 @@ internal sealed class PluginInstallerUninstallTests
 		services.AddSingleton(TestLocalization.Resolver);
 		services.AddSingleton(TestLocalization.Preferences);
 		var provider = services.BuildServiceProvider();
+		_devices = new FakePluginDeviceRegistry();
 
 		_installer = new PluginInstaller(_paths,
 			new PluginArtifactReader(manifestReader, Serilog.Core.Logger.None),
@@ -118,7 +121,11 @@ internal sealed class PluginInstallerUninstallTests
 			provider.GetRequiredService<IServiceScopeFactory>(),
 			options,
 			TimeProvider.System,
-			Serilog.Core.Logger.None);
+			Serilog.Core.Logger.None,
+			null,
+			null,
+			null,
+			_devices);
 	}
 
 	[TearDown]
@@ -570,6 +577,38 @@ internal sealed class PluginInstallerUninstallTests
 	}
 
 	[Test]
+	public async Task Deleting_the_data_removes_the_devices_the_plugin_provided_but_no_one_elses()
+	{
+		await Install(BuildArtifact());
+		await _devices.RegisterAsync(PluginId, new DeviceDescriptor("SERIAL-1", "Pad"));
+		await _devices.RegisterAsync(PluginId, new DeviceDescriptor("SERIAL-2", "Pad"));
+		await _devices.RegisterAsync("com.example.other", new DeviceDescriptor("SERIAL-9", "Pad"));
+
+		var result = await _installer.Uninstall(PluginId, new PluginUninstallRequest { KeepData = false });
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(result.Success, Is.True, result.ErrorMessage);
+			Assert.That(_devices.Devices.Keys, Is.EqualTo(new[] { ("com.example.other", "SERIAL-9") }));
+		});
+	}
+
+	[Test]
+	public async Task Keeping_the_data_keeps_the_devices_the_plugin_provided_for_a_reinstall()
+	{
+		await Install(BuildArtifact());
+		var registration = await _devices.RegisterAsync(PluginId, new DeviceDescriptor("SERIAL-1", "Pad"));
+
+		var result = await _installer.Uninstall(PluginId, new PluginUninstallRequest { KeepData = true });
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(result.Success, Is.True, result.ErrorMessage);
+			Assert.That(_devices.AssignedIdOf(PluginId, "SERIAL-1"), Is.EqualTo(registration.DeviceId));
+		});
+	}
+
+	[Test]
 	public async Task Deleting_the_data_forgets_the_capabilities_the_host_remembered_for_the_plugin()
 	{
 		await Install(BuildArtifact());
@@ -596,6 +635,7 @@ internal sealed class PluginInstallerUninstallTests
 		await Install(BuildArtifact(), new PluginInstallRequest { StartAfterActivation = false });
 		var own = await SeedConnection(PluginId);
 		await _snapshots.SaveAsync(RemotePluginCapabilitySnapshot.Empty(PluginId));
+		await _devices.RegisterAsync(PluginId, new DeviceDescriptor("SERIAL-1", "Pad"));
 		var dataDirectory = PluginInstallPaths.DataDirectory(_paths.PluginsDirectory, PluginId);
 		Directory.CreateDirectory(dataDirectory);
 		var dataFile = Path.Combine(dataDirectory, "settings.json");
@@ -611,6 +651,7 @@ internal sealed class PluginInstallerUninstallTests
 			= _catalog.Discover().Any(plugin => plugin.PluginId == PluginId && plugin.Versions.Count > 0);
 		var stillRegistered = _integrationRegistrar.IsRegistered(PluginId);
 		var connectionsAfterTheFailedAttempt = (await _configStore.List(PluginId)).Count;
+		var deviceAfterTheFailedAttempt = _devices.AssignedIdOf(PluginId, "SERIAL-1");
 		var retried = await _installer.Uninstall(PluginId, new PluginUninstallRequest { KeepData = false });
 
 		await Assert.MultipleAsync(async () =>
@@ -621,12 +662,14 @@ internal sealed class PluginInstallerUninstallTests
 			Assert.That(stillInstalled, Is.True, "the dialog the user retries from needs the plugin to still be there");
 			Assert.That(stillRegistered, Is.True);
 			Assert.That(connectionsAfterTheFailedAttempt, Is.EqualTo(1));
+			Assert.That(deviceAfterTheFailedAttempt, Is.Not.Null);
 			Assert.That(retried.Success, Is.True, retried.ErrorMessage);
 			Assert.That(Directory.Exists(PluginInstallPaths.PluginDirectory(_paths.PluginsDirectory, PluginId)),
 				Is.False);
 			Assert.That(await _configStore.List(PluginId), Is.Empty);
 			Assert.That(await _secrets.Resolve(own.SecretId), Is.Null);
 			Assert.That(_snapshots.Has(PluginId), Is.False);
+			Assert.That(_devices.Devices, Is.Empty);
 		});
 	}
 

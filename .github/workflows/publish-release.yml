@@ -101,7 +101,7 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
       # For ci/scripts/point-manifests-at-release.mjs below.
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
 
@@ -195,6 +195,7 @@ jobs:
           done < <(
             find release-assets -type f \
               \( -name '*.exe' \
+              -o -name '*-portable.zip' \
               -o -name '*.dmg' \
               -o -name '*.AppImage' \
               -o -name '*.sha256' \
@@ -259,6 +260,13 @@ jobs:
           fi
           endpoint="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
           dest="s3://${R2_BUCKET}/releases/"
+          # A stable hotfix publishes beta too, so without this it would pull beta clients back
+          # from a newer beta. sync fails on a real error and only skips keys that do not exist.
+          aws s3 sync "${dest}" published-manifests/ \
+            --exclude '*' --include 'latest-*.json' --include 'beta-*.json' \
+            --endpoint-url "${endpoint}" \
+            --no-progress
+          node ci/scripts/drop-superseded-manifests.mjs release-assets published-manifests
           echo "Publishing ${VERSION} channel manifests to ${dest}"
           while IFS= read -r -d '' manifest; do
             name="$(basename "${manifest}")"
@@ -276,10 +284,13 @@ jobs:
             echo "Reachable through the feed: releases/${name}"
           done < <(find release-assets -maxdepth 1 -type f \( -name 'latest-*.json' -o -name 'beta-*.json' \) -print0)
 
+      # The key is optional: without it, or when the summary fails, the announcement goes out
+      # without highlights rather than not at all.
       - name: Notify Discord
         continue-on-error: true
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL_RELEASES }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           VERSION: ${{ steps.release.outputs.version }}
           TAG: ${{ steps.release.outputs.tag }}
         run: |
@@ -290,11 +301,8 @@ jobs:
 
           release_url=$(gh release view "$TAG" --json url --jq '.url')
 
-          jq -n \
-            --arg title "Macro Deck $VERSION released" \
-            --arg url "$release_url" \
-            --arg description "A new Macro Deck release is available. See the GitHub release for the full changelog and downloads." \
-            '{embeds: [{title: $title, url: $url, description: $description}]}' > discord-payload.json
+          node ci/scripts/discord-release-announcement.mjs \
+            "$VERSION" "$release_url" release-notes/release-notes.md > discord-payload.json
 
           curl --fail-with-body \
             --retry 3 \

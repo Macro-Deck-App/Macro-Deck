@@ -9,7 +9,9 @@ namespace MacroDeck.Plugin.Testing.Fakes;
 /// In-memory <see cref="IUiResourceRegistry" /> that enforces the same rules as Macro Deck: the name
 /// grammar and media types of <see cref="UiResourceRules" />, the per-resource size limit, replacement
 /// by name, and the per-plugin quota, which a test can lower through <see cref="MaxTotalBytes" /> and
-/// <see cref="MaxCount" /> to exercise <see cref="UiResourceErrorCode.QuotaExceeded" />.
+/// <see cref="MaxCount" /> to exercise <see cref="UiResourceErrorCode.QuotaExceeded" />. An SVG is the
+/// exception: the fake keeps its bytes and media type as given, where Macro Deck validates the document and
+/// answers a PNG drawn from it.
 /// </summary>
 public sealed class FakeUiResourceRegistry : IUiResourceRegistry
 {
@@ -52,7 +54,7 @@ public sealed class FakeUiResourceRegistry : IUiResourceRegistry
 			throw new ArgumentException($"'{name}' is not a valid UI resource name.", nameof(name));
 		}
 
-		if (!UiResourceRules.IsSupportedMediaType(mediaType))
+		if (!UiResourceRules.IsRegistrableMediaType(mediaType))
 		{
 			throw new ArgumentException($"'{mediaType}' is not a supported media type.", nameof(mediaType));
 		}

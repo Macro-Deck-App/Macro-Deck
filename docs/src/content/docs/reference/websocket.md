@@ -30,7 +30,7 @@ sequenceDiagram
     P->>H: host.invoke (optional, while handling)
     H->>P: host.result
     P->>H: capability.result
-    P-->>H: event.publish / log.publish / state.update (fire-and-forget)
+    P-->>H: event.publish / log.publish / state.update (no reply unless refused)
     P->>H: session.ping (every 20s, either side)
     H->>P: session.pong
     P->>H: session.goodbye, then close
@@ -325,19 +325,21 @@ APIs: `variables`, `user-variables`, `config`, `deck`, `scripts`, `widgets`, `no
 | --- | --- |
 | `action-interactions` | `show-modal` answers with a modal id as soon as the modal opens; the user's answer arrives later as a `ui`/`modal.result` `capability.invoke` naming that modal. Exactly one result per modal. `request-item-picker` and `request-device-picker` are honoured only while the `actions/execute` named by `executeCorrelationId` is still pending, so a plugin answers that execute only after the host acknowledged the request; the .NET SDK waits for it even when the action returns without awaiting the picker. |
 | `notifications` | `show` answers with the notification id as soon as it is open; how it ended arrives later as a `ui`/`notification.result` `capability.invoke` (`notificationId`, `closeReason`, `actionId`, `clientId`, `values`), exactly once per notification. `update` and `close` name the id and only reach the plugin's own notifications. A result the plugin could not take while detached is sent after it reattaches. `notify` and `dismiss` are unchanged - see [Notifications](/features/notifications/). |
-| `widgets` | The `apply` payload differs by protocol major - see below. `get-data` (`widgetId`) answers `widgetId`, `widgetTypeId` and the stored `data` of a widget whose type the plugin registered, and no result for any other widget. |
-| `ui` | Not charged to the per-plugin callback throttle, except `origin.report-failure`, `origin.show-modal`, `origin.open-url` and `origin.read-upload`, which are charged like any other callback. `snapshot`, `patch` and `fault` are bounded per session by `maxUiUpdatesPerSecond` / `maxUiUpdateBurst`; `report-parameter-values` is bounded by `maxUiTreeBytes` per call and relayed only for an action configuration session; `reload` ends its session, and one for a session that already ended is ignored; `register-resource`, `remove-resource` and `register-music-player-artwork` have their own per-plugin rate limit, and `register-music-player-artwork` a tighter one on top. |
+| `widgets` | The `apply` payload differs by protocol major - see below. `get-data` (`widgetId`) answers `widgetId`, `widgetTypeId`, the stored `data` and, from a host that has it, `placement` (`profileId`, `folderId`, `column`, `row`, `columnSpan`, `rowSpan`, `folderColumns`, `folderRows`, `isPinned`) of a widget whose type the plugin registered, and no result for any other widget. `set-data` (`widgetId`, `data`) replaces that stored data as a whole and answers no data; it is refused with `WIDGET_NOT_FOUND`, `WIDGET_NOT_OWNED`, `WIDGET_DATA_INVALID`, `PAYLOAD_TOO_LARGE` (over `maxWidgetDataBytes`, 64 KiB) or `RATE_LIMITED` (over `maxWidgetDataWritesPerSecond`, 2, with a burst of `maxWidgetDataWriteBurst`, 5, per plugin, and over the callback throttle, which a write pays as well), and stores nothing then. See [Writing a stored widget](/ui/views/widget-types/#writing-a-stored-widget). `list-owned` (no arguments) answers `widgets`, a `widgetId` and `widgetTypeId` for each stored widget whose type the plugin registered and nothing else (no widget in a virtual profile), and `truncated` when the list stopped at `maxOwnedWidgetListBytes` (192 KiB); a host that predates it answers `CAPABILITY_UNSUPPORTED`. See [Knowing which widgets are yours](/ui/views/widget-types/#knowing-which-widgets-are-yours). The `widgets` `host.state` push follows widget changes and, on a host that has `placement`, folder and profile changes too. It always fits `maxMessageBytes`: a list that would not fit carries the receiving plugin's own widgets first and leaves out the rest, so `GetWidgets` and `Exists` can miss other widgets on a very large deck. An older host sends such a list whole, and the plugin drops it as too large. |
+| `widget-types` | `register` and `unregister` are not charged to the per-plugin callback throttle. They share a per-plugin budget of their own: `maxWidgetTypeRegistrationsPerSecond` (32) with a burst of `maxWidgetTypeRegistrationBurst` (256), so a plugin can register 200 types at once; beyond it is `RATE_LIMITED`. One plugin may have at most `maxWidgetTypesPerPlugin` (1024) types registered at a time: a `register` of a new id beyond that answers `WIDGET_TYPE_QUOTA_EXCEEDED`, not retryable, and registers nothing, while replacing a registered type and `unregister` are never refused this way. Each call registers or withdraws one type and is answered on its own. A host that predates the budget omits the three limits from the descriptor and charges these calls to the callback throttle. See [Widget types](/ui/views/widget-types/#how-many-types-and-how-fast). |
+| `ui` | Not charged to the per-plugin callback throttle, except `origin.report-failure`, `origin.show-modal`, `origin.open-url` and `origin.read-upload`, which are charged like any other callback. `snapshot`, `patch` and `fault` are bounded per session by `maxUiUpdatesPerSecond` / `maxUiUpdateBurst`; `report-parameter-values` is bounded by `maxUiTreeBytes` per call and relayed only for an action configuration session; `reload` ends its session, and one for a session that already ended is ignored; `register-resource`, `remove-resource` and `register-music-player-artwork` share `maxUiResourceRegistrationsPerSecond` / `maxUiResourceRegistrationBurst` instead of the callback throttle, and `register-music-player-artwork` pays `maxMusicPlayerArtworkRegistrationsPerSecond` / `maxMusicPlayerArtworkRegistrationBurst` on top; see [Rate budgets](#rate-budgets). |
 | `variables` | `refresh` without arguments makes the host read every declared variable of the plugin on its next poll; with `definitionIds` (at most `maxVariableRefreshDefinitionIds`) only those, declared variables and polled catalog resources a user bound alike. Requests that arrive while one is pending are merged. A host that predates it answers `CAPABILITY_UNSUPPORTED`, which the SDK treats as a no-op, and a host that predates `definitionIds` ignores them and reads every declared variable; an older host ignores catalog resource ids, which keep their refresh interval. `bind` (`bindings`: `localResourceId`, `name`, `type`, optional `decimalPlaces` and `migratedFrom`, at most `maxVariableBindingsPerCall`) records bindings from the plugin's own catalog resources to variables, owned by the calling plugin, all or nothing, and answers `outcomes`, one `bound` or `already-bound` per binding in request order; an invalid name, resource id or type answers `INVALID_PAYLOAD`, and a store that cannot be read or written `INTERNAL_ERROR`. `history.open` (`name`, `capacity`) opens a window on one of the plugin's own global variables and answers its `windowId`; a name that is not the plugin's own answers `INVALID_PAYLOAD`, and too many open windows `CAPABILITY_UNAVAILABLE`. `history.read` (`windowId`) answers the `values`, oldest first, and is not charged to the per-plugin callback throttle; `history.close` (`windowId`) closes it. A plugin's windows end with its connection. |
 | `variable-values` | Data-carrying push for the catalog half only; eager variables are always polled via `variables`/`get`. |
-| `event-bindings` | Push-only `host.state`, no `host.invoke` operations. `data` lists the triggers bound to this plugin's own events, each an `eventId` and `parameters` keyed by name (`value`, absent for a state operator, and `operator`). Sent on registration and whenever that list changes. |
+| `event-bindings` | Push-only `host.state`, no `host.invoke` operations. `data` lists the triggers bound to this plugin's own events, each an `eventId` and `parameters` keyed by name (`value`, absent for a state operator, and `operator`). Sent on registration and whenever that list changes. A session that declares the host API feature `event-bindings.resolved-value` also gets `resolvedValue`, what a `{"$var":...}` in `value` currently resolves to (absent otherwise), and a push whenever only such a resolved value changed; every other session gets neither. The .NET SDK declares the feature. |
 | `adb` | Gated per plugin, runs off the session's dispatch loop, at most 4 calls in flight per plugin - see [`adb`](#adb). |
 | `icon-packs` | `get-icon-resource` and `sync-bundled` reach the calling plugin's own bundled icon packs only, `get-icon` any installed icon by id; `sync-bundled` only from a self-registered development session - see [`icon-packs`](#icon-packs). |
+| `devices` | `key-image` is not charged to the per-plugin callback throttle. It has its own per-plugin budget sized by the key image cells of the plugin's open sessions, a session that is still opening included: a burst of two full repaints, refilling one full repaint per second, and grown at once when another session opens. Beyond it is `RATE_LIMITED`. |
 | `messaging` | Needs the `messaging` capability kind; own rate limit instead of the per-plugin callback throttle; `send` and `request` run off the session's dispatch loop - see [`messaging`](#messaging). |
 | `video-streams` | Only for sessions the host opened on the calling plugin's own providers; own rate limit instead of the per-plugin callback throttle - see [`video-streams`](#video-streams). |
 | `colors` | `resolve` takes `value` and an optional `widgetId` and answers `color`, absent for no colour; only Color variables resolve. `watches` replaces the plugin's whole table of `{watchId, value, widgetId?}`, at most `maxColorWatches`, and the host pushes a `host.state` for `colors` with `revision` and every watch's `{watchId, color?}` after each table change and each change of a watched colour; a push at or below the last applied `revision` is stale. A host without the api answers `CAPABILITY_UNSUPPORTED`. See [Resolving colours yourself](/features/variables/#resolving-colours-yourself). |
 | `batteries` | Needs the `battery-provider` capability kind to publish; the `host.state` push goes to every plugin - see [`batteries`](#batteries). |
 | `weather` | Needs the `weather` capability kind - see [`weather`](#weather). |
-| `locale` | `time-of-day-format` takes no arguments and answers `culture`, the culture name of the Macro Deck interface, and `hourCycle`, `h12` or `h23`: the user's time format setting, or the operating system's when it follows the system. A plugin maps a culture it cannot load or an hour cycle it does not know to its current culture and `h23`. A host without the api answers `CAPABILITY_UNSUPPORTED`. See [Formatting a time of day](/features/localization/#formatting-a-time-of-day). |
+| `locale` | `time-of-day-format` takes no arguments and answers `culture`, the culture name of the Macro Deck interface, and `hourCycle`, `h12` or `h23`: the user's time format setting, or the operating system's when it follows the system. A plugin maps a culture it cannot load or an hour cycle it does not know to its current culture and `h23`. `language` takes no arguments and answers `culture`, the culture name of the Macro Deck interface; a plugin maps a culture it cannot load to its current UI culture. The host also pushes a `host.state` for `locale` to every plugin, with `revision` and `culture`, on registration and whenever the user changes the language; a push at or below the last applied `revision` is stale. A host without the api, or without `language`, answers `CAPABILITY_UNSUPPORTED` and pushes nothing. See [Formatting a time of day](/features/localization/#formatting-a-time-of-day) and [Reading the language](/features/localization/#reading-the-language). |
 | `companion-devices` | Gated per plugin, runs off the session's dispatch loop, at most 4 calls in flight per plugin - see [`companion-devices`](#companion-devices). |
 | `desktop-notifications` | Gated per plugin by `host:desktop-notifications`, runs off the session's dispatch loop, at most 4 calls in flight per plugin - see [`desktop-notifications`](#desktop-notifications). |
 | `music-players` | Not gated: every plugin reads every provider's players. `album-color` runs off the session's dispatch loop and shares the limit of 4 artwork lookups in flight per plugin - see [`music-players`](#music-players). |
@@ -365,7 +367,7 @@ For a major `1` session the host translates rather than refuses: `off`/`on` map 
 | `patch` | `sessionId`, `patch` | One patch; `fromRevision` / `toRevision` are read from the patch itself. |
 | `fault` | `sessionId`, `code`, `message` | The session can no longer be served; the host ends it and tells clients, without relaying your text. |
 | `reload` | `sessionId` | Your code for this session changed during development. The host ends the session without reporting a fault, and every client showing it opens it again, which asks your provider for a new session. The SDK sends it when .NET Hot Reload updates the plugin. A host that predates it answers `CAPABILITY_UNSUPPORTED`; the SDK then sends `fault` instead, which also makes clients reopen. |
-| `register-resource` | `name`, `contentHash`, `mediaType` | Registers bytes as a UI resource under a plugin-chosen name and answers a `resource` (`resourceId`, `contentHash`, `mediaType`, `byteLength`), or `uploadRequired: true` when the host does not hold those bytes for this plugin yet. |
+| `register-resource` | `name`, `contentHash`, `mediaType` | Registers bytes as a UI resource under a plugin-chosen name and answers a `resource` (`resourceId`, `contentHash`, `mediaType`, `byteLength`), or `uploadRequired: true` when the host does not hold those bytes for this plugin yet. For `image/svg+xml` the host draws the document into a PNG, and the `resource` describes that PNG (`image/png`, its hash and length), not the bytes that were sent. |
 | `remove-resource` | `name` | Removes the named resource. An unknown name is not an error. |
 | `register-music-player-artwork` | `name`, `instanceId`, `artworkId`, optional `maxSize` | Registers the artwork of any music player, named by its qualified instance id (`integrationId::instanceId`) and artwork id, as a UI resource under a plugin-chosen name. With `maxSize`, the smallest copy the host keeps that is at least that many pixels on its longer side (128 or 256), or the full-size cover when none is. Needs no upload. Answers a `resource` like `register-resource`, or an empty result with no `resource` when the host knows no such player or artwork. |
 | `origin.report-failure` | `sessionId`, `clientId`, `eventName`, `message` | Shows `message` (localized text) on the client that raised an event in the session, as a failed action is shown. Answers `delivered`, `false` when the session is not the plugin's or the client is no longer attached to it. |
@@ -376,7 +378,7 @@ For a major `1` session the host translates rather than refuses: `off`/`on` map 
 
 `tree` and `patch` are opaque JSON: bounded, then forwarded byte-for-byte (unknown members, member order, number formatting survive). A refused snapshot or patch is an error on its own `host.result`: `PAYLOAD_TOO_LARGE`, `RATE_LIMITED`, `INVALID_PAYLOAD`, `SESSION_NOT_FOUND`. See [Serving a view](/ui/views/sessions/).
 
-To register a resource, call `register-resource` first. On `uploadRequired`, send the bytes as an `asset.*` upload of kind `ui-resource` with the same media type, then call `register-resource` once more; a second `uploadRequired` means the upload was lost, not that you should loop. Registering a name again replaces its bytes: the `resourceId` stays, the `contentHash` changes. Registering unchanged bytes under the same name answers the existing handle without an upload. Resources belong to the plugin session: they survive a resumed session, are released when the session ends or is replaced, and are gone after the host restarts. A refused registration is `INVALID_PAYLOAD` (name, media type, or a type that differs from the upload's), `UI_RESOURCE_QUOTA_EXCEEDED` (`maxUiResourceBytesPerPlugin` or `maxUiResourcesPerPlugin`; what the name held is unchanged), `RATE_LIMITED`, or `SESSION_NOT_FOUND` from a session that has been replaced. A host that predates the operations answers `CAPABILITY_UNSUPPORTED` before any bytes are sent. See [Resources](/ui/reference/resources/#registering-your-own-images).
+To register a resource, call `register-resource` first. On `uploadRequired`, send the bytes as an `asset.*` upload of kind `ui-resource` with the same media type, then call `register-resource` once more; a second `uploadRequired` means the upload was lost, not that you should loop. Registering a name again replaces its bytes: the `resourceId` stays, the `contentHash` changes. Registering unchanged bytes under the same name answers the existing handle without an upload. Resources belong to the plugin session: they survive a resumed session, are released when the session ends or is replaced, and are gone after the host restarts. A refused registration is `INVALID_PAYLOAD` (name, media type, a type that differs from the upload's, or an SVG the host refuses; not retryable), `UI_RESOURCE_QUOTA_EXCEEDED` (`maxUiResourceBytesPerPlugin` or `maxUiResourcesPerPlugin`; what the name held is unchanged), `RATE_LIMITED` (retryable; for an SVG also when the host is busy drawing other SVGs or this plugin already has one being drawn, in which case the upload is kept for the retry), or `SESSION_NOT_FOUND` from a session that has been replaced. A refused SVG drops its upload. A host that predates the operations answers `CAPABILITY_UNSUPPORTED` before any bytes are sent; one that predates SVG answers `INVALID_PAYLOAD` for `image/svg+xml` before any bytes are sent. See [Resources](/ui/reference/resources/#registering-your-own-images) and [SVG images](/ui/reference/resources/#svg-images).
 
 `register-music-player-artwork` registers the artwork with the same rules as `register-resource`: the resource belongs to the plugin session, counts against `maxUiResourceBytesPerPlugin` and `maxUiResourcesPerPlugin`, and registering a name again replaces it. The host may re-encode the image, so `mediaType` can differ from the player's. A refusal is `INVALID_PAYLOAD` (name, an `instanceId` or `artworkId` empty or over 512 characters, a `maxSize` that is not positive, or artwork of a media type a UI resource cannot have; not retryable), `ASSET_TOO_LARGE` (artwork over `maxUiResourceBytes`), `UI_RESOURCE_QUOTA_EXCEEDED`, `RATE_LIMITED` (also when the plugin already waits on four lookups), `TIMEOUT` (the player did not answer within 20 seconds; retryable) or `SESSION_NOT_FOUND`. The host answers it off the session's dispatch loop, so the plugin's other callbacks are served while a slow player is asked. A host that predates the operation answers `CAPABILITY_UNSUPPORTED`; one that predates `maxSize` ignores it and registers the full-size cover, at most 640 pixels on its longer side.
 
@@ -405,8 +407,9 @@ To register a resource, call `register-resource` first. On `uploadRequired`, sen
 | `interaction` | `sessionId`, `kind`, `widgetId`, `controlIndex`, `value`, `surfaceRevision`, `data` | Reports a hardware interaction; returns a `DeviceInteractionResult`. |
 | `icon` | `sessionId`, `iconId`, `size`, `knownETag` | Fetches icon bytes for the current surface; the bytes arrive over `host.asset.*`. |
 | `close` | `sessionId` | Closes an open device session at the provider's request. |
+| `key-image` | `sessionId`, `row`, `column` | Fetches the current picture of one cell of a session opened with key images: `row`, `column`, `revision`, `contentType` and either `content` (base64) or a `transferId` whose bytes arrive over `host.asset.*` with kind `key-image`. No value when the cell has no picture. |
 
-`register`, `update`, `presence`, `unregister` need no session, are keyed by provider-local `deviceId`, and are available to every `device-provider` plugin. `interaction`, `icon`, `close` are keyed by the `sessionId` from `session.open`, apply only to an opened session (capability version 2), and are the reverse of the capability's `session.open` / `session.surface` / `session.close` invokes. See [Device providers](/features/devices/).
+`register`, `update`, `presence`, `unregister` need no session, are keyed by provider-local `deviceId`, and are available to every `device-provider` plugin. `interaction`, `icon`, `close` are keyed by the `sessionId` from `session.open`, apply only to an opened session (capability version 2), and are the reverse of the capability's `session.open` / `session.surface` / `session.close` invokes. `key-image` needs capability version 3 and the reverse of it is `session.key-images`; a host that predates it answers `CAPABILITY_UNSUPPORTED`. See [Device providers](/features/devices/) and [Key images](/features/devices/#key-images).
 
 #### `variable-values`
 
@@ -550,8 +553,8 @@ The SDK side is [Messaging between plugins](/features/messaging/).
   `CAPABILITY_UNAVAILABLE` with reason `messaging_not_declared` for every operation. A `subscriptions`
   call from a session that has since been replaced is `SESSION_NOT_FOUND`: send it again from the new
   session.
-- **Limits.** `publish`, `send` and `request` share a per-plugin budget of 100 calls, refilled at 50 a
-  second, separate from the callback throttle; `subscriptions` is not rate-limited. At most 16 `send`
+- **Limits.** `publish`, `send` and `request` share a per-plugin budget of `maxMessagingCallBurst` (100)
+  calls, refilled at `maxMessagingCallsPerSecond` (50) a second, separate from the callback throttle; `subscriptions` is not rate-limited. At most 16 `send`
   and `request` calls per plugin wait at once, and a handler receives at most 8 at once; beyond either is
   a retryable `RATE_LIMITED`, never queued. `host.cancel` ends a waiting `send` or `request`.
 - **Lifetime.** A plugin's `subscriptions` survive a resume and are removed when its session is replaced
@@ -613,8 +616,8 @@ The SDK side is [Video streams](/features/video-streams/).
   `VideoStreamSessionReason`. A reader maps a name it does not know to `Reconnecting` and `None`.
 - **Limits.** Values past a
   [`VideoStreamLimits`](https://github.com/Macro-Deck-App/Macro-Deck/blob/main/protocol/src/MacroDeck.Plugin.Protocol/Limits/VideoStreamLimits.cs)
-  bound are `INVALID_PAYLOAD`. The api has its own per-plugin budget of 64 calls, refilled at 32 a second,
-  separate from the callback throttle; beyond it is `RATE_LIMITED`.
+  bound are `INVALID_PAYLOAD`. The api has its own per-plugin budget of `maxVideoStreamCallBurst` (64)
+  calls, refilled at `maxVideoStreamCallsPerSecond` (32) a second, separate from the callback throttle; beyond it is `RATE_LIMITED`.
 
 A host without this api answers every `video-streams` invoke with `CAPABILITY_UNSUPPORTED`, and does not
 list `video-stream-provider` in the descriptor's `capabilityKinds`.
@@ -906,17 +909,30 @@ same rule as the `deck` push. A host without this api never pushes it and answer
  "payload":{"eventId":"light-toggled","parameters":{"on":true}}}
 ```
 
-All three are plugin → host and **fire-and-forget** - no reply message.
+All three are plugin → host and **fire-and-forget**: no reply message, unless the host refuses one with a
+`protocol.error` correlated to it (see the refusals below the table).
 
 | Type | Field | Type | Required | Meaning |
 | --- | --- | --- | --- | --- |
 | `event.publish` | `eventId` | string | yes | Unqualified id; the host qualifies it with the authenticated plugin id. |
-| | `parameters` | object | no | Parameter values; a nested object or array reaches triggers and templates as its JSON text. Since Macro Deck 3.0.3 the host drops an occurrence with a top-level number beyond the range of a 64-bit float, such as `1e400`, and logs a warning. |
+| | `parameters` | object | no | Parameter values; a nested object or array reaches triggers and templates as its JSON text. A number beyond the range of a 64-bit float, such as `1e400`, is refused (see below). |
 | `log.publish` | `events` | array of `LogEventDto` | yes | A batch of structured log events (≤ 64). |
 | | `dropped` | integer | no | Events the plugin's sink dropped since the previous batch. |
 | `state.update` | `kind` | string | yes | The kind whose snapshot is stale - re-describe it. Not data-carrying. |
 | | `localId` | string | no | The capability that changed. For `email-inbox`, the inbox whose content or status changed - see [`email-inbox`](#email-inbox). |
 | | `reason` | string | no | Diagnostic reason. |
+
+Refusals, each a `protocol.error` correlated to the refused message:
+
+- `event.publish` with a number anywhere in `parameters` (nested objects and arrays included) that
+  falls outside the range of a 64-bit float, such as `1e400`: `INVALID_PAYLOAD`, and the event is not
+  published. JSON has no `NaN` or `Infinity` literal, so this is how an infinite value would arrive. Every
+  protocol major gets this answer. A Macro Deck 3.0.3 host drops an occurrence with such a top-level number
+  without an answer and logs a warning; an earlier host published the value as infinity.
+- `log.publish` with more than 64 events: `PAYLOAD_TOO_LARGE`. The first batch over the log rate limit:
+  `RATE_LIMITED`.
+- `event.publish` or `state.update` the host failed to handle: `INTERNAL_ERROR`, see
+  [Errors](/reference/protocol/#errors).
 
 Built from the schema:
 
@@ -962,7 +978,7 @@ Built from the schema:
 | `host.asset.ack` | plugin → host | same as `asset.ack` |
 
 - `totalBytes` is checked against `maxAssetBytes` before a byte is buffered; each chunk's pre-encoding size is bounded by `maxAssetChunkBytes`.
-- The `kind` values are `icon`, `artwork`, `action-icon`, `ui-resource`, `icon-pack`, `android-screenshot`, `companion-screenshot` and `ui-upload`. `android-screenshot`, `companion-screenshot` and `ui-upload` are host to plugin only: the host refuses them in `asset.begin`. A `ui-resource` upload is also refused at `asset.begin` when it is empty, larger than `maxUiResourceBytes` (`ASSET_TOO_LARGE`), or not `image/png`, `image/jpeg`, `image/webp`, `image/gif` or `text/plain` (`INVALID_PAYLOAD`). Its bytes are held in memory for the `ui`/`register-resource` call that follows and are never written to the host's on-disk asset cache. An `icon-pack` upload is held the same way, for the `icon-packs`/`sync-bundled` call that follows.
+- The `kind` values are `icon`, `artwork`, `action-icon`, `ui-resource`, `icon-pack`, `android-screenshot`, `companion-screenshot` and `ui-upload`. `android-screenshot`, `companion-screenshot` and `ui-upload` are host to plugin only: the host refuses them in `asset.begin`. A `ui-resource` upload is also refused at `asset.begin` when it is empty, larger than `maxUiResourceBytes` (`ASSET_TOO_LARGE`), or not `image/png`, `image/jpeg`, `image/webp`, `image/gif`, `text/plain` or `image/svg+xml` (`INVALID_PAYLOAD`). Its bytes are held in memory for the `ui`/`register-resource` call that follows and are never written to the host's on-disk asset cache. An `icon-pack` upload is held the same way, for the `icon-packs`/`sync-bundled` call that follows.
 - One unacknowledged step in flight at a time, never a burst.
 - `index` must equal the next expected index: no reordering, gaps or duplicates.
 - `asset.commit` verifies the final byte count and a recomputed content hash against `asset.begin`.
@@ -1014,9 +1030,7 @@ A reply sets `correlationId` to the `id` it answers. Five types **require** one:
 
 ## Error handling
 
-A protocol-level failure sets `error` instead of `payload`. Default messages are in [the protocol page](/reference/protocol/#errors). The thirty codes, append-only within a protocol major (removing or renaming one requires a version advance):
-
-`PROTOCOL_VERSION_UNSUPPORTED`, `UNKNOWN_MESSAGE_TYPE`, `MALFORMED_ENVELOPE`, `INVALID_PAYLOAD`, `UNAUTHENTICATED`, `PLUGIN_ALREADY_REGISTERED`, `SESSION_EXPIRED`, `SESSION_NOT_RESUMABLE`, `SESSION_REPLACED`, `SESSION_NOT_FOUND`, `CAPABILITY_UNSUPPORTED`, `CAPABILITY_UNAVAILABLE`, `PAYLOAD_TOO_LARGE`, `ASSET_TOO_LARGE`, `QUEUE_OVERFLOW`, `RATE_LIMITED`, `TIMEOUT`, `CANCELLED`, `CORRELATION_UNKNOWN`, `DUPLICATE_IDEMPOTENCY_KEY`, `INTERNAL_ERROR`, `ADB_NOT_ENABLED`, `ADB_NOT_ALLOWED`, `ADB_FAILED`, `UI_RESOURCE_QUOTA_EXCEEDED`, `PLUGIN_ICON_NOT_FOUND`, `ICON_PACK_INVALID`, `ICON_PACK_SYNC_NOT_ALLOWED`, `ICON_NOT_FOUND`, `COMPANION_DEVICES_NOT_ALLOWED`.
+A protocol-level failure sets `error` instead of `payload`. Every code, its default message and which host APIs answer it are listed in [the protocol page](/reference/protocol/#errors). The list is append-only within a protocol major (removing or renaming a code requires a version advance).
 
 ### Close codes
 
@@ -1073,6 +1087,14 @@ Advertised at runtime in the protocol descriptor and again in the session respon
 | `maxUiAttachmentsPerSession` | 16 |
 | `maxUiSessionsPerProvider` | 8 |
 | `maxUiWidgetSessionsPerProvider` | 128 |
+| `maxWidgetTypeRegistrationsPerSecond` / `maxWidgetTypeRegistrationBurst` | 32 / 256 |
+| `maxWidgetTypesPerPlugin` | 1024 |
+| `maxHostCallbacksPerSecond` / `maxHostCallbackBurst` | 10 / 20 |
+| `maxUiResourceRegistrationsPerSecond` / `maxUiResourceRegistrationBurst` | 64 / 2048 |
+| `maxMusicPlayerArtworkRegistrationsPerSecond` / `maxMusicPlayerArtworkRegistrationBurst` | 4 / 16 |
+| `maxWidgetDataWritesPerSecond` / `maxWidgetDataWriteBurst` | 2 / 5 |
+| `maxVideoStreamCallsPerSecond` / `maxVideoStreamCallBurst` | 32 / 64 |
+| `maxMessagingCallsPerSecond` / `maxMessagingCallBurst` | 50 / 100 |
 
 `maxConcurrentInvocations` is how many `capability.invoke` calls the host keeps outstanding to one plugin at
 a time. A call the host stopped waiting on, because its caller cancelled it or it timed out, no longer
@@ -1085,7 +1107,7 @@ past the limit at once with `RATE_LIMITED`.
 
 `maxUiWidgetSessionsPerProvider` counts `widget` and `preview` sessions per viewer, and
 `maxUiSessionsPerProvider` counts `folder` and `screensaver` sessions per viewer and every other surface per
-provider; see [how the UI session limits are measured](/ui/views/sessions/#limits). The `maxUi*` limits are optional in the descriptor; a host predating the `ui` capability omits them.
+provider; see [how the UI session limits are measured](/ui/views/sessions/#limits). The `maxUi*` limits are optional in the descriptor; a host predating the `ui` capability omits them. The three `maxWidgetType*` limits are optional too; a host that predates them charges `widget-types` calls to the per-plugin callback throttle and has no quota.
 
 | Timeout | Value |
 | --- | --- |
@@ -1097,6 +1119,35 @@ provider; see [how the UI session limits are measured](/ui/views/sessions/#limit
 | Keep-alive timeout | 60s |
 | Session resume window | 60s |
 | Graceful close | 5s |
+
+### Rate budgets
+
+Every `PerSecond` / `Burst` pair in the limits table except `maxUiUpdatesPerSecond` / `maxUiUpdateBurst`,
+which is per session, is a per-plugin token bucket: it holds up to `Burst` calls and
+regains `PerSecond` a second, and a call it cannot pay for is a retryable `RATE_LIMITED` that does nothing.
+`maxHostCallback*` is the general callback throttle, which every `host.invoke` pays unless its row under
+[Host callbacks](#host-callbacks) names a budget of its own. A budget counts `host.invoke` calls, not SDK operations,
+and some calls pay two:
+
+- `ui`/`register-resource` and `ui`/`remove-resource` pay `maxUiResourceRegistration*`. The .NET SDK's
+  `RegisterAsync` makes one call, or two when the host does not hold the bytes yet (register, upload,
+  register again), so a plugin that only registers new images can register half of
+  `maxUiResourceRegistrationsPerSecond` a second.
+- `ui`/`register-music-player-artwork` pays both `maxUiResourceRegistration*` and
+  `maxMusicPlayerArtworkRegistration*`.
+- `widgets`/`set-data` pays both `maxWidgetDataWrite*` and `maxHostCallback*`.
+- `ui` tree traffic (`snapshot`, `patch`, `fault`) pays neither and is bounded per session by
+  `maxUiUpdatesPerSecond` / `maxUiUpdateBurst`; `ui`/`origin.*` pays `maxHostCallback*`.
+- `messaging`/`subscriptions` is not charged.
+
+Some `RATE_LIMITED` answers are not budgets and pacing does not avoid them: an SVG `register-resource` while
+the host is busy drawing other SVGs, and `register-music-player-artwork` while the plugin already waits on
+four lookups. Retry those later.
+
+Two budgets are not advertised because they grow with what the plugin has open: `devices`/`key-image` and
+`variables`/`history.read`, see their rows. The rate limits are optional in the descriptor. A host that
+omits one may still enforce it, so treat a missing pair as unknown, not unlimited. The .NET SDK reports them
+on `IIntegrationContext.RateLimits`, see [Pacing calls to Macro Deck](/reference/plugin-hosting/#pacing-calls-to-macro-deck).
 
 ## See also
 

@@ -190,6 +190,11 @@ are listed in the descriptor's `capabilityKinds`:
   (`ActionExecutionContext.ScriptId` and `AutomationId`), additively in major `3` and within capability
   version `1`. A host that predates them leaves them out, which a plugin reads as a step outside a script
   or automation; an older plugin ignores them.
+- `actions` `execute` arguments gained the optional `triggerType` and `blockId`
+  (`ActionExecutionContext.TriggerType` and `BlockId`), additively in major `3` and within capability
+  version `1`. The host sends them for a step of a flow and leaves them out for an action run on its own,
+  and `state` and `icon` never carry them. A host that predates them leaves them out, which a plugin reads
+  as `null`; an older plugin ignores them. See [Press phases and blocks](/features/actions/#press-phases-and-blocks).
 - `calendar` was added as a new kind at capability version `1`, additively in major `3`. A host that
   predates it rejects the declaration non-fatally (`accepted: false`) and the session goes on without it.
   Its operations and reply limits are in the [WebSocket reference](/reference/websocket/#calendar).
@@ -212,7 +217,38 @@ are listed in the descriptor's `capabilityKinds`:
   is declarative: declaring it asks the host to keep one configuration entry of the plugin per Companion
   device, and its only operation, `describe`, answers without data. A host that predates it rejects the
   declaration non-fatally. See [Companion devices](/features/companion-devices/#a-configuration-entry-per-device).
+- The `widgets` host API's appearance patch gained the optional `labelNumber`
+  (`WidgetAppearancePatch.LabelNumber`), additively in major `3`: which label of an Action Button the
+  patch's label fields change, `1` to `4`, absent meaning `1`. A host that predates it ignores the field
+  and changes the primary label; a host that knows it rejects a number outside the range.
+- The `devices` surface appearance gained the optional `labelX`, `labelY` and `extraLabels`
+  (`DeviceSurfaceAppearance.LabelX`, `LabelY`, `ExtraLabels`), additively in major `3` and within the
+  capability's version: the primary label's free position in percent of the content box and up to three
+  more labels of an Action Button. `textAlign` and `labelPosition` keep naming the third of the box the
+  label sits in, so a provider that predates the fields ignores them and draws the primary label there.
+  See [Devices](/features/devices/).
+- `device-provider` capability version `3` added host-rendered key images, additively in major `3`: the
+  `layout-provider` grid's optional `keyImages`, the optional `keyImages` on `session.open`, the
+  `session.key-images` operation and the `devices` host API's `key-image`. The host sends the new operation
+  and member only to a plugin that negotiated version `3`, and a host that predates them never sends them
+  and answers `key-image` with `CAPABILITY_UNSUPPORTED`. See [Key images](/features/devices/#key-images).
+- A key picture (`DeviceSessionKeyImageDto` on `session.key-images`, `DevicesKeyImageResult` from
+  `key-image`) gained the optional `slider` (`DeviceKeyImageSliderDto`, the SDK's `DeviceKeyImage.Slider`),
+  additively in major `3` and within `device-provider` capability version `3`: where a slider a touch can
+  drag lies on that picture and which widget it reports for. A plugin that predates it ignores the member;
+  a host that predates it never sends it. See [Sliders on a picture](/features/devices/#key-images).
+- The key-image format (`LayoutKeyImageFormatDto`, on the `layout-provider` grid and on `session.open`)
+  gained the optional `cornerRadius` (`LayoutKeyImageFormat.CornerRadius`), additively in major `3` and
+  within `device-provider` capability version `3`: a fixed corner radius in pixels of one key picture. An
+  absent value keeps the profile's radius, which is what a plugin built before it sends; a host that
+  predates it ignores it and rounds by the profile's radius when the visual capability `cornerRadius` is
+  true. A negative value is a format the host cannot honour. See [Key images](/features/devices/#key-images).
 
+- The `layout-provider` grid (`LayoutGridDto`) gained the optional `maxWidgetColumns` and `maxWidgetRows`
+  (`LayoutGrid.MaxWidgetColumns`, `MaxWidgetRows`), additively in major `3` and within capability version
+  `1`: the largest widget per axis on a profile the layout's device claims. An absent value means
+  unconstrained, which is what a plugin built before them sends; a host that predates them ignores them and
+  leaves spans unconstrained. See [widget size limits](/features/layouts/#widget-size-limits).
 - `ui` `describe` gained the optional `pages`, additively in major `3` and within capability version `1`:
   the [integration pages](/ui/views/page/) the plugin declares, each with `id`, `title` and an optional
   `iconName`. The host keeps them only when `surfaces` also declares the `page` kind, and drops a page whose
@@ -250,6 +286,10 @@ ignores, reading every declared variable instead. A newer host also reads the bo
 `CAPABILITY_UNSUPPORTED`, which `MacroDeck.Plugin.Hosting` turns into `false`, the same answer a client that
 cannot open links gets; see
 [Opening a link on the client that pressed](/ui/views/sessions/#opening-a-link-on-the-client-that-pressed).
+The `widgets` `get-data` answer later gained an optional `placement`, additively in major `3`, and the
+`widgets` `host.state` push now also follows folder and profile changes. A host that predates them leaves
+`placement` out, which `MacroDeck.Plugin.Hosting` reports as a `null` `Placement`, and an older plugin
+ignores it; see [Where the widget is placed](/ui/views/widget-types/#where-the-widget-is-placed).
 
 The `user-variables` `apply` and `create` arguments gained the optional `scriptId` and `automationId`
 next to `ownerWidgetId`, additively in major `3`, behind `IUserVariableApi.ApplyInContextAsync` and
@@ -268,6 +308,25 @@ number or boolean by type, when found), `text` (the value as a template renders 
 which `MacroDeck.Plugin.Hosting` reports as `NotSupported`; a transport failure or an empty reply is
 reported as `Unavailable`.
 
+`widgets` later gained `set-data` (`widgetId`, `data`), additively in major `3`, behind
+`IWidgetApi.SetWidgetDataAsync`. It replaces the stored data of a widget whose type the plugin registered and
+answers no data. It is refused with `WIDGET_NOT_FOUND`, `WIDGET_NOT_OWNED`, `WIDGET_DATA_INVALID` (not an
+object, against the type's data schema, or a secret reference the widget did not already hold),
+`PAYLOAD_TOO_LARGE` (over `maxWidgetDataBytes`) or `RATE_LIMITED` (over `maxWidgetDataWritesPerSecond` with a
+burst of `maxWidgetDataWriteBurst`), and nothing is stored then. A host that predates it answers
+`CAPABILITY_UNSUPPORTED`, which `MacroDeck.Plugin.Hosting` reports as `Unsupported`. See
+[Writing a stored widget](/ui/views/widget-types/#writing-a-stored-widget).
+
+`widgets` later gained `list-owned` (no arguments), additively in major `3`, behind
+`IWidgetApi.GetOwnedWidgetsAsync`. It answers `widgets`, one `widgetId` and `widgetTypeId` for each stored
+widget whose type the plugin registered (a widget in a virtual profile is not listed), and `truncated`, set when the list stopped at `maxOwnedWidgetListBytes`
+(192 KiB) and leaves widgets out. Widgets of other plugins and built-in widgets are never listed. It is
+charged to the per-plugin callback throttle. A host that predates it answers `CAPABILITY_UNSUPPORTED`, which
+`MacroDeck.Plugin.Hosting` reports as `null`. The `widgets` `host.state` push, the full widget list behind
+`GetWidgets`, now always fits `maxMessageBytes`: a list that would not fit puts the receiving plugin's own
+widgets first and leaves out the rest, where an older host sent a message the plugin had to drop. See
+[Knowing which widgets are yours](/ui/views/widget-types/#knowing-which-widgets-are-yours).
+
 <a id="ui-uploads"></a>`ui` later gained `origin.read-upload`, additively in major `3`. A
 [code input](/ui/views/configuration/#code-input) whose text is a content resource uploads its edits to the
 host over HTTP and raises `content-uploaded` with an `uploadId`; the plugin then reads the bytes with
@@ -282,11 +341,16 @@ The `locale` host API (`time-of-day-format`) and the push-only `http` host API w
 host that predates `locale` answers `CAPABILITY_UNSUPPORTED`, which `MacroDeck.Plugin.Hosting` turns into the
 plugin's current culture with a 24-hour clock; a host that predates `http` pushes nothing, so the SDK reports
 its default User-Agent. Integration storage is not a host API: the SDK keeps it in the plugin's own data
-directory.
+directory. `locale` later gained `language` and a revisioned `locale` `host.state` push of the language the
+same way; a host that predates them answers `CAPABILITY_UNSUPPORTED`, which the SDK turns into the plugin's
+current UI culture, and pushes nothing.
 
-The `deck` snapshot carries `folders`, `profiles`, `clients` and `revision`. Each entry in `clients` is one
-connected client with `clientId`, `deviceId` (absent for a client that is not a paired device), `profileId`
-and `folderId`. `revision` increases with every `deck` push within one host run and starts again when the
+The `deck` snapshot carries `folders`, `profiles`, `clients` and `revision`. Each entry in `folders` has
+`id` and `label`, plus `profileId`, `parentId` (absent for a top-level folder) and `order`, its sort key among
+the folders that share its parent; hosts that predate the tree position omit those three. Each entry in `clients` is one
+connected client with `clientId`, `deviceId` (absent for a client that is not a paired device), `profileId`,
+`folderId` and `isDeviceSession` (`true` for a device connected through a device provider; hosts that predate
+it omit it, which reads as `false`). `revision` increases with every `deck` push within one host run and starts again when the
 host restarts; hosts that predate it omit both fields, which read as an empty list and 0. `deck` pushes can
 arrive out of order, so apply one only when its revision is higher than the last one applied in this
 session, always apply revision 0, and reset the last applied revision when a session is not resumed.
@@ -371,10 +435,15 @@ keyed by `code`; localise from the code. `details` is a string-to-string map, at
 | `ICON_NOT_FOUND` | No installed icon pack contains an icon with this id. |
 | `COMPANION_DEVICES_NOT_ALLOWED` | This plugin is not allowed to use Companion devices. |
 | `DESKTOP_NOTIFICATIONS_NOT_ALLOWED` | This plugin is not allowed to show desktop notifications. |
+| `WIDGET_NOT_FOUND` | No widget matches this id. |
+| `WIDGET_NOT_OWNED` | The widget's type is not provided by this plugin. |
+| `WIDGET_DATA_INVALID` | The widget data is not valid for its type. |
+| `WIDGET_TYPE_QUOTA_EXCEEDED` | The plugin's widget type quota is exhausted. |
 
 The list is append-only within a major. The three `ADB_*` codes answer only the `adb` host API, and
 `COMPANION_DEVICES_NOT_ALLOWED` only the `companion-devices` host API, and
-`DESKTOP_NOTIFICATIONS_NOT_ALLOWED` only the `desktop-notifications` host API; see
+`DESKTOP_NOTIFICATIONS_NOT_ALLOWED` only the `desktop-notifications` host API, and the three `WIDGET_*` codes
+only `widgets`/`set-data`, and `WIDGET_TYPE_QUOTA_EXCEEDED` only `widget-types`/`register`; see
 [the WebSocket reference](/reference/websocket/#adb). A `reason` in `details` refines a deliberately generic
 code, for example `developer_mode_disabled`, `host_locked`, one of the `adb_` reasons of `ADB_FAILED`, or
 one of the `video_stream_` reasons of `CAPABILITY_UNAVAILABLE` (see
@@ -382,6 +451,10 @@ one of the `video_stream_` reasons of `CAPABILITY_UNAVAILABLE` (see
 the values are in
 [`ProtocolErrorReasons.cs`](https://github.com/Macro-Deck-App/Macro-Deck/blob/main/protocol/src/MacroDeck.Plugin.Protocol/Errors/ProtocolErrorReasons.cs).
 A client that does not recognise a reason handles the code alone.
+
+When the host fails while handling a `host.invoke`, `host.cancel`, `event.publish`, `capability.declare`,
+`state.update` or `asset.*` message, it answers `INTERNAL_ERROR` correlated to that message and goes on
+with the next one; the session stays open. A failed `log.publish` gets no such answer.
 
 Closing the socket is reserved for seven conditions; everything else is a `protocol.error` on an open
 socket:
@@ -416,7 +489,13 @@ again in the session response (`limits`, `timeouts`). Read them at runtime; do n
 plugin logic. The full current table is in the [WebSocket reference](/reference/websocket/#limits-and-timeouts),
 which also says how the host queues calls past `maxConcurrentInvocations`.
 A message over `maxMessageBytes` is `MALFORMED_ENVELOPE`; a payload over a specific cap (UI tree, asset)
-is `PAYLOAD_TOO_LARGE` or `ASSET_TOO_LARGE`.
+is `PAYLOAD_TOO_LARGE` or `ASSET_TOO_LARGE`. The per-plugin rate budgets, the general callback throttle and
+the budgets of UI resources, music player artwork, widget data writes, widget types, video streams and
+messaging, are advertised too; see [Rate budgets](/reference/websocket/#rate-budgets). A few
+operation-specific caps are fixed in `ProtocolLimits` rather than advertised, among them
+`maxWidgetDataBytes` (64 KiB) for `widgets`/`set-data` and `maxOwnedWidgetListBytes` (192 KiB) for
+`widgets`/`list-owned`; the
+[OpenAPI document](/specs/openapi.yaml) lists every one.
 
 ## Backpressure
 

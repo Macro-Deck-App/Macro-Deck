@@ -47,6 +47,10 @@ x-macrodeck-error-codes:
   - ICON_NOT_FOUND
   - COMPANION_DEVICES_NOT_ALLOWED
   - DESKTOP_NOTIFICATIONS_NOT_ALLOWED
+  - WIDGET_NOT_FOUND
+  - WIDGET_NOT_OWNED
+  - WIDGET_DATA_INVALID
+  - WIDGET_TYPE_QUOTA_EXCEEDED
 
 # Drift anchor: MacroDeck.Plugin.Protocol.Errors.ProtocolCloseCodes
 x-macrodeck-close-codes:
@@ -86,12 +90,12 @@ x-macrodeck-host-operations:
   config: [entries, get-string, get-secret, set-string, set-secret]
   deck: [change-folder, change-profile, parent, back]
   scripts: [run]
-  widgets: [apply, invalidate-icon, get-data]
+  widgets: [apply, invalidate-icon, get-data, set-data, list-owned]
   notifications: [notify, dismiss, show, update, close]
   action-interactions: [request-item-picker, request-device-picker, show-modal]
   ui: [snapshot, patch, fault, reload, register-resource, remove-resource, register-music-player-artwork, origin.report-failure, origin.show-modal, origin.open-url,
     report-parameter-values, origin.read-upload]
-  devices: [register, update, presence, unregister, interaction, icon, widget-icon, close]
+  devices: [register, update, presence, unregister, interaction, icon, widget-icon, close, key-image]
   variable-values: [value, invalidate]
   layouts: [register, unregister]
   folder-views: [register, unregister]
@@ -106,7 +110,7 @@ x-macrodeck-host-operations:
   colors: [resolve, watches]
   batteries: [publish, remove, sync, withdraw]
   weather: [snapshots-changed]
-  locale: [time-of-day-format]
+  locale: [time-of-day-format, language]
   http: []
   companion-devices: [wait, send, request, screenshot]
   music-players: [album-color]
@@ -122,6 +126,7 @@ x-macrodeck-asset-kinds:
   - android-screenshot
   - companion-screenshot
   - ui-upload
+  - key-image
 
 defaultContentType: application/json
 
@@ -805,7 +810,7 @@ components:
             colors api it is a ColorWatchStateDto, for the batteries api a BatteryStateDto, for the adb
             api an AdbStateDto, for the http api an HttpStateDto, for the companion-devices api a
             CompanionDevicesStateDto, for the music-players api a MusicPlayersStateDto, for the
-            desktop-notifications api a DesktopNotificationsStateDto.
+            desktop-notifications api a DesktopNotificationsStateDto, for the locale api a LocaleStateDto.
 
     ColorsResolveArguments:
       type: object
@@ -1105,6 +1110,34 @@ components:
         hourCycle:
           type: string
           enum: [h12, h23]
+
+    LocaleLanguageResult:
+      type: object
+      description: >-
+        Mirrors MacroDeck.Plugin.Protocol.Callbacks.LocaleLanguageResult, the result of locale/language,
+        which takes no arguments: the culture of the Macro Deck interface, the language set in Macro Deck.
+        A culture the plugin cannot load falls back to the plugin's current UI culture. A host that
+        predates the operation answers CAPABILITY_UNSUPPORTED.
+      required: [culture]
+      properties:
+        culture:
+          type: string
+
+    LocaleStateDto:
+      type: object
+      description: >-
+        Mirrors MacroDeck.Plugin.Protocol.Callbacks.LocaleStateDto, the data of a locale host.state, the
+        same for every plugin, sent on registration and whenever the user changes the language: the
+        culture of the Macro Deck interface. A push whose revision is at or below the last one applied
+        in the same session is stale. A host that predates it pushes nothing, and an SDK that predates it
+        ignores the push.
+      required: [revision, culture]
+      properties:
+        revision:
+          type: integer
+          format: int64
+        culture:
+          type: string
 
     HttpStateDto:
       type: object

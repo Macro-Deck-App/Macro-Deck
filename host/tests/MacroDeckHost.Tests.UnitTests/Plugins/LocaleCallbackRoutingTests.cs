@@ -60,6 +60,22 @@ internal sealed class LocaleCallbackRoutingTests
 	}
 
 	[Test]
+	public async Task A_plugin_reads_the_language_set_in_macro_deck()
+	{
+		var preferences = new FakeLocalizationPreferences { Culture = "fr-FR" };
+
+		var result = await InvokeAsync(Router(new HostLocaleApi(ScopeFactory(preferences))),
+			HostOperations.Locale.Language);
+
+		var answer = result.Data!.Value.Deserialize<LocaleLanguageResult>(PluginProtocolJson.Options)!;
+		Assert.Multiple(() =>
+		{
+			Assert.That(result.Error, Is.Null);
+			Assert.That(answer.Culture, Is.EqualTo("fr-FR"));
+		});
+	}
+
+	[Test]
 	public async Task A_host_without_a_locale_source_answers_unsupported()
 	{
 		var result = await InvokeAsync(Router(null));
@@ -67,13 +83,22 @@ internal sealed class LocaleCallbackRoutingTests
 		Assert.That(result.Error?.Code, Is.EqualTo(ProtocolErrorCodes.CapabilityUnsupported));
 	}
 
-	private static Task<HostCallbackResult> InvokeAsync(PluginCallbackRouter router)
+	private static Task<HostCallbackResult> InvokeAsync(
+		PluginCallbackRouter router,
+		string operation = HostOperations.Locale.TimeOfDayFormat)
 	{
 		return router.RouteAsync("com.example.locale",
 			"session-1",
 			Guid.CreateVersion7().ToString(),
-			new HostInvokePayload { Api = HostApis.Locale, Operation = HostOperations.Locale.TimeOfDayFormat },
+			new HostInvokePayload { Api = HostApis.Locale, Operation = operation },
 			CancellationToken.None);
+	}
+
+	private static IServiceScopeFactory ScopeFactory(IAppPreferenceService preferences)
+	{
+		var services = new ServiceCollection();
+		services.AddSingleton(preferences);
+		return services.BuildServiceProvider().GetRequiredService<IServiceScopeFactory>();
 	}
 
 	private static PluginCallbackRouter Router(ILocaleApi? locale)

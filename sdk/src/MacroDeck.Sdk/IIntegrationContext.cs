@@ -6,6 +6,7 @@ using MacroDeck.Sdk.ConfigFlow;
 using MacroDeck.Sdk.Decks;
 using MacroDeck.Sdk.Events;
 using MacroDeck.Sdk.Http;
+using MacroDeck.Sdk.Limits;
 using MacroDeck.Sdk.Locale;
 using MacroDeck.Sdk.Messaging;
 using MacroDeck.Sdk.MusicPlayer;
@@ -113,7 +114,7 @@ public interface IIntegrationContext
 	/// <summary>
 	/// The user's language and time format preferences. A context from a Macro Deck that cannot report them,
 	/// and any implementation that does not override this member, answer the process's current culture with a
-	/// 24-hour clock.
+	/// 24-hour clock, and its current UI culture as the language, which never changes.
 	/// </summary>
 	ILocaleApi Locale => LocalLocaleApi.Instance;
 
@@ -148,4 +149,13 @@ public interface IIntegrationContext
 	/// reports <see cref="IDesktopNotifier.IsSupported" /> as <c>false</c> and shows nothing.
 	/// </summary>
 	IDesktopNotifier DesktopNotifications => UnsupportedDesktopNotifier.Instance;
+
+	/// <summary>
+	/// The per-plugin call budgets of the Macro Deck this integration is connected to, see
+	/// <see cref="HostRateLimits" />. In a plugin it follows the current session, so read it when pacing
+	/// instead of caching it. An integration built into Macro Deck is not held to these budgets but reports
+	/// the ones a plugin gets. A context from a Macro Deck that does not report them, and any implementation
+	/// that does not override this member, answers <see cref="HostRateLimits.Unknown" />.
+	/// </summary>
+	HostRateLimits RateLimits => HostRateLimits.Unknown;
 }

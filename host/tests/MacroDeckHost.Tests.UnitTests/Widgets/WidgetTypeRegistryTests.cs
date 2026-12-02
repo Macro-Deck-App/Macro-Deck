@@ -1,4 +1,5 @@
 using MacroDeck.Localization;
+using MacroDeck.Plugin.Protocol.Limits;
 using MacroDeck.Sdk.Ui;
 using MacroDeck.Sdk.Widgets;
 using MacroDeck.Ui.Model.Surfaces;
@@ -41,6 +42,35 @@ public class WidgetTypeRegistryTests
 				Assert.That(entry.Descriptor.Name.IsEmpty, Is.False, $"{entry.WidgetTypeId} has no name");
 			}
 		});
+	}
+
+	[Test]
+	public async Task A_provider_at_its_quota_can_replace_and_withdraw_types_but_not_add_one()
+	{
+		for (var index = 0; index < ProtocolLimits.MaxWidgetTypesPerPlugin; index++)
+		{
+			await _registry.Register("com.example.gauges", Type($"type-{index}"));
+		}
+
+		var published = _mediator.Published.Count;
+
+		await Assert.MultipleAsync(async () =>
+		{
+			Assert.ThrowsAsync<WidgetTypeQuotaExceededException>(() =>
+				_registry.Register("com.example.gauges", Type("one-too-many")));
+			Assert.That(_registry.IsRegistered("com.example.gauges::one-too-many"), Is.False);
+			Assert.That(_mediator.Published, Has.Count.EqualTo(published));
+			Assert.DoesNotThrowAsync(() => _registry.Register("com.example.gauges", Type("type-0")));
+			Assert.DoesNotThrowAsync(() => _registry.Register("com.example.other", Type("type-0")));
+
+			await _registry.Unregister("com.example.gauges", "type-1");
+			Assert.DoesNotThrowAsync(() => _registry.Register("com.example.gauges", Type("one-too-many")));
+		});
+	}
+
+	private static WidgetTypeDescriptor Type(string id)
+	{
+		return new WidgetTypeDescriptor(id, LocalizedText.FromLiteral("Type"));
 	}
 
 	[Test]

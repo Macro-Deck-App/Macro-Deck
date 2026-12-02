@@ -86,4 +86,17 @@ internal sealed class RecordingDeviceRegistry : IPluginDeviceRegistry
 
 		return Task.CompletedTask;
 	}
+
+	public Task RemoveAllAsync(string providerId, CancellationToken cancellationToken = default)
+	{
+		foreach (var key in _ids.Keys.Where(key =>
+			string.Equals(key.Provider, providerId, StringComparison.Ordinal)))
+		{
+			_ids.TryRemove(key, out _);
+			_devices.TryRemove(key, out _);
+			_online.TryRemove(key, out _);
+		}
+
+		return Task.CompletedTask;
+	}
 }

@@ -26,6 +26,30 @@ internal sealed class HomeAssistantConnection : IDisposable
 		"entity_registry_updated"
 	];
 
+	// Home Assistant's SUBSCRIBE_ALLOWLIST: the only event types it lets a non-administrator subscribe to.
+	private static readonly string[] _nonAdminEventTypes =
+	[
+		StateChangedEventType,
+		"service_registered",
+		"service_removed",
+		"area_registry_updated",
+		"device_registry_updated",
+		"entity_registry_updated",
+		"label_registry_updated",
+		"floor_registry_updated",
+		"category_registry_updated",
+		"repairs_issue_registry_updated",
+		"core_config_updated",
+		"component_loaded",
+		"lovelace_updated",
+		"panels_updated",
+		"themes_updated",
+		"shopping_list_updated",
+		"labs_updated",
+		"recorder_5min_statistics_generated",
+		"recorder_hourly_statistics_generated"
+	];
+
 	private static readonly ILogger _logger =
 		IntegrationLog.For<HomeAssistantConnection>(HomeAssistantIntegration.IntegrationId);
 
@@ -104,6 +128,8 @@ internal sealed class HomeAssistantConnection : IDisposable
 	public bool AuthInvalid { get; private set; }
 
 	public bool CertificateUntrusted { get; private set; }
+
+	public bool LimitedEventAccess { get; private set; }
 
 	public bool Unreachable => _failures >= UnreachableAfterFailures;
 
@@ -306,8 +332,7 @@ internal sealed class HomeAssistantConnection : IDisposable
 		{
 			var hello = await client.ConnectAsync(_uri, _token, cancellationToken).ConfigureAwait(false);
 
-			await client.SendCommandAsync("subscribe_events", cancellationToken: cancellationToken)
-				.ConfigureAwait(false);
+			await SubscribeEventsAsync(client, cancellationToken).ConfigureAwait(false);
 
 			var states = HomeAssistantResponses.ReadStates(await client
 				.SendCommandAsync("get_states", cancellationToken: cancellationToken)
@@ -376,7 +401,7 @@ internal sealed class HomeAssistantConnection : IDisposable
 			client.EventReceived -= OnEventReceived;
 			client.Disconnected -= OnDisconnected;
 			_client = null;
-			_state = HomeAssistantState.Disconnected;
+			_state = _state with { IsConnected = false };
 			_onVariablesChanged?.Invoke();
 			_onBatteryRelevantChange?.Invoke();
 
@@ -394,6 +419,38 @@ internal sealed class HomeAssistantConnection : IDisposable
 			if (announced)
 			{
 				_events?.PublishDisconnected();
+			}
+		}
+	}
+
+	private async Task SubscribeEventsAsync(IHomeAssistantClient client, CancellationToken cancellationToken)
+	{
+		var user = await TryCommandAsync(client, "auth/current_user", cancellationToken).ConfigureAwait(false);
+		var isAdmin = user is not { ValueKind: JsonValueKind.Object } element
+			|| !element.TryGetProperty("is_admin", out var adminElement)
+			|| adminElement.ValueKind != JsonValueKind.False;
+
+		LimitedEventAccess = !isAdmin;
+
+		if (isAdmin)
+		{
+			await client.SendCommandAsync("subscribe_events", cancellationToken: cancellationToken)
+				.ConfigureAwait(false);
+			return;
+		}
+
+		foreach (var eventType in _nonAdminEventTypes)
+		{
+			try
+			{
+				await client.SendCommandAsync("subscribe_events",
+						new Dictionary<string, object?>(StringComparer.Ordinal) { ["event_type"] = eventType },
+						cancellationToken)
+					.ConfigureAwait(false);
+			}
+			catch (HomeAssistantRequestException ex) when (eventType != StateChangedEventType)
+			{
+				_logger.Debug(ex, "Home Assistant refused a subscription to {EventType}", eventType);
 			}
 		}
 	}

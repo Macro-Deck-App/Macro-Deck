@@ -94,6 +94,10 @@ public sealed record WidgetAppearancePatchDto
 
 	/// <summary>Optional and additive: a host that predates it ignores the field.</summary>
 	public string? IconAppearance { get; init; }
+
+	/// <summary>Optional and additive: a host that predates it ignores the field and changes the primary
+	/// label. See the SDK's <c>WidgetAppearancePatch.LabelNumber</c>.</summary>
+	public int? LabelNumber { get; init; }
 }
 
 /// <summary>
@@ -154,6 +158,16 @@ public sealed record WidgetsGetDataArguments
 	public required string WidgetId { get; init; }
 }
 
+/// <summary>Arguments for <c>set-data</c> on <see cref="HostApis.Widgets" />. <see cref="Data" /> replaces the
+/// widget's stored data as a whole; it must be a JSON object of at most
+/// <see cref="Limits.ProtocolLimits.MaxWidgetDataBytes" /> bytes.</summary>
+public sealed record WidgetsSetDataArguments
+{
+	public required string WidgetId { get; init; }
+
+	public required JsonElement Data { get; init; }
+}
+
 /// <summary>Result of <c>get-data</c>: the stored data of a widget whose type the calling plugin
 /// registered. Any other widget answers no result.</summary>
 public sealed record WidgetDataDto
@@ -164,4 +178,49 @@ public sealed record WidgetDataDto
 
 	/// <summary>The stored data, always a JSON object.</summary>
 	public required JsonElement Data { get; init; }
+
+	/// <summary>Optional and additive: where the widget is placed. A host that predates it leaves it out,
+	/// and a plugin that predates it ignores it.</summary>
+	public WidgetGridPlacementDto? Placement { get; init; }
+}
+
+/// <summary>Result of <c>list-owned</c>: the stored widgets whose types the calling plugin registered. Widgets
+/// of other plugins, built-in widgets and widgets in a virtual profile are never listed.</summary>
+public sealed record WidgetsListOwnedResult
+{
+	public required IReadOnlyList<OwnedWidgetDto> Widgets { get; init; }
+
+	/// <summary>Set when the list stopped at <see cref="Limits.ProtocolLimits.MaxOwnedWidgetListBytes" /> and
+	/// leaves widgets out.</summary>
+	public bool Truncated { get; init; }
+}
+
+/// <summary>One entry of <see cref="WidgetsListOwnedResult" />.</summary>
+public sealed record OwnedWidgetDto
+{
+	public required string WidgetId { get; init; }
+
+	public required string WidgetTypeId { get; init; }
+}
+
+/// <summary>Wire mirror of <c>MacroDeck.Sdk.Widgets.WidgetGridPlacement</c>, in <see cref="WidgetDataDto" />.</summary>
+public sealed record WidgetGridPlacementDto
+{
+	public required string ProfileId { get; init; }
+
+	public required string FolderId { get; init; }
+
+	public required int Column { get; init; }
+
+	public required int Row { get; init; }
+
+	public required int ColumnSpan { get; init; }
+
+	public required int RowSpan { get; init; }
+
+	public required int FolderColumns { get; init; }
+
+	public required int FolderRows { get; init; }
+
+	public bool IsPinned { get; init; }
 }

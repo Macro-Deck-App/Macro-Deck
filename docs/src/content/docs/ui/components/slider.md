@@ -108,7 +108,7 @@ A reader without `ui.slider` draws the fallback, here the same level as a read-o
 | Event | Fires when | Payload |
 |---|---|---|
 | `adjust` (`UiComponentEvents.Adjust`) | An intermediate level while the user is still working the control | The level, a bare number |
-| `change` (`UiComponentEvents.Change`) | The interaction ended, sent once - not for a relative tap, see [Reader behaviour](#reader-behaviour) | The level, a bare number |
+| `change` (`UiComponentEvents.Change`) | The interaction ended, sent once - not for a relative tap, see [Reader behaviour](#reader-behaviour). Also sent by a press on a hardware deck | The level, a bare number |
 | `double-press` (`UiComponentEvents.DoublePress`) | A second tap completed shortly after the first, neither one a drag | None |
 
 Declare `double-press` for an action on a double tap, such as resetting to a home level. Each tap is still an
@@ -123,9 +123,11 @@ None. `ui.slider` is a leaf.
 
 ## Layout
 
-The element's whole box is the interactive surface; the drawn track is smaller. `Thickness` sizes only the
-drawn track, not the element. On its parent's main axis the slider follows the ordinary rule - `MainSize`
-or `Fill` if declared, otherwise its content extent. See [Sizing](/ui/concepts/sizing/).
+The element's whole box is the interactive surface; the drawn track is smaller. `Thickness` sizes the
+drawn track. On its parent's main axis the slider follows the ordinary rule - `MainSize` or `Fill` if
+declared, otherwise its content extent: its `Thickness` along a vertical stack and nothing along a row.
+A slider with neither in a vertical stack is therefore exactly as tall as its track, and its thumb
+overlaps the space around it. See [Sizing](/ui/concepts/sizing/).
 
 ## Reader behaviour
 
@@ -150,6 +152,13 @@ or `Fill` if declared, otherwise its content extent. See [Sizing](/ui/concepts/s
   every move so reversing at an end moves back at once. `step` snaps as usual, and the level counts as moved
   only once that snapped level differs from the snapped level at the press. An interaction whose level never
   moved sends neither `adjust` nor `change`; one that moved sends `change` even if it ended where it began.
+- **Hardware press:** when the first interactive node of a tile on a hardware deck is a slider declaring
+  `change`, a short press there sends `change` with the level one press step up and a long press sends it
+  with the level one press step down, relative or not. A press at the end it steps towards sends nothing. A
+  slider that also declares `long-press` receives `long-press` for a long press and is not stepped down.
+  The press step and the ends are described under
+  [Stepping a Slider](/features/devices/#stepping-a-slider). Keyboard and deck-input activation in the
+  Macro Deck clients leaves a slider alone.
 - **Geometry is normative:** the track and thumb are implemented exactly; the fixtures in
   `ui-model/fixtures/component-profile/` resolve both at two sizes.
 

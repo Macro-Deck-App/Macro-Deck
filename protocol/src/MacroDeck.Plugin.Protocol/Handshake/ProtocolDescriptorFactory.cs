@@ -61,7 +61,22 @@ public static class ProtocolDescriptorFactory
 			MaxUiAttachmentsPerSession = ProtocolLimits.MaxUiAttachmentsPerSession,
 			MaxUiSessionsPerProvider = ProtocolLimits.MaxUiSessionsPerProvider,
 			MaxUiWidgetSessionsPerProvider = ProtocolLimits.MaxUiWidgetSessionsPerProvider,
-			MaxColorWatches = ProtocolLimits.MaxColorWatches
+			MaxColorWatches = ProtocolLimits.MaxColorWatches,
+			MaxWidgetTypeRegistrationsPerSecond = ProtocolLimits.MaxWidgetTypeRegistrationsPerSecond,
+			MaxWidgetTypeRegistrationBurst = ProtocolLimits.MaxWidgetTypeRegistrationBurst,
+			MaxWidgetTypesPerPlugin = ProtocolLimits.MaxWidgetTypesPerPlugin,
+			MaxHostCallbacksPerSecond = ProtocolLimits.MaxHostCallbacksPerSecond,
+			MaxHostCallbackBurst = ProtocolLimits.MaxHostCallbackBurst,
+			MaxUiResourceRegistrationsPerSecond = ProtocolLimits.MaxUiResourceRegistrationsPerSecond,
+			MaxUiResourceRegistrationBurst = ProtocolLimits.MaxUiResourceRegistrationBurst,
+			MaxMusicPlayerArtworkRegistrationsPerSecond = ProtocolLimits.MaxMusicPlayerArtworkRegistrationsPerSecond,
+			MaxMusicPlayerArtworkRegistrationBurst = ProtocolLimits.MaxMusicPlayerArtworkRegistrationBurst,
+			MaxWidgetDataWritesPerSecond = ProtocolLimits.MaxWidgetDataWritesPerSecond,
+			MaxWidgetDataWriteBurst = ProtocolLimits.MaxWidgetDataWriteBurst,
+			MaxVideoStreamCallsPerSecond = ProtocolLimits.MaxVideoStreamCallsPerSecond,
+			MaxVideoStreamCallBurst = ProtocolLimits.MaxVideoStreamCallBurst,
+			MaxMessagingCallsPerSecond = ProtocolLimits.MaxMessagingCallsPerSecond,
+			MaxMessagingCallBurst = ProtocolLimits.MaxMessagingCallBurst
 		};
 	}
 

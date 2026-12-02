@@ -10,6 +10,7 @@ using MacroDeckHost.Domain.Enums;
 using MacroDeckHost.Domain.Widgets;
 using MacroDeckHost.Tests.UnitTests.TestSupport;
 using MacroDeck.Sdk.Widgets;
+using MacroDeckHost.Application.Events;
 
 namespace MacroDeckHost.Tests.UnitTests.Widgets;
 
@@ -55,9 +56,9 @@ public class ActionButtonStateServiceTests
 	{
 		var fixture = new Fixture(ThreeStates);
 
-		var first = await fixture.Service.AdvanceAsync(fixture.WidgetId); // away -> off
-		var second = await fixture.Service.AdvanceAsync(fixture.WidgetId); // off -> on
-		var third = await fixture.Service.AdvanceAsync(fixture.WidgetId); // on -> away (wraps)
+		var first = await fixture.Service.AdvanceAsync(fixture.WidgetId, StateChangeFlowDispatch.Inline);
+		var second = await fixture.Service.AdvanceAsync(fixture.WidgetId, StateChangeFlowDispatch.Inline);
+		var third = await fixture.Service.AdvanceAsync(fixture.WidgetId, StateChangeFlowDispatch.Inline);
 
 		Assert.Multiple(() =>
 		{
@@ -99,7 +100,7 @@ public class ActionButtonStateServiceTests
 			+ "\"fallbackStateId\":\"off\"}}";
 		var fixture = new Fixture(data);
 
-		var result = await fixture.Service.AdvanceAsync(fixture.WidgetId);
+		var result = await fixture.Service.AdvanceAsync(fixture.WidgetId, StateChangeFlowDispatch.Inline);
 
 		Assert.Multiple(() =>
 		{
@@ -123,7 +124,7 @@ public class ActionButtonStateServiceTests
 			+ "\"activeStateId\":\"a\",\"stateMapping\":{\"rules\":[],\"fallbackStateId\":\"a\"}}";
 		var fixture = new Fixture(data);
 
-		var result = await fixture.Service.AdvanceAsync(fixture.WidgetId);
+		var result = await fixture.Service.AdvanceAsync(fixture.WidgetId, StateChangeFlowDispatch.Inline);
 
 		Assert.Multiple(() =>
 		{
@@ -215,7 +216,7 @@ public class ActionButtonStateServiceTests
 		fixture.Flow.OnFlowExecuting = () =>
 		{
 			fixture.Flow.OnFlowExecuting = null; // one-shot: simulate a single widget action, not a loop
-			return fixture.Service.AdvanceAsync(fixture.WidgetId);
+			return fixture.Service.AdvanceAsync(fixture.WidgetId, StateChangeFlowDispatch.Inline);
 		};
 
 		var write = fixture.Service.SetAsync(fixture.WidgetId, "on");
@@ -551,6 +552,14 @@ public class ActionButtonStateServiceTests
 
 	private sealed class RecordingWidgetService : IWidgetService
 	{
+		public Task<Result<WidgetEntity, WidgetError>> UpdateData(
+			Guid widgetId,
+			string data,
+			WidgetUpdateSource source)
+		{
+			throw new NotSupportedException();
+		}
+
 		public List<WidgetEntity> Updated { get; } = [];
 
 		public Task<Result<WidgetEntity, WidgetError>> Update(WidgetEntity widget)

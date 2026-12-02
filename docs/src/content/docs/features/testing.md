@@ -64,6 +64,16 @@ Every client call returns a `CapabilityInvocationOutcome`: `Succeeded`, `Error`,
 concurrency limiting and idempotency replay. `harness.Actions` also has `GetOptionsAsync`,
 `GetActionStateAsync` and `GetActionIconAsync`.
 
+`ExecuteInFlowAsync` runs the action as a block of a flow, with the `TriggerType` and `BlockId` the host
+would send ([Press phases and blocks](/features/actions/#press-phases-and-blocks)):
+
+```csharp
+var pressed = await harness.Actions.ExecuteInFlowAsync("hold",
+	ownerWidgetId: "widget-1", triggerType: "onTouchStart", blockId: "block-1");
+var released = await harness.Actions.ExecuteInFlowAsync("hold",
+	ownerWidgetId: "widget-1", triggerType: "onTouchEnd", blockId: "block-1");
+```
+
 ## Testing variables
 
 ```csharp
@@ -252,14 +262,20 @@ injected `IMusicPlayerApi`. `Set(players)` replaces the players and raises `Inst
 your code still listens. See
 [Reading every provider's players](/features/music-players/#reading-every-providers-players).
 
-## Storage, time format and User-Agent
+## Storage, time format, User-Agent and call budgets
 
 `harness.Context.Storage` is a `FakeIntegrationStorage` with Macro Deck's key rules and read outcomes:
 `Set` seeds a document, `SetUnreadable` makes a key hold damaged copies, and `Get` reads what your
 integration wrote - see [Integration storage](/features/integration-storage/#testing).
 `harness.Context.Locale.TimeOfDayFormat` sets the time format `IIntegrationContext.Locale` answers, by default
-the invariant culture with a 24-hour clock, and `harness.Context.Http.UserAgent` the User-Agent
-`IIntegrationContext.Http` and an injected `IHostHttp` report.
+the invariant culture with a 24-hour clock, and `harness.Context.Locale.Language` the language it answers,
+which follows that culture until set. `harness.Context.Locale.ChangeLanguage(culture)` sets the language and
+raises `LanguageChanged`, as Macro Deck does when the user picks another one - see
+[Reading the language](/features/localization/#reading-the-language). `harness.Context.Http.UserAgent` sets
+the User-Agent `IIntegrationContext.Http` and an injected `IHostHttp` report.
+`harness.Context.RateLimits` is what `IIntegrationContext.RateLimits` reports, by default the budgets a real
+Macro Deck advertises; set it to test how your integration paces itself, see
+[Pacing calls to Macro Deck](/reference/plugin-hosting/#pacing-calls-to-macro-deck).
 
 ## Testing calendars
 

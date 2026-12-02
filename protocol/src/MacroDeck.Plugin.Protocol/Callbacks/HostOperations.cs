@@ -113,7 +113,18 @@ public static class HostOperations
 		/// <c>CAPABILITY_UNSUPPORTED</c>; the SDK reports that as no data.</summary>
 		public const string GetData = "get-data";
 
-		public static readonly IReadOnlyList<string> All = [Apply, InvalidateIcon, GetData];
+		/// <summary>Replaces the stored data of a widget whose type the calling plugin registered. Refused with
+		/// <c>WIDGET_NOT_FOUND</c>, <c>WIDGET_NOT_OWNED</c>, <c>WIDGET_DATA_INVALID</c>,
+		/// <c>PAYLOAD_TOO_LARGE</c> or <c>RATE_LIMITED</c>, and nothing is stored then. A host that predates the
+		/// operation answers <c>CAPABILITY_UNSUPPORTED</c>; the SDK reports that as unsupported.</summary>
+		public const string SetData = "set-data";
+
+		/// <summary>Answers the ids and type ids of the widgets whose types the calling plugin registered,
+		/// within <c>ProtocolLimits.MaxOwnedWidgetListBytes</c>, and whether the list was cut there. A host that
+		/// predates the operation answers <c>CAPABILITY_UNSUPPORTED</c>; the SDK reports that as no list.</summary>
+		public const string ListOwned = "list-owned";
+
+		public static readonly IReadOnlyList<string> All = [Apply, InvalidateIcon, GetData, SetData, ListOwned];
 	}
 
 	public static class Notifications
@@ -268,8 +279,12 @@ public static class HostOperations
 		/// serving a device is not left being pushed to.</summary>
 		public const string Close = "close";
 
+		/// <summary>Fetches the current key picture of one cell of a session that has key images, inline
+		/// or over the <c>host.asset.*</c> pipeline. A host that predates it fails it as unknown.</summary>
+		public const string KeyImage = "key-image";
+
 		public static readonly IReadOnlyList<string> All =
-			[Register, Update, Presence, Unregister, Interaction, Icon, WidgetIcon, Close];
+			[Register, Update, Presence, Unregister, Interaction, Icon, WidgetIcon, Close, KeyImage];
 	}
 
 	/// <summary>
@@ -480,7 +495,11 @@ public static class HostOperations
 		/// the Macro Deck interface and the hour cycle the user chose, or the operating system's.</summary>
 		public const string TimeOfDayFormat = "time-of-day-format";
 
-		public static readonly IReadOnlyList<string> All = [TimeOfDayFormat];
+		/// <summary>Takes no arguments and answers a <see cref="LocaleLanguageResult" />: the culture of the Macro
+		/// Deck interface. A host that predates it answers <c>CAPABILITY_UNSUPPORTED</c>.</summary>
+		public const string Language = "language";
+
+		public static readonly IReadOnlyList<string> All = [TimeOfDayFormat, Language];
 	}
 
 	/// <summary>The <c>http</c> host api is push-only, so it declares no operations.</summary>

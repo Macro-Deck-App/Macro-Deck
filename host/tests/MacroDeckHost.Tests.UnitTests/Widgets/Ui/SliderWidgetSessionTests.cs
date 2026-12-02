@@ -13,6 +13,7 @@ using MacroDeck.Ui.Runtime;
 using MacroDeck.Ui.Testing;
 using MacroDeck.Ui.Components;
 using MacroDeckHost.Application.Actions;
+using MacroDeckHost.Application.Devices.Surfaces;
 using MacroDeckHost.Application.MusicPlayer;
 using MacroDeckHost.Application.Rendering;
 using MacroDeckHost.Application.Persistence;
@@ -134,6 +135,59 @@ public class SliderWidgetSessionTests
 		await slider.Host.SettleAsync();
 
 		Assert.That(slider.Provider.Writes.Single(), Is.EqualTo(0.7));
+
+		await slider.DisposeAsync();
+	}
+
+	[TestCase(WidgetTriggerTypes.ShortPress, 100, 1)]
+	[TestCase(WidgetTriggerTypes.ShortPress, 90, 30)]
+	[TestCase(WidgetTriggerTypes.LongPress, 0, 1)]
+	public async Task A_hardware_press_at_the_end_it_steps_towards_writes_nothing(
+		string triggerType,
+		double value,
+		double step)
+	{
+		var slider = Writable(0, 100, step, value);
+
+		var claim = UiActivationClaim.Of(JsonDocument.Parse(slider.Host.ToCanonicalJson()).RootElement);
+		var answer = UiActivationClaim.EventFor(claim.Claimant!.Value, triggerType);
+		await slider.Host.SettleAsync();
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(answer, Is.Null);
+			Assert.That(slider.Provider.Writes, Is.Empty);
+		});
+
+		await slider.DisposeAsync();
+	}
+
+	[TestCase(WidgetTriggerTypes.ShortPress, 50, 1, 60)]
+	[TestCase(WidgetTriggerTypes.ShortPress, 95, 1, 100)]
+	[TestCase(WidgetTriggerTypes.ShortPress, 30, 0, 40)]
+	[TestCase(WidgetTriggerTypes.LongPress, 50, 1, 40)]
+	[TestCase(WidgetTriggerTypes.LongPress, 5, 1, 0)]
+	[TestCase(WidgetTriggerTypes.LongPress, 30, 0, 20)]
+	public async Task A_hardware_press_answered_from_the_tree_writes_the_sliders_stepped_level(
+		string triggerType,
+		double value,
+		double step,
+		double expectedWrite)
+	{
+		var slider = Writable(0, 100, step, value);
+
+		var claim = UiActivationClaim.Of(JsonDocument.Parse(slider.Host.ToCanonicalJson()).RootElement);
+		var answer = UiActivationClaim.EventFor(claim.Claimant!.Value, triggerType);
+		var result = slider.Host.ById(claim.Claimant.Value.GetProperty("id").GetString()!)
+			.Raise(answer!.Value.Name, answer.Value.Payload);
+		await slider.Host.SettleAsync();
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(answer.Value.Name, Is.EqualTo(UiComponentEvents.Change));
+			Assert.That(result.IsAccepted, Is.True);
+			Assert.That(slider.Provider.Writes, Is.EqualTo(new[] { expectedWrite }));
+		});
 
 		await slider.DisposeAsync();
 	}

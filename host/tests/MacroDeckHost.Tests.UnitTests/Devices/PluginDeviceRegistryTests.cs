@@ -2,6 +2,7 @@ using System.Security.Claims;
 using MacroDeck.Sdk.Devices;
 using MacroDeckHost.Application.Auth;
 using MacroDeckHost.Application.Devices;
+using MacroDeckHost.Application.Events;
 using MacroDeckHost.Application.Integrations;
 using MacroDeckHost.Application.Layouts;
 using MacroDeckHost.Application.Persistence.Repositories;
@@ -34,6 +35,7 @@ public class PluginDeviceRegistryTests
 	private PluginDeviceRegistry _registry = null!;
 	private DeviceSessionGuard _sessionGuard = null!;
 	private DeviceService _service = null!;
+	private RecordingMediator _mediator = null!;
 
 	[SetUp]
 	public void SetUp()
@@ -50,19 +52,29 @@ public class PluginDeviceRegistryTests
 
 		var services = new ServiceCollection();
 		services.AddSingleton<IDeviceRepository>(_devices);
-		services.AddSingleton<IMediator>(new RecordingMediator());
+		_mediator = new RecordingMediator();
+		services.AddSingleton<IMediator>(_mediator);
+		services.AddScoped<IDeviceService>(_ => CreateDeviceService(_mediator));
 		_scopeFactory = services.BuildServiceProvider().GetRequiredService<IServiceScopeFactory>();
 
+		var layouts = new LayoutRegistry(new RecordingMediator());
+		var gates = new ProviderDeviceGates();
 		_registry = new PluginDeviceRegistry(_scopeFactory,
 			_presence,
 			_tracker,
 			_sessionGuard,
-			new LayoutRegistry(new RecordingMediator()),
+			layouts,
+			gates,
+			new ProviderDeviceStarterProfiles(_scopeFactory,
+				gates,
+				layouts,
+				new StartupReadiness(),
+				Serilog.Core.Logger.None),
 			_time);
-		_service = CreateDeviceService();
+		_service = CreateDeviceService(new RecordingMediator());
 	}
 
-	private DeviceService CreateDeviceService()
+	private DeviceService CreateDeviceService(IMediator mediator)
 	{
 		var readiness = new StartupReadiness();
 		readiness.MarkCachesReady();
@@ -72,7 +84,7 @@ public class PluginDeviceRegistryTests
 			_tokens,
 			_tracker,
 			new RecordingUiTransport(),
-			new RecordingMediator(),
+			mediator,
 			_time,
 			_profileRegistry,
 			new FakeDeviceDeckNavigator(),
@@ -130,6 +142,25 @@ public class PluginDeviceRegistryTests
 	}
 
 	[Test]
+	public async Task A_provider_can_report_presence_from_a_notification_its_registration_raised()
+	{
+		bool? reentrantCallCompleted = null;
+		_mediator.BeforePublish = notification =>
+		{
+			if (notification is DeviceChangedNotification && reentrantCallCompleted is null)
+			{
+				reentrantCallCompleted = false;
+				reentrantCallCompleted = _registry.SetPresenceAsync(ProviderId, "SERIAL-1", DevicePresence.Online)
+					.Wait(TimeSpan.FromSeconds(5));
+			}
+		};
+
+		await _registry.RegisterAsync(ProviderId, Descriptor());
+
+		Assert.That(reentrantCallCompleted, Is.True);
+	}
+
+	[Test]
 	public async Task Registering_the_same_provider_local_id_again_is_the_same_device()
 	{
 		var first = await _registry.RegisterAsync(ProviderId, Descriptor());
@@ -176,13 +207,21 @@ public class PluginDeviceRegistryTests
 		var first = await _registry.RegisterAsync(ProviderId, Descriptor());
 
 		// Everything the host holds in memory is gone; only the persisted devices survive.
+		var layouts = new LayoutRegistry(new RecordingMediator());
+		var gates = new ProviderDeviceGates();
 		var afterRestart = new PluginDeviceRegistry(_scopeFactory,
 			new ProviderDevicePresenceTracker(),
 			new DeviceConnectionTracker(new RecordingEventBus(),
 				_time,
 				new MacroDeckHost.Application.Deck.DeckClientTracker(Serilog.Core.Logger.None)),
 			new DeviceSessionGuard(),
-			new LayoutRegistry(new RecordingMediator()),
+			layouts,
+			gates,
+			new ProviderDeviceStarterProfiles(_scopeFactory,
+				gates,
+				layouts,
+				new StartupReadiness(),
+				Serilog.Core.Logger.None),
 			_time);
 
 		var second = await afterRestart.RegisterAsync(ProviderId, Descriptor());
@@ -225,11 +264,19 @@ public class PluginDeviceRegistryTests
 		var integrations = new IntegrationRegistry(_scopeFactory,
 			new IntegrationLifecycleTests.FakeIntegrationStateStore(),
 			Serilog.Core.Logger.None);
+		var layouts = new LayoutRegistry(new RecordingMediator());
+		var gates = new ProviderDeviceGates();
 		var registry = new PluginDeviceRegistry(_scopeFactory,
 			_presence,
 			_tracker,
 			_sessionGuard,
-			new LayoutRegistry(new RecordingMediator()),
+			layouts,
+			gates,
+			new ProviderDeviceStarterProfiles(_scopeFactory,
+				gates,
+				layouts,
+				new StartupReadiness(),
+				Serilog.Core.Logger.None),
 			_time,
 			integrations);
 		integrations.SetEnabled(ProviderId, false);
@@ -284,6 +331,36 @@ public class PluginDeviceRegistryTests
 				Is.All.False);
 			Assert.That(devices.Single(device => device.ProviderId == "com.example.other").Online, Is.True);
 		});
+	}
+
+	[Test]
+	public async Task Removing_a_providers_devices_deletes_them_and_leaves_other_providers_alone()
+	{
+		var first = await _registry.RegisterAsync(ProviderId, Descriptor("SERIAL-1"));
+		var second = await _registry.RegisterAsync(ProviderId, Descriptor("SERIAL-2"));
+		await _registry.RegisterAsync("com.example.other", Descriptor("SERIAL-9"));
+
+		await _registry.RemoveAllAsync(ProviderId);
+
+		var devices = await _service.GetAll();
+		var removed = _mediator.Published.OfType<DeviceRemovedNotification>().Select(n => n.DeviceId.ToString());
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(devices.Select(device => device.ProviderId), Is.EqualTo(new[] { "com.example.other" }));
+			Assert.That(removed, Is.EquivalentTo(new[] { first.DeviceId, second.DeviceId }));
+		});
+	}
+
+	[Test]
+	public async Task Hardware_registered_again_after_its_provider_was_removed_is_a_new_device()
+	{
+		var before = await _registry.RegisterAsync(ProviderId, Descriptor());
+
+		await _registry.RemoveAllAsync(ProviderId);
+		var after = await _registry.RegisterAsync(ProviderId, Descriptor());
+
+		Assert.That(after.DeviceId, Is.Not.EqualTo(before.DeviceId));
 	}
 
 	[Test]

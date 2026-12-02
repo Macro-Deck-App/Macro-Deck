@@ -54,7 +54,7 @@ public class HostApiStabilityTests
 			[HostApis.Config] = ["entries", "get-string", "get-secret", "set-string", "set-secret"],
 			[HostApis.Deck] = ["change-folder", "change-profile", "parent", "back"],
 			[HostApis.Scripts] = ["run"],
-			[HostApis.Widgets] = ["apply", "invalidate-icon", "get-data"],
+			[HostApis.Widgets] = ["apply", "invalidate-icon", "get-data", "set-data", "list-owned"],
 			[HostApis.Notifications] = ["notify", "dismiss", "show", "update", "close"],
 			[HostApis.ActionInteractions] = ["request-item-picker", "request-device-picker", "show-modal"],
 			[HostApis.Ui] =
@@ -64,7 +64,10 @@ public class HostApiStabilityTests
 				"report-parameter-values", "origin.read-upload"
 			],
 			[HostApis.Devices] =
-				["register", "update", "presence", "unregister", "interaction", "icon", "widget-icon", "close"],
+			[
+				"register", "update", "presence", "unregister", "interaction", "icon", "widget-icon", "close",
+				"key-image"
+			],
 			[HostApis.VariableValues] = ["value", "invalidate"],
 			[HostApis.Layouts] = ["register", "unregister"],
 			[HostApis.FolderViews] = ["register", "unregister"],
@@ -84,7 +87,7 @@ public class HostApiStabilityTests
 			[HostApis.Colors] = ["resolve", "watches"],
 			[HostApis.Batteries] = ["publish", "remove", "sync", "withdraw"],
 			[HostApis.Weather] = ["snapshots-changed"],
-			[HostApis.Locale] = ["time-of-day-format"],
+			[HostApis.Locale] = ["time-of-day-format", "language"],
 			[HostApis.Http] = [],
 			[HostApis.CompanionDevices] = ["wait", "send", "request", "screenshot"],
 			[HostApis.MusicPlayers] = ["album-color"],

@@ -1,3 +1,4 @@
+using System.Text.Json;
 using MacroDeck.Sdk.Variables;
 using MacroDeck.Sdk.Widgets;
 
@@ -22,6 +23,21 @@ public class VariableApiHistoryCompatibilityTests
 		IWidgetApi api = new WidgetApiWrittenBeforeData();
 
 		Assert.That(await api.GetWidgetDataAsync(Guid.NewGuid().ToString()), Is.Null);
+	}
+
+	[Test]
+	public async Task A_widget_data_write_on_an_api_written_before_it_is_reported_as_unsupported()
+	{
+		IWidgetApi api = new WidgetApiWrittenBeforeData();
+		using var document = JsonDocument.Parse("""{"count":1}""");
+
+		var result = await api.SetWidgetDataAsync(Guid.NewGuid().ToString(), document.RootElement);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(result.Success, Is.False);
+			Assert.That(result.Error, Is.EqualTo(WidgetDataWriteError.Unsupported));
+		});
 	}
 
 	private sealed class VariableApiWrittenBeforeHistory : IVariableApi

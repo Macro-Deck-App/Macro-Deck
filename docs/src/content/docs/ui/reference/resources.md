@@ -83,8 +83,8 @@ one you build yourself: it carries the `contentHash` that makes clients fetch ne
   the new picture; a client still holding the old hash is sent the current bytes without caching them.
   Registering the same bytes under the same name again costs no upload.
 - **Media types** are `image/png`, `image/jpeg`, `image/webp` and `image/gif`, plus `text/plain` (UTF-8)
-  for the text of a [code input](/ui/views/configuration/#code-input). SVG is not accepted from a plugin, the
-  same rule as for icons a plugin supplies. PNG and JPEG are the safe choice for photos. Text is served as
+  for the text of a [code input](/ui/views/configuration/#code-input), and `image/svg+xml`, which Macro Deck
+  draws into a PNG (see [SVG images](#svg-images)). PNG and JPEG are the safe choice for photos. Text is served as
   `text/plain; charset=utf-8` under the same `nosniff` and sandbox rules as every resource, so a browser
   never runs it. A Macro Deck release from before text resources refuses the upload, and the
   registration throws `UiResourceException` with `Failed`; a plugin built against an SDK from before them
@@ -118,7 +118,42 @@ full-size cover, which saves quota; a Macro Deck that predates `maxSize` ignores
 full-size cover, at most 640 pixels on its longer side.
 
 In tests, `FakeIntegrationContext.UiResources` is a `FakeUiResourceRegistry` that applies the same rules and
-exposes what was registered, and `MacroDeckTestHost` answers registrations over the wire.
+exposes what was registered, and `MacroDeckTestHost` answers registrations over the wire. SVG is the
+exception: the fake keeps an SVG's bytes and media type as given, without checking or drawing it, so test a
+document's acceptance against a running Macro Deck.
+
+### SVG images
+
+Register an SVG with the media type `image/svg+xml` and Macro Deck draws it for you, so your plugin needs no
+rendering library of its own:
+
+```csharp
+var logo = await context.UiResources.RegisterAsync("logo", svgBytes, "image/svg+xml");
+```
+
+- **Every client gets a bitmap.** Macro Deck draws the document into a PNG 512 pixels on its longer side,
+  keeping its aspect ratio, and serves that. The handle you get back is `image/png`, and its `contentHash` and
+  `byteLength` are the PNG's, not your SVG's. Registering the same SVG under the same name again answers the
+  same handle without an upload. The PNG counts against your quota; the SVG counts against
+  `maxUiResourceBytes` before Macro Deck reads it.
+- **The document must stand on its own.** It is refused when it uses an entity other than the five XML ones,
+  has a processing instruction, a `script` or `foreignObject` element, an event handler attribute
+  (`onload`, `onclick` and the like), a backslash escape in its styles or SVG attributes, an `@import`, or a
+  reference to anything outside itself: every `href` and `url(...)` must point to an `id` in the same
+  document, so other files, web addresses and `data:` URLs are all refused. A document type declaration,
+  such as the SVG 1.1 one many editors write, is ignored and never read. Editor metadata in other
+  namespaces may contain backslashes, for example a Windows file path, but a `style` attribute is checked
+  like any other whatever its namespace. The root must be an `svg` element in the SVG namespace.
+- **It must be drawable in bounded time.** A document that nests elements more than 64 levels deep, expands
+  through `use`, markers, patterns and other references to more than 10,000 drawn elements or 256 filter
+  primitives, asks for more than 8 turbulence octaves, or takes longer than 2 seconds to draw is refused.
+- **Animations are not played.** `animate`, `set` and the other animation elements are left out, so you get
+  the picture as it stands before any animation.
+- **Errors.** A refused document throws `UiResourceException` with `Failed`, and its message says why. When
+  Macro Deck is busy drawing other SVGs it throws `RateLimited`: try again later. A Macro Deck release from
+  before SVG resources refuses the media type with the same `Failed` (`INVALID_PAYLOAD` on the wire), so a
+  plugin cannot tell an older Macro Deck from a refused document; a plugin built against an SDK from before
+  them refuses the media type itself with an `ArgumentException`.
 
 ## Icons from your bundled icon packs
 
@@ -187,7 +222,10 @@ In tests, `FakeUiResourceRegistry.AddIcon(iconId, bytes, mediaType)` makes an ic
 `maxUiResourceBytes` bounds both a `UiResource`'s **declared** `byteLength` and the bytes the host's
 resource store accepts for one resource, so a declaration can never promise more than the host will
 serve. A `byteLength` of `null` is accepted. `maxUiResourceBytesPerPlugin` and `maxUiResourcesPerPlugin`
-bound what one plugin may have registered at once. They are `maxUi*` limits, listed with every other
+bound what one plugin may have registered at once. `maxUiResourceRegistrationsPerSecond` and
+`maxUiResourceRegistrationBurst` bound how fast one plugin may register and remove resources; a
+registration of bytes Macro Deck does not hold yet counts twice, see
+[Pacing calls to Macro Deck](/reference/plugin-hosting/#pacing-calls-to-macro-deck). They are `maxUi*` limits, listed with every other
 protocol limit in [Plugin WebSocket protocol](/reference/websocket/#limits-and-timeouts); read them from the
 protocol descriptor or the session response rather than hard-coding them - see
 [Serving a view](/ui/views/sessions/#limits) for the rest of the `maxUi*` family.

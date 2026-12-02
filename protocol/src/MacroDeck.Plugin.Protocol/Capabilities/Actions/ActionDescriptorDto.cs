@@ -85,6 +85,18 @@ public sealed record ActionExecuteArguments
 
 	/// <summary>The automation the step runs in, when it runs in one. Optional: absent from an older host.</summary>
 	public string? AutomationId { get; init; }
+
+	/// <summary>
+	/// Trigger of the flow the step belongs to, for example "onTouchStart". Optional: sent only on
+	/// <c>execute</c> from a flow, absent from an older host and from <c>state</c> and <c>icon</c>.
+	/// </summary>
+	public string? TriggerType { get; init; }
+
+	/// <summary>
+	/// Stored id of the flow block the step runs as. Optional: sent only on <c>execute</c> from a flow,
+	/// absent from an older host and from <c>state</c> and <c>icon</c>.
+	/// </summary>
+	public string? BlockId { get; init; }
 }
 
 /// <summary>Result of the <c>execute</c> operation. A failure is carried as a

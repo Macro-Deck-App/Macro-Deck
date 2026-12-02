@@ -111,8 +111,12 @@ public sealed class PluginCallbackRouter : IPluginCallbackRouter
 	private readonly IVariableRefreshSignal? _variableRefresh;
 	private readonly UiEventOrigins? _eventOrigins;
 	private readonly IWidgetDataReader? _widgetData;
+	private readonly IWidgetDataWriter? _widgetDataWriter;
+	private readonly WidgetDataWriteThrottle _widgetDataWriteThrottle;
+	private readonly WidgetTypeCallbackThrottle _widgetTypeThrottle;
 	private readonly PluginVariableHistoryWindows? _variableHistory;
 	private readonly VariableHistoryReadThrottle _variableHistoryReadThrottle;
+	private readonly KeyImageFetchThrottle _keyImageFetchThrottle;
 	private readonly IBatteryRegistry? _batteries;
 	private readonly IWeatherBroadcastTrigger? _weatherTrigger;
 	private readonly ILocaleApi? _locale;
@@ -179,9 +183,17 @@ public sealed class PluginCallbackRouter : IPluginCallbackRouter
 		ILocaleApi? locale = null,
 		IMusicPlayerAlbumColor? albumColor = null,
 		PluginDesktopNotificationCallbacks? desktopNotifications = null,
-		IMcpVariableWriteGuard? mcpWriteGuard = null)
+		IMcpVariableWriteGuard? mcpWriteGuard = null,
+		KeyImageFetchThrottle? keyImageFetchThrottle = null,
+		IWidgetDataWriter? widgetDataWriter = null,
+		WidgetDataWriteThrottle? widgetDataWriteThrottle = null,
+		WidgetTypeCallbackThrottle? widgetTypeThrottle = null)
 	{
+		_widgetTypeThrottle = widgetTypeThrottle ?? new WidgetTypeCallbackThrottle(TimeProvider.System);
+		_widgetDataWriter = widgetDataWriter;
+		_widgetDataWriteThrottle = widgetDataWriteThrottle ?? new WidgetDataWriteThrottle(TimeProvider.System);
 		_mcpWriteGuard = mcpWriteGuard;
+		_keyImageFetchThrottle = keyImageFetchThrottle ?? new KeyImageFetchThrottle(TimeProvider.System);
 		_desktopNotifications = desktopNotifications;
 		_weatherTrigger = weatherTrigger;
 		_albumColor = albumColor;
@@ -303,7 +315,7 @@ public sealed class PluginCallbackRouter : IPluginCallbackRouter
 				HostApis.Colors => RouteColors(pluginId, payload),
 				HostApis.Batteries => RouteBatteries(pluginId, sessionId, payload),
 				HostApis.Weather => RouteWeather(pluginId, payload),
-				HostApis.Locale => await RouteLocaleAsync(cancellationToken),
+				HostApis.Locale => await RouteLocaleAsync(payload, cancellationToken),
 				HostApis.MusicPlayers => await RouteMusicPlayerAlbumColorAsync(payload, cancellationToken),
 				HostApis.DesktopNotifications => await RouteDesktopNotificationsAsync(pluginId,
 					payload,
@@ -339,12 +351,20 @@ public sealed class PluginCallbackRouter : IPluginCallbackRouter
 			?? await _desktopNotifications.ExecuteAsync(payload, cancellationToken);
 	}
 
-	private async Task<HostCallbackResult> RouteLocaleAsync(CancellationToken cancellationToken)
+	private async Task<HostCallbackResult> RouteLocaleAsync(
+		HostInvokePayload payload,
+		CancellationToken cancellationToken)
 	{
 		if (_locale is null)
 		{
 			return HostCallbackResult.Fail(ProtocolErrorCodes.CapabilityUnsupported,
-				"This host does not report the user's time format.");
+				"This host does not report the user's language and time format.");
+		}
+
+		if (payload.Operation == HostOperations.Locale.Language)
+		{
+			var language = await _locale.GetLanguageAsync(cancellationToken);
+			return HostCallbackResult.Ok(new LocaleLanguageResult { Culture = language.Name });
 		}
 
 		var format = await _locale.GetTimeOfDayFormatAsync(cancellationToken);
@@ -427,6 +447,34 @@ public sealed class PluginCallbackRouter : IPluginCallbackRouter
 			return _variableHistoryReadThrottle.TryConsume(pluginId, _variableHistory?.OpenCount(pluginId) ?? 0)
 				? null
 				: CallingTooQuickly();
+		}
+
+		// A provider paints every key of a session it was just handed, so key image fetches get a bucket
+		// sized by the plugin's open key image cells instead of draining the budget of its other callbacks.
+		if (string.Equals(payload.Api, HostApis.Devices, StringComparison.Ordinal)
+			&& payload.Operation == HostOperations.Devices.KeyImage)
+		{
+			return _keyImageFetchThrottle.TryConsume(pluginId, _deviceSurfaces?.KeyImageCellCount(pluginId) ?? 0)
+				? null
+				: CallingTooQuickly();
+		}
+
+		if (string.Equals(payload.Api, HostApis.WidgetTypes, StringComparison.Ordinal))
+		{
+			return _widgetTypeThrottle.TryConsume(pluginId)
+				? null
+				: HostCallbackResult.Fail(ProtocolErrorCodes.RateLimited,
+					"This plugin is registering widget types too quickly.",
+					true);
+		}
+
+		if (string.Equals(payload.Api, HostApis.Widgets, StringComparison.Ordinal)
+			&& payload.Operation == HostOperations.Widgets.SetData
+			&& !_widgetDataWriteThrottle.TryConsume(pluginId))
+		{
+			return HostCallbackResult.Fail(ProtocolErrorCodes.RateLimited,
+				"This plugin is writing widget data too quickly.",
+				true);
 		}
 
 		// The ui api is deliberately exempt. Its traffic is a per-session tree and patch stream whose rate
@@ -940,9 +988,44 @@ public sealed class PluginCallbackRouter : IPluginCallbackRouter
 			return _widgetData.Read(pluginId, getData.WidgetId) is { } data
 				? HostCallbackResult.Ok(new WidgetDataDto
 				{
-					WidgetId = data.WidgetId, WidgetTypeId = data.WidgetTypeId, Data = data.Data
+					WidgetId = data.WidgetId,
+					WidgetTypeId = data.WidgetTypeId,
+					Data = data.Data,
+					Placement = ToDto(data.Placement)
 				})
 				: HostCallbackResult.Ok();
+		}
+
+		if (payload.Operation == HostOperations.Widgets.ListOwned)
+		{
+			if (_widgetData is null)
+			{
+				return UnknownOperation(payload);
+			}
+
+			// pluginId comes from the connection, so a plugin only ever lists widgets of its own types.
+			return HostCallbackResult.Ok(OwnedWidgetListWire.ToResult(_widgetData.ListOwned(pluginId)));
+		}
+
+		if (payload.Operation == HostOperations.Widgets.SetData)
+		{
+			var setData = Deserialize<WidgetsSetDataArguments>(payload.Arguments);
+			if (setData is null)
+			{
+				return MissingArguments();
+			}
+
+			if (_widgetDataWriter is null)
+			{
+				return UnknownOperation(payload);
+			}
+
+			// pluginId comes from the connection, so a plugin only ever writes widgets of its own types.
+			var written = await _widgetDataWriter.WriteAsync(pluginId,
+				setData.WidgetId,
+				setData.Data,
+				cancellationToken);
+			return written.Success ? HostCallbackResult.Ok() : WidgetDataWriteFailure(written);
 		}
 
 		if (payload.Operation != HostOperations.Widgets.Apply)
@@ -981,6 +1064,20 @@ public sealed class PluginCallbackRouter : IPluginCallbackRouter
 
 		var applied = await _widgetApi.ApplyAsync(request, cancellationToken);
 		return HostCallbackResult.Ok(applied);
+	}
+
+	private static HostCallbackResult WidgetDataWriteFailure(WidgetDataWriteResult result)
+	{
+		var code = result.Error switch
+		{
+			WidgetDataWriteError.NotFound => ProtocolErrorCodes.WidgetNotFound,
+			WidgetDataWriteError.NotOwned => ProtocolErrorCodes.WidgetNotOwned,
+			WidgetDataWriteError.TooLarge => ProtocolErrorCodes.PayloadTooLarge,
+			WidgetDataWriteError.RateLimited => ProtocolErrorCodes.RateLimited,
+			_ => ProtocolErrorCodes.WidgetDataInvalid
+		};
+
+		return HostCallbackResult.Fail(code, result.Message ?? ProtocolErrorMessages.For(code));
 	}
 
 	private async Task<HostCallbackResult> RouteNotificationsAsync(
@@ -1489,6 +1586,10 @@ public sealed class PluginCallbackRouter : IPluginCallbackRouter
 		{
 			return HostCallbackResult.Fail(ProtocolErrorCodes.InvalidPayload, exception.Message);
 		}
+		catch (WidgetTypeQuotaExceededException exception)
+		{
+			return HostCallbackResult.Fail(ProtocolErrorCodes.WidgetTypeQuotaExceeded, exception.Message);
+		}
 	}
 
 	private async Task<HostCallbackResult> RouteLayoutsAsync(
@@ -1740,6 +1841,29 @@ public sealed class PluginCallbackRouter : IPluginCallbackRouter
 				// surface between push and fetch - not a protocol violation, so it is answered with no
 				// value rather than a failure.
 				return icon is null ? HostCallbackResult.Ok() : WidgetIconResult(pluginId, icon);
+			}
+
+			case HostOperations.Devices.KeyImage:
+			{
+				var arguments = Deserialize<DevicesKeyImageArguments>(payload.Arguments);
+				if (arguments is null)
+				{
+					return MissingArguments();
+				}
+
+				if (ResolveSession(pluginId, arguments.SessionId) is not { } deviceId)
+				{
+					return UnknownSession();
+				}
+
+				var image = await _deviceSurfaces!.GetKeyImageAsync(deviceId,
+					arguments.Row,
+					arguments.Column,
+					cancellationToken);
+
+				// No picture for the cell is answered with no value, as for a widget icon: the session has no
+				// key images, or the cell is outside its grid.
+				return image is null ? HostCallbackResult.Ok() : KeyImageResult(pluginId, image);
 			}
 
 			case HostOperations.Devices.Close:
@@ -2374,7 +2498,12 @@ public sealed class PluginCallbackRouter : IPluginCallbackRouter
 			PluginUiResourceOutcome.InvalidName => HostCallbackResult.Fail(ProtocolErrorCodes.InvalidPayload,
 				"A UI resource name is a letter or digit followed by up to 63 letters, digits, hyphens or underscores."),
 			PluginUiResourceOutcome.UnsupportedMediaType => HostCallbackResult.Fail(ProtocolErrorCodes.InvalidPayload,
-				"A UI resource must be one of: " + string.Join(", ", UiResourceRules.SupportedMediaTypes) + "."),
+				"A UI resource must be one of: " + string.Join(", ", UiResourceRules.RegistrableMediaTypes) + "."),
+			PluginUiResourceOutcome.InvalidSvg => HostCallbackResult.Fail(ProtocolErrorCodes.InvalidPayload,
+				"The SVG was refused: " + result.Reason),
+			PluginUiResourceOutcome.RateLimited => HostCallbackResult.Fail(ProtocolErrorCodes.RateLimited,
+				"Macro Deck is busy drawing other SVGs; try again later.",
+				true),
 			PluginUiResourceOutcome.MediaTypeMismatch => HostCallbackResult.Fail(ProtocolErrorCodes.InvalidPayload,
 				"The media type differs from the one the upload declared."),
 			PluginUiResourceOutcome.QuotaExceeded => HostCallbackResult.Fail(ProtocolErrorCodes.UiResourceQuotaExceeded,
@@ -2542,6 +2671,65 @@ public sealed class PluginCallbackRouter : IPluginCallbackRouter
 			ContentHash = contentHash,
 			NotModified = false,
 			TransferId = transferId
+		});
+	}
+
+	private HostCallbackResult KeyImageResult(string pluginId, DeviceKeyImage image)
+	{
+		if (image.Content.Length <= RemoteDeviceSurfaceProvider.MaxInlineKeyImageBytes)
+		{
+			return HostCallbackResult.Ok(new DevicesKeyImageResult
+			{
+				Row = image.Row,
+				Column = image.Column,
+				Revision = image.Revision,
+				ContentType = image.ContentType,
+				Content = image.Content.ToArray(),
+				Slider = DeviceSurfaceMapper.ToDto(image.Slider)
+			});
+		}
+
+		if (_assets is null)
+		{
+			return HostCallbackResult.Fail(ProtocolErrorCodes.CapabilityUnavailable,
+				"This host cannot transfer key image bytes to a plugin.");
+		}
+
+		var content = image.Content;
+		var transferId = Guid.CreateVersion7().ToString();
+		var contentHash = AssetContentHash.Compute(content.Span);
+
+		// Started and not awaited for the same reason as IconResult, and bounded by the same per-plugin cap.
+		var sender = _assets;
+		var transfers = _iconTransfers.GetOrAdd(pluginId, _ => new SemaphoreSlim(MaxConcurrentIconTransfers));
+		_ = Task.Run(async () =>
+			{
+				await transfers.WaitAsync(CancellationToken.None);
+				try
+				{
+					await sender.SendAsync(pluginId,
+						transferId,
+						AssetKinds.KeyImage,
+						image.ContentType,
+						content,
+						contentHash,
+						CancellationToken.None);
+				}
+				finally
+				{
+					transfers.Release();
+				}
+			},
+			CancellationToken.None);
+
+		return HostCallbackResult.Ok(new DevicesKeyImageResult
+		{
+			Row = image.Row,
+			Column = image.Column,
+			Revision = image.Revision,
+			ContentType = image.ContentType,
+			TransferId = transferId,
+			Slider = DeviceSurfaceMapper.ToDto(image.Slider)
 		});
 	}
 
@@ -2774,6 +2962,24 @@ public sealed class PluginCallbackRouter : IPluginCallbackRouter
 	private static HostCallbackResult MissingArguments()
 	{
 		return HostCallbackResult.Fail(ProtocolErrorCodes.InvalidPayload, "This operation requires arguments.");
+	}
+
+	private static WidgetGridPlacementDto? ToDto(WidgetGridPlacement? placement)
+	{
+		return placement is null
+			? null
+			: new WidgetGridPlacementDto
+			{
+				ProfileId = placement.ProfileId,
+				FolderId = placement.FolderId,
+				Column = placement.Column,
+				Row = placement.Row,
+				ColumnSpan = placement.ColumnSpan,
+				RowSpan = placement.RowSpan,
+				FolderColumns = placement.FolderColumns,
+				FolderRows = placement.FolderRows,
+				IsPinned = placement.IsPinned
+			};
 	}
 
 	private static HostCallbackResult UnknownOperation(HostInvokePayload payload)

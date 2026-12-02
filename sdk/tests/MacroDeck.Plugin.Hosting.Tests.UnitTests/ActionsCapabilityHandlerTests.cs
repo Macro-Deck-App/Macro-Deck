@@ -103,6 +103,27 @@ public class ActionsCapabilityHandlerTests
 	}
 
 	[Test]
+	public async Task Describe_lists_exactly_the_declared_actions_when_one_is_restricted_to_other_platforms()
+	{
+		var otherPlatforms = MacroDeckPlatform.All & ~MacroDeckIntegrationAttribute.Current;
+		var handler = Handler(new TestIntegration(new TestAction("hibernate") { Platforms = otherPlatforms },
+			new TestAction("play")));
+
+		var result = await handler.InvokeAsync(Invocation("play", "describe"), CancellationToken.None);
+
+		var described = result.Data!.Value.Deserialize<ActionCatalogPayload>(PluginProtocolJson.Options)!
+			.Actions
+			.Select(action => action.LocalId)
+			.ToList();
+		Assert.Multiple(() =>
+		{
+			Assert.That(described, Is.EqualTo(new[] { "play" }));
+			Assert.That(described,
+				Is.EqualTo(handler.DeclareCapabilities().Select(capability => capability.LocalId)));
+		});
+	}
+
+	[Test]
 	public async Task A_successful_action_succeeds()
 	{
 		var handler = Handler(new TestIntegration(new TestAction("play")));
@@ -270,6 +291,40 @@ public class ActionsCapabilityHandlerTests
 		{
 			Assert.That(action.LastContext!.ScriptId, Is.Null);
 			Assert.That(action.LastContext!.AutomationId, Is.Null);
+		});
+	}
+
+	[Test]
+	public async Task The_trigger_type_and_block_id_are_bound_from_the_wire()
+	{
+		var action = new TestAction("play");
+		var handler = Handler(new TestIntegration(action));
+
+		await handler.InvokeAsync(
+			Invocation("play", arguments: new { triggerType = "onTouchStart", blockId = "block-1" }),
+			CancellationToken.None);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(action.LastContext!.TriggerType, Is.EqualTo("onTouchStart"));
+			Assert.That(action.LastContext!.BlockId, Is.EqualTo("block-1"));
+		});
+	}
+
+	[Test]
+	public async Task An_execute_from_a_host_that_predates_trigger_and_block_binds_none()
+	{
+		var action = new TestAction("play");
+		var handler = Handler(new TestIntegration(action));
+
+		await handler.InvokeAsync(
+			Invocation("play", arguments: new { ownerWidgetId = "widget-1", scriptId = "script-1" }),
+			CancellationToken.None);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(action.LastContext!.TriggerType, Is.Null);
+			Assert.That(action.LastContext!.BlockId, Is.Null);
 		});
 	}
 

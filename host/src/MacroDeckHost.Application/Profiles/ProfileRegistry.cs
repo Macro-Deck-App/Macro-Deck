@@ -1,6 +1,7 @@
 using MacroDeckHost.Application.Caching;
 using MacroDeckHost.Application.Integrations;
 using MacroDeckHost.Application.Layouts;
+using MacroDeckHost.Application.Logging;
 using MacroDeckHost.Application.Ui.Handlers;
 using MacroDeckHost.Application.Ui.Transport.Messages.Folders;
 using MacroDeckHost.Application.Ui.Transport.Messages.Widgets;
@@ -104,10 +105,7 @@ public sealed class ProfileRegistry : IProfileRegistry
 			return null;
 		}
 
-		var widget = provider.GetProfiles()
-			.FirstOrDefault(p => p.Id == localProfileId)
-			?.Folders.FirstOrDefault(f => f.Id == localFolderId)
-			?.Widgets.FirstOrDefault(w => w.Id == localWidgetId);
+		var widget = FindDescriptor(provider, localProfileId, localFolderId, localWidgetId);
 
 		return widget is null ? null : MapVirtualWidget(integrationId, localProfileId, localFolderId, widget);
 	}
@@ -124,12 +122,25 @@ public sealed class ProfileRegistry : IProfileRegistry
 		}
 
 		var integration = EnabledProviders().FirstOrDefault(i => i.Id == integrationId);
-		if (integration is not IProfileProvider provider)
+		if (integration is not IProfileProvider provider
+			|| FindDescriptor(provider, localProfileId, localFolderId, localWidgetId) is null)
 		{
 			return Task.FromResult(false);
 		}
 
 		return RouteAsync(provider, localProfileId, localFolderId, localWidgetId, interaction);
+	}
+
+	private static VirtualWidgetDescriptor? FindDescriptor(
+		IProfileProvider provider,
+		string localProfileId,
+		string localFolderId,
+		string localWidgetId)
+	{
+		return provider.GetProfiles()
+			.FirstOrDefault(p => p.Id == localProfileId)
+			?.Folders.FirstOrDefault(f => f.Id == localFolderId)
+			?.Widgets.FirstOrDefault(w => w.Id == localWidgetId);
 	}
 
 	private static async Task<bool> RouteAsync(
@@ -289,7 +300,7 @@ public sealed class ProfileRegistry : IProfileRegistry
 		}
 
 		_logger.Warning("Skipping virtual widget '{LocalId}' of integration '{IntegrationId}': not a usable id",
-			localWidgetId,
+			LogText.Neutralize(localWidgetId),
 			integrationId);
 		return false;
 	}
@@ -305,7 +316,7 @@ public sealed class ProfileRegistry : IProfileRegistry
 		_logger.Warning("Skipping virtual {Kind} of integration '{IntegrationId}': '{LocalId}' is not a usable id",
 			kind,
 			integrationId,
-			localId);
+			LogText.Neutralize(localId));
 		qualified = string.Empty;
 		return false;
 	}

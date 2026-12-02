@@ -142,7 +142,9 @@ Every operation throws `MessageChannelException`. `ErrorCode` says why:
 
 - A command or request waits at most 30 seconds for its handler, which is also the default. Pass a
   shorter `timeout` when you have a better idea of how long an answer is worth waiting for.
-- A plugin can publish, send and request about 50 messages a second, with bursts of up to 100.
+- A plugin can publish, send and request about 50 messages a second, with bursts of up to 100. Read the
+  current values from `context.RateLimits.MessagingCalls`, see
+  [Pacing calls to Macro Deck](/reference/plugin-hosting/#pacing-calls-to-macro-deck).
 - A plugin can wait on at most 16 commands and requests at once. A handler receives at most 8 at once;
   more are refused with `RateLimited` rather than queued.
 - A plugin can register at most 256 subscriptions, 256 command topics and 256 request topics.

@@ -145,7 +145,7 @@ export default defineConfig({
 								},
 								{
 									label: 'Using Macro Deck',
-									items: ['guide/concepts', 'guide/fonts', 'guide/tips', 'guide/obs-studio', 'guide/soundpad', 'guide/autohotkey', 'guide/youtube', 'guide/jellyfin', 'guide/adguard-home', 'guide/steam', 'guide/rss-feeds', 'guide/discord-webhooks', 'guide/updates', 'guide/backups', 'guide/ai-clients', 'guide/troubleshooting'],
+									items: ['guide/concepts', 'guide/fonts', 'guide/tips', 'guide/obs-studio', 'guide/soundpad', 'guide/autohotkey', 'guide/youtube', 'guide/jellyfin', 'guide/adguard-home', 'guide/ping', 'guide/steam', 'guide/rss-feeds', 'guide/discord-webhooks', 'guide/wake-on-lan', 'guide/clipboard', 'guide/updates', 'guide/backups', 'guide/ai-clients', 'guide/troubleshooting'],
 								},
 								{
 									label: 'Reference',
@@ -176,6 +176,7 @@ export default defineConfig({
 										'features/actions',
 										'features/button-states',
 										'features/button-icons',
+										'features/button-labels',
 										'features/variables',
 										'features/events',
 										{ label: 'Messaging between plugins', slug: 'features/messaging' },

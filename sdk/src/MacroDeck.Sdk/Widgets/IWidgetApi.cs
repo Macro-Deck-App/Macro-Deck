@@ -1,3 +1,4 @@
+using System.Text.Json;
 using MacroDeck.Sdk.Deprecation;
 
 namespace MacroDeck.Sdk.Widgets;
@@ -78,6 +79,78 @@ public interface IWidgetApi
 	{
 		return Task.FromResult<WidgetDataSnapshot?>(null);
 	}
+
+	/// <summary>
+	/// Replaces the stored data of a widget whose type the calling integration registered, as a whole, for
+	/// state that belongs to one placed widget. The data is stored with the profile, so it travels with a
+	/// profile export, a widget copy and a backup, and every client sees the change. The host checks
+	/// ownership, validates against the type's data schema when it declares one, and stores nothing when it
+	/// refuses.
+	///
+	/// <para>
+	/// Build the data from <see cref="GetWidgetDataAsync" /> and change only the keys you own: the stored
+	/// object also carries keys Macro Deck writes, such as appearance. Never write back the data a widget
+	/// surface was opened with, which is a snapshot with colour references resolved.
+	/// </para>
+	///
+	/// <para>
+	/// A widget session of the calling integration stays open across its own write and is not handed the new
+	/// data, since the caller already knows it. A change from anyone else, such as the user saving the
+	/// widget's configuration, still rebuilds the session.
+	/// </para>
+	///
+	/// <para>
+	/// Defaults to <see cref="WidgetDataWriteError.Unsupported" /> so an implementation written against an
+	/// earlier SDK keeps compiling and running. A Macro Deck that predates the operation answers the same.
+	/// </para>
+	/// </summary>
+	/// <param name="widgetId">The widget instance.</param>
+	/// <param name="data">The new data, a JSON object.</param>
+	/// <param name="cancellationToken">Cancels the call.</param>
+	Task<WidgetDataWriteResult> SetWidgetDataAsync(
+		string widgetId,
+		JsonElement data,
+		CancellationToken cancellationToken = default)
+	{
+		return Task.FromResult(WidgetDataWriteResult.Failed(WidgetDataWriteError.Unsupported));
+	}
+
+	/// <summary>
+	/// Lists the widgets of the types the calling integration registered, with their ids and type ids, so a
+	/// provider can tell which of its widgets were created, deleted or changed type since its last read, for
+	/// example to release per-widget state. Read it again after <see cref="WidgetsChanged" />. The host
+	/// takes the owner from the caller, so widgets of other providers and built-in widgets are never listed.
+	/// Only stored widgets are listed: a widget in a virtual profile is not, so compare a list with the
+	/// previous list rather than with every widget id you hold state for.
+	///
+	/// <para>
+	/// Answers <c>null</c> when the host cannot answer: the default implementation and a Macro Deck that
+	/// predates this operation. Treat <c>null</c> as "not known", never as "no widgets". A list with
+	/// <see cref="OwnedWidgetList.IsTruncated" /> set leaves widgets out.
+	/// </para>
+	/// </summary>
+	Task<OwnedWidgetList?> GetOwnedWidgetsAsync(CancellationToken cancellationToken = default)
+	{
+		return Task.FromResult<OwnedWidgetList?>(null);
+	}
+
+	/// <summary>
+	/// Raised after a widget was added, removed, changed, moved or resized, and after a folder or profile
+	/// changed in a way that can move a widget or change its folder grid. It carries no details, and one user
+	/// action can raise it more than once: call <see cref="GetWidgetDataAsync" /> again for the placement.
+	/// Moving a widget to another folder removes it and adds a copy under a new id.
+	///
+	/// <para>
+	/// Never raised by the default implementation. A plugin on a Macro Deck that predates it still sees it for
+	/// widget changes, but not for a changed folder grid. Handlers run one at a time, off the host's and the
+	/// connection's own threads, and an asynchronous handler gives that up at its first await.
+	/// </para>
+	/// </summary>
+	event EventHandler? WidgetsChanged
+	{
+		add { }
+		remove { }
+	}
 }
 
 /// <summary>A widget exposed to integration pickers.</summary>
@@ -91,7 +164,10 @@ public sealed class WidgetTargetInfo
 	/// <summary>Profile and folder path used to distinguish similarly named widgets.</summary>
 	public required string Location { get; init; }
 
-	/// <summary>Widget type name.</summary>
+	/// <summary>
+	/// The widget type id: a built-in type's name, or the qualified id <c>&lt;owner&gt;::&lt;local id&gt;</c> of
+	/// a provider's type, the same value its registration answered.
+	/// </summary>
 	public required string Type { get; init; }
 
 	/// <summary>

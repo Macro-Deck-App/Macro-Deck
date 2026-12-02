@@ -2,6 +2,8 @@ using MacroDeck.Plugin.Protocol.Limits;
 using MacroDeck.Sdk.Ui;
 using MacroDeckHost.Application.MusicPlayer;
 using MacroDeckHost.Application.Ui.Resources;
+using MacroDeckHost.Infrastructure.Rendering;
+using MacroDeckHost.Tests.UnitTests.TestSupport;
 using MacroDeckHost.Tests.UnitTests.Ui.Resources.BundledIcons;
 
 namespace MacroDeckHost.Tests.UnitTests.Ui.Resources;
@@ -12,6 +14,10 @@ public class BuiltInUiResourcesTests
 	private const string IntegrationId = "app.macro-deck.example";
 
 	private static readonly byte[] _png = [0x89, 0x50, 0x4E, 0x47, 1, 2, 3];
+
+	private static readonly byte[] _svg
+		= """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 4"><rect width="4" height="4"/></svg>"""u8
+			.ToArray();
 
 	private UiResourceStore _store = null!;
 
@@ -24,6 +30,65 @@ public class BuiltInUiResourcesTests
 	private BuiltInUiResources Create(IMusicPlayerArtworkService? artwork = null)
 	{
 		return new BuiltInUiResources(IntegrationId, _store, typeof(BundledIconsIntegration), artwork);
+	}
+
+	[Test]
+	public async Task An_svg_is_served_as_a_png_drawn_from_it_and_drawn_once_for_the_same_document()
+	{
+		var rasterizer = new StubSvgRasterizer(new SvgUiResourceRasterizer().Rasterize);
+		var resources = new BuiltInUiResources(IntegrationId, _store, null, null, rasterizer);
+
+		var handle = await resources.RegisterAsync("logo", _svg, "image/svg+xml");
+		var repeat = await resources.RegisterAsync("logo", _svg, "image/svg+xml");
+
+		Assert.That(_store.TryGet(handle.ResourceId, out var served), Is.True);
+		Assert.Multiple(() =>
+		{
+			Assert.That(handle.MediaType, Is.EqualTo("image/png"));
+			Assert.That(served.MediaType, Is.EqualTo("image/png"));
+			Assert.That(served.Content.Span[..4].ToArray(), Is.EqualTo(_png[..4]));
+			Assert.That(repeat, Is.EqualTo(handle));
+			Assert.That(rasterizer.Calls, Is.EqualTo(1));
+		});
+	}
+
+	[Test]
+	public async Task A_refused_svg_fails_and_the_name_keeps_what_it_held()
+	{
+		var resources = new BuiltInUiResources(IntegrationId, _store, null, null, new SvgUiResourceRasterizer());
+		var before = await resources.RegisterAsync("logo", _png, "image/png");
+		var hostile = """<svg xmlns="http://www.w3.org/2000/svg"><image href="https://e.com/a.png"/></svg>"""u8
+			.ToArray();
+
+		var exception = Assert.ThrowsAsync<UiResourceException>(()
+			=> resources.RegisterAsync("logo", hostile, "image/svg+xml"));
+
+		Assert.That(_store.TryGet(before.ResourceId, out var served), Is.True);
+		Assert.Multiple(() =>
+		{
+			Assert.That(exception!.ErrorCode, Is.EqualTo(UiResourceErrorCode.Failed));
+			Assert.That(served.Content.ToArray(), Is.EqualTo(_png));
+		});
+	}
+
+	[Test]
+	public void A_busy_rasterizer_asks_the_integration_to_retry_later()
+	{
+		var busy = new StubSvgRasterizer(_ => SvgRasterization.Busy);
+		var resources = new BuiltInUiResources(IntegrationId, _store, null, null, busy);
+
+		var exception = Assert.ThrowsAsync<UiResourceException>(()
+			=> resources.RegisterAsync("logo", _svg, "image/svg+xml"));
+
+		Assert.That(exception!.ErrorCode, Is.EqualTo(UiResourceErrorCode.RateLimited));
+	}
+
+	[Test]
+	public void Without_a_rasterizer_an_svg_is_an_unsupported_media_type()
+	{
+		var resources = Create();
+
+		Assert.ThrowsAsync<ArgumentException>(() => resources.RegisterAsync("logo", _svg, "image/svg+xml"));
 	}
 
 	[Test]
@@ -77,7 +142,7 @@ public class BuiltInUiResourcesTests
 		{
 			Assert.ThrowsAsync<ArgumentException>(() => resources.RegisterAsync("not a name", _png, "image/png"));
 			Assert.ThrowsAsync<ArgumentException>(() =>
-				resources.RegisterAsync("logo", "<svg/>"u8.ToArray(), "image/svg+xml"));
+				resources.RegisterAsync("logo", "<p/>"u8.ToArray(), "text/html"));
 			Assert.ThrowsAsync<ArgumentException>(()
 				=> resources.RegisterAsync("empty", Array.Empty<byte>(), "image/png"));
 		});

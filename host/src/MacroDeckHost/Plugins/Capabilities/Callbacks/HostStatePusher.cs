@@ -14,6 +14,7 @@ using MacroDeckHost.Infrastructure.Notifications.Shell;
 using MacroDeck.Sdk.Batteries;
 using MacroDeck.Sdk.Companion;
 using MacroDeck.Sdk.Decks;
+using MacroDeck.Sdk.Locale;
 using MacroDeck.Sdk.Scripts;
 using MacroDeck.Sdk.Widgets;
 using Mediator;
@@ -38,7 +39,8 @@ public sealed class HostStatePusher(
 	IMusicPlayerRegistry? musicPlayers = null,
 	IMusicPlayerStateNotifier? musicPlayerNotifier = null,
 	PluginDesktopNotificationCallbacks? desktopNotifications = null,
-	IShellNotificationBridge? shellNotifications = null) :
+	IShellNotificationBridge? shellNotifications = null,
+	ILocaleApi? locale = null) :
 	INotificationHandler<FolderCreatedNotification>,
 	INotificationHandler<FolderUpdatedNotification>,
 	INotificationHandler<FolderDeletedNotification>,
@@ -46,6 +48,7 @@ public sealed class HostStatePusher(
 	INotificationHandler<ProfileCreatedNotification>,
 	INotificationHandler<ProfileUpdatedNotification>,
 	INotificationHandler<ProfileDeletedNotification>,
+	INotificationHandler<VirtualProfilesAnnouncedNotification>,
 	INotificationHandler<ScriptCreatedNotification>,
 	INotificationHandler<ScriptUpdatedNotification>,
 	INotificationHandler<ScriptDeletedNotification>,
@@ -61,6 +64,7 @@ public sealed class HostStatePusher(
 	IDisposable
 {
 	private readonly SemaphoreSlim _eventBindingsPush = new(1, 1);
+	private readonly Dictionary<string, string> _eventBindingsPushed = new(StringComparer.Ordinal);
 	private int _subscribedToBindings;
 	private readonly Lock _deckGate = new();
 	private long _deckRevision;
@@ -81,6 +85,8 @@ public sealed class HostStatePusher(
 	private IReadOnlyList<MusicPlayerInstanceStateDto>? _musicPlayersBroadcast;
 	private readonly SemaphoreSlim _desktopNotificationsPush = new(1, 1);
 	private readonly Dictionary<string, bool> _desktopNotificationsPushed = new(StringComparer.Ordinal);
+	private readonly SemaphoreSlim _localePush = new(1, 1);
+	private long _localeRevision;
 
 	public void Dispose()
 	{
@@ -91,6 +97,7 @@ public sealed class HostStatePusher(
 		_companionPush.Dispose();
 		_musicPlayersPush.Dispose();
 		_desktopNotificationsPush.Dispose();
+		_localePush.Dispose();
 		if (Volatile.Read(ref _subscribedToBindings) == 1)
 		{
 			if (shellNotifications is not null)
@@ -122,6 +129,11 @@ public sealed class HostStatePusher(
 			{
 				userAgent.Changed -= OnUserAgentChanged;
 			}
+
+			if (locale is not null)
+			{
+				locale.LanguageChanged -= OnLanguageChanged;
+			}
 		}
 	}
 
@@ -141,6 +153,11 @@ public sealed class HostStatePusher(
 			if (userAgent is not null)
 			{
 				userAgent.Changed += OnUserAgentChanged;
+			}
+
+			if (locale is not null)
+			{
+				locale.LanguageChanged += OnLanguageChanged;
 			}
 
 			if (companionDevices is not null)
@@ -167,13 +184,14 @@ public sealed class HostStatePusher(
 		return Task.WhenAll(PushDeckAsync(pluginId, cancellationToken),
 			PushScriptsAsync(pluginId, cancellationToken),
 			PushWidgetsAsync(pluginId, cancellationToken),
-			PushEventBindingsAsync(pluginId, cancellationToken),
+			PushEventBindingsAsync(pluginId, true, cancellationToken),
 			PushAdbAsync(pluginId, cancellationToken),
 			PushBatteriesAsync(pluginId, [], cancellationToken),
 			PushHttpAsync(pluginId, cancellationToken),
 			PushCompanionDevicesAsync(pluginId, true, cancellationToken),
 			PushMusicPlayersAsync(pluginId, cancellationToken),
-			PushDesktopNotificationsAsync(pluginId, true, cancellationToken));
+			PushDesktopNotificationsAsync(pluginId, true, cancellationToken),
+			PushLocaleAsync([pluginId], cancellationToken));
 	}
 
 	public ValueTask Handle(AdbSettingsChangedNotification notification, CancellationToken cancellationToken)
@@ -184,22 +202,22 @@ public sealed class HostStatePusher(
 
 	public ValueTask Handle(FolderCreatedNotification notification, CancellationToken cancellationToken)
 	{
-		return BroadcastDeckAsync(cancellationToken);
+		return BroadcastDeckAndWidgetsAsync(cancellationToken);
 	}
 
 	public ValueTask Handle(FolderUpdatedNotification notification, CancellationToken cancellationToken)
 	{
-		return BroadcastDeckAsync(cancellationToken);
+		return BroadcastDeckAndWidgetsAsync(cancellationToken);
 	}
 
 	public ValueTask Handle(FolderDeletedNotification notification, CancellationToken cancellationToken)
 	{
-		return BroadcastDeckAsync(cancellationToken);
+		return BroadcastDeckAndWidgetsAsync(cancellationToken);
 	}
 
 	public ValueTask Handle(FoldersReorderedNotification notification, CancellationToken cancellationToken)
 	{
-		return BroadcastDeckAsync(cancellationToken);
+		return BroadcastDeckAndWidgetsAsync(cancellationToken);
 	}
 
 	public ValueTask Handle(ProfileCreatedNotification notification, CancellationToken cancellationToken)
@@ -209,10 +227,15 @@ public sealed class HostStatePusher(
 
 	public ValueTask Handle(ProfileUpdatedNotification notification, CancellationToken cancellationToken)
 	{
-		return BroadcastDeckAsync(cancellationToken);
+		return BroadcastDeckAndWidgetsAsync(cancellationToken);
 	}
 
 	public ValueTask Handle(ProfileDeletedNotification notification, CancellationToken cancellationToken)
+	{
+		return BroadcastDeckAndWidgetsAsync(cancellationToken);
+	}
+
+	public ValueTask Handle(VirtualProfilesAnnouncedNotification notification, CancellationToken cancellationToken)
 	{
 		return BroadcastDeckAsync(cancellationToken);
 	}
@@ -275,6 +298,12 @@ public sealed class HostStatePusher(
 		return ValueTask.CompletedTask;
 	}
 
+	private async ValueTask BroadcastDeckAndWidgetsAsync(CancellationToken cancellationToken)
+	{
+		await BroadcastDeckAsync(cancellationToken);
+		await BroadcastWidgetsAsync(cancellationToken);
+	}
+
 	private async ValueTask BroadcastDeckAsync(CancellationToken cancellationToken)
 	{
 		var payload = BuildEnvelope(HostApis.Deck, BuildDeckState());
@@ -316,10 +345,27 @@ public sealed class HostStatePusher(
 
 		foreach (var pluginId in pluginIds)
 		{
-			var payload = BuildEnvelope(HostApis.Widgets,
-				WidgetStateWireCompatibility.ToWirePayload(widgets, sessionRegistry.GetNegotiatedVersion(pluginId)));
-			await sessionRegistry.SendToPlugin(pluginId, payload, cancellationToken);
+			await sessionRegistry.SendToPlugin(pluginId, WidgetsEnvelope(pluginId, widgets), cancellationToken);
 		}
+	}
+
+	private ProtocolEnvelope WidgetsEnvelope(string pluginId, IReadOnlyList<WidgetTargetInfo> widgets)
+	{
+		var envelope = WidgetPushFit.Build(pluginId,
+			widgets,
+			sessionRegistry.GetNegotiatedVersion(pluginId),
+			data => BuildEnvelope(HostApis.Widgets, data),
+			out var dropped);
+		if (dropped > 0)
+		{
+			logger.ForContext<HostStatePusher>()
+				.Debug("Widgets state for {PluginId} leaves out {Dropped} of {Count} widgets to fit one message",
+					pluginId,
+					dropped,
+					widgets.Count);
+		}
+
+		return envelope;
 	}
 
 	private Task<bool> PushDeckAsync(string pluginId, CancellationToken cancellationToken)
@@ -339,9 +385,7 @@ public sealed class HostStatePusher(
 	private Task<bool> PushWidgetsAsync(string pluginId, CancellationToken cancellationToken)
 	{
 		return sessionRegistry.SendToPlugin(pluginId,
-			BuildEnvelope(HostApis.Widgets,
-				WidgetStateWireCompatibility.ToWirePayload(widgetApi.GetWidgets(),
-					sessionRegistry.GetNegotiatedVersion(pluginId))),
+			WidgetsEnvelope(pluginId, widgetApi.GetWidgets()),
 			cancellationToken);
 	}
 
@@ -350,24 +394,55 @@ public sealed class HostStatePusher(
 		var connected = sessionRegistry.Snapshot()
 			.Any(session => session.State == PluginSessionState.Connected && session.PluginId == pluginId);
 
-		return connected ? PushEventBindingsAsync(pluginId, CancellationToken.None) : Task.CompletedTask;
+		return connected ? PushEventBindingsAsync(pluginId, false, CancellationToken.None) : Task.CompletedTask;
 	}
 
 	// Read and sent under one lock so a registration push and a change push cannot overtake each other
 	// and leave the plugin holding the older list.
-	private async Task PushEventBindingsAsync(string pluginId, CancellationToken cancellationToken)
+	private async Task PushEventBindingsAsync(string pluginId, bool onRegistration, CancellationToken cancellationToken)
 	{
 		await _eventBindingsPush.WaitAsync(cancellationToken);
 		try
 		{
+			var bindings = bindingTracker.BindingsFor(pluginId);
+
+			// An older SDK raises BindingsChanged on every push, so a session that did not opt in never
+			// sees resolved values and gets no push when only one of them changed.
+			if (!sessionRegistry.HasHostApiFeature(pluginId, HostApiFeatures.EventBindingResolvedValue))
+			{
+				bindings = WithoutResolvedValues(bindings);
+			}
+
+			var json = JsonSerializer.Serialize(bindings, PluginProtocolJson.Options);
+			if (!onRegistration
+				&& _eventBindingsPushed.TryGetValue(pluginId, out var previous)
+				&& string.Equals(previous, json, StringComparison.Ordinal))
+			{
+				return;
+			}
+
 			await sessionRegistry.SendToPlugin(pluginId,
-				BuildEnvelope(HostApis.EventBindings, bindingTracker.BindingsFor(pluginId)),
+				BuildEnvelope(HostApis.EventBindings, bindings),
 				cancellationToken);
+			_eventBindingsPushed[pluginId] = json;
 		}
 		finally
 		{
 			_eventBindingsPush.Release();
 		}
+	}
+
+	private static IReadOnlyList<EventBindingDto> WithoutResolvedValues(IReadOnlyList<EventBindingDto> bindings)
+	{
+		return
+		[
+			.. bindings.Select(binding => binding with
+			{
+				Parameters = binding.Parameters.ToDictionary(pair => pair.Key,
+					pair => pair.Value with { ResolvedValue = null },
+					StringComparer.Ordinal)
+			})
+		];
 	}
 
 	// Revision and snapshot are taken together so a higher revision never carries older state; a
@@ -393,7 +468,8 @@ public sealed class HostStatePusher(
 			ClientId = client.ClientId,
 			DeviceId = client.DeviceId,
 			ProfileId = client.ProfileId,
-			FolderId = client.FolderId
+			FolderId = client.FolderId,
+			IsDeviceSession = client.IsDeviceSession
 		};
 	}
 
@@ -836,6 +912,60 @@ public sealed class HostStatePusher(
 		catch (Exception exception) when (exception is not OutOfMemoryException)
 		{
 			logger.ForContext<HostStatePusher>().Error(exception, "Failed to push the HTTP user agent to plugins");
+		}
+	}
+
+	private void OnLanguageChanged(object? sender, LanguageChangedEventArgs args)
+	{
+		_ = BroadcastLocaleAsync();
+	}
+
+	private async Task BroadcastLocaleAsync()
+	{
+		try
+		{
+			var pluginIds = sessionRegistry.Snapshot()
+				.Where(session => session.State == PluginSessionState.Connected)
+				.Select(session => session.PluginId)
+				.Distinct(StringComparer.Ordinal)
+				.ToList();
+
+			await PushLocaleAsync(pluginIds, CancellationToken.None);
+		}
+		catch (Exception exception) when (exception is not OutOfMemoryException)
+		{
+			logger.ForContext<HostStatePusher>().Error(exception, "Failed to push the language to plugins");
+		}
+	}
+
+	// One gate for the registration push and the broadcast, each reading the language inside it, so a push
+	// read before a change never carries a higher revision than the one read after it.
+	private async Task<bool> PushLocaleAsync(IReadOnlyList<string> pluginIds, CancellationToken cancellationToken)
+	{
+		if (locale is null)
+		{
+			return false;
+		}
+
+		await _localePush.WaitAsync(cancellationToken);
+		try
+		{
+			var language = await locale.GetLanguageAsync(cancellationToken);
+			var envelope = BuildEnvelope(HostApis.Locale,
+				new LocaleStateDto { Revision = ++_localeRevision, Culture = language.Name });
+			var sent = false;
+			foreach (var pluginId in pluginIds)
+			{
+				sent |= await sessionRegistry.SendToPlugin(pluginId,
+					envelope with { Id = Guid.CreateVersion7().ToString() },
+					cancellationToken);
+			}
+
+			return sent;
+		}
+		finally
+		{
+			_localePush.Release();
 		}
 	}
 

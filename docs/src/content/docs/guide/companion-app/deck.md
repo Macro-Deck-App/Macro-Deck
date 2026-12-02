@@ -27,7 +27,9 @@ Macro Deck, its integrations and plugins can show short messages and ask questio
 appears at the top of the deck and closes by itself or with its close button; at most three are shown at once and
 the rest follow. A question opens over the deck, sometimes with fields to fill in, and closes once you pick one
 of its buttons, or with the close button when it may be dismissed. If a question has no buttons of its own, **OK**
-closes it. Each one says where it comes from, so a plugin can never pass for Macro Deck itself.
+closes it. Each one says where it comes from, so a plugin can never pass for Macro Deck itself. A question can offer
+a list of choices, one under the other: swipe to scroll through it and tap a choice to pick it. Scrolling never
+picks one.
 
 ![Two messages from Macro Deck at the top of the deck on Android](../../../../assets/guide/companion/android-notifications.png)
 
@@ -39,6 +41,21 @@ is open.
 
 If what a press starts fails, or the computer refuses it, for example because it is locked, the app says why in a
 short message: a toast at the bottom on Android, a banner over the deck on iOS.
+
+A press on a widget that is still loading, right after opening a folder or reconnecting, waits up to two seconds and
+then goes through once. If the widget is not ready by then, or you leave the folder first, the press is not run and
+the same message appears.
+
+## Links from widgets
+
+Some widgets open a web page when you press them, for example **Open** on an article of a Feeds widget. The
+page opens in the default browser of the phone or tablet you pressed on, never on your computer or on another
+device showing the same deck. If no app on the device can open it, the app shows the address instead, with
+**Copy address** on Android and **Copy Address** on iPhone and iPad. A link only opens while the deck is on
+screen: one that arrives after you left the deck or switched to another app is not opened later.
+
+With a Macro Deck version that cannot send links to the app, the widget shows the address in its own dialog
+instead.
 
 ## Several computers at once
 
@@ -142,6 +159,16 @@ first picture arrives, the widget says it is connecting, or why the video is not
 The phone loads the video through your computer, from Macro Deck, so the plugin's video source does not
 need to be reachable from the phone, and a video works the same over the network and over USB.
 
+## Profiles from plugins
+
+A plugin can bring profiles of its own, see [Virtual profiles](/features/virtual-profiles/). With Macro Deck
+3.0.1 or later the app shows them like your own profiles: each tile shows what the plugin gives it and reacts to
+presses. With an older Macro Deck their tiles stay empty.
+
+When the plugin removes a tile, or the plugin is turned off, the tile loses its content but keeps its place on
+the grid. Once the plugin is turned on again, its tiles come back when you open another folder or profile. Tiles
+the plugin adds appear once you switch to another profile and back, or once the app connects again.
+
 ## When the computer is locked
 
 While the computer running Macro Deck is locked, the deck shows a lock screen and the connection reads
@@ -154,6 +181,13 @@ needs a desktop that reports its lock to Macro Deck. Otherwise the deck stays vi
 
 ## When the connection drops
 
-If Macro Deck quits or the network goes away, the deck says it is reconnecting and keeps trying. It comes
-back on its own once the computer answers again. On Android, the **Background connection** keeps trying even
-while the app is in the background; see [Android](/guide/companion-app/android/).
+If Macro Deck quits or the network goes away, a full screen **Connecting to Macro Deck…** notice covers the
+deck, and any dialog open on it, while the app keeps trying. Nothing under the notice reacts while it shows.
+When the computer answers again the notice goes away and the deck comes back as you left it, with the same
+dialog open.
+
+To leave instead, tap **Close** on the notice, or use Back on Android. The connection keeps trying, and an open
+dialog stays unanswered until you return. Swiping with three fingers to another computer is not available
+while the notice shows.
+
+On Android, the **Background connection** keeps trying even while the app is in the background; see [Android](/guide/companion-app/android/).

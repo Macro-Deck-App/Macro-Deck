@@ -240,6 +240,37 @@ does not implement `Locale`, answer the process's current culture with a 24-hour
 `FakeIntegrationContext.Locale.TimeOfDayFormat`. Times inside your own UI trees need none of this: the
 [time component](/ui/components/time/) already follows the reader's language and hour cycle.
 
+## Reading the language
+
+Work that produces text outside a UI session, or hands the language on to another program, should follow
+the language set in Macro Deck rather than the operating system's. Ask `context.Locale` for it, and listen
+for changes:
+
+```csharp
+var language = await context.Locale.GetLanguageAsync();
+speech.Language = language.Name;
+
+context.Locale.LanguageChanged += (_, args) => speech.Language = args.Language.Name;
+```
+
+`GetLanguageAsync` answers a `CultureInfo` named after the culture of the Macro Deck interface, for example
+`de-DE`: the language the user picked in the settings, or the operating system's language when the setting
+follows the system. It is the same culture `TimeOfDayFormat.Culture` carries. `LanguageChanged` is raised
+once with the new language after the user picked another one; saving only the time format raises nothing.
+Handlers subscribed in `InitializeAsync` are released when Macro Deck shuts the integration down or
+initializes it again, and run on a background thread.
+
+Text inside a UI session has its own culture: a [widget](/ui/views/widget/), [page](/ui/views/page/) or
+[dialog](/ui/views/modal/) surface states the `culture` of the person reading it, and is the one to use for
+that surface. Macro Deck fills it from the same setting today, but it belongs to the session, so read the
+language only for text that has no surface.
+
+A plugin's call crosses as `locale`/`language`, and the event follows a `locale` `host.state` push. A Macro
+Deck that predates them, and a context that does not implement them, answer the process's
+`CultureInfo.CurrentUICulture` and never raise the event. In tests, set `FakeIntegrationContext.Locale.Language`,
+which follows `TimeOfDayFormat.Culture` until set, and call `Locale.ChangeLanguage` to act out the user
+switching.
+
 ## Testing translations
 
 ```csharp

@@ -270,7 +270,7 @@ public class WidgetBatchNotificationFanOutTests
 		var ids = new List<Guid>();
 		while (_renderQueue.Reader.TryRead(out var widgetId))
 		{
-			ids.Add(widgetId);
+			ids.Add(widgetId.WidgetId);
 		}
 
 		return ids;
@@ -371,6 +371,14 @@ public class WidgetBatchNotificationFanOutTests
 
 	private sealed class NotSupportedWidgetService : IWidgetService
 	{
+		public Task<Result<WidgetEntity, WidgetError>> UpdateData(
+			Guid widgetId,
+			string data,
+			WidgetUpdateSource source)
+		{
+			throw new NotSupportedException();
+		}
+
 		public Task<Result<WidgetEntity, WidgetError>> Update(WidgetEntity widget)
 		{
 			throw new NotSupportedException();

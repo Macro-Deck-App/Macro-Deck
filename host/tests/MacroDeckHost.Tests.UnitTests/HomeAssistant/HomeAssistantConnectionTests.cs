@@ -50,15 +50,75 @@ internal sealed class HomeAssistantConnectionTests
 		});
 	}
 
-	[Test]
-	public async Task Exactly_one_untyped_event_subscription_is_made()
+	[TestCase("""{ "is_admin": true }""")]
+	[TestCase(null)]
+	public async Task An_administrator_gets_exactly_one_untyped_event_subscription(string? currentUser)
 	{
+		if (currentUser is null)
+		{
+			_factory.Script.Enqueue(client => client.FailingRequests.Add("auth/current_user"));
+		}
+		else
+		{
+			_factory.Script.Enqueue(client => client.Responses["auth/current_user"] = currentUser);
+		}
+
 		using var connection = Create();
 		connection.Start();
 
 		await WaitForAsync(() => connection.IsConnected, "the connection to come up");
 
-		Assert.That(_factory.Last.RequestNames.Count(name => name == "subscribe_events"), Is.EqualTo(1));
+		var subscriptions = _factory.Last.Requests.Where(request => request.Command == "subscribe_events").ToList();
+		Assert.Multiple(() =>
+		{
+			Assert.That(subscriptions, Has.Count.EqualTo(1));
+			Assert.That(subscriptions[0].Payload?.ContainsKey("event_type") ?? false, Is.False);
+			Assert.That(connection.LimitedEventAccess, Is.False);
+		});
+	}
+
+	[Test]
+	public async Task A_non_administrator_connects_with_event_subscriptions_home_assistant_allows()
+	{
+		_factory.Script.Enqueue(client => client.Responses["auth/current_user"] = """{ "is_admin": false }""");
+
+		using var connection = Create();
+		connection.Start();
+
+		await WaitForAsync(() => connection.IsConnected, "the connection to come up");
+
+		var requests = _factory.Last.Requests.ToList();
+		var stateChanged = requests.FindIndex(request => request.Command == "subscribe_events"
+			&& Equals(request.Payload?.GetValueOrDefault("event_type"), "state_changed"));
+		Assert.Multiple(() =>
+		{
+			Assert.That(stateChanged, Is.GreaterThanOrEqualTo(0));
+			Assert.That(stateChanged,
+				Is.LessThan(requests.FindIndex(request => request.Command == "get_states")));
+			Assert.That(requests.Where(request => request.Command == "subscribe_events"),
+				Has.All.Matches<(string Command, IReadOnlyDictionary<string, object?>? Payload)>(request
+					=> request.Payload?.ContainsKey("event_type") == true));
+			Assert.That(connection.State.EntityCount, Is.EqualTo(2));
+			Assert.That(connection.LimitedEventAccess, Is.True);
+			Assert.That(_factory.Created, Has.Count.EqualTo(1));
+		});
+	}
+
+	[Test]
+	public async Task A_non_administrator_still_connects_when_an_optional_event_type_is_refused()
+	{
+		_factory.Script.Enqueue(client =>
+		{
+			client.Responses["auth/current_user"] = """{ "is_admin": false }""";
+			client.FailingSubscriptions.Add("labs_updated");
+		});
+
+		using var connection = Create();
+		connection.Start();
+
+		await WaitForAsync(() => connection.IsConnected, "the connection to come up");
+
+		Assert.That(_factory.Created, Has.Count.EqualTo(1));
 	}
 
 	[Test]
@@ -106,7 +166,7 @@ internal sealed class HomeAssistantConnectionTests
 	}
 
 	[Test]
-	public async Task A_dropped_connection_keeps_the_catalogue_but_clears_the_live_state()
+	public async Task A_dropped_connection_keeps_the_last_known_home()
 	{
 		// A long retry delay so the reconnect cannot race the assertions back into "connected".
 		using var connection = Create(30_000);
@@ -114,12 +174,14 @@ internal sealed class HomeAssistantConnectionTests
 		await WaitForAsync(() => connection.IsConnected, "the connection to come up");
 
 		_factory.Last.Drop();
-		await WaitForAsync(() => !connection.IsConnected, "the state to be cleared");
+		await WaitForAsync(() => !connection.IsConnected, "the disconnect");
 
 		Assert.Multiple(() =>
 		{
-			Assert.That(connection.State.Version, Is.Null);
-			Assert.That(connection.State.EntityCount, Is.Null);
+			Assert.That(connection.State.IsConnected, Is.False);
+			Assert.That(connection.State.Version, Is.EqualTo("2026.8.0"));
+			Assert.That(connection.State.LocationName, Is.EqualTo("Home"));
+			Assert.That(connection.State.EntityCount, Is.EqualTo(2));
 			Assert.That(connection.Catalog.Entities, Has.Count.EqualTo(2));
 		});
 	}

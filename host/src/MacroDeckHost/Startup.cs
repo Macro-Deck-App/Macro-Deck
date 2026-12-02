@@ -39,6 +39,7 @@ using MacroDeckHost.Application.Ui.Modals;
 using MacroDeckHost.Application.Layouts;
 using MacroDeckHost.Application.Devices.Surfaces;
 using MacroDeckHost.Application.Devices.Surfaces.InProcess;
+using MacroDeckHost.Application.Devices.Surfaces.KeyImages;
 using MacroDeckHost.Application.Plugins.Capabilities.Adapters.Actions;
 using MacroDeckHost.Application.Plugins.Capabilities.Adapters.Devices;
 using MacroDeckHost.Application.Plugins.Capabilities.Adapters.Variables;
@@ -386,6 +387,7 @@ public class Startup
 		services.AddHostedService<CachingInitializeBackgroundService>();
 		services.AddHostedService<PublicTlsCertificateRenewalBackgroundService>();
 		services.AddHostedService<DeviceLayoutConstraintWarmupBackgroundService>();
+		services.AddHostedService<StarterProfileBackgroundService>();
 		services.AddHostedService<AdbBackgroundService>();
 		services.AddHostedService<NativeUsbBackgroundService>();
 		services.AddHostedService<IntegrationStartupBackgroundService>();
@@ -406,6 +408,7 @@ public class Startup
 		services.AddHostedService<BackupScheduleBackgroundService>();
 		services.AddHostedService<VariableInitializeBackgroundService>();
 		services.AddHostedService<TemplateVariableBackgroundService>();
+		services.AddHostedService<MinuteClockBackgroundService>();
 		services.AddHostedService<FileVariableShutdownBackgroundService>();
 		services.AddHostedService<IntegrationVariablePollingBackgroundService>();
 		services.AddHostedService<VariableBindingRestoreBackgroundService>();
@@ -459,6 +462,9 @@ public class Startup
 		services.AddSingleton<OwnedVariableHistory>();
 		services.AddSingleton<PluginVariableHistoryWindows>();
 		services.AddSingleton<IWidgetDataReader, WidgetDataReader>();
+		services.AddSingleton<IWidgetDataWriter, WidgetDataWriter>();
+		services.AddSingleton(provider => new WidgetDataWriteThrottle(provider.GetRequiredService<TimeProvider>()));
+		services.AddSingleton(provider => new WidgetTypeCallbackThrottle(provider.GetRequiredService<TimeProvider>()));
 		services.AddSingleton<VariableInterestTracker>();
 		services.AddSingleton<VariableBroadcaster>();
 		services.AddSingleton<WidgetDerivedStateStore>();
@@ -522,6 +528,9 @@ public class Startup
 		services.AddHostedService<VideoStreamShutdownService>();
 		services.AddSingleton<WidgetTypeProviderHost>();
 		services.AddSingleton<DeviceLayoutConstraintTracker>();
+		services.AddSingleton<DeviceLayoutConstraintRefresher>();
+		services.AddSingleton<ProviderDeviceGates>();
+		services.AddSingleton<ProviderDeviceStarterProfiles>();
 		services.AddSingleton<IPluginDeviceRegistry, PluginDeviceRegistry>();
 		services.AddSingleton<DeviceProviderHost>();
 		services.AddSingleton<IBatteryRegistry, BatteryRegistry>();
@@ -534,7 +543,9 @@ public class Startup
 		services.AddSingleton<RemoteDeviceProviderRegistry>();
 		services.AddSingleton<RemoteVariableSubscriptions>();
 		services.AddSingleton<IDeviceSurfaceProviderResolver, DeviceSurfaceProviderResolver>();
+		services.AddSingleton<IDeviceKeyImageRenderer, SkiaDeviceKeyImageRenderer>();
 		services.AddSingleton<DeviceSurfaceService>();
+		services.AddSingleton<DeviceSessionLane>();
 		services.AddSingleton<IDeviceSurfaceService>(sp => sp.GetRequiredService<DeviceSurfaceService>());
 		services.AddSingleton<IDeviceSurfaceRenderSink>(sp => sp.GetRequiredService<DeviceSurfaceService>());
 		services.AddSingleton<Func<IDeviceSurfaceService>>(sp => sp.GetRequiredService<IDeviceSurfaceService>);
@@ -545,6 +556,7 @@ public class Startup
 		services.AddScoped<IEventTriggerContextResolver, EventTriggerContextResolver>();
 
 		services.AddSingleton<VariableRegistry>();
+		services.AddSingleton<IVariableEventAudience, VariableEventAudience>();
 		services.AddSingleton<IColorReferenceResolver, ColorReferenceResolver>();
 		services.AddSingleton<ColorChangeSignal>();
 		services.AddSingleton<PluginColorWatches>();
@@ -571,6 +583,7 @@ public class Startup
 		services.AddSingleton<WidgetLayoutGate>();
 		services.AddScoped<IWidgetService, WidgetService>();
 		services.AddScoped<IWidgetAppearanceService, WidgetAppearanceService>();
+		services.AddScoped<IWidgetStyleService, WidgetStyleService>();
 		services.AddScoped<IFlowExecutor, FlowExecutor>();
 		services.AddSingleton<IActionExecutionCoordinator, ActionExecutionCoordinator>();
 		services.AddScoped<IScriptRunner, ScriptRunner>();
@@ -634,10 +647,12 @@ public class Startup
 		services.AddSingleton<IPluginAssetReceiver, PluginAssetReceiver>();
 		services.AddSingleton<IPluginHostAssetSender, PluginHostAssetSender>();
 		services.AddSingleton<HostCallbackThrottle>();
+		services.AddSingleton<ISvgUiResourceRasterizer, SvgUiResourceRasterizer>();
 		services.AddSingleton<IPluginUiResources, PluginUiResources>();
 		services.AddSingleton<UiResourceCallbackThrottle>();
 		services.AddSingleton<MusicPlayerArtworkCallbackThrottle>();
 		services.AddSingleton<VariableHistoryReadThrottle>();
+		services.AddSingleton<KeyImageFetchThrottle>();
 		services.AddSingleton<IPluginCallbackRouter, PluginCallbackRouter>();
 		services.AddSingleton<IPluginAdbAccessPolicy, PluginAdbAccessPolicy>();
 		services.AddSingleton<IPluginAdbConsentNotifier, PluginAdbConsentNotifier>();
@@ -679,6 +694,7 @@ public class Startup
 		services.AddScoped<IPluginAccessTokenRepository, PluginAccessTokenRepository>();
 		services.AddScoped<IPluginTokenService, PluginTokenService>();
 		services.AddScoped<IMcpAccessTokenRepository, McpAccessTokenRepository>();
+		services.AddSingleton<IMcpExtensionTokenStore, ShellMcpExtensionTokenStore>();
 		services.AddScoped<IMcpTokenService, McpTokenService>();
 		services.AddMacroDeckMcp();
 		services.AddScoped<IPluginRegistrationService, PluginRegistrationService>();
@@ -707,7 +723,14 @@ public class Startup
 		services.AddMacroDeckPluginPackaging();
 		services.AddSingleton(PluginSupervisorOptions.Default);
 		services.AddSingleton<IPluginInstallationCatalog, PluginInstallationCatalog>();
-		services.AddSingleton<IPluginRuntimeStateStore, PluginRuntimeStateStore>();
+		services.AddSingleton<PluginRuntimeStateStore>();
+		services.AddSingleton<IPluginRuntimeStateStore>(provider =>
+		{
+			var persistent = provider.GetRequiredService<PluginRuntimeStateStore>();
+			return provider.GetRequiredService<HostSession>().PluginsDisabledAtStartup
+				? new SessionPluginRuntimeStateStore(persistent)
+				: persistent;
+		});
 		services.AddSingleton<IPluginProcessJournal, PluginProcessJournal>();
 		services.AddSingleton<IProcessTable, ProcessTable>();
 		services.AddSingleton<IPluginOrphanReaper, PluginOrphanReaper>();
@@ -729,8 +752,7 @@ public class Startup
 		services.AddSingleton<IPluginSupervisor, PluginSupervisor>();
 		services.AddHostedService<PluginSupervisorBackgroundService>();
 
-		// Ordered outermost largest so each layer's cap is strictly inside the next: the supervisor's
-		// plugin budget, then this host timeout, then the bootstrapper's own graceful stop timeout.
+		// Each cap sits inside the next: plugin budget, this timeout, the bootstrapper's graceful stop.
 		services.Configure<HostOptions>(options =>
 		{
 			options.ShutdownTimeout = PluginShutdownBudgets.HostShutdownTimeout;
@@ -907,7 +929,8 @@ public class Startup
 		services.AddSingleton<ISystemHourCycleReader>(
 			new SystemTimePatternHourCycleReader(SystemHourCycleReaderFactory.CreatePatternReader()));
 		services.AddScoped<TimeFormatResolver>();
-		services.AddSingleton<ILocaleApi, HostLocaleApi>();
+		services.AddSingleton<HostLocaleApi>();
+		services.AddSingleton<ILocaleApi>(provider => provider.GetRequiredService<HostLocaleApi>());
 		services.AddSingleton<IntegrationStorageProvider>();
 		services.AddSingleton(AutostartRegistrarFactory.Create());
 		services.AddSingleton<IAutostartService, AutostartService>();
@@ -964,6 +987,7 @@ public class Startup
 		services.AddSingleton<IScriptCache>(sp => sp.GetRequiredService<ScriptCache>());
 		services.AddSingleton<IScriptApi, ScriptApi>();
 		services.AddSingleton<IWidgetDataWriteLock, WidgetDataWriteLock>();
+		services.AddSingleton<WidgetListChanges>();
 		services.AddSingleton<IWidgetApi, WidgetApi>();
 		services.AddSingleton<IWidgetDataSchemaProvider, WidgetDataSchemaProvider>();
 		services.AddSingleton<IWidgetTypeRegistry, WidgetTypeRegistry>();
@@ -974,6 +998,7 @@ public class Startup
 		services.AddSingleton<AutomationCache>();
 		services.AddSingleton<IAutomationCache>(sp => sp.GetRequiredService<AutomationCache>());
 		services.AddSingleton<IProfileRegistry, ProfileRegistry>();
+		services.AddSingleton<VirtualProfileAnnouncer>();
 		services.AddSingleton(provider => new VirtualWidgetPress(provider.GetRequiredService<IProfileRegistry>,
 			provider.GetRequiredService<IUiTransport>(),
 			provider.GetRequiredService<Serilog.ILogger>()));
@@ -1079,6 +1104,10 @@ public class Startup
 			}
 
 			session.MarkRestoreFailed(HostStartupFacts.RestoreFailure);
+			if (HostStartupFacts.PluginsDisabled)
+			{
+				session.MarkPluginsDisabledAtStartup();
+			}
 
 			return session;
 		});
@@ -1106,7 +1135,9 @@ public class Startup
 		services.AddSingleton<IHostOptionsSource, ProcessesOptionsSource>();
 		services.AddSingleton<IHostOptionsSource, AudioDevicesOptionsSource>();
 		services.AddSingleton<IHostOptionsSource, VariablesOptionsSource>();
+		services.AddSingleton<IHostOptionsSource, EventVariablesOptionsSource>();
 		services.AddSingleton<IHostOptionsSource, UserVariablesOptionsSource>();
+		services.AddSingleton<IHostOptionsSource, TemplateVariablesOptionsSource>();
 		services.AddSingleton<IHostOptionsSource, MusicPlayerInstancesOptionsSource>();
 		services.AddSingleton<IHostOptionsSource, CalendarAccountsOptionsSource>();
 		services.AddSingleton<IHostOptionsSource, CalendarCalendarsOptionsSource>();
@@ -1144,7 +1175,8 @@ public class Startup
 			KeyRingStartupState.Plan,
 			KeyRingStartupState.Portable,
 			provider.GetRequiredService<TimeProvider>(),
-			provider.GetRequiredService<Serilog.ILogger>()));
+			provider.GetRequiredService<Serilog.ILogger>(),
+			KeyRingStartupState.LateKeystoreRead));
 
 		if (KeyRingStartupState.IsLocked)
 		{
@@ -1154,7 +1186,6 @@ public class Startup
 		// Added after the freeze on purpose: it is what lets a host that only started locked because the
 		// keystore prompt went unanswered recover once the prompt is answered.
 		services.AddHostedService(provider => new KeyRingLateKeystoreAnswerService(KeyRingStartupState.LateKeystoreRead,
-			KeyRingStartupState.Plan.RingKekId,
 			KeyRingStartupState.LateAnswerMarkerPath,
 			KeyRingStartupState.RestartedAfterLateAnswer,
 			provider.GetRequiredService<IApplicationRestartService>(),
@@ -1185,9 +1216,11 @@ public class Startup
 		}
 
 		using var scope = services.CreateScope();
-		var devices = scope.ServiceProvider.GetRequiredService<IDeviceRepository>().GetAll().GetAwaiter().GetResult();
-		services.GetRequiredService<DeviceSessionGuard>()
-			.Seed(devices.Select(device => (device.Id, device.SessionsRevokedAt)));
+		var devices = scope.ServiceProvider.GetRequiredService<IDeviceRepository>()
+			.GetSessionRevocations()
+			.GetAwaiter()
+			.GetResult();
+		services.GetRequiredService<DeviceSessionGuard>().Seed(devices);
 	}
 
 	public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
@@ -1272,26 +1305,39 @@ public class Startup
 				endpoints.MapMacroDeckMcp();
 			}
 
-			endpoints.MapFallbackToFile("admin/{**path}", "admin/index.html").AllowAnonymous();
+			endpoints.MapFallback("admin/{**path:file}", RespondNotFound).AllowAnonymous();
+			endpoints.MapFallbackToFile("admin/{**path:nonfile}", "admin/index.html").AllowAnonymous();
 
 			// One route per packaged device target (issue #727). Registered from what is on disk rather
 			// than from a list in the host, so adding a target is a build change and nothing else.
 			foreach (var targetId in WebClientTargets.Discover(env.WebRootPath))
 			{
 				endpoints
-					.MapFallbackToFile($"{WebClientTargets.RootDirectoryName}/{targetId}/{{**path}}",
+					.MapFallback($"{WebClientTargets.RootDirectoryName}/{targetId}/{{**path:file}}", RespondNotFound)
+					.AllowAnonymous();
+				endpoints
+					.MapFallbackToFile($"{WebClientTargets.RootDirectoryName}/{targetId}/{{**path:nonfile}}",
 						$"{WebClientTargets.RootDirectoryName}/{targetId}/index.html")
 					.AllowAnonymous();
 			}
 
+			// A missing file must not fall through to a shell or, with no endpoint at all, to the
+			// fallback authorization policy, which answers an anonymous request with 401.
+			endpoints.MapFallback("{**path:file}", RespondNotFound).AllowAnonymous();
 			if (SpaPlaceholder.IsClientMissing(env.WebRootPath))
 			{
 				endpoints.MapFallback(SpaPlaceholder.Handle).AllowAnonymous();
 			}
 			else
 			{
-				endpoints.MapFallbackToFile("{**path}", "index.html").AllowAnonymous();
+				endpoints.MapFallbackToFile("{**path:nonfile}", "index.html").AllowAnonymous();
 			}
 		});
+	}
+
+	private static Task RespondNotFound(HttpContext context)
+	{
+		context.Response.StatusCode = StatusCodes.Status404NotFound;
+		return Task.CompletedTask;
 	}
 }

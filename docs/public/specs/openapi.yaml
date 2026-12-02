@@ -87,6 +87,23 @@ x-macrodeck-limits:
   maxEmailSenderLength: 320
   maxEmailInboxes: 32
   maxEmailMessages: 50
+  maxWidgetDataBytes: 65536
+  maxOwnedWidgetListBytes: 196608
+  maxWidgetDataWritesPerSecond: 2
+  maxWidgetDataWriteBurst: 5
+  maxWidgetTypeRegistrationsPerSecond: 32
+  maxWidgetTypeRegistrationBurst: 256
+  maxWidgetTypesPerPlugin: 1024
+  maxHostCallbacksPerSecond: 10
+  maxHostCallbackBurst: 20
+  maxUiResourceRegistrationsPerSecond: 64
+  maxUiResourceRegistrationBurst: 2048
+  maxMusicPlayerArtworkRegistrationsPerSecond: 4
+  maxMusicPlayerArtworkRegistrationBurst: 16
+  maxVideoStreamCallsPerSecond: 32
+  maxVideoStreamCallBurst: 64
+  maxMessagingCallsPerSecond: 50
+  maxMessagingCallBurst: 100
 
 # Drift anchor: MacroDeck.Plugin.Protocol.Limits.ProtocolTimeouts (camelCase + Ms suffix, whole milliseconds)
 x-macrodeck-timeouts:
@@ -181,6 +198,10 @@ x-macrodeck-error-codes:
   - ICON_NOT_FOUND
   - COMPANION_DEVICES_NOT_ALLOWED
   - DESKTOP_NOTIFICATIONS_NOT_ALLOWED
+  - WIDGET_NOT_FOUND
+  - WIDGET_NOT_OWNED
+  - WIDGET_DATA_INVALID
+  - WIDGET_TYPE_QUOTA_EXCEEDED
 
 servers:
   - url: /
@@ -556,6 +577,10 @@ components:
         - ICON_NOT_FOUND
         - COMPANION_DEVICES_NOT_ALLOWED
         - DESKTOP_NOTIFICATIONS_NOT_ALLOWED
+        - WIDGET_NOT_FOUND
+        - WIDGET_NOT_OWNED
+        - WIDGET_DATA_INVALID
+        - WIDGET_TYPE_QUOTA_EXCEEDED
 
     ProtocolError:
       type: object
@@ -594,6 +619,17 @@ components:
         - maxErrorDetailEntries
         - maxJsonDepth
         - maxSessionsPerPlugin
+        - maxLogEventsPerBatch
+        - maxLogMessageLength
+        - maxLogPropertiesPerEvent
+        - maxLogPropertyNameLength
+        - maxLogPropertyValueLength
+        - maxLogSourceContextLength
+        - maxLogExceptionLength
+        - maxLogExceptionDepth
+        - maxLogInboundQueueDepth
+        - maxLogEventsPerSecond
+        - maxLogEventBurst
       properties:
         maxMessageBytes:
           type: integer
@@ -623,11 +659,143 @@ components:
           type: integer
         maxSessionsPerPlugin:
           type: integer
+        maxLogEventsPerBatch:
+          type: integer
+        maxLogMessageLength:
+          type: integer
+        maxLogPropertiesPerEvent:
+          type: integer
+        maxLogPropertyNameLength:
+          type: integer
+        maxLogPropertyValueLength:
+          type: integer
+        maxLogSourceContextLength:
+          type: integer
+        maxLogExceptionLength:
+          type: integer
+        maxLogExceptionDepth:
+          type: integer
+        maxLogInboundQueueDepth:
+          type: integer
+        maxLogEventsPerSecond:
+          type: integer
+        maxLogEventBurst:
+          type: integer
+        maxUiTreeBytes:
+          type: integer
+          description: Absent from a host that predates the ui capability.
+        maxUiPatchBytes:
+          type: integer
+          description: Absent from a host that predates the ui capability.
+        maxUiNodesPerTree:
+          type: integer
+          description: Absent from a host that predates the ui capability.
+        maxUiUpdatesPerSecond:
+          type: integer
+          description: Absent from a host that predates the ui capability.
+        maxUiUpdateBurst:
+          type: integer
+          description: Absent from a host that predates the ui capability.
+        maxUiResourceBytes:
+          type: integer
+          description: Absent from a host that predates the ui capability.
+        maxUiResourceBytesPerPlugin:
+          type: integer
+          description: Absent from a host that predates the ui capability.
+        maxUiResourcesPerPlugin:
+          type: integer
+          description: Absent from a host that predates the ui capability.
+        maxUiAttachmentsPerSession:
+          type: integer
+          description: Absent from a host that predates the ui capability.
+        maxUiSessionsPerProvider:
+          type: integer
+          description: Absent from a host that predates the ui capability.
+        maxUiWidgetSessionsPerProvider:
+          type: integer
+          description: Absent from a host that predates the ui capability.
         maxColorWatches:
           type: integer
           description: >-
             How many colours one plugin may watch through the colors host api. Absent from a host
             that predates that api.
+        maxWidgetTypeRegistrationsPerSecond:
+          type: integer
+          description: >-
+            Sustained rate of widget-types register and unregister calls one plugin may make,
+            charged to their own budget instead of the per-plugin callback throttle. Absent from a
+            host that predates that budget.
+        maxWidgetTypeRegistrationBurst:
+          type: integer
+          description: >-
+            Burst of widget-types calls above the sustained rate. Absent from a host that predates
+            that budget.
+        maxWidgetTypesPerPlugin:
+          type: integer
+          description: >-
+            How many widget types one plugin may have registered at a time. Absent from a host that
+            predates the quota.
+        maxHostCallbacksPerSecond:
+          type: integer
+          description: >-
+            Calls per second one plugin may make into the host that no budget of their own covers
+            (the general callback throttle). Absent from a host that does not advertise it.
+        maxHostCallbackBurst:
+          type: integer
+          description: >-
+            Burst of calls above maxHostCallbacksPerSecond. Absent from a host that does not
+            advertise it.
+        maxUiResourceRegistrationsPerSecond:
+          type: integer
+          description: >-
+            ui register-resource, remove-resource and register-music-player-artwork calls per second
+            one plugin may make, instead of the general callback throttle. Absent from a host that
+            does not advertise it.
+        maxUiResourceRegistrationBurst:
+          type: integer
+          description: >-
+            Burst of UI resource calls above maxUiResourceRegistrationsPerSecond. Absent from a host
+            that does not advertise it.
+        maxMusicPlayerArtworkRegistrationsPerSecond:
+          type: integer
+          description: >-
+            ui register-music-player-artwork calls per second one plugin may make, charged on top of
+            the UI resource budget. Absent from a host that does not advertise it.
+        maxMusicPlayerArtworkRegistrationBurst:
+          type: integer
+          description: >-
+            Burst of artwork registrations above maxMusicPlayerArtworkRegistrationsPerSecond. Absent
+            from a host that does not advertise it.
+        maxWidgetDataWritesPerSecond:
+          type: integer
+          description: >-
+            widgets set-data calls per second one plugin may make, charged on top of the general
+            callback throttle. Absent from a host that does not advertise it.
+        maxWidgetDataWriteBurst:
+          type: integer
+          description: >-
+            Burst of set-data calls above maxWidgetDataWritesPerSecond. Absent from a host that does
+            not advertise it.
+        maxVideoStreamCallsPerSecond:
+          type: integer
+          description: >-
+            video-streams calls per second one plugin may make, instead of the general callback
+            throttle. Absent from a host that does not advertise it.
+        maxVideoStreamCallBurst:
+          type: integer
+          description: >-
+            Burst of video-streams calls above maxVideoStreamCallsPerSecond. Absent from a host that
+            does not advertise it.
+        maxMessagingCallsPerSecond:
+          type: integer
+          description: >-
+            messaging publish, send and request calls per second one plugin may make, together,
+            instead of the general callback throttle. Absent from a host that does not advertise it.
+        maxMessagingCallBurst:
+          type: integer
+          description: >-
+            Burst of messaging calls above maxMessagingCallsPerSecond. Absent from a host that does
+            not advertise it.
 
     PluginProtocolTimeoutsDescriptor:
       type: object

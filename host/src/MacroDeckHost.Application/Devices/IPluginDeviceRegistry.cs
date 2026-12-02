@@ -42,4 +42,6 @@ public interface IPluginDeviceRegistry
 	/// leaves behind. Retains them, exactly as <see cref="UnregisterAsync" /> does.
 	/// </summary>
 	Task UnregisterAllAsync(string providerId, CancellationToken cancellationToken = default);
+
+	Task RemoveAllAsync(string providerId, CancellationToken cancellationToken = default);
 }

@@ -1,4 +1,5 @@
 using MacroDeck.Sdk.Widgets;
+using MacroDeckHost.Application.Rendering;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace MacroDeckHost.Application.Widgets;
@@ -6,10 +7,30 @@ namespace MacroDeckHost.Application.Widgets;
 public sealed class WidgetApi : IWidgetApi, IWidgetAppearanceOutcomeApi
 {
 	private readonly IServiceScopeFactory _scopeFactory;
+	private readonly WidgetListChanges? _changes;
 
-	public WidgetApi(IServiceScopeFactory scopeFactory)
+	public WidgetApi(IServiceScopeFactory scopeFactory, WidgetListChanges? changes = null)
 	{
 		_scopeFactory = scopeFactory;
+		_changes = changes;
+	}
+
+	public event EventHandler? WidgetsChanged
+	{
+		add
+		{
+			if (_changes is not null)
+			{
+				_changes.Changed += value;
+			}
+		}
+		remove
+		{
+			if (_changes is not null)
+			{
+				_changes.Changed -= value;
+			}
+		}
 	}
 
 	public IReadOnlyList<WidgetTargetInfo> GetWidgets()
@@ -68,6 +89,6 @@ public sealed class WidgetApi : IWidgetApi, IWidgetAppearanceOutcomeApi
 
 		await using var scope = _scopeFactory.CreateAsyncScope();
 		return await scope.ServiceProvider.GetRequiredService<IActionButtonStateService>()
-			.AdvanceAsync(id, cancellationToken);
+			.AdvanceAsync(id, StateChangeFlowDispatch.Inline, cancellationToken);
 	}
 }

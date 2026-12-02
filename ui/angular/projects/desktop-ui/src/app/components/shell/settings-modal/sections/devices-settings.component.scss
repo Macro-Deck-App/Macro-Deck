@@ -97,11 +97,37 @@
 .devices-type-badge.type-native { background-color: var(--type-widget-bg); color: var(--type-widget-fg); }
 .devices-type-badge.type-provider { background-color: var(--type-resource-bg); color: var(--type-resource-fg); }
 
-.devices-provider-badge {
-  font-size: var(--text-xs);
-  font-weight: var(--font-semibold);
+.devices-provider-line {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+  max-width: 100%;
+  font-size: var(--text-sm);
   color: var(--color-text-muted);
-  white-space: nowrap;
+  cursor: default;
+}
+
+.devices-provider-icon {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+.devices-provider-link {
+  align-self: flex-start;
+  color: var(--color-accent);
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.devices-provider-missing {
+  color: var(--color-warning);
 }
 
 .devices-this-marker {

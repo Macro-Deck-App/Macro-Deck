@@ -15,6 +15,7 @@ using MacroDeckHost.Application.Services;
 using MacroDeckHost.Application.Ui.Sessions;
 using MacroDeckHost.Application.Ui.Sessions.InProcess;
 using MacroDeckHost.Application.Ui.Transport.Messages.UiSessions;
+using MacroDeckHost.Application.Ui.Transport.Messages.Widgets;
 using MacroDeckHost.Application.Variables;
 using MacroDeckHost.Application.Variables.Colors;
 using MacroDeckHost.Application.Widgets;
@@ -23,6 +24,7 @@ using MacroDeckHost.Domain.Entities;
 using MacroDeckHost.Domain.Enums;
 using MacroDeckHost.Domain.Widgets;
 using MacroDeckHost.Tests.UnitTests.Auth;
+using MacroDeckHost.Tests.UnitTests.Plugins;
 using MacroDeckHost.Tests.UnitTests.TestSupport;
 
 namespace MacroDeckHost.Tests.UnitTests.Ui.Sessions;
@@ -45,6 +47,7 @@ internal sealed class WidgetUiSessionTests
 	private NoPluginConnections _connections = null!;
 	private UnavailableWidgetSessionRecovery _recovery = null!;
 	private ProfileRegistry _profiles = null!;
+	private FakeProfileProviderIntegration _mixer = null!;
 
 	private const string VolumeMixer = "com.example.volume-mixer";
 	private const string MixerWidgetId = VolumeMixer + "::mixer:page-1:app-0";
@@ -57,7 +60,8 @@ internal sealed class WidgetUiSessionTests
 		_registry = new UiSessionRegistry(_time);
 		_folders = new FakeFolderCache();
 		_integrations = new StubIntegrationRegistry();
-		_integrations.Add(new FakeProfileProviderIntegration(VolumeMixer, MixerProfile("""{"label":"Spotify"}""")));
+		_mixer = new FakeProfileProviderIntegration(VolumeMixer, MixerProfile("""{"label":"Spotify"}"""));
+		_integrations.Add(_mixer);
 		_widgetTypes = new WidgetTypeRegistry(new RecordingMediator());
 		_profiles = new ProfileRegistry(new EmptyProfileCache(),
 			_folders,
@@ -86,7 +90,11 @@ internal sealed class WidgetUiSessionTests
 			_profiles);
 
 		_connections = new NoPluginConnections();
-		var availability = new WidgetProviderAvailability(_widgetTypes, _integrations, _connections);
+		var availability = new WidgetProviderAvailability(_widgetTypes,
+			_integrations,
+			_connections,
+			new FakePluginInstallationCatalog(),
+			new FakePluginManifestReader());
 		_recovery = new UnavailableWidgetSessionRecovery(_registry, availability, _integrations);
 
 		_opener = new WidgetUiSessionOpener(_folders,
@@ -597,6 +605,26 @@ internal sealed class WidgetUiSessionTests
 	}
 
 	[Test]
+	public async Task A_widget_whose_plugin_stops_keeps_its_last_known_integration_name()
+	{
+		_integrations.Add(new FakeIntegration { Id = GaugeOwner });
+		var widget = AddWidget(GaugeType, "{}");
+		await TreeOf(OpenLive(widget, DeviceA));
+		await _integrations.UnregisterAsync(GaugeOwner);
+
+		var ticket = OpenLive(widget, DeviceB);
+		var tree = await TreeOf(ticket);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(ticket.Accepted, Is.True, ticket.Message);
+			Assert.That(tree, Does.Contain("Deck.UnavailableWidget.Tile"));
+			Assert.That(tree, Does.Contain("\"unavailableProviderName\":\"Test Integration\""));
+			Assert.That(tree, Does.Contain("\"plugin\":\"Test Integration\""));
+		});
+	}
+
+	[Test]
 	public async Task The_placeholder_names_the_plugin_by_its_integration_name_while_it_is_installed()
 	{
 		_integrations.Add(new FakeIntegration { Id = GaugeOwner });
@@ -768,7 +796,11 @@ internal sealed class WidgetUiSessionTests
 			_widgetTypes,
 			_registry,
 			_broker,
-			new WidgetProviderAvailability(_widgetTypes, _integrations, _connections),
+			new WidgetProviderAvailability(_widgetTypes,
+				_integrations,
+				_connections,
+				new FakePluginInstallationCatalog(),
+				new FakePluginManifestReader()),
 			_recovery,
 			new ColorReferenceResolver(variables));
 		const string data = """{"backgroundColor":"{{ vars.primary | color | color_opacity: 50 }}"}""";
@@ -807,7 +839,11 @@ internal sealed class WidgetUiSessionTests
 			_widgetTypes,
 			_registry,
 			_broker,
-			new WidgetProviderAvailability(_widgetTypes, _integrations, _connections),
+			new WidgetProviderAvailability(_widgetTypes,
+				_integrations,
+				_connections,
+				new FakePluginInstallationCatalog(),
+				new FakePluginManifestReader()),
 			_recovery,
 			TestColors.None,
 			culture);
@@ -924,11 +960,7 @@ internal sealed class WidgetUiSessionTests
 		await changed.Ready;
 		await unchanged.Ready;
 
-		await new VirtualProfilesChangedHandler(_registry, _widgetProviders).Handle(
-			new VirtualProfilesChangedNotification(VolumeMixer,
-				[MixerProfile("""{"label":"Spotify"}""")],
-				[MixerProfile("""{"label":"Spotify 40%"}""")]),
-			CancellationToken.None);
+		await ChangeMixer(new ObservingUiTransport(), MixerProfile("""{"label":"Spotify 40%"}"""));
 
 		Assert.Multiple(() =>
 		{
@@ -938,18 +970,58 @@ internal sealed class WidgetUiSessionTests
 	}
 
 	[Test]
-	public async Task A_widget_its_provider_removed_closes_its_session()
+	public async Task A_changed_virtual_widget_is_rebuilt_before_clients_hear_of_the_change()
 	{
 		var ticket = _opener.Open(new OpenWidgetUiSessionRequest { WidgetId = MixerWidgetId }, DeviceA, false);
 		await ticket.Ready;
+		var transport = new ObservingUiTransport();
+		bool? endedWhenAnnounced = null;
+		transport.OnSend = message =>
+		{
+			if (message is WidgetsUpdatedEvent)
+			{
+				endedWhenAnnounced = _registry.WasEnded(ticket.SessionId);
+			}
+		};
 
-		await new VirtualProfilesChangedHandler(_registry, _widgetProviders).Handle(
-			new VirtualProfilesChangedNotification(VolumeMixer,
-				[MixerProfile("""{"label":"Spotify"}""")],
-				[new VirtualProfileDescriptor("mixer", "Mixer", ProfileLayout.Grid(1, 1), [])]),
+		await ChangeMixer(transport, MixerProfile("""{"label":"Spotify 40%"}"""));
+
+		Assert.That(endedWhenAnnounced, Is.True);
+	}
+
+	[Test]
+	public async Task A_widget_its_provider_removed_closes_its_session_before_clients_hear_it_is_gone()
+	{
+		var ticket = _opener.Open(new OpenWidgetUiSessionRequest { WidgetId = MixerWidgetId }, DeviceA, false);
+		await ticket.Ready;
+		var transport = new ObservingUiTransport();
+		bool? endedWhenAnnounced = null;
+		transport.OnSend = message =>
+		{
+			if (message is WidgetsDeletedEvent)
+			{
+				endedWhenAnnounced = _registry.WasEnded(ticket.SessionId);
+			}
+		};
+
+		await ChangeMixer(transport, new VirtualProfileDescriptor("mixer", "Mixer", ProfileLayout.Grid(1, 1), []));
+
+		Assert.That(endedWhenAnnounced, Is.True);
+	}
+
+	private async Task ChangeMixer(ObservingUiTransport transport, VirtualProfileDescriptor profile)
+	{
+		using var announcer = TestVirtualProfileAnnouncer.Create(_profiles,
+			_integrations,
+			transport,
+			_registry,
+			_widgetProviders,
+			new RecordingMediator());
+		await announcer.AnnounceAsync(VolumeMixer);
+		_mixer.Profiles = [profile];
+		await new VirtualProfilesChangedHandler(announcer).Handle(
+			new VirtualProfilesChangedNotification(VolumeMixer, [], [profile]),
 			CancellationToken.None);
-
-		Assert.That(_registry.WasEnded(ticket.SessionId), Is.True);
 	}
 
 	private static VirtualProfileDescriptor MixerProfile(string appData)

@@ -3,6 +3,7 @@ using MacroDeck.Plugin.Protocol.Handshake;
 using MacroDeck.Plugin.Protocol.Limits;
 using MacroDeck.Plugin.Protocol.Serialization;
 using MacroDeck.Plugin.Protocol.Versioning;
+using MacroDeck.Sdk.Limits;
 
 namespace MacroDeck.Plugin.Protocol.Tests.UnitTests.Handshake;
 
@@ -442,6 +443,144 @@ public class HandshakeContractTests
 
 		Assert.That(actual, Is.Not.Null);
 		Assert.That(actual!.Pairing, Is.Null);
+	}
+
+	[Test]
+	public void The_host_advertises_its_widget_type_limits_in_the_descriptor()
+	{
+		var limits = ProtocolDescriptorFactory.CreateLimitsDescriptor();
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(limits.MaxWidgetTypeRegistrationsPerSecond,
+				Is.EqualTo(ProtocolLimits.MaxWidgetTypeRegistrationsPerSecond));
+			Assert.That(limits.MaxWidgetTypeRegistrationBurst,
+				Is.EqualTo(ProtocolLimits.MaxWidgetTypeRegistrationBurst));
+			Assert.That(limits.MaxWidgetTypesPerPlugin, Is.EqualTo(ProtocolLimits.MaxWidgetTypesPerPlugin));
+			Assert.That(limits.MaxWidgetTypeRegistrationBurst, Is.GreaterThanOrEqualTo(200));
+		});
+	}
+
+	[Test]
+	public void An_older_hosts_limits_without_the_widget_type_limits_still_deserialize()
+	{
+		var json = JsonSerializer.Serialize(SampleLimits(), PluginProtocolJson.Options);
+
+		var actual = JsonSerializer.Deserialize<PluginProtocolLimitsDescriptor>(json, PluginProtocolJson.Options);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(json, Does.Not.Contain("WidgetType"));
+			Assert.That(actual!.MaxWidgetTypeRegistrationsPerSecond, Is.Null);
+			Assert.That(actual.MaxWidgetTypeRegistrationBurst, Is.Null);
+			Assert.That(actual.MaxWidgetTypesPerPlugin, Is.Null);
+		});
+	}
+
+	[Test]
+	public void An_older_plugins_limits_type_reads_a_descriptor_carrying_the_widget_type_limits()
+	{
+		var json = JsonSerializer.Serialize(ProtocolDescriptorFactory.CreateLimitsDescriptor(),
+			PluginProtocolJson.Options);
+
+		var actual = JsonSerializer.Deserialize<OlderLimitsDescriptor>(json, PluginProtocolJson.Options);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(json, Does.Contain("\"maxWidgetTypesPerPlugin\""));
+			Assert.That(actual!.MaxMessageBytes, Is.EqualTo(ProtocolLimits.MaxMessageBytes));
+		});
+	}
+
+	[Test]
+	public void The_host_advertises_every_per_plugin_rate_budget_it_enforces()
+	{
+		var limits = ProtocolDescriptorFactory.CreateLimitsDescriptor().ToHostRateLimits();
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(limits.HostCallbacks,
+				Is.EqualTo(new HostRateLimit(ProtocolLimits.MaxHostCallbackBurst,
+					ProtocolLimits.MaxHostCallbacksPerSecond)));
+			Assert.That(limits.UiResourceRegistrations,
+				Is.EqualTo(new HostRateLimit(ProtocolLimits.MaxUiResourceRegistrationBurst,
+					ProtocolLimits.MaxUiResourceRegistrationsPerSecond)));
+			Assert.That(limits.MusicPlayerArtworkRegistrations,
+				Is.EqualTo(new HostRateLimit(ProtocolLimits.MaxMusicPlayerArtworkRegistrationBurst,
+					ProtocolLimits.MaxMusicPlayerArtworkRegistrationsPerSecond)));
+			Assert.That(limits.WidgetDataWrites,
+				Is.EqualTo(new HostRateLimit(ProtocolLimits.MaxWidgetDataWriteBurst,
+					ProtocolLimits.MaxWidgetDataWritesPerSecond)));
+			Assert.That(limits.WidgetTypeRegistrations,
+				Is.EqualTo(new HostRateLimit(ProtocolLimits.MaxWidgetTypeRegistrationBurst,
+					ProtocolLimits.MaxWidgetTypeRegistrationsPerSecond)));
+			Assert.That(limits.VideoStreamCalls,
+				Is.EqualTo(new HostRateLimit(ProtocolLimits.MaxVideoStreamCallBurst,
+					ProtocolLimits.MaxVideoStreamCallsPerSecond)));
+			Assert.That(limits.MessagingCalls,
+				Is.EqualTo(new HostRateLimit(ProtocolLimits.MaxMessagingCallBurst,
+					ProtocolLimits.MaxMessagingCallsPerSecond)));
+		});
+	}
+
+	[Test]
+	public void The_rate_budgets_travel_in_the_descriptor_under_their_documented_names()
+	{
+		var json = JsonSerializer.Serialize(ProtocolDescriptorFactory.CreateLimitsDescriptor(),
+			PluginProtocolJson.Options);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(json, Does.Contain("\"maxHostCallbacksPerSecond\":10"));
+			Assert.That(json, Does.Contain("\"maxHostCallbackBurst\":20"));
+			Assert.That(json, Does.Contain("\"maxUiResourceRegistrationsPerSecond\":64"));
+			Assert.That(json, Does.Contain("\"maxUiResourceRegistrationBurst\":2048"));
+			Assert.That(json, Does.Contain("\"maxWidgetDataWritesPerSecond\":2"));
+			Assert.That(json, Does.Contain("\"maxWidgetDataWriteBurst\":5"));
+		});
+	}
+
+	[Test]
+	public void An_older_hosts_limits_without_rate_budgets_report_every_budget_as_unknown()
+	{
+		var json = JsonSerializer.Serialize(SampleLimits(), PluginProtocolJson.Options);
+
+		var actual = JsonSerializer.Deserialize<PluginProtocolLimitsDescriptor>(json, PluginProtocolJson.Options)!
+			.ToHostRateLimits();
+
+		Assert.That(actual, Is.EqualTo(HostRateLimits.Unknown));
+	}
+
+	[Test]
+	public void A_budget_advertised_without_its_rate_is_unknown()
+	{
+		var limits = SampleLimits() with { MaxHostCallbackBurst = 20, MaxUiResourceRegistrationsPerSecond = 64 };
+
+		var actual = limits.ToHostRateLimits();
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(actual.HostCallbacks, Is.Null);
+			Assert.That(actual.UiResourceRegistrations, Is.Null);
+		});
+	}
+
+	[Test]
+	public void An_older_plugins_limits_type_reads_a_descriptor_carrying_the_rate_budgets()
+	{
+		var json = JsonSerializer.Serialize(ProtocolDescriptorFactory.CreateLimitsDescriptor(),
+			PluginProtocolJson.Options);
+
+		var actual = JsonSerializer.Deserialize<OlderLimitsDescriptor>(json, PluginProtocolJson.Options);
+
+		Assert.That(actual!.MaxMessageBytes, Is.EqualTo(ProtocolLimits.MaxMessageBytes));
+	}
+
+	private sealed record OlderLimitsDescriptor
+	{
+		public required int MaxMessageBytes { get; init; }
+
+		public int? MaxColorWatches { get; init; }
 	}
 
 	private static PluginProtocolLimitsDescriptor SampleLimits()

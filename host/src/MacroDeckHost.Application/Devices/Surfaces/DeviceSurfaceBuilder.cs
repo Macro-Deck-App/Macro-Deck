@@ -1,3 +1,4 @@
+using System.Text.Json;
 using System.Text.Json.Nodes;
 using MacroDeck.Localization;
 using MacroDeck.Sdk.Devices;
@@ -53,7 +54,22 @@ public sealed record DeviceSurfaceProjection
 	public required IReadOnlyDictionary<string, string> WidgetFolderIds { get; init; }
 
 	public string? FolderName { get; init; }
+
+	public IReadOnlyList<DeviceSurfaceRenderWidget> RenderWidgets { get; init; } = [];
+
+	public bool EmptyCellsTransparent { get; init; }
+
+	public bool IsFallbackProfile { get; init; }
 }
+
+public sealed record DeviceSurfaceRenderWidget(
+	string Id,
+	string Type,
+	int Column,
+	int Row,
+	int Columns,
+	int Rows,
+	JsonElement Data);
 
 /// <summary>One widget the session watches, keyed the way each publisher keys its subscribers.</summary>
 public sealed record DeviceSurfaceSubscription(Guid WidgetId, string StateId);
@@ -65,6 +81,10 @@ public sealed record DeviceSurfaceSubscription(Guid WidgetId, string StateId);
 /// </summary>
 public sealed class DeviceSurfaceBuilder
 {
+	private const string TransparentEmptyCellStyle = "transparent";
+
+	private static readonly JsonElement _emptyData = JsonDocument.Parse("{}").RootElement;
+
 	private readonly IProfileRegistry _profiles;
 	private readonly IWidgetStateService _widgetStates;
 	private readonly IWidgetIconService _widgetIcons;
@@ -126,10 +146,12 @@ public sealed class DeviceSurfaceBuilder
 		var widgets = new List<DeviceSurfaceWidget>();
 		var subscriptions = new List<DeviceSurfaceSubscription>();
 		var widgetFolderIds = new Dictionary<string, string>(StringComparer.Ordinal);
+		var renderWidgets = new List<DeviceSurfaceRenderWidget>();
 		foreach (var (widget, ownerFolderId) in SurfaceFolderChain.DisplayedWidgets(folder, folders))
 		{
 			widgets.Add(await BuildWidget(widget, culture, iconContext, subscriptions, cancellationToken));
 			widgetFolderIds[widget.Id] = ownerFolderId;
+			renderWidgets.Add(RenderWidgetOf(widget));
 		}
 
 		var surface = new DeviceSurface
@@ -161,13 +183,64 @@ public sealed class DeviceSurfaceBuilder
 			ProfileId = profile.Id,
 			FolderId = folder.Id,
 			FolderName = folder.Name,
+			IsFallbackProfile = !string.Equals(profileId, currentProfileId, StringComparison.Ordinal)
+				&& !string.Equals(profileId, device.StartupProfileId, StringComparison.Ordinal),
 			Subscriptions = subscriptions,
-			WidgetFolderIds = widgetFolderIds
+			WidgetFolderIds = widgetFolderIds,
+			RenderWidgets = renderWidgets,
+			EmptyCellsTransparent = string.Equals(folder.EmptyCellStyle ?? profile.DefaultEmptyCellStyle,
+				TransparentEmptyCellStyle,
+				StringComparison.Ordinal)
 		};
+	}
+
+	private DeviceSurfaceRenderWidget RenderWidgetOf(Widget widget)
+	{
+		var data = _colors.ResolveData(widget.Data, Guid.TryParse(widget.Id, out var id) ? id : null);
+		return new DeviceSurfaceRenderWidget(widget.Id,
+			widget.Type,
+			widget.PositionX,
+			widget.PositionY,
+			widget.Width,
+			widget.Height,
+			ParseData(data));
+	}
+
+	private static JsonElement ParseData(string? json)
+	{
+		if (!string.IsNullOrWhiteSpace(json))
+		{
+			try
+			{
+				using var document = JsonDocument.Parse(json);
+				if (document.RootElement.ValueKind == JsonValueKind.Object)
+				{
+					return document.RootElement.Clone();
+				}
+			}
+			catch (JsonException)
+			{
+				// Unreadable stored data is drawn as no data, as a client draws it.
+			}
+		}
+
+		return _emptyData;
 	}
 
 	private IReadOnlyList<DeviceInteractionKind> SupportedInteractions(Widget widget)
 	{
+		if (string.Equals(widget.Type, WidgetTypeIds.Slider, StringComparison.Ordinal))
+		{
+			return
+			[
+				DeviceInteractionKind.Press,
+				DeviceInteractionKind.Release,
+				DeviceInteractionKind.ShortPress,
+				DeviceInteractionKind.LongPress,
+				DeviceInteractionKind.Analog
+			];
+		}
+
 		var triggerTypes = WidgetFlowsJson.TriggerTypes(widget.Data);
 		var hasPressFlow = TimerWidgetConfig.IsTimerType(widget.Type)
 			|| _defaultShortPress.RunsOnDevices(widget.Type)
@@ -186,8 +259,7 @@ public sealed class DeviceSurfaceBuilder
 			];
 		}
 
-		return !string.Equals(widget.Type, WidgetTypeIds.Slider, StringComparison.Ordinal)
-			&& WidgetTypeIds.BuiltIn.Contains(widget.Type, StringComparer.Ordinal)
+		return WidgetTypeIds.BuiltIn.Contains(widget.Type, StringComparer.Ordinal)
 			&& WidgetFlowsJson.HasRunnableFlow(widget.Data, WidgetTriggerTypes.DoublePress)
 				? [DeviceInteractionKind.Press, DeviceInteractionKind.Release]
 				: [];
@@ -331,8 +403,20 @@ public sealed class DeviceSurfaceBuilder
 		var state = model.StateMode ? model.FindState(stateId)?.Appearance : null;
 		var iconDisplay = state?["iconDisplay"] as JsonObject ?? root["iconDisplay"] as JsonObject;
 
-		var label = isPersisted
-			? await _labelText.ResolveText(widgetId, stateId ?? string.Empty, cancellationToken)
+		var texts = isPersisted
+			? await _labelText.ResolveTexts(widgetId, stateId ?? string.Empty, cancellationToken)
+			: LabelTexts.None;
+		var label = texts.Primary;
+
+		// Free positions and extra labels are Action Button keys: another type may own keys of the same name.
+		var isActionButton = string.Equals(widget.Type, WidgetTypeIds.ActionButton, StringComparison.Ordinal);
+		var extraLabels
+			= isActionButton ? ActionButtonLabelJson.ActiveExtraLabels(model, stateId) : [];
+		var labelX = isActionButton
+			? ActionButtonLabelJson.ReadX(state) ?? ActionButtonLabelJson.ReadX(root)
+			: null;
+		var labelY = isActionButton
+			? ActionButtonLabelJson.ReadY(state) ?? ActionButtonLabelJson.ReadY(root)
 			: null;
 
 		// An active icon provider is authoritative for the whole button (issue #425 decision 1) and is
@@ -365,9 +449,42 @@ public sealed class DeviceSurfaceBuilder
 			IconOffsetX = ReadDouble(iconDisplay, "offsetX"),
 			IconOffsetY = ReadDouble(iconDisplay, "offsetY"),
 			FontSize = ReadInt(state, "fontSize") ?? ReadInt(root, "fontSize"),
-			TextAlign = Pick(state, root, "textAlign"),
-			LabelPosition = Pick(state, root, "labelPosition")
+			TextAlign = !isActionButton ? Pick(state, root, "textAlign")
+				: labelX is { } x ? ActionButtonLabelJson.TextAlignOf(x)
+				: null,
+			LabelPosition = !isActionButton ? Pick(state, root, "labelPosition")
+				: labelY is { } y ? ActionButtonLabelJson.LabelPositionOf(y)
+				: null,
+			LabelX = isActionButton && HasPosition(state, root, ActionButtonLabelJson.XKey) ? labelX : null,
+			LabelY = isActionButton && HasPosition(state, root, ActionButtonLabelJson.YKey) ? labelY : null,
+			ExtraLabels =
+			[
+				.. extraLabels.Select((extra, index) => new DeviceSurfaceLabel
+				{
+					Text = index < texts.Extras.Count ? texts.Extras[index] : ReadString(extra, "label"),
+					Color = DeviceColor(ReadString(extra, "labelColor"), isPersisted ? widgetId : null),
+					FontSize = ReadDouble(extra, "fontSize"),
+					X = ExtraX(extra),
+					Y = ExtraY(extra)
+				})
+			]
 		};
+	}
+
+	private static bool HasPosition(JsonObject? state, JsonObject root, string key)
+	{
+		return (ActionButtonLabelJson.ReadPosition(state, key) ?? ActionButtonLabelJson.ReadPosition(root, key)) is not
+			null;
+	}
+
+	private static double ExtraX(JsonObject label)
+	{
+		return ActionButtonLabelJson.ReadX(label) ?? ActionButtonLabelJson.Center;
+	}
+
+	private static double ExtraY(JsonObject label)
+	{
+		return ActionButtonLabelJson.ReadY(label) ?? ActionButtonLabelJson.Center;
 	}
 
 	private (string? IconId, string? Version) ResolveDeviceIcon(
@@ -412,9 +529,18 @@ public sealed class DeviceSurfaceBuilder
 	// own profile wins while it still resolves; the assignment is only the starting point.
 	private string? ResolveProfileId(string? currentProfileId, string? startupProfileId)
 	{
-		return currentProfileId is not null && ResolveProfile(currentProfileId) is not null
-			? currentProfileId
-			: startupProfileId;
+		if (currentProfileId is not null && ResolveProfile(currentProfileId) is not null)
+		{
+			return currentProfileId;
+		}
+
+		if (startupProfileId is not null && ResolveProfile(startupProfileId) is not null)
+		{
+			return startupProfileId;
+		}
+
+		var profiles = _profiles.GetProfiles();
+		return profiles.Count > 0 ? profiles[0].Id : null;
 	}
 
 	private Ui.Transport.Messages.Profiles.Profile? ResolveProfile(string profileId)

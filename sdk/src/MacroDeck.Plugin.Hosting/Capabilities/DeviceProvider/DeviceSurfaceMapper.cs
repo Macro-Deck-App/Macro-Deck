@@ -43,6 +43,24 @@ internal static class DeviceSurfaceMapper
 		};
 	}
 
+	public static DeviceKeyImageSlider? ToSlider(DeviceKeyImageSliderDto? dto)
+	{
+		return dto is null
+			? null
+			: new DeviceKeyImageSlider
+			{
+				WidgetId = dto.WidgetId,
+				StartX = dto.StartX,
+				StartY = dto.StartY,
+				EndX = dto.EndX,
+				EndY = dto.EndY,
+				Left = dto.Left,
+				Top = dto.Top,
+				Width = dto.Width,
+				Height = dto.Height
+			};
+	}
+
 	private static DeviceSurfaceWidget ToWidget(DeviceSurfaceWidgetDto dto)
 	{
 		return new DeviceSurfaceWidget
@@ -72,6 +90,19 @@ internal static class DeviceSurfaceMapper
 					FontSize = appearance.FontSize,
 					TextAlign = appearance.TextAlign,
 					LabelPosition = appearance.LabelPosition,
+					LabelX = appearance.LabelX,
+					LabelY = appearance.LabelY,
+					ExtraLabels =
+					[
+						.. appearance.ExtraLabels.Select(label => new DeviceSurfaceLabel
+						{
+							Text = label.Text,
+							Color = label.Color,
+							FontSize = label.FontSize,
+							X = label.X,
+							Y = label.Y
+						})
+					],
 					Extra = appearance.Extra
 				}
 				: null,

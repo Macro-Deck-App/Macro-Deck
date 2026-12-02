@@ -87,6 +87,33 @@ the name, default data, schema or configuration flag; placed widgets pick the ne
 `ShutdownAsync` here: release what `InitializeAsync` acquired in your integration's own `ShutdownAsync`,
 and Macro Deck withdraws your types itself.
 
+### How many types and how fast
+
+A provider whose types come from data it loads, such as one type per catalog entry, can register them in
+a loop or all at once:
+
+```csharp
+await Task.WhenAll(catalog.Select(entry => context.RegisterWidgetTypeAsync(ToDescriptor(entry), cancellationToken)));
+```
+
+- **Rate.** Registering and withdrawing types have their own budget, separate from every other call your
+  plugin makes into Macro Deck: a burst of 256 calls, refilling 32 per second. So 200 types register at
+  once without a refusal, but withdrawing and re-registering a whole catalog of more than about 128 types
+  inside one second exceeds the burst. Beyond it a call fails with `RATE_LIMITED`; wait and retry it.
+- **Count.** You can have at most 1024 types registered at a time. Registering a new id beyond that
+  registers nothing and fails: in process with `InvalidOperationException`, from a plugin process as a
+  `HostInvocationException` whose `Code` is `WIDGET_TYPE_QUOTA_EXCEEDED`. Replacing a type you already
+  registered is never refused, and withdrawing one frees its place. The same limit applies when Macro
+  Deck recovers your catalog through `GetWidgetTypes()`: types past it are skipped, later replacements
+  still apply.
+- **Each call stands alone.** There is no batch call; every registration succeeds or fails on its own,
+  so a refused one does not undo the others.
+
+A Macro Deck release that predates this budget charges these calls to the general per-plugin limit of
+20 calls with 10 more per second, so register in smaller steps and retry `RATE_LIMITED` there. The
+[protocol descriptor](/reference/websocket/#limits-and-timeouts) carries the current values, absent on
+such a release.
+
 ## Default data and schema
 
 ```csharp
@@ -131,6 +158,190 @@ A dialog or an action outlives the press that started it, and the user may chang
 It answers `null` for a widget that does not exist, for another provider's or a built-in widget, and on a
 Macro Deck that predates it, so treat `null` as "not known" and do the safe thing. The data is the saved
 configuration as stored, never a draft and without resolved colour references.
+
+### Where the widget is placed
+
+A provider that lays its widgets out as a set, for example a board game spread over several keys, reads
+where each one sits from `Placement` on the same answer, and listens to `WidgetsChanged` to learn when to
+read it again:
+
+```csharp
+var latest = 0;
+context.Widgets.WidgetsChanged += async (_, _) =>
+{
+    var read = Interlocked.Increment(ref latest);
+    try
+    {
+        var placement = (await context.Widgets.GetWidgetDataAsync(widgetId))?.Placement;
+        if (placement is not null && read == Volatile.Read(ref latest))
+        {
+            board.Place(widgetId, placement.Column, placement.Row, placement.FolderColumns, placement.FolderRows);
+        }
+    }
+    catch (Exception exception)
+    {
+        logger.Warning(exception, "Could not read where {WidgetId} is placed", widgetId);
+    }
+};
+```
+
+Handlers are raised one at a time, but an `async` handler gives that up at its first `await`, so two quick
+changes can overlap. The sample applies only the newest read and catches a failed one: an exception that
+leaves an `async` handler ends the plugin.
+
+| Member | Meaning |
+| --- | --- |
+| `ProfileId`, `FolderId` | The profile and the folder the widget is defined in. |
+| `Column`, `Row` | The widget's top-left cell, counted from `0` at the top-left corner of the folder grid. |
+| `ColumnSpan`, `RowSpan` | How many cells the widget covers, at least `1` each. |
+| `FolderColumns`, `FolderRows` | The folder's grid size as the deck lays it out: the folder's own size, else the nearest parent folder's, else the profile default. A widget left behind when the grid shrank can reach past it. |
+| `IsPinned` | Whether the widget is pinned. |
+
+- A pinned widget reports the folder it is defined in, even where it is also shown in the folders below it
+  or across its profile. Which folders and clients show it is not reported.
+- `WidgetsChanged` is raised after a widget was added, removed, changed, moved or resized, and after a
+  folder or profile changed in a way that can move a widget or change a folder grid. It carries no details,
+  and one user action can raise it more than once, so read the placement again instead of counting events.
+  Your own `SetWidgetDataAsync` raises it too; it is a notice only and never rebuilds a session.
+- Moving a widget to another folder removes it and adds a copy under a new widget id; the old id then
+  answers `null`.
+- A widget in a [virtual profile](/features/virtual-profiles/) answers `null`, data and placement alike.
+- Placement is not part of the surface a widget view is drawn from, see
+  [Deck widget views](/ui/views/widget/#what-the-surface-carries), and it does not say which clients show the
+  widget.
+- On a Macro Deck that predates it, `Placement` is `null`, and a plugin still sees `WidgetsChanged` for
+  widget changes, but not for a changed folder grid.
+
+In a plugin, `WidgetsChanged` handlers run off the connection's receive loop. A handler
+subscribed in `InitializeAsync` through the context is dropped when the integration is initialized again,
+so subscribe there every time.
+
+## Knowing which widgets are yours
+
+A provider that keeps something per widget outside the widget's data, such as a cache, a connection or a
+slot it assigned, has to let go of it when the widget is deleted. A widget session closing does not mean
+that: sessions close whenever no client shows the widget. Compare which of your widgets exist instead:
+
+```csharp
+private readonly Lock _gate = new();
+private HashSet<string>? _listed;
+private int _latest;
+
+public Task InitializeAsync(IIntegrationContext context)
+{
+    context.Widgets.WidgetsChanged += async (_, _) => await ReconcileAsync(context.Widgets);
+    _ = ReconcileAsync(context.Widgets);
+    return Task.CompletedTask;
+}
+
+private async Task ReconcileAsync(IWidgetApi widgets)
+{
+    var read = Interlocked.Increment(ref _latest);
+    try
+    {
+        var owned = await widgets.GetOwnedWidgetsAsync();
+        if (owned is null || owned.IsTruncated)
+        {
+            return;
+        }
+
+        var listed = owned.Widgets.Select(widget => widget.WidgetId).ToHashSet();
+        List<string> deleted;
+        lock (_gate)
+        {
+            if (read != _latest)
+            {
+                return;
+            }
+
+            deleted = _listed is null ? [] : [.. _listed.Except(listed)];
+            _listed = listed;
+        }
+
+        foreach (var widgetId in deleted)
+        {
+            await ReleaseAsync(widgetId);
+        }
+    }
+    catch (Exception exception)
+    {
+        logger.Warning(exception, "Could not read which widgets are ours");
+    }
+}
+```
+
+`GetOwnedWidgetsAsync` answers every stored widget of the types you registered, with its id and qualified
+`WidgetTypeId`, and never a widget of another provider or a built-in one. Compare it with the list you read
+before:
+
+- an id that is new was created, an id that is gone was deleted, or changed to a type that is not yours;
+- an id whose `WidgetTypeId` changed went from one of your types to another;
+- moving a widget to another folder deletes it and creates a copy under a new id;
+- a widget in a [virtual profile](/features/virtual-profiles/) has no stored widget and is never listed.
+  Compare the list with the list, as the sample does, not with every id you hold state for: an id that
+  was never listed is not a deleted one. Tie the state of a virtual widget to its sessions.
+
+None of this needs a widget session. Read the list again after each `WidgetsChanged` and when your
+integration is initialized. While your plugin is not running nothing reaches it, so a provider that keeps
+state across restarts stores the last list next to it and compares the first list it reads with that. The
+sample applies only its newest read, because an `async` handler gives up running one at a time at its first
+`await`.
+
+- `null` means the list is not known: the default implementation and a Macro Deck that predates it answer
+  `null`. Never read it as "no widgets".
+- `IsTruncated` means the list stopped at its size bound, `maxOwnedWidgetListBytes` (192 KiB, about two
+  thousand widgets), and leaves widgets out. A widget missing from a truncated list may still exist.
+- A plugin's call is a round trip charged to its callback throttle. A failed or `RATE_LIMITED` read says
+  nothing about your widgets: try again later, or wait for the next event or initialization.
+- `GetWidgets` lists every widget of every provider for pickers, and on a deck too large for one message a
+  plugin's list, and `Exists` with it, leaves other widgets out, your own ones first in line to be kept. Use
+  `GetOwnedWidgetsAsync` to decide what was deleted, never `GetWidgets`.
+
+## Writing a stored widget
+
+```csharp
+var widget = await context.Widgets.GetWidgetDataAsync(widgetId, cancellationToken);
+if (widget is not null)
+{
+    var data = JsonNode.Parse(widget.Data.GetRawText())!.AsObject();
+    data["count"] = (data["count"]?.GetValue<int>() ?? 0) + 1;
+
+    var result = await context.Widgets.SetWidgetDataAsync(widgetId,
+        JsonSerializer.SerializeToElement(data),
+        cancellationToken);
+}
+```
+
+`SetWidgetDataAsync` stores state that belongs to one placed widget of your own type with the widget itself,
+so it travels with a profile export, a widget copy and a backup, and every client sees the change. It
+replaces the stored object as a whole; there is no partial update.
+
+- **Read, change, write.** The stored object also carries keys Macro Deck writes, such as the widget's
+  appearance. Start from `GetWidgetDataAsync` and change only your own keys. Never write back the data a
+  `widget` surface was opened with: it is a snapshot from when the session opened, with colour references
+  already resolved, so writing it back would flatten the user's colour variables into fixed colours.
+- **Nothing guards the gap between the read and the write.** A change the user saves in the editor, or an
+  appearance change, that lands in between is overwritten by your write. Keep writes short and infrequent.
+- **Only your own widgets.** Another provider's widget or a built-in widget answers `NotOwned`, an unknown
+  id `NotFound`.
+- **The type's data schema applies.** Data that is not a JSON object, violates your `DataSchema`, or
+  references a secret (`{"$secret": "..."}`) the widget did not already reference answers `InvalidData`.
+  `Message` names the first problems, for your logs.
+- **Bounded.** The data may be at most `maxWidgetDataBytes` (64 KiB) and a plugin may write about
+  `maxWidgetDataWritesPerSecond` (2) times a second, with a burst of `maxWidgetDataWriteBurst` (5), and each write
+  also counts toward the general callback budget (`context.RateLimits.WidgetDataWrites` and `HostCallbacks`);
+  beyond that the answer is `TooLarge` or `RateLimited`. Every write saves the profile and reaches every client, so write
+  when the state changes, not on a timer. A widget whose stored data, appearance included, is already larger
+  than the limit cannot be written back.
+
+Nothing is stored when the answer is not `Success`. On a Macro Deck that predates the operation, and from an
+`IWidgetApi` written before it, the answer is `Unsupported`.
+
+Your own write does not rebuild your open `widget` sessions for that widget: you already know the new data,
+so update the session's tree yourself. Any other change to the stored data, such as the user saving the
+widget's configuration, still ends the session and opens a new one built from the saved data. A widget
+editor that is open while you write keeps the user's unsaved edits and takes your changed keys, the same
+way it follows any other change to the stored widget.
 
 ## Configuration
 
@@ -208,7 +419,9 @@ press opens its details.
   stored, so a template in one is resolved. A parameter you leave out gets its declared default.
 - **The action runs like one from the widget's own flow**: `ActionExecutionContext.OwnerWidgetId` names the
   pressed widget and `OriginClientId` the client that pressed it, so the default can open a
-  [modal](/ui/views/modal/) on that screen.
+  [modal](/ui/views/modal/) on that screen. `TriggerType` is `onShortPress` and `BlockId` a fixed id that
+  is the same on every press of the widget
+  ([Press phases and blocks](/features/actions/#press-phases-and-blocks)).
 - **Every client runs it**: the desktop app, the web client, the Companion app and hardware decks. A
   hardware deck is offered a press for a tile of your type even when the widget has no flow. It has no screen
   for a modal, so keep a default that opens one for widgets meant for a screen: the built-in Weather default
@@ -232,9 +445,9 @@ new WidgetTypeDescriptor("frame", MyStrings.FrameName(), DataSchema: FrameSchema
 A widget of your type can share the appearance settings of Macro Deck's own widgets. Every type gets a
 **border**: Macro Deck draws the ring around the tile from the `border` key of the widget's stored data, and
 the Set Border action writes it, with or without a declaration. `AppearanceProperties` adds any of
-`BackgroundColor`, `Label`, `LabelColor`, `Font` and `AccentColor`. For each one you list, the widget appearance
-actions (Set Background Color, Set Label, Set Label Color, Set Label Font, Set Accent Color) accept a widget of your
-type and write the value to the stored data, under these keys:
+`BackgroundColor`, `Label`, `LabelColor`, `Font`, `AccentColor` and `IconColor`. For each one you list, the widget
+appearance actions (Set Background Color, Set Label, Set Label Color, Set Label Font, Set Accent Color, Set Icon
+Color) accept a widget of your type and write the value to the stored data, under these keys:
 
 | Key | Property | Value |
 | --- | --- | --- |
@@ -247,9 +460,11 @@ type and write the value to the stored data, under these keys:
 | `textAlign` | `Font` | `left`, `center` or `right` |
 | `labelPosition` | `Font` | `top`, `center` or `bottom` |
 | `accentColor` | `AccentColor` | `#rrggbb` or `#rrggbbaa` |
+| `iconColor` | `IconColor` | `#rrggbb` or `#rrggbbaa` |
 
 `UiWidgetAppearanceKeys` holds the names. Clearing a setting removes its key. Other values of
-`WidgetAppearanceProperty`, such as `Icon`, are ignored for a provider's type.
+`WidgetAppearanceProperty`, such as `Icon`, are ignored for a provider's type, and so is
+[`WidgetAppearancePatch.LabelNumber`](/features/button-labels/): a widget of your type has the one label.
 
 Macro Deck draws only the border. Draw the rest yourself: the change reopens your widget's session with the
 new data, and `UiWidgetAppearance.Read` gives you the values:
@@ -283,13 +498,18 @@ instead of storing data your configuration could no longer save:
     "fontSize": { "type": "number" },
     "textAlign": { "type": "string" },
     "labelPosition": { "type": "string" },
-    "accentColor": { "type": "string" }
+    "accentColor": { "type": "string" },
+    "iconColor": { "type": "string" }
   }
 }
 ```
 
 The [widget configuration view](/ui/views/widget-configuration/#standard-appearance-fields) has ready-made
 fields for the same keys.
+
+`IconColor` was added after the other properties. A Macro Deck release older than it ignores the value in your
+declaration, so Set Icon Color does not offer your widgets there; on a newer release a type that already
+listed it starts receiving `iconColor`, provided its `DataSchema` allows the key.
 
 - **A background can be `transparent`.** The Set Background Color action stores whatever value it is given,
   and the configuration field offers Transparent when you opt in with
@@ -342,8 +562,10 @@ Registering and withdrawing a type travels the other way as the `widget-types` h
 | `unregister` | Withdraws a widget type. Widgets already using it keep their stored type and data and wait for it to return. |
 
 The widgets themselves are drawn, previewed and configured over the `ui` capability, like every other
-Macro Deck UI surface. `GetWidgetDataAsync` crosses as the `widgets` host API's `get-data` operation; the host
-takes the owner from the connection, never from the request.
+Macro Deck UI surface. `GetWidgetDataAsync` and `SetWidgetDataAsync` cross as the `widgets` host API's
+`get-data` and `set-data` operations, and the `get-data` answer carries the optional `placement`; the host
+takes the owner from the connection, never from the request. `GetOwnedWidgetsAsync` crosses as `list-owned`,
+with the same owner rule. `WidgetsChanged` is raised for each `widgets` `host.state` push.
 
 ## See also
 

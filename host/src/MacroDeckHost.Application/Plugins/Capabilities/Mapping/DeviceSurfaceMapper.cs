@@ -64,6 +64,19 @@ public static class DeviceSurfaceMapper
 					FontSize = appearance.FontSize,
 					TextAlign = appearance.TextAlign,
 					LabelPosition = appearance.LabelPosition,
+					LabelX = appearance.LabelX,
+					LabelY = appearance.LabelY,
+					ExtraLabels =
+					[
+						.. appearance.ExtraLabels.Select(label => new DeviceSurfaceLabelDto
+						{
+							Text = label.Text,
+							Color = label.Color,
+							FontSize = label.FontSize,
+							X = label.X,
+							Y = label.Y
+						})
+					],
 					Extra = appearance.Extra
 				}
 				: null,
@@ -71,5 +84,23 @@ public static class DeviceSurfaceMapper
 			// kind by name, and one built against an earlier one must be able to ignore an unknown name.
 			SupportedInteractions = [.. widget.SupportedInteractions.Select(kind => kind.ToString())]
 		};
+	}
+
+	public static DeviceKeyImageSliderDto? ToDto(DeviceKeyImageSlider? slider)
+	{
+		return slider is null
+			? null
+			: new DeviceKeyImageSliderDto
+			{
+				WidgetId = slider.WidgetId,
+				StartX = slider.StartX,
+				StartY = slider.StartY,
+				EndX = slider.EndX,
+				EndY = slider.EndY,
+				Left = slider.Left,
+				Top = slider.Top,
+				Width = slider.Width,
+				Height = slider.Height
+			};
 	}
 }

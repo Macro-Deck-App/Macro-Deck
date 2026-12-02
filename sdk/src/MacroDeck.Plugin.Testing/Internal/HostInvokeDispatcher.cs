@@ -44,6 +44,8 @@ namespace MacroDeck.Plugin.Testing.Internal;
 /// </summary>
 internal static class HostInvokeDispatcher
 {
+	private const int MaxInlineKeyImageBytes = 128 * 1024;
+
 	/// <summary>Runs one <c>host.invoke</c> against <paramref name="context" />/<paramref name="interactions" />.
 	/// <paramref name="negotiatedVersion" /> is this session's negotiated protocol version - the same
 	/// version the plugin under test used to decide which wire shape to send for an operation whose
@@ -111,6 +113,8 @@ internal static class HostInvokeDispatcher
 				HostApis.Colors when colors is not null && pluginId is not null => colors.Dispatch(pluginId, payload),
 				HostApis.Batteries => await BatteriesAsync(context, payload, cancellationToken).ConfigureAwait(false),
 				HostApis.Weather => await WeatherAsync(context, accepted, cancellationToken).ConfigureAwait(false),
+				HostApis.Locale when payload.Operation == HostOperations.Locale.Language
+					=> await LanguageAsync(context, cancellationToken).ConfigureAwait(false),
 				HostApis.Locale => await LocaleAsync(context, cancellationToken).ConfigureAwait(false),
 				HostApis.MusicPlayers => await MusicPlayersAsync(context, payload, cancellationToken)
 					.ConfigureAwait(false),
@@ -176,6 +180,14 @@ internal static class HostInvokeDispatcher
 		var format = await context.Locale.GetTimeOfDayFormatAsync(cancellationToken).ConfigureAwait(false);
 		return HostInvokeOutcome.Ok(new LocaleTimeOfDayFormatResult
 			{ Culture = format.Culture.Name, HourCycle = format.HourCycle });
+	}
+
+	private static async Task<HostInvokeOutcome> LanguageAsync(
+		FakeIntegrationContext context,
+		CancellationToken cancellationToken)
+	{
+		var language = await context.Locale.GetLanguageAsync(cancellationToken).ConfigureAwait(false);
+		return HostInvokeOutcome.Ok(new LocaleLanguageResult { Culture = language.Name });
 	}
 
 	private static async Task<HostInvokeOutcome> DesktopNotificationsAsync(
@@ -506,6 +518,51 @@ internal static class HostInvokeDispatcher
 						"This test host cannot transfer icon bytes to a plugin.");
 			}
 
+			case HostOperations.Devices.KeyImage:
+			{
+				var arguments = Require<DevicesKeyImageArguments>(payload);
+				if (context.Devices.ResolveSession(arguments.SessionId) is not { } session)
+				{
+					return UnknownSession();
+				}
+
+				var image = await session.GetKeyImageAsync(arguments.Row, arguments.Column, cancellationToken)
+					.ConfigureAwait(false);
+
+				if (image is null)
+				{
+					return HostInvokeOutcome.Ok((JsonElement?)null);
+				}
+
+				// Inline only, as a real host sends a picture this small; this test host has no host.asset.*
+				// channel for a larger one, which is reported the way a host without an asset sender reports it.
+				return image.Content.Length <= MaxInlineKeyImageBytes
+					? HostInvokeOutcome.Ok(new DevicesKeyImageResult
+					{
+						Row = image.Row,
+						Column = image.Column,
+						Revision = image.Revision,
+						ContentType = image.ContentType,
+						Content = image.Content.ToArray(),
+						Slider = image.Slider is { } slider
+							? new DeviceKeyImageSliderDto
+							{
+								WidgetId = slider.WidgetId,
+								StartX = slider.StartX,
+								StartY = slider.StartY,
+								EndX = slider.EndX,
+								EndY = slider.EndY,
+								Left = slider.Left,
+								Top = slider.Top,
+								Width = slider.Width,
+								Height = slider.Height
+							}
+							: null
+					})
+					: HostInvokeOutcome.Failed(ProtocolErrorCodes.CapabilityUnavailable,
+						"This test host cannot transfer a key image this large to a plugin.");
+			}
+
 			case HostOperations.Devices.Close:
 			{
 				var arguments = Require<DevicesCloseArguments>(payload);
@@ -670,9 +727,17 @@ internal static class HostInvokeDispatcher
 		if (string.Equals(payload.Operation, HostOperations.WidgetTypes.Register, StringComparison.Ordinal))
 		{
 			var arguments = Require<WidgetTypesRegisterArguments>(payload);
-			var registration = await context.WidgetTypes
-				.RegisterWidgetTypeAsync(ToDescriptor(arguments.WidgetType), cancellationToken)
-				.ConfigureAwait(false);
+			WidgetTypeRegistration registration;
+			try
+			{
+				registration = await context.WidgetTypes
+					.RegisterWidgetTypeAsync(ToDescriptor(arguments.WidgetType), cancellationToken)
+					.ConfigureAwait(false);
+			}
+			catch (InvalidOperationException exception)
+			{
+				return HostInvokeOutcome.Failed(ProtocolErrorCodes.WidgetTypeQuotaExceeded, exception.Message);
+			}
 
 			return HostInvokeOutcome.Ok(new WidgetTypesRegisterResult
 			{
@@ -768,7 +833,18 @@ internal static class HostInvokeDispatcher
 			MinColumns = dto.MinColumns,
 			MaxColumns = dto.MaxColumns,
 			SupportsRuntimeResize = dto.SupportsRuntimeResize,
-			KeySize = dto.KeySize is { } keySize ? new LayoutKeySize(keySize.Width, keySize.Height) : null
+			MaxWidgetColumns = dto.MaxWidgetColumns,
+			MaxWidgetRows = dto.MaxWidgetRows,
+			KeySize = dto.KeySize is { } keySize ? new LayoutKeySize(keySize.Width, keySize.Height) : null,
+			KeyImages = dto.KeyImages is { } keyImages
+				? new LayoutKeyImageFormat
+				{
+					Encoding = keyImages.Encoding,
+					Rotation = keyImages.Rotation,
+					MirrorHorizontal = keyImages.MirrorHorizontal,
+					CornerRadius = keyImages.CornerRadius
+				}
+				: null
 		};
 	}
 
@@ -782,6 +858,7 @@ internal static class HostInvokeDispatcher
 			BackgroundColors = dto.BackgroundColors,
 			TextLabels = dto.TextLabels,
 			Transparency = dto.Transparency,
+			ScreenSavers = dto.ScreenSavers,
 			MaxUpdatesPerSecond = dto.MaxUpdatesPerSecond
 		};
 	}
@@ -1162,7 +1239,52 @@ internal static class HostInvokeDispatcher
 				? HostInvokeOutcome.Ok((JsonElement?)null)
 				: HostInvokeOutcome.Ok(new WidgetDataDto
 				{
-					WidgetId = data.WidgetId, WidgetTypeId = data.WidgetTypeId, Data = data.Data
+					WidgetId = data.WidgetId,
+					WidgetTypeId = data.WidgetTypeId,
+					Data = data.Data,
+					Placement = data.Placement is { } placement
+						? new WidgetGridPlacementDto
+						{
+							ProfileId = placement.ProfileId,
+							FolderId = placement.FolderId,
+							Column = placement.Column,
+							Row = placement.Row,
+							ColumnSpan = placement.ColumnSpan,
+							RowSpan = placement.RowSpan,
+							FolderColumns = placement.FolderColumns,
+							FolderRows = placement.FolderRows,
+							IsPinned = placement.IsPinned
+						}
+						: null
+				});
+		}
+
+		if (payload.Operation == HostOperations.Widgets.SetData)
+		{
+			var arguments = Require<WidgetsSetDataArguments>(payload);
+			var result = await context.Widgets.SetWidgetDataAsync(arguments.WidgetId, arguments.Data, cancellationToken)
+				.ConfigureAwait(false);
+			return result.Success
+				? HostInvokeOutcome.Ok((JsonElement?)null)
+				: HostInvokeOutcome.Failed(WireCodeOf(result.Error),
+					result.Message ?? "The widget data was not stored.");
+		}
+
+		if (payload.Operation == HostOperations.Widgets.ListOwned)
+		{
+			var owned = await context.Widgets.GetOwnedWidgetsAsync(cancellationToken).ConfigureAwait(false);
+			return owned is null
+				? HostInvokeOutcome.Failed(ProtocolErrorCodes.CapabilityUnsupported, "The widget list is not known.")
+				: HostInvokeOutcome.Ok(new WidgetsListOwnedResult
+				{
+					Widgets =
+					[
+						.. owned.Widgets.Select(widget => new OwnedWidgetDto
+						{
+							WidgetId = widget.WidgetId, WidgetTypeId = widget.WidgetTypeId
+						})
+					],
+					Truncated = owned.IsTruncated
 				});
 		}
 
@@ -1172,6 +1294,19 @@ internal static class HostInvokeDispatcher
 
 		var applied = await context.Widgets.ApplyAsync(request, cancellationToken).ConfigureAwait(false);
 		return HostInvokeOutcome.Ok(applied);
+	}
+
+	private static string WireCodeOf(WidgetDataWriteError? error)
+	{
+		return error switch
+		{
+			WidgetDataWriteError.NotFound => ProtocolErrorCodes.WidgetNotFound,
+			WidgetDataWriteError.NotOwned => ProtocolErrorCodes.WidgetNotOwned,
+			WidgetDataWriteError.InvalidData => ProtocolErrorCodes.WidgetDataInvalid,
+			WidgetDataWriteError.TooLarge => ProtocolErrorCodes.PayloadTooLarge,
+			WidgetDataWriteError.RateLimited => ProtocolErrorCodes.RateLimited,
+			_ => ProtocolErrorCodes.CapabilityUnsupported
+		};
 	}
 
 	private static WidgetAppearanceRequest FromWire(WidgetsApplyArgumentsV1 v1)
@@ -1219,7 +1354,8 @@ internal static class HostInvokeDispatcher
 			BorderStyle = dto.BorderStyle,
 			BorderColor = dto.BorderColor,
 			AccentColor = dto.AccentColor,
-			IconAppearance = dto.IconAppearance
+			IconAppearance = dto.IconAppearance,
+			LabelNumber = dto.LabelNumber
 		};
 	}
 

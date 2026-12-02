@@ -39,11 +39,14 @@ lays out from it:
 | `conformance-chat-layout.json` | the clipping stack's box, its children at their own size, the runs a reader draws for the spans, the shrinking stacks beside it, and what a reader without `ui.stack` version 2 draws instead |
 | `conformance-anchored-list-tree.json` | the wire form of a feed that follows its end - a `ui.list` whose `anchor` is `end`, asking for component version 3 with a newest-first fallback, beside lists whose anchor a reader has to ignore |
 | `conformance-anchored-list-layout.json` | each list's box, which of them follow their end, and what a reader without `ui.list` version 3 draws instead |
+| `conformance-segmented-vertical-tree.json` | the wire form of a vertical `ui.segmented` in a `ui.list` - `direction` `vertical`, asking for component version 2 with a one-row fallback |
+| `conformance-segmented-vertical-layout.json` | the vertical segmented's natural height, its track radius and its face geometry at a wide and a narrow tile, and what a reader without `ui.segmented` version 2 draws instead |
 | `conformance-video-stream-tree.json` | the wire form of `macrodeck.video-stream` - the stream reference on its own key with a provider id and a stream id holding a space, `fit`, a `size` that is a main-axis extent, a view with no stream, and the fallback an older reader draws |
 | `conformance-video-stream-layout.json` | each view's box, drawn with no session: the placeholder fills the box the stack gave it |
 | `conformance-text-fit-tree.json` | the wire form of the text a browser has to squeeze, cut off or clamp - see below; it has no layout table, only a measured file |
 | `conformance-todo-header-tree.json` | the Todo List header before its fix: a count with no `mainSize` beside a `fill` title, where the browser shrinks the count and "128" is cut off |
 | `conformance-clock-widget-tree.json` | the default Clock widget exactly as the host builds it - a fitted time with seconds and a date in the widget's own padding; it has no layout table, only a measured file |
+| `conformance-action-button-labels-<case>-tree.json` | thirteen Action Buttons with freely placed or several labels exactly as the host sent them - see below; they have no layout table, only measured files |
 | `measured-scenes.json` | which trees are measured, at which tiles and bases, with which face |
 | `<scene>-measured.json` | what headless Chrome **lays out** from each tree: every node's box, and each text's natural width, given width and whether it is cut off - generated, never hand-edited |
 | this README | what the fixtures deliberately contain, so they are not trimmed by accident |
@@ -98,21 +101,40 @@ To regenerate, run `npm --prefix ui run measure:conformance` (Chrome from `CHROM
 Playwright's headless shell). When a local Chrome lays out differently from CI's, take the files from the
 failed run's `measured-conformance` artifact instead.
 
-Where a layout table and a measured file disagree, they answer different questions: the table states what
-a renderer resolves, the measured file what the browser then draws. Today they disagree only on the height
-of nodes that declare neither `mainSize` nor `fill`, which the jsdom spec deliberately leaves unchecked:
+A layout table states what a renderer resolves, and the measured file what the browser then draws. For a
+node that declares neither `mainSize` nor `fill` inside a vertical stack, a renderer resolves no height at
+all and leaves it to the browser's content-based flex sizing, so there the table states the measured
+file's height instead:
 
-- the action-button tree's `full`, `press`, `boundary` and `silent` buttons, and the modifier tree's
-  `card`, `press`, `wrapper` and `circle`: the root holds more than its height, so the browser shrinks
-  these content-sized nodes below the table's height (and grows `full` past it);
-- the slider tree's `plain` and `empty` sliders: they have no content to size from, so the browser draws
-  them with no height at all.
+- the action-button tree's `full`, `press`, `boundary` and `silent` buttons: the root holds more than its
+  height, so the browser shrinks these content-sized buttons (and grows `full`); their `height`,
+  `pressSurfaceHeight`, `contentHeight`, `backdropHeight` and `backdropOffsetY` follow from that height;
+- the slider tree's `header`, whose height its text gives it.
 
-A renderer matches the measured file, because that is what the web client shows. Whether these nodes
-should draw as the tables say is a question for the runtime and the tables, not for these files.
+These are Chrome's layout under the conditions above (the named face, CI's Chrome), not lengths a renderer
+can resolve, so another renderer reproduces them only under the same conditions, and they are stated to
+0.1 px. When a measured file is regenerated, re-derive them from its boxes: `height` and
+`pressSurfaceHeight` are the box height, `contentHeight` is it less twice the padding, `backdropHeight` is
+it times `zoom` and `backdropOffsetY` it times `offsetY`, all rounded to 0.1; `cornerRadius` is 0.12 of
+the box height, rounded to 0.1 like the height it comes from. A renderer draws that corner from the
+height the button is laid out at, so it follows the browser's height too. The jsdom spec checks these keys
+against the measured file and that the runtime leaves the height to the browser; what the browser draws
+from the runtime is `measure-conformance --check`'s job.
+
+The slider tree's `plain` and `empty` sliders declare neither key either, but they have no content to
+size from, so a renderer holds them at a `min-height` of their `trackThickness`, the extent their stack
+already reserves for them. Their `height` and `interactiveHeight` are that resolved length.
+
+One disagreement remains: the modifier tree's `card`, `press`, `wrapper` and `circle` declare a
+`mainSize` or a `frame`, so a renderer does resolve their height and sets it inline, and the table states
+that height; the root holds more than it, so the browser shrinks them below it.
+
+So a table states the resolved length where a renderer resolves one, and the browser's height where it
+does not. A renderer matches the measured file, because that is what the web client shows.
 
 A change to a measured file is a change to what every renderer has to draw: the Companion App checks its
-Compose renderer against these files, so it has to follow in the same release.
+Compose renderer against these files, and the host's key-image renderer (`MacroDeckHost.Rendering`) is
+held to them by `host/tests/MacroDeckHost.Tests.Rendering`, so both have to follow in the same release.
 
 ## What the text-fit tree deliberately contains
 
@@ -254,6 +276,29 @@ what refuses that now.
 - measured in a 1x1 tile, where the fit settles a fraction of a unit inside the box, and in a 2x1 and
   a 1x2 tile, where the time has room or the same width as in 1x1.
 
+## What the action-button label trees deliberately contain
+
+Not authored for the fixture either: each `conformance-action-button-labels-<case>-tree.json` is one Action
+Button with freely placed or several labels (ADR 0114) as a host at c42bb6a48 sent it over the UI socket,
+first captured for the Companion App and re-serialized here in canonical form without changing a value.
+`state-two` and `preset-layered` are `state-one` and `preset` with the host's own patch applied, so their
+`surface.attributes.data` still describes the tree before the patch. Nothing regenerates them when
+`ActionButtonWidgetView` changes; recapture them from a host when it does.
+
+- `preset`, `preset-boxed`, `preset-layered`: one label in the single-row form a former preset place
+  builds, the same with a label box and a wrapping text, and a second label that turns it into the
+  layered form;
+- `state-one`, `state-two`: a state switch that moves and retexts every label;
+- `four`: four labels at different places, sizes and alignments;
+- `wrap`, `boxed-wrap`: long labels that wrap inside their slot, bare and in a label box;
+- `outline`: labels with a glyph outline beside a label whose text is a single space;
+- `empty`: a label with no `text` at all beside a centred one. The browser lays out no line for it, so
+  its row is 0 tall; a reader that reserves one line for it draws the same picture but fails these boxes;
+- `overflow-plain`, `overflow-start`, `overflow-end`: in a 1x1 tile, a label taller than the button's
+  content box, with the content at the centre, start and end; it reaches past the box instead of being
+  squeezed;
+- measured in a 1x1, a 2x1 and a 1x2 tile at basis 120, except `boxed-wrap`, which has no 1x2 case.
+
 ## What the slider tree deliberately contains
 
 The slider is the profile's only interactive element, so most of what this tree pins is what a reader is
@@ -363,9 +408,10 @@ resolution for all of them.
 
 `conformance-action-button-layout.json` resolves the content box, the artwork rect and the ring at both
 bases, and states the press feedback's constants once rather than per node, since they are durations and
-an alpha, not lengths. `ringWidth` is the one length in this table that does **not** halve between the two
-bases - `2.0` at both - which is the profile's deliberate exception to the halving rule everything else in
-this file follows.
+an alpha, not lengths. `ringWidth` is the one resolved length in this table that does **not** halve between the
+two bases - `2.0` at both - which is the profile's deliberate exception to the halving rule. The buttons'
+own heights and what derives from them are the browser's, see "The measured files", and do not halve
+exactly either.
 
 ## The layout table
 
@@ -373,8 +419,9 @@ this file follows.
 `conformance-slider-layout.json`,
 `conformance-action-button-layout.json` and `conformance-music-player-layout.json` give the resolved
 geometry in device-independent units for two tile
-sizes, 240 and 120. Every value at 120 is exactly half its counterpart at 240 - `ringWidth` in the button
-table stated as the one deliberate exception - which is the fixture's second job: it demonstrates that a
+sizes, 240 and 120. Every resolved value at 120 is exactly half its counterpart at 240 - `ringWidth` in the
+button table stated as the one deliberate exception, and the browser's heights of content-sized nodes (see
+"The measured files") not being resolved values - which is the fixture's second job: it demonstrates that a
 widget tree is resolution-independent, so a resize is a client-side relayout and never a host round-trip.
 
 `conformance-clock-layout.json` additionally resolves the dial's normative geometry - face, tick and hand
@@ -391,6 +438,7 @@ A renderer claims component-profile support by reproducing these tables within i
 | the wire form | `MacroDeck.Ui.Tests.UnitTests`' `ComponentProfileConformanceFixtureTests` - every tree is canonical, the set covers the whole vocabulary, and the trees still carry both length branches, both reference spellings, the slider's affordance shapes, the button's declaration shapes and the degradation paths |
 | the Angular renderer | `ui-widget-node.component.spec.ts` - resolves the same lengths this table lists, in both the cross-clamped and basis-bound branches, and asserts the 1.9 ratio; `widget-slider-interaction.spec.ts` covers the affordance and the drag; `widget-button-interaction.spec.ts` covers the press ordering and the artwork/ring painting; `widget-progress.spec.ts` covers the position carried forward, the three runs and the crossfade |
 | what the browser lays out | `ui/scripts/measure-conformance.mjs --check` in CI, against the pinned Chrome |
+| the host renderer | `host/tests/MacroDeckHost.Tests.Rendering` - the .NET renderer that draws device key images lays out every scene of `measured-scenes.json` against its measured file (boxes and text widths within 0.1 px, text and truncation exact) and resolves every layout table |
 | a future renderer | this table, reproduced in its own test suite |
 
 The Angular assertions restate the table's numbers rather than reading this file: the fixture lives outside
