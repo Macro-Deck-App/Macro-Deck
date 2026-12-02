@@ -23,11 +23,19 @@ public readonly record struct UiActivationClaim(JsonElement? Claimant, bool Abso
 
 	public static (string Name, object? Payload)? EventFor(JsonElement node, string triggerType)
 	{
-		if (string.Equals(triggerType, WidgetTriggerTypes.ShortPress, StringComparison.Ordinal)
-			&& IsType(node, UiComponents.Slider)
-			&& Declares(node, UiComponentEvents.Change))
+		if (IsType(node, UiComponents.Slider) && Declares(node, UiComponentEvents.Change))
 		{
-			return (UiComponentEvents.Change, NextSliderLevel(node));
+			if (string.Equals(triggerType, WidgetTriggerTypes.ShortPress, StringComparison.Ordinal))
+			{
+				return SliderLevelAfterPress(node, 1) is { } raised ? (UiComponentEvents.Change, raised) : null;
+			}
+
+			// A slider declaring long-press received it before a hold stepped sliders, and still does.
+			if (string.Equals(triggerType, WidgetTriggerTypes.LongPress, StringComparison.Ordinal)
+				&& !Declares(node, UiComponentEvents.LongPress))
+			{
+				return SliderLevelAfterPress(node, -1) is { } lowered ? (UiComponentEvents.Change, lowered) : null;
+			}
 		}
 
 		if (string.Equals(triggerType, WidgetTriggerTypes.ShortPress, StringComparison.Ordinal)
@@ -163,15 +171,11 @@ public readonly record struct UiActivationClaim(JsonElement? Claimant, bool Abso
 		return (current + 1) % count;
 	}
 
-	private static double NextSliderLevel(JsonElement node)
+	private static double? SliderLevelAfterPress(JsonElement node, int direction)
 	{
 		var level = Property(node, UiComponentProperties.Level) is { ValueKind: JsonValueKind.Number } declared
 			? Math.Clamp(declared.GetDouble(), 0, 1)
 			: 0;
-		if (level >= 1 - SliderTolerance)
-		{
-			return 0;
-		}
 
 		double? grid = Property(node, UiComponentProperties.Step) is { ValueKind: JsonValueKind.Number } step
 			&& step.GetDouble() is var value and > 0 and <= 1
@@ -181,7 +185,7 @@ public readonly record struct UiActivationClaim(JsonElement? Claimant, bool Abso
 			? Math.Ceiling(MinimumSliderPressStep / size - SliderTolerance) * size
 			: MinimumSliderPressStep;
 
-		var next = Math.Min(level + pressStep, 1);
+		var next = Math.Clamp(level + direction * pressStep, 0, 1);
 		if (grid is { } snap)
 		{
 			next = Math.Round(next / snap, MidpointRounding.AwayFromZero) * snap;
@@ -189,7 +193,8 @@ public readonly record struct UiActivationClaim(JsonElement? Claimant, bool Abso
 
 		next = Math.Clamp(next, 0, 1);
 
-		return next <= level + SliderTolerance ? 0 : next;
+		// Snapping can land on the far side of an off-grid level, and a press never moves against its direction.
+		return (next - level) * direction > SliderTolerance ? next : null;
 	}
 
 	private static bool IsDisabledRegion(JsonElement node)

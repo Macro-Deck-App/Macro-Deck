@@ -353,23 +353,28 @@ internal sealed class DeviceTileTreeClaimTests
 		});
 	}
 
-	[TestCase(0.95, 0.1, 1.0)]
-	[TestCase(1.0, 0.1, 0.0)]
-	[TestCase(0.9, 0.1, 1.0)]
-	[TestCase(0.6, 0.4, 1.0)]
-	[TestCase(0.9, 0.3, 0.0)]
-	[TestCase(0.5, 0.01, 0.6)]
-	[TestCase(0.25, 0.25, 0.5)]
-	[TestCase(0.3, null, 0.4)]
-	[TestCase(0.3, 0.0, 0.4)]
-	public async Task A_whole_press_steps_a_claiming_slider_to_its_next_level_and_wraps_only_past_its_top(
+	[TestCase(DeviceInteractionKind.ShortPress, 0.95, 0.1, 1.0)]
+	[TestCase(DeviceInteractionKind.ShortPress, 0.9, 0.1, 1.0)]
+	[TestCase(DeviceInteractionKind.ShortPress, 0.6, 0.4, 1.0)]
+	[TestCase(DeviceInteractionKind.ShortPress, 0.5, 0.01, 0.6)]
+	[TestCase(DeviceInteractionKind.ShortPress, 0.25, 0.25, 0.5)]
+	[TestCase(DeviceInteractionKind.ShortPress, 0.3, null, 0.4)]
+	[TestCase(DeviceInteractionKind.ShortPress, 0.3, 0.0, 0.4)]
+	[TestCase(DeviceInteractionKind.LongPress, 0.5, 0.1, 0.4)]
+	[TestCase(DeviceInteractionKind.LongPress, 0.05, 0.1, 0.0)]
+	[TestCase(DeviceInteractionKind.LongPress, 0.5, 0.01, 0.4)]
+	[TestCase(DeviceInteractionKind.LongPress, 0.9, 0.3, 0.6)]
+	[TestCase(DeviceInteractionKind.LongPress, 1.0, 0.3, 0.6)]
+	[TestCase(DeviceInteractionKind.LongPress, 0.3, null, 0.2)]
+	public async Task A_whole_press_steps_a_claiming_slider_up_when_short_and_down_when_long(
+		DeviceInteractionKind kind,
 		double level,
 		double? step,
 		double expected)
 	{
 		TreeIs(SliderTree(level, step));
 
-		await SubmitAsync(DeviceInteractionKind.ShortPress);
+		await SubmitAsync(kind);
 
 		var sent = _fixture.UiBroker.HostEvents.Single().Command;
 		Assert.Multiple(() =>
@@ -392,25 +397,60 @@ internal sealed class DeviceTileTreeClaimTests
 		Assert.That(JsonDocument.Parse(sent.Data.Utf8).RootElement.GetDouble(), Is.EqualTo(0.1).Within(1e-9));
 	}
 
-	[Test]
-	public async Task A_released_short_press_steps_a_claiming_slider_but_a_held_one_does_not()
+	[TestCase(DeviceInteractionKind.ShortPress, 1.0, 0.1)]
+	[TestCase(DeviceInteractionKind.ShortPress, 0.9, 0.3)]
+	[TestCase(DeviceInteractionKind.ShortPress, 1.0, 0.3)]
+	[TestCase(DeviceInteractionKind.ShortPress, 0.95, 0.3)]
+	[TestCase(DeviceInteractionKind.LongPress, 0.0, 0.1)]
+	[TestCase(DeviceInteractionKind.LongPress, 0.0, null)]
+	public async Task A_whole_press_at_the_end_it_steps_towards_sends_a_claiming_slider_nothing(
+		DeviceInteractionKind kind,
+		double level,
+		double? step)
 	{
-		TreeIs(SliderTree(0.2, 0.1));
+		TreeIs(SliderTree(level, step));
 
-		await HoldAsync(200);
-		var afterShortPress = SentEvents;
-		await HoldAsync(700);
+		await SubmitAsync(kind);
 
 		Assert.Multiple(() =>
 		{
-			Assert.That(afterShortPress, Is.EqualTo(new[] { "change" }));
-			Assert.That(SentEvents, Is.EqualTo(new[] { "change" }));
+			Assert.That(_fixture.UiBroker.HostEvents, Is.Empty);
 			Assert.That(_fixture.Triggers.TriggerTypes, Is.Empty);
 		});
 	}
 
 	[Test]
-	public async Task A_built_in_slider_answers_a_press_from_its_own_tree()
+	public async Task A_released_short_press_steps_a_claiming_slider_up_and_a_held_one_steps_it_down_once()
+	{
+		TreeIs(SliderTree(0.2, 0.1));
+
+		await HoldAsync(200);
+		var afterShortPress = Levels;
+		await HoldAsync(700);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(afterShortPress, Is.EqualTo(new[] { 0.3 }).Within(1e-9));
+			Assert.That(SentEvents, Is.EqualTo(new[] { "change", "change" }));
+			Assert.That(Levels, Is.EqualTo(new[] { 0.3, 0.1 }).Within(1e-9));
+			Assert.That(_fixture.Triggers.TriggerTypes, Is.Empty);
+		});
+	}
+
+	[Test]
+	public async Task A_slider_declaring_long_press_receives_it_instead_of_stepping_down()
+	{
+		TreeIs(
+			"""{"id":"track","type":"ui.slider","properties":{"level":0.5,"step":0.1,"events":["change","long-press"]}}""");
+
+		await SubmitAsync(DeviceInteractionKind.LongPress);
+
+		Assert.That(SentEvents, Is.EqualTo(new[] { "long-press" }));
+	}
+
+	[TestCase(DeviceInteractionKind.ShortPress, 0.6)]
+	[TestCase(DeviceInteractionKind.LongPress, 0.4)]
+	public async Task A_built_in_slider_answers_a_press_from_its_own_tree(DeviceInteractionKind kind, double expected)
 	{
 		var slider = DeviceSurfaceFixture.Button("slider", 2, 0, withFlows: false);
 		slider.Type = WidgetTypeIds.Slider;
@@ -420,7 +460,7 @@ internal sealed class DeviceTileTreeClaimTests
 		});
 		TreeIs(SliderTree(0.5, 0.1));
 
-		var outcome = await SubmitAsync(DeviceInteractionKind.ShortPress, "slider");
+		var outcome = await SubmitAsync(kind, "slider");
 
 		var sent = _fixture.UiBroker.HostEvents.Single().Command;
 		Assert.Multiple(() =>
@@ -428,10 +468,17 @@ internal sealed class DeviceTileTreeClaimTests
 			Assert.That(outcome, Is.EqualTo(DeviceInteractionOutcome.Accepted));
 			Assert.That(_fixture.UiOpener.OpenedWidgetIds, Is.EqualTo(new[] { "slider" }));
 			Assert.That(sent.Name, Is.EqualTo("change"));
-			Assert.That(JsonDocument.Parse(sent.Data.Utf8).RootElement.GetDouble(), Is.EqualTo(0.6).Within(1e-9));
+			Assert.That(JsonDocument.Parse(sent.Data.Utf8).RootElement.GetDouble(),
+				Is.EqualTo(expected).Within(1e-9));
 			Assert.That(_fixture.Triggers.TriggerTypes, Is.Empty);
 		});
 	}
+
+	private double[] Levels =>
+	[
+		.. _fixture.UiBroker.HostEvents
+			.Select(sent => JsonDocument.Parse(sent.Command.Data.Utf8).RootElement.GetDouble())
+	];
 
 	private static string SliderTree(double level, double? step)
 	{
