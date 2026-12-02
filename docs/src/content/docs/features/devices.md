@@ -307,12 +307,17 @@ already tells short from long, send `ShortPress`/`LongPress` instead of a `Press
 
 ### Stepping a Slider
 
-A key has no analog input, so a short press on the built-in Slider moves it one step further, and a press at
-the top wraps it back to the start. The host does the stepping: send an ordinary `ShortPress`, or a
+A key has no analog input, so a short press on the built-in Slider moves it one step up and a long press
+moves it one step down, by the same amount. Both ends stop: a short press at the top and a long press at the
+bottom change nothing. The host does the stepping: send an ordinary `ShortPress` or `LongPress`, or a
 `Press`/`Release` pair, and the Slider writes its variable as if the user had dragged it there. A Slider
-always advertises `Press`, `Release` and `ShortPress`, whatever flows it carries. A host that predates this
-advertises nothing for a Slider and a press there changes nothing, so a provider that follows
-`SupportedInteractions` works against both.
+always advertises `Press`, `Release`, `ShortPress` and `LongPress`, whatever flows it carries.
+
+Older hosts differ, and a provider that follows `SupportedInteractions` works against all of them:
+
+- A host that predates stepping advertises nothing for a Slider, and a press there changes nothing.
+- Macro Deck 3.1.0-beta.4 and 3.1.0-beta.5 advertise `Press`, `Release` and `ShortPress`. A short press steps
+  up and wraps from the top back to `0`, and a long press moves nothing.
 
 The step is measured on the Slider's track, from `0` at its minimum to `1` at its maximum, using the level
 and step the Slider's own [`ui.slider`](/ui/components/slider/) node carries:
@@ -320,16 +325,19 @@ and step the Slider's own [`ui.slider`](/ui/components/slider/) node carries:
 - **Press step:** the node's step when it is at least `0.1`. A smaller step is multiplied by the smallest
   whole number that makes it at least `0.1`, so a `0..100` Slider with step `1` moves in tens and stays on
   its own grid. Without a usable step the press step is `0.1`.
-- **Next level:** the current level plus the press step, capped at `1`, then snapped to the node's step and
-  clamped to `0..1`. A `0..100` Slider with step `1` at `95` goes to `100`, not back to `0`.
-- **Wrap:** at the top the next press goes to `0`. The top is `1`, or the last level the step grid reaches
-  below it, such as `0.9` for a step of `0.3`, so a press never skips a top the Slider can show.
+- **Next level:** the current level plus the press step for a short press, minus it for a long press, kept
+  within `0..1`, then snapped to the node's step. A `0..100` Slider with step `1` at `95` goes up to `100`,
+  and at `5` it goes down to `0`.
+- **Ends:** a press that would not move the Slider in its own direction sends nothing. The top is `1`, or the
+  last level the step grid reaches below it, such as `0.9` for a step of `0.3`. A level above that grid top,
+  which a variable can hold, is not pulled down by a short press.
 
 A few consequences for a provider:
 
-- **Short presses only.** A `Press` held past the long-press threshold is a long press and moves nothing;
-  `LongPress` is not advertised. Double taps are not recognised: each tap steps, and a Slider's Double Tap
-  action and any press flows it carries do not run from a hardware deck.
+- **One step per press.** A `Press` held past the long-press threshold steps down once, when the threshold
+  passes, and its `Release` adds nothing. Holding longer does not repeat. Double taps are not recognised:
+  each tap steps up, and a Slider's Double Tap action and any press flows it carries do not run from a
+  hardware deck.
 - **The verdict.** The press is answered like one on a plugin tile (see above): `Accepted` can mean
   *queued*, and it does not mean the value was written: a variable that cannot be written or a range that is
   not usable refuses the change inside the Slider without a `Rejected`. A locked host still answers

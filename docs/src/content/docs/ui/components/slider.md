@@ -153,8 +153,10 @@ overlaps the space around it. See [Sizing](/ui/concepts/sizing/).
   only once that snapped level differs from the snapped level at the press. An interaction whose level never
   moved sends neither `adjust` nor `change`; one that moved sends `change` even if it ended where it began.
 - **Hardware press:** when the first interactive node of a tile on a hardware deck is a slider declaring
-  `change`, a short press there sends `change` with the next level, relative or not, and a press at the top
-  sends `0`. The press step and the wrap are described under
+  `change`, a short press there sends `change` with the level one press step up and a long press sends it
+  with the level one press step down, relative or not. A press at the end it steps towards sends nothing. A
+  slider that also declares `long-press` receives `long-press` for a long press and is not stepped down.
+  The press step and the ends are described under
   [Stepping a Slider](/features/devices/#stepping-a-slider). Keyboard and deck-input activation in the
   Macro Deck clients leaves a slider alone.
 - **Geometry is normative:** the track and thumb are implemented exactly; the fixtures in

@@ -231,7 +231,13 @@ public sealed class DeviceSurfaceBuilder
 	{
 		if (string.Equals(widget.Type, WidgetTypeIds.Slider, StringComparison.Ordinal))
 		{
-			return [DeviceInteractionKind.Press, DeviceInteractionKind.Release, DeviceInteractionKind.ShortPress];
+			return
+			[
+				DeviceInteractionKind.Press,
+				DeviceInteractionKind.Release,
+				DeviceInteractionKind.ShortPress,
+				DeviceInteractionKind.LongPress
+			];
 		}
 
 		var triggerTypes = WidgetFlowsJson.TriggerTypes(widget.Data);
