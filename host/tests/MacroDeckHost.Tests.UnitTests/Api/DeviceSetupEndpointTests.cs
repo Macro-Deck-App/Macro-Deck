@@ -98,7 +98,7 @@ public class DeviceSetupEndpointTests
 		using var client = host.GetTestClient();
 
 		var response = await client.GetAsync("/api/device-setup");
-		var body = JsonDocument.Parse(await response.Content.ReadAsStringAsync()).RootElement;
+		var body = JsonElement.Parse(await response.Content.ReadAsStringAsync());
 		var names = body.GetProperty("hostCertificateSubjectAlternativeNames")
 			.EnumerateArray()
 			.Select(name => name.GetString())
@@ -124,8 +124,7 @@ public class DeviceSetupEndpointTests
 		using var client = host.GetTestClient();
 
 		var download = await client.GetAsync("/api/device-setup/certificate-authority.crt");
-		var state = JsonDocument.Parse(await (await client.GetAsync("/api/device-setup")).Content.ReadAsStringAsync())
-			.RootElement;
+		var state = JsonElement.Parse(await (await client.GetAsync("/api/device-setup")).Content.ReadAsStringAsync());
 
 		Assert.Multiple(() =>
 		{

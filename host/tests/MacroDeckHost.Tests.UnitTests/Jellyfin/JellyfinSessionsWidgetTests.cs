@@ -182,7 +182,7 @@ internal sealed partial class JellyfinSessionsWidgetTests
 	[Test]
 	public void The_widget_settings_build_with_and_without_servers()
 	{
-		var data = JsonDocument.Parse("""{"server":""}""").RootElement;
+		var data = JsonElement.Parse("""{"server":""}""");
 
 		Assert.DoesNotThrow(() =>
 		{

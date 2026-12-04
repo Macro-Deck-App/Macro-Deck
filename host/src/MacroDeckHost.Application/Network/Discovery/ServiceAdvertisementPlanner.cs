@@ -97,7 +97,7 @@ public static class ServiceAdvertisementPlanner
 				break;
 			}
 
-			builder.Append(rune.ToString());
+			builder.Append(rune);
 			length += rune.Utf8SequenceLength;
 		}
 

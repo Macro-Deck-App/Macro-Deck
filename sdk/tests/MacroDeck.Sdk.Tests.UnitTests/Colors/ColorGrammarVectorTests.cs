@@ -17,7 +17,7 @@ public class ColorGrammarVectorTests
 		}
 
 		var path = Path.Combine(directory!.FullName, "ui-model", "fixtures", "colors", "color-references.json");
-		return JsonDocument.Parse(File.ReadAllText(path)).RootElement.Clone();
+		return JsonElement.Parse(File.ReadAllText(path));
 	}
 
 	private static IEnumerable<TestCaseData> Cases(string section)

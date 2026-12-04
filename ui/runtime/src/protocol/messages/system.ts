@@ -26,6 +26,7 @@ export interface GetAboutInfoResponse {
   buildNumber: string | null;
   license: string;
   runtimeVersion: string;
+  bundledRuntimes: string[];
   operatingSystem: string;
 }
 

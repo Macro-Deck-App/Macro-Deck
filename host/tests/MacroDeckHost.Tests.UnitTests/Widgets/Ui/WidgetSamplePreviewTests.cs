@@ -256,7 +256,7 @@ public class WidgetSamplePreviewTests
 	{
 		var attributes = new Dictionary<string, JsonElement>(StringComparer.Ordinal)
 		{
-			[UiWidgetSurfaceAttributes.Data] = JsonDocument.Parse("{}").RootElement.Clone()
+			[UiWidgetSurfaceAttributes.Data] = JsonElement.Parse("{}")
 		};
 
 		if (sample)

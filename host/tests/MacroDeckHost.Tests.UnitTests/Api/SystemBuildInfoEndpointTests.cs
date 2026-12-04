@@ -67,7 +67,7 @@ public class SystemBuildInfoEndpointTests
 	public async Task Build_info_is_served_without_authentication()
 	{
 		var response = await _client.GetAsync("/api/system/build-info");
-		var body = JsonDocument.Parse(await response.Content.ReadAsStringAsync()).RootElement;
+		var body = JsonElement.Parse(await response.Content.ReadAsStringAsync());
 		var commit = body.GetProperty("commit");
 
 		Assert.Multiple(() =>

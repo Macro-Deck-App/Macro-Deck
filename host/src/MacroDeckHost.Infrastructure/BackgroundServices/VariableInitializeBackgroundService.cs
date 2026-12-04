@@ -59,7 +59,8 @@ public sealed class VariableInitializeBackgroundService : HostReadyBackgroundSer
 		var stored = _userStore.Load();
 		var fileVariables = stored.Where(variable => variable.FileSource is not null).ToList();
 		var reads = fileVariables.ToDictionary(variable => variable.Id, variable => _files.AttachAsync(variable));
-		await Task.WhenAny(Task.WhenAll(reads.Values), Task.Delay(_fileReadBudget));
+		await ((Task)Task.WhenAll(reads.Values)).WaitAsync(_fileReadBudget)
+			.ConfigureAwait(ConfigureAwaitOptions.SuppressThrowing);
 
 		foreach (var variable in stored)
 		{

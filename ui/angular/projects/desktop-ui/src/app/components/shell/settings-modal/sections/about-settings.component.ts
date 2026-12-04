@@ -42,6 +42,18 @@ export class AboutSettingsComponent {
 
   readonly noticesOpen = signal(false);
 
+  readonly bundledRuntimes = computed(() => {
+    const labels = (this.info()?.bundledRuntimes ?? []).map(version => `.NET ${version}`);
+    if (labels.length === 0) {
+      return null;
+    }
+    try {
+      return new Intl.ListFormat(this.localization.culture(), { type: 'unit' }).format(labels);
+    } catch {
+      return labels.join(', ');
+    }
+  });
+
   readonly linuxHost = computed(() => this.info()?.operatingSystem.includes('Linux') ?? false);
 
   readonly buildTime = computed(() => {

@@ -1,5 +1,6 @@
 using System.IO.Compression;
 using System.Runtime.InteropServices;
+using System.Text.Json.Nodes;
 
 namespace MacroDeck.Plugin.Testing.Tests.ConformanceTests.Support;
 
@@ -34,6 +35,9 @@ internal static class ConformanceArtifactBuilder
 		// The same source PluginRuntimeIdentifiers.Current reads from, so the manifest key this builds
 		// always matches what PluginLaunchSpec.ForManifest looks up on the machine actually running the test.
 		var runtimeIdentifier = RuntimeInformation.RuntimeIdentifier;
+		var runtimeConfig = JsonNode.Parse(File.ReadAllText(Path.Combine(buildDirectory,
+			Path.ChangeExtension(entrypointDll, ".runtimeconfig.json"))))!;
+		var dotnetVersion = runtimeConfig["runtimeOptions"]!["tfm"]!.GetValue<string>()["net".Length..];
 
 		var manifestJson = $$"""
 							 {
@@ -44,7 +48,7 @@ internal static class ConformanceArtifactBuilder
 							   "entrypoints": {
 							     "{{runtimeIdentifier}}": {
 							       "executable": "{{entrypointDll}}",
-							       "runtime": { "kind": "FrameworkDependent", "dotnetVersion": "10.0" }
+							       "runtime": { "kind": "FrameworkDependent", "dotnetVersion": "{{dotnetVersion}}" }
 							     }
 							   }
 							 }

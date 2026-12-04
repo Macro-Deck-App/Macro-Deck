@@ -22,7 +22,7 @@ public interface IFolderUiSessionOpener
 /// </summary>
 public sealed class FolderUiSessionOpener : IFolderUiSessionOpener
 {
-	private static readonly JsonElement _emptyObject = JsonDocument.Parse("{}").RootElement;
+	private static readonly JsonElement _emptyObject = JsonElement.Parse("{}");
 
 	private readonly IFolderCache _folderCache;
 	private readonly IFolderViewRegistry _folderViews;

@@ -88,7 +88,7 @@ public class EventSubscriptionMatcherTests
 
 	private static EventConfigurationValue Config(string json, string? op = null)
 	{
-		return new EventConfigurationValue(JsonDocument.Parse(json).RootElement.Clone(), op);
+		return new EventConfigurationValue(JsonElement.Parse(json), op);
 	}
 
 	private static EventSubscription Subscription(string? configuredScene, string? filterJson = null, string? op = null)
@@ -101,7 +101,7 @@ public class EventSubscriptionMatcherTests
 
 		JsonElement? filter = filterJson is null
 			? null
-			: JsonDocument.Parse(filterJson).RootElement.Clone();
+			: JsonElement.Parse(filterJson);
 
 		return new EventSubscription(EventTriggerOwner.ForWidget(Guid.NewGuid()),
 			"t1",
@@ -234,7 +234,7 @@ public class EventSubscriptionMatcherTests
 	[Test]
 	public void A_combo_trigger_matches_a_combo_published_as_a_structured_value()
 	{
-		var element = JsonDocument.Parse(ReorderedCombo).RootElement.Clone();
+		var element = JsonElement.Parse(ReorderedCombo);
 		var dictionary = new Dictionary<string, object?>
 		{
 			["key"] = "F3",
@@ -727,7 +727,7 @@ public class EventSubscriptionMatcherTests
 			var configuredJson = configuredAsString
 				? $"\"{configured.ToString(CultureInfo.InvariantCulture)}\""
 				: configured.ToString(CultureInfo.InvariantCulture);
-			var configuredValue = JsonDocument.Parse(configuredJson).RootElement.Clone();
+			var configuredValue = JsonElement.Parse(configuredJson);
 
 			var subscription = NumericSubscription(configuredValue, op);
 			var occurrence = NumericOccurrence(actual);
@@ -748,7 +748,7 @@ public class EventSubscriptionMatcherTests
 	[Test]
 	public void Configured_greater_than_fifty_fires_for_the_payload_being_greater_not_the_configured_value()
 	{
-		var subscription = NumericSubscription(JsonDocument.Parse("50").RootElement.Clone(), ">");
+		var subscription = NumericSubscription(JsonElement.Parse("50"), ">");
 
 		Assert.Multiple(() =>
 		{
@@ -760,7 +760,7 @@ public class EventSubscriptionMatcherTests
 	[Test]
 	public void An_absent_operator_still_means_equality()
 	{
-		var subscription = NumericSubscription(JsonDocument.Parse("50").RootElement.Clone());
+		var subscription = NumericSubscription(JsonElement.Parse("50"));
 
 		Assert.Multiple(() =>
 		{
@@ -805,7 +805,7 @@ public class EventSubscriptionMatcherTests
 	[TestCase(">=")]
 	public void An_unset_value_matches_every_occurrence_whatever_the_operator(string op)
 	{
-		var subscription = NumericSubscription(JsonDocument.Parse("\"\"").RootElement.Clone(), op);
+		var subscription = NumericSubscription(JsonElement.Parse("\"\""), op);
 
 		Assert.Multiple(() =>
 		{
@@ -819,7 +819,7 @@ public class EventSubscriptionMatcherTests
 	{
 		var configuration = new Dictionary<string, EventConfigurationValue>(StringComparer.Ordinal)
 		{
-			["value"] = new(JsonDocument.Parse("50").RootElement.Clone(), "≥")
+			["value"] = new(JsonElement.Parse("50"), "≥")
 		};
 		var subscription = new EventSubscription(EventTriggerOwner.ForWidget(Guid.NewGuid()),
 			"t1",

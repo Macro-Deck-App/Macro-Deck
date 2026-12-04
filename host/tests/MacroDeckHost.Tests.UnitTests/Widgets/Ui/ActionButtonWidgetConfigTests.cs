@@ -1314,7 +1314,7 @@ public class ActionButtonWidgetConfigTests
 	// The harness sends a C# null as an event without payload, while the client's reset sends JSON null.
 	private static JsonElement JsonNullElement()
 	{
-		return JsonDocument.Parse("null").RootElement;
+		return JsonElement.Parse("null");
 	}
 
 	[Test]

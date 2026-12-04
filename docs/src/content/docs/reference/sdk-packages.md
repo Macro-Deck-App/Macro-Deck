@@ -28,6 +28,10 @@ built with; each package's README is its NuGet overview.
 
 Only `-preview` versions are published before 3.0, so add `--prerelease` to `dotnet add package` too.
 
+The packages target `net10.0`, the oldest .NET major Macro Deck runs plugins on, so a .NET 10 plugin and
+a .NET 11 plugin use the same packages and updating them never requires retargeting a plugin. The
+`macrodeck-plugin` tool runs on .NET 10 or any later SDK.
+
 ## First use
 
 ### `MacroDeck.Plugin.Hosting`

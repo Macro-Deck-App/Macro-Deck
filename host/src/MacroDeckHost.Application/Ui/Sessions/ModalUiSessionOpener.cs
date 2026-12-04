@@ -137,7 +137,7 @@ public sealed class ModalUiSessionOpener : IModalUiSessionOpener
 			[UiDialogSurfaceAttributes.ModalId] = JsonSerializer.SerializeToElement(modal.ModalId),
 			[UiDialogSurfaceAttributes.ViewId] = JsonSerializer.SerializeToElement(modal.ViewId),
 			[UiDialogSurfaceAttributes.Data] = modal.Data is null
-				? JsonDocument.Parse("{}").RootElement
+				? JsonElement.Parse("{}")
 				: JsonSerializer.SerializeToElement(modal.Data)
 		};
 

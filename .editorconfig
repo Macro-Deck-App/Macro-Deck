@@ -14,6 +14,10 @@ indent_size = 4
 tab_width = 4
 max_line_length = 120
 
+# Tests bound a wait with Task.WhenAny and Task.Delay; a timer outliving the test costs nothing there.
+[**/tests/**.cs]
+dotnet_diagnostic.CA2027.severity = none
+
 [host/src/MacroDeckHost.Infrastructure/Persistence/Migrations/*.cs]
 generated_code = true
 

@@ -286,7 +286,7 @@ public class WidgetAppearanceServiceTests
 			Assert.That(onAppearance!.ContainsKey("icon"), Is.False);
 		});
 
-		var rendered = ActionButtonWidgetData.Parse(JsonDocument.Parse(fixture.Widget.Data!).RootElement)
+		var rendered = ActionButtonWidgetData.Parse(JsonElement.Parse(fixture.Widget.Data!))
 			.ResolveIcon("on");
 		Assert.That(rendered, Is.Null, "renders no image");
 	}

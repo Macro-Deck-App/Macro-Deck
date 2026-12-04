@@ -16291,6 +16291,9 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
   <data name="Settings.About.DotNetRuntime" xml:space="preserve">
     <value>.NET-runtime</value>
   </data>
+  <data name="Settings.About.BundledDotNetRuntimes" xml:space="preserve">
+    <value>Meegeleverde .NET-runtimes</value>
+  </data>
   <data name="Settings.About.Environment" xml:space="preserve">
     <value>Omgeving</value>
   </data>

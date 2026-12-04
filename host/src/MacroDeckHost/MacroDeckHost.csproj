@@ -16,6 +16,18 @@
         <PublishTrimmed>false</PublishTrimmed>
     </PropertyGroup>
 
+    <!-- SDK 11 bundles only key outputs among extensionless files but marks only the build apphost as one, so the
+         publish apphost AppHostDotNetSearch needs would be dropped on macOS and Linux and the bundle fails. -->
+    <Target Name="KeepPublishApphostInSingleFileBundle"
+            BeforeTargets="_ComputeFilesToBundle"
+            Condition="'$(PublishSingleFile)' == 'true' and '$(AppHostForPublishIntermediatePath)' != ''">
+        <ItemGroup>
+            <ResolvedFileToPublish Condition="'%(ResolvedFileToPublish.FullPath)' == '$(AppHostForPublishIntermediatePath)'">
+                <IsKeyOutput>true</IsKeyOutput>
+            </ResolvedFileToPublish>
+        </ItemGroup>
+    </Target>
+
     <!-- The Development Windows host must not share a file/process name with an installed release.
          The NSIS updater stops its own host before replacing the host directory; rename only the
          apphost so Development can update without terminating a concurrent Beta/Production host. -->

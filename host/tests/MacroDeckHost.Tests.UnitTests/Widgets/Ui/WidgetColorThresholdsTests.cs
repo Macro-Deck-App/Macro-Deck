@@ -448,7 +448,7 @@ public class WidgetColorThresholdsTests
 				Is.Empty);
 		});
 
-		Assert.That(host.ById("gauges.one.thresholds").Change(JsonDocument.Parse("null").RootElement).IsAccepted,
+		Assert.That(host.ById("gauges.one.thresholds").Change(JsonElement.Parse("null")).IsAccepted,
 			Is.True);
 
 		Assert.That(

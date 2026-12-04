@@ -195,7 +195,7 @@ internal sealed class InProcessHost : IAsyncDisposable
 
 	public static async Task<JsonElement> ReadJsonAsync(HttpResponseMessage response)
 	{
-		return JsonDocument.Parse(await response.Content.ReadAsStringAsync()).RootElement.Clone();
+		return JsonElement.Parse(await response.Content.ReadAsStringAsync());
 	}
 
 	public async ValueTask DisposeAsync()

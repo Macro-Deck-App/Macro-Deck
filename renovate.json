@@ -150,14 +150,18 @@
       "allowedVersions": "<5.2.0"
     },
     {
-      "description": "Microsoft.OpenApi 3 breaks the Microsoft.AspNetCore.OpenApi XML comment source generator, which emits code against the 2.x assembly. Lift this when ASP.NET Core itself ships against 3.",
+      "description": "Directory.Packages.props keeps these on the .NET 10 band for plugin-facing packages (PluginTargetFramework) so an SDK update never moves a .NET 10 plugin onto 11.x packages. Only the 10.x entries are held; the 11.x entries for the host keep updating.",
       "matchManagers": [
         "nuget"
       ],
       "matchPackageNames": [
-        "Microsoft.OpenApi"
+        "Microsoft.AspNetCore.DataProtection.Abstractions",
+        "Microsoft.Extensions.DependencyInjection.Abstractions",
+        "Microsoft.Extensions.Http",
+        "System.Security.Cryptography.Pkcs"
       ],
-      "allowedVersions": "<3.0.0"
+      "matchCurrentVersion": "/^10\\./",
+      "allowedVersions": "<11.0.0"
     },
     {
       "description": "ImageSharp 3.2 and 4 enforce a build time license key for direct dependencies, which every contributor and CI job would have to supply. Held until that trade is decided (see PR 808).",

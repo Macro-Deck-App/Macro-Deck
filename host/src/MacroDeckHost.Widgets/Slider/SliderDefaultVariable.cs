@@ -40,7 +40,7 @@ internal static class SliderDefaultVariable
 				VariableScope.Widget,
 				widgetId.ToString(),
 				VariableType.Numeric,
-				(decimal)initialValue,
+				FloatingPointDecimal.FromDouble(initialValue),
 				null)
 			.ConfigureAwait(false);
 	}

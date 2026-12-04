@@ -636,10 +636,17 @@ internal sealed class FakeDotnetMuxerLocator : IDotnetMuxerLocator
 
 	public int InvalidateCount { get; private set; }
 
+	public IReadOnlyList<Version> BundledRuntimes { get; set; } = [];
+
 	public DotnetMuxerSelection? Locate(IReadOnlyList<DotnetFrameworkRequirement> requirements)
 	{
 		Requests.Add(requirements);
 		return Selection;
+	}
+
+	public IReadOnlyList<Version> BundledRuntimeVersions()
+	{
+		return BundledRuntimes;
 	}
 
 	public void Invalidate()

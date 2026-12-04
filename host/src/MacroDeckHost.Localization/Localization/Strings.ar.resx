@@ -16291,6 +16291,9 @@
   <data name="Settings.About.DotNetRuntime" xml:space="preserve">
     <value>بيئة تشغيل .NET</value>
   </data>
+  <data name="Settings.About.BundledDotNetRuntimes" xml:space="preserve">
+    <value>بيئات تشغيل .NET المضمّنة</value>
+  </data>
   <data name="Settings.About.Environment" xml:space="preserve">
     <value>البيئة</value>
   </data>

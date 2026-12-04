@@ -22,7 +22,7 @@ internal static class NoticeWriter
 			builder.Append('\n')
 				.Append(title)
 				.Append('\n')
-				.Append(new string('-', title.Length))
+				.Append('-', title.Length)
 				.Append('\n')
 				.Append(normalized)
 				.Append('\n');

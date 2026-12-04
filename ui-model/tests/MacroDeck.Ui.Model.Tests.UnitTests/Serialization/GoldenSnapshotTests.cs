@@ -426,7 +426,7 @@ public class GoldenSnapshotTests
 
 	internal static JsonElement Element(string json)
 	{
-		return JsonDocument.Parse(json).RootElement.Clone();
+		return JsonElement.Parse(json);
 	}
 
 	internal static Dictionary<string, JsonElement> Map(params (string Key, JsonElement Value)[] entries)

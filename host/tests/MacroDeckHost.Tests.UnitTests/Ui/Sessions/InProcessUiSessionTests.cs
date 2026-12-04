@@ -75,7 +75,7 @@ internal sealed class InProcessUiSessionTests : UiSessionFixture
 		Assert.Multiple(() =>
 		{
 			Assert.That(tree, Is.Not.Null);
-			Assert.That(JsonDocument.Parse(tree!.Value.Utf8).RootElement.GetProperty("revision").GetInt32(),
+			Assert.That(JsonElement.Parse(tree!.Value.Utf8.Span).GetProperty("revision").GetInt32(),
 				Is.EqualTo(3));
 			Assert.That(dispatched, Is.True);
 			Assert.That(session.Dispatched.Single().Name,

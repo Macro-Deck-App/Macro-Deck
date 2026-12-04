@@ -20,7 +20,7 @@ internal static partial class SteamSurfaces
 
 	private static readonly double _cornerClearance = 1 - 1 / Math.Sqrt(2);
 
-	private static readonly JsonElement _emptyObject = JsonDocument.Parse("{}").RootElement;
+	private static readonly JsonElement _emptyObject = JsonElement.Parse("{}");
 
 	public static bool IsConfigFor(UiSurface surface, string widgetType)
 	{

@@ -15,7 +15,7 @@ public class CanonicalFormTests
 {
 	private static JsonElement Element(string json)
 	{
-		return JsonDocument.Parse(json).RootElement.Clone();
+		return JsonElement.Parse(json);
 	}
 
 	[Test]

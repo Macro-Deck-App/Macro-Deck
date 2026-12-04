@@ -1587,7 +1587,7 @@ internal sealed class StoreRegistryRefresherTests
 				continue;
 			}
 
-			var destination = Path.Combine(root, Path.Combine(relative.Split('/')));
+			var destination = Path.Combine([root, .. relative.Split('/')]);
 			Directory.CreateDirectory(Path.GetDirectoryName(destination)!);
 			await File.WriteAllBytesAsync(destination, await response.Content.ReadAsByteArrayAsync());
 		}

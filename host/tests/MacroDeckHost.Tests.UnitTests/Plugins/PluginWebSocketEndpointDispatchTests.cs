@@ -842,7 +842,7 @@ public partial class PluginWebSocketEndpointDispatchTests
 			Payload = JsonSerializer.SerializeToElement(new EventPublishPayload
 				{
 					EventId = eventId,
-					Parameters = JsonDocument.Parse(parametersJson).RootElement
+					Parameters = JsonElement.Parse(parametersJson)
 				},
 				PluginProtocolJson.Options)
 		};

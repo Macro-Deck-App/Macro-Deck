@@ -266,7 +266,7 @@ internal sealed class TwitchEventPayloadTests
 
 	private static JsonElement Element(string json)
 	{
-		return JsonDocument.Parse(json).RootElement.Clone();
+		return JsonElement.Parse(json);
 	}
 
 	private sealed class RecordingEventPublisher : IEventPublisher

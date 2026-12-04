@@ -280,7 +280,7 @@ public class UiTreeApplierTests
 
 	private static JsonElement Element(string json)
 	{
-		return JsonDocument.Parse(json).RootElement.Clone();
+		return JsonElement.Parse(json);
 	}
 
 	private static UiPatch Patch(int fromRevision, int toRevision, params UiPatchOperation[] operations)

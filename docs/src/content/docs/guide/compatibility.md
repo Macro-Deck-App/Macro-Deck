@@ -8,7 +8,7 @@ description: Operating systems, devices and browsers Macro Deck supports.
 | Operating system | Architecture | Packages |
 | --- | --- | --- |
 | Windows | x64 | Installer (`.exe`) |
-| macOS 11 or later | Apple silicon | App |
+| macOS 14 or later | Apple silicon | App |
 | Debian, Ubuntu | x64 | APT repository, `.deb` |
 | Other Linux distributions | x64 | `.rpm`, AppImage |
 

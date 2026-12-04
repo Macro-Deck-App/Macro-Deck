@@ -173,7 +173,7 @@ internal sealed class UndeclaredVariablesContractTests : CapabilityContractFixtu
 			CapabilityInvocation invocation,
 			CancellationToken cancellationToken)
 		{
-			return Task.FromResult(CapabilityInvocationResult.Ok(JsonDocument.Parse(DescribeJson).RootElement.Clone()));
+			return Task.FromResult(CapabilityInvocationResult.Ok(JsonElement.Parse(DescribeJson)));
 		}
 	}
 

@@ -39,6 +39,7 @@ if ($LASTEXITCODE -ne 0) {
 
 New-Item -ItemType Directory -Force -Path $cache, $Dest | Out-Null
 $Dest = (Resolve-Path $Dest).Path
+$stagedVersions = [System.Collections.Generic.List[string]]::new()
 $work = Join-Path ([System.IO.Path]::GetTempPath()) ([System.IO.Path]::GetRandomFileName())
 New-Item -ItemType Directory -Path $work | Out-Null
 
@@ -84,6 +85,12 @@ try {
 			New-Item -ItemType Directory -Force -Path (Split-Path -Parent $target) | Out-Null
 			Copy-Item -LiteralPath $file.FullName -Destination $target -Force
 		}
+		$notices = Join-Path $Dest "notices/$version"
+		New-Item -ItemType Directory -Force -Path $notices | Out-Null
+		foreach ($name in 'LICENSE.txt', 'ThirdPartyNotices.txt') {
+			Copy-Item -LiteralPath (Join-Path $extracted $name) -Destination $notices -Force
+		}
+		$stagedVersions.Add($version)
 		Write-Output "Staged .NET runtime $version"
 	}
 } finally {
@@ -98,9 +105,14 @@ if (-not (Test-Path -LiteralPath (Join-Path $Dest 'dotnet') -PathType Leaf) `
 	-and -not (Test-Path -LiteralPath (Join-Path $Dest 'dotnet.exe') -PathType Leaf)) {
 	Fail "error: no dotnet muxer in $Dest"
 }
-foreach ($framework in 'Microsoft.NETCore.App', 'Microsoft.AspNetCore.App') {
-	if (-not (Test-Path -LiteralPath (Join-Path $Dest "shared/$framework/$sdkRuntimeVersion") -PathType Container)) {
-		Fail "error: $Dest is missing $framework $sdkRuntimeVersion"
+foreach ($version in $stagedVersions) {
+	foreach ($framework in 'Microsoft.NETCore.App', 'Microsoft.AspNetCore.App') {
+		if (-not (Test-Path -LiteralPath (Join-Path $Dest "shared/$framework/$version") -PathType Container)) {
+			Fail "error: $Dest is missing $framework $version"
+		}
 	}
+}
+if (-not $stagedVersions.Contains($sdkRuntimeVersion)) {
+	Fail "error: the SDK runtime $sdkRuntimeVersion was not staged"
 }
 Write-Output "Runtime staged in $Dest"

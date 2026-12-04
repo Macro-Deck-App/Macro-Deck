@@ -16,7 +16,8 @@ describe('AboutSettingsComponent', () => {
     buildTimestamp: '2026-07-18T12:00:00Z',
     buildNumber: '42',
     license: 'Apache-2.0',
-    runtimeVersion: '.NET 10.0.0',
+    runtimeVersion: '.NET 11.0.0',
+    bundledRuntimes: ['10.0.15', '11.0.0'],
     operatingSystem: 'macOS 15 (Arm64)',
   };
 
@@ -67,8 +68,23 @@ describe('AboutSettingsComponent', () => {
     expect(text).toContain('3.0.0-beta.42');
     expect(text).toContain('42');
     expect(text).toContain('abc1234');
-    expect(text).toContain('.NET 10.0.0');
+    expect(text).toContain('.NET 11.0.0');
     expect(text).toContain('macOS 15 (Arm64)');
+  });
+
+  it('lists every .NET runtime bundled with the host', async () => {
+    const fixture = await createFixture();
+
+    const rows = Array.from(fixture.nativeElement.querySelectorAll('.settings-row')) as HTMLElement[];
+    const bundledRow = rows.find(row => row.textContent?.includes('Bundled .NET runtimes'));
+    expect(bundledRow?.textContent).toContain('.NET 10.0.15');
+    expect(bundledRow?.textContent).toContain('.NET 11.0.0');
+  });
+
+  it('shows no bundled runtimes row when the host ships no runtime of its own', async () => {
+    const fixture = await createFixture({ bundledRuntimes: [] });
+
+    expect(fixture.nativeElement.textContent).not.toContain('Bundled .NET runtimes');
   });
 
   it('uses the same Development version label as the footer', async () => {

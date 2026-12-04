@@ -224,7 +224,7 @@ public sealed class FileVariableSynchronizer : IDisposable
 	public async Task DrainAsync(TimeSpan timeout)
 	{
 		var pending = Task.WhenAll(_work.Keys);
-		await Task.WhenAny(pending, Task.Delay(timeout));
+		await pending.WaitAsync(timeout).ConfigureAwait(ConfigureAwaitOptions.SuppressThrowing);
 	}
 
 	internal async Task WhenIdleAsync()

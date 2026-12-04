@@ -11,9 +11,8 @@ namespace MacroDeckHost.Tests.UnitTests.Auth;
 [TestFixture]
 public class HostIdentityVectorTests
 {
-	private static readonly JsonElement _vector = JsonDocument.Parse(File.ReadAllText(
-			Path.Combine(TestContext.CurrentContext.TestDirectory, "Auth", "host-identity-vector.json")))
-		.RootElement;
+	private static readonly JsonElement _vector = JsonElement.Parse(File.ReadAllText(
+		Path.Combine(TestContext.CurrentContext.TestDirectory, "Auth", "host-identity-vector.json")));
 
 	private static string Field(string name)
 	{

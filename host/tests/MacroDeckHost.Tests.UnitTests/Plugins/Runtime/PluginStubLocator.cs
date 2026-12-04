@@ -16,7 +16,7 @@ internal static class PluginStubLocator
 			"MacroDeckHost.Tests.PluginStub",
 			"bin",
 			configuration,
-			"net10.0");
+			"net11.0");
 
 		var candidateNames = OperatingSystem.IsWindows()
 			? ["MacroDeckHost.Tests.PluginStub.exe"]

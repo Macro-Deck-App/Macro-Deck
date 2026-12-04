@@ -318,7 +318,7 @@ public class CalendarWidgetConfigTests
 			[CalendarWidgetTypes.ShowCalendarKey] = Flag(host, CalendarWidgetTypes.ShowCalendarKey),
 			[CalendarWidgetTypes.LeadTimeKey]
 				= host.ById(CalendarWidgetTypes.LeadTimeKey).Number(UiConfigProperties.Value),
-			["flows"] = JsonDocument.Parse(flows).RootElement.Clone()
+			["flows"] = JsonElement.Parse(flows)
 		});
 	}
 

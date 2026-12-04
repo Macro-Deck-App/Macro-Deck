@@ -79,8 +79,7 @@ internal sealed class UiPreviewCompatibilityContractTests : Harness.CapabilityCo
 
 			if (string.Equals(invocation.Operation, CapabilityOperations.Ui.Describe, StringComparison.Ordinal))
 			{
-				return Task.FromResult(
-					CapabilityInvocationResult.Ok(JsonDocument.Parse(LegacyUiDescribeJson).RootElement.Clone()));
+				return Task.FromResult(CapabilityInvocationResult.Ok(JsonElement.Parse(LegacyUiDescribeJson)));
 			}
 
 			return Task.FromResult(CapabilityInvocationResult.Failed(ProtocolErrorCodes.CapabilityUnsupported,

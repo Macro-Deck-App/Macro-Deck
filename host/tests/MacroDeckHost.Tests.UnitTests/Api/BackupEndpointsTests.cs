@@ -75,7 +75,7 @@ public class BackupEndpointsTests
 			new { username = "admin", password = "password123", scope = "admin" });
 		var loginBody = await loginResponse.Content.ReadAsStringAsync();
 		Assert.That(loginResponse.StatusCode, Is.EqualTo(HttpStatusCode.OK), loginBody);
-		_publicToken = JsonDocument.Parse(loginBody).RootElement.GetProperty("accessToken").GetString()!;
+		_publicToken = JsonElement.Parse(loginBody).GetProperty("accessToken").GetString()!;
 	}
 
 	[OneTimeTearDown]
@@ -425,7 +425,7 @@ public class BackupEndpointsTests
 		var response = await Send(HttpMethod.Post, "/api/backups", new { note });
 		var raw = await response.Content.ReadAsStringAsync();
 		Assert.That(raw, Does.Contain("\"success\":true"), $"{(int)response.StatusCode} {raw}");
-		return JsonDocument.Parse(raw).RootElement;
+		return JsonElement.Parse(raw);
 	}
 
 	// A backup archive carries the data protection key ring, the auth signing key, the TLS private key and
@@ -598,7 +598,7 @@ public class BackupEndpointsTests
 
 	private static async Task<JsonElement> ReadJson(HttpResponseMessage response)
 	{
-		return JsonDocument.Parse(await response.Content.ReadAsStringAsync()).RootElement;
+		return JsonElement.Parse(await response.Content.ReadAsStringAsync());
 	}
 
 	private static StartupReadiness CompletedStartupReadiness()

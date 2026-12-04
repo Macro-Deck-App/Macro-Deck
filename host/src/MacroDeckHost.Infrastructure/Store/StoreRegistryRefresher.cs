@@ -526,7 +526,7 @@ public sealed class StoreRegistryRefresher : IStoreRegistryRefresher, IDisposabl
 					extracted.FailureMessage);
 			}
 
-			var destination = Path.Combine(staging, Path.Combine(file.Path.Split('/')));
+			var destination = Path.Combine([staging, .. file.Path.Split('/')]);
 			Directory.CreateDirectory(Path.GetDirectoryName(destination)!);
 			await File.WriteAllBytesAsync(destination, extracted.Content!, cancellationToken);
 			_tracker.ReportProgress(++completed, manifest.Files.Count);

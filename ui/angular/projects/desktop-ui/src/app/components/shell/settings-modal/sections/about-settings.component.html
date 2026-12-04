@@ -24,6 +24,11 @@
     <shared-settings-row [label]="'macrodeck.app:Settings.About.DotNetRuntime' | translate">
       <span class="about__value">{{ info()?.runtimeVersion ?? '-' }}</span>
     </shared-settings-row>
+    @if (bundledRuntimes(); as runtimes) {
+      <shared-settings-row [label]="'macrodeck.app:Settings.About.BundledDotNetRuntimes' | translate">
+        <span class="about__value">{{ runtimes }}</span>
+      </shared-settings-row>
+    }
     <shared-settings-row [label]="'macrodeck.app:Settings.About.OperatingSystem' | translate">
       <span class="about__value">{{ info()?.operatingSystem ?? '-' }}</span>
     </shared-settings-row>
