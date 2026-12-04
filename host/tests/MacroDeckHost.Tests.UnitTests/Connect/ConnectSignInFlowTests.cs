@@ -40,6 +40,8 @@ public class ConnectSignInFlowTests
 	public async Task A_second_start_while_one_is_pending_returns_the_same_code()
 	{
 		await using var fixture = new Fixture();
+		// Without this the poll loop runs the manual clock past the expiry before the second start.
+		fixture.HoldPoll = true;
 
 		var first = await fixture.Flow.Begin();
 		var second = await fixture.Flow.Begin();
@@ -206,6 +208,8 @@ public class ConnectSignInFlowTests
 
 		public List<TimeSpan> Delays { get; } = [];
 
+		public bool HoldPoll { get; set; }
+
 		public ValueTask DisposeAsync()
 		{
 			return Flow.DisposeAsync();
@@ -218,6 +222,11 @@ public class ConnectSignInFlowTests
 			if (cancellationToken.IsCancellationRequested)
 			{
 				return Task.FromCanceled(cancellationToken);
+			}
+
+			if (HoldPoll)
+			{
+				return Task.Delay(Timeout.InfiniteTimeSpan, cancellationToken);
 			}
 
 			Delays.Add(span);
