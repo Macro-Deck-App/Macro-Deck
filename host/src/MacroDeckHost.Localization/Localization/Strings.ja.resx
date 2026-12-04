@@ -3054,6 +3054,9 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
   <data name="Errors.Plugins.DeveloperTokenNotRevoked" xml:space="preserve">
     <value>削除する前にトークンを取り消してください。</value>
   </data>
+  <data name="Errors.Plugins.IntegrationSwitchedOff" xml:space="preserve">
+    <value>このプラグインの連携がオフになっているため、プラグインは起動されませんでした。起動するには連携をオンにしてください。</value>
+  </data>
   <data name="Errors.Plugins.NoDeveloperToken" xml:space="preserve">
     <value>そのIDの開発者トークンは存在しません。</value>
   </data>

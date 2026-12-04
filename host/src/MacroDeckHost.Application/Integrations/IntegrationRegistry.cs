@@ -218,7 +218,7 @@ public class IntegrationRegistry : IIntegrationRegistry
 				_origins[integration.Id] = origin;
 				_metadata[integration.Id] = metadata ?? MetadataFromAttribute(integration);
 
-				_logger.Information("Replacing integration '{IntegrationId}' ({IntegrationName} v{IntegrationVersion})",
+				_logger.Debug("Replacing integration '{IntegrationId}' ({IntegrationName} v{IntegrationVersion})",
 					integration.Id,
 					// A LocalizedText would be destructured into its parts by Serilog; a log line wants the
 					// diagnostic rendering instead.

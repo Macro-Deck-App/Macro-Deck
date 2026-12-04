@@ -30,5 +30,6 @@ public enum PluginStopReason
 	Crash,
 	HealthFailure,
 	LaunchFailure,
-	DevelopmentTakeover
+	DevelopmentTakeover,
+	IntegrationSwitchedOff
 }

@@ -3054,6 +3054,9 @@ Macro Deck установлен из репозитория APT, поэтому 
   <data name="Errors.Plugins.DeveloperTokenNotRevoked" xml:space="preserve">
     <value>Сначала отзовите токен, потом удалите его.</value>
   </data>
+  <data name="Errors.Plugins.IntegrationSwitchedOff" xml:space="preserve">
+    <value>Интеграция этого плагина выключена, поэтому плагин не был запущен. Включите интеграцию, чтобы запустить его.</value>
+  </data>
   <data name="Errors.Plugins.NoDeveloperToken" xml:space="preserve">
     <value>Токена разработчика с таким ID не существует.</value>
   </data>
