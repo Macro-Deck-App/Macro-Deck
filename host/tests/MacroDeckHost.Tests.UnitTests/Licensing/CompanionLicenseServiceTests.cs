@@ -1223,6 +1223,8 @@ internal sealed partial class CompanionLicenseServiceTests
 
 	private static async Task<LegacyPurchaseTransferResult> TransferAsync(Fixture fixture, CompanionLicenseProof proof)
 	{
+		// An answered transfer disposes its timer late; left active it would stand in for the next one's.
+		Assert.That(await Eventually(() => Task.FromResult(fixture.Time.ActiveTimerCount == 0)), Is.True);
 		var transfer = fixture.Service.TransferLegacyPurchaseAsync(proof, CancellationToken.None);
 		await WaitingTransfers(fixture, 1);
 		await fixture.Service.RunDueWorkAsync(CancellationToken.None);
