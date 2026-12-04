@@ -3054,6 +3054,9 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
   <data name="Errors.Plugins.DeveloperTokenNotRevoked" xml:space="preserve">
     <value>Kaldırmadan önce belirteci iptal edin.</value>
   </data>
+  <data name="Errors.Plugins.IntegrationSwitchedOff" xml:space="preserve">
+    <value>Bu eklentinin entegrasyonu kapalı, bu nedenle eklenti başlatılmadı. Başlatmak için entegrasyonu açın.</value>
+  </data>
   <data name="Errors.Plugins.NoDeveloperToken" xml:space="preserve">
     <value>Bu kimliğe sahip bir Geliştirici belirteci yok.</value>
   </data>

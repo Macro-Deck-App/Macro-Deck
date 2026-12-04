@@ -3054,6 +3054,9 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
   <data name="Errors.Plugins.DeveloperTokenNotRevoked" xml:space="preserve">
     <value>हटाने से पहले टोकन रद्द करें।</value>
   </data>
+  <data name="Errors.Plugins.IntegrationSwitchedOff" xml:space="preserve">
+    <value>इस प्लगइन का एकीकरण बंद है, इसलिए प्लगइन शुरू नहीं किया गया। इसे शुरू करने के लिए एकीकरण चालू करें।</value>
+  </data>
   <data name="Errors.Plugins.NoDeveloperToken" xml:space="preserve">
     <value>उस ID वाला कोई डेवलपर टोकन मौजूद नहीं है।</value>
   </data>

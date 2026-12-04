@@ -339,6 +339,17 @@ Quit Macro Deck before you start it with `--disable-plugins`. If it is already r
 so and exits without changing anything. If the running Macro Deck is still starting or shows that it
 stopped, the new start only brings its window to the front.
 
+## Keeping a plugin installed without running it
+
+Switch the plugin's integration off under **Integrations**. Macro Deck then stops the plugin and does not
+start it again, also not when Macro Deck starts, until you switch the integration back on. Opening the
+plugin's setup starts it for as long as the setup is open. Deleting a plugin's last configuration switches
+its integration off too.
+
+A plugin whose integration is switched off cannot be started from **Developer Tools**; switch the
+integration on instead. A plugin that you have never set up and never switched off keeps running, so that
+its setup can open.
+
 ## Command-line options
 
 Start the Macro Deck program with one of these options to get information without starting Macro Deck.
