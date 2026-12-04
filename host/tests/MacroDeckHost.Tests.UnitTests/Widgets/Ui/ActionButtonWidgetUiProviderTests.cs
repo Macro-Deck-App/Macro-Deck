@@ -486,7 +486,7 @@ public class ActionButtonWidgetUiProviderTests
 					[UiConfigSurfaceAttributes.WidgetId] = JsonSerializer.SerializeToElement(widgetId.ToString()),
 					[UiConfigSurfaceAttributes.WidgetType]
 						= JsonSerializer.SerializeToElement(WidgetTypeIds.ActionButton),
-					[UiConfigSurfaceAttributes.WidgetData] = JsonDocument.Parse(widgetData).RootElement.Clone()
+					[UiConfigSurfaceAttributes.WidgetData] = JsonElement.Parse(widgetData)
 				}
 			}
 		};
@@ -724,7 +724,7 @@ public class ActionButtonWidgetUiProviderTests
 		var attributes = new Dictionary<string, JsonElement>(StringComparer.Ordinal)
 		{
 			[UiWidgetSurfaceAttributes.WidgetType] = JsonSerializer.SerializeToElement("ActionButton"),
-			[UiWidgetSurfaceAttributes.Data] = JsonDocument.Parse(data).RootElement.Clone()
+			[UiWidgetSurfaceAttributes.Data] = JsonElement.Parse(data)
 		};
 
 		if (widgetId is { } id)

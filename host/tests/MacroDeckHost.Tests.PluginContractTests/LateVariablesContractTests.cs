@@ -214,7 +214,7 @@ internal sealed class LateVariablesContractTests : CapabilityContractFixture
 		{
 			Describing.TrySetResult();
 			await Release.Task.WaitAsync(cancellationToken);
-			return CapabilityInvocationResult.Ok(JsonDocument.Parse(DescribeJson).RootElement.Clone());
+			return CapabilityInvocationResult.Ok(JsonElement.Parse(DescribeJson));
 		}
 	}
 }

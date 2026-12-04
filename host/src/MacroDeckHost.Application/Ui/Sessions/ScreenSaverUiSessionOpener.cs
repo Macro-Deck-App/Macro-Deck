@@ -17,7 +17,7 @@ public interface IScreenSaverUiSessionOpener
 // under its own id, and a synthetic per-device id would fail the ownership check on the first patch.
 public sealed class ScreenSaverUiSessionOpener : IScreenSaverUiSessionOpener
 {
-	private static readonly JsonElement _emptyObject = JsonDocument.Parse("{}").RootElement;
+	private static readonly JsonElement _emptyObject = JsonElement.Parse("{}");
 
 	private readonly IServiceScopeFactory _scopes;
 	private readonly IScreenSaverRegistry _screenSavers;

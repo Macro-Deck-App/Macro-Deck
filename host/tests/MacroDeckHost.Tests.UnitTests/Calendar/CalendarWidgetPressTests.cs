@@ -68,7 +68,7 @@ public class CalendarWidgetPressTests
 	{
 		await _harness.SyncAsync();
 		await using var session = await _harness.OpenWidgetAsync(CalendarWidgetTypes.LayoutAgenda,
-			JsonDocument.Parse(data).RootElement.Clone());
+			JsonElement.Parse(data));
 		var root = session.BuildTree().Root;
 
 		Assert.Multiple(() =>

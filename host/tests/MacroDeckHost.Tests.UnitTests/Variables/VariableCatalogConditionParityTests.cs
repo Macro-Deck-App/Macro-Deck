@@ -152,8 +152,8 @@ internal sealed class VariableCatalogConditionParityTests
 		var evaluator = new ActionConditionEvaluator(renderer);
 		var context = renderer.CreateContextAsync(VariableScope.Global, null).Result;
 
-		var left = JsonDocument.Parse($$"""{"$var":"{{variableName}}"}""").RootElement;
-		var right = JsonDocument.Parse("""128""").RootElement;
+		var left = JsonElement.Parse($$"""{"$var":"{{variableName}}"}""");
+		var right = JsonElement.Parse("""128""");
 
 		return evaluator.Evaluate(left, op, right, context);
 	}

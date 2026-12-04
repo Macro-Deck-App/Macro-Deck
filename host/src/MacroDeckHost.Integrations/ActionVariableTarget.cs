@@ -86,10 +86,27 @@ internal static class ActionVariableTarget
 		{
 			bool flag => flag ? "true" : "false",
 			string text => text,
-			double or float or decimal or int or long or short or byte or uint or ulong or ushort or sbyte
+			double number => DecimalText(number, "G15"),
+			float number => DecimalText(number, "G7"),
+			decimal or int or long or short or byte or uint or ulong or ushort or sbyte
 				=> Convert.ToDecimal(value, CultureInfo.InvariantCulture).ToString(CultureInfo.InvariantCulture),
 			IFormattable formattable => formattable.ToString(null, CultureInfo.InvariantCulture),
 			_ => value.ToString() ?? string.Empty
 		};
+	}
+
+	// .NET 11 converts float and double to decimal with every binary digit; variables keep the 15 (double)
+	// and 7 (float) significant digits that conversion produced before.
+	private static string DecimalText(double value, string format)
+	{
+		if (!double.IsFinite(value))
+		{
+			throw new OverflowException();
+		}
+
+		return decimal.Parse(value.ToString(format, CultureInfo.InvariantCulture),
+				NumberStyles.Float,
+				CultureInfo.InvariantCulture)
+			.ToString(CultureInfo.InvariantCulture);
 	}
 }

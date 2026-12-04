@@ -278,7 +278,7 @@ internal sealed class StreamlabsDesktopMacroDeck2Migration : IIntegrationMigrati
 
 		try
 		{
-			config = JsonDocument.Parse(configuration).RootElement.Clone();
+			config = JsonElement.Parse(configuration);
 			return config.ValueKind == JsonValueKind.Object;
 		}
 		catch (JsonException)

@@ -99,7 +99,7 @@ internal sealed class CalendarWidgetHarness
 
 	public static string WithLayout(string layout, string data)
 	{
-		return WithLayout(layout, (object)JsonDocument.Parse(data).RootElement).GetRawText();
+		return WithLayout(layout, (object)JsonElement.Parse(data)).GetRawText();
 	}
 
 	public async Task<IUiSession> OpenDialogAsync(string calendarKey, string eventId)

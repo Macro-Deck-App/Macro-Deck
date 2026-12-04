@@ -10,8 +10,8 @@ namespace MacroDeckHost.Widgets.Configuration;
 /// </summary>
 internal static class WidgetConfigJson
 {
-	private static readonly JsonElement _emptyObject = JsonDocument.Parse("{}").RootElement;
-	private static readonly JsonElement _emptyArray = JsonDocument.Parse("[]").RootElement;
+	private static readonly JsonElement _emptyObject = JsonElement.Parse("{}");
+	private static readonly JsonElement _emptyArray = JsonElement.Parse("[]");
 
 	public static string? ReadString(JsonElement data, string name)
 	{

@@ -118,20 +118,19 @@ public class McpVariableGuardTests
 	[Test]
 	public void Template_references_cover_every_form_a_block_parameter_reads_a_value_in()
 	{
-		var block = FlowBlockContent.FromJson(JsonDocument.Parse("""
-																 {
-																 	"type": "action",
-																 	"integrationId": "app.macro-deck.http",
-																 	"actionId": "request",
-																 	"parameters": [
-																 		{ "name": "url", "type": "string", "value": "https://{{ vars.host }}/{{ vars[\"path\"] }}" },
-																 		{ "name": "body", "type": "json", "value": { "a": { "$var": "payload" }, "b": { "$event": "user" } } },
-																 		{ "name": "note", "type": "string", "value": "{{ event.title }}" },
-																 		{ "name": "token", "type": "secret", "value": { "$secret": "6f9619ff-8b86-d011-b42d-00c04fc964ff" } }
-																 	]
-																 }
-																 """)
-			.RootElement);
+		var block = FlowBlockContent.FromJson(JsonElement.Parse("""
+																{
+																	"type": "action",
+																	"integrationId": "app.macro-deck.http",
+																	"actionId": "request",
+																	"parameters": [
+																		{ "name": "url", "type": "string", "value": "https://{{ vars.host }}/{{ vars[\"path\"] }}" },
+																		{ "name": "body", "type": "json", "value": { "a": { "$var": "payload" }, "b": { "$event": "user" } } },
+																		{ "name": "note", "type": "string", "value": "{{ event.title }}" },
+																		{ "name": "token", "type": "secret", "value": { "$secret": "6f9619ff-8b86-d011-b42d-00c04fc964ff" } }
+																	]
+																}
+																"""));
 
 		var references = McpTemplateReferences.OfNonSecretParameters(block);
 

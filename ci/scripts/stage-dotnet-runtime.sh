@@ -31,6 +31,7 @@ archives=$(node "$root/ci/scripts/resolve-dotnet-runtime.mjs" \
 	"$root/ci/dotnet-runtime/bundled-runtimes.json" "$sdk_runtime_version" "$rid")
 
 mkdir -p "$cache" "$dest"
+staged_versions=()
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 
@@ -68,6 +69,9 @@ while IFS=$'\t' read -r version url sha512; do
 		tar -xzf "$archive" -C "$extracted"
 	fi
 	cp -R "$extracted/." "$dest/"
+	mkdir -p "$dest/notices/$version"
+	cp "$extracted/LICENSE.txt" "$extracted/ThirdPartyNotices.txt" "$dest/notices/$version/"
+	staged_versions+=("$version")
 	echo "Staged .NET runtime $version"
 done <<<"$archives"
 
@@ -78,10 +82,16 @@ if [[ ! -f "$dest/dotnet" && ! -f "$dest/dotnet.exe" ]]; then
 	echo "error: no dotnet muxer in $dest" >&2
 	exit 1
 fi
-for framework in Microsoft.NETCore.App Microsoft.AspNetCore.App; do
-	if [[ ! -d "$dest/shared/$framework/$sdk_runtime_version" ]]; then
-		echo "error: $dest is missing $framework $sdk_runtime_version" >&2
-		exit 1
-	fi
+for version in "${staged_versions[@]}"; do
+	for framework in Microsoft.NETCore.App Microsoft.AspNetCore.App; do
+		if [[ ! -d "$dest/shared/$framework/$version" ]]; then
+			echo "error: $dest is missing $framework $version" >&2
+			exit 1
+		fi
+	done
 done
+if [[ ! " ${staged_versions[*]} " == *" $sdk_runtime_version "* ]]; then
+	echo "error: the SDK runtime $sdk_runtime_version was not staged" >&2
+	exit 1
+fi
 echo "Runtime staged in $dest"

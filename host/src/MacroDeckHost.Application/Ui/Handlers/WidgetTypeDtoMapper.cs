@@ -11,7 +11,7 @@ namespace MacroDeckHost.Application.Ui.Handlers;
 /// <summary>Projects the widget type catalog onto the wire.</summary>
 public static class WidgetTypeDtoMapper
 {
-	private static readonly JsonElement _emptyObject = JsonDocument.Parse("{}").RootElement;
+	private static readonly JsonElement _emptyObject = JsonElement.Parse("{}");
 
 	public static List<WidgetTypeDto> MapToDto(
 		IEnumerable<WidgetTypeCatalogEntry> entries,

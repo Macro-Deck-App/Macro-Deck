@@ -16290,6 +16290,9 @@ Esta copia portátil no se actualiza sola. Descarga el ZIP portátil desde el si
   <data name="Settings.About.DotNetRuntime" xml:space="preserve">
     <value>Runtime de .NET</value>
   </data>
+  <data name="Settings.About.BundledDotNetRuntimes" xml:space="preserve">
+    <value>Runtimes de .NET incluidos</value>
+  </data>
   <data name="Settings.About.Environment" xml:space="preserve">
     <value>Entorno</value>
   </data>

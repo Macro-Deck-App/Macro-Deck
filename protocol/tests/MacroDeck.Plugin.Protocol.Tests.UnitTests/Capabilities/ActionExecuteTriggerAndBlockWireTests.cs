@@ -17,7 +17,7 @@ public class ActionExecuteTriggerAndBlockWireTests
 				BlockId = "block-1"
 			},
 			PluginProtocolJson.Options);
-		var node = JsonDocument.Parse(json).RootElement;
+		var node = JsonElement.Parse(json);
 		var back = JsonSerializer.Deserialize<ActionExecuteArguments>(json, PluginProtocolJson.Options)!;
 
 		Assert.Multiple(() =>
@@ -32,9 +32,8 @@ public class ActionExecuteTriggerAndBlockWireTests
 	[Test]
 	public void An_execute_outside_a_flow_leaves_both_fields_off_the_wire()
 	{
-		var node = JsonDocument
-			.Parse(JsonSerializer.Serialize(new ActionExecuteArguments(), PluginProtocolJson.Options))
-			.RootElement;
+		var node = JsonElement.Parse(JsonSerializer.Serialize(new ActionExecuteArguments(),
+			PluginProtocolJson.Options));
 
 		Assert.Multiple(() =>
 		{

@@ -80,7 +80,7 @@ internal sealed class DeviceAnalogSliderTests
 	private (string Name, double Level)[] Sent =>
 	[
 		.. _fixture.UiBroker.HostEvents.Select(sent
-			=> (sent.Command.Name, JsonDocument.Parse(sent.Command.Data.Utf8).RootElement.GetDouble()))
+			=> (sent.Command.Name, JsonElement.Parse(sent.Command.Data.Utf8.Span).GetDouble()))
 	];
 
 	private double[] Levels(string name)

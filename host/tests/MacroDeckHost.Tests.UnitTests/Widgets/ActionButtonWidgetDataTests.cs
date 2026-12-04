@@ -31,7 +31,7 @@ public class ActionButtonWidgetDataTests
 		// left exactly as it was saved.
 		var changed = WidgetIconReferenceMigration.Normalize(widget);
 
-		var config = ActionButtonWidgetData.Parse(JsonDocument.Parse(widget.Data!).RootElement);
+		var config = ActionButtonWidgetData.Parse(JsonElement.Parse(widget.Data!));
 		var icon = config.ResolveIcon(null);
 		var appearance = config.Resolve(null);
 
@@ -60,11 +60,10 @@ public class ActionButtonWidgetDataTests
 		// "no image" consequence once a real IIconService is asked for it; this covers that the reference
 		// itself keeps parsing to a normal, opaque WidgetIconReference and never trips a GUID-format error.
 		const string danglingReference = "0198dddd-0000-0000-0000-000000000000";
-		var config = ActionButtonWidgetData.Parse(JsonDocument.Parse($$"""
-																	   {"stateMode":false,"icon":{"type":"icon-pack","reference":"{{danglingReference}}"},
-																	    "label":"Old","backgroundColor":"#333333","labelColor":"#eeeeee"}
-																	   """)
-			.RootElement);
+		var config = ActionButtonWidgetData.Parse(JsonElement.Parse($$"""
+																	  {"stateMode":false,"icon":{"type":"icon-pack","reference":"{{danglingReference}}"},
+																	   "label":"Old","backgroundColor":"#333333","labelColor":"#eeeeee"}
+																	  """));
 
 		var icon = config.ResolveIcon(null);
 		var appearance = config.Resolve(null);
@@ -81,13 +80,11 @@ public class ActionButtonWidgetDataTests
 	[Test]
 	public void LabelBoxColor_IsAbsentForStoredDataWithoutTheKey_AndCascadesStateThenRoot()
 	{
-		var legacy = ActionButtonWidgetData.Parse(JsonDocument.Parse("""{"label":"Old","labelColor":"#eeeeee"}""")
-			.RootElement);
-		var staged = ActionButtonWidgetData.Parse(JsonDocument.Parse("""
-																	 {"stateMode":true,"labelBoxColor":"#111111",
-																	  "states":[{"id":"a","appearance":{"labelBoxColor":"#222222"}},{"id":"b","appearance":{"label":"B"}}]}
-																	 """)
-			.RootElement);
+		var legacy = ActionButtonWidgetData.Parse(JsonElement.Parse("""{"label":"Old","labelColor":"#eeeeee"}"""));
+		var staged = ActionButtonWidgetData.Parse(JsonElement.Parse("""
+																	{"stateMode":true,"labelBoxColor":"#111111",
+																	 "states":[{"id":"a","appearance":{"labelBoxColor":"#222222"}},{"id":"b","appearance":{"label":"B"}}]}
+																	"""));
 
 		Assert.Multiple(() =>
 		{
@@ -101,7 +98,7 @@ public class ActionButtonWidgetDataTests
 	public void Label_styling_keeps_the_shadow_and_draws_no_outline_or_box_border_for_stored_data_without_the_keys()
 	{
 		var legacy = ActionButtonWidgetData
-			.Parse(JsonDocument.Parse("""{"label":"Old","labelColor":"#eeeeee"}""").RootElement)
+			.Parse(JsonElement.Parse("""{"label":"Old","labelColor":"#eeeeee"}"""))
 			.Resolve(null);
 
 		Assert.Multiple(() =>
@@ -115,15 +112,14 @@ public class ActionButtonWidgetDataTests
 	[Test]
 	public void Label_styling_cascades_state_then_root()
 	{
-		var staged = ActionButtonWidgetData.Parse(JsonDocument.Parse("""
-																	 {"stateMode":true,"labelShadow":false,"labelOutlineColor":"#111111","labelOutlineWidth":2,
-																	  "labelBoxBorderColor":"#333333","labelBoxBorderWidth":3,
-																	  "states":[
-																	    {"id":"a","appearance":{"labelShadow":true,"labelOutlineColor":"#222222","labelOutlineWidth":2.5,
-																	      "labelBoxBorderColor":"#444444","labelBoxBorderWidth":1}},
-																	    {"id":"b","appearance":{"label":"B"}}]}
-																	 """)
-			.RootElement);
+		var staged = ActionButtonWidgetData.Parse(JsonElement.Parse("""
+																	{"stateMode":true,"labelShadow":false,"labelOutlineColor":"#111111","labelOutlineWidth":2,
+																	 "labelBoxBorderColor":"#333333","labelBoxBorderWidth":3,
+																	 "states":[
+																	   {"id":"a","appearance":{"labelShadow":true,"labelOutlineColor":"#222222","labelOutlineWidth":2.5,
+																	     "labelBoxBorderColor":"#444444","labelBoxBorderWidth":1}},
+																	   {"id":"b","appearance":{"label":"B"}}]}
+																	"""));
 
 		var a = staged.Resolve("a");
 		var b = staged.Resolve("b");
@@ -150,7 +146,7 @@ public class ActionButtonWidgetDataTests
 	[TestCase("""{"labelOutlineColor":"#111111","labelOutlineWidth":-2}""", false, 0d)]
 	public void A_label_outline_needs_a_colour_and_a_width_within_range(string data, bool outlined, double width)
 	{
-		var appearance = ActionButtonWidgetData.Parse(JsonDocument.Parse(data).RootElement).Resolve(null);
+		var appearance = ActionButtonWidgetData.Parse(JsonElement.Parse(data)).Resolve(null);
 
 		Assert.Multiple(() =>
 		{
@@ -167,7 +163,7 @@ public class ActionButtonWidgetDataTests
 	[TestCase("""{"stateMode":false,"states":[{"id":"a"},{"id":"b"}]}""", false)]
 	public void A_press_advances_the_state_unless_the_button_turned_cycling_off(string data, bool advances)
 	{
-		var config = ActionButtonWidgetData.Parse(JsonDocument.Parse(data).RootElement);
+		var config = ActionButtonWidgetData.Parse(JsonElement.Parse(data));
 
 		Assert.Multiple(() =>
 		{
@@ -187,7 +183,7 @@ public class ActionButtonWidgetDataTests
 							 "stateMapping":{"rules":[{"id":"r1","stateId":"b","when":{}}],"fallbackStateId":"a"}}
 							""";
 
-		var config = ActionButtonWidgetData.Parse(JsonDocument.Parse(data).RootElement);
+		var config = ActionButtonWidgetData.Parse(JsonElement.Parse(data));
 
 		Assert.That(config.CanAdvanceState, Is.False);
 	}
@@ -318,6 +314,6 @@ public class ActionButtonWidgetDataTests
 
 	private static ActionButtonWidgetData Parse(string json)
 	{
-		return ActionButtonWidgetData.Parse(JsonDocument.Parse(json).RootElement);
+		return ActionButtonWidgetData.Parse(JsonElement.Parse(json));
 	}
 }

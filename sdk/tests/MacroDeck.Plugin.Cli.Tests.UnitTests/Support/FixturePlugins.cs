@@ -29,7 +29,7 @@ internal static class FixturePlugins
 			name,
 			"bin",
 			configuration,
-			"net10.0",
+			"net11.0",
 			OperatingSystem.IsWindows() ? $"{name}.exe" : name);
 
 		return File.Exists(executable)

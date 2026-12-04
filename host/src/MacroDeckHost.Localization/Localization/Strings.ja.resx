@@ -16291,6 +16291,9 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
   <data name="Settings.About.DotNetRuntime" xml:space="preserve">
     <value>.NET ランタイム</value>
   </data>
+  <data name="Settings.About.BundledDotNetRuntimes" xml:space="preserve">
+    <value>同梱の .NET ランタイム</value>
+  </data>
   <data name="Settings.About.Environment" xml:space="preserve">
     <value>実行環境</value>
   </data>

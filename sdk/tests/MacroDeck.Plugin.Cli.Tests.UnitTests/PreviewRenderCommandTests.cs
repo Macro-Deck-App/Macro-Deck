@@ -108,7 +108,7 @@ public class PreviewRenderCommandTests
 		var tile = screenshotter.Shots.Where(shot
 				=> Path.GetFileName(shot.OutputPath).StartsWith("station-tile-", StringComparison.Ordinal))
 			.ToList();
-		var scene = JsonDocument.Parse(tile[0].SceneJson).RootElement;
+		var scene = JsonElement.Parse(tile[0].SceneJson);
 
 		Assert.Multiple(() =>
 		{
@@ -142,8 +142,8 @@ public class PreviewRenderCommandTests
 			"--size",
 			"200x200");
 
-		Assert.That(screenshotter.Shots.Select(shot => JsonDocument.Parse(shot.SceneJson)
-				.RootElement.GetProperty("cell")
+		Assert.That(screenshotter.Shots.Select(shot => JsonElement.Parse(shot.SceneJson)
+				.GetProperty("cell")
 				.GetInt32()),
 			Is.EquivalentTo(_cellOfTwoDeckSizesAndOnePixelSize));
 	}
@@ -195,8 +195,8 @@ public class PreviewRenderCommandTests
 
 		var (_, error, exitCode) = await Render(screenshotter, "--preview", "Localized label", "--locale", locale);
 
-		var translations = JsonDocument.Parse(screenshotter.Shots.Single().SceneJson)
-			.RootElement.GetProperty("translations")
+		var translations = JsonElement.Parse(screenshotter.Shots.Single().SceneJson)
+			.GetProperty("translations")
 			.EnumerateObject()
 			.ToDictionary(property => property.Name, property => property.Value.GetString());
 
@@ -464,7 +464,7 @@ public class PreviewRenderCommandTests
 			image);
 		await Render(without, "--preview", "Station tile");
 
-		var scenes = with.Shots.Select(shot => JsonDocument.Parse(shot.SceneJson).RootElement).ToList();
+		var scenes = with.Shots.Select(shot => JsonElement.Parse(shot.SceneJson)).ToList();
 
 		Assert.Multiple(() =>
 		{
@@ -472,8 +472,7 @@ public class PreviewRenderCommandTests
 			Assert.That(scenes, Has.Count.EqualTo(2));
 			Assert.That(scenes.Select(scene => scene.GetProperty("videoStreamImage").GetString()),
 				Is.All.EqualTo("data:image/png;base64,iVBORw0KGgoBAgM="));
-			Assert.That(JsonDocument.Parse(without.Shots.Single().SceneJson)
-					.RootElement.TryGetProperty("videoStreamImage", out _),
+			Assert.That(JsonElement.Parse(without.Shots.Single().SceneJson).TryGetProperty("videoStreamImage", out _),
 				Is.False);
 		});
 	}
@@ -528,8 +527,8 @@ public class PreviewRenderCommandTests
 		Assert.Multiple(() =>
 		{
 			Assert.That(exitCode, Is.EqualTo(ExitCode.Success));
-			Assert.That(JsonDocument.Parse(screenshotter.Shots.Single().SceneJson)
-					.RootElement.GetProperty("videoStreamImage")
+			Assert.That(JsonElement.Parse(screenshotter.Shots.Single().SceneJson)
+					.GetProperty("videoStreamImage")
 					.GetString(),
 				Is.EqualTo(dataUrl));
 		});
@@ -558,12 +557,11 @@ public class PreviewRenderCommandTests
 	{
 		var browser = RealBrowser();
 		Directory.CreateDirectory(_output);
-		var root = JsonDocument.Parse("""
-									  {"id":"r","type":"ui.responsive","properties":{"variants":[{"minWidth":1.5,"minHeight":1.5}]},"children":[
-									  {"id":"r.d","type":"ui.shape","properties":{"color":"#000000","shape":"rectangle"},"children":[]},
-									  {"id":"r.l","type":"ui.shape","properties":{"color":"#FF0000","shape":"rectangle"},"children":[]}]}
-									  """)
-			.RootElement;
+		var root = JsonElement.Parse("""
+									 {"id":"r","type":"ui.responsive","properties":{"variants":[{"minWidth":1.5,"minHeight":1.5}]},"children":[
+									 {"id":"r.d","type":"ui.shape","properties":{"color":"#000000","shape":"rectangle"},"children":[]},
+									 {"id":"r.l","type":"ui.shape","properties":{"color":"#FF0000","shape":"rectangle"},"children":[]}]}
+									 """);
 		var shotter = await ChromeScreenshotter.StartAsync(browser, CancellationToken.None);
 		await using var _ = shotter.ConfigureAwait(false);
 		var centres = new Dictionary<string, byte[]>();
@@ -633,9 +631,8 @@ public class PreviewRenderCommandTests
 	{
 		var browser = RealBrowser();
 		Directory.CreateDirectory(_output);
-		var root = JsonDocument.Parse(
-				"""{"id":"v","type":"macrodeck.video-stream","properties":{"stream":{"provider":"p","id":"s"},"fit":"cover"},"children":[]}""")
-			.RootElement;
+		var root = JsonElement.Parse(
+			"""{"id":"v","type":"macrodeck.video-stream","properties":{"stream":{"provider":"p","id":"s"},"fit":"cover"},"children":[]}""");
 		var size = PreviewSize.OfCells(1, 1);
 		var shotter = await ChromeScreenshotter.StartAsync(browser, CancellationToken.None);
 		await using var _ = shotter.ConfigureAwait(false);

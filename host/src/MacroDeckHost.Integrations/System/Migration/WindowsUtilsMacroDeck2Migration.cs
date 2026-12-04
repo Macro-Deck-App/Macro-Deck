@@ -430,7 +430,7 @@ internal sealed class WindowsUtilsMacroDeck2Migration : IIntegrationMigration
 
 		try
 		{
-			element = JsonDocument.Parse(json).RootElement.Clone();
+			element = JsonElement.Parse(json);
 			return element.ValueKind == JsonValueKind.Object;
 		}
 		catch (JsonException)

@@ -184,7 +184,7 @@ public class VariableEventIssueDtoSerializationTests
 			Filter = "liv",
 			CurrentParameters = new Dictionary<string, JsonElement>(StringComparer.Ordinal)
 			{
-				["other"] = JsonDocument.Parse("\"value\"").RootElement
+				["other"] = JsonElement.Parse("\"value\"")
 			}
 		};
 

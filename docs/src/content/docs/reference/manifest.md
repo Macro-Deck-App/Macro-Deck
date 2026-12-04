@@ -134,10 +134,14 @@ build (or one with `--rid`) and fails when a declared entrypoint is missing from
 ### Runtime
 
 **Prefer `FrameworkDependent` with `dotnetVersion` `"10.0"`** for a .NET plugin; it is what
-[`new`](/cli/new/#macrodeck-buildjson) generates. Packaged Macro Deck ships a .NET runtime
-(`Microsoft.NETCore.App` and `Microsoft.AspNetCore.App` 10.0, the patch its own release was built and
-tested on) and runs the host itself on it, so a framework-dependent plugin carries no runtime: about
-0.7 MB compressed per platform for the template plugin, against about 43 MB self-contained.
+[`new`](/cli/new/#macrodeck-buildjson) generates. Packaged Macro Deck ships the .NET 10 and .NET 11
+runtimes side by side (`Microsoft.NETCore.App` and `Microsoft.AspNetCore.App` of each) and runs the host
+itself on .NET 11, so a framework-dependent plugin carries no runtime: about 0.7 MB compressed per platform
+for the template plugin, against about 43 MB self-contained.
+
+A plugin built for .NET 11 declares `dotnetVersion` `"11.0"` and runs on the bundled .NET 11 runtime. It
+then needs a Macro Deck release that ships .NET 11; one that ships only .NET 10 looks for a system install
+instead. A .NET 10 plugin runs on every release, which is why `new` keeps generating .NET 10 plugins.
 
 The host launches a framework-dependent entrypoint with `dotnet <executable>` and picks the runtime as
 follows:

@@ -182,7 +182,7 @@ public sealed class StoreRegistryReader
 				return false;
 			}
 
-			var packageDirectory = Path.Combine(registryRoot, Path.Combine(segment.Split('/')), id);
+			var packageDirectory = Path.Combine([registryRoot, .. segment.Split('/'), id]);
 			var package = ReadDocument<RegistryPackageDocument>(Path.Combine(packageDirectory,
 				PackageManifestFileName));
 			if (package is null || string.IsNullOrWhiteSpace(package.LatestVersion))

@@ -147,7 +147,7 @@ public class AuthPolicyMatrixTests
 		var anonymousText = await Send(HttpMethod.Get, "/api/system/third-party-notices.txt");
 		var clientDocument = await Send(HttpMethod.Get, "/api/system/third-party-notices", _clientToken);
 		var adminDocument = await Send(HttpMethod.Get, "/api/system/third-party-notices", _adminToken);
-		var body = JsonDocument.Parse(await adminDocument.Content.ReadAsStringAsync()).RootElement;
+		var body = JsonElement.Parse(await adminDocument.Content.ReadAsStringAsync());
 		var text = await anonymousText.Content.ReadAsStringAsync();
 
 		Assert.Multiple(() =>
@@ -1360,7 +1360,7 @@ public class AuthPolicyMatrixTests
 
 	private static async Task<JsonElement> ReadJson(HttpResponseMessage response)
 	{
-		return JsonDocument.Parse(await response.Content.ReadAsStringAsync()).RootElement;
+		return JsonElement.Parse(await response.Content.ReadAsStringAsync());
 	}
 
 	/// <summary>The refresh cookie's absolute expiry, or null when it is a session cookie.</summary>

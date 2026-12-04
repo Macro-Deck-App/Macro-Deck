@@ -49,6 +49,23 @@ public class A12VariableFakeTests
 	}
 
 	[Test]
+	public async Task FakeUserVariableApi_keeps_the_significant_digits_the_host_keeps_for_binary_numbers()
+	{
+		var api = new FakeUserVariableApi();
+		api.SeedGlobal("sum", VariableType.Numeric, 0.1 + 0.2);
+		api.SeedGlobal("ratio", VariableType.Numeric, 0.1f);
+
+		await api.ApplyAsync("sum", null, UserVariableOperation.Add, "0");
+		await api.ApplyAsync("ratio", null, UserVariableOperation.Add, "0");
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(api.GetCurrentValue("sum"), Is.EqualTo(0.3m));
+			Assert.That(api.GetCurrentValue("ratio"), Is.EqualTo(0.1m));
+		});
+	}
+
+	[Test]
 	public async Task FakeUserVariableApi_resolves_and_creates_in_a_script_or_automation_context()
 	{
 		var api = new FakeUserVariableApi();

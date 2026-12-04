@@ -12,7 +12,7 @@ public class TriggerScheduleTests
 	private static EventSubscription Subscription(string eventId, params (string Name, string Json)[] configuration)
 	{
 		var values = configuration.ToDictionary(c => c.Name,
-			c => new EventConfigurationValue(JsonDocument.Parse(c.Json).RootElement.Clone()),
+			c => new EventConfigurationValue(JsonElement.Parse(c.Json)),
 			StringComparer.Ordinal);
 
 		return new EventSubscription(EventTriggerOwner.ForWidget(Guid.NewGuid()),

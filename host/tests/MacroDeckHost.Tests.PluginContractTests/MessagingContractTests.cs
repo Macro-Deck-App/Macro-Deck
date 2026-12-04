@@ -235,7 +235,7 @@ internal sealed class MessagingContractTests
 			Type = MessageTypes.HostInvoke,
 			Id = Guid.CreateVersion7().ToString(),
 			DeadlineMs = 5000,
-			Payload = JsonDocument.Parse(payloadJson).RootElement.Clone()
+			Payload = JsonElement.Parse(payloadJson)
 		};
 
 		await _runner.StartAsync(connection,
@@ -284,7 +284,7 @@ internal sealed class MessagingContractTests
 
 		public void Answer(string pluginId, string resultJson)
 		{
-			_answers[pluginId] = JsonDocument.Parse(resultJson).RootElement.Clone();
+			_answers[pluginId] = JsonElement.Parse(resultJson);
 		}
 
 		public IReadOnlyList<Delivery> Received(string pluginId)

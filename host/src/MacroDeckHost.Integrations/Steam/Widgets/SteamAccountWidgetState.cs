@@ -206,7 +206,8 @@ internal static class SteamAccountWidgetStates
 		var hours = minutes / 60d;
 		return hours >= 100
 			? Math.Round(hours, MidpointRounding.AwayFromZero).ToString("0", CultureInfo.InvariantCulture)
-			: Math.Round(hours, 1, MidpointRounding.AwayFromZero).ToString("0.#", CultureInfo.InvariantCulture);
+			: (Math.Round(minutes / 6d, MidpointRounding.AwayFromZero) / 10).ToString("0.#",
+				CultureInfo.InvariantCulture);
 	}
 
 	private static (SteamWidgetStatus? Status, SteamAccountSnapshot? Account) Resolve(

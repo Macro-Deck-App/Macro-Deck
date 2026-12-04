@@ -23,8 +23,8 @@ public static class VariableValueSerializer
 				var dec = raw switch
 				{
 					decimal d => d,
-					double db => (decimal)db,
-					float f => (decimal)f,
+					double db => FloatingPointDecimal.FromDouble(db),
+					float f => FloatingPointDecimal.FromSingle(f),
 					long l => l,
 					int i => i,
 					string s => decimal.TryParse(s, NumberStyles.Number, CultureInfo.InvariantCulture, out var parsed)

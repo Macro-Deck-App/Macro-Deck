@@ -59,9 +59,8 @@ internal sealed class BuiltInScreenSaverProviderTests
 		var session = await _provider.CreateSessionAsync(ScreenSaverRequest(BuiltInScreenSavers.Clock,
 				"""{"showSeconds":true,"showDate":false,"hourCycle":"24h"}"""),
 			CancellationToken.None);
-		var options = ClockScreenSaverData.Parse(JsonDocument
-			.Parse("""{"showSeconds":true,"showDate":false,"hourCycle":"24h"}""")
-			.RootElement);
+		var options = ClockScreenSaverData.Parse(
+			JsonElement.Parse("""{"showSeconds":true,"showDate":false,"hourCycle":"24h"}"""));
 		var runs = UiTestHost.Render(ClockScreenSaverView.Build(options, new UiState<int>(0)))
 			.ByType(UiMacroDeckComponents.DynamicText);
 		var withDate = UiTestHost.Render(ClockScreenSaverView.Build(new ClockScreenSaverData(), new UiState<int>(0)))
@@ -165,7 +164,7 @@ internal sealed class BuiltInScreenSaverProviderTests
 				[UiConfigSurfaceAttributes.ScreenSaverId]
 					= JsonSerializer.SerializeToElement(BuiltInScreenSavers.Clock),
 				[UiConfigSurfaceAttributes.ScreenSaverConfiguration]
-					= JsonDocument.Parse("""{"showDate":false}""").RootElement
+					= JsonElement.Parse("""{"showDate":false}""")
 			}
 		};
 
@@ -217,7 +216,7 @@ internal sealed class BuiltInScreenSaverProviderTests
 				[UiScreenSaverSurfaceAttributes.DeviceId]
 					= JsonSerializer.SerializeToElement(Guid.NewGuid().ToString()),
 				[UiScreenSaverSurfaceAttributes.ScreenSaverId] = JsonSerializer.SerializeToElement(screenSaverId),
-				[UiScreenSaverSurfaceAttributes.Configuration] = JsonDocument.Parse(configuration).RootElement
+				[UiScreenSaverSurfaceAttributes.Configuration] = JsonElement.Parse(configuration)
 			}
 		};
 	}

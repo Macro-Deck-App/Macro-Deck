@@ -206,7 +206,7 @@ public static class NotificationContent
 			return value.Clone();
 		}
 
-		return JsonDocument.Parse(fallbackJson).RootElement.Clone();
+		return JsonElement.Parse(fallbackJson);
 	}
 
 	private static NotificationException Invalid(string message)

@@ -83,7 +83,7 @@ public sealed class DeviceSurfaceBuilder
 {
 	private const string TransparentEmptyCellStyle = "transparent";
 
-	private static readonly JsonElement _emptyData = JsonDocument.Parse("{}").RootElement;
+	private static readonly JsonElement _emptyData = JsonElement.Parse("{}");
 
 	private readonly IProfileRegistry _profiles;
 	private readonly IWidgetStateService _widgetStates;

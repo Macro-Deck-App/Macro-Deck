@@ -34,7 +34,7 @@ public class WidgetIconReferenceMigrationTests
 		var changed = WidgetIconReferenceMigration.Normalize(widget);
 
 		var data = JsonNode.Parse(widget.Data!)!.AsObject();
-		var resolved = ActionButtonWidgetData.Parse(JsonDocument.Parse(widget.Data!).RootElement).ResolveIcon(null);
+		var resolved = ActionButtonWidgetData.Parse(JsonElement.Parse(widget.Data!)).ResolveIcon(null);
 
 		Assert.Multiple(() =>
 		{
@@ -80,7 +80,7 @@ public class WidgetIconReferenceMigrationTests
 		var onAppearance = states.Single(s => s["id"]!.GetValue<string>() == "on")["appearance"]!.AsObject();
 		var offAppearance = states.Single(s => s["id"]!.GetValue<string>() == "off")["appearance"]!.AsObject();
 
-		var config = ActionButtonWidgetData.Parse(JsonDocument.Parse(widget.Data!).RootElement);
+		var config = ActionButtonWidgetData.Parse(JsonElement.Parse(widget.Data!));
 		var onIcon = config.ResolveIcon("on");
 		var offIcon = config.ResolveIcon("off");
 
@@ -114,7 +114,7 @@ public class WidgetIconReferenceMigrationTests
 		var changed = WidgetIconReferenceMigration.Normalize(widget);
 
 		var data = JsonNode.Parse(widget.Data!)!.AsObject();
-		var config = SliderWidgetData.Parse(JsonDocument.Parse(widget.Data!).RootElement);
+		var config = SliderWidgetData.Parse(JsonElement.Parse(widget.Data!));
 
 		Assert.Multiple(() =>
 		{

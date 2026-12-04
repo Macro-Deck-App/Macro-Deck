@@ -31,7 +31,7 @@ public class UiThresholdsTests
 
 		var path = Path.Combine(directory!.FullName, "ui-model", "fixtures", "thresholds", "threshold-values.json");
 
-		return JsonDocument.Parse(File.ReadAllText(path)).RootElement.Clone();
+		return JsonElement.Parse(File.ReadAllText(path));
 	}
 
 	private static IEnumerable<TestCaseData> Cases(string kind)
@@ -168,7 +168,7 @@ public class UiThresholdsTests
 		{
 			NodeId = "thresholds",
 			Name = UiConfigEvents.Change,
-			Data = value is null ? JsonDocument.Parse("null").RootElement : UiCanonicalJson.ToElement(value)
+			Data = value is null ? JsonElement.Parse("null") : UiCanonicalJson.ToElement(value)
 		});
 	}
 
@@ -214,9 +214,8 @@ public class UiThresholdsTests
 		{
 			NodeId = "thresholds",
 			Name = UiConfigEvents.Change,
-			Data = JsonDocument.Parse(
-					"""{"bands":[{"id":"a","color":"#000000"},{"id":"b","color":"#ffffff","from":50},{"id":"c","color":"#ff0000","from":20}]}""")
-				.RootElement
+			Data = JsonElement.Parse(
+				"""{"bands":[{"id":"a","color":"#000000"},{"id":"b","color":"#ffffff","from":50},{"id":"c","color":"#ff0000","from":20}]}""")
 		});
 
 		Assert.Multiple(() =>

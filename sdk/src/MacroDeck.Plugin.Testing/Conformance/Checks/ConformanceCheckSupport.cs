@@ -198,7 +198,8 @@ internal static class ConformanceCheckSupport
 		while (!task.IsCompleted)
 		{
 			clock.Advance(step);
-			await Task.WhenAny(task, Task.Delay(TimeSpan.FromMilliseconds(25))).ConfigureAwait(false);
+			await ((Task)task).WaitAsync(TimeSpan.FromMilliseconds(25))
+				.ConfigureAwait(ConfigureAwaitOptions.SuppressThrowing);
 		}
 
 		return await task.ConfigureAwait(false);

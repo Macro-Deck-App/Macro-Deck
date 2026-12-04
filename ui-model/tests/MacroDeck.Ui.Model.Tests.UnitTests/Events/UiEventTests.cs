@@ -18,7 +18,7 @@ public class UiEventTests
 	[Test]
 	public void Event_data_keeps_the_producers_member_order()
 	{
-		var data = JsonDocument.Parse("""{"b":1,"a":2}""").RootElement.Clone();
+		var data = JsonElement.Parse("""{"b":1,"a":2}""");
 		var uiEvent = new UiEvent { NodeId = "n", Name = "change", Data = data, Revision = 7 };
 
 		Assert.That(UiCanonicalJson.Serialize(uiEvent),

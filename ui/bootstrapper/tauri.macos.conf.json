@@ -26,7 +26,7 @@
       "packaging/macos/zh-Hant.lproj/InfoPlist.strings": "zh-Hant.lproj/InfoPlist.strings"
     },
     "macOS": {
-      "minimumSystemVersion": "11.0",
+      "minimumSystemVersion": "14.0",
       "hardenedRuntime": true,
       "entitlements": "entitlements.plist",
       "infoPlist": "packaging/macos/Info.plist",

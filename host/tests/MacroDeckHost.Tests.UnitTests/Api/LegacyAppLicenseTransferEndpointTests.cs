@@ -108,7 +108,7 @@ public class LegacyAppLicenseTransferEndpointTests
 
 		var response = await Send(Body(AppTransaction("com.suchbyte.macrodeck")));
 
-		var answer = JsonDocument.Parse(await response.Content.ReadAsStringAsync()).RootElement;
+		var answer = JsonElement.Parse(await response.Content.ReadAsStringAsync());
 		Assert.Multiple(() =>
 		{
 			Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.OK));
@@ -131,7 +131,7 @@ public class LegacyAppLicenseTransferEndpointTests
 
 		var response = await Send(Body(AppTransaction("com.suchbyte.macrodeck", "app-transaction-2")));
 
-		var answer = JsonDocument.Parse(await response.Content.ReadAsStringAsync()).RootElement;
+		var answer = JsonElement.Parse(await response.Content.ReadAsStringAsync());
 		Assert.Multiple(() =>
 		{
 			Assert.That(answer.GetProperty("status").GetString(), Is.EqualTo("alreadyTransferred"));
@@ -153,7 +153,7 @@ public class LegacyAppLicenseTransferEndpointTests
 
 		var response = await Send(new { platform, legacyKind, signedPayload });
 
-		var answer = JsonDocument.Parse(await response.Content.ReadAsStringAsync()).RootElement;
+		var answer = JsonElement.Parse(await response.Content.ReadAsStringAsync());
 		Assert.Multiple(() =>
 		{
 			Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.OK));

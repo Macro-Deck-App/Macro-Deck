@@ -68,46 +68,54 @@ public sealed class BackupArchiveReader : IBackupArchiveReader
 			throw new BackupCryptoException(BackupDecryptResult.TooLarge, "The archive payload is too large.");
 		}
 
-		byte[] manifestBytes;
-		await using (var manifestStream = manifestEntry.Open())
+		// .NET 11 checks each entry's CRC while it is read; a damaged entry is a corrupt archive, as before.
+		try
 		{
-			using var buffer = new MemoryStream();
-			await manifestStream.CopyToAsync(buffer, cancellationToken);
-			manifestBytes = buffer.ToArray();
-		}
-
-		await using var payloadStream = payloadEntry.Open();
-		await using var decryptor = BackupPayloadCrypto.CreateDecryptor(payloadStream,
-			recoveryKey.Span,
-			manifestBytes,
-			true);
-		await using var destination = new FileStream(destinationPath,
-			FileMode.Create,
-			FileAccess.Write,
-			FileShare.None);
-
-		var chunk = new byte[81_920];
-		var total = 0L;
-
-		while (true)
-		{
-			var read = await decryptor.ReadAsync(chunk, cancellationToken);
-			if (read == 0)
+			byte[] manifestBytes;
+			await using (var manifestStream = manifestEntry.Open())
 			{
-				break;
+				using var buffer = new MemoryStream();
+				await manifestStream.CopyToAsync(buffer, cancellationToken);
+				manifestBytes = buffer.ToArray();
 			}
 
-			total += read;
-			if (total > BackupArchiveLimits.MaxTotalPlaintextBytes)
+			await using var payloadStream = payloadEntry.Open();
+			await using var decryptor = BackupPayloadCrypto.CreateDecryptor(payloadStream,
+				recoveryKey.Span,
+				manifestBytes,
+				true);
+			await using var destination = new FileStream(destinationPath,
+				FileMode.Create,
+				FileAccess.Write,
+				FileShare.None);
+
+			var chunk = new byte[81_920];
+			var total = 0L;
+
+			while (true)
 			{
-				throw new BackupCryptoException(BackupDecryptResult.TooLarge,
-					"The archive expands beyond the supported size.");
+				var read = await decryptor.ReadAsync(chunk, cancellationToken);
+				if (read == 0)
+				{
+					break;
+				}
+
+				total += read;
+				if (total > BackupArchiveLimits.MaxTotalPlaintextBytes)
+				{
+					throw new BackupCryptoException(BackupDecryptResult.TooLarge,
+						"The archive expands beyond the supported size.");
+				}
+
+				await destination.WriteAsync(chunk.AsMemory(0, read), cancellationToken);
+				bytesProcessed?.Report(read);
 			}
 
-			await destination.WriteAsync(chunk.AsMemory(0, read), cancellationToken);
-			bytesProcessed?.Report(read);
+			await destination.FlushAsync(cancellationToken);
 		}
-
-		await destination.FlushAsync(cancellationToken);
+		catch (InvalidDataException e)
+		{
+			throw new BackupCryptoException(BackupDecryptResult.Corrupt, $"The archive is corrupt: {e.Message}");
+		}
 	}
 }
