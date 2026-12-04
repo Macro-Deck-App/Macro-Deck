@@ -585,6 +585,79 @@ describe('WidgetConfigurationEditorComponent', () => {
     expect(fixture.nativeElement.querySelector('.widget-config-rejected')).toBeTruthy();
   });
 
+  describe('in setup mode', () => {
+    const sliderSetupData = { orientation: 'horizontal', label: '' } as unknown as WidgetData;
+
+    function setupWidget(type: WidgetType = WidgetType.Slider): GridWidget {
+      return { id: '', folderId: '', x: 0, y: 0, w: 1, h: 1, type, data: structuredClone(sliderSetupData) };
+    }
+
+    async function createSetupFixture(
+      info: WidgetTypeInfo | null,
+      type: WidgetType = WidgetType.Slider,
+    ): Promise<ComponentFixture<WidgetConfigurationEditorComponent>> {
+      infoFor.and.resolveTo(info);
+      const fixture = TestBed.createComponent(WidgetConfigurationEditorComponent);
+      fixture.componentRef.setInput('widget', setupWidget(type));
+      fixture.componentRef.setInput('setup', true);
+      await settle(fixture);
+      return fixture;
+    }
+
+    it('opens the setup entry point for the type with its starting data and no widget id', async () => {
+      await createSetupFixture(typeInfo({ id: WidgetType.Slider, supportsSetup: true, configUiModelVersion: 7 }));
+
+      const request = opens.find(r => r.kind === 'config');
+      expect(request).toEqual(jasmine.objectContaining({
+        kind: 'config',
+        entryPoint: UiConfigEntryPoints.WidgetSetup,
+        widgetType: WidgetType.Slider,
+        widgetData: JSON.stringify(sliderSetupData),
+        configUiModelVersion: 7,
+      }));
+      expect(request && 'widgetId' in request).toBeFalse();
+    });
+
+    it('opens the setup for a plugin type that offers a setup but no configuration editor', async () => {
+      const pluginType = 'com.example.gauges::meter' as WidgetType;
+
+      await createSetupFixture(
+        typeInfo({ id: pluginType, isBuiltIn: false, supportsConfigUi: false, supportsSetup: true }), pluginType);
+
+      expect(opens.find(r => r.kind === 'config')).toEqual(jasmine.objectContaining({
+        entryPoint: UiConfigEntryPoints.WidgetSetup,
+        widgetType: pluginType,
+      }));
+    });
+
+    it('scopes the preview to no widget, since none exists yet', async () => {
+      await createSetupFixture(typeInfo({ id: WidgetType.Slider, supportsSetup: true }));
+
+      const preview = opens.find(request => request.kind === 'widget' && request.widgetType !== undefined);
+
+      expect(preview).toBeDefined();
+      expect(preview && 'variableScopeWidgetId' in preview ? preview.variableScopeWidgetId : undefined).toBeFalsy();
+    });
+
+    it('explains that the setup is unavailable when the type offers none', async () => {
+      const fixture = await createSetupFixture(typeInfo({ id: WidgetType.Slider, supportsSetup: false }));
+
+      expect(opens.filter(r => r.kind === 'config').length).toBe(0);
+      expect(fixture.nativeElement.querySelector('.widget-config-rejected')?.textContent)
+        .toContain('not available right now');
+    });
+
+    it('explains that the setup is unavailable when the host declines it', async () => {
+      const fixture = await createSetupFixture(typeInfo({ id: WidgetType.Slider, supportsSetup: true }));
+      configHandle().rejection.set({ code: 'WIDGET_PROVIDER_UNAVAILABLE', message: 'nope' });
+      await settle(fixture);
+
+      const rejected = fixture.nativeElement.querySelector('.widget-config-rejected');
+      expect(rejected?.textContent).toContain('not available right now');
+      expect(rejected?.textContent).not.toContain('JSON');
+    });
+  });
+
   describe('a type that declares no configuration', () => {
     const pluginType = 'com.example.gauges::plain' as WidgetType;
 

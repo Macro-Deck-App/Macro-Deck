@@ -1,0 +1,12 @@
+<shared-modal [heading]="heading()" [showFooter]="true" maxWidth="560px" (close)="onCancel()">
+  <app-widget-configuration-editor class="setup-editor" [widget]="widget" [setup]="true" />
+
+  <div modal-footer>
+    <shared-button variant="secondary" [disabled]="busy()" (click)="onSkip()">
+      {{ 'macrodeck.app:Widgets.Setup.Skip' | translate }}
+    </shared-button>
+    <shared-button variant="primary" [disabled]="busy()" (click)="onAdd()">
+      {{ 'macrodeck:Common.Add' | translate }}
+    </shared-button>
+  </div>
+</shared-modal>

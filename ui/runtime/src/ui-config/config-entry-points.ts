@@ -4,4 +4,5 @@ export const UiConfigEntryPoints = {
   FolderViewConfig: 'folder-view-config',
   WidgetConfig: 'widget-config',
   ScreenSaverConfig: 'screensaver-config',
+  WidgetSetup: 'widget-setup',
 } as const;

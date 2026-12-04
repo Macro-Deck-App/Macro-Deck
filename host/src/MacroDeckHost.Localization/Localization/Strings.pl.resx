@@ -22603,6 +22603,15 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
   <data name="Widgets.SamplePreview.WeatherLocation" xml:space="preserve">
     <value>Przykładowe miasto</value>
   </data>
+  <data name="Widgets.Setup.Title" xml:space="preserve">
+    <value>Konfiguracja: {name}</value>
+  </data>
+  <data name="Widgets.Setup.Skip" xml:space="preserve">
+    <value>Pomiń</value>
+  </data>
+  <data name="Widgets.Setup.Unavailable" xml:space="preserve">
+    <value>Konfiguracja tego widżetu jest teraz niedostępna. Pomiń ją, aby dodać widżet i skonfigurować go w edytorze.</value>
+  </data>
   <data name="Widgets.Slider.ChangeIcon" xml:space="preserve">
     <value>Zmień ikonę</value>
   </data>
@@ -22653,6 +22662,9 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
   </data>
   <data name="Widgets.Slider.SelectedIconAlt" xml:space="preserve">
     <value>Wybrana ikona</value>
+  </data>
+  <data name="Widgets.Slider.SetupIntro" xml:space="preserve">
+    <value>Wybierz zmienną, którą ten suwak wyświetla i zmienia. Przeciągnięcie suwaka ustawia wartość zmiennej.</value>
   </data>
   <data name="Widgets.Slider.ShowLabel" xml:space="preserve">
     <value>Pokaż etykietę</value>

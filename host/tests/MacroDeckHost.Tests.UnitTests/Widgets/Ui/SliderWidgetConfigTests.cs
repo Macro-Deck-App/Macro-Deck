@@ -427,7 +427,7 @@ public class SliderWidgetConfigTests
 		return node.Children.SelectMany(Walk).Prepend(node);
 	}
 
-	private static SliderWidgetUiProvider Provider()
+	internal static SliderWidgetUiProvider Provider()
 	{
 		return new SliderWidgetUiProvider(new FakeWidgetIconResources(),
 			new FakeHostLockState(),

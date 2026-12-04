@@ -22623,6 +22623,15 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
   <data name="Widgets.SamplePreview.WeatherLocation" xml:space="preserve">
     <value>Kota contoh</value>
   </data>
+  <data name="Widgets.Setup.Title" xml:space="preserve">
+    <value>Siapkan {name}</value>
+  </data>
+  <data name="Widgets.Setup.Skip" xml:space="preserve">
+    <value>Lewati</value>
+  </data>
+  <data name="Widgets.Setup.Unavailable" xml:space="preserve">
+    <value>Penyiapan widget ini sedang tidak tersedia. Lewati untuk menambahkan widget dan mengonfigurasinya di editor.</value>
+  </data>
   <data name="Widgets.Slider.ChangeIcon" xml:space="preserve">
     <value>Ganti ikon</value>
   </data>
@@ -22673,6 +22682,9 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
   </data>
   <data name="Widgets.Slider.SelectedIconAlt" xml:space="preserve">
     <value>Ikon terpilih</value>
+  </data>
+  <data name="Widgets.Slider.SetupIntro" xml:space="preserve">
+    <value>Pilih variabel yang ditampilkan dan diubah oleh slider ini. Menyeret slider akan mengatur nilai variabel.</value>
   </data>
   <data name="Widgets.Slider.ShowLabel" xml:space="preserve">
     <value>Tampilkan label</value>

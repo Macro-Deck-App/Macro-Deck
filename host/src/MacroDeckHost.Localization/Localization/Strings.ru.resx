@@ -22623,6 +22623,15 @@ Macro Deck установлен из репозитория APT, поэтому 
   <data name="Widgets.SamplePreview.WeatherLocation" xml:space="preserve">
     <value>Тестовый город</value>
   </data>
+  <data name="Widgets.Setup.Title" xml:space="preserve">
+    <value>Настройка: {name}</value>
+  </data>
+  <data name="Widgets.Setup.Skip" xml:space="preserve">
+    <value>Пропустить</value>
+  </data>
+  <data name="Widgets.Setup.Unavailable" xml:space="preserve">
+    <value>Настройка этого виджета сейчас недоступна. Пропустите её, чтобы добавить виджет и настроить его в редакторе.</value>
+  </data>
   <data name="Widgets.Slider.ChangeIcon" xml:space="preserve">
     <value>Сменить значок</value>
   </data>
@@ -22673,6 +22682,9 @@ Macro Deck установлен из репозитория APT, поэтому 
   </data>
   <data name="Widgets.Slider.SelectedIconAlt" xml:space="preserve">
     <value>Выбранный значок</value>
+  </data>
+  <data name="Widgets.Slider.SetupIntro" xml:space="preserve">
+    <value>Выберите переменную, которую этот ползунок показывает и изменяет. Перетаскивание ползунка задаёт значение переменной.</value>
   </data>
   <data name="Widgets.Slider.ShowLabel" xml:space="preserve">
     <value>Показывать подпись</value>

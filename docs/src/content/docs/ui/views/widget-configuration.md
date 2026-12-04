@@ -142,6 +142,9 @@ tree never mentions survives a save untouched, so a partial configuration drops 
 | `WidgetData` | Its stored configuration. |
 | `WidgetWidth`, `WidgetHeight` | Its size on the deck. That belongs to the deck: never part of `WidgetData`, never written back. |
 
+A widget being added can be set up before it exists, through the `widget-setup` entry point: see
+[Guided setup](/ui/views/widget-types/#guided-setup).
+
 ## Reaching an editor Macro Deck already has
 
 ```csharp

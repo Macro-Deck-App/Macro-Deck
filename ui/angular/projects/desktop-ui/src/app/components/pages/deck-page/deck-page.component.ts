@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 
 import { FileOpenService, FolderService } from '../../../services';
 import { ActionButtonTriggerType, type ApiError, AppStrings, type EmptyCellStyle, GridRect, GridWidget, PinScope, WidgetType, WidgetClipboardEntry, collectIconPrefetchTargets, rectsOverlap, canPlaceGroup, LocalizedText, resolveLocalizedText, WIDGET_GRID_VIEW_ID } from '@macro-deck/runtime';
-import { LocalizationService, ButtonComponent, ModalComponent, ProfileService, WidgetClipboardService, WidgetStyleClipboardService, IconPrefetchService, ErrorBannerComponent, ToastService, TranslatePipe, FolderViewHostComponent, FolderViewService, WidgetTypeFavoritesService, WIDGET_SPAN_LIMITED_CODE } from '@shared';
+import { LocalizationService, ButtonComponent, ModalComponent, ProfileService, WidgetClipboardService, WidgetStyleClipboardService, IconPrefetchService, ErrorBannerComponent, ToastService, TranslatePipe, FolderViewHostComponent, FolderViewService, WidgetTypeCatalogService, WidgetTypeFavoritesService, type WidgetTypeInfo, WIDGET_SPAN_LIMITED_CODE } from '@shared';
 import { DeckEditorGridComponent } from '../../deck-editor/deck-editor-grid.component';
 import { ConfirmationModalComponent } from '../../overlay/confirmation-modal/confirmation-modal.component';
 import { ArchivePreviewModalComponent } from '../../portable/archive-preview-modal/archive-preview-modal.component';
@@ -18,12 +18,13 @@ import { PortabilityService, PortableExportOptions, ArchiveSource } from '../../
 import { WidgetSelectionService } from '../../../services/widget-selection.service';
 import { FolderNavigationComponent, GridSettingsMenuComponent, WidgetTypeSelectorComponent } from '../../widgets';
 import { FolderViewPickerComponent } from '../../widgets/folder-view-picker/folder-view-picker.component';
+import { WidgetSetupDialogComponent } from '../../widgets/widget-setup-dialog/widget-setup-dialog.component';
 import { ActionConfigSessionFlusher } from '../../action-builder/services/action-config-session-flusher.service';
 
 @Component({
   selector: 'app-deck-page',
   standalone: true,
-  imports: [DeckEditorGridComponent, ShellDropTargetDirective, FolderNavigationComponent, GridSettingsMenuComponent, WidgetTypeSelectorComponent, ConfirmationModalComponent, ButtonComponent, ArchivePreviewModalComponent, ExportOptionsModalComponent, ImportPasswordModalComponent, ErrorBannerComponent, TranslatePipe, FolderViewHostComponent, FolderViewPickerComponent, ModalComponent],
+  imports: [DeckEditorGridComponent, ShellDropTargetDirective, FolderNavigationComponent, GridSettingsMenuComponent, WidgetTypeSelectorComponent, ConfirmationModalComponent, ButtonComponent, ArchivePreviewModalComponent, ExportOptionsModalComponent, ImportPasswordModalComponent, ErrorBannerComponent, TranslatePipe, FolderViewHostComponent, FolderViewPickerComponent, ModalComponent, WidgetSetupDialogComponent],
   templateUrl: './deck-page.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./deck-page.component.scss']
@@ -43,6 +44,7 @@ export class DeckPageComponent {
   private readonly router = inject(Router);
   private readonly folderViews = inject(FolderViewService);
   private readonly flusher = inject(ActionConfigSessionFlusher);
+  private readonly widgetTypes = inject(WidgetTypeCatalogService);
 
   @ViewChild('widgetImportInput') private widgetImportInput?: { nativeElement: HTMLInputElement };
   @ViewChild(DeckEditorGridComponent) private widgetGrid?: DeckEditorGridComponent;
@@ -143,6 +145,7 @@ export class DeckPageComponent {
 
   showTypeSelector = signal(false);
   pendingWidgetPosition = signal<{ x: number; y: number } | null>(null);
+  pendingSetup = signal<{ position: { x: number; y: number }; type: WidgetTypeInfo } | null>(null);
 
   showDeleteConfirm = signal(false);
   widgetToDelete = signal<string[] | null>(null);
@@ -240,11 +243,30 @@ export class DeckPageComponent {
   async onWidgetTypeSelected(type: WidgetType): Promise<void> {
     const position = this.pendingWidgetPosition();
     this.closeTypeSelector();
-    if (position) {
-      const newWidget = await this.folderService.addWidgetAt(position.x, position.y, type);
-      if (newWidget) {
-        await this.router.navigate(['/deck/widgets', newWidget.id]);
-      }
+    if (!position) return;
+
+    const info = this.widgetTypes.types().find(entry => entry.id === type);
+    if (info?.supportsSetup) {
+      this.pendingSetup.set({ position, type: info });
+      return;
+    }
+    await this.addWidget(position, type);
+  }
+
+  async onSetupCompleted(data: Record<string, unknown>): Promise<void> {
+    const setup = this.pendingSetup();
+    this.pendingSetup.set(null);
+    if (setup) await this.addWidget(setup.position, setup.type.id, data);
+  }
+
+  onSetupCancelled(): void {
+    this.pendingSetup.set(null);
+  }
+
+  private async addWidget(position: { x: number; y: number }, type: WidgetType, data?: Record<string, unknown>): Promise<void> {
+    const newWidget = await this.folderService.addWidgetAt(position.x, position.y, type, data);
+    if (newWidget) {
+      await this.router.navigate(['/deck/widgets', newWidget.id]);
     }
   }
 
@@ -504,7 +526,7 @@ export class DeckPageComponent {
   @HostListener('document:keydown', ['$event'])
   protected onKeyDown(event: KeyboardEvent): void {
     if (!this.editMode()) return;
-    if (this.showTypeSelector() || this.showDeleteConfirm() || this.exportWidgetId()
+    if (this.showTypeSelector() || this.pendingSetup() || this.showDeleteConfirm() || this.exportWidgetId()
       || this.archiveImport.summary() || this.archiveImport.passwordVisible() || ModalComponent.isAnyOpen()) {
       return;
     }

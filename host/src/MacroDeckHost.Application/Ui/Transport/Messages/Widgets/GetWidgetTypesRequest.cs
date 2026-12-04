@@ -50,6 +50,8 @@ public class WidgetTypeDto
 	/// <summary>The UI model major the tree would be built at, meaningful only when
 	/// <see cref="SupportsConfigUi" /> is set.</summary>
 	public int ConfigUiModelVersion { get; set; }
+
+	public bool SupportsSetup { get; set; }
 }
 
 /// <summary>A provider registered or withdrew widget types. Carries the whole catalog, so a client

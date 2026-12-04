@@ -22623,6 +22623,15 @@ Macro Deck 웹사이트에서 다운로드한 후 설치한 AppImage, DEB 또는
   <data name="Widgets.SamplePreview.WeatherLocation" xml:space="preserve">
     <value>샘플 도시</value>
   </data>
+  <data name="Widgets.Setup.Title" xml:space="preserve">
+    <value>{name} 설정</value>
+  </data>
+  <data name="Widgets.Setup.Skip" xml:space="preserve">
+    <value>건너뛰기</value>
+  </data>
+  <data name="Widgets.Setup.Unavailable" xml:space="preserve">
+    <value>지금은 이 위젯의 설정을 사용할 수 없습니다. 건너뛰면 위젯이 추가되며 편집기에서 구성할 수 있습니다.</value>
+  </data>
   <data name="Widgets.Slider.ChangeIcon" xml:space="preserve">
     <value>아이콘 변경</value>
   </data>
@@ -22673,6 +22682,9 @@ Macro Deck 웹사이트에서 다운로드한 후 설치한 AppImage, DEB 또는
   </data>
   <data name="Widgets.Slider.SelectedIconAlt" xml:space="preserve">
     <value>선택한 아이콘</value>
+  </data>
+  <data name="Widgets.Slider.SetupIntro" xml:space="preserve">
+    <value>이 슬라이더가 표시하고 변경할 변수를 선택하세요. 슬라이더를 끌면 변수 값이 설정됩니다.</value>
   </data>
   <data name="Widgets.Slider.ShowLabel" xml:space="preserve">
     <value>레이블 표시</value>

@@ -22603,6 +22603,15 @@ Questa copia portatile non si aggiorna da sola. Scarica lo ZIP portatile dal sit
   <data name="Widgets.SamplePreview.WeatherLocation" xml:space="preserve">
     <value>Città di esempio</value>
   </data>
+  <data name="Widgets.Setup.Title" xml:space="preserve">
+    <value>Configura {name}</value>
+  </data>
+  <data name="Widgets.Setup.Skip" xml:space="preserve">
+    <value>Salta</value>
+  </data>
+  <data name="Widgets.Setup.Unavailable" xml:space="preserve">
+    <value>La configurazione guidata di questo widget non è disponibile al momento. Saltala per aggiungere il widget e configurarlo nell'editor.</value>
+  </data>
   <data name="Widgets.Slider.ChangeIcon" xml:space="preserve">
     <value>Cambia icona</value>
   </data>
@@ -22653,6 +22662,9 @@ Questa copia portatile non si aggiorna da sola. Scarica lo ZIP portatile dal sit
   </data>
   <data name="Widgets.Slider.SelectedIconAlt" xml:space="preserve">
     <value>Icona selezionata</value>
+  </data>
+  <data name="Widgets.Slider.SetupIntro" xml:space="preserve">
+    <value>Scegli la variabile che questo slider mostra e modifica. Trascinando lo slider imposti il valore della variabile.</value>
   </data>
   <data name="Widgets.Slider.ShowLabel" xml:space="preserve">
     <value>Mostra etichetta</value>

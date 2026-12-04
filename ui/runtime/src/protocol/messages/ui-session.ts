@@ -8,6 +8,7 @@ export interface OpenConfigUiSessionRequest {
   folderViewId?: string;
   folderViewConfiguration?: string;
   widgetId?: string;
+  widgetType?: string;
   deviceId?: string;
   screenSaverId?: string;
   screenSaverConfiguration?: string;

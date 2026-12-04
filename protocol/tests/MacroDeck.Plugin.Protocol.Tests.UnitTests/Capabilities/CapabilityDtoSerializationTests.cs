@@ -64,6 +64,28 @@ public class CapabilityDtoSerializationTests
 	}
 
 	[Test]
+	public void Widget_type_setup_flag_round_trips_and_reads_false_from_an_older_plugin()
+	{
+		var declared = new WidgetTypeDescriptorDto
+		{
+			Id = "meter", Name = LocalizedText.FromLiteral("Meter"), DataSchema = "{}", HasSetup = true
+		};
+
+		var json = JsonSerializer.Serialize(declared, PluginProtocolJson.Options);
+		var roundTripped = JsonSerializer.Deserialize<WidgetTypeDescriptorDto>(json, PluginProtocolJson.Options);
+		var fromOlderPlugin = JsonSerializer.Deserialize<WidgetTypeDescriptorDto>(
+			"""{"id":"meter","name":"Meter","hasConfiguration":true,"dataSchema":"{}"}""",
+			PluginProtocolJson.Options);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(json, Does.Contain("\"hasSetup\":true"));
+			Assert.That(roundTripped!.HasSetup, Is.True);
+			Assert.That(fromOlderPlugin!.HasSetup, Is.False);
+		});
+	}
+
+	[Test]
 	public void Widget_type_default_short_press_action_round_trips_and_is_absent_from_an_older_plugin()
 	{
 		var declared = new WidgetTypeDescriptorDto

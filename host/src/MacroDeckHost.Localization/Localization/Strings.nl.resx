@@ -22623,6 +22623,15 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
   <data name="Widgets.SamplePreview.WeatherLocation" xml:space="preserve">
     <value>Voorbeeldstad</value>
   </data>
+  <data name="Widgets.Setup.Title" xml:space="preserve">
+    <value>{name} instellen</value>
+  </data>
+  <data name="Widgets.Setup.Skip" xml:space="preserve">
+    <value>Overslaan</value>
+  </data>
+  <data name="Widgets.Setup.Unavailable" xml:space="preserve">
+    <value>De installatie van deze widget is nu niet beschikbaar. Sla die over om de widget toe te voegen en in de editor in te stellen.</value>
+  </data>
   <data name="Widgets.Slider.ChangeIcon" xml:space="preserve">
     <value>Pictogram wijzigen</value>
   </data>
@@ -22673,6 +22682,9 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
   </data>
   <data name="Widgets.Slider.SelectedIconAlt" xml:space="preserve">
     <value>Geselecteerd pictogram</value>
+  </data>
+  <data name="Widgets.Slider.SetupIntro" xml:space="preserve">
+    <value>Kies de variabele die deze schuifregelaar toont en wijzigt. Door de schuifregelaar te slepen stel je de waarde van de variabele in.</value>
   </data>
   <data name="Widgets.Slider.ShowLabel" xml:space="preserve">
     <value>Label tonen</value>

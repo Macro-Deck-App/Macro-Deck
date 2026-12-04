@@ -39,9 +39,11 @@
   }
 </ng-template>
 
-@if (sessionEnd()) {
+@if (sessionEnd() || setupUnavailable()) {
   <div class="widget-config-rejected" role="alert">
-    @if (!tooLarge()) {
+    @if (setup && !tooLarge()) {
+      <p>{{ 'macrodeck.app:Widgets.Setup.Unavailable' | translate }}</p>
+    } @else if (!tooLarge()) {
       <p>{{ 'macrodeck.app:Widgets.Editor.ConfigUnavailableMessage' | translate }}</p>
     } @else if (canRestore()) {
       <p>{{ 'macrodeck.app:Widgets.Editor.ConfigTooLargeMessage' | translate }}</p>

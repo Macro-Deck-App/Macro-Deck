@@ -106,6 +106,28 @@ public class WidgetTypesEndpointTests
 	}
 
 	[Test]
+	public async Task GetTypes_reports_supportsSetup_only_for_a_type_that_declares_a_setup()
+	{
+		var registry = new FakeWidgetTypeRegistry(new WidgetTypeCatalogEntry(WidgetTypeIds.Slider,
+				string.Empty,
+				new WidgetTypeDescriptor(WidgetTypeIds.Slider, LocalizedText.FromLiteral("Slider"))
+					{ HasSetup = true }),
+			new WidgetTypeCatalogEntry(WidgetTypeIds.Clock,
+				string.Empty,
+				new WidgetTypeDescriptor(WidgetTypeIds.Clock, LocalizedText.FromLiteral("Clock"))));
+		var controller
+			= CreateController(new GetWidgetTypesRequestMessageHandler(registry, new FakeIntegrationRegistry()));
+
+		var response = await controller.GetTypes(CancellationToken.None);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(response.Types.Single(type => type.Id == WidgetTypeIds.Slider).SupportsSetup, Is.True);
+			Assert.That(response.Types.Single(type => type.Id == WidgetTypeIds.Clock).SupportsSetup, Is.False);
+		});
+	}
+
+	[Test]
 	public async Task GetTypes_includes_a_provider_contributed_type_alongside_the_built_ins()
 	{
 		var registry = new FakeWidgetTypeRegistry(new WidgetTypeCatalogEntry(WidgetTypeIds.ActionButton,

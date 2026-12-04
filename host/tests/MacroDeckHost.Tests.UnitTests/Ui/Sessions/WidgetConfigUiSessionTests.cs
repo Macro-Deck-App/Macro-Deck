@@ -37,6 +37,7 @@ internal sealed class WidgetConfigUiSessionTests
 	private UiSessionRegistry _registry = null!;
 	private UiSessionBroker _broker = null!;
 	private ConfigCapableWidgetUiProvider _weatherProvider = null!;
+	private ConfigCapableWidgetUiProvider _sliderProvider = null!;
 	private ConfigUiSessionOpener _opener = null!;
 
 	[SetUp]
@@ -46,6 +47,7 @@ internal sealed class WidgetConfigUiSessionTests
 		_registry = new UiSessionRegistry(_time);
 		_folders = new FakeFolderCache();
 		_weatherProvider = new ConfigCapableWidgetUiProvider(WidgetTypeIds.Weather);
+		_sliderProvider = new ConfigCapableWidgetUiProvider(WidgetTypeIds.Slider) { HasSetup = true };
 
 		_broker = new UiSessionBroker(new WidgetOnlyResolver(() => _widgetProviders),
 			new RecordingUiSessionTransport(),
@@ -56,7 +58,7 @@ internal sealed class WidgetConfigUiSessionTests
 			Serilog.Core.Logger.None);
 
 		_widgetProviders = new WidgetUiProviderRegistry(_folders,
-			[_weatherProvider],
+			[_weatherProvider, _sliderProvider],
 			() => _broker,
 			Serilog.Core.Logger.None,
 			new UnavailableWidgetUiProvider());
@@ -331,6 +333,73 @@ internal sealed class WidgetConfigUiSessionTests
 		Assert.That(response.Accepted, Is.True, response.Message);
 	}
 
+	[Test]
+	public async Task A_setup_surface_carries_the_type_and_its_default_data_and_names_no_widget()
+	{
+		var opener = NewOpener(new WidgetTypeRegistry(new RecordingMediator(), [_weatherProvider, _sliderProvider]));
+
+		var ticket = opener.Open(new OpenConfigUiSessionRequest
+			{
+				EntryPoint = UiConfigEntryPoints.WidgetSetup, WidgetType = WidgetTypeIds.Slider
+			},
+			DeviceA);
+		Assert.That(ticket.Accepted, Is.True, ticket.Message);
+		await ticket.Ready;
+
+		var attributes = _sliderProvider.LastSurface!.Attributes;
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(attributes[UiConfigSurfaceAttributes.EntryPoint].GetString(),
+				Is.EqualTo(UiConfigEntryPoints.WidgetSetup));
+			Assert.That(attributes[UiConfigSurfaceAttributes.WidgetType].GetString(), Is.EqualTo(WidgetTypeIds.Slider));
+			Assert.That(attributes[UiConfigSurfaceAttributes.WidgetData].GetProperty("orientation").GetString(),
+				Is.EqualTo("horizontal"));
+			Assert.That(attributes.ContainsKey(UiConfigSurfaceAttributes.WidgetId), Is.False);
+		});
+	}
+
+	[Test]
+	public async Task A_setup_surface_starts_from_the_data_the_client_sends()
+	{
+		var opener = NewOpener(new WidgetTypeRegistry(new RecordingMediator(), [_weatherProvider, _sliderProvider]));
+
+		var ticket = opener.Open(new OpenConfigUiSessionRequest
+			{
+				EntryPoint = UiConfigEntryPoints.WidgetSetup,
+				WidgetType = WidgetTypeIds.Slider,
+				WidgetData = """{"label":"Mic"}"""
+			},
+			DeviceA);
+		await ticket.Ready;
+
+		Assert.That(_sliderProvider.LastSurface!.Attributes[UiConfigSurfaceAttributes.WidgetData]
+				.GetProperty("label")
+				.GetString(),
+			Is.EqualTo("Mic"));
+	}
+
+	[TestCase(WidgetTypeIds.Weather)]
+	[TestCase("com.example.gauges::gauge")]
+	[TestCase(null)]
+	public void A_setup_for_a_type_without_one_is_refused_before_any_provider_is_asked(string? widgetType)
+	{
+		var opener = NewOpener(new WidgetTypeRegistry(new RecordingMediator(), [_weatherProvider, _sliderProvider]));
+
+		var ticket = opener.Open(new OpenConfigUiSessionRequest
+			{
+				EntryPoint = UiConfigEntryPoints.WidgetSetup, WidgetType = widgetType
+			},
+			DeviceA);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(ticket.Accepted, Is.False);
+			Assert.That(_weatherProvider.OpenCalls, Is.Zero);
+			Assert.That(_sliderProvider.OpenCalls, Is.Zero);
+		});
+	}
+
 	private ConfigUiSessionOpener NewOpener(IWidgetTypeRegistry widgetTypes)
 	{
 		var integrations = new StubIntegrationRegistry();
@@ -393,6 +462,8 @@ internal sealed class WidgetConfigUiSessionTests
 		}
 
 		public string WidgetTypeId { get; }
+
+		public bool HasSetup { get; init; }
 
 		public bool Decline { get; set; }
 

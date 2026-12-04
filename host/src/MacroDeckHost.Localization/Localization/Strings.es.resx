@@ -22603,6 +22603,15 @@ Esta copia portátil no se actualiza sola. Descarga el ZIP portátil desde el si
   <data name="Widgets.SamplePreview.WeatherLocation" xml:space="preserve">
     <value>Ciudad de ejemplo</value>
   </data>
+  <data name="Widgets.Setup.Title" xml:space="preserve">
+    <value>Configurar {name}</value>
+  </data>
+  <data name="Widgets.Setup.Skip" xml:space="preserve">
+    <value>Omitir</value>
+  </data>
+  <data name="Widgets.Setup.Unavailable" xml:space="preserve">
+    <value>La configuración de este widget no está disponible ahora. Omítela para añadir el widget y configurarlo en el editor.</value>
+  </data>
   <data name="Widgets.Slider.ChangeIcon" xml:space="preserve">
     <value>Cambiar icono</value>
   </data>
@@ -22653,6 +22662,9 @@ Esta copia portátil no se actualiza sola. Descarga el ZIP portátil desde el si
   </data>
   <data name="Widgets.Slider.SelectedIconAlt" xml:space="preserve">
     <value>Icono seleccionado</value>
+  </data>
+  <data name="Widgets.Slider.SetupIntro" xml:space="preserve">
+    <value>Elige la variable que este control deslizante muestra y cambia. Al arrastrar el control se establece el valor de la variable.</value>
   </data>
   <data name="Widgets.Slider.ShowLabel" xml:space="preserve">
     <value>Mostrar etiqueta</value>
