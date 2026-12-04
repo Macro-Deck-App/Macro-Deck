@@ -149,7 +149,7 @@ public class SliderWidgetSessionTests
 	{
 		var slider = Writable(0, 100, step, value);
 
-		var claim = UiActivationClaim.Of(JsonDocument.Parse(slider.Host.ToCanonicalJson()).RootElement);
+		var claim = UiActivationClaim.Of(JsonElement.Parse(slider.Host.ToCanonicalJson()));
 		var answer = UiActivationClaim.EventFor(claim.Claimant!.Value, triggerType);
 		await slider.Host.SettleAsync();
 
@@ -176,7 +176,7 @@ public class SliderWidgetSessionTests
 	{
 		var slider = Writable(0, 100, step, value);
 
-		var claim = UiActivationClaim.Of(JsonDocument.Parse(slider.Host.ToCanonicalJson()).RootElement);
+		var claim = UiActivationClaim.Of(JsonElement.Parse(slider.Host.ToCanonicalJson()));
 		var answer = UiActivationClaim.EventFor(claim.Claimant!.Value, triggerType);
 		var result = slider.Host.ById(claim.Claimant.Value.GetProperty("id").GetString()!)
 			.Raise(answer!.Value.Name, answer.Value.Payload);

@@ -99,7 +99,7 @@ public class WeatherWidgetSessionRefreshTests
 				{
 					// No instance stated: the widget takes whichever station the host has, which on a
 					// fresh install is none.
-					[UiWidgetSurfaceAttributes.Data] = JsonDocument.Parse(data).RootElement
+					[UiWidgetSurfaceAttributes.Data] = JsonElement.Parse(data)
 				}
 			}
 		};

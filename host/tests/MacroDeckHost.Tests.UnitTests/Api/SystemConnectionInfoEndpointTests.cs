@@ -117,7 +117,7 @@ public class SystemConnectionInfoEndpointTests
 		using var client = host.GetTestClient();
 
 		var response = await client.GetAsync("/api/system/connection-info");
-		var body = JsonDocument.Parse(await response.Content.ReadAsStringAsync()).RootElement;
+		var body = JsonElement.Parse(await response.Content.ReadAsStringAsync());
 
 		Assert.Multiple(() =>
 		{
@@ -139,7 +139,7 @@ public class SystemConnectionInfoEndpointTests
 		using var host = await StartHost(PublicEndpointSet.HttpOnly(PublicHttpPort), identity);
 		using var client = host.GetTestClient();
 
-		var body = JsonDocument.Parse(await client.GetStringAsync("/api/system/connection-info")).RootElement;
+		var body = JsonElement.Parse(await client.GetStringAsync("/api/system/connection-info"));
 
 		var hex = Convert.ToHexString(SHA256.HashData(identity.Point))[..24];
 		var expected = string.Join(' ', hex.Chunk(4).Select(group => new string(group)));
@@ -154,7 +154,7 @@ public class SystemConnectionInfoEndpointTests
 		using var client = host.GetTestClient();
 
 		var response = await client.GetAsync("/api/system/connection-info");
-		var body = JsonDocument.Parse(await response.Content.ReadAsStringAsync()).RootElement;
+		var body = JsonElement.Parse(await response.Content.ReadAsStringAsync());
 
 		Assert.Multiple(() =>
 		{
@@ -172,7 +172,7 @@ public class SystemConnectionInfoEndpointTests
 		var response = await client.GetAsync("/api/system/connection-info");
 		Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.OK));
 
-		var body = JsonDocument.Parse(await response.Content.ReadAsStringAsync()).RootElement;
+		var body = JsonElement.Parse(await response.Content.ReadAsStringAsync());
 		var endpoints = body.GetProperty("endpoints")
 			.EnumerateArray()
 			.Select(e => (e.GetProperty("address").GetString()!,

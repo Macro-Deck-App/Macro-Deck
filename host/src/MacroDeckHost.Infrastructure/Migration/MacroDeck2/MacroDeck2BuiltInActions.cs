@@ -164,7 +164,7 @@ internal static class MacroDeck2BuiltInActions
 
 		try
 		{
-			config = JsonDocument.Parse(configuration).RootElement.Clone();
+			config = JsonElement.Parse(configuration);
 			return config.ValueKind == JsonValueKind.Object;
 		}
 		catch (JsonException)

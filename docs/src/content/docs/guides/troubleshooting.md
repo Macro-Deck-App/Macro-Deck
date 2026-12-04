@@ -452,8 +452,8 @@ See [logging](/features/logging/).
 
 ### A framework-dependent plugin reports a missing runtime
 
-Packaged Macro Deck ships .NET 10 (`Microsoft.NETCore.App` and `Microsoft.AspNetCore.App`), so this means
-the plugin needs something that runtime lacks: another .NET major, or a framework such as
+Packaged Macro Deck ships .NET 10 and .NET 11 (`Microsoft.NETCore.App` and `Microsoft.AspNetCore.App` of
+each), so this means the plugin needs something those runtimes lack: another .NET major, or a framework such as
 `Microsoft.WindowsDesktop.App` named in its `<Name>.runtimeconfig.json`. Macro Deck then looks for a
 system `dotnet` (in `DOTNET_ROOT`, then `PATH`, then well-known locations) that has it, and found none. A
 higher major never satisfies a lower one unless the runtimeconfig allows rolling forward. A host run from

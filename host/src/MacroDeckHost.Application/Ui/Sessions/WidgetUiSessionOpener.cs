@@ -18,7 +18,7 @@ public interface IWidgetUiSessionOpener
 
 public sealed class WidgetUiSessionOpener : IWidgetUiSessionOpener
 {
-	private static readonly JsonElement _emptyObject = JsonDocument.Parse("{}").RootElement;
+	private static readonly JsonElement _emptyObject = JsonElement.Parse("{}");
 
 	private readonly IFolderCache _folderCache;
 	private readonly IProfileCache _profileCache;

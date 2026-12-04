@@ -186,7 +186,7 @@ public class TriggerEventRequestMessageHandlerTests
 
 	private static Dictionary<string, JsonElement> Values(params (string Name, string Json)[] values)
 	{
-		return values.ToDictionary(v => v.Name, v => JsonDocument.Parse(v.Json).RootElement, StringComparer.Ordinal);
+		return values.ToDictionary(v => v.Name, v => JsonElement.Parse(v.Json), StringComparer.Ordinal);
 	}
 
 	private static EventSubscription Subscription(string eventId, params (string Name, string Json)[] configuration)
@@ -195,7 +195,7 @@ public class TriggerEventRequestMessageHandlerTests
 			Guid.NewGuid().ToString(),
 			eventId,
 			configuration.ToDictionary(c => c.Name,
-				c => new EventConfigurationValue(JsonDocument.Parse(c.Json).RootElement),
+				c => new EventConfigurationValue(JsonElement.Parse(c.Json)),
 				StringComparer.Ordinal),
 			null);
 	}

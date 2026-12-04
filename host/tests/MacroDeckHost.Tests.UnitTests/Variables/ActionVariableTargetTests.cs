@@ -29,6 +29,7 @@ internal sealed class ActionVariableTargetTests
 
 	[TestCase(0.00001, "0.00001")]
 	[TestCase(1e20, "100000000000000000000")]
+	[TestCase(0.1 + 0.2, "0.3")]
 	public async Task Very_small_and_very_large_numbers_reach_a_number_variable(double reading, string stored)
 	{
 		await _targets.CreateUserVariable("level", DomainVariableType.Numeric, 0);

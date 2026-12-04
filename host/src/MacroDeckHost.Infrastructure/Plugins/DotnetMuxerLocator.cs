@@ -72,6 +72,15 @@ public sealed class DotnetMuxerLocator : IDotnetMuxerLocator
 		}
 	}
 
+	public IReadOnlyList<Version> BundledRuntimeVersions()
+	{
+		lock (_cacheLock)
+		{
+			return Bundled()?.InstalledFrameworks?.GetValueOrDefault(DotnetFrameworkRequirement.NetCoreAppFramework)
+				?? [];
+		}
+	}
+
 	public void Invalidate()
 	{
 		lock (_cacheLock)

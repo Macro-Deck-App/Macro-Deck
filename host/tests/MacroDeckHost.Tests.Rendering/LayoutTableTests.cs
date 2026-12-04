@@ -746,7 +746,7 @@ public sealed partial class LayoutTableTests
 		var style = node.Element.Computed;
 		var digits = node.Element.Node!.Number("digits")!.Value;
 		checks.Number("minWidth (px)",
-			JsonDocument.Parse(Format(digits * style.ZeroWidth, 6)).RootElement,
+			JsonElement.Parse(Format(digits * style.ZeroWidth, 6)),
 			style.Px("min-width"));
 		checks.Text("minWidth (centred)", "center", node.Element.Style.GetValueOrDefault("text-align"));
 	}
@@ -1157,7 +1157,7 @@ public sealed partial class LayoutTableTests
 				+ matrix[channel * 5 + 2] * colour[2]
 				+ matrix[channel * 5 + 4];
 			checks.Number($"saturationFormula (channel {channel})",
-				JsonDocument.Parse(Format(expected, 5)).RootElement,
+				JsonElement.Parse(Format(expected, 5)),
 				actual);
 		}
 	}

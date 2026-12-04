@@ -246,7 +246,7 @@ internal sealed class TwitchChatIngestionTests
 
 	private static ChatMessage Parse(string json)
 	{
-		return TwitchChatMessageParser.Parse(JsonDocument.Parse(json).RootElement,
+		return TwitchChatMessageParser.Parse(JsonElement.Parse(json),
 			TwitchChatBadgeMap.Empty)!;
 	}
 }

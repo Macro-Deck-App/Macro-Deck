@@ -1037,12 +1037,12 @@ internal sealed class CallbackContractTests
 
 		await _hostInvoker.InvokeAsync(HostApis.Ui,
 			HostOperations.Ui.Snapshot,
-			new { sessionId = "s1", tree = JsonDocument.Parse(tree).RootElement },
+			new { sessionId = "s1", tree = JsonElement.Parse(tree) },
 			CancellationToken.None);
 
 		await _hostInvoker.InvokeAsync(HostApis.Ui,
 			HostOperations.Ui.Patch,
-			new { sessionId = "s1", patch = JsonDocument.Parse(patch).RootElement },
+			new { sessionId = "s1", patch = JsonElement.Parse(patch) },
 			CancellationToken.None);
 
 		await _hostInvoker.InvokeAsync(HostApis.Ui,
@@ -1097,7 +1097,7 @@ internal sealed class CallbackContractTests
 		var exception = Assert.CatchAsync<HostInvocationException>(async () => await _hostInvoker.InvokeAsync(
 			HostApis.Ui,
 			HostOperations.Ui.Patch,
-			new { sessionId = "s1", patch = JsonDocument.Parse("{\"fromRevision\":1,\"toRevision\":2}").RootElement },
+			new { sessionId = "s1", patch = JsonElement.Parse("{\"fromRevision\":1,\"toRevision\":2}") },
 			CancellationToken.None));
 
 		Assert.That(exception!.Code, Is.EqualTo(UiSessionErrorCodes.PayloadTooLarge));

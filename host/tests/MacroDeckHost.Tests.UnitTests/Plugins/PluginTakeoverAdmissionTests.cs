@@ -475,7 +475,7 @@ public class PluginTakeoverAdmissionTests
 
 	private static async Task<JsonElement> ReadJson(HttpResponseMessage response)
 	{
-		return JsonDocument.Parse(await response.Content.ReadAsStringAsync()).RootElement;
+		return JsonElement.Parse(await response.Content.ReadAsStringAsync());
 	}
 
 	private sealed class SessionCreateHook

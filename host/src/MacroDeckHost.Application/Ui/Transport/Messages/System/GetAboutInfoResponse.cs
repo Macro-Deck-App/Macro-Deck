@@ -18,5 +18,7 @@ public class GetAboutInfoResponse
 
 	public string RuntimeVersion { get; set; } = string.Empty;
 
+	public List<string> BundledRuntimes { get; set; } = [];
+
 	public string OperatingSystem { get; set; } = string.Empty;
 }

@@ -6,6 +6,7 @@ using System.Text.Json.Serialization;
 using MacroDeckHost.Application.Backups;
 using MacroDeckHost.Domain.Enums;
 using MacroDeckHost.Infrastructure.Backups;
+using MacroDeckHost.Infrastructure.Backups.Crypto;
 using MacroDeckHost.Tests.UnitTests.TestSupport;
 using Microsoft.Data.Sqlite;
 
@@ -151,7 +152,10 @@ public class BackupArchiveRoundTripTests
 		await stream.CopyToAsync(restored);
 
 		var expected = await File.ReadAllBytesAsync(Path.Combine(_paths.BaseDirectory,
-			Path.Combine("data", "icons", "packs", "tile.png")));
+			"data",
+			"icons",
+			"packs",
+			"tile.png"));
 
 		Assert.That(restored.ToArray(), Is.EqualTo(expected));
 	}
@@ -169,6 +173,43 @@ public class BackupArchiveRoundTripTests
 			Assert.That(manifest!.FormatVersion, Is.EqualTo(BackupArchiveManifest.CurrentFormatVersion));
 			Assert.That(manifest.Trigger, Is.EqualTo(BackupTrigger.Manual));
 		});
+	}
+
+	[Test]
+	public async Task ReportsAPayloadThatFailsItsChecksumAsCorrupt()
+	{
+		using var archive = new MemoryStream(WithWrongChecksum(await WriteArchive(), BackupFileNames.PayloadEntry));
+		var payloadPath = Path.Combine(_paths.BaseDirectory, "payload.zip");
+
+		var thrown = Assert.ThrowsAsync<BackupCryptoException>(() =>
+			new BackupArchiveReader().DecryptPayload(archive, _recoveryKey, payloadPath));
+
+		Assert.That(thrown!.Result, Is.EqualTo(BackupDecryptResult.Corrupt));
+	}
+
+	private static byte[] WithWrongChecksum(byte[] archive, string entryName)
+	{
+		var name = Encoding.UTF8.GetBytes(entryName);
+		var corrupted = archive.ToArray();
+		for (var offset = 0; offset + 46 <= corrupted.Length; offset++)
+		{
+			var (crcOffset, nameLengthOffset, nameOffset) = BitConverter.ToUInt32(corrupted, offset) switch
+			{
+				0x04034b50 => (14, 26, 30),
+				0x02014b50 => (16, 28, 46),
+				_ => (0, 0, 0)
+			};
+			if (crcOffset == 0
+				|| BitConverter.ToUInt16(corrupted, offset + nameLengthOffset) != name.Length
+				|| !corrupted.AsSpan(offset + nameOffset, name.Length).SequenceEqual(name))
+			{
+				continue;
+			}
+
+			corrupted[offset + crcOffset] ^= 0xFF;
+		}
+
+		return corrupted;
 	}
 
 	private static BackupComponentGroup Component(BackupContentIndex index, string path)

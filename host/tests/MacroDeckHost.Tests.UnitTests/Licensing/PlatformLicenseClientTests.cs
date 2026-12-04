@@ -23,7 +23,7 @@ internal sealed class PlatformLicenseClientTests
 
 		var result = await client.IssueCompanionLicenseAsync(GooglePlay(), CancellationToken.None);
 
-		var body = JsonDocument.Parse(handler.Bodies.Single()).RootElement;
+		var body = JsonElement.Parse(handler.Bodies.Single());
 		Assert.Multiple(() =>
 		{
 			Assert.That(result, Is.EqualTo(new PlatformLicenseIssueResult.Issued("header.payload.signature")));
@@ -52,7 +52,7 @@ internal sealed class PlatformLicenseClientTests
 			},
 			CancellationToken.None);
 
-		var body = JsonDocument.Parse(handler.Bodies.Single()).RootElement;
+		var body = JsonElement.Parse(handler.Bodies.Single());
 		Assert.Multiple(() =>
 		{
 			Assert.That(result, Is.EqualTo(new PlatformLicenseIssueResult.Issued("header.payload.signature")));

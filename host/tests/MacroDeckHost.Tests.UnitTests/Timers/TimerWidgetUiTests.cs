@@ -402,7 +402,7 @@ public class TimerWidgetUiTests
 			{
 				[UiWidgetSurfaceAttributes.WidgetId] = JsonSerializer.SerializeToElement(widget.Id.ToString()),
 				[UiWidgetSurfaceAttributes.WidgetType] = JsonSerializer.SerializeToElement(widget.Type),
-				[UiWidgetSurfaceAttributes.Data] = JsonDocument.Parse(widget.Data!).RootElement.Clone()
+				[UiWidgetSurfaceAttributes.Data] = JsonElement.Parse(widget.Data!)
 			}
 		};
 

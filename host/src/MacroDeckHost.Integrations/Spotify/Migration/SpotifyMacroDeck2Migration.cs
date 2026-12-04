@@ -209,7 +209,7 @@ internal sealed class SpotifyMacroDeck2Migration : IIntegrationMigration
 		var text = string.IsNullOrWhiteSpace(configuration) ? "{}" : configuration;
 		try
 		{
-			config = JsonDocument.Parse(text).RootElement.Clone();
+			config = JsonElement.Parse(text);
 			return config.ValueKind == JsonValueKind.Object;
 		}
 		catch (JsonException)

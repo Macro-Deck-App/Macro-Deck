@@ -118,7 +118,7 @@ internal sealed class ConfigUiCompatibilityContractTests : Harness.CapabilityCon
 		{
 			invocations.Add($"{invocation.Kind}/{invocation.Operation}");
 
-			return Task.FromResult(CapabilityInvocationResult.Ok(JsonDocument.Parse(describeJson).RootElement.Clone()));
+			return Task.FromResult(CapabilityInvocationResult.Ok(JsonElement.Parse(describeJson)));
 		}
 	}
 }

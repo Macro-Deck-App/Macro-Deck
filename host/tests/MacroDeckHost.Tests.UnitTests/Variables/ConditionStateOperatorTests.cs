@@ -141,15 +141,15 @@ public class ConditionStateOperatorTests
 
 	private static IEnumerable<(string Label, JsonElement Right)> RightShapes()
 	{
-		yield return ("json null", JsonDocument.Parse("null").RootElement.Clone());
+		yield return ("json null", JsonElement.Parse("null"));
 		yield return ("right property absent", default);
-		yield return ("empty string", JsonDocument.Parse("\"\"").RootElement.Clone());
-		yield return ("string literal \"Radiohead\"", JsonDocument.Parse("\"Radiohead\"").RootElement.Clone());
-		yield return ("numeric string \"0\"", JsonDocument.Parse("\"0\"").RootElement.Clone());
-		yield return ("numeric 0", JsonDocument.Parse("0").RootElement.Clone());
-		yield return ("numeric 128", JsonDocument.Parse("128").RootElement.Clone());
+		yield return ("empty string", JsonElement.Parse("\"\""));
+		yield return ("string literal \"Radiohead\"", JsonElement.Parse("\"Radiohead\""));
+		yield return ("numeric string \"0\"", JsonElement.Parse("\"0\""));
+		yield return ("numeric 0", JsonElement.Parse("0"));
+		yield return ("numeric 128", JsonElement.Parse("128"));
 		yield return ("$var reference",
-			JsonDocument.Parse("""{"$var":"no_such_variable_at_all"}""").RootElement.Clone());
+			JsonElement.Parse("""{"$var":"no_such_variable_at_all"}"""));
 	}
 
 	private static IEnumerable<TestCaseData> _stateOperatorCellSource()

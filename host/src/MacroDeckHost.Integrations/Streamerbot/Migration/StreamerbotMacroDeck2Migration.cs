@@ -178,7 +178,7 @@ internal sealed class StreamerbotMacroDeck2Migration : IIntegrationMigration
 	{
 		try
 		{
-			var parsed = JsonDocument.Parse(rawArgument).RootElement.Clone();
+			var parsed = JsonElement.Parse(rawArgument);
 			if (parsed.ValueKind == JsonValueKind.Object)
 			{
 				arguments = parsed;
@@ -222,7 +222,7 @@ internal sealed class StreamerbotMacroDeck2Migration : IIntegrationMigration
 		var text = string.IsNullOrWhiteSpace(configuration) ? "{}" : configuration;
 		try
 		{
-			config = JsonDocument.Parse(text).RootElement.Clone();
+			config = JsonElement.Parse(text);
 			return config.ValueKind == JsonValueKind.Object;
 		}
 		catch (JsonException)

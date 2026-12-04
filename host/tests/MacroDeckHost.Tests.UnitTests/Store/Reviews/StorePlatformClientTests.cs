@@ -139,7 +139,7 @@ internal sealed class StorePlatformClientTests
 		var ids = Enumerable.Range(1, 150).Select(number => $"com.acme.p{number}").ToList();
 		_handler.Respond = request =>
 		{
-			var body = JsonDocument.Parse(request.Content!.ReadAsStringAsync().Result).RootElement;
+			var body = JsonElement.Parse(request.Content!.ReadAsStringAsync().Result);
 			return Json(body.GetProperty("packageIds")
 				.EnumerateArray()
 				.ToDictionary(id => id.GetString()!, _ => "Claimed"));
@@ -171,7 +171,7 @@ internal sealed class StorePlatformClientTests
 			HttpStatusCode.OK);
 
 		var result = await _client.PutOwnReview("com.acme.hue", 4, null, "Works well");
-		var sent = JsonDocument.Parse(_handler.Requests.Single().Body!).RootElement;
+		var sent = JsonElement.Parse(_handler.Requests.Single().Body!);
 
 		Assert.Multiple(() =>
 		{

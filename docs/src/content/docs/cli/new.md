@@ -163,7 +163,8 @@ SpotifyController/
 - Entrypoints use the `runtimes/<rid>/` layout, which keeps each platform's native assets apart in one
   multi-platform package.
 - Entrypoints are framework-dependent `.dll`s on .NET 10: Macro Deck runs them on the .NET runtime it
-  ships, so the package carries no runtime of its own. See
+  ships, so the package carries no runtime of its own. .NET 10 is the oldest major every Macro Deck 3
+  release ships, so the plugin runs on all of them. See
   [Runtime](/reference/manifest/#runtime) for when to switch to self-contained.
 
 ### macrodeck-build.json

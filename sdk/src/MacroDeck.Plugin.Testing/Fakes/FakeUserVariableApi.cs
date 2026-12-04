@@ -632,6 +632,20 @@ public sealed partial class FakeUserVariableApi : IUserVariableApi
 	[GeneratedRegex("^#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$")]
 	private static partial Regex HexColor();
 
+	// The host keeps the 15 (double) and 7 (float) significant digits these conversions had before .NET 11,
+	// which converts with every binary digit; the fake matches the host on every runtime.
+	private static decimal FromBinary(double value, string format)
+	{
+		if (!double.IsFinite(value))
+		{
+			throw new OverflowException();
+		}
+
+		return decimal.Parse(value.ToString(format, CultureInfo.InvariantCulture),
+			NumberStyles.Float,
+			CultureInfo.InvariantCulture);
+	}
+
 	private static decimal ToDecimalOrZero(object? value)
 	{
 		if (value is decimal existing)
@@ -641,7 +655,13 @@ public sealed partial class FakeUserVariableApi : IUserVariableApi
 
 		try
 		{
-			return value is null ? 0m : Convert.ToDecimal(value, CultureInfo.InvariantCulture);
+			return value switch
+			{
+				null => 0m,
+				double number => FromBinary(number, "G15"),
+				float number => FromBinary(number, "G7"),
+				_ => Convert.ToDecimal(value, CultureInfo.InvariantCulture)
+			};
 		}
 		catch (Exception ex) when (ex is FormatException or InvalidCastException or OverflowException)
 		{

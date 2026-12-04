@@ -71,7 +71,7 @@ public partial class McpEndpointTests
 			"Mcp",
 			"Fixtures",
 			"mcpb-manifest-v0.3.schema.json")));
-		var validation = schema.Evaluate(JsonDocument.Parse(manifest.ToJsonString()).RootElement,
+		var validation = schema.Evaluate(JsonElement.Parse(manifest.ToJsonString()),
 			new EvaluationOptions { OutputFormat = OutputFormat.List });
 		var server = manifest["server"]!;
 

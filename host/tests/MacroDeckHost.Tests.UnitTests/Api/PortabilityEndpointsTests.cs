@@ -938,7 +938,7 @@ public class PortabilityEndpointsTests
 
 	private static async Task<JsonElement> ReadJson(HttpResponseMessage response)
 	{
-		return JsonDocument.Parse(await response.Content.ReadAsStringAsync()).RootElement;
+		return JsonElement.Parse(await response.Content.ReadAsStringAsync());
 	}
 
 	private static StartupReadiness CompletedStartupReadiness()

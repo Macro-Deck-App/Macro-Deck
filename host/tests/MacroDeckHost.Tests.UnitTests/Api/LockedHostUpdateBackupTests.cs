@@ -104,7 +104,7 @@ public class LockedHostUpdateBackupTests
 	public async Task The_bootstrapper_is_told_the_backup_was_skipped_because_the_key_ring_is_locked()
 	{
 		var response = await PostBeforeHostUpdate(FakeConnectionShape.Loopback);
-		var body = JsonDocument.Parse(await response.Content.ReadAsStringAsync()).RootElement;
+		var body = JsonElement.Parse(await response.Content.ReadAsStringAsync());
 
 		await Assert.MultipleAsync(async () =>
 		{

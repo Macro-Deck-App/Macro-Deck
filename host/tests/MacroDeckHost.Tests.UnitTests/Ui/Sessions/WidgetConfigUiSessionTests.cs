@@ -306,7 +306,7 @@ internal sealed class WidgetConfigUiSessionTests
 		{
 			Assert.That(ticket.Accepted, Is.True, ticket.Message);
 			Assert.That(tree, Is.Not.Null);
-			Assert.That(JsonDocument.Parse(tree!.Value.Utf8).RootElement.GetRawText(),
+			Assert.That(JsonElement.Parse(tree!.Value.Utf8.Span).GetRawText(),
 				Does.Contain("Widgets.Editor.ProviderUnavailableMessage"));
 			Assert.That(widget.Data, Is.EqualTo("{\"threshold\":42}"));
 		});

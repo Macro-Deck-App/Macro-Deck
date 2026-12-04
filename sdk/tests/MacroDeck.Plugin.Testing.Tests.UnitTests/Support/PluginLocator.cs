@@ -30,7 +30,7 @@ internal static class PluginLocator
 
 		var configuration = AppContext.BaseDirectory.Contains("Debug", StringComparison.Ordinal) ? "Debug" : "Release";
 		var relative = Path.Combine(projectDirectorySegments);
-		var bin = Path.Combine(repoRoot, relative, "bin", configuration, "net10.0");
+		var bin = Path.Combine(repoRoot, relative, "bin", configuration, "net11.0");
 
 		var candidateName = OperatingSystem.IsWindows() ? $"{assemblyName}.exe" : assemblyName;
 		var candidate = Path.Combine(bin, candidateName);

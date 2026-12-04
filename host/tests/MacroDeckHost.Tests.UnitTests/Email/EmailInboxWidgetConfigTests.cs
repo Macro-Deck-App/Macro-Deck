@@ -44,7 +44,7 @@ public class EmailInboxWidgetConfigTests
 			.StartAsync(new EmailIntegration());
 		Assert.That(registry.TryResolve(EmailWidgetTypes.QualifiedId, out var inbox), Is.True);
 
-		var host = await RenderAsync(JsonDocument.Parse(inbox.Descriptor.DefaultData!).RootElement);
+		var host = await RenderAsync(JsonElement.Parse(inbox.Descriptor.DefaultData!));
 
 		Assert.Multiple(() =>
 		{
@@ -179,7 +179,7 @@ public class EmailInboxWidgetConfigTests
 			[EmailWidgetTypes.ShowSubjectKey] = Flag(host, EmailWidgetTypes.ShowSubjectKey),
 			[EmailWidgetTypes.ShowPreviewKey] = Flag(host, EmailWidgetTypes.ShowPreviewKey),
 			[EmailWidgetTypes.ShowTimestampKey] = Flag(host, EmailWidgetTypes.ShowTimestampKey),
-			["flows"] = JsonDocument.Parse(flows).RootElement.Clone()
+			["flows"] = JsonElement.Parse(flows)
 		});
 	}
 

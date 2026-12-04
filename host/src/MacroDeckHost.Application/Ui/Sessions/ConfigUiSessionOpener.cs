@@ -28,7 +28,7 @@ public interface IConfigUiSessionOpener
 /// </summary>
 public sealed class ConfigUiSessionOpener : IConfigUiSessionOpener
 {
-	private static readonly JsonElement _emptyObject = JsonDocument.Parse("{}").RootElement;
+	private static readonly JsonElement _emptyObject = JsonElement.Parse("{}");
 
 	private readonly IIntegrationRegistry _integrations;
 	private readonly IConfigFlowManager _configFlows;

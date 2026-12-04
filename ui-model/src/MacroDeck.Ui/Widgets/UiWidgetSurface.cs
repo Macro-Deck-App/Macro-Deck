@@ -11,7 +11,7 @@ namespace MacroDeck.Ui.Widgets;
 /// </summary>
 public static class UiWidgetSurface
 {
-	private static readonly JsonElement _emptyObject = JsonDocument.Parse("{}").RootElement.Clone();
+	private static readonly JsonElement _emptyObject = JsonElement.Parse("{}");
 
 	/// <summary>
 	/// Whether <paramref name="surface" /> renders a widget of <paramref name="widgetType" />: a

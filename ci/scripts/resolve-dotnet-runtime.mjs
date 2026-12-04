@@ -33,7 +33,7 @@ export function resolveDotnetRuntimes(config, releasesByChannel, sdkRuntimeVersi
     throw new Error(`the SDK runtime channel ${hostChannel} is not listed in the bundled runtime channels`);
   }
 
-  return channels.map((channel) => {
+  const archives = channels.map((channel) => {
     const document = releasesByChannel[channel];
     if (!document) {
       throw new Error(`no release metadata for channel ${channel}`);
@@ -64,6 +64,8 @@ export function resolveDotnetRuntimes(config, releasesByChannel, sdkRuntimeVersi
     }
     return { channel, version: wanted, url: file.url, sha512: file.hash.toLowerCase() };
   });
+  // Staging extracts every archive into one folder: the newest last, so its muxer and hostfxr are the ones kept.
+  return archives.sort((left, right) => compareVersions(left.version, right.version));
 }
 
 async function main([configPath, sdkRuntimeVersion, rid]) {

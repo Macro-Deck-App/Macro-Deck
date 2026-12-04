@@ -263,9 +263,8 @@ internal sealed class UndeclaredVariablesConformanceTests
 			CapabilityInvocation invocation,
 			CancellationToken cancellationToken)
 		{
-			return Task.FromResult(CapabilityInvocationResult.Ok(JsonDocument
-				.Parse("""{"variables":null,"declaredVariables":null,"supportsCatalog":true}""")
-				.RootElement.Clone()));
+			return Task.FromResult(CapabilityInvocationResult.Ok(
+				JsonElement.Parse("""{"variables":null,"declaredVariables":null,"supportsCatalog":true}""")));
 		}
 	}
 

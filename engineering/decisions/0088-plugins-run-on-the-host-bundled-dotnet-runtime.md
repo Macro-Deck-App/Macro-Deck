@@ -33,6 +33,14 @@ had installed .NET themselves.
   lists the channels to bundle. A new .NET major is appended beside the existing ones; a major that
   plugins may still target is never removed, and plugins are never rolled forward onto a major they did
   not ask for.
+- **The host runs on the newest bundled major, plugin-facing code targets the oldest.** The host, tools
+  and tests build for `TargetFramework` in [Directory.Build.props](../../Directory.Build.props); the
+  packages plugins reference (`sdk/src`, `protocol/src`, `ui-model/src`) and the `macrodeck-plugin` tool
+  build for `PluginTargetFramework`, and the runtime-band packages they depend on stay on that major in
+  [Directory.Packages.props](../../Directory.Packages.props). So an SDK update never makes a plugin
+  retarget. `PluginTargetFramework` moves only under the [compatibility policy](0026-plugin-protocol-and-sdk-boundary.md),
+  and the bundled channels always include it (checked by
+  [resolve-dotnet-runtime.test.mjs](../../ci/scripts/resolve-dotnet-runtime.test.mjs)).
 - **Bundled first, system as fallback.** A framework-dependent entrypoint is launched through the
   bundled muxer when it has every framework the plugin's `runtimeconfig.json` requires; otherwise a
   system `dotnet` that does is used, and one whose runtimes cannot be listed is launched anyway, as before
@@ -45,9 +53,14 @@ had installed .NET themselves.
 
 - The installer grows by about 7 MB uncompressed (a 53 MB host plus a 112 MB runtime, against a 158 MB
   self-contained host on osx-arm64), and each framework-dependent plugin shrinks by about 40 MB
-  compressed per platform. This amends the size rationale in
+  compressed per platform. Every further bundled major adds its own runtime: with .NET 10 and .NET 11
+  the osx-arm64 runtime folder is 227 MB. This amends the size rationale in
   [ADR 0015](0015-installation-and-update-delivery.md), whose AUR alternative is weighed against a
   149 MB self-contained host.
+- Every bundled archive ships a muxer and hostfxr into the same folder; staging extracts the newest
+  last so its muxer is the one kept, and keeps each archive's notices under `notices/<version>`.
+- A new host major can raise the platform floor: .NET 11 needs macOS 14, so moving the host to it
+  dropped macOS 11 to 13.
 - Building the host now needs network access to builds.dotnet.microsoft.com (CI publish, local staging
   and e2e); a local cache keyed by sha512 covers repeat runs.
 - Framework-dependent plugins appear as `dotnet` or ".NET Host" in Task Manager and Activity Monitor

@@ -103,8 +103,7 @@ public class UiCodeInputTests
 		{
 			NodeId = "script",
 			Name = "content-uploaded",
-			Data = JsonDocument.Parse("""{"uploadId":"abc","length":12,"contentHash":"sha256:ff","extra":1}""")
-				.RootElement
+			Data = JsonElement.Parse("""{"uploadId":"abc","length":12,"contentHash":"sha256:ff","extra":1}""")
 		});
 		await view.WhenIdleAsync();
 
@@ -141,7 +140,7 @@ public class UiCodeInputTests
 
 		view.Dispatch(new UiEvent
 		{
-			NodeId = "script", Name = "content-uploaded", Data = JsonDocument.Parse(payload).RootElement
+			NodeId = "script", Name = "content-uploaded", Data = JsonElement.Parse(payload)
 		});
 		await view.WhenIdleAsync();
 

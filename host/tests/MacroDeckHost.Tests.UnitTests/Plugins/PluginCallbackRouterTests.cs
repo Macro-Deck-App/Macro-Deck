@@ -839,7 +839,7 @@ public class PluginCallbackRouterTests
 			{
 				Api = HostApis.WidgetTypes,
 				Operation = HostOperations.WidgetTypes.Register,
-				Arguments = JsonDocument.Parse(arguments).RootElement.Clone()
+				Arguments = JsonElement.Parse(arguments)
 			},
 			CancellationToken.None);
 
@@ -866,7 +866,7 @@ public class PluginCallbackRouterTests
 			{
 				Api = HostApis.WidgetTypes,
 				Operation = HostOperations.WidgetTypes.Register,
-				Arguments = JsonDocument.Parse(arguments).RootElement.Clone()
+				Arguments = JsonElement.Parse(arguments)
 			},
 			CancellationToken.None);
 
@@ -986,7 +986,7 @@ public class PluginCallbackRouterTests
 		{
 			Api = HostApis.WidgetTypes,
 			Operation = HostOperations.WidgetTypes.Register,
-			Arguments = JsonDocument.Parse($$$"""{"widgetType":{"id":"{{{id}}}","name":"Type"}}""").RootElement.Clone()
+			Arguments = JsonElement.Parse($$$"""{"widgetType":{"id":"{{{id}}}","name":"Type"}}""")
 		};
 	}
 
@@ -996,7 +996,7 @@ public class PluginCallbackRouterTests
 		{
 			Api = HostApis.WidgetTypes,
 			Operation = HostOperations.WidgetTypes.Unregister,
-			Arguments = JsonDocument.Parse($$$"""{"widgetTypeId":"{{{id}}}"}""").RootElement.Clone()
+			Arguments = JsonElement.Parse($$$"""{"widgetTypeId":"{{{id}}}"}""")
 		};
 	}
 
@@ -1012,9 +1012,8 @@ public class PluginCallbackRouterTests
 			{
 				Api = HostApis.WidgetTypes,
 				Operation = HostOperations.WidgetTypes.Register,
-				Arguments = JsonDocument.Parse(
-						"""{"widgetType":{"id":"panel","name":"Panel","defaultShortPressAction":{"actionId":""}}}""")
-					.RootElement.Clone()
+				Arguments = JsonElement.Parse(
+					"""{"widgetType":{"id":"panel","name":"Panel","defaultShortPressAction":{"actionId":""}}}""")
 			},
 			CancellationToken.None);
 
@@ -1040,7 +1039,7 @@ public class PluginCallbackRouterTests
 			{
 				Api = HostApis.WidgetTypes,
 				Operation = HostOperations.WidgetTypes.Register,
-				Arguments = JsonDocument.Parse(arguments).RootElement.Clone()
+				Arguments = JsonElement.Parse(arguments)
 			},
 			CancellationToken.None);
 
@@ -1944,11 +1943,9 @@ public class PluginCallbackRouterTests
 			{
 				Api = HostApis.Scripts,
 				Operation = HostOperations.Scripts.Run,
-				Arguments = JsonDocument
-					.Parse("""
-						   {"scriptId":"s1","originClientId":"c9","inputs":{"scene":"Live","volume":42,"muted":true}}
-						   """)
-					.RootElement.Clone()
+				Arguments = JsonElement.Parse("""
+											  {"scriptId":"s1","originClientId":"c9","inputs":{"scene":"Live","volume":42,"muted":true}}
+											  """)
 			},
 			CancellationToken.None);
 

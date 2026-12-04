@@ -141,9 +141,11 @@ export async function pluginProcess(app, hostPid) {
 export function packFixturePlugin(buildDirectory, targetDirectory) {
   const manifest = JSON.parse(readFileSync(join(buildDirectory, 'manifest.json'), 'utf8'));
   delete manifest.$schema;
+  const { runtimeOptions } = JSON.parse(readFileSync(join(buildDirectory, `${pluginAssembly}.runtimeconfig.json`), 'utf8'));
+  const dotnetVersion = runtimeOptions.tfm.replace(/^net/, '');
   const rid = `${isWindows ? 'win' : process.platform === 'darwin' ? 'osx' : 'linux'}-${process.arch}`;
   manifest.entrypoints = {
-    [rid]: { executable: `${pluginAssembly}.dll`, runtime: { kind: 'FrameworkDependent', dotnetVersion: '10.0' } }
+    [rid]: { executable: `${pluginAssembly}.dll`, runtime: { kind: 'FrameworkDependent', dotnetVersion } }
   };
   const entries = [{ name: 'manifest.json', data: Buffer.from(JSON.stringify(manifest)) }];
   const walk = (directory, prefix) => {

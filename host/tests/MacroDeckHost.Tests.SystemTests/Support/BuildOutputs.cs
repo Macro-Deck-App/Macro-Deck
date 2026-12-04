@@ -50,7 +50,7 @@ internal static class BuildOutputs
 
 	private static string BinDirectory(params string[] projectSegments)
 	{
-		return Path.Combine(RepositoryRoot(), Path.Combine(projectSegments), "bin", Configuration, "net10.0");
+		return Path.Combine(RepositoryRoot(), Path.Combine(projectSegments), "bin", Configuration, "net11.0");
 	}
 
 	private static string Existing(string path)

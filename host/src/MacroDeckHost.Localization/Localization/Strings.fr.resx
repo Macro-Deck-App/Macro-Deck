@@ -16290,6 +16290,9 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
   <data name="Settings.About.DotNetRuntime" xml:space="preserve">
     <value>Runtime .NET</value>
   </data>
+  <data name="Settings.About.BundledDotNetRuntimes" xml:space="preserve">
+    <value>Runtimes .NET inclus</value>
+  </data>
   <data name="Settings.About.Environment" xml:space="preserve">
     <value>Environnement</value>
   </data>
