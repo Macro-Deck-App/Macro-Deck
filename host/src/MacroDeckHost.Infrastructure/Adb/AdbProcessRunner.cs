@@ -69,12 +69,20 @@ internal sealed class AdbProcessRunner : IAdbProcessRunner, IDisposable
 	private readonly ConcurrentDictionary<int, Process> _liveProcesses = new();
 	private readonly ILogger _logger;
 	private readonly UserSessionEnd _sessionEnd;
+	private readonly AdbServerShell _serverShell;
 	private int _refusalLogged;
+	private int _serverShellLogged;
 
 	public AdbProcessRunner(ILogger logger, UserSessionEnd sessionEnd)
+		: this(logger, sessionEnd, AdbServerShell.ResolvePort(Environment.GetEnvironmentVariable))
+	{
+	}
+
+	internal AdbProcessRunner(ILogger logger, UserSessionEnd sessionEnd, int adbServerPort)
 	{
 		_logger = logger.ForContext<AdbProcessRunner>();
 		_sessionEnd = sessionEnd;
+		_serverShell = new AdbServerShell(adbServerPort);
 	}
 
 	public async Task<AdbProcessResult> RunAsync(
@@ -83,6 +91,16 @@ internal sealed class AdbProcessRunner : IAdbProcessRunner, IDisposable
 		TimeSpan timeout,
 		CancellationToken cancellationToken)
 	{
+		if (RunsThroughServer(arguments))
+		{
+			var viaServer = await RunThroughServerAsync(arguments, timeout, int.MaxValue, cancellationToken);
+			return new AdbProcessResult(viaServer.Started,
+				viaServer.ExitCode,
+				viaServer.StandardOutput,
+				viaServer.StandardError,
+				viaServer.TimedOut);
+		}
+
 		Process process;
 		try
 		{
@@ -128,6 +146,11 @@ internal sealed class AdbProcessRunner : IAdbProcessRunner, IDisposable
 		int maxChars,
 		CancellationToken cancellationToken)
 	{
+		if (RunsThroughServer(arguments))
+		{
+			return await RunThroughServerAsync(arguments, timeout, maxChars, cancellationToken);
+		}
+
 		Process process;
 		try
 		{
@@ -257,6 +280,46 @@ internal sealed class AdbProcessRunner : IAdbProcessRunner, IDisposable
 		}
 
 		_liveProcesses.Clear();
+	}
+
+	private bool RunsThroughServer(IReadOnlyList<string> arguments)
+	{
+		return _sessionEnd.IsEnding && AdbServerShell.Handles(arguments);
+	}
+
+	private async Task<AdbBoundedResult> RunThroughServerAsync(
+		IReadOnlyList<string> arguments,
+		TimeSpan timeout,
+		int maxChars,
+		CancellationToken cancellationToken)
+	{
+		if (Interlocked.Exchange(ref _serverShellLogged, 1) == 0)
+		{
+			_logger.Information("Sending adb commands to the running adb server while the user session is ending");
+		}
+
+		using var cts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+		cts.CancelAfter(timeout);
+		try
+		{
+			var result = await _serverShell.RunAsync(arguments, maxChars, cts.Token);
+			if (result is null)
+			{
+				_logger.Debug("The adb server did not take the command");
+				return new AdbBoundedResult(false, -1, string.Empty, string.Empty, false, false);
+			}
+
+			return new AdbBoundedResult(true,
+				result.ExitCode,
+				result.StandardOutput,
+				result.StandardError,
+				false,
+				result.Truncated);
+		}
+		catch (OperationCanceledException)
+		{
+			return new AdbBoundedResult(true, -1, string.Empty, string.Empty, true, false);
+		}
 	}
 
 	private Process StartProcess(
