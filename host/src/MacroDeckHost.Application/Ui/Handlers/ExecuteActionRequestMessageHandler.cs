@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using MacroDeckHost.Application.Actions;
+using MacroDeckHost.Application.Applications;
 using MacroDeckHost.Application.Integrations;
 using MacroDeckHost.Application.Mcp;
 using MacroDeckHost.Application.MusicPlayer;
@@ -25,6 +26,7 @@ public sealed class ExecuteActionRequestMessageHandler
 	private readonly IHostLockState _lockState;
 	private readonly ILogger _logger;
 	private readonly IMcpExecutionRegistry? _mcpExecutions;
+	private readonly HostBrowserGrants? _browserGrants;
 
 	public ExecuteActionRequestMessageHandler(
 		IIntegrationRegistry integrationRegistry,
@@ -32,9 +34,11 @@ public sealed class ExecuteActionRequestMessageHandler
 		IMusicPlayerPollNudge musicPlayerPollNudge,
 		IHostLockState lockState,
 		ILogger logger,
-		IMcpExecutionRegistry? mcpExecutions = null)
+		IMcpExecutionRegistry? mcpExecutions = null,
+		HostBrowserGrants? browserGrants = null)
 	{
 		_mcpExecutions = mcpExecutions;
+		_browserGrants = browserGrants;
 		_integrationRegistry = integrationRegistry;
 		_interactions = interactions;
 		_musicPlayerPollNudge = musicPlayerPollNudge;
@@ -81,6 +85,7 @@ public sealed class ExecuteActionRequestMessageHandler
 		try
 		{
 			var executor = action.CreateExecutor();
+			_browserGrants?.Grant(request.IntegrationId);
 			var result = await executor.ExecuteAsync(new ActionExecutionContext
 			{
 				Parameters = parameters,

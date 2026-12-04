@@ -26601,4 +26601,498 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
   <data name="Integrations.Clipboard.Variables.Text" xml:space="preserve">
     <value>Texte du presse-papiers</value>
   </data>
+  <data name="Integrations.Jira.Config.UnknownStep" xml:space="preserve">
+    <value>Cette étape de configuration est inconnue. Recommence la configuration.</value>
+  </data>
+  <data name="Integrations.Jira.Config.EnterName" xml:space="preserve">
+    <value>Saisis un nom pour ce site Jira.</value>
+  </data>
+  <data name="Integrations.Jira.Config.EnterSite" xml:space="preserve">
+    <value>Saisis l'adresse de ton Jira Cloud, par exemple {exampleUrl}.</value>
+  </data>
+  <data name="Integrations.Jira.Config.EnterEmail" xml:space="preserve">
+    <value>Saisis l'adresse e-mail de ton compte Atlassian.</value>
+  </data>
+  <data name="Integrations.Jira.Config.EnterApiToken" xml:space="preserve">
+    <value>Saisis un jeton API Atlassian.</value>
+  </data>
+  <data name="Integrations.Jira.Config.AuthenticationFailed" xml:space="preserve">
+    <value>Jira n'a pas accepté cette adresse e-mail et ce jeton API.</value>
+  </data>
+  <data name="Integrations.Jira.Config.QueriesInvalid" xml:space="preserve">
+    <value>Impossible de lire les recherches enregistrées. Saisis un nom et une requête JQL pour chaque recherche.</value>
+  </data>
+  <data name="Integrations.Jira.Config.QueryNameMissing" xml:space="preserve">
+    <value>Chaque recherche enregistrée doit avoir un nom.</value>
+  </data>
+  <data name="Integrations.Jira.Config.QueryJqlMissing" xml:space="preserve">
+    <value>La recherche enregistrée {name} doit avoir une requête JQL.</value>
+  </data>
+  <data name="Integrations.Jira.Config.IssueKeyInvalid" xml:space="preserve">
+    <value>{key} n'est pas une clé de ticket. Utilise une clé comme PROJ-123.</value>
+  </data>
+  <data name="Integrations.Jira.Config.RefreshIntervalTooShort" xml:space="preserve">
+    <value>L'intervalle d'actualisation doit être d'au moins {seconds} secondes.</value>
+  </data>
+  <data name="Integrations.Jira.Config.QueryRejected" xml:space="preserve">
+    <value>Jira a rejeté la recherche {name} : {reason}</value>
+  </data>
+  <data name="Integrations.Jira.Config.QueryRejectedPlain" xml:space="preserve">
+    <value>Jira a rejeté la recherche {name}. Vérifie sa requête JQL.</value>
+  </data>
+  <data name="Integrations.Jira.Config.NamePlaceholder" xml:space="preserve">
+    <value>Mon Jira</value>
+  </data>
+  <data name="Integrations.Jira.Config.SiteLabel" xml:space="preserve">
+    <value>Site Jira</value>
+  </data>
+  <data name="Integrations.Jira.Config.SiteDescription" xml:space="preserve">
+    <value>L'adresse de ton site Jira Cloud, ou simplement son nom avant .atlassian.net.</value>
+  </data>
+  <data name="Integrations.Jira.Config.EmailLabel" xml:space="preserve">
+    <value>Adresse e-mail</value>
+  </data>
+  <data name="Integrations.Jira.Config.EmailDescription" xml:space="preserve">
+    <value>L'adresse e-mail avec laquelle tu te connectes à Atlassian.</value>
+  </data>
+  <data name="Integrations.Jira.Config.EmailPlaceholder" xml:space="preserve">
+    <value>nom@example.com</value>
+  </data>
+  <data name="Integrations.Jira.Config.ApiTokenLabel" xml:space="preserve">
+    <value>Jeton API</value>
+  </data>
+  <data name="Integrations.Jira.Config.ApiTokenDescription" xml:space="preserve">
+    <value>Un jeton API de ton compte Atlassian. Macro Deck agit avec les autorisations de ce compte.</value>
+  </data>
+  <data name="Integrations.Jira.Config.ConnectionTitle" xml:space="preserve">
+    <value>Se connecter à Jira</value>
+  </data>
+  <data name="Integrations.Jira.Config.ConnectionDescription" xml:space="preserve">
+    <value>Macro Deck se connecte à Jira Cloud avec ton adresse e-mail et un jeton API.</value>
+  </data>
+  <data name="Integrations.Jira.Config.TokenLinkLabel" xml:space="preserve">
+    <value>Créer un jeton API</value>
+  </data>
+  <data name="Integrations.Jira.Config.QueriesLabel" xml:space="preserve">
+    <value>Recherches enregistrées</value>
+  </data>
+  <data name="Integrations.Jira.Config.QueriesDescription" xml:space="preserve">
+    <value>Chaque recherche a un nom et une requête JQL. Macro Deck compte les tickets correspondants dans une variable.</value>
+  </data>
+  <data name="Integrations.Jira.Config.IssueItemLabel" xml:space="preserve">
+    <value>Clé du ticket</value>
+  </data>
+  <data name="Integrations.Jira.Config.IssuesLabel" xml:space="preserve">
+    <value>Tickets suivis</value>
+  </data>
+  <data name="Integrations.Jira.Config.IssuesDescription" xml:space="preserve">
+    <value>Tickets dont le statut, le résumé et le responsable deviennent des variables.</value>
+  </data>
+  <data name="Integrations.Jira.Config.BoardLabel" xml:space="preserve">
+    <value>Tableaux de sprint</value>
+  </data>
+  <data name="Integrations.Jira.Config.BoardDescription" xml:space="preserve">
+    <value>Les tableaux Scrum dont les sprints actifs deviennent des variables. Chaque tableau a son propre ensemble.</value>
+  </data>
+  <data name="Integrations.Jira.Config.BoardNotListed" xml:space="preserve">
+    <value>Le tableau {id} n'est pas un tableau Scrum de ce site.</value>
+  </data>
+  <data name="Integrations.Jira.Config.WatchTitle" xml:space="preserve">
+    <value>Choisis ce qu'il faut suivre</value>
+  </data>
+  <data name="Integrations.Jira.Config.WatchDescription" xml:space="preserve">
+    <value>Choisis les recherches, les tickets et les tableaux de sprint que Macro Deck tient à jour.</value>
+  </data>
+  <data name="Integrations.Jira.Config.RefreshIntervalLabel" xml:space="preserve">
+    <value>Intervalle d'actualisation</value>
+  </data>
+  <data name="Integrations.Jira.Config.RefreshIntervalDescription" xml:space="preserve">
+    <value>La fréquence à laquelle Macro Deck demande de nouvelles données à Jira, en secondes.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.Unauthorized" xml:space="preserve">
+    <value>Jira n'a pas accepté l'adresse e-mail et le jeton API. Configure à nouveau la connexion.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.Forbidden" xml:space="preserve">
+    <value>Ton compte Jira n'est pas autorisé à faire cela.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.NotFound" xml:space="preserve">
+    <value>Jira n'a pas trouvé ce qui a été demandé.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.RateLimited" xml:space="preserve">
+    <value>Jira a demandé à Macro Deck de ralentir. Une nouvelle tentative aura lieu sous peu.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.Timeout" xml:space="preserve">
+    <value>Jira a mis trop de temps à répondre.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.Incompatible" xml:space="preserve">
+    <value>Jira a répondu de façon inattendue. Vérifie l'adresse du site.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.Rejected" xml:space="preserve">
+    <value>Jira a rejeté la demande : {reason}</value>
+  </data>
+  <data name="Integrations.Jira.Errors.RejectedPlain" xml:space="preserve">
+    <value>Jira a rejeté la demande.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.Unreachable" xml:space="preserve">
+    <value>Jira est inaccessible.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.BrowserUnsupported" xml:space="preserve">
+    <value>Impossible d'ouvrir des pages sur cet ordinateur.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.BrowserHostLocked" xml:space="preserve">
+    <value>Déverrouille l'ordinateur de Macro Deck pour ouvrir des pages.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.BrowserOutsideInteraction" xml:space="preserve">
+    <value>Les pages ne s'ouvrent que juste après une pression.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.BrowserRefused" xml:space="preserve">
+    <value>Impossible d'ouvrir la page.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.SelectInstance" xml:space="preserve">
+    <value>Sélectionne un site Jira.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.InstanceNotFound" xml:space="preserve">
+    <value>Ce site Jira n'est plus configuré.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.InvalidIssueKey" xml:space="preserve">
+    <value>Saisis une clé de ticket comme PROJ-123.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.SelectProject" xml:space="preserve">
+    <value>Sélectionne un projet.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.SelectBoard" xml:space="preserve">
+    <value>Sélectionne un tableau.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.EnterJql" xml:space="preserve">
+    <value>Saisis une requête JQL.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.SelectIssueType" xml:space="preserve">
+    <value>Sélectionne un type de ticket.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.EnterSummary" xml:space="preserve">
+    <value>Saisis un résumé.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.InvalidAdditionalFields" xml:space="preserve">
+    <value>Les champs supplémentaires doivent être un objet JSON.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.SelectTransition" xml:space="preserve">
+    <value>Sélectionne une transition.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.IssueNotFound" xml:space="preserve">
+    <value>Le ticket {key} est introuvable.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.TransitionNotFound" xml:space="preserve">
+    <value>{key} n'a aucune transition ni aucun statut cible nommé {name}.</value>
+  </data>
+  <data name="Integrations.Jira.Params.Instance" xml:space="preserve">
+    <value>Site Jira</value>
+  </data>
+  <data name="Integrations.Jira.Params.Target" xml:space="preserve">
+    <value>Ouvrir</value>
+  </data>
+  <data name="Integrations.Jira.Params.TargetIssue" xml:space="preserve">
+    <value>Ticket</value>
+  </data>
+  <data name="Integrations.Jira.Params.TargetProject" xml:space="preserve">
+    <value>Projet</value>
+  </data>
+  <data name="Integrations.Jira.Params.TargetBoard" xml:space="preserve">
+    <value>Tableau</value>
+  </data>
+  <data name="Integrations.Jira.Params.TargetFilter" xml:space="preserve">
+    <value>Résultats de recherche</value>
+  </data>
+  <data name="Integrations.Jira.Params.IssueKey" xml:space="preserve">
+    <value>Clé du ticket</value>
+  </data>
+  <data name="Integrations.Jira.Params.IssueKeyDescription" xml:space="preserve">
+    <value>La clé du ticket, par exemple PROJ-123. Les variables peuvent être utilisées.</value>
+  </data>
+  <data name="Integrations.Jira.Params.Project" xml:space="preserve">
+    <value>Projet</value>
+  </data>
+  <data name="Integrations.Jira.Params.Board" xml:space="preserve">
+    <value>Tableau</value>
+  </data>
+  <data name="Integrations.Jira.Params.BoardDescription" xml:space="preserve">
+    <value>Choisis un tableau de sprint configuré pour le site ou saisis l'ID d'un tableau.</value>
+  </data>
+  <data name="Integrations.Jira.Params.Jql" xml:space="preserve">
+    <value>Requête JQL</value>
+  </data>
+  <data name="Integrations.Jira.Params.JqlDescription" xml:space="preserve">
+    <value>La recherche à ouvrir, écrite en JQL.</value>
+  </data>
+  <data name="Integrations.Jira.Params.IssueType" xml:space="preserve">
+    <value>Type de ticket</value>
+  </data>
+  <data name="Integrations.Jira.Params.Summary" xml:space="preserve">
+    <value>Résumé</value>
+  </data>
+  <data name="Integrations.Jira.Params.Description" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="Integrations.Jira.Params.Priority" xml:space="preserve">
+    <value>Priorité</value>
+  </data>
+  <data name="Integrations.Jira.Params.PriorityPlaceholder" xml:space="preserve">
+    <value>Par défaut du projet</value>
+  </data>
+  <data name="Integrations.Jira.Params.Labels" xml:space="preserve">
+    <value>Étiquettes</value>
+  </data>
+  <data name="Integrations.Jira.Params.LabelsDescription" xml:space="preserve">
+    <value>Sépare les étiquettes par des virgules ou des espaces.</value>
+  </data>
+  <data name="Integrations.Jira.Params.AssignToMe" xml:space="preserve">
+    <value>M'attribuer</value>
+  </data>
+  <data name="Integrations.Jira.Params.AdditionalFields" xml:space="preserve">
+    <value>Champs supplémentaires</value>
+  </data>
+  <data name="Integrations.Jira.Params.AdditionalFieldsDescription" xml:space="preserve">
+    <value>Un objet JSON avec d'autres champs Jira, par exemple des champs personnalisés. Il remplace les champs ci-dessus.</value>
+  </data>
+  <data name="Integrations.Jira.Params.ResultVariable" xml:space="preserve">
+    <value>Enregistrer la clé du ticket dans une variable</value>
+  </data>
+  <data name="Integrations.Jira.Params.ResultVariableDescription" xml:space="preserve">
+    <value>Facultatif. La clé du nouveau ticket est écrite dans cette variable.</value>
+  </data>
+  <data name="Integrations.Jira.Params.Transition" xml:space="preserve">
+    <value>Transition</value>
+  </data>
+  <data name="Integrations.Jira.Params.TransitionDescription" xml:space="preserve">
+    <value>La transition ou le statut cible. Le nom est comparé sans tenir compte de la casse.</value>
+  </data>
+  <data name="Integrations.Jira.Params.TransitionOption" xml:space="preserve">
+    <value>{name} (vers {status})</value>
+  </data>
+  <data name="Integrations.Jira.Actions.OpenInBrowser.Name" xml:space="preserve">
+    <value>Ouvrir dans le navigateur</value>
+  </data>
+  <data name="Integrations.Jira.Actions.OpenInBrowser.Description" xml:space="preserve">
+    <value>Ouvre un ticket, un projet, un tableau ou une recherche dans le navigateur de l'ordinateur de Macro Deck.</value>
+  </data>
+  <data name="Integrations.Jira.Actions.CreateIssue.Name" xml:space="preserve">
+    <value>Créer un ticket</value>
+  </data>
+  <data name="Integrations.Jira.Actions.CreateIssue.Description" xml:space="preserve">
+    <value>Crée un ticket Jira.</value>
+  </data>
+  <data name="Integrations.Jira.Actions.TransitionIssue.Name" xml:space="preserve">
+    <value>Déplacer un ticket</value>
+  </data>
+  <data name="Integrations.Jira.Actions.TransitionIssue.Description" xml:space="preserve">
+    <value>Déplace un ticket via une transition du workflow.</value>
+  </data>
+  <data name="Integrations.Jira.Actions.AssignToMe.Name" xml:space="preserve">
+    <value>M'attribuer un ticket</value>
+  </data>
+  <data name="Integrations.Jira.Actions.AssignToMe.Description" xml:space="preserve">
+    <value>Attribue un ticket au compte avec lequel Macro Deck se connecte.</value>
+  </data>
+  <data name="Integrations.Jira.Variables.IsReachable" xml:space="preserve">
+    <value>Jira accessible</value>
+  </data>
+  <data name="Integrations.Jira.Variables.AssignedCount" xml:space="preserve">
+    <value>Tickets ouverts qui me sont attribués</value>
+  </data>
+  <data name="Integrations.Jira.Variables.QueryCount" xml:space="preserve">
+    <value>Tickets dans {name}</value>
+  </data>
+  <data name="Integrations.Jira.Variables.IssueStatus" xml:space="preserve">
+    <value>Statut de {key}</value>
+  </data>
+  <data name="Integrations.Jira.Variables.IssueStatusCategory" xml:space="preserve">
+    <value>Catégorie de statut de {key}</value>
+  </data>
+  <data name="Integrations.Jira.Variables.IssueSummary" xml:space="preserve">
+    <value>Résumé de {key}</value>
+  </data>
+  <data name="Integrations.Jira.Variables.IssueAssignee" xml:space="preserve">
+    <value>Responsable de {key}</value>
+  </data>
+  <data name="Integrations.Jira.Variables.SprintName" xml:space="preserve">
+    <value>Sprint actif ({board})</value>
+  </data>
+  <data name="Integrations.Jira.Variables.SprintEnd" xml:space="preserve">
+    <value>Fin du sprint ({board})</value>
+  </data>
+  <data name="Integrations.Jira.Variables.SprintTotal" xml:space="preserve">
+    <value>Tickets du sprint ({board})</value>
+  </data>
+  <data name="Integrations.Jira.Variables.SprintDone" xml:space="preserve">
+    <value>Tickets terminés du sprint ({board})</value>
+  </data>
+  <data name="Integrations.Jira.Variables.SprintProgress" xml:space="preserve">
+    <value>Progression du sprint ({board})</value>
+  </data>
+  <data name="Integrations.Jira.Variables.SprintDaysLeft" xml:space="preserve">
+    <value>Jours restants du sprint ({board})</value>
+  </data>
+  <data name="Integrations.Jira.Variables.TemplateQuery" xml:space="preserve">
+    <value>Recherche enregistrée</value>
+  </data>
+  <data name="Integrations.Jira.Variables.TemplateIssue" xml:space="preserve">
+    <value>Ticket suivi</value>
+  </data>
+  <data name="Integrations.Jira.Variables.TemplateBoard" xml:space="preserve">
+    <value>Tableau de sprint</value>
+  </data>
+  <data name="Integrations.Jira.Widget.Name" xml:space="preserve">
+    <value>Jira Cloud</value>
+  </data>
+  <data name="Integrations.Jira.Widget.Description" xml:space="preserve">
+    <value>Affiche tes tickets, une recherche, un sprint ou un seul ticket de Jira.</value>
+  </data>
+  <data name="Widgets.Jira.Name" xml:space="preserve">
+    <value>Jira Cloud</value>
+  </data>
+  <data name="Widgets.Jira.NotConfigured" xml:space="preserve">
+    <value>Configure un site Jira dans Intégrations.</value>
+  </data>
+  <data name="Widgets.Jira.Connecting" xml:space="preserve">
+    <value>Connexion à Jira</value>
+  </data>
+  <data name="Widgets.Jira.Loading" xml:space="preserve">
+    <value>Chargement</value>
+  </data>
+  <data name="Widgets.Jira.NoIssues" xml:space="preserve">
+    <value>Aucun ticket</value>
+  </data>
+  <data name="Widgets.Jira.AssignedTitle" xml:space="preserve">
+    <value>Mes tickets</value>
+  </data>
+  <data name="Widgets.Jira.SearchTitle" xml:space="preserve">
+    <value>Recherche</value>
+  </data>
+  <data name="Widgets.Jira.SprintTitle" xml:space="preserve">
+    <value>Sprint</value>
+  </data>
+  <data name="Widgets.Jira.ChooseQuery" xml:space="preserve">
+    <value>Choisis une recherche enregistrée ou saisis une requête JQL dans les paramètres du widget.</value>
+  </data>
+  <data name="Widgets.Jira.ChooseIssue" xml:space="preserve">
+    <value>Saisis une clé de ticket dans les paramètres du widget.</value>
+  </data>
+  <data name="Widgets.Jira.ChooseBoard" xml:space="preserve">
+    <value>Configure un tableau de sprint pour le site Jira et choisis-le dans les paramètres du widget.</value>
+  </data>
+  <data name="Widgets.Jira.NoActiveSprint" xml:space="preserve">
+    <value>Aucun sprint actif</value>
+  </data>
+  <data name="Widgets.Jira.BoardNotFound" xml:space="preserve">
+    <value>Le tableau {id} est introuvable.</value>
+  </data>
+  <data name="Widgets.Jira.QueryRejected" xml:space="preserve">
+    <value>Jira a rejeté cette recherche. Vérifie sa requête JQL.</value>
+  </data>
+  <data name="Widgets.Jira.SprintProgress" xml:space="preserve">
+    <value>{done} sur {total} terminés</value>
+  </data>
+  <data name="Widgets.Jira.EndsToday" xml:space="preserve">
+    <value>Se termine aujourd'hui</value>
+  </data>
+  <data name="Widgets.Jira.SprintEnded" xml:space="preserve">
+    <value>Sprint terminé</value>
+  </data>
+  <data name="Widgets.Jira.Unassigned" xml:space="preserve">
+    <value>Non attribué</value>
+  </data>
+  <data name="Widgets.Jira.Config.Instance" xml:space="preserve">
+    <value>Site Jira</value>
+  </data>
+  <data name="Widgets.Jira.Config.InstanceDescription" xml:space="preserve">
+    <value>Le site Jira affiché par le widget.</value>
+  </data>
+  <data name="Widgets.Jira.Config.FirstInstance" xml:space="preserve">
+    <value>Premier site Jira</value>
+  </data>
+  <data name="Widgets.Jira.Config.DisplayName" xml:space="preserve">
+    <value>Titre</value>
+  </data>
+  <data name="Widgets.Jira.Config.DisplayNamePlaceholder" xml:space="preserve">
+    <value>Affiché dans l'en-tête</value>
+  </data>
+  <data name="Widgets.Jira.Config.View" xml:space="preserve">
+    <value>Affichage</value>
+  </data>
+  <data name="Widgets.Jira.Config.ViewDescription" xml:space="preserve">
+    <value>Ce que le widget affiche.</value>
+  </data>
+  <data name="Widgets.Jira.Config.ViewAssigned" xml:space="preserve">
+    <value>Mes tickets</value>
+  </data>
+  <data name="Widgets.Jira.Config.ViewQuery" xml:space="preserve">
+    <value>Recherche</value>
+  </data>
+  <data name="Widgets.Jira.Config.ViewSprint" xml:space="preserve">
+    <value>Sprint</value>
+  </data>
+  <data name="Widgets.Jira.Config.ViewIssue" xml:space="preserve">
+    <value>Ticket unique</value>
+  </data>
+  <data name="Widgets.Jira.Config.Query" xml:space="preserve">
+    <value>Recherche enregistrée</value>
+  </data>
+  <data name="Widgets.Jira.Config.QueryDescription" xml:space="preserve">
+    <value>Une recherche enregistrée avec le site Jira.</value>
+  </data>
+  <data name="Widgets.Jira.Config.FirstQuery" xml:space="preserve">
+    <value>Première recherche enregistrée</value>
+  </data>
+  <data name="Widgets.Jira.Config.Jql" xml:space="preserve">
+    <value>Requête JQL</value>
+  </data>
+  <data name="Widgets.Jira.Config.JqlDescription" xml:space="preserve">
+    <value>Affiche cette recherche au lieu d'une recherche enregistrée.</value>
+  </data>
+  <data name="Widgets.Jira.Config.IssueKey" xml:space="preserve">
+    <value>Clé du ticket</value>
+  </data>
+  <data name="Widgets.Jira.Config.Board" xml:space="preserve">
+    <value>Tableau de sprint</value>
+  </data>
+  <data name="Widgets.Jira.Config.BoardDescription" xml:space="preserve">
+    <value>L'un des tableaux de sprint configurés pour le site Jira. Laisse vide pour utiliser le premier.</value>
+  </data>
+  <data name="Widgets.Jira.Config.FirstBoard" xml:space="preserve">
+    <value>Premier tableau de sprint</value>
+  </data>
+  <data name="Widgets.Jira.Sample.FirstSummary" xml:space="preserve">
+    <value>Corriger la connexion sur mobile</value>
+  </data>
+  <data name="Widgets.Jira.Sample.SecondSummary" xml:space="preserve">
+    <value>Mettre à jour les notes de version</value>
+  </data>
+  <data name="Widgets.Jira.Sample.ThirdSummary" xml:space="preserve">
+    <value>Ajouter le mode sombre aux paramètres</value>
+  </data>
+  <data name="Widgets.Jira.Sample.StatusToDo" xml:space="preserve">
+    <value>À faire</value>
+  </data>
+  <data name="Widgets.Jira.Sample.StatusInProgress" xml:space="preserve">
+    <value>En cours</value>
+  </data>
+  <data name="Widgets.Jira.Sample.StatusInReview" xml:space="preserve">
+    <value>En revue</value>
+  </data>
+  <data name="Widgets.Jira.Sample.SprintName" xml:space="preserve">
+    <value>Sprint 24</value>
+  </data>
+  <data name="Widgets.Jira.Sample.QueryName" xml:space="preserve">
+    <value>Bugs ouverts</value>
+  </data>
+  <data name="Widgets.Jira.Sample.Assignee" xml:space="preserve">
+    <value>Alex Morgan</value>
+  </data>
+  <data name="Widgets.Jira.DaysLeft.One" xml:space="preserve">
+    <value>{count} jour restant</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.Jira.DaysLeft.Other" xml:space="preserve">
+    <value>{count} jours restants</value>
+    <comment>[plural]</comment>
+  </data>
 </root>

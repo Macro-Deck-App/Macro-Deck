@@ -355,7 +355,7 @@ host restarts; hosts that predate it omit both fields, which read as an empty li
 arrive out of order, so apply one only when its revision is higher than the last one applied in this
 session, always apply revision 0, and reset the last applied revision when a session is not resumed.
 
-The `adb` snapshot, pushed per plugin, follows the same revision rule. It is one of the three host APIs a
+The `adb` snapshot, pushed per plugin, follows the same revision rule. It is one of the four host APIs a
 plugin may be refused by its manifest: see [the WebSocket reference](/reference/websocket/#adb).
 
 The `companion-devices` host API (`wait`, `send`, `request`, `screenshot`) is another, gated by
@@ -373,6 +373,15 @@ pushes nothing, which `MacroDeck.Plugin.Hosting` reports as `IsSupported` `false
 shows nothing; an older plugin ignores the push. See
 [`desktop-notifications`](/reference/websocket/#desktop-notifications) and
 [Desktop notifications](/features/notifications/#desktop-notifications).
+
+The `browser` host API (`open`) is the fourth, gated by `host:browser`, and was added additively in major `3`
+with a per-plugin push, sent on registration, of whether the plugin may open web pages on the computer Macro
+Deck runs on. The host also opens a page only within 10 seconds after one of the plugin's actions ran
+or a discrete user event reached one of its UI sessions, one page per such interaction, and answers any other
+call with a result rather than an error. A host that predates it answers `CAPABILITY_UNSUPPORTED` and pushes
+nothing, which `MacroDeck.Plugin.Hosting` reports as `IsSupported` `false` and an `OpenAsync` that answers
+`Unsupported`; an older plugin ignores the push. See [`browser`](/reference/websocket/#browser) and
+[Opening web pages on the computer](/features/host-browser/).
 
 The `music-players` host API (`album-color`) was added the same way, with a snapshot of every provider's
 players that every plugin receives under the same revision rule. It is not gated. A host that predates it
@@ -439,10 +448,12 @@ keyed by `code`; localise from the code. `details` is a string-to-string map, at
 | `WIDGET_NOT_OWNED` | The widget's type is not provided by this plugin. |
 | `WIDGET_DATA_INVALID` | The widget data is not valid for its type. |
 | `WIDGET_TYPE_QUOTA_EXCEEDED` | The plugin's widget type quota is exhausted. |
+| `BROWSER_NOT_ALLOWED` | This plugin is not allowed to open web pages on this computer. |
 
 The list is append-only within a major. The three `ADB_*` codes answer only the `adb` host API, and
 `COMPANION_DEVICES_NOT_ALLOWED` only the `companion-devices` host API, and
-`DESKTOP_NOTIFICATIONS_NOT_ALLOWED` only the `desktop-notifications` host API, and the three `WIDGET_*` codes
+`DESKTOP_NOTIFICATIONS_NOT_ALLOWED` only the `desktop-notifications` host API, and `BROWSER_NOT_ALLOWED`
+only the `browser` host API, and the three `WIDGET_*` codes
 only `widgets`/`set-data`, and `WIDGET_TYPE_QUOTA_EXCEEDED` only `widget-types`/`register`; see
 [the WebSocket reference](/reference/websocket/#adb). A `reason` in `details` refines a deliberately generic
 code, for example `developer_mode_disabled`, `host_locked`, one of the `adb_` reasons of `ADB_FAILED`, or

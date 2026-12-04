@@ -26623,4 +26623,498 @@
   <data name="Integrations.Clipboard.Variables.Text" xml:space="preserve">
     <value>نص الحافظة</value>
   </data>
+  <data name="Integrations.Jira.Config.UnknownStep" xml:space="preserve">
+    <value>خطوة الإعداد هذه غير معروفة. ابدأ الإعداد من جديد.</value>
+  </data>
+  <data name="Integrations.Jira.Config.EnterName" xml:space="preserve">
+    <value>أدخل اسمًا لموقع Jira هذا.</value>
+  </data>
+  <data name="Integrations.Jira.Config.EnterSite" xml:space="preserve">
+    <value>أدخل عنوان Jira Cloud الخاص بك، مثل {exampleUrl}.</value>
+  </data>
+  <data name="Integrations.Jira.Config.EnterEmail" xml:space="preserve">
+    <value>أدخل عنوان البريد الإلكتروني لحسابك في Atlassian.</value>
+  </data>
+  <data name="Integrations.Jira.Config.EnterApiToken" xml:space="preserve">
+    <value>أدخل الرمز المميز للواجهة البرمجية الخاص بـ Atlassian.</value>
+  </data>
+  <data name="Integrations.Jira.Config.AuthenticationFailed" xml:space="preserve">
+    <value>لم يقبل Jira عنوان البريد الإلكتروني والرمز المميز للواجهة البرمجية المُدخَلين.</value>
+  </data>
+  <data name="Integrations.Jira.Config.QueriesInvalid" xml:space="preserve">
+    <value>تعذّرت قراءة عمليات البحث المحفوظة. أدخل اسمًا واستعلام JQL لكل عملية بحث.</value>
+  </data>
+  <data name="Integrations.Jira.Config.QueryNameMissing" xml:space="preserve">
+    <value>كل بحث محفوظ يحتاج إلى اسم.</value>
+  </data>
+  <data name="Integrations.Jira.Config.QueryJqlMissing" xml:space="preserve">
+    <value>البحث المحفوظ {name} يحتاج إلى استعلام JQL.</value>
+  </data>
+  <data name="Integrations.Jira.Config.IssueKeyInvalid" xml:space="preserve">
+    <value>{key} ليس مفتاح تذكرة. استخدم مفتاحًا مثل PROJ-123.</value>
+  </data>
+  <data name="Integrations.Jira.Config.RefreshIntervalTooShort" xml:space="preserve">
+    <value>يجب ألا تقل فترة التحديث عن {seconds} ثانية.</value>
+  </data>
+  <data name="Integrations.Jira.Config.QueryRejected" xml:space="preserve">
+    <value>رفض Jira البحث {name}: {reason}</value>
+  </data>
+  <data name="Integrations.Jira.Config.QueryRejectedPlain" xml:space="preserve">
+    <value>رفض Jira البحث {name}. تحقّق من استعلام JQL الخاص به.</value>
+  </data>
+  <data name="Integrations.Jira.Config.NamePlaceholder" xml:space="preserve">
+    <value>Jira الخاص بي</value>
+  </data>
+  <data name="Integrations.Jira.Config.SiteLabel" xml:space="preserve">
+    <value>موقع Jira</value>
+  </data>
+  <data name="Integrations.Jira.Config.SiteDescription" xml:space="preserve">
+    <value>عنوان موقع Jira Cloud، أو اسمه فقط الذي يسبق .atlassian.net.</value>
+  </data>
+  <data name="Integrations.Jira.Config.EmailLabel" xml:space="preserve">
+    <value>عنوان البريد الإلكتروني</value>
+  </data>
+  <data name="Integrations.Jira.Config.EmailDescription" xml:space="preserve">
+    <value>عنوان البريد الإلكتروني الذي تسجّل به الدخول إلى Atlassian.</value>
+  </data>
+  <data name="Integrations.Jira.Config.EmailPlaceholder" xml:space="preserve">
+    <value>name@example.com</value>
+  </data>
+  <data name="Integrations.Jira.Config.ApiTokenLabel" xml:space="preserve">
+    <value>الرمز المميز للواجهة البرمجية</value>
+  </data>
+  <data name="Integrations.Jira.Config.ApiTokenDescription" xml:space="preserve">
+    <value>الرمز المميز للواجهة البرمجية من حسابك في Atlassian. يعمل Macro Deck بصلاحيات هذا الحساب.</value>
+  </data>
+  <data name="Integrations.Jira.Config.ConnectionTitle" xml:space="preserve">
+    <value>الاتصال بـ Jira</value>
+  </data>
+  <data name="Integrations.Jira.Config.ConnectionDescription" xml:space="preserve">
+    <value>يتصل Macro Deck بـ Jira Cloud باستخدام عنوان بريدك الإلكتروني والرمز المميز للواجهة البرمجية.</value>
+  </data>
+  <data name="Integrations.Jira.Config.TokenLinkLabel" xml:space="preserve">
+    <value>إنشاء الرمز المميز للواجهة البرمجية</value>
+  </data>
+  <data name="Integrations.Jira.Config.QueriesLabel" xml:space="preserve">
+    <value>عمليات البحث المحفوظة</value>
+  </data>
+  <data name="Integrations.Jira.Config.QueriesDescription" xml:space="preserve">
+    <value>لكل بحث اسم واستعلام JQL. يحسب Macro Deck التذاكر المطابقة ويضع العدد في متغير.</value>
+  </data>
+  <data name="Integrations.Jira.Config.IssueItemLabel" xml:space="preserve">
+    <value>مفتاح التذكرة</value>
+  </data>
+  <data name="Integrations.Jira.Config.IssuesLabel" xml:space="preserve">
+    <value>التذاكر المتتبَّعة</value>
+  </data>
+  <data name="Integrations.Jira.Config.IssuesDescription" xml:space="preserve">
+    <value>تذاكر تصبح حالتها وملخصها والمكلَّف بها متغيرات.</value>
+  </data>
+  <data name="Integrations.Jira.Config.BoardLabel" xml:space="preserve">
+    <value>لوحات السبرنت</value>
+  </data>
+  <data name="Integrations.Jira.Config.BoardDescription" xml:space="preserve">
+    <value>لوحات Scrum التي تصبح السبرنتات النشطة فيها متغيرات. لكل لوحة مجموعتها الخاصة.</value>
+  </data>
+  <data name="Integrations.Jira.Config.BoardNotListed" xml:space="preserve">
+    <value>اللوحة {id} ليست من لوحات Scrum في هذا الموقع.</value>
+  </data>
+  <data name="Integrations.Jira.Config.WatchTitle" xml:space="preserve">
+    <value>اختر ما تريد متابعته</value>
+  </data>
+  <data name="Integrations.Jira.Config.WatchDescription" xml:space="preserve">
+    <value>اختر عمليات البحث والتذاكر ولوحات السبرنت التي يُبقيها Macro Deck محدَّثة.</value>
+  </data>
+  <data name="Integrations.Jira.Config.RefreshIntervalLabel" xml:space="preserve">
+    <value>فترة التحديث</value>
+  </data>
+  <data name="Integrations.Jira.Config.RefreshIntervalDescription" xml:space="preserve">
+    <value>عدد الثواني بين كل طلب يرسله Macro Deck إلى Jira للحصول على بيانات جديدة.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.Unauthorized" xml:space="preserve">
+    <value>لم يقبل Jira عنوان البريد الإلكتروني والرمز المميز للواجهة البرمجية. اضبط الاتصال من جديد.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.Forbidden" xml:space="preserve">
+    <value>لا يُسمح لحسابك في Jira بتنفيذ هذا.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.NotFound" xml:space="preserve">
+    <value>لم يعثر Jira على ما طُلب.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.RateLimited" xml:space="preserve">
+    <value>طلب Jira من Macro Deck الإبطاء. ستُعاد المحاولة بعد قليل.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.Timeout" xml:space="preserve">
+    <value>استغرق Jira وقتًا طويلًا للرد.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.Incompatible" xml:space="preserve">
+    <value>ردّ Jira بطريقة غير متوقعة. تحقّق من عنوان الموقع.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.Rejected" xml:space="preserve">
+    <value>رفض Jira الطلب: {reason}</value>
+  </data>
+  <data name="Integrations.Jira.Errors.RejectedPlain" xml:space="preserve">
+    <value>رفض Jira الطلب.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.Unreachable" xml:space="preserve">
+    <value>تعذّر الوصول إلى Jira.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.BrowserUnsupported" xml:space="preserve">
+    <value>لا يمكن فتح الصفحات على هذا الكمبيوتر.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.BrowserHostLocked" xml:space="preserve">
+    <value>ألغِ قفل كمبيوتر Macro Deck لفتح الصفحات.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.BrowserOutsideInteraction" xml:space="preserve">
+    <value>لا تُفتح الصفحات إلا بعد الضغط مباشرةً.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.BrowserRefused" xml:space="preserve">
+    <value>تعذّر فتح الصفحة.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.SelectInstance" xml:space="preserve">
+    <value>اختر موقع Jira.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.InstanceNotFound" xml:space="preserve">
+    <value>لم يعد موقع Jira هذا مُعدًّا.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.InvalidIssueKey" xml:space="preserve">
+    <value>أدخل مفتاح تذكرة مثل PROJ-123.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.SelectProject" xml:space="preserve">
+    <value>اختر مشروعًا.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.SelectBoard" xml:space="preserve">
+    <value>اختر لوحة.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.EnterJql" xml:space="preserve">
+    <value>أدخل استعلام JQL.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.SelectIssueType" xml:space="preserve">
+    <value>اختر نوع التذكرة.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.EnterSummary" xml:space="preserve">
+    <value>أدخل ملخصًا.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.InvalidAdditionalFields" xml:space="preserve">
+    <value>يجب أن تكون الحقول الإضافية كائن JSON.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.SelectTransition" xml:space="preserve">
+    <value>اختر انتقالًا.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.IssueNotFound" xml:space="preserve">
+    <value>لم يتم العثور على التذكرة {key}.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.TransitionNotFound" xml:space="preserve">
+    <value>لا يوجد في {key} انتقال أو حالة هدف باسم {name}.</value>
+  </data>
+  <data name="Integrations.Jira.Params.Instance" xml:space="preserve">
+    <value>موقع Jira</value>
+  </data>
+  <data name="Integrations.Jira.Params.Target" xml:space="preserve">
+    <value>فتح</value>
+  </data>
+  <data name="Integrations.Jira.Params.TargetIssue" xml:space="preserve">
+    <value>تذكرة</value>
+  </data>
+  <data name="Integrations.Jira.Params.TargetProject" xml:space="preserve">
+    <value>مشروع</value>
+  </data>
+  <data name="Integrations.Jira.Params.TargetBoard" xml:space="preserve">
+    <value>لوحة</value>
+  </data>
+  <data name="Integrations.Jira.Params.TargetFilter" xml:space="preserve">
+    <value>نتائج البحث</value>
+  </data>
+  <data name="Integrations.Jira.Params.IssueKey" xml:space="preserve">
+    <value>مفتاح التذكرة</value>
+  </data>
+  <data name="Integrations.Jira.Params.IssueKeyDescription" xml:space="preserve">
+    <value>مفتاح التذكرة، مثل PROJ-123. يمكن استخدام المتغيرات.</value>
+  </data>
+  <data name="Integrations.Jira.Params.Project" xml:space="preserve">
+    <value>المشروع</value>
+  </data>
+  <data name="Integrations.Jira.Params.Board" xml:space="preserve">
+    <value>اللوحة</value>
+  </data>
+  <data name="Integrations.Jira.Params.BoardDescription" xml:space="preserve">
+    <value>اختر لوحة سبرنت معدّة للموقع أو اكتب معرّف لوحة.</value>
+  </data>
+  <data name="Integrations.Jira.Params.Jql" xml:space="preserve">
+    <value>استعلام JQL</value>
+  </data>
+  <data name="Integrations.Jira.Params.JqlDescription" xml:space="preserve">
+    <value>البحث المراد فتحه، مكتوبًا بلغة JQL.</value>
+  </data>
+  <data name="Integrations.Jira.Params.IssueType" xml:space="preserve">
+    <value>نوع التذكرة</value>
+  </data>
+  <data name="Integrations.Jira.Params.Summary" xml:space="preserve">
+    <value>الملخص</value>
+  </data>
+  <data name="Integrations.Jira.Params.Description" xml:space="preserve">
+    <value>الوصف</value>
+  </data>
+  <data name="Integrations.Jira.Params.Priority" xml:space="preserve">
+    <value>الأولوية</value>
+  </data>
+  <data name="Integrations.Jira.Params.PriorityPlaceholder" xml:space="preserve">
+    <value>الافتراضي للمشروع</value>
+  </data>
+  <data name="Integrations.Jira.Params.Labels" xml:space="preserve">
+    <value>التسميات</value>
+  </data>
+  <data name="Integrations.Jira.Params.LabelsDescription" xml:space="preserve">
+    <value>افصل بين التسميات بفواصل أو مسافات.</value>
+  </data>
+  <data name="Integrations.Jira.Params.AssignToMe" xml:space="preserve">
+    <value>إسناد إليّ</value>
+  </data>
+  <data name="Integrations.Jira.Params.AdditionalFields" xml:space="preserve">
+    <value>حقول إضافية</value>
+  </data>
+  <data name="Integrations.Jira.Params.AdditionalFieldsDescription" xml:space="preserve">
+    <value>كائن JSON يحتوي على حقول Jira أخرى، مثل الحقول المخصّصة. وهو يتجاوز الحقول أعلاه.</value>
+  </data>
+  <data name="Integrations.Jira.Params.ResultVariable" xml:space="preserve">
+    <value>حفظ مفتاح التذكرة في متغير</value>
+  </data>
+  <data name="Integrations.Jira.Params.ResultVariableDescription" xml:space="preserve">
+    <value>اختياري. يُكتب مفتاح التذكرة الجديدة في هذا المتغير.</value>
+  </data>
+  <data name="Integrations.Jira.Params.Transition" xml:space="preserve">
+    <value>الانتقال</value>
+  </data>
+  <data name="Integrations.Jira.Params.TransitionDescription" xml:space="preserve">
+    <value>الانتقال أو الحالة الهدف. تتم مطابقة الاسم دون التمييز بين الأحرف الكبيرة والصغيرة.</value>
+  </data>
+  <data name="Integrations.Jira.Params.TransitionOption" xml:space="preserve">
+    <value>{name} (إلى {status})</value>
+  </data>
+  <data name="Integrations.Jira.Actions.OpenInBrowser.Name" xml:space="preserve">
+    <value>فتح في المتصفح</value>
+  </data>
+  <data name="Integrations.Jira.Actions.OpenInBrowser.Description" xml:space="preserve">
+    <value>يفتح تذكرة أو مشروعًا أو لوحة أو بحثًا في متصفح كمبيوتر Macro Deck.</value>
+  </data>
+  <data name="Integrations.Jira.Actions.CreateIssue.Name" xml:space="preserve">
+    <value>إنشاء تذكرة</value>
+  </data>
+  <data name="Integrations.Jira.Actions.CreateIssue.Description" xml:space="preserve">
+    <value>ينشئ تذكرة في Jira.</value>
+  </data>
+  <data name="Integrations.Jira.Actions.TransitionIssue.Name" xml:space="preserve">
+    <value>نقل التذكرة</value>
+  </data>
+  <data name="Integrations.Jira.Actions.TransitionIssue.Description" xml:space="preserve">
+    <value>ينقل تذكرة عبر انتقال في سير العمل.</value>
+  </data>
+  <data name="Integrations.Jira.Actions.AssignToMe.Name" xml:space="preserve">
+    <value>إسناد التذكرة إليّ</value>
+  </data>
+  <data name="Integrations.Jira.Actions.AssignToMe.Description" xml:space="preserve">
+    <value>يُسند تذكرة إلى الحساب الذي يسجّل Macro Deck الدخول به.</value>
+  </data>
+  <data name="Integrations.Jira.Variables.IsReachable" xml:space="preserve">
+    <value>Jira متاح</value>
+  </data>
+  <data name="Integrations.Jira.Variables.AssignedCount" xml:space="preserve">
+    <value>التذاكر المفتوحة المسندة إليّ</value>
+  </data>
+  <data name="Integrations.Jira.Variables.QueryCount" xml:space="preserve">
+    <value>التذاكر في {name}</value>
+  </data>
+  <data name="Integrations.Jira.Variables.IssueStatus" xml:space="preserve">
+    <value>حالة {key}</value>
+  </data>
+  <data name="Integrations.Jira.Variables.IssueStatusCategory" xml:space="preserve">
+    <value>فئة حالة {key}</value>
+  </data>
+  <data name="Integrations.Jira.Variables.IssueSummary" xml:space="preserve">
+    <value>ملخص {key}</value>
+  </data>
+  <data name="Integrations.Jira.Variables.IssueAssignee" xml:space="preserve">
+    <value>المكلَّف بـ {key}</value>
+  </data>
+  <data name="Integrations.Jira.Variables.SprintName" xml:space="preserve">
+    <value>السبرنت النشط ({board})</value>
+  </data>
+  <data name="Integrations.Jira.Variables.SprintEnd" xml:space="preserve">
+    <value>نهاية السبرنت ({board})</value>
+  </data>
+  <data name="Integrations.Jira.Variables.SprintTotal" xml:space="preserve">
+    <value>التذاكر في السبرنت ({board})</value>
+  </data>
+  <data name="Integrations.Jira.Variables.SprintDone" xml:space="preserve">
+    <value>التذاكر المكتملة في السبرنت ({board})</value>
+  </data>
+  <data name="Integrations.Jira.Variables.SprintProgress" xml:space="preserve">
+    <value>تقدّم السبرنت ({board})</value>
+  </data>
+  <data name="Integrations.Jira.Variables.SprintDaysLeft" xml:space="preserve">
+    <value>الأيام المتبقية في السبرنت ({board})</value>
+  </data>
+  <data name="Integrations.Jira.Variables.TemplateQuery" xml:space="preserve">
+    <value>بحث محفوظ</value>
+  </data>
+  <data name="Integrations.Jira.Variables.TemplateIssue" xml:space="preserve">
+    <value>تذكرة متتبَّعة</value>
+  </data>
+  <data name="Integrations.Jira.Variables.TemplateBoard" xml:space="preserve">
+    <value>لوحة السبرنت</value>
+  </data>
+  <data name="Integrations.Jira.Widget.Name" xml:space="preserve">
+    <value>Jira Cloud</value>
+  </data>
+  <data name="Integrations.Jira.Widget.Description" xml:space="preserve">
+    <value>يعرض تذاكرك أو بحثًا أو سبرنت أو تذكرة واحدة من Jira.</value>
+  </data>
+  <data name="Widgets.Jira.Name" xml:space="preserve">
+    <value>Jira Cloud</value>
+  </data>
+  <data name="Widgets.Jira.NotConfigured" xml:space="preserve">
+    <value>اضبط موقع Jira من قسم التكاملات.</value>
+  </data>
+  <data name="Widgets.Jira.Connecting" xml:space="preserve">
+    <value>جارٍ الاتصال بـ Jira</value>
+  </data>
+  <data name="Widgets.Jira.Loading" xml:space="preserve">
+    <value>جارٍ التحميل</value>
+  </data>
+  <data name="Widgets.Jira.NoIssues" xml:space="preserve">
+    <value>لا توجد تذاكر</value>
+  </data>
+  <data name="Widgets.Jira.AssignedTitle" xml:space="preserve">
+    <value>تذاكري</value>
+  </data>
+  <data name="Widgets.Jira.SearchTitle" xml:space="preserve">
+    <value>بحث</value>
+  </data>
+  <data name="Widgets.Jira.SprintTitle" xml:space="preserve">
+    <value>السبرنت</value>
+  </data>
+  <data name="Widgets.Jira.ChooseQuery" xml:space="preserve">
+    <value>اختر بحثًا محفوظًا أو أدخل JQL من إعدادات الأداة.</value>
+  </data>
+  <data name="Widgets.Jira.ChooseIssue" xml:space="preserve">
+    <value>أدخل مفتاح تذكرة من إعدادات الأداة.</value>
+  </data>
+  <data name="Widgets.Jira.ChooseBoard" xml:space="preserve">
+    <value>أعدّ لوحة سبرنت لموقع Jira واخترها من إعدادات الأداة.</value>
+  </data>
+  <data name="Widgets.Jira.NoActiveSprint" xml:space="preserve">
+    <value>لا يوجد سبرنت نشط</value>
+  </data>
+  <data name="Widgets.Jira.BoardNotFound" xml:space="preserve">
+    <value>لم يتم العثور على اللوحة {id}.</value>
+  </data>
+  <data name="Widgets.Jira.QueryRejected" xml:space="preserve">
+    <value>رفض Jira هذا البحث. تحقّق من استعلام JQL الخاص به.</value>
+  </data>
+  <data name="Widgets.Jira.SprintProgress" xml:space="preserve">
+    <value>المكتمل: {done} من {total}</value>
+  </data>
+  <data name="Widgets.Jira.EndsToday" xml:space="preserve">
+    <value>ينتهي اليوم</value>
+  </data>
+  <data name="Widgets.Jira.SprintEnded" xml:space="preserve">
+    <value>انتهى السبرنت</value>
+  </data>
+  <data name="Widgets.Jira.Unassigned" xml:space="preserve">
+    <value>غير مُسنَدة</value>
+  </data>
+  <data name="Widgets.Jira.Config.Instance" xml:space="preserve">
+    <value>موقع Jira</value>
+  </data>
+  <data name="Widgets.Jira.Config.InstanceDescription" xml:space="preserve">
+    <value>موقع Jira الذي تعرضه الأداة.</value>
+  </data>
+  <data name="Widgets.Jira.Config.FirstInstance" xml:space="preserve">
+    <value>أول موقع Jira</value>
+  </data>
+  <data name="Widgets.Jira.Config.DisplayName" xml:space="preserve">
+    <value>العنوان</value>
+  </data>
+  <data name="Widgets.Jira.Config.DisplayNamePlaceholder" xml:space="preserve">
+    <value>يظهر في الترويسة</value>
+  </data>
+  <data name="Widgets.Jira.Config.View" xml:space="preserve">
+    <value>العرض</value>
+  </data>
+  <data name="Widgets.Jira.Config.ViewDescription" xml:space="preserve">
+    <value>ما تعرضه الأداة.</value>
+  </data>
+  <data name="Widgets.Jira.Config.ViewAssigned" xml:space="preserve">
+    <value>تذاكري</value>
+  </data>
+  <data name="Widgets.Jira.Config.ViewQuery" xml:space="preserve">
+    <value>بحث</value>
+  </data>
+  <data name="Widgets.Jira.Config.ViewSprint" xml:space="preserve">
+    <value>سبرنت</value>
+  </data>
+  <data name="Widgets.Jira.Config.ViewIssue" xml:space="preserve">
+    <value>تذكرة واحدة</value>
+  </data>
+  <data name="Widgets.Jira.Config.Query" xml:space="preserve">
+    <value>البحث المحفوظ</value>
+  </data>
+  <data name="Widgets.Jira.Config.QueryDescription" xml:space="preserve">
+    <value>بحث محفوظ مع موقع Jira.</value>
+  </data>
+  <data name="Widgets.Jira.Config.FirstQuery" xml:space="preserve">
+    <value>أول بحث محفوظ</value>
+  </data>
+  <data name="Widgets.Jira.Config.Jql" xml:space="preserve">
+    <value>استعلام JQL</value>
+  </data>
+  <data name="Widgets.Jira.Config.JqlDescription" xml:space="preserve">
+    <value>يعرض هذا البحث بدلًا من بحث محفوظ.</value>
+  </data>
+  <data name="Widgets.Jira.Config.IssueKey" xml:space="preserve">
+    <value>مفتاح التذكرة</value>
+  </data>
+  <data name="Widgets.Jira.Config.Board" xml:space="preserve">
+    <value>لوحة السبرنت</value>
+  </data>
+  <data name="Widgets.Jira.Config.BoardDescription" xml:space="preserve">
+    <value>إحدى لوحات السبرنت المعدّة لموقع Jira. اتركه فارغًا لاستخدام اللوحة الأولى.</value>
+  </data>
+  <data name="Widgets.Jira.Config.FirstBoard" xml:space="preserve">
+    <value>أول لوحة سبرنت</value>
+  </data>
+  <data name="Widgets.Jira.Sample.FirstSummary" xml:space="preserve">
+    <value>إصلاح تسجيل الدخول على الجوال</value>
+  </data>
+  <data name="Widgets.Jira.Sample.SecondSummary" xml:space="preserve">
+    <value>تحديث ملاحظات الإصدار</value>
+  </data>
+  <data name="Widgets.Jira.Sample.ThirdSummary" xml:space="preserve">
+    <value>إضافة الوضع الداكن إلى الإعدادات</value>
+  </data>
+  <data name="Widgets.Jira.Sample.StatusToDo" xml:space="preserve">
+    <value>قيد الانتظار</value>
+  </data>
+  <data name="Widgets.Jira.Sample.StatusInProgress" xml:space="preserve">
+    <value>قيد التنفيذ</value>
+  </data>
+  <data name="Widgets.Jira.Sample.StatusInReview" xml:space="preserve">
+    <value>قيد المراجعة</value>
+  </data>
+  <data name="Widgets.Jira.Sample.SprintName" xml:space="preserve">
+    <value>سبرنت 24</value>
+  </data>
+  <data name="Widgets.Jira.Sample.QueryName" xml:space="preserve">
+    <value>أخطاء مفتوحة</value>
+  </data>
+  <data name="Widgets.Jira.Sample.Assignee" xml:space="preserve">
+    <value>Alex Morgan</value>
+  </data>
+  <data name="Widgets.Jira.DaysLeft.One" xml:space="preserve">
+    <value>متبقٍ {count} يوم</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.Jira.DaysLeft.Other" xml:space="preserve">
+    <value>الأيام المتبقية: {count}</value>
+    <comment>[plural]</comment>
+  </data>
 </root>

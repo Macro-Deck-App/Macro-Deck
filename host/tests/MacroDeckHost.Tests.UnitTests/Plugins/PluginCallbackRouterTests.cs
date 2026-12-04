@@ -6,6 +6,7 @@ using MacroDeck.Plugin.Protocol.Envelope;
 using MacroDeck.Plugin.Protocol.Errors;
 using MacroDeck.Plugin.Protocol.Limits;
 using MacroDeck.Plugin.Protocol.Serialization;
+using MacroDeckHost.Application.Applications;
 using MacroDeckHost.Application.FolderViews;
 using MacroDeck.Localization;
 using MacroDeck.Plugin.Protocol.Capabilities.ScreenSaverProvider;
@@ -25,6 +26,7 @@ using MacroDeckHost.Domain.Entities;
 using MacroDeckHost.Domain.Enums;
 using MacroDeckHost.Plugins.Capabilities.Callbacks;
 using MacroDeckHost.Tests.UnitTests.Auth;
+using MacroDeckHost.Tests.UnitTests.Calendar;
 using MacroDeck.Sdk.Actions;
 using MacroDeck.Sdk.Decks;
 using MacroDeck.Sdk.MusicPlayer;
@@ -165,6 +167,69 @@ public class PluginCallbackRouterTests
 			deviceRegistry,
 			screenSavers,
 			widgetTypes);
+	}
+
+	// ---- browser --------------------------------------------------------------------------------
+
+	[Test]
+	public async Task Opening_web_pages_is_charged_to_the_plugins_shared_callback_budget()
+	{
+		var grants = new HostBrowserGrants(_time);
+		var opener = new RecordingUrlOpener();
+		var runner = new PluginBrowserInvokeRunner(Router(1),
+			new PluginBrowserCallbacks(new HostBrowserService(grants, opener), new AllowingBrowserAccess()),
+			Serilog.Core.Logger.None);
+		var connection = new FakePluginConnection();
+		grants.Grant("plugin.a");
+		grants.Grant("plugin.a");
+
+		await runner.StartAsync(connection, "plugin.a", "c1", OpenPage(), CancellationToken.None);
+		await runner.StartAsync(connection, "plugin.a", "c2", OpenPage(), CancellationToken.None);
+		var first = await ResultForAsync(connection, "c1");
+		var second = await ResultForAsync(connection, "c2");
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(first.Error, Is.Null);
+			Assert.That(second.Error?.Code, Is.EqualTo(ProtocolErrorCodes.RateLimited));
+			Assert.That(second.Error?.Retryable, Is.True);
+			Assert.That(opener.Opened, Has.Count.EqualTo(1));
+		});
+	}
+
+	private static HostInvokePayload OpenPage()
+	{
+		return new HostInvokePayload
+		{
+			Api = HostApis.Browser,
+			Operation = HostOperations.Browser.Open,
+			Arguments = Arg(new BrowserOpenArguments { Url = "https://example.com/" })
+		};
+	}
+
+	private static async Task<ProtocolEnvelope> ResultForAsync(FakePluginConnection connection, string correlationId)
+	{
+		var deadline = DateTime.UtcNow.AddSeconds(5);
+		while (DateTime.UtcNow < deadline)
+		{
+			if (connection.Sent.ToList()
+					.FirstOrDefault(envelope => envelope.CorrelationId == correlationId) is { } sent)
+			{
+				return sent;
+			}
+
+			await Task.Delay(10);
+		}
+
+		throw new TimeoutException($"No host.result for {correlationId}.");
+	}
+
+	private sealed class AllowingBrowserAccess : IPluginBrowserAccessPolicy
+	{
+		public bool IsAllowed(string pluginId)
+		{
+			return true;
+		}
 	}
 
 	// ---- ui resources ---------------------------------------------------------------------------

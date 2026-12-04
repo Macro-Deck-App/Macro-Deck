@@ -7,6 +7,8 @@ using MacroDeck.Plugin.Hosting.Integrations.HostApis;
 using MacroDeck.Plugin.Hosting.Transport;
 using MacroDeck.Plugin.Protocol.Callbacks;
 using MacroDeck.Plugin.Protocol.Callbacks.Ui;
+using MacroDeckHost.Application.Applications;
+using MacroDeckHost.Domain.Common;
 using MacroDeckHost.Application.Integrations.ConfigFlow;
 using MacroDeckHost.Application.Persistence;
 using MacroDeckHost.Application.Plugins;
@@ -17,6 +19,7 @@ using MacroDeckHost.Tests.PluginContractTests.Harness;
 using MacroDeck.Sdk.Actions;
 using MacroDeck.Sdk.Decks;
 using MacroDeck.Sdk.Devices;
+using MacroDeck.Sdk.Links;
 using MacroDeck.Sdk.MusicPlayer;
 using MacroDeck.Sdk.Notifications;
 using MacroDeck.Sdk.Scripts;
@@ -77,6 +80,9 @@ internal sealed class CallbackContractTests
 	private FixedVariableHistory _history = null!;
 	private RecordingDesktopNotifier _desktop = null!;
 	private SwitchableDesktopNotificationAccess _desktopAccess = null!;
+	private HostBrowserGrants _browserGrants = null!;
+	private RecordingUrlOpener _browserOpener = null!;
+	private SwitchableBrowserAccess _browserAccess = null!;
 
 	[SetUp]
 	public async Task SetUp()
@@ -101,6 +107,9 @@ internal sealed class CallbackContractTests
 		_history = new FixedVariableHistory();
 		_desktop = new RecordingDesktopNotifier();
 		_desktopAccess = new SwitchableDesktopNotificationAccess();
+		_browserGrants = new HostBrowserGrants(TimeProvider.System);
+		_browserOpener = new RecordingUrlOpener();
+		_browserAccess = new SwitchableBrowserAccess();
 
 		var services = new ServiceCollection();
 		services.AddSingleton<IIntegrationConfigStore>(_configStore);
@@ -139,7 +148,9 @@ internal sealed class CallbackContractTests
 				new OwnedVariableHistory(_history, new VariableRegistry()),
 				sessions),
 			locale: new FixedLocale(new TimeOfDayFormat(CultureInfo.GetCultureInfo("de-DE"), HourCycles.H12)),
-			desktopNotifications: new PluginDesktopNotificationCallbacks(_desktop, _desktopAccess));
+			desktopNotifications: new PluginDesktopNotificationCallbacks(_desktop, _desktopAccess),
+			browser: new PluginBrowserCallbacks(new HostBrowserService(_browserGrants, _browserOpener),
+				_browserAccess));
 
 		_state = new PluginConnectionState();
 		_hostInvoker = new HostInvoker(_state, TimeProvider.System, Serilog.Core.Logger.None);
@@ -908,6 +919,81 @@ internal sealed class CallbackContractTests
 			}
 
 			return Task.CompletedTask;
+		}
+	}
+
+	[Test]
+	public async Task A_page_a_permitted_plugin_opens_in_answer_to_the_user_reaches_the_hosts_browser_once()
+	{
+		_browserAccess.Allowed = true;
+		var browser = new RemoteHostBrowser(_hostInvoker, _stateCache, Serilog.Core.Logger.None);
+		_link.PushHostState(HostApis.Browser, new BrowserStateDto { Supported = true });
+		await WaitForAsync(() => browser.IsSupported);
+		_browserGrants.Grant(PluginId);
+
+		var first = await browser.OpenAsync(new Uri("https://example.com/issue/1"));
+		var second = await browser.OpenAsync(new Uri("https://example.com/issue/2"));
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(first, Is.EqualTo(HostBrowserOpenResult.Opened));
+			Assert.That(second, Is.EqualTo(HostBrowserOpenResult.OutsideInteraction));
+			Assert.That(_browserOpener.Opened, Is.EqualTo(new[] { "https://example.com/issue/1" }));
+		});
+	}
+
+	[Test]
+	public async Task A_page_from_a_plugin_without_the_permission_is_refused_as_not_allowed()
+	{
+		_browserAccess.Allowed = false;
+		var browser = new RemoteHostBrowser(_hostInvoker, _stateCache, Serilog.Core.Logger.None);
+		_link.PushHostState(HostApis.Browser, new BrowserStateDto { Supported = false });
+		await WaitForAsync(() => _stateCache.Get<BrowserStateDto>(HostApis.Browser) is not null);
+		_browserGrants.Grant(PluginId);
+
+		var result = await browser.OpenAsync(new Uri("https://example.com/issue/1"));
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(result, Is.EqualTo(HostBrowserOpenResult.NotAllowed));
+			Assert.That(_browserOpener.Opened, Is.Empty);
+		});
+	}
+
+	private sealed class SwitchableBrowserAccess : IPluginBrowserAccessPolicy
+	{
+		public bool Allowed { get; set; }
+
+		public bool IsAllowed(string pluginId)
+		{
+			return Allowed;
+		}
+	}
+
+	private sealed class RecordingUrlOpener : IExternalUrlOpener
+	{
+		private readonly Lock _gate = new();
+		private readonly List<string> _opened = [];
+
+		public IReadOnlyList<string> Opened
+		{
+			get
+			{
+				lock (_gate)
+				{
+					return [.. _opened];
+				}
+			}
+		}
+
+		public Result<ExternalUrlOpenError> Open(string? url)
+		{
+			lock (_gate)
+			{
+				_opened.Add(url ?? string.Empty);
+			}
+
+			return Result.Ok<ExternalUrlOpenError>();
 		}
 	}
 

@@ -40,7 +40,8 @@ public sealed class HostStatePusher(
 	IMusicPlayerStateNotifier? musicPlayerNotifier = null,
 	PluginDesktopNotificationCallbacks? desktopNotifications = null,
 	IShellNotificationBridge? shellNotifications = null,
-	ILocaleApi? locale = null) :
+	ILocaleApi? locale = null,
+	PluginBrowserCallbacks? browser = null) :
 	INotificationHandler<FolderCreatedNotification>,
 	INotificationHandler<FolderUpdatedNotification>,
 	INotificationHandler<FolderDeletedNotification>,
@@ -191,7 +192,8 @@ public sealed class HostStatePusher(
 			PushCompanionDevicesAsync(pluginId, true, cancellationToken),
 			PushMusicPlayersAsync(pluginId, cancellationToken),
 			PushDesktopNotificationsAsync(pluginId, true, cancellationToken),
-			PushLocaleAsync([pluginId], cancellationToken));
+			PushLocaleAsync([pluginId], cancellationToken),
+			PushBrowserAsync(pluginId, cancellationToken));
 	}
 
 	public ValueTask Handle(AdbSettingsChangedNotification notification, CancellationToken cancellationToken)
@@ -884,6 +886,20 @@ public sealed class HostStatePusher(
 		{
 			_desktopNotificationsPush.Release();
 		}
+	}
+
+	// Task.Run: the support check probes the platform's application service.
+	private async Task<bool> PushBrowserAsync(string pluginId, CancellationToken cancellationToken)
+	{
+		if (browser is null)
+		{
+			return false;
+		}
+
+		var supported = await Task.Run(() => browser.IsSupportedFor(pluginId), cancellationToken);
+		return await sessionRegistry.SendToPlugin(pluginId,
+			BuildEnvelope(HostApis.Browser, new BrowserStateDto { Supported = supported }),
+			cancellationToken);
 	}
 
 	private Task<bool> PushHttpAsync(string pluginId, CancellationToken cancellationToken)

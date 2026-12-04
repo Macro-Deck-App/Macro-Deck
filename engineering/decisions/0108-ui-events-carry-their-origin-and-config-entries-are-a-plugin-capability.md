@@ -72,6 +72,8 @@ user is. The client message is `UiOpenUrlEvent { url }`, sent to that one connec
 
 ## References
 
+- [ADR 0116](0116-plugins-open-host-browser-pages-only-in-answer-to-the-user.md) amends the link rules for
+  pages opened on the computer Macro Deck runs on.
 - [ADR 0107](0107-built-in-integrations-are-built-as-extractable-plugins.md)
 - [Serving a view](../../docs/src/content/docs/ui/views/sessions.md)
 - [Setup flows](../../docs/src/content/docs/features/setup-flows.md)

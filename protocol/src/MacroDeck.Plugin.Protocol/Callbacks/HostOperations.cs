@@ -555,6 +555,20 @@ public static class HostOperations
 		public static readonly IReadOnlyList<string> All = [Show];
 	}
 
+	/// <summary>The <c>browser</c> host api. Every operation is refused with <c>BROWSER_NOT_ALLOWED</c> unless the
+	/// plugin's manifest declares <c>host:browser</c>.</summary>
+	public static class Browser
+	{
+		/// <summary>Opens a web page, see <see cref="BrowserOpenArguments" />, and answers a
+		/// <see cref="BrowserOpenResultDto" />. The host opens at most one page per action run of this plugin or
+		/// discrete user event on its UI, within a few seconds of it; any other call answers a result other than
+		/// <c>Opened</c> instead of an error. A URL that is not an absolute http or https URL is refused with
+		/// <c>INVALID_PAYLOAD</c>.</summary>
+		public const string Open = "open";
+
+		public static readonly IReadOnlyList<string> All = [Open];
+	}
+
 	/// <summary>The <c>event-bindings</c> host api is push-only, so it declares no operations.</summary>
 	public static class EventBindings
 	{
@@ -591,7 +605,8 @@ public static class HostOperations
 			[HostApis.Http] = Http.All,
 			[HostApis.CompanionDevices] = CompanionDevices.All,
 			[HostApis.MusicPlayers] = MusicPlayers.All,
-			[HostApis.DesktopNotifications] = DesktopNotifications.All
+			[HostApis.DesktopNotifications] = DesktopNotifications.All,
+			[HostApis.Browser] = Browser.All
 		};
 
 	public static IReadOnlyList<string> For(string api)
