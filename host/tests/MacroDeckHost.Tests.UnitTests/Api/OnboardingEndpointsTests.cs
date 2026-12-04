@@ -95,7 +95,7 @@ public class OnboardingEndpointsTests
 		var body = await response.Content.ReadAsStringAsync();
 		Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.OK), body);
 
-		return JsonDocument.Parse(body).RootElement;
+		return JsonElement.Parse(body);
 	}
 
 	private static StartupReadiness CompletedStartupReadiness()

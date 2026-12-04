@@ -156,7 +156,7 @@ public class LockedHostGateTests
 	public async Task The_auth_status_still_tells_a_legacy_app_that_this_is_a_macro_deck_3_host()
 	{
 		var response = await _client.GetAsync(new Uri("/api/auth/status", UriKind.Relative));
-		var body = JsonDocument.Parse(await response.Content.ReadAsStringAsync()).RootElement;
+		var body = JsonElement.Parse(await response.Content.ReadAsStringAsync());
 
 		Assert.Multiple(() =>
 		{
@@ -169,7 +169,7 @@ public class LockedHostGateTests
 	public async Task The_auth_status_names_the_versions_the_companion_app_compares_while_locked()
 	{
 		var response = await _client.GetAsync(new Uri("/api/auth/status", UriKind.Relative));
-		var body = JsonDocument.Parse(await response.Content.ReadAsStringAsync()).RootElement;
+		var body = JsonElement.Parse(await response.Content.ReadAsStringAsync());
 
 		Assert.Multiple(() =>
 		{
@@ -186,7 +186,7 @@ public class LockedHostGateTests
 	{
 		var response = await _client.PostAsync(new Uri(path, UriKind.Relative),
 			new StringContent(json, Encoding.UTF8, "application/json"));
-		var body = JsonDocument.Parse(await response.Content.ReadAsStringAsync()).RootElement;
+		var body = JsonElement.Parse(await response.Content.ReadAsStringAsync());
 
 		Assert.Multiple(() =>
 		{

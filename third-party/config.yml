@@ -36,7 +36,7 @@ policy:
 
 nuget:
   - project: host/src/MacroDeckHost/MacroDeckHost.csproj
-    targetFramework: net10.0
+    targetFramework: net11.0
     runtimeIdentifiers:
       - id: win-x64
         platform: Windows

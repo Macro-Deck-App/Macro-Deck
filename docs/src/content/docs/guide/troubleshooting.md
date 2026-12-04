@@ -366,7 +366,8 @@ bundle directly, not with `open`.
 
 Most plugins run on the .NET runtime that comes with Macro Deck, so Task Manager and Activity Monitor
 list them as `dotnet` or ".NET Host" rather than by the plugin's name. This is expected; ending
-Macro Deck ends them too.
+Macro Deck ends them too. **Settings > About** lists the .NET runtimes that come with Macro Deck under
+**Bundled .NET runtimes**.
 
 ## A plugin in the Store shows Certificate revoked
 

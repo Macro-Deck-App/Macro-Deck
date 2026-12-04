@@ -16291,6 +16291,9 @@ Macro Deck установлен из репозитория APT, поэтому 
   <data name="Settings.About.DotNetRuntime" xml:space="preserve">
     <value>Среда выполнения .NET</value>
   </data>
+  <data name="Settings.About.BundledDotNetRuntimes" xml:space="preserve">
+    <value>Встроенные среды выполнения .NET</value>
+  </data>
   <data name="Settings.About.Environment" xml:space="preserve">
     <value>Окружение</value>
   </data>

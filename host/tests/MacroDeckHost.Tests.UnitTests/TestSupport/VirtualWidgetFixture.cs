@@ -61,7 +61,7 @@ internal sealed class VirtualWidgetFixture
 				{
 					[UiWidgetSurfaceAttributes.WidgetId] = JsonSerializer.SerializeToElement(WidgetId),
 					[UiWidgetSurfaceAttributes.WidgetType] = JsonSerializer.SerializeToElement(widgetType),
-					[UiWidgetSurfaceAttributes.Data] = JsonDocument.Parse(data ?? "{}").RootElement.Clone()
+					[UiWidgetSurfaceAttributes.Data] = JsonElement.Parse(data ?? "{}")
 				}
 			}
 		};

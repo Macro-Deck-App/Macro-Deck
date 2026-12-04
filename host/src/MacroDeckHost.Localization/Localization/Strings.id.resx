@@ -16291,6 +16291,9 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
   <data name="Settings.About.DotNetRuntime" xml:space="preserve">
     <value>Runtime .NET</value>
   </data>
+  <data name="Settings.About.BundledDotNetRuntimes" xml:space="preserve">
+    <value>Runtime .NET yang disertakan</value>
+  </data>
   <data name="Settings.About.Environment" xml:space="preserve">
     <value>Lingkungan</value>
   </data>

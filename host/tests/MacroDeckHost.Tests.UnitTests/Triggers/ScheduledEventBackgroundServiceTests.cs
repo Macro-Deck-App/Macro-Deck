@@ -177,7 +177,7 @@ internal sealed class ScheduledEventBackgroundServiceTests
 		(string Name, string Json)[] configuration)
 	{
 		var values = configuration.ToDictionary(c => c.Name,
-			c => new EventConfigurationValue(JsonDocument.Parse(c.Json).RootElement.Clone()),
+			c => new EventConfigurationValue(JsonElement.Parse(c.Json)),
 			StringComparer.Ordinal);
 
 		return new EventSubscription(owner, "t1", $"{TimeEventProvider.ProviderIdValue}::{eventId}", values, null);

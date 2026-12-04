@@ -97,7 +97,7 @@ public class CapabilityDtoSerializationTests
 	[Test]
 	public void Host_result_payload_round_trips_and_tolerates_unknown_fields()
 	{
-		var payload = new HostResultPayload { Data = JsonDocument.Parse("{\"value\":1}").RootElement };
+		var payload = new HostResultPayload { Data = JsonElement.Parse("{\"value\":1}") };
 
 		var json = JsonSerializer.Serialize(payload, PluginProtocolJson.Options);
 		var actual = JsonSerializer.Deserialize<HostResultPayload>(InjectUnknownField(json),
@@ -125,7 +125,7 @@ public class CapabilityDtoSerializationTests
 	[Test]
 	public void Host_state_payload_round_trips_and_tolerates_unknown_fields()
 	{
-		var payload = new HostStatePayload { Api = HostApis.Config, Data = JsonDocument.Parse("[1,2]").RootElement };
+		var payload = new HostStatePayload { Api = HostApis.Config, Data = JsonElement.Parse("[1,2]") };
 
 		var json = JsonSerializer.Serialize(payload, PluginProtocolJson.Options);
 		var actual = JsonSerializer.Deserialize<HostStatePayload>(InjectUnknownField(json), PluginProtocolJson.Options);
@@ -349,7 +349,7 @@ public class CapabilityDtoSerializationTests
 
 		Assert.Multiple(() =>
 		{
-			Assert.That(JsonDocument.Parse(json).RootElement.GetProperty("requiresConfiguration").GetBoolean(),
+			Assert.That(JsonElement.Parse(json).GetProperty("requiresConfiguration").GetBoolean(),
 				Is.False);
 			Assert.That(JsonSerializer.Deserialize<ConfigFlowDescribePayload>(json, PluginProtocolJson.Options)!
 					.RequiresConfiguration,

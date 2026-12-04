@@ -52,7 +52,7 @@ internal sealed class PlatformLicenseAccountClientTests
 		{
 			Assert.That(result, Is.EqualTo(new PlatformAccountLicenseResult.Current(null, 0)));
 			Assert.That(handler.Requests.Single().Method, Is.EqualTo(HttpMethod.Put));
-			Assert.That(JsonDocument.Parse(handler.Bodies.Single()).RootElement.GetProperty("license").GetString(),
+			Assert.That(JsonElement.Parse(handler.Bodies.Single()).GetProperty("license").GetString(),
 				Is.EqualTo("a.b.c"));
 		});
 	}
@@ -146,7 +146,7 @@ internal sealed class PlatformLicenseAccountClientTests
 			Assert.That(request.Method, Is.EqualTo(HttpMethod.Post));
 			Assert.That(request.RequestUri!.PathAndQuery, Is.EqualTo("/api/v1/companion-licenses/promo-code"));
 			Assert.That(request.Headers.Authorization?.ToString(), Is.EqualTo("Bearer access-token"));
-			Assert.That(JsonDocument.Parse(handler.Bodies.Single()).RootElement.GetProperty("code").GetString(),
+			Assert.That(JsonElement.Parse(handler.Bodies.Single()).GetProperty("code").GetString(),
 				Is.EqualTo("abcd-efgh-jkmn-pqrs"));
 		});
 	}

@@ -75,7 +75,7 @@ internal sealed class ObsCustomEventTests
 	[Test]
 	public void Nesting_beyond_the_depth_limit_is_dropped()
 	{
-		var deep = new StringBuilder().Insert(0, "[", 40).Append(new string(']', 40)).ToString();
+		var deep = new StringBuilder().Insert(0, "[", 40).Append(']', 40).ToString();
 
 		Assert.That(ObsCustomEvent.Parse(deep), Is.Null);
 	}

@@ -425,8 +425,9 @@ public class PluginSessionConnectionTests
 
 		_socket.CloseFromHost(1000);
 
-		var finishedTooEarly = await Task.WhenAny(run, Task.Delay(TimeSpan.FromMilliseconds(200))) == run;
-		Assert.That(finishedTooEarly, Is.False, "the connection tore down before the in-flight dispatch finished");
+		await ((Task)run).WaitAsync(TimeSpan.FromMilliseconds(200))
+			.ConfigureAwait(ConfigureAwaitOptions.SuppressThrowing);
+		Assert.That(run.IsCompleted, Is.False, "the connection tore down before the in-flight dispatch finished");
 
 		release.TrySetResult();
 		await run;

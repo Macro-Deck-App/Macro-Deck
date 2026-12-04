@@ -125,7 +125,7 @@ public class WidgetIconServiceTests
 
 		var whileActive = await fixture.Service.Resolve(widget.Id);
 
-		var config = ActionButtonWidgetData.Parse(JsonDocument.Parse(widget.Data!).RootElement);
+		var config = ActionButtonWidgetData.Parse(JsonElement.Parse(widget.Data!));
 		Assert.Multiple(() =>
 		{
 			Assert.That(whileActive.IsActive, Is.True);

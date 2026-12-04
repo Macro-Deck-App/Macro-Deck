@@ -2,6 +2,8 @@
 
     <PropertyGroup>
         <OutputType>Exe</OutputType>
+        <!-- Stands in for an existing .NET 10 plugin: the packaged host must run it on the bundled runtime. -->
+        <TargetFramework>$(PluginTargetFramework)</TargetFramework>
         <IsPackable>false</IsPackable>
     </PropertyGroup>
 

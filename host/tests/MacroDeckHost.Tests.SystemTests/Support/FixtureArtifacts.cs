@@ -35,6 +35,13 @@ internal static class FixtureArtifacts
 		return Pack(BuildOutputs.OldestSdkBuildDirectory(), BuildOutputs.OldestSdkAssemblyName, targetDirectory, null);
 	}
 
+	private static string DotnetVersion(string buildDirectory, string assemblyName)
+	{
+		var runtimeConfig = JsonNode.Parse(File.ReadAllText(Path.Combine(buildDirectory,
+			assemblyName + ".runtimeconfig.json")))!;
+		return runtimeConfig["runtimeOptions"]!["tfm"]!.GetValue<string>()["net".Length..];
+	}
+
 	// The fixture's own manifest, with its apphost entrypoints replaced by the framework-dependent
 	// assembly for this machine, which is how a cross-platform package without a RID build ships.
 	private static string Pack(string buildDirectory, string assemblyName, string targetDirectory, string? version)
@@ -51,7 +58,8 @@ internal static class FixtureArtifacts
 			[RuntimeInformation.RuntimeIdentifier] = new JsonObject
 			{
 				["executable"] = assemblyName + ".dll",
-				["runtime"] = new JsonObject { ["kind"] = "FrameworkDependent", ["dotnetVersion"] = "10.0" }
+				["runtime"] = new JsonObject
+					{ ["kind"] = "FrameworkDependent", ["dotnetVersion"] = DotnetVersion(buildDirectory, assemblyName) }
 			}
 		};
 

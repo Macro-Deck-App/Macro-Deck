@@ -608,15 +608,15 @@ internal sealed class ObsClient : IObsClient
 	private async Task AwaitHandshakeAsync(ConnectAttempt attempt)
 	{
 		var handshake = attempt.Handshake.Task;
-		if (await Task.WhenAny(handshake, Task.Delay(_handshakeTimeout)).ConfigureAwait(false) == handshake
-			|| !attempt.Handshake.TrySetResult(false))
+		await ((Task)handshake).WaitAsync(_handshakeTimeout).ConfigureAwait(ConfigureAwaitOptions.SuppressThrowing);
+		if (handshake.IsCompleted || !attempt.Handshake.TrySetResult(false))
 		{
 			return;
 		}
 
 		_logger.Debug("OBS did not complete the handshake within {Timeout}s", _handshakeTimeout.TotalSeconds);
 		_obs.Disconnect();
-		await Task.WhenAny(attempt.Closed.Task, Task.Delay(_closeEchoTimeout)).ConfigureAwait(false);
+		await attempt.Closed.Task.WaitAsync(_closeEchoTimeout).ConfigureAwait(ConfigureAwaitOptions.SuppressThrowing);
 		Disconnected?.Invoke(this, "handshake timed out");
 	}
 
@@ -637,7 +637,8 @@ internal sealed class ObsClient : IObsClient
 
 			_logger.Debug("OBS stopped answering requests; dropping the session");
 			_obs.Disconnect();
-			await Task.WhenAny(attempt.Closed.Task, Task.Delay(_closeEchoTimeout)).ConfigureAwait(false);
+			await attempt.Closed.Task.WaitAsync(_closeEchoTimeout)
+				.ConfigureAwait(ConfigureAwaitOptions.SuppressThrowing);
 			if (attempt == Volatile.Read(ref _attempt))
 			{
 				Disconnected?.Invoke(this, "OBS stopped answering requests");

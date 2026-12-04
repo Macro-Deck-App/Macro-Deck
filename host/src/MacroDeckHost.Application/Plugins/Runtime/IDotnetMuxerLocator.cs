@@ -71,5 +71,7 @@ public interface IDotnetMuxerLocator
 {
 	DotnetMuxerSelection? Locate(IReadOnlyList<DotnetFrameworkRequirement> requirements);
 
+	IReadOnlyList<Version> BundledRuntimeVersions();
+
 	void Invalidate();
 }

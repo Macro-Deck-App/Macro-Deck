@@ -9,7 +9,7 @@ permissions:
 env:
   # Exact, equal to global.json: a floating 10.0.x outruns the release metadata the bundled
   # runtime is resolved from (ci/scripts/resolve-dotnet-runtime.mjs).
-  DOTNET_VERSION: 10.0.402
+  DOTNET_VERSION: 11.0.100
   # The Angular CLI declares a node floor of 22.22.3, and a bare major can resolve below it.
   NODE_VERSION: '^22.22.3'
   RUST_TOOLCHAIN: '1.99.1'
@@ -66,7 +66,7 @@ jobs:
         run: |
           dotnet build sdk/tests/fixtures/MacroDeck.Plugin.Testing.Tests.WellBehavedPlugin -c Release
           tar czf fixture-plugin.tar.gz \
-            -C sdk/tests/fixtures/MacroDeck.Plugin.Testing.Tests.WellBehavedPlugin/bin/Release/net10.0 .
+            -C sdk/tests/fixtures/MacroDeck.Plugin.Testing.Tests.WellBehavedPlugin/bin/Release/net11.0 .
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

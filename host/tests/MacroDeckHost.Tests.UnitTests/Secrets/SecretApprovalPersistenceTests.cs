@@ -259,7 +259,7 @@ public class SecretApprovalPersistenceTests
 	{
 		return JsonSerializer.Serialize(new Dictionary<string, JsonElement>
 		{
-			["flows"] = JsonDocument.Parse(Flows(block)).RootElement.Clone()
+			["flows"] = JsonElement.Parse(Flows(block))
 		});
 	}
 

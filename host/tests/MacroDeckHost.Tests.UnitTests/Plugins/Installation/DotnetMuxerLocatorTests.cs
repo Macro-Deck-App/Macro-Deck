@@ -140,6 +140,62 @@ internal sealed class DotnetMuxerLocatorTests
 	}
 
 	[Test]
+	public void Plugins_on_each_bundled_major_run_on_the_bundled_runtime_without_a_system_install()
+	{
+		var probes = 0;
+		var bundled = BundledRoot((NetCore, "10.0.15"),
+			(AspNetCore, "10.0.15"),
+			(NetCore, "11.0.0"),
+			(AspNetCore, "11.0.0"));
+		var locator = Locator(bundled, SystemMuxer(), Frameworks((NetCore, "11.0.0")), () => probes++);
+
+		var tenPlugin = locator.Locate([Requires(NetCore, "10.0.0"), Requires(AspNetCore, "10.0.0")]);
+		var elevenPlugin = locator.Locate([Requires(NetCore, "11.0.0"), Requires(AspNetCore, "11.0.0")]);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(tenPlugin?.Muxer.ExecutablePath, Is.EqualTo(Path.Combine(bundled, MuxerName)));
+			Assert.That(tenPlugin?.UnmetRequirement, Is.Null);
+			Assert.That(elevenPlugin?.Muxer.ExecutablePath, Is.EqualTo(Path.Combine(bundled, MuxerName)));
+			Assert.That(elevenPlugin?.UnmetRequirement, Is.Null);
+			Assert.That(probes, Is.Zero);
+		});
+	}
+
+	[Test]
+	public void The_bundled_runtime_versions_are_every_bundled_major_in_ascending_order()
+	{
+		var bundled = BundledRoot((NetCore, "11.0.0"),
+			(AspNetCore, "11.0.0"),
+			(NetCore, "10.0.15"),
+			(AspNetCore, "10.0.15"));
+
+		var versions = Locator(bundled, null, null).BundledRuntimeVersions();
+
+		Assert.That(versions, Is.EqualTo(new[] { new Version(10, 0, 15), new Version(11, 0, 0) }));
+	}
+
+	[Test]
+	public void Without_a_bundled_runtime_no_bundled_versions_are_reported()
+	{
+		var versions = Locator(Path.Combine(_root, "missing"), SystemMuxer(), Frameworks((NetCore, "11.0.0")))
+			.BundledRuntimeVersions();
+
+		Assert.That(versions, Is.Empty);
+	}
+
+	[Test]
+	public void A_plugin_on_a_major_that_is_not_bundled_is_not_rolled_onto_a_newer_bundled_major()
+	{
+		var bundled = BundledRoot((NetCore, "11.0.0"), (AspNetCore, "11.0.0"));
+		var locator = Locator(bundled, null, null);
+
+		var selection = locator.Locate([Requires(NetCore, "10.0.0"), Requires(AspNetCore, "10.0.0")]);
+
+		Assert.That(selection?.UnmetRequirement?.Name, Is.EqualTo(NetCore));
+	}
+
+	[Test]
 	public void A_system_install_is_not_probed_while_the_bundled_runtime_satisfies_the_plugin()
 	{
 		var probes = 0;

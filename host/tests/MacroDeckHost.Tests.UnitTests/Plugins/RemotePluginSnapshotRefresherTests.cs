@@ -221,9 +221,8 @@ public class RemotePluginSnapshotRefresherTests
 	{
 		var invoker = new RecordingInvoker
 		{
-			Result = JsonDocument.Parse(
-					"""{"providerName":"Rooftop","instances":[{"id":"roof","displayName":"Roof"}]}""")
-				.RootElement
+			Result = JsonElement.Parse(
+				"""{"providerName":"Rooftop","instances":[{"id":"roof","displayName":"Roof"}]}""")
 		};
 		var refresher = new RemotePluginSnapshotRefresher(invoker, new InMemorySnapshotStore());
 

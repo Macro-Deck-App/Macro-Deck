@@ -336,7 +336,7 @@ internal sealed class DeviceTileTreeClaimTests
 		Assert.Multiple(() =>
 		{
 			Assert.That(sent.Name, Is.EqualTo("change"));
-			Assert.That(JsonDocument.Parse(sent.Data.Utf8).RootElement.GetBoolean(), Is.False);
+			Assert.That(JsonElement.Parse(sent.Data.Utf8.Span).GetBoolean(), Is.False);
 			Assert.That(_fixture.Triggers.TriggerTypes, Is.Empty);
 		});
 	}
@@ -380,7 +380,7 @@ internal sealed class DeviceTileTreeClaimTests
 		Assert.Multiple(() =>
 		{
 			Assert.That(sent.Name, Is.EqualTo("change"));
-			Assert.That(JsonDocument.Parse(sent.Data.Utf8).RootElement.GetDouble(),
+			Assert.That(JsonElement.Parse(sent.Data.Utf8.Span).GetDouble(),
 				Is.EqualTo(expected).Within(1e-9));
 			Assert.That(_fixture.Triggers.TriggerTypes, Is.Empty);
 		});
@@ -394,7 +394,7 @@ internal sealed class DeviceTileTreeClaimTests
 		await SubmitAsync(DeviceInteractionKind.ShortPress);
 
 		var sent = _fixture.UiBroker.HostEvents.Single().Command;
-		Assert.That(JsonDocument.Parse(sent.Data.Utf8).RootElement.GetDouble(), Is.EqualTo(0.1).Within(1e-9));
+		Assert.That(JsonElement.Parse(sent.Data.Utf8.Span).GetDouble(), Is.EqualTo(0.1).Within(1e-9));
 	}
 
 	[TestCase(DeviceInteractionKind.ShortPress, 1.0, 0.1)]
@@ -468,7 +468,7 @@ internal sealed class DeviceTileTreeClaimTests
 			Assert.That(outcome, Is.EqualTo(DeviceInteractionOutcome.Accepted));
 			Assert.That(_fixture.UiOpener.OpenedWidgetIds, Is.EqualTo(new[] { "slider" }));
 			Assert.That(sent.Name, Is.EqualTo("change"));
-			Assert.That(JsonDocument.Parse(sent.Data.Utf8).RootElement.GetDouble(),
+			Assert.That(JsonElement.Parse(sent.Data.Utf8.Span).GetDouble(),
 				Is.EqualTo(expected).Within(1e-9));
 			Assert.That(_fixture.Triggers.TriggerTypes, Is.Empty);
 		});
@@ -477,7 +477,7 @@ internal sealed class DeviceTileTreeClaimTests
 	private double[] Levels =>
 	[
 		.. _fixture.UiBroker.HostEvents
-			.Select(sent => JsonDocument.Parse(sent.Command.Data.Utf8).RootElement.GetDouble())
+			.Select(sent => JsonElement.Parse(sent.Command.Data.Utf8.Span).GetDouble())
 	];
 
 	private static string SliderTree(double level, double? step)

@@ -67,7 +67,7 @@ public class UnlockedHostUpdateBackupTests
 		request.Headers.Add(FakeConnectionStartupFilter.ShapeHeader, nameof(FakeConnectionShape.Loopback));
 
 		var response = await _client.SendAsync(request);
-		var body = JsonDocument.Parse(await response.Content.ReadAsStringAsync()).RootElement;
+		var body = JsonElement.Parse(await response.Content.ReadAsStringAsync());
 
 		Assert.Multiple(() =>
 		{

@@ -381,7 +381,7 @@ public class CalendarTriggerSchedulerTests
 				providerId = CalendarEventProvider.ProviderIdValue,
 				eventId,
 				parameters,
-				filter = filter is null ? (JsonElement?)null : JsonDocument.Parse(filter).RootElement.Clone()
+				filter = filter is null ? (JsonElement?)null : JsonElement.Parse(filter)
 			},
 			children = Array.Empty<object>()
 		};

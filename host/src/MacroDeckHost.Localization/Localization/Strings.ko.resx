@@ -16291,6 +16291,9 @@ Macro Deck 웹사이트에서 다운로드한 후 설치한 AppImage, DEB 또는
   <data name="Settings.About.DotNetRuntime" xml:space="preserve">
     <value>.NET 런타임</value>
   </data>
+  <data name="Settings.About.BundledDotNetRuntimes" xml:space="preserve">
+    <value>포함된 .NET 런타임</value>
+  </data>
   <data name="Settings.About.Environment" xml:space="preserve">
     <value>환경</value>
   </data>

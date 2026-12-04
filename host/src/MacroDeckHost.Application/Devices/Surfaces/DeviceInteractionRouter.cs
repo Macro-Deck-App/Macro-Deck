@@ -164,7 +164,7 @@ public sealed class DeviceInteractionRouter
 				var idle = _dragIdleCommit - (_timeProvider.GetUtcNow() - lastReportAt);
 				if (idle > TimeSpan.Zero)
 				{
-					await Task.WhenAny(woken, Task.Delay(idle, _timeProvider));
+					await woken.WaitAsync(idle, _timeProvider).ConfigureAwait(ConfigureAwaitOptions.SuppressThrowing);
 					continue;
 				}
 

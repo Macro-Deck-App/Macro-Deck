@@ -128,3 +128,26 @@ test('the bundled runtime channels include the target framework the host builds 
   assert.ok(match, 'Directory.Build.props declares a netX.Y TargetFramework');
   assert.ok(config.channels.includes(match[1]), `bundled-runtimes.json lists channel ${match[1]}`);
 });
+
+test('the newest runtime is staged last whatever order the channels are listed in', () => {
+  const archives = resolveDotnetRuntimes(
+    { channels: ['11.0', '10.0'] },
+    { '10.0': ten, '11.0': eleven },
+    '11.0.1',
+    'osx-arm64',
+  );
+  assert.deepEqual(
+    archives.map((archive) => archive.version),
+    ['10.0.14', '11.0.1'],
+  );
+});
+
+test('the bundled runtime channels include the framework plugin-facing packages target', () => {
+  const config = JSON.parse(
+    readFileSync(fileURLToPath(new URL('../dotnet-runtime/bundled-runtimes.json', import.meta.url)), 'utf8'),
+  );
+  const props = readFileSync(fileURLToPath(new URL('../../Directory.Build.props', import.meta.url)), 'utf8');
+  const match = /<PluginTargetFramework>net(\d+\.\d+)<\/PluginTargetFramework>/.exec(props);
+  assert.ok(match, 'Directory.Build.props declares a netX.Y PluginTargetFramework');
+  assert.ok(config.channels.includes(match[1]), `bundled-runtimes.json lists channel ${match[1]}`);
+});

@@ -16288,6 +16288,9 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
   <data name="Settings.About.DotNetRuntime" xml:space="preserve">
     <value>.NET-Runtime</value>
   </data>
+  <data name="Settings.About.BundledDotNetRuntimes" xml:space="preserve">
+    <value>Mitgelieferte .NET-Runtimes</value>
+  </data>
   <data name="Settings.About.Environment" xml:space="preserve">
     <value>Umgebung</value>
   </data>

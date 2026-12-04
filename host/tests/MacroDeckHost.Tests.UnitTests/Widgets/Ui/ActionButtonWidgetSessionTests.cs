@@ -950,7 +950,7 @@ public class ActionButtonWidgetSessionTests
 		FakeWidgetIconService? iconService = null,
 		string? variableScopeWidgetId = null)
 	{
-		var config = ActionButtonWidgetData.Parse(JsonDocument.Parse(data).RootElement);
+		var config = ActionButtonWidgetData.Parse(JsonElement.Parse(data));
 		var configState = new UiState<ActionButtonWidgetData>(config);
 		var activeState = new UiState<string?>(config.InitialStateId);
 		var labelText = new UiState<string?>(initialLabel ?? config.Resolve(activeState.Peek()).Label);

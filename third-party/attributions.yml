@@ -328,5 +328,5 @@ assets:
     license: MIT
     copyright: .NET Foundation and Contributors
     note: >-
-      Bundled in the host's runtime folder. The runtime archive's own LICENSE.txt and
-      ThirdPartyNotices.txt ship alongside it in that folder.
+      Bundled in the host's runtime folder, one runtime per bundled .NET major. Each runtime
+      archive's own LICENSE.txt and ThirdPartyNotices.txt ship in that folder's notices/<version>.

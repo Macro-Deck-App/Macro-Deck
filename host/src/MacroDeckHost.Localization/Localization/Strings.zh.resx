@@ -16291,6 +16291,9 @@ Macro Deck 是通过 APT 软件源安装的，因此新版本在那里发布后�
   <data name="Settings.About.DotNetRuntime" xml:space="preserve">
     <value>.NET 运行时</value>
   </data>
+  <data name="Settings.About.BundledDotNetRuntimes" xml:space="preserve">
+    <value>随附的 .NET 运行时</value>
+  </data>
   <data name="Settings.About.Environment" xml:space="preserve">
     <value>环境</value>
   </data>

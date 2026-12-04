@@ -263,7 +263,7 @@ internal sealed class VoicemeeterMacroDeck2Migration : IIntegrationMigration
 
 		try
 		{
-			config = JsonDocument.Parse(configuration).RootElement.Clone();
+			config = JsonElement.Parse(configuration);
 			return config.ValueKind == JsonValueKind.Object;
 		}
 		catch (JsonException)

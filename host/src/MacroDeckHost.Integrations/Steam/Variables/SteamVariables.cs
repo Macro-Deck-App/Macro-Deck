@@ -227,7 +227,8 @@ internal static class SteamVariables
 
 	internal static double Hours(long minutes)
 	{
-		return Math.Round(minutes / 60d, 1, MidpointRounding.AwayFromZero);
+		// Rounds whole tenths of an hour: the binary value of minutes / 60 can sit just below a midpoint.
+		return Math.Round(minutes / 6d, MidpointRounding.AwayFromZero) / 10;
 	}
 
 	private static VariableDefinition Define(

@@ -103,6 +103,6 @@ internal sealed class FakeEventSubClient : ITwitchEventSubClient
 
 	private static JsonElement Payload(string json)
 	{
-		return JsonDocument.Parse(json).RootElement.Clone();
+		return JsonElement.Parse(json);
 	}
 }

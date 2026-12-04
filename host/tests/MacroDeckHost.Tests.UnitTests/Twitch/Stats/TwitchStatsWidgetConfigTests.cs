@@ -108,7 +108,7 @@ internal sealed class TwitchStatsWidgetConfigTests
 		await manager.ReloadAsync(config);
 		var descriptor = integration.GetWidgetTypes().Single(type => type.Id == StreamStatsWidgetType.LocalId);
 		var schema = JsonSchema.FromText(descriptor.DataSchema!);
-		var defaults = JsonDocument.Parse(descriptor.DefaultData!).RootElement;
+		var defaults = JsonElement.Parse(descriptor.DefaultData!);
 
 		var host = Render(defaults);
 		host.ById(StreamStatsWidgetType.StyleKey).Change("value");

@@ -90,7 +90,7 @@ internal static class ProbeLocator
 			ProbeName,
 			"bin",
 			configuration,
-			"net10.0");
+			"net11.0");
 		if (!File.Exists(Path.Combine(output, FileName(ProbeName))))
 		{
 			throw new InvalidOperationException($"{ProbeName} was not found under '{output}'. Build it first.");

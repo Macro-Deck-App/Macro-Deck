@@ -167,7 +167,7 @@ public class WidgetPortabilityServiceTests
 
 		var importedButton = import.Data!.Single(w => w.Type == WidgetTypeIds.ActionButton);
 		var importedSlider = import.Data!.Single(w => w.Type == WidgetTypeIds.Slider);
-		var config = ActionButtonWidgetData.Parse(JsonDocument.Parse(importedButton.Data!).RootElement);
+		var config = ActionButtonWidgetData.Parse(JsonElement.Parse(importedButton.Data!));
 		var onIcon = config.ResolveIcon("on")!.Icon;
 		var offIcon = config.ResolveIcon("off")!.Icon;
 		var onIconEntity = Guid.TryParse(onIcon.Reference, out var onIconId)
@@ -241,7 +241,7 @@ public class WidgetPortabilityServiceTests
 		Assert.That(import.Success, Is.True);
 
 		var importedButton = import.Data!.Single();
-		var config = ActionButtonWidgetData.Parse(JsonDocument.Parse(importedButton.Data!).RootElement);
+		var config = ActionButtonWidgetData.Parse(JsonElement.Parse(importedButton.Data!));
 		var onIcon = config.ResolveIcon("on")!.Icon;
 		var offIcon = config.ResolveIcon("off")!.Icon;
 		var onIconEntity = Guid.TryParse(onIcon.Reference, out var onIconId)
@@ -332,10 +332,10 @@ public class WidgetPortabilityServiceTests
 		var importedSlider = created.Single(w => w.Type == WidgetTypeIds.Slider);
 
 		var flatData = JsonNode.Parse(flat.Data!)!.AsObject();
-		var flatIcon = ActionButtonWidgetData.Parse(JsonDocument.Parse(flat.Data!).RootElement).ResolveIcon(null)!.Icon;
-		var onIcon = ActionButtonWidgetData.Parse(JsonDocument.Parse(stateful.Data!).RootElement).ResolveIcon("on")!
+		var flatIcon = ActionButtonWidgetData.Parse(JsonElement.Parse(flat.Data!)).ResolveIcon(null)!.Icon;
+		var onIcon = ActionButtonWidgetData.Parse(JsonElement.Parse(stateful.Data!)).ResolveIcon("on")!
 			.Icon;
-		var sliderIcon = SliderWidgetData.Parse(JsonDocument.Parse(importedSlider.Data!).RootElement).Icon!.Value;
+		var sliderIcon = SliderWidgetData.Parse(JsonElement.Parse(importedSlider.Data!)).Icon!.Value;
 
 		Assert.Multiple(() =>
 		{

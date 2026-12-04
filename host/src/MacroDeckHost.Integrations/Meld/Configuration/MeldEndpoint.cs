@@ -9,7 +9,13 @@ internal static class MeldEndpoint
 
 	public static Uri Build(string host, int port)
 	{
-		var builder = new UriBuilder("ws", host.Trim(), port);
+		var value = host.Trim();
+		if (Uri.CheckHostName(value) == UriHostNameType.Unknown)
+		{
+			throw new UriFormatException($"'{value}' is not a host name or address.");
+		}
+
+		var builder = new UriBuilder("ws", value, port);
 		return builder.Uri;
 	}
 

@@ -29,6 +29,14 @@ internal sealed class MeldEndpointTests
 		Assert.That(uri.ToString(), Is.EqualTo("ws://[::1]:13376/"));
 	}
 
+	[TestCase("localhost/meld")]
+	[TestCase("streaming pc")]
+	[TestCase("")]
+	public void Build_rejects_a_value_that_is_not_a_host(string host)
+	{
+		Assert.Throws<UriFormatException>(() => MeldEndpoint.Build(host, 13376));
+	}
+
 	[TestCase("127.0.0.1")]
 	[TestCase("localhost")]
 	[TestCase("LOCALHOST")]

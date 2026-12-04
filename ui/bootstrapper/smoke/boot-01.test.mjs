@@ -40,7 +40,7 @@ let current = null;
 function pluginBuildDirectory() {
   return process.env.SMOKE_PLUGIN_BUILD_DIR
     ?? join(repositoryRoot, 'sdk', 'tests', 'fixtures', 'MacroDeck.Plugin.Testing.Tests.WellBehavedPlugin', 'bin',
-      'Release', 'net10.0');
+      'Release', 'net11.0');
 }
 
 async function waitForExit(child, timeoutMs = 90_000) {
