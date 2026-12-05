@@ -1701,7 +1701,7 @@ internal static class ActionButtonWidgetConfigView
 				[
 					new UiWhen
 					{
-						Key = $"selected-when-{state.Id}",
+						Key = $"selected-when-{ShortKey(state.Id)}",
 						// Structural, not VisibleWhen: which state is selected is the state row's own choice,
 						// not a question about another field's rendered value.
 						Condition = () => EffectiveSelectedStateId() == state.Id,
@@ -1710,7 +1710,7 @@ internal static class ActionButtonWidgetConfigView
 							Key = "selected",
 							Children =
 							[
-								// Every chrome key below carries this state's id, and the root section's
+								// Every chrome key below carries this state's short key, and the root section's
 								// counterparts are keyed apart again: chrome inside an array item composes
 								// its id from the enclosing structural scope, not from the item, so two
 								// items both keyed "appearance-heading" are one id. Only the selected item
@@ -1720,10 +1720,10 @@ internal static class ActionButtonWidgetConfigView
 								// there, which is a duplicate id the renderer rejects the whole patch for.
 								new UiHeading
 								{
-									Key = $"state-appearance-heading-{state.Id}",
+									Key = $"state-appearance-heading-{ShortKey(state.Id)}",
 									Text = AppStrings.Widgets.Editor.Appearance()
 								},
-								BuildIconProviderSection($"-{state.Id}"),
+								BuildIconProviderSection($"-{ShortKey(state.Id)}"),
 								BuildStateAppearance(state.Id)
 							]
 						}
@@ -2011,7 +2011,7 @@ internal static class ActionButtonWidgetConfigView
 			};
 		}
 
-		// keySuffix keys this section apart per call site (a state item passes its state's id, the root
+		// keySuffix keys this section apart per call site (a state item passes its state's short key, the root
 		// appearance section passes nothing) - see BuildStateItem for why an array item's chrome has to.
 		UiElement BuildIconProviderSection(string keySuffix = "")
 		{

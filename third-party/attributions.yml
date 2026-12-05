@@ -290,12 +290,13 @@ assets:
       file carries a no-redistribution notice from WebAilesi; the maintainer is asking the SinusBot developer for
       permission.
     note: >-
-      OBS Studio, Streamer.bot, Meld, Streamlabs Desktop, SinusBot, Google Calendar, SoundPad and AutoHotkey logos. Trademarks of
-      their respective owners. The Google Calendar logo is Google's 2026 icon from Wikimedia Commons
+      OBS Studio, Streamer.bot, Meld, Streamlabs Desktop, SinusBot, Google Calendar, SoundPad, AutoHotkey and Voicemod logos.
+      Trademarks of their respective owners. The Google Calendar logo is Google's 2026 icon from Wikimedia Commons
       (File:Google_Calendar_icon_(2026).svg), with editor metadata and inline styles removed and a viewBox added.
       The SoundPad logo is Leppsoft's own, from leppsoft.com/soundpad/images/logos/main-128.png. The AutoHotkey
       icon is the branded file_type_autohotkey.svg from vscode-icons (github.com/vscode-icons/vscode-icons),
-      unmodified; vscode-icons licenses branded icons under their owner's copyright.
+      unmodified; vscode-icons licenses branded icons under their owner's copyright. The Voicemod logo is Voicemod's own
+      app icon, from voicemod.net (apple-touch-icon-152x152.png), unmodified.
     paths:
       - host/src/MacroDeckHost.Integrations/Obs/Icons/obs-icon.svg
       - host/src/MacroDeckHost.Integrations/Streamerbot/Icons/streamerbot-icon.svg
@@ -305,6 +306,7 @@ assets:
       - host/src/MacroDeckHost.Integrations/GoogleCalendar/Icons/google-calendar-icon.svg
       - host/src/MacroDeckHost.Integrations/SoundPad/Icons/soundpad-icon.png
       - host/src/MacroDeckHost.Integrations/AutoHotkey/Icons/autohotkey-icon.svg
+      - host/src/MacroDeckHost.Integrations/Voicemod/Icons/voicemod-icon.png
 
   - name: Weather icons (Makin-Things/weather-icons)
     url: https://github.com/Makin-Things/weather-icons
