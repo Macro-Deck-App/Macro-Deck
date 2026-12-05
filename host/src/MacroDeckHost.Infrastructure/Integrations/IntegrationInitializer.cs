@@ -1,5 +1,6 @@
 using System.Collections.Concurrent;
 using MacroDeckHost.Application.Mcp;
+using MacroDeckHost.Application.Applications;
 using MacroDeckHost.Application.Batteries;
 using MacroDeckHost.Application.Calendar;
 using MacroDeckHost.Application.Email;
@@ -89,6 +90,7 @@ public sealed class IntegrationInitializer
 	private readonly IHostHttp? _http;
 	private readonly ICompanionDeviceApi? _companionDevices;
 	private readonly IDesktopNotifier? _desktopNotifications;
+	private readonly HostBrowserService? _browser;
 
 	private readonly ConcurrentDictionary<string, byte> _attempted = new(StringComparer.Ordinal);
 
@@ -153,8 +155,10 @@ public sealed class IntegrationInitializer
 		EmailHostServices? emailServices = null,
 		IDesktopNotifier? desktopNotifications = null,
 		IWidgetDataWriter? widgetDataWriter = null,
-		ISvgUiResourceRasterizer? svgRasterizer = null)
+		ISvgUiResourceRasterizer? svgRasterizer = null,
+		HostBrowserService? browser = null)
 	{
+		_browser = browser;
 		_widgetDataWriter = widgetDataWriter;
 		_svgRasterizer = svgRasterizer;
 		_desktopNotifications = desktopNotifications;
@@ -259,7 +263,8 @@ public sealed class IntegrationInitializer
 			_http,
 			_companionDevices,
 			RenewMusicPlayerApi(integration.Id),
-			_desktopNotifications);
+			_desktopNotifications,
+			_browser?.ForIntegration(integration.Id));
 
 		// IIntegration.IsInitialized has no setter, so it is the SDK's own word on whether initialization
 		// finished, not on whether it was attempted. Shutdown needs the latter to avoid leaking whatever a

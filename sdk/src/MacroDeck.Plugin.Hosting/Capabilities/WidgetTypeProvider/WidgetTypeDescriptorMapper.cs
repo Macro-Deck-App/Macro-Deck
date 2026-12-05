@@ -18,6 +18,7 @@ internal static class WidgetTypeDescriptorMapper
 			DefaultData = widgetType.DefaultData,
 			DataSchema = widgetType.DataSchema,
 			HasConfiguration = widgetType.HasConfiguration,
+			HasSetup = widgetType.HasSetup,
 			SupportsFlows = widgetType.SupportsFlows,
 			AppearanceProperties = widgetType.AppearanceProperties is { } properties
 				? [.. properties.Select(property => (int)property)]

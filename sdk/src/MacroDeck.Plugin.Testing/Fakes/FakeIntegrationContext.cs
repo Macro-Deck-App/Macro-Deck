@@ -9,6 +9,7 @@ using MacroDeck.Sdk.Decks;
 using MacroDeck.Sdk.Events;
 using MacroDeck.Sdk.Http;
 using MacroDeck.Sdk.Limits;
+using MacroDeck.Sdk.Links;
 using MacroDeck.Sdk.Locale;
 using MacroDeck.Sdk.Messaging;
 using MacroDeck.Sdk.MusicPlayer;
@@ -72,6 +73,7 @@ public sealed class FakeIntegrationContext : IIntegrationContext
 		CompanionDevices = new FakeCompanionDeviceApi();
 		MusicPlayers = new FakeMusicPlayerApi();
 		DesktopNotifications = new FakeDesktopNotifier();
+		Browser = new FakeHostBrowser();
 	}
 
 	/// <summary>The plugin's own variables - see <see cref="FakeVariableApi" />.</summary>
@@ -262,6 +264,13 @@ public sealed class FakeIntegrationContext : IIntegrationContext
 
 	/// <inheritdoc />
 	IDesktopNotifier IIntegrationContext.DesktopNotifications => DesktopNotifications;
+
+	/// <summary>The web pages opened on the computer Macro Deck runs on - see <see cref="FakeHostBrowser" />.
+	/// <see cref="PluginTestHarness" /> also registers it as the plugin's <see cref="IHostBrowser" />.</summary>
+	public FakeHostBrowser Browser { get; }
+
+	/// <inheritdoc />
+	IHostBrowser IIntegrationContext.Browser => Browser;
 
 	/// <inheritdoc />
 	IUiResourceRegistry IIntegrationContext.UiResources => UiResources;

@@ -485,6 +485,21 @@ public class RemoteIntegrationContextTests
 	}
 
 	[Test]
+	public async Task A_widget_type_registers_its_setup()
+	{
+		var widgetTypes = new RemoteWidgetTypeProviderContext(_invoker);
+
+		await widgetTypes.RegisterWidgetTypeAsync(new WidgetTypeDescriptor("panel",
+			LocalizedText.FromLiteral("Panel"),
+			DataSchema: "{}")
+		{
+			HasSetup = true
+		});
+
+		Assert.That(((WidgetTypesRegisterArguments)_invoker.LastArguments!).WidgetType.HasSetup, Is.True);
+	}
+
+	[Test]
 	public async Task A_widget_type_registers_its_default_short_press_action()
 	{
 		var widgetTypes = new RemoteWidgetTypeProviderContext(_invoker);
@@ -661,6 +676,12 @@ public class RemoteIntegrationContextTests
 		foreach (var operation in HostOperations.DesktopNotifications.All)
 		{
 			covered.Add((HostApis.DesktopNotifications, operation));
+		}
+
+		// browser is covered by RemoteHostBrowserTests.
+		foreach (var operation in HostOperations.Browser.All)
+		{
+			covered.Add((HostApis.Browser, operation));
 		}
 
 		var declared = HostApis.All.SelectMany(api => HostOperations.For(api).Select(operation => (api, operation)));

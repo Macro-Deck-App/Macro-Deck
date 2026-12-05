@@ -45,6 +45,7 @@ public static class ProtocolErrorMessages
 			[ProtocolErrorCodes.CompanionDevicesNotAllowed] = "This plugin is not allowed to use Companion devices.",
 			[ProtocolErrorCodes.DesktopNotificationsNotAllowed]
 				= "This plugin is not allowed to show desktop notifications.",
+			[ProtocolErrorCodes.BrowserNotAllowed] = "This plugin is not allowed to open web pages on this computer.",
 			[ProtocolErrorCodes.WidgetNotFound] = "No widget matches this id.",
 			[ProtocolErrorCodes.WidgetNotOwned] = "The widget's type is not provided by this plugin.",
 			[ProtocolErrorCodes.WidgetDataInvalid] = "The widget data is not valid for its type.",

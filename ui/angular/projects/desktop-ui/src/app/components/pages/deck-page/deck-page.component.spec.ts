@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 
 import { GridWidget, WidgetType, computeCellDimensions, iconSizeBucket, parseWidgetData } from '@macro-deck/runtime';
-import { IconPrefetchService, ProfileService, WidgetClipboardService, WidgetStyleClipboardService } from '@shared';
+import { IconPrefetchService, ProfileService, WidgetClipboardService, WidgetStyleClipboardService, WidgetTypeCatalogService, type WidgetTypeInfo } from '@shared';
 import { IconPackService } from '../../../services/icon-pack.service';
 import { PortabilityService } from '../../../services/portability.service';
 import { WidgetSelectionService } from '../../../services/widget-selection.service';
@@ -815,5 +815,97 @@ describe('DeckPageComponent copy and paste style', () => {
 
     expect(deckError(component)).toBeTruthy();
     expect(styleClipboard.style()).toBe('style-1');
+  });
+});
+
+describe('DeckPageComponent adding a widget', () => {
+  const sliderDefaults = { orientation: 'horizontal', label: '' };
+  let folderStub: { selectedFolderId: jasmine.Spy; folders: jasmine.Spy; addWidgetAt: jasmine.Spy; widgetSpanError: jasmine.Spy };
+  let router: { navigate: jasmine.Spy };
+
+  function typeInfo(id: string, supportsSetup: boolean): WidgetTypeInfo {
+    return {
+      id, providerId: 'macro-deck', isBuiltIn: true, defaultData: id === WidgetType.Slider ? sliderDefaults : {},
+      supportsConfigUi: true, supportsSetup, configUiModelVersion: 1,
+    };
+  }
+
+  function createComponent(): DeckPageComponent {
+    TestBed.configureTestingModule({
+      providers: [
+        provideZonelessChangeDetection(),
+        ...provideLocalizationTesting(),
+        { provide: FolderService, useValue: folderStub },
+        { provide: ProfileService, useValue: { isCurrentProfileLocked: () => false, selectedProfileId: () => 'p1' } },
+        { provide: PortabilityService, useValue: {} },
+        { provide: IconPackService, useValue: {} },
+        { provide: IconPrefetchService, useValue: { prefetch: jasmine.createSpy('prefetch') } },
+        { provide: FileOpenService, useValue: { pending: signal([]), claim: () => null } },
+        { provide: Router, useValue: router },
+        {
+          provide: WidgetTypeCatalogService,
+          useValue: { types: signal([typeInfo(WidgetType.ActionButton, false), typeInfo(WidgetType.Slider, true)]) },
+        },
+      ],
+    });
+    return TestBed.createComponent(DeckPageComponent).componentInstance;
+  }
+
+  beforeEach(() => {
+    router = { navigate: jasmine.createSpy('navigate').and.resolveTo(true) };
+    folderStub = {
+      selectedFolderId: jasmine.createSpy('selectedFolderId').and.returnValue('current-folder'),
+      folders: jasmine.createSpy('folders').and.returnValue([]),
+      addWidgetAt: jasmine.createSpy('addWidgetAt').and.resolveTo(widget({ id: 'new-widget' })),
+      widgetSpanError: jasmine.createSpy('widgetSpanError').and.returnValue(null),
+    };
+  });
+
+  it('adds a type without a setup straight away and opens its editor', async () => {
+    const component = createComponent();
+    component.onCellClick({ x: 2, y: 3 });
+
+    await component.onWidgetTypeSelected(WidgetType.ActionButton);
+
+    expect(component.pendingSetup()).toBeNull();
+    expect(folderStub.addWidgetAt).toHaveBeenCalledOnceWith(2, 3, WidgetType.ActionButton, undefined);
+    expect(router.navigate).toHaveBeenCalledWith(['/deck/widgets', 'new-widget']);
+  });
+
+  it('asks for the setup of a type that offers one before adding anything', async () => {
+    const component = createComponent();
+    component.onCellClick({ x: 2, y: 3 });
+
+    await component.onWidgetTypeSelected(WidgetType.Slider);
+
+    expect(folderStub.addWidgetAt).not.toHaveBeenCalled();
+    expect(component.pendingSetup()?.position).toEqual({ x: 2, y: 3 });
+    expect(component.pendingSetup()?.type.id).toBe(WidgetType.Slider);
+    expect(component.showTypeSelector()).toBeFalse();
+  });
+
+  it('adds the widget with the data the setup produced and opens its editor', async () => {
+    const component = createComponent();
+    component.onCellClick({ x: 2, y: 3 });
+    await component.onWidgetTypeSelected(WidgetType.Slider);
+    const setupData = { ...sliderDefaults, valueVariable: 'volume', label: 'Volume' };
+
+    await component.onSetupCompleted(setupData);
+
+    expect(folderStub.addWidgetAt).toHaveBeenCalledOnceWith(2, 3, WidgetType.Slider, setupData);
+    expect(router.navigate).toHaveBeenCalledWith(['/deck/widgets', 'new-widget']);
+    expect(component.pendingSetup()).toBeNull();
+  });
+
+  it('adds nothing when the setup is cancelled', async () => {
+    const component = createComponent();
+    component.onCellClick({ x: 2, y: 3 });
+    await component.onWidgetTypeSelected(WidgetType.Slider);
+
+    component.onSetupCancelled();
+
+    expect(component.pendingSetup()).toBeNull();
+    expect(folderStub.addWidgetAt).not.toHaveBeenCalled();
+    expect(router.navigate).not.toHaveBeenCalled();
   });
 });

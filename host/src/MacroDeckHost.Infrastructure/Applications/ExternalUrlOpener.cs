@@ -21,6 +21,8 @@ public sealed class ExternalUrlOpener : IExternalUrlOpener
 		_applications = applications;
 	}
 
+	public bool IsSupported => _applications.IsSupported;
+
 	public Result<ExternalUrlOpenError> Open(string? url)
 	{
 		if (!ExternalUrls.TryNormalizeWebUrl(url, out var normalized))

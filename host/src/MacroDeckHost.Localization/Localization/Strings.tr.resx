@@ -18222,7 +18222,7 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
     <value>Arka plan</value>
   </data>
   <data name="Settings.Startup.Description" xml:space="preserve">
-    <value>Bilgisayarınıza oturum açtığınızda Macro Deck'in otomatik olarak başlatılıp başlatılmayacağını denetleyin.</value>
+    <value>Bilgisayarınıza oturum açtığınızda Macro Deck'in başlatılıp başlatılmayacağını ve başlarken penceresini açıp açmayacağını denetleyin.</value>
   </data>
   <data name="Settings.Startup.HideDockIconDescription" xml:space="preserve">
     <value>Pencereyi kapattığınızda Macro Deck'i Dock'tan kaldırıp menü çubuğunda bırakır. Küçültme Dock simgesini tutar; oturum açılırken gizli başlatılan bir çalıştırma ise hiç göstermez.</value>
@@ -18231,7 +18231,7 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
     <value>Arka planda çalışırken Dock simgesini gizle</value>
   </data>
   <data name="Settings.Startup.StartMinimizedDescription" xml:space="preserve">
-    <value>Oturum açıldığında başlatılırsa pencereyi açmak yerine sistem tepsisinde gizli başlar.</value>
+    <value>Hem oturum açıldığında hem de Macro Deck'i kendiniz açtığınızda, pencereyi açmak yerine sistem tepsisinde gizli başlar. Pencereyi göstermek için Macro Deck'i yeniden açın.</value>
   </data>
   <data name="Settings.Startup.StartMinimizedLabel" xml:space="preserve">
     <value>Tepsiye küçültülmüş başlat</value>
@@ -22623,6 +22623,15 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
   <data name="Widgets.SamplePreview.WeatherLocation" xml:space="preserve">
     <value>Örnek şehir</value>
   </data>
+  <data name="Widgets.Setup.Title" xml:space="preserve">
+    <value>{name} ayarlayın</value>
+  </data>
+  <data name="Widgets.Setup.Skip" xml:space="preserve">
+    <value>Atla</value>
+  </data>
+  <data name="Widgets.Setup.Unavailable" xml:space="preserve">
+    <value>Bu widget'ın kurulumu şu anda kullanılamıyor. Widget'ı eklemek ve düzenleyicide yapılandırmak için atlayın.</value>
+  </data>
   <data name="Widgets.Slider.ChangeIcon" xml:space="preserve">
     <value>Simgeyi değiştir</value>
   </data>
@@ -22673,6 +22682,9 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
   </data>
   <data name="Widgets.Slider.SelectedIconAlt" xml:space="preserve">
     <value>Seçilen simge</value>
+  </data>
+  <data name="Widgets.Slider.SetupIntro" xml:space="preserve">
+    <value>Bu kaydırıcının gösterdiği ve değiştirdiği değişkeni seçin. Kaydırıcıyı sürüklemek değişkenin değerini ayarlar.</value>
   </data>
   <data name="Widgets.Slider.ShowLabel" xml:space="preserve">
     <value>Etiketi göster</value>
@@ -26625,6 +26637,500 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
   </data>
   <data name="Integrations.Clipboard.Variables.Text" xml:space="preserve">
     <value>Pano metni</value>
+  </data>
+  <data name="Integrations.Jira.Config.UnknownStep" xml:space="preserve">
+    <value>Bu kurulum adımı bilinmiyor. Kurulumu yeniden başlatın.</value>
+  </data>
+  <data name="Integrations.Jira.Config.EnterName" xml:space="preserve">
+    <value>Bu Jira sitesi için bir ad girin.</value>
+  </data>
+  <data name="Integrations.Jira.Config.EnterSite" xml:space="preserve">
+    <value>Jira Cloud adresinizi girin, örneğin {exampleUrl}.</value>
+  </data>
+  <data name="Integrations.Jira.Config.EnterEmail" xml:space="preserve">
+    <value>Atlassian hesabınızın e-posta adresini girin.</value>
+  </data>
+  <data name="Integrations.Jira.Config.EnterApiToken" xml:space="preserve">
+    <value>Bir Atlassian API belirteci girin.</value>
+  </data>
+  <data name="Integrations.Jira.Config.AuthenticationFailed" xml:space="preserve">
+    <value>Jira bu e-posta adresini ve API belirtecini kabul etmedi.</value>
+  </data>
+  <data name="Integrations.Jira.Config.QueriesInvalid" xml:space="preserve">
+    <value>Kayıtlı aramalar okunamadı. Her arama için bir ad ve bir JQL sorgusu girin.</value>
+  </data>
+  <data name="Integrations.Jira.Config.QueryNameMissing" xml:space="preserve">
+    <value>Her kayıtlı aramanın bir adı olmalıdır.</value>
+  </data>
+  <data name="Integrations.Jira.Config.QueryJqlMissing" xml:space="preserve">
+    <value>Kayıtlı arama {name} için bir JQL sorgusu gerekiyor.</value>
+  </data>
+  <data name="Integrations.Jira.Config.IssueKeyInvalid" xml:space="preserve">
+    <value>{key} bir talep anahtarı değil. PROJ-123 gibi bir anahtar kullanın.</value>
+  </data>
+  <data name="Integrations.Jira.Config.RefreshIntervalTooShort" xml:space="preserve">
+    <value>Yenileme aralığı en az {seconds} saniye olmalıdır.</value>
+  </data>
+  <data name="Integrations.Jira.Config.QueryRejected" xml:space="preserve">
+    <value>Jira, {name} aramasını reddetti: {reason}</value>
+  </data>
+  <data name="Integrations.Jira.Config.QueryRejectedPlain" xml:space="preserve">
+    <value>Jira, {name} aramasını reddetti. Aramanın JQL'ini kontrol edin.</value>
+  </data>
+  <data name="Integrations.Jira.Config.NamePlaceholder" xml:space="preserve">
+    <value>Jira'm</value>
+  </data>
+  <data name="Integrations.Jira.Config.SiteLabel" xml:space="preserve">
+    <value>Jira sitesi</value>
+  </data>
+  <data name="Integrations.Jira.Config.SiteDescription" xml:space="preserve">
+    <value>Jira Cloud sitenizin adresi ya da yalnızca .atlassian.net öncesindeki adı.</value>
+  </data>
+  <data name="Integrations.Jira.Config.EmailLabel" xml:space="preserve">
+    <value>E-posta adresi</value>
+  </data>
+  <data name="Integrations.Jira.Config.EmailDescription" xml:space="preserve">
+    <value>Atlassian'da oturum açtığınız e-posta adresi.</value>
+  </data>
+  <data name="Integrations.Jira.Config.EmailPlaceholder" xml:space="preserve">
+    <value>ad@example.com</value>
+  </data>
+  <data name="Integrations.Jira.Config.ApiTokenLabel" xml:space="preserve">
+    <value>API belirteci</value>
+  </data>
+  <data name="Integrations.Jira.Config.ApiTokenDescription" xml:space="preserve">
+    <value>Atlassian hesabınızdan bir API belirteci. Macro Deck bu hesabın izinleriyle işlem yapar.</value>
+  </data>
+  <data name="Integrations.Jira.Config.ConnectionTitle" xml:space="preserve">
+    <value>Jira'ya bağlan</value>
+  </data>
+  <data name="Integrations.Jira.Config.ConnectionDescription" xml:space="preserve">
+    <value>Macro Deck, e-posta adresiniz ve bir API belirteciyle Jira Cloud'a bağlanır.</value>
+  </data>
+  <data name="Integrations.Jira.Config.TokenLinkLabel" xml:space="preserve">
+    <value>API belirteci oluştur</value>
+  </data>
+  <data name="Integrations.Jira.Config.QueriesLabel" xml:space="preserve">
+    <value>Kayıtlı aramalar</value>
+  </data>
+  <data name="Integrations.Jira.Config.QueriesDescription" xml:space="preserve">
+    <value>Her aramanın bir adı ve bir JQL sorgusu vardır. Macro Deck eşleşen talepleri bir değişkende sayar.</value>
+  </data>
+  <data name="Integrations.Jira.Config.IssueItemLabel" xml:space="preserve">
+    <value>Talep anahtarı</value>
+  </data>
+  <data name="Integrations.Jira.Config.IssuesLabel" xml:space="preserve">
+    <value>İzlenen talepler</value>
+  </data>
+  <data name="Integrations.Jira.Config.IssuesDescription" xml:space="preserve">
+    <value>Durumu, özeti ve atananı değişkenlere dönüşen talepler.</value>
+  </data>
+  <data name="Integrations.Jira.Config.BoardLabel" xml:space="preserve">
+    <value>Sprint panoları</value>
+  </data>
+  <data name="Integrations.Jira.Config.BoardDescription" xml:space="preserve">
+    <value>Etkin sprintleri değişkenlere dönüşen Scrum panoları. Her pano kendi değişken kümesini alır.</value>
+  </data>
+  <data name="Integrations.Jira.Config.BoardNotListed" xml:space="preserve">
+    <value>{id} panosu bu sitenin Scrum panolarından biri değil.</value>
+  </data>
+  <data name="Integrations.Jira.Config.WatchTitle" xml:space="preserve">
+    <value>Neyin izleneceğini seçin</value>
+  </data>
+  <data name="Integrations.Jira.Config.WatchDescription" xml:space="preserve">
+    <value>Macro Deck'in güncel tutacağı aramaları, talepleri ve sprint panolarını seçin.</value>
+  </data>
+  <data name="Integrations.Jira.Config.RefreshIntervalLabel" xml:space="preserve">
+    <value>Yenileme aralığı</value>
+  </data>
+  <data name="Integrations.Jira.Config.RefreshIntervalDescription" xml:space="preserve">
+    <value>Macro Deck'in Jira'dan ne sıklıkla yeni veri isteyeceği, saniye cinsinden.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.Unauthorized" xml:space="preserve">
+    <value>Jira e-posta adresini ve API belirtecini kabul etmedi. Bağlantıyı yeniden ayarlayın.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.Forbidden" xml:space="preserve">
+    <value>Jira hesabınızın bunu yapmasına izin verilmiyor.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.NotFound" xml:space="preserve">
+    <value>Jira istenen şeyi bulamadı.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.RateLimited" xml:space="preserve">
+    <value>Jira, Macro Deck'ten yavaşlamasını istedi. Kısa süre içinde yeniden denenecek.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.Timeout" xml:space="preserve">
+    <value>Jira'nın yanıt vermesi çok uzun sürdü.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.Incompatible" xml:space="preserve">
+    <value>Jira beklenmedik bir yanıt verdi. Site adresini kontrol edin.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.Rejected" xml:space="preserve">
+    <value>Jira isteği reddetti: {reason}</value>
+  </data>
+  <data name="Integrations.Jira.Errors.RejectedPlain" xml:space="preserve">
+    <value>Jira isteği reddetti.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.Unreachable" xml:space="preserve">
+    <value>Jira'ya ulaşılamıyor.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.BrowserUnsupported" xml:space="preserve">
+    <value>Bu bilgisayarda sayfa açılamıyor.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.BrowserHostLocked" xml:space="preserve">
+    <value>Sayfaları açmak için Macro Deck bilgisayarının kilidini açın.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.BrowserOutsideInteraction" xml:space="preserve">
+    <value>Sayfalar yalnızca bir basıştan hemen sonra açılır.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.BrowserRefused" xml:space="preserve">
+    <value>Sayfa açılamadı.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.SelectInstance" xml:space="preserve">
+    <value>Bir Jira sitesi seçin.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.InstanceNotFound" xml:space="preserve">
+    <value>Bu Jira sitesi artık ayarlı değil.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.InvalidIssueKey" xml:space="preserve">
+    <value>PROJ-123 gibi bir talep anahtarı girin.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.SelectProject" xml:space="preserve">
+    <value>Bir proje seçin.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.SelectBoard" xml:space="preserve">
+    <value>Bir pano seçin.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.EnterJql" xml:space="preserve">
+    <value>Bir JQL sorgusu girin.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.SelectIssueType" xml:space="preserve">
+    <value>Bir talep türü seçin.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.EnterSummary" xml:space="preserve">
+    <value>Bir özet girin.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.InvalidAdditionalFields" xml:space="preserve">
+    <value>Ek alanlar bir JSON nesnesi olmalıdır.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.SelectTransition" xml:space="preserve">
+    <value>Bir geçiş seçin.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.IssueNotFound" xml:space="preserve">
+    <value>{key} talebi bulunamadı.</value>
+  </data>
+  <data name="Integrations.Jira.Errors.TransitionNotFound" xml:space="preserve">
+    <value>{key} için {name} adlı bir geçiş veya hedef durum yok.</value>
+  </data>
+  <data name="Integrations.Jira.Params.Instance" xml:space="preserve">
+    <value>Jira sitesi</value>
+  </data>
+  <data name="Integrations.Jira.Params.Target" xml:space="preserve">
+    <value>Aç</value>
+  </data>
+  <data name="Integrations.Jira.Params.TargetIssue" xml:space="preserve">
+    <value>Talep</value>
+  </data>
+  <data name="Integrations.Jira.Params.TargetProject" xml:space="preserve">
+    <value>Proje</value>
+  </data>
+  <data name="Integrations.Jira.Params.TargetBoard" xml:space="preserve">
+    <value>Pano</value>
+  </data>
+  <data name="Integrations.Jira.Params.TargetFilter" xml:space="preserve">
+    <value>Arama sonuçları</value>
+  </data>
+  <data name="Integrations.Jira.Params.IssueKey" xml:space="preserve">
+    <value>Talep anahtarı</value>
+  </data>
+  <data name="Integrations.Jira.Params.IssueKeyDescription" xml:space="preserve">
+    <value>Talebin anahtarı, örneğin PROJ-123. Değişkenler kullanılabilir.</value>
+  </data>
+  <data name="Integrations.Jira.Params.Project" xml:space="preserve">
+    <value>Proje</value>
+  </data>
+  <data name="Integrations.Jira.Params.Board" xml:space="preserve">
+    <value>Pano</value>
+  </data>
+  <data name="Integrations.Jira.Params.BoardDescription" xml:space="preserve">
+    <value>Site için kurulmuş bir sprint panosu seçin veya bir pano kimliği yazın.</value>
+  </data>
+  <data name="Integrations.Jira.Params.Jql" xml:space="preserve">
+    <value>JQL sorgusu</value>
+  </data>
+  <data name="Integrations.Jira.Params.JqlDescription" xml:space="preserve">
+    <value>Açılacak arama, JQL ile yazılmış.</value>
+  </data>
+  <data name="Integrations.Jira.Params.IssueType" xml:space="preserve">
+    <value>Talep türü</value>
+  </data>
+  <data name="Integrations.Jira.Params.Summary" xml:space="preserve">
+    <value>Özet</value>
+  </data>
+  <data name="Integrations.Jira.Params.Description" xml:space="preserve">
+    <value>Açıklama</value>
+  </data>
+  <data name="Integrations.Jira.Params.Priority" xml:space="preserve">
+    <value>Öncelik</value>
+  </data>
+  <data name="Integrations.Jira.Params.PriorityPlaceholder" xml:space="preserve">
+    <value>Proje varsayılanı</value>
+  </data>
+  <data name="Integrations.Jira.Params.Labels" xml:space="preserve">
+    <value>Etiketler</value>
+  </data>
+  <data name="Integrations.Jira.Params.LabelsDescription" xml:space="preserve">
+    <value>Etiketleri virgül veya boşlukla ayırın.</value>
+  </data>
+  <data name="Integrations.Jira.Params.AssignToMe" xml:space="preserve">
+    <value>Bana ata</value>
+  </data>
+  <data name="Integrations.Jira.Params.AdditionalFields" xml:space="preserve">
+    <value>Ek alanlar</value>
+  </data>
+  <data name="Integrations.Jira.Params.AdditionalFieldsDescription" xml:space="preserve">
+    <value>Daha fazla Jira alanı içeren bir JSON nesnesi, örneğin özel alanlar. Yukarıdaki alanları geçersiz kılar.</value>
+  </data>
+  <data name="Integrations.Jira.Params.ResultVariable" xml:space="preserve">
+    <value>Talep anahtarını değişkene kaydet</value>
+  </data>
+  <data name="Integrations.Jira.Params.ResultVariableDescription" xml:space="preserve">
+    <value>İsteğe bağlı. Yeni talebin anahtarı bu değişkene yazılır.</value>
+  </data>
+  <data name="Integrations.Jira.Params.Transition" xml:space="preserve">
+    <value>Geçiş</value>
+  </data>
+  <data name="Integrations.Jira.Params.TransitionDescription" xml:space="preserve">
+    <value>Geçiş veya hedef durum. Ad, büyük/küçük harf ayrımı yapılmadan eşleştirilir.</value>
+  </data>
+  <data name="Integrations.Jira.Params.TransitionOption" xml:space="preserve">
+    <value>{name} ({status} durumuna)</value>
+  </data>
+  <data name="Integrations.Jira.Actions.OpenInBrowser.Name" xml:space="preserve">
+    <value>Tarayıcıda aç</value>
+  </data>
+  <data name="Integrations.Jira.Actions.OpenInBrowser.Description" xml:space="preserve">
+    <value>Macro Deck bilgisayarındaki tarayıcıda bir talep, proje, pano veya arama açar.</value>
+  </data>
+  <data name="Integrations.Jira.Actions.CreateIssue.Name" xml:space="preserve">
+    <value>Talep oluştur</value>
+  </data>
+  <data name="Integrations.Jira.Actions.CreateIssue.Description" xml:space="preserve">
+    <value>Bir Jira talebi oluşturur.</value>
+  </data>
+  <data name="Integrations.Jira.Actions.TransitionIssue.Name" xml:space="preserve">
+    <value>Talebi taşı</value>
+  </data>
+  <data name="Integrations.Jira.Actions.TransitionIssue.Description" xml:space="preserve">
+    <value>Bir talebi iş akışı geçişiyle taşır.</value>
+  </data>
+  <data name="Integrations.Jira.Actions.AssignToMe.Name" xml:space="preserve">
+    <value>Talebi bana ata</value>
+  </data>
+  <data name="Integrations.Jira.Actions.AssignToMe.Description" xml:space="preserve">
+    <value>Bir talebi Macro Deck'in oturum açtığı hesaba atar.</value>
+  </data>
+  <data name="Integrations.Jira.Variables.IsReachable" xml:space="preserve">
+    <value>Jira erişilebilir</value>
+  </data>
+  <data name="Integrations.Jira.Variables.AssignedCount" xml:space="preserve">
+    <value>Bana atanan açık talepler</value>
+  </data>
+  <data name="Integrations.Jira.Variables.QueryCount" xml:space="preserve">
+    <value>{name} içindeki talepler</value>
+  </data>
+  <data name="Integrations.Jira.Variables.IssueStatus" xml:space="preserve">
+    <value>{key} durumu</value>
+  </data>
+  <data name="Integrations.Jira.Variables.IssueStatusCategory" xml:space="preserve">
+    <value>{key} durum kategorisi</value>
+  </data>
+  <data name="Integrations.Jira.Variables.IssueSummary" xml:space="preserve">
+    <value>{key} özeti</value>
+  </data>
+  <data name="Integrations.Jira.Variables.IssueAssignee" xml:space="preserve">
+    <value>{key} atananı</value>
+  </data>
+  <data name="Integrations.Jira.Variables.SprintName" xml:space="preserve">
+    <value>Etkin sprint ({board})</value>
+  </data>
+  <data name="Integrations.Jira.Variables.SprintEnd" xml:space="preserve">
+    <value>Sprint bitişi ({board})</value>
+  </data>
+  <data name="Integrations.Jira.Variables.SprintTotal" xml:space="preserve">
+    <value>Sprintteki talepler ({board})</value>
+  </data>
+  <data name="Integrations.Jira.Variables.SprintDone" xml:space="preserve">
+    <value>Sprintte tamamlanan talepler ({board})</value>
+  </data>
+  <data name="Integrations.Jira.Variables.SprintProgress" xml:space="preserve">
+    <value>Sprint ilerlemesi ({board})</value>
+  </data>
+  <data name="Integrations.Jira.Variables.SprintDaysLeft" xml:space="preserve">
+    <value>Sprintte kalan gün ({board})</value>
+  </data>
+  <data name="Integrations.Jira.Variables.TemplateQuery" xml:space="preserve">
+    <value>Kayıtlı arama</value>
+  </data>
+  <data name="Integrations.Jira.Variables.TemplateIssue" xml:space="preserve">
+    <value>İzlenen talep</value>
+  </data>
+  <data name="Integrations.Jira.Variables.TemplateBoard" xml:space="preserve">
+    <value>Sprint panosu</value>
+  </data>
+  <data name="Integrations.Jira.Widget.Name" xml:space="preserve">
+    <value>Jira Cloud</value>
+  </data>
+  <data name="Integrations.Jira.Widget.Description" xml:space="preserve">
+    <value>Jira'daki taleplerinizi, bir aramayı, bir sprinti veya tek bir talebi gösterir.</value>
+  </data>
+  <data name="Widgets.Jira.Name" xml:space="preserve">
+    <value>Jira Cloud</value>
+  </data>
+  <data name="Widgets.Jira.NotConfigured" xml:space="preserve">
+    <value>Entegrasyonlar altında bir Jira sitesi ayarlayın.</value>
+  </data>
+  <data name="Widgets.Jira.Connecting" xml:space="preserve">
+    <value>Jira'ya bağlanılıyor</value>
+  </data>
+  <data name="Widgets.Jira.Loading" xml:space="preserve">
+    <value>Yükleniyor</value>
+  </data>
+  <data name="Widgets.Jira.NoIssues" xml:space="preserve">
+    <value>Talep yok</value>
+  </data>
+  <data name="Widgets.Jira.AssignedTitle" xml:space="preserve">
+    <value>Taleplerim</value>
+  </data>
+  <data name="Widgets.Jira.SearchTitle" xml:space="preserve">
+    <value>Arama</value>
+  </data>
+  <data name="Widgets.Jira.SprintTitle" xml:space="preserve">
+    <value>Sprint</value>
+  </data>
+  <data name="Widgets.Jira.ChooseQuery" xml:space="preserve">
+    <value>Widget ayarlarında kayıtlı bir arama seçin veya JQL girin.</value>
+  </data>
+  <data name="Widgets.Jira.ChooseIssue" xml:space="preserve">
+    <value>Widget ayarlarında bir talep anahtarı girin.</value>
+  </data>
+  <data name="Widgets.Jira.ChooseBoard" xml:space="preserve">
+    <value>Jira sitesi için bir sprint panosu kurun ve widget ayarlarında seçin.</value>
+  </data>
+  <data name="Widgets.Jira.NoActiveSprint" xml:space="preserve">
+    <value>Etkin sprint yok</value>
+  </data>
+  <data name="Widgets.Jira.BoardNotFound" xml:space="preserve">
+    <value>{id} panosu bulunamadı.</value>
+  </data>
+  <data name="Widgets.Jira.QueryRejected" xml:space="preserve">
+    <value>Jira bu aramayı reddetti. Aramanın JQL'ini kontrol edin.</value>
+  </data>
+  <data name="Widgets.Jira.SprintProgress" xml:space="preserve">
+    <value>{done}/{total} tamamlandı</value>
+  </data>
+  <data name="Widgets.Jira.EndsToday" xml:space="preserve">
+    <value>Bugün bitiyor</value>
+  </data>
+  <data name="Widgets.Jira.SprintEnded" xml:space="preserve">
+    <value>Sprint bitti</value>
+  </data>
+  <data name="Widgets.Jira.Unassigned" xml:space="preserve">
+    <value>Atanmamış</value>
+  </data>
+  <data name="Widgets.Jira.Config.Instance" xml:space="preserve">
+    <value>Jira sitesi</value>
+  </data>
+  <data name="Widgets.Jira.Config.InstanceDescription" xml:space="preserve">
+    <value>Widget'ın gösterdiği Jira sitesi.</value>
+  </data>
+  <data name="Widgets.Jira.Config.FirstInstance" xml:space="preserve">
+    <value>İlk Jira sitesi</value>
+  </data>
+  <data name="Widgets.Jira.Config.DisplayName" xml:space="preserve">
+    <value>Başlık</value>
+  </data>
+  <data name="Widgets.Jira.Config.DisplayNamePlaceholder" xml:space="preserve">
+    <value>Başlık alanında gösterilir</value>
+  </data>
+  <data name="Widgets.Jira.Config.View" xml:space="preserve">
+    <value>Görünüm</value>
+  </data>
+  <data name="Widgets.Jira.Config.ViewDescription" xml:space="preserve">
+    <value>Widget'ın ne gösterdiği.</value>
+  </data>
+  <data name="Widgets.Jira.Config.ViewAssigned" xml:space="preserve">
+    <value>Taleplerim</value>
+  </data>
+  <data name="Widgets.Jira.Config.ViewQuery" xml:space="preserve">
+    <value>Arama</value>
+  </data>
+  <data name="Widgets.Jira.Config.ViewSprint" xml:space="preserve">
+    <value>Sprint</value>
+  </data>
+  <data name="Widgets.Jira.Config.ViewIssue" xml:space="preserve">
+    <value>Tek talep</value>
+  </data>
+  <data name="Widgets.Jira.Config.Query" xml:space="preserve">
+    <value>Kayıtlı arama</value>
+  </data>
+  <data name="Widgets.Jira.Config.QueryDescription" xml:space="preserve">
+    <value>Jira sitesiyle birlikte kaydedilmiş bir arama.</value>
+  </data>
+  <data name="Widgets.Jira.Config.FirstQuery" xml:space="preserve">
+    <value>İlk kayıtlı arama</value>
+  </data>
+  <data name="Widgets.Jira.Config.Jql" xml:space="preserve">
+    <value>JQL sorgusu</value>
+  </data>
+  <data name="Widgets.Jira.Config.JqlDescription" xml:space="preserve">
+    <value>Kayıtlı bir arama yerine bu aramayı gösterir.</value>
+  </data>
+  <data name="Widgets.Jira.Config.IssueKey" xml:space="preserve">
+    <value>Talep anahtarı</value>
+  </data>
+  <data name="Widgets.Jira.Config.Board" xml:space="preserve">
+    <value>Sprint panosu</value>
+  </data>
+  <data name="Widgets.Jira.Config.BoardDescription" xml:space="preserve">
+    <value>Jira sitesi için kurulmuş sprint panolarından biri. İlkini kullanmak için boş bırakın.</value>
+  </data>
+  <data name="Widgets.Jira.Config.FirstBoard" xml:space="preserve">
+    <value>İlk sprint panosu</value>
+  </data>
+  <data name="Widgets.Jira.Sample.FirstSummary" xml:space="preserve">
+    <value>Mobilde oturum açmayı düzelt</value>
+  </data>
+  <data name="Widgets.Jira.Sample.SecondSummary" xml:space="preserve">
+    <value>Sürüm notlarını güncelle</value>
+  </data>
+  <data name="Widgets.Jira.Sample.ThirdSummary" xml:space="preserve">
+    <value>Ayarlara karanlık mod ekle</value>
+  </data>
+  <data name="Widgets.Jira.Sample.StatusToDo" xml:space="preserve">
+    <value>Yapılacak</value>
+  </data>
+  <data name="Widgets.Jira.Sample.StatusInProgress" xml:space="preserve">
+    <value>Devam ediyor</value>
+  </data>
+  <data name="Widgets.Jira.Sample.StatusInReview" xml:space="preserve">
+    <value>İncelemede</value>
+  </data>
+  <data name="Widgets.Jira.Sample.SprintName" xml:space="preserve">
+    <value>Sprint 24</value>
+  </data>
+  <data name="Widgets.Jira.Sample.QueryName" xml:space="preserve">
+    <value>Açık hatalar</value>
+  </data>
+  <data name="Widgets.Jira.Sample.Assignee" xml:space="preserve">
+    <value>Alex Morgan</value>
+  </data>
+  <data name="Widgets.Jira.DaysLeft.One" xml:space="preserve">
+    <value>{count} gün kaldı</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.Jira.DaysLeft.Other" xml:space="preserve">
+    <value>{count} gün kaldı</value>
+    <comment>[plural]</comment>
   </data>
   <data name="Integrations.FileSystem.Name" xml:space="preserve">
     <value>Dosya Sistemi</value>

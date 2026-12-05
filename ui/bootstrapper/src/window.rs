@@ -22,6 +22,7 @@ static MAIN_WINDOW_LOADED: AtomicBool = AtomicBool::new(false);
 static CAPABILITY_ORIGIN: Mutex<Option<String>> = Mutex::new(None);
 
 static SUPPRESS_REVEAL: AtomicBool = AtomicBool::new(false);
+static WINDOW_REQUESTED_BEFORE_READY: AtomicBool = AtomicBool::new(false);
 
 const SHELL_BRIDGE_SCRIPT: &str = include_str!("shell-bridge.js");
 const EXTERNAL_LINKS_SCRIPT: &str = include_str!("external-links.js");
@@ -274,6 +275,8 @@ fn ensure_main_window_capability(app: &AppHandle, url: &tauri::Url) {
         .permission("allow-dismiss-post-update-changelog")
         .permission("allow-get-hide-dock-icon")
         .permission("allow-set-hide-dock-icon")
+        .permission("allow-get-start-minimized")
+        .permission("allow-set-start-minimized")
         .permission("allow-set-appearance")
         .permission("allow-reauthenticate")
         .permission("allow-report-ui-connection")
@@ -357,7 +360,13 @@ pub fn show_main_window(app: &AppHandle) {
         .load(Ordering::SeqCst)
     {
         create_main_window(app);
+    } else {
+        WINDOW_REQUESTED_BEFORE_READY.store(true, Ordering::SeqCst);
     }
+}
+
+pub fn window_requested_before_ready() -> bool {
+    WINDOW_REQUESTED_BEFORE_READY.load(Ordering::SeqCst)
 }
 
 const TRAY_ID: &str = "main";

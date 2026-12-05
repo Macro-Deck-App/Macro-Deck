@@ -9,6 +9,7 @@ using MacroDeck.Sdk.Decks;
 using MacroDeck.Sdk.Events;
 using MacroDeck.Sdk.Http;
 using MacroDeck.Sdk.Limits;
+using MacroDeck.Sdk.Links;
 using MacroDeck.Sdk.Locale;
 using MacroDeck.Sdk.Messaging;
 using MacroDeck.Sdk.MusicPlayer;
@@ -49,9 +50,11 @@ public class IntegrationContext : IIntegrationContext
 		IHostHttp? http = null,
 		ICompanionDeviceApi? companionDevices = null,
 		IMusicPlayerApi? musicPlayers = null,
-		IDesktopNotifier? desktopNotifications = null)
+		IDesktopNotifier? desktopNotifications = null,
+		IHostBrowser? browser = null)
 	{
 		DesktopNotifications = desktopNotifications ?? UnsupportedDesktopNotifier.Instance;
+		Browser = browser ?? UnsupportedHostBrowser.Instance;
 		WeatherProvider = weatherProvider ?? UnsupportedWeatherProviderApi.Instance;
 		MusicPlayers = musicPlayers ?? UnsupportedMusicPlayerApi.Instance;
 		CompanionDevices = companionDevices ?? UnsupportedCompanionDeviceApi.Instance;
@@ -141,6 +144,8 @@ public class IntegrationContext : IIntegrationContext
 	public IMusicPlayerApi MusicPlayers { get; }
 
 	public IDesktopNotifier DesktopNotifications { get; }
+
+	public IHostBrowser Browser { get; }
 
 	public HostRateLimits RateLimits => _rateLimits;
 }

@@ -12,6 +12,7 @@ public sealed class WidgetUiProviderRegistry
 	private const string LivePrefix = "widget:";
 	private const string ConfigPrefix = "widget-config:";
 	private const string PreviewPrefix = "widget-preview:";
+	private const string SetupPrefix = "widget-setup:";
 	private const string SamplePreviewPrefix = "widget-preview-sample:";
 	private const string GhostSuffix = ":ghost";
 	private const string UnavailablePrefix = "widget-unavailable:";
@@ -66,6 +67,11 @@ public sealed class WidgetUiProviderRegistry
 	public static string ConfigProviderIdFor(Guid widgetId, string principal)
 	{
 		return $"widget-config:{widgetId:N}:{principal}";
+	}
+
+	public static string SetupProviderIdFor(string widgetType, string principal)
+	{
+		return $"{SetupPrefix}{widgetType}:{principal}";
 	}
 
 	/// <summary>A draft preview's own id. <paramref name="variableScopeWidgetId" /> is part of it for the
@@ -139,6 +145,11 @@ public sealed class WidgetUiProviderRegistry
 		{
 			var type = FindWidgetType(configWidgetId);
 			return type is null ? null : ResolveAdapter(providerId, type);
+		}
+
+		if (TryParseTypePrefixed(providerId, SetupPrefix, out var setupWidgetType))
+		{
+			return ResolveAdapter(providerId, setupWidgetType);
 		}
 
 		// A preview names its type directly, and an id no provider serves simply resolves to nothing -
@@ -316,6 +327,22 @@ public sealed class WidgetUiProviderRegistry
 		var prefix = providerId.StartsWith(SamplePreviewPrefix, StringComparison.Ordinal)
 			? SamplePreviewPrefix
 			: PreviewPrefix;
+
+		if (!providerId.StartsWith(prefix, StringComparison.Ordinal))
+		{
+			return false;
+		}
+
+		var rest = providerId[prefix.Length..];
+		var separator = rest.IndexOf(':');
+		widgetType = separator < 0 ? rest : rest[..separator];
+
+		return widgetType.Length > 0;
+	}
+
+	private static bool TryParseTypePrefixed(string providerId, string prefix, out string widgetType)
+	{
+		widgetType = string.Empty;
 
 		if (!providerId.StartsWith(prefix, StringComparison.Ordinal))
 		{

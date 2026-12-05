@@ -20,6 +20,7 @@ using MacroDeck.Sdk.Android;
 using MacroDeck.Sdk.Batteries;
 using MacroDeck.Sdk.Devices;
 using MacroDeck.Sdk.Http;
+using MacroDeck.Sdk.Links;
 using MacroDeck.Sdk.Storage;
 using MacroDeck.Sdk.Identity;
 using MacroDeck.Plugin.Hosting.Capabilities.Ui;
@@ -538,6 +539,8 @@ public sealed class PluginHostBuilder
 			=> provider.GetRequiredService<RemoteCompanionDeviceApi>());
 		Services.TryAddSingleton<RemoteDesktopNotifier>();
 		Services.TryAddSingleton<IDesktopNotifier>(provider => provider.GetRequiredService<RemoteDesktopNotifier>());
+		Services.TryAddSingleton<RemoteHostBrowser>();
+		Services.TryAddSingleton<IHostBrowser>(provider => provider.GetRequiredService<RemoteHostBrowser>());
 		Services.TryAddSingleton<IIntegrationStorage>(provider => PluginIntegrationStorage.Create(
 			provider.GetRequiredService<IOptions<PluginHostOptions>>().Value.DataDirectory,
 			provider.GetRequiredService<PluginMetadata>().Id));

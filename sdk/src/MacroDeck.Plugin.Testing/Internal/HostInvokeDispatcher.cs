@@ -19,6 +19,7 @@ using MacroDeck.Plugin.Protocol.Capabilities.WidgetTypeProvider;
 using MacroDeck.Sdk.Devices;
 using MacroDeck.Sdk.FolderViews;
 using MacroDeck.Sdk.Layouts;
+using MacroDeck.Sdk.Links;
 using MacroDeck.Sdk.MusicPlayer;
 using MacroDeck.Sdk.ScreenSavers;
 using MacroDeck.Sdk.VideoStreams;
@@ -120,6 +121,7 @@ internal static class HostInvokeDispatcher
 					.ConfigureAwait(false),
 				HostApis.DesktopNotifications => await DesktopNotificationsAsync(context, payload, cancellationToken)
 					.ConfigureAwait(false),
+				HostApis.Browser => await BrowserAsync(context, payload, cancellationToken).ConfigureAwait(false),
 				HostApis.IconPacks when payload.Operation == HostOperations.IconPacks.GetIconResource
 					=> await PluginIconAsync(context, payload, cancellationToken).ConfigureAwait(false),
 				HostApis.IconPacks when payload.Operation == HostOperations.IconPacks.GetIcon
@@ -199,6 +201,34 @@ internal static class HostInvokeDispatcher
 		await context.DesktopNotifications.ShowAsync(arguments.Title, arguments.Message, cancellationToken)
 			.ConfigureAwait(false);
 		return HostInvokeOutcome.Ok(null);
+	}
+
+	private static async Task<HostInvokeOutcome> BrowserAsync(
+		FakeIntegrationContext context,
+		HostInvokePayload payload,
+		CancellationToken cancellationToken)
+	{
+		var arguments = Require<BrowserOpenArguments>(payload);
+		if (!Uri.TryCreate(arguments.Url, UriKind.Absolute, out var url)
+			|| url.Scheme != Uri.UriSchemeHttp && url.Scheme != Uri.UriSchemeHttps)
+		{
+			return HostInvokeOutcome.Failed(ProtocolErrorCodes.InvalidPayload,
+				ProtocolErrorMessages.For(ProtocolErrorCodes.InvalidPayload));
+		}
+
+		var result = await context.Browser.OpenAsync(url, cancellationToken).ConfigureAwait(false);
+		return result switch
+		{
+			HostBrowserOpenResult.NotAllowed => HostInvokeOutcome.Failed(ProtocolErrorCodes.BrowserNotAllowed,
+				ProtocolErrorMessages.For(ProtocolErrorCodes.BrowserNotAllowed)),
+			HostBrowserOpenResult.Throttled => HostInvokeOutcome.Failed(new ProtocolError
+			{
+				Code = ProtocolErrorCodes.RateLimited,
+				Message = ProtocolErrorMessages.For(ProtocolErrorCodes.RateLimited),
+				Retryable = true
+			}),
+			_ => HostInvokeOutcome.Ok(new BrowserOpenResultDto { Result = result.ToString() })
+		};
 	}
 
 	private static async Task<HostInvokeOutcome> MusicPlayersAsync(
@@ -764,6 +794,7 @@ internal static class HostInvokeDispatcher
 			dto.Metadata)
 		{
 			SupportsFlows = dto.SupportsFlows,
+			HasSetup = dto.HasSetup,
 			AppearanceProperties = dto.AppearanceProperties is { } properties
 				? [.. properties.Select(property => (WidgetAppearanceProperty)property)]
 				: null,

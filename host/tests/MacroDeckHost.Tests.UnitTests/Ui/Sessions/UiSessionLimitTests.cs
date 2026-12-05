@@ -403,11 +403,15 @@ internal sealed class UiSessionLimitTests : UiSessionFixture
 		});
 	}
 
-	[Test]
-	public async Task A_widget_configuration_view_may_serve_a_tree_larger_than_a_plugin_may()
+	[TestCase(UiConfigEntryPoints.WidgetConfig)]
+	[TestCase(UiConfigEntryPoints.WidgetSetup)]
+	public async Task A_widget_configuration_view_may_serve_a_tree_larger_than_a_plugin_may(string entryPoint)
 	{
 		AddInProcessProvider(() => PaddedTree(1, 400 * 1024));
-		var ticket = await Broker.OpenAsync(ProviderId, WidgetConfigSurface(), DeviceA, CancellationToken.None);
+		var ticket = await Broker.OpenAsync(ProviderId,
+			WidgetConfigSurface(entryPoint),
+			DeviceA,
+			CancellationToken.None);
 
 		Attach(ticket.SessionId, "c1");
 		await WaitForAsync(() => MessagesFor<UiSessionTreeUpdatedEvent>("c1").Count == 1,
@@ -589,14 +593,13 @@ internal sealed class UiSessionLimitTests : UiSessionFixture
 			"{\"op\":\"set-properties\",\"nodeId\":\"root\",\"properties\":{\"pad\":\"" + padding + "\"}}");
 	}
 
-	private static UiSurface WidgetConfigSurface()
+	private static UiSurface WidgetConfigSurface(string entryPoint = UiConfigEntryPoints.WidgetConfig)
 	{
 		return Surface() with
 		{
 			Attributes = new Dictionary<string, JsonElement>
 			{
-				[UiConfigSurfaceAttributes.EntryPoint]
-					= JsonSerializer.SerializeToElement(UiConfigEntryPoints.WidgetConfig)
+				[UiConfigSurfaceAttributes.EntryPoint] = JsonSerializer.SerializeToElement(entryPoint)
 			}
 		};
 	}

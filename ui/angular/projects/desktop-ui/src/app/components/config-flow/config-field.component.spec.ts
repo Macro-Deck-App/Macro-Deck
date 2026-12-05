@@ -8,6 +8,7 @@ import { HotkeyRecorderComponent } from '../forms/hotkey-recorder/hotkey-recorde
 import { KeyboardComboEditorComponent } from '../forms/keyboard-combo-editor/keyboard-combo-editor.component';
 import { KeyboardSequenceEditorComponent } from '../forms/keyboard-sequence-editor/keyboard-sequence-editor.component';
 import { FilePathInputComponent } from '../forms/file-path-input/file-path-input.component';
+import { KeyValueEditorComponent } from '../forms/keyvalue-editor/keyvalue-editor.component';
 import { ActionOptionsService } from '../../services/action-options.service';
 import { provideLocalizationTesting } from '../../../testing/localization-test-support';
 
@@ -407,4 +408,31 @@ describe('ConfigFieldComponent', () => {
     expect(picker.kind).toBe('file');
     expect(picker.extensions).toEqual(['exe']);
   });
+
+  it('renders a key/value field as the key/value editor and submits a string map', () => {
+    component.field = field(ActionParameterType.KeyValue);
+    const emitted: unknown[] = [];
+    component.valueChange.subscribe(v => emitted.push(v));
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('input.cf-input')).toBeNull();
+    const editor = fixture.debugElement.query(By.directive(KeyValueEditorComponent))
+      .componentInstance as KeyValueEditorComponent;
+    editor.addRow();
+    editor.updateRow(0, 'Open bugs', 'type = Bug');
+
+    expect(emitted).toEqual([{ 'Open bugs': 'type = Bug' }]);
+  });
+
+  for (const stored of [{ 'Open bugs': 'type = Bug' }, '{"Open bugs":"type = Bug"}']) {
+    it(`pre-fills the key/value editor from a stored ${typeof stored === 'string' ? 'JSON text' : 'map'}`, () => {
+      component.field = field(ActionParameterType.KeyValue);
+      component.value = stored;
+      fixture.detectChanges();
+
+      const editor = fixture.debugElement.query(By.directive(KeyValueEditorComponent))
+        .componentInstance as KeyValueEditorComponent;
+      expect(editor.rows).toEqual([{ key: 'Open bugs', value: 'type = Bug' }]);
+    });
+  }
 });

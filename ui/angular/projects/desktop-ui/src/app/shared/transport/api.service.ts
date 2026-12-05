@@ -441,6 +441,7 @@ export interface WidgetTypeInfo {
   description?: LocalizedText;
   defaultData: Record<string, unknown>;
   supportsConfigUi: boolean;
+  supportsSetup?: boolean;
   configUiModelVersion: number;
 }
 

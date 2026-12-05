@@ -56,6 +56,8 @@ declare global {
       onUpdateState?: (callback: (state: ShellUpdateState) => void) => Promise<() => void>;
       getHideDockIcon?: () => Promise<ShellDockIconStatus>;
       setHideDockIcon?: (enabled: boolean) => Promise<ShellDockIconStatus>;
+      getStartMinimized?: () => Promise<ShellStartMinimizedStatus>;
+      setStartMinimized?: (enabled: boolean) => Promise<ShellStartMinimizedStatus>;
       setAppearance?: (themeMode: 'light' | 'dark' | 'system', accentColor: string) => Promise<void>;
     };
   }
@@ -109,6 +111,11 @@ declare global {
   interface ShellDockIconStatus {
     supported: boolean;
     enabled: boolean;
+  }
+
+  interface ShellStartMinimizedStatus {
+    enabled: boolean;
+    stored: boolean;
   }
 
   interface ShellUpdateChannelStatus {

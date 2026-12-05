@@ -122,6 +122,7 @@ public sealed class PluginCallbackRouter : IPluginCallbackRouter
 	private readonly ILocaleApi? _locale;
 	private readonly IMusicPlayerAlbumColor? _albumColor;
 	private readonly PluginDesktopNotificationCallbacks? _desktopNotifications;
+	private readonly PluginBrowserCallbacks? _browser;
 
 	// Rate limiting alone does not bound this: an icon transfer outlives the call that started it, so a
 	// plugin fetching a full deck's icons at once would otherwise hold every image, and its base64 chunk
@@ -187,8 +188,10 @@ public sealed class PluginCallbackRouter : IPluginCallbackRouter
 		KeyImageFetchThrottle? keyImageFetchThrottle = null,
 		IWidgetDataWriter? widgetDataWriter = null,
 		WidgetDataWriteThrottle? widgetDataWriteThrottle = null,
-		WidgetTypeCallbackThrottle? widgetTypeThrottle = null)
+		WidgetTypeCallbackThrottle? widgetTypeThrottle = null,
+		PluginBrowserCallbacks? browser = null)
 	{
+		_browser = browser;
 		_widgetTypeThrottle = widgetTypeThrottle ?? new WidgetTypeCallbackThrottle(TimeProvider.System);
 		_widgetDataWriter = widgetDataWriter;
 		_widgetDataWriteThrottle = widgetDataWriteThrottle ?? new WidgetDataWriteThrottle(TimeProvider.System);
@@ -320,6 +323,7 @@ public sealed class PluginCallbackRouter : IPluginCallbackRouter
 				HostApis.DesktopNotifications => await RouteDesktopNotificationsAsync(pluginId,
 					payload,
 					cancellationToken),
+				HostApis.Browser => RouteBrowser(pluginId, payload),
 				_ => HostCallbackResult.Fail(ProtocolErrorCodes.CapabilityUnsupported,
 					$"The host has no api '{payload.Api}'.")
 			};
@@ -349,6 +353,17 @@ public sealed class PluginCallbackRouter : IPluginCallbackRouter
 
 		return _desktopNotifications.Admit(pluginId)
 			?? await _desktopNotifications.ExecuteAsync(payload, cancellationToken);
+	}
+
+	private HostCallbackResult RouteBrowser(string pluginId, HostInvokePayload payload)
+	{
+		if (_browser is null)
+		{
+			return HostCallbackResult.Fail(ProtocolErrorCodes.CapabilityUnsupported,
+				"This host cannot open web pages for plugins.");
+		}
+
+		return _browser.Admit(pluginId) ?? _browser.Execute(pluginId, payload);
 	}
 
 	private async Task<HostCallbackResult> RouteLocaleAsync(

@@ -741,6 +741,7 @@ A `config` surface names its entry point in `UiConfigSurfaceAttributes.EntryPoin
 | `FolderViewConfig` (`folder-view-config`) | `FolderId`, `FolderViewId`, `FolderViewConfiguration` | Your `IUiProvider` - see [Folder views](/ui/views/folder-views/) |
 | `ScreenSaverConfig` (`screensaver-config`) | `DeviceId`, `ScreenSaverId`, `ScreenSaverConfiguration` | Your `IUiProvider` - see [Screensavers](/ui/views/screensavers/#configuration) |
 | `WidgetConfig` (`widget-config`) | `WidgetId`, `WidgetType`, `WidgetData`, `WidgetWidth`, `WidgetHeight` | Your `IUiProvider` - see [Configuring a widget](/ui/views/widget-configuration/) |
+| `WidgetSetup` (`widget-setup`) | `WidgetType`, `WidgetData` | Your `IUiProvider` - see [Guided setup](/ui/views/widget-types/#guided-setup) |
 
 Out of process, `MacroDeck.Plugin.Hosting` routes `integration-config` and `action-config` to the flow or
 action first; if that target does not exist, serves no tree or declines, it falls through to your

@@ -13,6 +13,8 @@ public enum ExternalUrlOpenError
 
 public interface IExternalUrlOpener
 {
+	bool IsSupported => true;
+
 	Result<ExternalUrlOpenError> Open(string? url);
 }
 

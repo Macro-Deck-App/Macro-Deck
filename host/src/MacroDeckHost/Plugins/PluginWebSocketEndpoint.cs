@@ -62,6 +62,7 @@ public sealed class PluginWebSocketEndpoint
 	private readonly PluginAdbInvokeRunner? _adbInvokes;
 	private readonly PluginCompanionDeviceInvokeRunner? _companionInvokes;
 	private readonly PluginDesktopNotificationInvokeRunner? _desktopNotificationInvokes;
+	private readonly PluginBrowserInvokeRunner? _browserInvokes;
 	private readonly PluginMessagingInvokeRunner? _messagingInvokes;
 	private readonly ConcurrentDictionary<string, int> _artworkInvokesInFlight = new(StringComparer.Ordinal);
 	private readonly IPluginAssetReceiver _assetReceiver;
@@ -101,9 +102,11 @@ public sealed class PluginWebSocketEndpoint
 		PluginCompanionDeviceInvokeRunner? companionInvokes = null,
 		IEmailSyncSignal? emailSync = null,
 		PluginDesktopNotificationInvokeRunner? desktopNotificationInvokes = null,
-		PluginConnectionLifetime? connectionLifetime = null)
+		PluginConnectionLifetime? connectionLifetime = null,
+		PluginBrowserInvokeRunner? browserInvokes = null)
 	{
 		_connectionLifetime = connectionLifetime;
+		_browserInvokes = browserInvokes;
 		_desktopNotificationInvokes = desktopNotificationInvokes;
 		_companionInvokes = companionInvokes;
 		_videoStreams = videoStreams;
@@ -684,6 +687,7 @@ public sealed class PluginWebSocketEndpoint
 				_adbInvokes?.Cancel(connection, envelope.CorrelationId);
 				_companionInvokes?.Cancel(connection, envelope.CorrelationId);
 				_desktopNotificationInvokes?.Cancel(connection, envelope.CorrelationId);
+				_browserInvokes?.Cancel(connection, envelope.CorrelationId);
 				_messagingInvokes?.Cancel(connection, envelope.CorrelationId);
 				break;
 
@@ -958,6 +962,12 @@ public sealed class PluginWebSocketEndpoint
 			&& string.Equals(payload.Api, HostApis.DesktopNotifications, StringComparison.Ordinal))
 		{
 			await _desktopNotificationInvokes.StartAsync(connection, pluginId, envelope.Id, payload, cancellationToken);
+			return;
+		}
+
+		if (_browserInvokes is not null && string.Equals(payload.Api, HostApis.Browser, StringComparison.Ordinal))
+		{
+			await _browserInvokes.StartAsync(connection, pluginId, envelope.Id, payload, cancellationToken);
 			return;
 		}
 

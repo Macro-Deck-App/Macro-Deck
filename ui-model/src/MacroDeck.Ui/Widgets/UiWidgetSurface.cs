@@ -42,9 +42,24 @@ public static class UiWidgetSurface
 	}
 
 	/// <summary>
+	/// Whether <paramref name="surface" /> is the <see cref="UiConfigEntryPoints.WidgetSetup" /> entry point of
+	/// a widget of <paramref name="widgetType" /> being added. Such a surface names no widget:
+	/// <see cref="WidgetId" /> is <c>null</c> and <see cref="Data" /> is the type's default data.
+	/// </summary>
+	public static bool IsSetupFor(UiSurface surface, string widgetType)
+	{
+		ArgumentNullException.ThrowIfNull(surface);
+		ArgumentException.ThrowIfNullOrEmpty(widgetType);
+
+		return surface.Kind == UiSurfaceKinds.Config
+			&& ReadString(surface, UiConfigSurfaceAttributes.EntryPoint) == UiConfigEntryPoints.WidgetSetup
+			&& ReadString(surface, UiConfigSurfaceAttributes.WidgetType) == widgetType;
+	}
+
+	/// <summary>
 	/// The widget's stored configuration: <see cref="UiWidgetSurfaceAttributes.Data" /> on a widget or preview
-	/// surface, <see cref="UiConfigSurfaceAttributes.WidgetData" /> on a widget configuration surface. Absent
-	/// or non-object data reads as an empty object.
+	/// surface, <see cref="UiConfigSurfaceAttributes.WidgetData" /> on a widget configuration or setup surface.
+	/// Absent or non-object data reads as an empty object.
 	/// </summary>
 	public static JsonElement Data(UiSurface surface)
 	{

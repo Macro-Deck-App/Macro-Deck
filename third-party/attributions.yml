@@ -231,10 +231,10 @@ assets:
     license: Apache-2.0
     copyright: Dashboard Icons contributors
     note: >-
-      Logos of the AdGuard Home, Discord, Discord Webhooks, Home Assistant, Jellyfin, Outlook Calendar, Spotify, Steam, Twitch, YouTube and
-      YouTube Music integrations, and the Windows logo marking the platforms a Store package supports. The logos are
+      Logos of the AdGuard Home, Discord, Discord Webhooks, Home Assistant, Jellyfin, Jira, Outlook Calendar, Spotify, Steam, Twitch,
+      YouTube and YouTube Music integrations, and the Windows logo marking the platforms a Store package supports. The logos are
       trademarks of their respective owners and are used to identify the integration or platform only. The AdGuard
-      Home, Jellyfin and Steam logos' inline styles were rewritten as presentation attributes, and the Outlook Calendar logo is
+      Home, Jellyfin, Jira and Steam logos' inline styles were rewritten as presentation attributes, and the Outlook Calendar logo is
       microsoft-outlook.svg with its CSS converted to presentation attributes.
     paths:
       - host/src/MacroDeckHost.Integrations/AdGuardHome/Icons/widget/logo.svg
@@ -242,6 +242,7 @@ assets:
       - host/src/MacroDeckHost.Integrations/DiscordWebhooks/Icons/discord-webhooks-icon.svg
       - host/src/MacroDeckHost.Integrations/HomeAssistant/Icons/home-assistant-icon.svg
       - host/src/MacroDeckHost.Integrations/Jellyfin/Icons/widget/logo.svg
+      - host/src/MacroDeckHost.Integrations/Jira/Icons/widget/logo.svg
       - host/src/MacroDeckHost.Integrations/MicrosoftCalendar/Icons/outlook-calendar-icon.svg
       - host/src/MacroDeckHost.Integrations/Spotify/Icons/spotify-icon.svg
       - host/src/MacroDeckHost.Integrations/Steam/Icons/widget/logo.svg

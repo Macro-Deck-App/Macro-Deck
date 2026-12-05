@@ -56,7 +56,9 @@ public static class UiConfigSurfaceAttributes
 	public const string FolderViewConfiguration = "folderViewConfiguration";
 
 	/// <summary>The widget being configured, so two editors open on two widgets of the same type are two
-	/// sessions. Only on <see cref="UiConfigEntryPoints.WidgetConfig" />.</summary>
+	/// sessions. Only on <see cref="UiConfigEntryPoints.WidgetConfig" />; a
+	/// <see cref="UiConfigEntryPoints.WidgetSetup" /> surface has none, since the widget does not exist
+	/// yet.</summary>
 	public const string WidgetId = "widgetId";
 
 	/// <summary>The device whose screensaver is being configured. Only on
@@ -73,12 +75,14 @@ public static class UiConfigSurfaceAttributes
 	public const string ScreenSaverConfiguration = "screenSaverConfiguration";
 
 	/// <summary>The widget's type, so a provider serving several declines one it does not configure rather
-	/// than guessing. Only on <see cref="UiConfigEntryPoints.WidgetConfig" />.</summary>
+	/// than guessing. Only on <see cref="UiConfigEntryPoints.WidgetConfig" /> and
+	/// <see cref="UiConfigEntryPoints.WidgetSetup" />.</summary>
 	public const string WidgetType = "widgetType";
 
 	/// <summary>
 	/// The widget's currently stored configuration, as the JSON object it is stored as. Only on
-	/// <see cref="UiConfigEntryPoints.WidgetConfig" />; absent reads as empty.
+	/// <see cref="UiConfigEntryPoints.WidgetConfig" /> and <see cref="UiConfigEntryPoints.WidgetSetup" />,
+	/// where it is the type's default data the new widget starts from; absent reads as empty.
 	/// </summary>
 	/// <remarks>
 	/// The configuration travels on the surface rather than being looked up, for the reason
@@ -90,7 +94,8 @@ public static class UiConfigSurfaceAttributes
 
 	/// <summary>
 	/// The widget's width and height in grid cells, so a control that previews the widget frames it the way
-	/// the deck will. Only on <see cref="UiConfigEntryPoints.WidgetConfig" />; absent reads as one cell.
+	/// the deck will. Only on <see cref="UiConfigEntryPoints.WidgetConfig" />; absent reads as one cell, which
+	/// is what a <see cref="UiConfigEntryPoints.WidgetSetup" /> surface carries.
 	/// </summary>
 	/// <remarks>
 	/// Geometry rather than configuration, which is why it travels beside <see cref="WidgetData" /> rather

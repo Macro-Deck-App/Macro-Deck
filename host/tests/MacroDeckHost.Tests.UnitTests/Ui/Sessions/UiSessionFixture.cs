@@ -1,6 +1,7 @@
 using MacroDeck.Ui.Model.Nodes;
 using MacroDeck.Ui.Model.Surfaces;
 using MacroDeck.Plugin.Protocol.Versioning;
+using MacroDeckHost.Application.Applications;
 using MacroDeckHost.Application.Caching;
 using MacroDeckHost.Application.Plugins;
 using MacroDeckHost.Application.Plugins.Capabilities.Adapters.Ui;
@@ -53,6 +54,8 @@ internal abstract class UiSessionFixture
 
 	protected UiClientFeatures ClientFeatures { get; private set; } = null!;
 
+	protected HostBrowserGrants BrowserGrants { get; private set; } = null!;
+
 	[SetUp]
 	public void UiSessionSetUp()
 	{
@@ -64,6 +67,7 @@ internal abstract class UiSessionFixture
 		PluginSessions = new ReplayablePluginSessionRegistry(Time);
 		HostLock = new FakeHostLockState();
 		BuiltInIntegrationProviders.Clear();
+		BrowserGrants = new HostBrowserGrants(Time);
 
 		Broker = new UiSessionBroker(Resolver,
 			Transport,
@@ -72,7 +76,8 @@ internal abstract class UiSessionFixture
 			Integrations,
 			Time,
 			Serilog.Core.Logger.None,
-			HostLock);
+			HostLock,
+			BrowserGrants);
 
 		Invoker = new RecordingCapabilityInvoker();
 		Interactions = new RecordingUiInteractionsFactory();

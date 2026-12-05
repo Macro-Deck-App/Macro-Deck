@@ -73,6 +73,11 @@ The tiles in a folder:
 | Countdown | A pizza timer that counts down and alerts you when it runs out |
 | Stopwatch | How long the current segment of your stream has been running |
 
+When you add a Slider, Macro Deck asks which variable it should show and change, such as a volume, and names
+the slider after it; you can change the title in the same dialog. **Skip** adds the slider without a variable
+and without a title, and it then uses its own widget variable `slider_value` until you pick one in the widget
+editor. Picking a variable there also names a slider that has no title yet.
+
 On a hardware deck, each short press on a Slider moves it one step up, and holding the key moves it one step
 down again. At the top and at the bottom the Slider stops. A fine step moves in bigger jumps there, such as
 tens for a 0 to 100 slider with step 1. A double tap does not run the slider's Double Tap action, and the key
@@ -1003,8 +1008,9 @@ the index variable gets `-1`, so an earlier answer is never used by mistake.
 Integrations connect Macro Deck to other apps: OBS, Home Assistant, Voicemeeter, Spotify,
 [SoundPad](/guide/soundpad/), [AutoHotkey](/guide/autohotkey/), Twitch, [YouTube](/guide/youtube/), [Jellyfin](/guide/jellyfin/), Discord,
 [Discord Webhooks](/guide/discord-webhooks/), Google Calendar,
-Outlook Calendar, [email over IMAP](#connect-an-imap-account), [AdGuard Home](/guide/adguard-home/), [Steam](/guide/steam/), [Ping](/guide/ping/),
-[Wake on LAN](/guide/wake-on-lan/), [Clipboard](/guide/clipboard/), [File System](/guide/file-system/) and more. Turn on the ones you use under **Integrations**.
+Outlook Calendar, [email over IMAP](#connect-an-imap-account), [AdGuard Home](/guide/adguard-home/), [Jira Cloud](/guide/jira/), [Steam](/guide/steam/),
+[Ping](/guide/ping/), [Wake on LAN](/guide/wake-on-lan/), [Clipboard](/guide/clipboard/), [File System](/guide/file-system/) and more. Turn on the ones you use under
+**Integrations**.
 
 ![The Integrations page listing ADB, Discord, Email (IMAP), Google Calendar, Home Assistant, HTTP, Jellyfin and Keyboard, with HTTP, Jellyfin and Keyboard turned on](../../../assets/guide/integrations.png)
 

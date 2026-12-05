@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.Globalization;
 using System.Text;
 using System.Text.Json;
+using MacroDeckHost.Application.Applications;
 using MacroDeckHost.Application.Integrations;
 using MacroDeckHost.Application.MusicPlayer;
 using MacroDeckHost.Application.Notifications;
@@ -52,6 +53,7 @@ public sealed class FlowExecutor : IFlowExecutor
 	private readonly WidgetStateEvalChannel? _stateEvalQueue;
 	private readonly ISecretApprovals? _approvals;
 	private readonly IMcpExecutionRegistry? _mcpExecutions;
+	private readonly HostBrowserGrants? _browserGrants;
 
 	public FlowExecutor(
 		IIntegrationRegistry integrationRegistry,
@@ -69,7 +71,8 @@ public sealed class FlowExecutor : IFlowExecutor
 		WidgetOptimisticStateStore? optimisticStates = null,
 		WidgetStateEvalChannel? stateEvalQueue = null,
 		ISecretApprovals? approvals = null,
-		IMcpExecutionRegistry? mcpExecutions = null)
+		IMcpExecutionRegistry? mcpExecutions = null,
+		HostBrowserGrants? browserGrants = null)
 	{
 		_integrationRegistry = integrationRegistry;
 		_variableRenderer = variableRenderer;
@@ -87,6 +90,7 @@ public sealed class FlowExecutor : IFlowExecutor
 		_stateEvalQueue = stateEvalQueue;
 		_approvals = approvals;
 		_mcpExecutions = mcpExecutions;
+		_browserGrants = browserGrants;
 	}
 
 	public async Task<FlowExecutionResult> ExecuteAsync(
@@ -520,6 +524,7 @@ public sealed class FlowExecutor : IFlowExecutor
 		try
 		{
 			var executor = action.CreateExecutor();
+			_browserGrants?.Grant(integrationId);
 			var result = await executor.ExecuteAsync(new ActionExecutionContext
 			{
 				Parameters = parameters,

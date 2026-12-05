@@ -393,6 +393,17 @@ describe('FolderService widget layout', () => {
       expect(created!.data).toEqual({ min: 0, max: 100 } as unknown as WidgetData);
     });
 
+    it('creates the widget with the data a setup produced instead of the default data', async () => {
+      await seedCatalog([catalogEntry({ id: pluginType, defaultData: { min: 0, max: 100 } })]);
+
+      const created = await service.addWidgetAt(2, 0, pluginType, { min: 0, max: 100, valueVariable: 'volume' });
+
+      expect(created).not.toBeNull();
+      expect(created!.data).toEqual({ min: 0, max: 100, valueVariable: 'volume' } as unknown as WidgetData);
+      expect(JSON.parse(apiSpy.createWidget.calls.mostRecent().args[0].data ?? '')).toEqual(
+        { min: 0, max: 100, valueVariable: 'volume' });
+    });
+
     it('creates a widget with an empty object, never undefined, when the type has no default data', async () => {
       await seedCatalog([catalogEntry({ id: pluginType, defaultData: {} })]);
 

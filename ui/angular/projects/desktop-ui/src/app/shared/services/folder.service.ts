@@ -855,7 +855,12 @@ export class FolderService {
     }
   }
 
-  async addWidgetAt(x: number, y: number, type: DomainWidgetType): Promise<GridWidget | null> {
+  async addWidgetAt(
+    x: number,
+    y: number,
+    type: DomainWidgetType,
+    data?: Record<string, unknown>,
+  ): Promise<GridWidget | null> {
     const folderId = this.selectedFolderId();
     if (!folderId) return null;
     const folder = this.selectedFolder();
@@ -875,7 +880,7 @@ export class FolderService {
       w: 1,
       h: 1,
       type,
-      data: this.getDefaultDataForType(type)
+      data: data ? structuredClone(data) as unknown as WidgetData : this.getDefaultDataForType(type)
     };
 
     this.folders.update(folders =>

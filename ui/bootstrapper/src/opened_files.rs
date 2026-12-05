@@ -120,6 +120,11 @@ pub fn paths_from_urls(urls: &[url::Url]) -> Vec<String> {
         .collect()
 }
 
+pub fn has_pending(app: &AppHandle) -> bool {
+    app.try_state::<PendingOpenFiles>()
+        .is_some_and(|pending| pending.is_waiting())
+}
+
 pub fn queue(app: &AppHandle, paths: Vec<String>) {
     if paths.is_empty() {
         return;
