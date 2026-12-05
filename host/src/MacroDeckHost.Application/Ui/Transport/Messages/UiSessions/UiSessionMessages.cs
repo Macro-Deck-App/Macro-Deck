@@ -36,6 +36,8 @@ public sealed record OpenConfigUiSessionRequest
 	/// <summary>The widget being configured. Only on <c>widget-config</c>.</summary>
 	public string? WidgetId { get; init; }
 
+	public string? WidgetType { get; init; }
+
 	public string? DeviceId { get; init; }
 
 	public string? ScreenSaverId { get; init; }
@@ -43,7 +45,8 @@ public sealed record OpenConfigUiSessionRequest
 	public string? ScreenSaverConfiguration { get; init; }
 
 	/// <summary>The configuration to seed the surface with, as JSON object text. Only on
-	/// <c>widget-config</c>; absent starts from the widget's stored configuration. The editor owns the
+	/// <c>widget-config</c> and <c>widget-setup</c>; absent starts from the widget's stored configuration, or
+	/// from the type's default data for a widget being added. The editor owns the
 	/// draft and may be holding one the widget has not been saved with yet - a JSON-mode edit, above all -
 	/// so a session opened without this shows the tree the stored data describes, not the one being edited.
 	/// </summary>

@@ -87,6 +87,12 @@ public sealed class FakeWidgetTypeProviderContext : IWidgetTypeProviderContext
 				nameof(widgetType));
 		}
 
+		if (widgetType.HasSetup && widgetType.DataSchema is null)
+		{
+			throw new ArgumentException("A widget type that declares a setup must supply a DataSchema.",
+				nameof(widgetType));
+		}
+
 		lock (_sync)
 		{
 			if (!_widgetTypes.ContainsKey(widgetType.Id)

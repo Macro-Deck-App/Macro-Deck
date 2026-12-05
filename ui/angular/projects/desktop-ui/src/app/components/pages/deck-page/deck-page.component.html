@@ -178,6 +178,14 @@
   </app-widget-type-selector>
 }
 
+@if (pendingSetup(); as setup) {
+  <app-widget-setup-dialog
+    [type]="setup.type"
+    (completed)="onSetupCompleted($event)"
+    (cancel)="onSetupCancelled()">
+  </app-widget-setup-dialog>
+}
+
 @if (showDeleteConfirm()) {
   <shared-confirmation-modal
     [heading]="deleteConfirmHeading()"

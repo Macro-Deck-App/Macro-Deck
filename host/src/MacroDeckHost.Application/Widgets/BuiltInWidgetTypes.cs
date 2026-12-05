@@ -23,7 +23,9 @@ public static class BuiltInWidgetTypes
 
 	/// <summary>The built-in descriptors, in the order the ids were introduced.</summary>
 	/// <param name="configurable">The ids whose in-process provider declares a <c>config</c> surface.</param>
-	public static IReadOnlyList<WidgetTypeDescriptor> All(IReadOnlySet<string> configurable)
+	public static IReadOnlyList<WidgetTypeDescriptor> All(
+		IReadOnlySet<string> configurable,
+		IReadOnlySet<string>? withSetup = null)
 	{
 		return
 		[
@@ -35,7 +37,10 @@ public static class BuiltInWidgetTypes
 				// WidgetDataSchemaProvider, which keeps serving those and reads a descriptor's schema only
 				// for a type it has no resource for.
 				null,
-				configurable.Contains(id)))
+				configurable.Contains(id))
+			{
+				HasSetup = withSetup?.Contains(id) == true
+			})
 		];
 	}
 
@@ -84,7 +89,7 @@ public static class BuiltInWidgetTypes
 		{
 			WidgetTypeIds.ActionButton => """{"label":""}""",
 			WidgetTypeIds.MusicPlayer => "{}",
-			WidgetTypeIds.Slider => """{"orientation":"horizontal","label":"Value"}""",
+			WidgetTypeIds.Slider => """{"orientation":"horizontal","label":""}""",
 			WidgetTypeIds.Weather =>
 				"""{"showIcon":true,"showTemperature":true,"showCondition":true,"showLocation":true,"showForecast":true,"forecastDays":5}""",
 			WidgetTypeIds.HistoryGraph =>

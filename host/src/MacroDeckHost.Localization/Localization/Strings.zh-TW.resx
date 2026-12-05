@@ -22623,6 +22623,15 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
   <data name="Widgets.SamplePreview.WeatherLocation" xml:space="preserve">
     <value>範例城市</value>
   </data>
+  <data name="Widgets.Setup.Title" xml:space="preserve">
+    <value>設定{name}</value>
+  </data>
+  <data name="Widgets.Setup.Skip" xml:space="preserve">
+    <value>略過</value>
+  </data>
+  <data name="Widgets.Setup.Unavailable" xml:space="preserve">
+    <value>此小工具的設定目前無法使用。略過即可新增小工具，並在編輯器中設定。</value>
+  </data>
   <data name="Widgets.Slider.ChangeIcon" xml:space="preserve">
     <value>變更圖示</value>
   </data>
@@ -22673,6 +22682,9 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
   </data>
   <data name="Widgets.Slider.SelectedIconAlt" xml:space="preserve">
     <value>已選取的圖示</value>
+  </data>
+  <data name="Widgets.Slider.SetupIntro" xml:space="preserve">
+    <value>選擇此滑桿顯示及變更的變數。拖曳滑桿即可設定變數的值。</value>
   </data>
   <data name="Widgets.Slider.ShowLabel" xml:space="preserve">
     <value>顯示標籤</value>

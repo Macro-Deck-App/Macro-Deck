@@ -110,4 +110,28 @@ public sealed record WidgetTypeDescriptor(
 	/// </para>
 	/// </remarks>
 	public IReadOnlyList<WidgetAppearanceProperty>? AppearanceProperties { get; init; }
+
+	/// <summary>
+	/// Whether the provider serves a setup surface Macro Deck offers when a user adds a widget of this type, so
+	/// the widget starts out configured instead of from <see cref="DefaultData" /> alone. Default false.
+	/// </summary>
+	/// <remarks>
+	/// <para>
+	/// When true, Macro Deck opens a <c>config</c> surface with the entry point <c>widget-setup</c> against the
+	/// provider's <see cref="Ui.IUiProvider" /> right after the user picks the type, before the widget exists.
+	/// The surface carries the type in <c>widgetType</c> and <see cref="DefaultData" /> in <c>widgetData</c>,
+	/// and no widget id, size or placement. The tree is a <c>UiWidgetConfiguration</c> whose
+	/// <c>Properties</c> region holds the inputs; each input writes the data key named by its own key, as on
+	/// the <c>widget-config</c> surface. When the user adds the widget, what the inputs hold is written over
+	/// <see cref="DefaultData" /> and the widget is created with the result.
+	/// </para>
+	/// <para>
+	/// The setup is always optional. The user can skip it, which adds the widget with
+	/// <see cref="DefaultData" />, or cancel, which adds nothing. A widget added any other way (pasted,
+	/// imported, created by a tool or by a Macro Deck release older than this property) never sees it, so the
+	/// widget has to work from <see cref="DefaultData" /> alone. Requires <see cref="DataSchema" />, like
+	/// <see cref="HasConfiguration" />, which it does not imply.
+	/// </para>
+	/// </remarks>
+	public bool HasSetup { get; init; }
 }

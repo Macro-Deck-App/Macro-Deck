@@ -75,6 +75,11 @@ public sealed class ConfigUiSessionOpener : IConfigUiSessionOpener
 			return OpenWidgetConfig(request, ownerPrincipal);
 		}
 
+		if (string.Equals(request.EntryPoint, UiConfigEntryPoints.WidgetSetup, StringComparison.Ordinal))
+		{
+			return OpenWidgetSetup(request, ownerPrincipal);
+		}
+
 		if (!TryResolveProviderId(request,
 			out var providerId,
 			out var flowSessionId,
@@ -150,6 +155,42 @@ public sealed class ConfigUiSessionOpener : IConfigUiSessionOpener
 
 		var placeholder = _broker.Open(providerId, surface, ownerPrincipal);
 		return _recovery.Track(placeholder, widget.Type) ? placeholder : OpenWidgetConfig(request, ownerPrincipal);
+	}
+
+	private UiSessionOpenTicket OpenWidgetSetup(OpenConfigUiSessionRequest request, string ownerPrincipal)
+	{
+		if (string.IsNullOrEmpty(request.WidgetType)
+			|| !_widgetTypes.TryResolve(request.WidgetType, out var entry)
+			|| !entry.Descriptor.HasSetup)
+		{
+			return UiSessionOpenTicket.Rejected(Rejection.WidgetTypeHasNoSetup.Code,
+				Rejection.WidgetTypeHasNoSetup.Message);
+		}
+
+		if (_availability.Check(entry.WidgetTypeId) is not null)
+		{
+			return UiSessionOpenTicket.Rejected(Rejection.WidgetTypeUnavailable.Code,
+				Rejection.WidgetTypeUnavailable.Message);
+		}
+
+		var providerId = entry.IsBuiltIn
+			? WidgetUiProviderRegistry.SetupProviderIdFor(entry.WidgetTypeId, ownerPrincipal)
+			: entry.ProviderId;
+
+		var surface = new UiSurface
+		{
+			Kind = UiSurfaceKinds.Config,
+			SessionMode = UiSessionModes.Exclusive,
+			Attributes = new Dictionary<string, JsonElement>(StringComparer.Ordinal)
+			{
+				[UiConfigSurfaceAttributes.EntryPoint] = JsonSerializer.SerializeToElement(request.EntryPoint),
+				[UiConfigSurfaceAttributes.WidgetType] = JsonSerializer.SerializeToElement(entry.WidgetTypeId),
+				[UiConfigSurfaceAttributes.WidgetData]
+					= TryParseObject(request.WidgetData) ?? ParseConfiguration(entry.Descriptor.DefaultData)
+			}
+		};
+
+		return _broker.Open(providerId, surface, ownerPrincipal);
 	}
 
 	private WidgetEntity? FindWidget(Guid widgetId)
@@ -394,6 +435,12 @@ public sealed class ConfigUiSessionOpener : IConfigUiSessionOpener
 
 		public static readonly Rejection WidgetTypeHasNoConfiguration =
 			new(UiSessionErrorCodes.ProviderRejected, "That widget type has nothing to configure.");
+
+		public static readonly Rejection WidgetTypeHasNoSetup =
+			new(UiSessionErrorCodes.ProviderRejected, "That widget type has no setup.");
+
+		public static readonly Rejection WidgetTypeUnavailable =
+			new(UiSessionErrorCodes.ProviderUnavailable, "That widget type's provider is not available.");
 	}
 
 	/// <summary>The JSON object <paramref name="json" /> holds, or <c>null</c> when it holds none - as

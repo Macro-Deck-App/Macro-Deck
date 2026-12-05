@@ -40,18 +40,24 @@ public sealed class WidgetTypeRegistry : IWidgetTypeRegistry
 		_integrations = integrations;
 
 		var configurable = new HashSet<string>(StringComparer.Ordinal);
+		var withSetup = new HashSet<string>(StringComparer.Ordinal);
 		foreach (var provider in providers ?? [])
 		{
 			if (provider.Surfaces.Any(surface =>
 				string.Equals(surface.Kind, UiSurfaceKinds.Config, StringComparison.Ordinal)))
 			{
 				configurable.Add(provider.WidgetTypeId);
+
+				if (provider.HasSetup)
+				{
+					withSetup.Add(provider.WidgetTypeId);
+				}
 			}
 		}
 
 		_builtIn =
 		[
-			.. BuiltInWidgetTypes.All(configurable)
+			.. BuiltInWidgetTypes.All(configurable, withSetup)
 				.Select(descriptor => new WidgetTypeCatalogEntry(descriptor.Id, string.Empty, descriptor))
 		];
 
@@ -232,6 +238,12 @@ public sealed class WidgetTypeRegistry : IWidgetTypeRegistry
 			{
 				throw new ArgumentException(
 					"A widget type that declares configuration must also declare a data schema.",
+					nameof(widgetType));
+			}
+
+			if (widgetType.HasSetup)
+			{
+				throw new ArgumentException("A widget type that declares a setup must also declare a data schema.",
 					nameof(widgetType));
 			}
 

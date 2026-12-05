@@ -485,6 +485,21 @@ public class RemoteIntegrationContextTests
 	}
 
 	[Test]
+	public async Task A_widget_type_registers_its_setup()
+	{
+		var widgetTypes = new RemoteWidgetTypeProviderContext(_invoker);
+
+		await widgetTypes.RegisterWidgetTypeAsync(new WidgetTypeDescriptor("panel",
+			LocalizedText.FromLiteral("Panel"),
+			DataSchema: "{}")
+		{
+			HasSetup = true
+		});
+
+		Assert.That(((WidgetTypesRegisterArguments)_invoker.LastArguments!).WidgetType.HasSetup, Is.True);
+	}
+
+	[Test]
 	public async Task A_widget_type_registers_its_default_short_press_action()
 	{
 		var widgetTypes = new RemoteWidgetTypeProviderContext(_invoker);

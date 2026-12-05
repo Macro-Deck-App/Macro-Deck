@@ -35,7 +35,8 @@ public static class WidgetTypeDtoMapper
 			Description = entry.Descriptor.Description ?? default,
 			DefaultData = ParseDefaultData(entry.Descriptor.DefaultData),
 			SupportsConfigUi = supportsConfigUi,
-			ConfigUiModelVersion = supportsConfigUi ? UiModelVersions.Current : 0
+			ConfigUiModelVersion = supportsConfigUi ? UiModelVersions.Current : 0,
+			SupportsSetup = entry.Descriptor.HasSetup
 		};
 	}
 

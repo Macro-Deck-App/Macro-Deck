@@ -1,11 +1,14 @@
 using System.Text.Json;
+using MacroDeck.Localization;
 using MacroDeck.Sdk.Ui;
 using MacroDeck.Ui.Model.Surfaces;
 using MacroDeck.Ui.Runtime;
+using MacroDeck.Ui.Widgets;
 using MacroDeckHost.Application.Caching;
 using MacroDeckHost.Application.HostLocking;
 using MacroDeckHost.Application.Profiles;
 using MacroDeckHost.Application.Rendering;
+using MacroDeckHost.Application.Services;
 using MacroDeckHost.Application.Ui.Transport;
 using MacroDeckHost.Application.Ui.Sessions.InProcess;
 using MacroDeckHost.Application.Variables;
@@ -33,6 +36,7 @@ public sealed class SliderWidgetUiProvider : IBuiltInWidgetUiProvider
 	private readonly IWidgetRenderSignals _renderSignals;
 	private readonly IIconPackCache _iconPackCache;
 	private readonly VirtualWidgetPress? _virtualPress;
+	private readonly ILocalizationResolver? _localization;
 
 	public SliderWidgetUiProvider(
 		IWidgetIconResources iconResources,
@@ -47,9 +51,11 @@ public sealed class SliderWidgetUiProvider : IBuiltInWidgetUiProvider
 		IUiTransport uiTransport,
 		IWidgetRenderSignals renderSignals,
 		IIconPackCache iconPackCache,
-		VirtualWidgetPress? virtualPress = null)
+		VirtualWidgetPress? virtualPress = null,
+		ILocalizationResolver? localization = null)
 	{
 		_virtualPress = virtualPress;
+		_localization = localization;
 		_renderSignals = renderSignals;
 		_iconPackCache = iconPackCache;
 		_triggerService = triggerService;
@@ -66,6 +72,8 @@ public sealed class SliderWidgetUiProvider : IBuiltInWidgetUiProvider
 
 	public string WidgetTypeId => WidgetTypeIds.Slider;
 
+	public bool HasSetup => true;
+
 	public IReadOnlyList<UiSurfaceDeclaration> Surfaces { get; } =
 	[
 		new()
@@ -79,6 +87,15 @@ public sealed class SliderWidgetUiProvider : IBuiltInWidgetUiProvider
 	public async Task<IUiSession?> CreateSessionAsync(UiSessionRequest request, CancellationToken cancellationToken)
 	{
 		ArgumentNullException.ThrowIfNull(request);
+
+		if (UiWidgetSurface.IsSetupFor(request.Surface, WidgetTypeId))
+		{
+			var setupView = new UiView(request.Surface,
+				SliderWidgetSetupView.Build(WidgetConfigSurfaces.Data(request.Surface),
+					new SliderTitleSuggestion(_variables, null, await ResolverAsync().ConfigureAwait(false))));
+
+			return new WidgetConfigSession(setupView);
+		}
 
 		if (request.Surface.Kind == UiSurfaceKinds.Config)
 		{
@@ -98,7 +115,11 @@ public sealed class SliderWidgetUiProvider : IBuiltInWidgetUiProvider
 			}
 
 			var configView = new UiView(request.Surface,
-				SliderWidgetConfigView.Build(configData, _variables, _iconPackCache, configWidgetId));
+				SliderWidgetConfigView.Build(configData,
+					_variables,
+					_iconPackCache,
+					configWidgetId,
+					await ResolverAsync().ConfigureAwait(false)));
 
 			return new WidgetConfigSession(configView);
 		}
@@ -194,6 +215,17 @@ public sealed class SliderWidgetUiProvider : IBuiltInWidgetUiProvider
 
 			throw;
 		}
+	}
+
+	private async Task<Func<LocalizedText, string?>?> ResolverAsync()
+	{
+		if (_localization is not { } localization)
+		{
+			return null;
+		}
+
+		var culture = await ActiveLocalization.Culture(_scopeFactory).ConfigureAwait(false);
+		return text => localization.Resolve(text, culture);
 	}
 
 	private static Guid? SurfaceGuid(UiSurface surface, string attribute)

@@ -22630,6 +22630,15 @@ This portable copy does not update itself. Download the portable ZIP from the Ma
   <data name="Widgets.SamplePreview.WeatherLocation" xml:space="preserve">
     <value>Sample city</value>
   </data>
+  <data name="Widgets.Setup.Title" xml:space="preserve">
+    <value>Set up {name}</value>
+  </data>
+  <data name="Widgets.Setup.Skip" xml:space="preserve">
+    <value>Skip</value>
+  </data>
+  <data name="Widgets.Setup.Unavailable" xml:space="preserve">
+    <value>This widget's setup is not available right now. Skip it to add the widget and configure it in the editor.</value>
+  </data>
   <data name="Widgets.Slider.ChangeIcon" xml:space="preserve">
     <value>Change icon</value>
   </data>
@@ -22680,6 +22689,9 @@ This portable copy does not update itself. Download the portable ZIP from the Ma
   </data>
   <data name="Widgets.Slider.SelectedIconAlt" xml:space="preserve">
     <value>Selected icon</value>
+  </data>
+  <data name="Widgets.Slider.SetupIntro" xml:space="preserve">
+    <value>Pick the variable this slider shows and changes. Dragging the slider sets the variable's value.</value>
   </data>
   <data name="Widgets.Slider.ShowLabel" xml:space="preserve">
     <value>Show label</value>

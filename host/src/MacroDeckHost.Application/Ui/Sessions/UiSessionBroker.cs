@@ -982,7 +982,7 @@ public sealed class UiSessionBroker : IUiSessionBroker, IUiEventOriginTracker, I
 			UiSurfaceKinds.Config => surface.Attributes.TryGetValue(UiConfigSurfaceAttributes.EntryPoint,
 					out var entryPoint)
 				&& entryPoint.ValueKind == JsonValueKind.String
-				&& entryPoint.GetString() == UiConfigEntryPoints.WidgetConfig,
+				&& entryPoint.GetString() is UiConfigEntryPoints.WidgetConfig or UiConfigEntryPoints.WidgetSetup,
 			_ => false
 		};
 	}

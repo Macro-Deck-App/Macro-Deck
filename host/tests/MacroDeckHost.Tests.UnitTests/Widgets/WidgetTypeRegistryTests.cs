@@ -1,3 +1,4 @@
+using System.Text.Json;
 using MacroDeck.Localization;
 using MacroDeck.Plugin.Protocol.Limits;
 using MacroDeck.Sdk.Ui;
@@ -211,6 +212,26 @@ public class WidgetTypeRegistryTests
 	}
 
 	[Test]
+	public void A_type_with_a_setup_and_no_schema_is_refused()
+	{
+		Assert.That(() => _registry.Register("com.example.gauges",
+				new WidgetTypeDescriptor("gauge", LocalizedText.FromLiteral("Gauge")) { HasSetup = true }),
+			Throws.ArgumentException);
+	}
+
+	[Test]
+	public async Task A_type_with_a_setup_and_a_schema_needs_no_configuration_surface()
+	{
+		var registration = await _registry.Register("com.example.gauges",
+			new WidgetTypeDescriptor("gauge", LocalizedText.FromLiteral("Gauge"), DataSchema: "{}")
+			{
+				HasSetup = true
+			});
+
+		Assert.That(Descriptor(_registry, registration.WidgetTypeId).HasSetup, Is.True);
+	}
+
+	[Test]
 	public async Task Withdrawing_a_type_never_touches_a_placed_widget()
 	{
 		var registration = await _registry.Register("com.example.gauges",
@@ -261,6 +282,31 @@ public class WidgetTypeRegistryTests
 		});
 	}
 
+	[Test]
+	public void Only_a_built_in_type_whose_provider_serves_a_setup_reports_HasSetup()
+	{
+		var registry = new WidgetTypeRegistry(_mediator,
+		[
+			new StubWidgetUiProvider(WidgetTypeIds.Slider, UiSurfaceKinds.Config, true),
+			new StubWidgetUiProvider(WidgetTypeIds.Weather, UiSurfaceKinds.Config)
+		]);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(Descriptor(registry, WidgetTypeIds.Slider).HasSetup, Is.True);
+			Assert.That(Descriptor(registry, WidgetTypeIds.Weather).HasSetup, Is.False);
+			Assert.That(Descriptor(registry, WidgetTypeIds.Clock).HasSetup, Is.False);
+		});
+	}
+
+	[Test]
+	public void A_new_slider_starts_without_a_title()
+	{
+		var defaultData = JsonElement.Parse(Descriptor(_registry, WidgetTypeIds.Slider).DefaultData!);
+
+		Assert.That(defaultData.GetProperty("label").GetString(), Is.Empty);
+	}
+
 	private static WidgetTypeDescriptor Descriptor(WidgetTypeRegistry registry, string id)
 	{
 		return registry.All.Single(entry => entry.WidgetTypeId == id).Descriptor;
@@ -268,13 +314,16 @@ public class WidgetTypeRegistryTests
 
 	private sealed class StubWidgetUiProvider : IBuiltInWidgetUiProvider
 	{
-		public StubWidgetUiProvider(string widgetType, string surfaceKind)
+		public StubWidgetUiProvider(string widgetType, string surfaceKind, bool hasSetup = false)
 		{
 			WidgetTypeId = widgetType;
+			HasSetup = hasSetup;
 			Surfaces = [new UiSurfaceDeclaration { Kind = surfaceKind, SessionMode = UiSessionModes.Exclusive }];
 		}
 
 		public string WidgetTypeId { get; }
+
+		public bool HasSetup { get; }
 
 		public IReadOnlyList<UiSurfaceDeclaration> Surfaces { get; }
 

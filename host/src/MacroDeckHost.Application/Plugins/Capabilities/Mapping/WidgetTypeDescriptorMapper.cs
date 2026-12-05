@@ -20,6 +20,7 @@ public static class WidgetTypeDescriptorMapper
 			dto.Metadata)
 		{
 			SupportsFlows = dto.SupportsFlows,
+			HasSetup = dto.HasSetup,
 			AppearanceProperties = dto.AppearanceProperties is { } properties
 				? [.. properties.Select(property => (WidgetAppearanceProperty)property)]
 				: null,

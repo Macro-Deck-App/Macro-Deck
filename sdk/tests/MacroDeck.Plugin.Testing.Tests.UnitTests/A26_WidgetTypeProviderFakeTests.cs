@@ -70,6 +70,15 @@ public class A26WidgetTypeProviderFakeTests
 	}
 
 	[Test]
+	public void A_setup_without_a_schema_is_rejected_the_way_the_host_rejects_it()
+	{
+		var context = new FakeWidgetTypeProviderContext();
+
+		Assert.That(() => context.RegisterWidgetTypeAsync(Type("gauge") with { HasSetup = true }),
+			Throws.ArgumentException);
+	}
+
+	[Test]
 	public void Default_data_that_is_not_a_JSON_object_is_rejected_the_way_the_host_rejects_it()
 	{
 		var context = new FakeWidgetTypeProviderContext();

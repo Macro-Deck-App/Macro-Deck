@@ -22623,6 +22623,15 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
   <data name="Widgets.SamplePreview.WeatherLocation" xml:space="preserve">
     <value>Örnek şehir</value>
   </data>
+  <data name="Widgets.Setup.Title" xml:space="preserve">
+    <value>{name} ayarlayın</value>
+  </data>
+  <data name="Widgets.Setup.Skip" xml:space="preserve">
+    <value>Atla</value>
+  </data>
+  <data name="Widgets.Setup.Unavailable" xml:space="preserve">
+    <value>Bu widget'ın kurulumu şu anda kullanılamıyor. Widget'ı eklemek ve düzenleyicide yapılandırmak için atlayın.</value>
+  </data>
   <data name="Widgets.Slider.ChangeIcon" xml:space="preserve">
     <value>Simgeyi değiştir</value>
   </data>
@@ -22673,6 +22682,9 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
   </data>
   <data name="Widgets.Slider.SelectedIconAlt" xml:space="preserve">
     <value>Seçilen simge</value>
+  </data>
+  <data name="Widgets.Slider.SetupIntro" xml:space="preserve">
+    <value>Bu kaydırıcının gösterdiği ve değiştirdiği değişkeni seçin. Kaydırıcıyı sürüklemek değişkenin değerini ayarlar.</value>
   </data>
   <data name="Widgets.Slider.ShowLabel" xml:space="preserve">
     <value>Etiketi göster</value>

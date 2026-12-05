@@ -106,6 +106,8 @@ const PREVIEW_LONG_SIDE_MAX_PX = 220;
 export class WidgetConfigurationEditorComponent implements IWidgetEditorComponent, OnInit, OnDestroy {
   @Input({ required: true }) widget!: GridWidget;
 
+  @Input() setup = false;
+
   protected get previewReference(): { width: number; height: number } {
     return {
       width: spanSize(this.widget.w, WIDGET_REFERENCE_CELL_SIZE, WIDGET_REFERENCE_GAP),
@@ -147,6 +149,8 @@ export class WidgetConfigurationEditorComponent implements IWidgetEditorComponen
   protected readonly tooLarge = computed(() => this.sessionEnd()?.code === PAYLOAD_TOO_LARGE);
 
   private readonly noConfiguration = signal(false);
+
+  protected readonly setupUnavailable = computed(() => this.setup && this.noConfiguration());
 
   /** Until the host answers with a tree there is only the preview to paint, and the single-pane
    * fallback below would show it alone before the real split layout replaced it. */
@@ -357,7 +361,7 @@ export class WidgetConfigurationEditorComponent implements IWidgetEditorComponen
   private async openSession(): Promise<void> {
     const info = await this.widgetTypes.infoFor(this.widget.type);
     this.builtIn = info?.isBuiltIn === true;
-    if (info && !info.supportsConfigUi) {
+    if (info && !(this.setup ? info.supportsSetup === true : info.supportsConfigUi)) {
       this.noConfiguration.set(true);
       return;
     }
@@ -365,6 +369,15 @@ export class WidgetConfigurationEditorComponent implements IWidgetEditorComponen
     this.handle.set(this.uiSessions.open(() => {
       this.treeDraft = structuredClone(this.widget.data);
       this.openedWith = structuredClone(this.widget.data);
+      if (this.setup) {
+        return {
+          kind: 'config',
+          entryPoint: UiConfigEntryPoints.WidgetSetup,
+          widgetType: this.widget.type,
+          widgetData: JSON.stringify(this.widget.data),
+          configUiModelVersion: info?.configUiModelVersion ?? 0,
+        };
+      }
       return {
         kind: 'config',
         entryPoint: UiConfigEntryPoints.WidgetConfig,

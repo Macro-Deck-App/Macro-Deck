@@ -22,7 +22,11 @@ public static class UiConfigEntryPoints
 	/// <summary>One device's selected screensaver, configured from the device's own settings.</summary>
 	public const string ScreenSaverConfig = "screensaver-config";
 
+	/// <summary>A widget being added, configured before it exists. Opened only for a widget type that declares a
+	/// setup, and always optional for the user.</summary>
+	public const string WidgetSetup = "widget-setup";
+
 	/// <summary>The entry points this package ships names for. Not exhaustive - see the type's summary.</summary>
 	public static readonly IReadOnlyList<string> WellKnown =
-		[IntegrationConfig, ActionConfig, FolderViewConfig, WidgetConfig, ScreenSaverConfig];
+		[IntegrationConfig, ActionConfig, FolderViewConfig, WidgetConfig, ScreenSaverConfig, WidgetSetup];
 }

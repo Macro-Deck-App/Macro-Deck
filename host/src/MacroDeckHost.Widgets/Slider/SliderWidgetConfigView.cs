@@ -1,5 +1,6 @@
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using MacroDeck.Localization;
 using MacroDeck.Ui.Config;
 using MacroDeck.Ui.Config.Options;
 using MacroDeck.Ui.Dsl;
@@ -23,9 +24,12 @@ internal static class SliderWidgetConfigView
 		JsonElement data,
 		VariableRegistry variables,
 		IIconPackCache icons,
-		Guid? widgetId = null)
+		Guid? widgetId = null,
+		Func<LocalizedText, string?>? resolve = null)
 	{
 		ArgumentNullException.ThrowIfNull(variables);
+
+		var titles = new SliderTitleSuggestion(variables, widgetId, resolve);
 
 		var label = new UiState<string>(WidgetConfigJson.ReadString(data, "label") ?? string.Empty);
 		var showLabel = new UiState<bool>(WidgetConfigJson.ReadBool(data, "showLabel") ?? true);
@@ -75,7 +79,12 @@ internal static class SliderWidgetConfigView
 						Label = AppStrings.Widgets.Slider.ValueVariable(),
 						Placeholder = AppStrings.Widgets.Slider.SelectVariablePlaceholder(),
 						Description = AppStrings.Widgets.Slider.DefaultVariableDescription(),
-						Binding = Bind.To(valueVariable),
+						Binding = Bind.Custom(() => valueVariable.Value,
+							value =>
+							{
+								valueVariable.Value = value;
+								titles.Picked(value, label);
+							}),
 						VariableTypes = UiValue.Of<IReadOnlyList<string>>(["numeric"]),
 						WritableOnly = true
 					},
@@ -156,7 +165,7 @@ internal static class SliderWidgetConfigView
 					{
 						Key = "label",
 						Label = AppStrings.Widgets.Editor.Label(),
-						Binding = Bind.To(label)
+						Binding = Bind.Custom(() => label.Value, value => titles.Typed(value, label))
 					},
 					new UiBooleanInput
 					{

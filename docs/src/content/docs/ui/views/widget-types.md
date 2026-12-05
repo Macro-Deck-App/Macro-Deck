@@ -358,6 +358,43 @@ later `widget` surface. No second contract is needed - one more surface on the s
 Without `HasConfiguration`, no `config` surface is ever opened for your type: editing one of its widgets
 shows the preview and the JSON view, and nothing else.
 
+## Guided setup
+
+```csharp
+new WidgetTypeDescriptor("meter", MyStrings.MeterName(), DefaultData: MeterDefaults, DataSchema: MeterSchema,
+    HasConfiguration: true)
+{
+    HasSetup = true,
+}
+```
+
+```csharp
+if (UiWidgetSurface.IsSetupFor(request.Surface, "your.plugin.id::meter"))
+{
+    var defaults = UiWidgetSurface.Data(request.Surface);
+    // Build a UiWidgetConfiguration whose Properties region asks for what the widget needs first.
+}
+```
+
+With `HasSetup`, Macro Deck asks the user to set a widget up right after they pick your type in the widget
+picker, before the widget exists. It opens a `config` surface with the `widget-setup` entry point against
+your `IUiProvider`, in a dialog with **Add** and **Skip**:
+
+- **What the surface carries**: `WidgetType` and `WidgetData`, which holds your `DefaultData`. There is no
+  `WidgetId`, `WidgetWidth` or `WidgetHeight`, because nothing has been placed yet.
+- **What you build**: a `UiWidgetConfiguration` whose `Properties` region holds the inputs, as on
+  [the configuration surface](/ui/views/widget-configuration/). The dialog draws only that region and the
+  `WidgetEditor` one. Each input writes the data key its own key names.
+- **Add** creates the widget with your `DefaultData` and the inputs' values written over it. **Skip**
+  creates it with `DefaultData` alone. Closing the dialog adds nothing. Either way the widget editor opens
+  next.
+- **It stays optional**: a widget that is pasted, imported, created by a tool or added by a Macro Deck
+  release older than this property never sees the setup, so the widget must work from `DefaultData` alone.
+- **It needs a `DataSchema`**, like `HasConfiguration`, but not `HasConfiguration` itself.
+- **Use no secret or password input** in a setup: it stores its value before the widget exists, and a
+  user who then closes the dialog leaves it behind.
+- **The cell may be taken meanwhile** by another client; the widget is then not added, as with any add.
+
 ## Running the user's actions
 
 ```csharp
