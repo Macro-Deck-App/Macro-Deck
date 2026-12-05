@@ -27110,4 +27110,1937 @@ Questa copia portatile non si aggiorna da sola. Scarica lo ZIP portatile dal sit
     <value>{count} giorni rimanenti</value>
     <comment>[plural]</comment>
   </data>
+  <data name="Integrations.GitHub.Errors.Unauthorized" xml:space="preserve">
+    <value>GitHub ha rifiutato il token. Accedi di nuovo nelle impostazioni dell'integrazione.</value>
+  </data>
+  <data name="Integrations.GitHub.Errors.MissingPermission" xml:space="preserve">
+    <value>Il token non ha l'autorizzazione per questa operazione. Consenti l'accesso mancante nelle impostazioni dell'integrazione.</value>
+  </data>
+  <data name="Integrations.GitHub.Errors.NotFound" xml:space="preserve">
+    <value>Non trovato su GitHub. Controlla il nome e che l'account possa vederlo.</value>
+  </data>
+  <data name="Integrations.GitHub.Errors.FeatureDisabled" xml:space="preserve">
+    <value>Questa funzione è disattivata per il repository.</value>
+  </data>
+  <data name="Integrations.GitHub.Errors.FeatureUnavailable" xml:space="preserve">
+    <value>Non è disponibile con un token granulare. Usa un token classico o accedi con GitHub.</value>
+  </data>
+  <data name="Integrations.GitHub.Errors.RateLimited" xml:space="preserve">
+    <value>È stato raggiunto il limite di richieste di GitHub. Gli aggiornamenti riprendono automaticamente.</value>
+  </data>
+  <data name="Integrations.GitHub.Errors.Timeout" xml:space="preserve">
+    <value>GitHub non ha risposto in tempo.</value>
+  </data>
+  <data name="Integrations.GitHub.Errors.Invalid" xml:space="preserve">
+    <value>GitHub ha inviato una risposta che non è stato possibile leggere.</value>
+  </data>
+  <data name="Integrations.GitHub.Errors.Unreachable" xml:space="preserve">
+    <value>GitHub non è raggiungibile al momento.</value>
+  </data>
+  <data name="Integrations.GitHub.Errors.BrowserUnsupported" xml:space="preserve">
+    <value>Qui non è possibile aprire i link.</value>
+  </data>
+  <data name="Integrations.GitHub.Errors.BrowserHostLocked" xml:space="preserve">
+    <value>Sblocca il computer per aprire il link.</value>
+  </data>
+  <data name="Integrations.GitHub.Errors.BrowserOutsideInteraction" xml:space="preserve">
+    <value>I link si possono aprire solo con una pressione.</value>
+  </data>
+  <data name="Integrations.GitHub.Errors.BrowserRefused" xml:space="preserve">
+    <value>Impossibile aprire il link.</value>
+  </data>
+  <data name="Integrations.GitHub.Config.UnknownStep" xml:space="preserve">
+    <value>Questo passaggio di configurazione è sconosciuto. Riavvia la configurazione.</value>
+  </data>
+  <data name="Integrations.GitHub.Config.NamePlaceholder" xml:space="preserve">
+    <value>Il mio account GitHub</value>
+  </data>
+  <data name="Integrations.GitHub.Config.MethodKeep" xml:space="preserve">
+    <value>Mantieni l'accesso attuale</value>
+  </data>
+  <data name="Integrations.GitHub.Config.MethodDevice" xml:space="preserve">
+    <value>Accedi con GitHub</value>
+  </data>
+  <data name="Integrations.GitHub.Config.MethodToken" xml:space="preserve">
+    <value>Usa un token di accesso personale</value>
+  </data>
+  <data name="Integrations.GitHub.Config.MethodLabel" xml:space="preserve">
+    <value>Metodo di accesso</value>
+  </data>
+  <data name="Integrations.GitHub.Config.MethodDescription" xml:space="preserve">
+    <value>Accedi con GitHub nel browser oppure incolla un token di accesso personale.</value>
+  </data>
+  <data name="Integrations.GitHub.Config.TokenLabel" xml:space="preserve">
+    <value>Token di accesso personale</value>
+  </data>
+  <data name="Integrations.GitHub.Config.TokenDescription" xml:space="preserve">
+    <value>Un token classico o granulare. Viene salvato crittografato su questo computer.</value>
+  </data>
+  <data name="Integrations.GitHub.Config.PrivateRepositoriesLabel" xml:space="preserve">
+    <value>Repository privati</value>
+  </data>
+  <data name="Integrations.GitHub.Config.PrivateRepositoriesDescription" xml:space="preserve">
+    <value>Leggi anche i repository privati, non solo quelli pubblici.</value>
+  </data>
+  <data name="Integrations.GitHub.Config.WriteActionsLabel" xml:space="preserve">
+    <value>Azioni che modificano GitHub</value>
+  </data>
+  <data name="Integrations.GitHub.Config.WriteActionsDescription" xml:space="preserve">
+    <value>Consente azioni che creano issue o avviano, rieseguono e annullano workflow. GitHub lo concede solo con l'accesso completo ai repository (repo).</value>
+  </data>
+  <data name="Integrations.GitHub.Config.SecurityAlertsLabel" xml:space="preserve">
+    <value>Avvisi di sicurezza</value>
+  </data>
+  <data name="Integrations.GitHub.Config.SecurityAlertsDescription" xml:space="preserve">
+    <value>Leggi gli avvisi di Dependabot, code scanning e secret scanning.</value>
+  </data>
+  <data name="Integrations.GitHub.Config.ProjectsLabel" xml:space="preserve">
+    <value>Progetti</value>
+  </data>
+  <data name="Integrations.GitHub.Config.ProjectsDescription" xml:space="preserve">
+    <value>Leggi le bacheche di GitHub Projects.</value>
+  </data>
+  <data name="Integrations.GitHub.Config.AccountTitle" xml:space="preserve">
+    <value>Collega GitHub</value>
+  </data>
+  <data name="Integrations.GitHub.Config.AccountDescription" xml:space="preserve">
+    <value>Scegli come Macro Deck accede e a cosa può accedere. Viene richiesto solo l'accesso che attivi.</value>
+  </data>
+  <data name="Integrations.GitHub.Config.TokenLinkLabel" xml:space="preserve">
+    <value>Crea un token su GitHub</value>
+  </data>
+  <data name="Integrations.GitHub.Config.EnterpriseUrlLabel" xml:space="preserve">
+    <value>Indirizzo di GitHub Enterprise Server</value>
+  </data>
+  <data name="Integrations.GitHub.Config.EnterpriseUrlDescription" xml:space="preserve">
+    <value>Lascia vuoto per github.com. Per GitHub Enterprise Server inserisci l'indirizzo del tuo server.</value>
+  </data>
+  <data name="Integrations.GitHub.Config.ClientIdLabel" xml:space="preserve">
+    <value>Client ID dell'app OAuth</value>
+  </data>
+  <data name="Integrations.GitHub.Config.ClientIdDescription" xml:space="preserve">
+    <value>Lascia vuoto per usare l'app di Macro Deck. Necessario per accedere con GitHub su GitHub Enterprise Server.</value>
+  </data>
+  <data name="Integrations.GitHub.Config.WatchTitle" xml:space="preserve">
+    <value>Repository e workflow</value>
+  </data>
+  <data name="Integrations.GitHub.Config.WatchDescription" xml:space="preserve">
+    <value>Scegli i repository e i workflow seguiti da variabili e trigger. Puoi cambiarli in seguito.</value>
+  </data>
+  <data name="Integrations.GitHub.Config.RepositoryItemLabel" xml:space="preserve">
+    <value>Repository</value>
+  </data>
+  <data name="Integrations.GitHub.Config.WorkflowRepositoryLabel" xml:space="preserve">
+    <value>Repository</value>
+  </data>
+  <data name="Integrations.GitHub.Config.WorkflowFileLabel" xml:space="preserve">
+    <value>Workflow</value>
+  </data>
+  <data name="Integrations.GitHub.Config.WorkflowItemLabel" xml:space="preserve">
+    <value>Workflow</value>
+  </data>
+  <data name="Integrations.GitHub.Config.RepositoriesLabel" xml:space="preserve">
+    <value>Repository osservati</value>
+  </data>
+  <data name="Integrations.GitHub.Config.RepositoriesDescription" xml:space="preserve">
+    <value>Repository nel formato owner/name.</value>
+  </data>
+  <data name="Integrations.GitHub.Config.WorkflowFileDescription" xml:space="preserve">
+    <value>Il nome del file del workflow, ad esempio ci.yml, o il suo ID.</value>
+  </data>
+  <data name="Integrations.GitHub.Config.WorkflowsLabel" xml:space="preserve">
+    <value>Workflow osservati</value>
+  </data>
+  <data name="Integrations.GitHub.Config.WorkflowsDescription" xml:space="preserve">
+    <value>Workflow le cui esecuzioni sono seguite da variabili e trigger.</value>
+  </data>
+  <data name="Integrations.GitHub.Config.RefreshNormal" xml:space="preserve">
+    <value>Normale</value>
+  </data>
+  <data name="Integrations.GitHub.Config.RefreshHalf" xml:space="preserve">
+    <value>La metà delle volte</value>
+  </data>
+  <data name="Integrations.GitHub.Config.RefreshQuarter" xml:space="preserve">
+    <value>Un quarto delle volte</value>
+  </data>
+  <data name="Integrations.GitHub.Config.RefreshLabel" xml:space="preserve">
+    <value>Frequenza di aggiornamento</value>
+  </data>
+  <data name="Integrations.GitHub.Config.RefreshDescription" xml:space="preserve">
+    <value>Aggiorna meno spesso per risparmiare il limite di richieste di GitHub quando molti widget condividono un account.</value>
+  </data>
+  <data name="Integrations.GitHub.Config.EnterName" xml:space="preserve">
+    <value>Inserisci un nome.</value>
+  </data>
+  <data name="Integrations.GitHub.Config.EnterpriseUrlInvalid" xml:space="preserve">
+    <value>Inserisci un indirizzo del server valido, ad esempio https://github.example.com.</value>
+  </data>
+  <data name="Integrations.GitHub.Config.EnterpriseUrlNotHttps" xml:space="preserve">
+    <value>L'indirizzo del server deve usare https.</value>
+  </data>
+  <data name="Integrations.GitHub.Config.ClientIdRequiredForEnterprise" xml:space="preserve">
+    <value>Inserisci il client ID di un'app OAuth sul tuo server per accedere con GitHub.</value>
+  </data>
+  <data name="Integrations.GitHub.Config.NoStoredToken" xml:space="preserve">
+    <value>Nessun token salvato. Accedi di nuovo o inserisci un token.</value>
+  </data>
+  <data name="Integrations.GitHub.Config.EnterToken" xml:space="preserve">
+    <value>Inserisci un token di accesso personale.</value>
+  </data>
+  <data name="Integrations.GitHub.Config.DeviceFlowRejected" xml:space="preserve">
+    <value>GitHub ha rifiutato l'accesso. Controlla il client ID e che il device flow sia attivo per l'app.</value>
+  </data>
+  <data name="Integrations.GitHub.Config.RequestDeclined" xml:space="preserve">
+    <value>L'accesso è stato rifiutato su GitHub.</value>
+  </data>
+  <data name="Integrations.GitHub.Config.TokenRejected" xml:space="preserve">
+    <value>GitHub ha rifiutato il token. Controlla che sia corretto e non scaduto.</value>
+  </data>
+  <data name="Integrations.GitHub.Config.RepositoryInvalid" xml:space="preserve">
+    <value>"{value}" non è un repository nel formato owner/name.</value>
+  </data>
+  <data name="Integrations.GitHub.Config.WorkflowInvalid" xml:space="preserve">
+    <value>"{value}" non è una voce di workflow valida.</value>
+  </data>
+  <data name="Integrations.GitHub.Config.LinkTitle" xml:space="preserve">
+    <value>Accedi su GitHub</value>
+  </data>
+  <data name="Integrations.GitHub.Config.LinkDescription.One" xml:space="preserve">
+    <value>Inserisci il codice qui sotto su GitHub. Scade tra {count} minuto.</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Integrations.GitHub.Config.LinkDescription.Other" xml:space="preserve">
+    <value>Inserisci il codice qui sotto su GitHub. Scade tra {count} minuti.</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Integrations.GitHub.Config.LinkDescriptionExpired.One" xml:space="preserve">
+    <value>Il codice precedente è scaduto, eccone uno nuovo. Scade tra {count} minuto.</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Integrations.GitHub.Config.LinkDescriptionExpired.Other" xml:space="preserve">
+    <value>Il codice precedente è scaduto, eccone uno nuovo. Scade tra {count} minuti.</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Integrations.GitHub.Config.OpenGitHubLinkLabel" xml:space="preserve">
+    <value>Apri GitHub</value>
+  </data>
+  <data name="Integrations.GitHub.Config.WaitingTitle" xml:space="preserve">
+    <value>In attesa di GitHub</value>
+  </data>
+  <data name="Integrations.GitHub.Config.WaitingDescription" xml:space="preserve">
+    <value>GitHub non ha ancora confermato l'accesso. Completa l'accesso su GitHub, poi continua.</value>
+  </data>
+  <data name="Integrations.GitHub.Config.OpenGitHubInstruction" xml:space="preserve">
+    <value>Apri GitHub nel browser.</value>
+  </data>
+  <data name="Integrations.GitHub.Config.EnterCodeInstruction" xml:space="preserve">
+    <value>Inserisci questo codice:</value>
+  </data>
+  <data name="Integrations.GitHub.Config.DeviceCodeLabel" xml:space="preserve">
+    <value>Codice</value>
+  </data>
+  <data name="Integrations.GitHub.Config.ApproveInstruction" xml:space="preserve">
+    <value>Approva l'accesso per Macro Deck.</value>
+  </data>
+  <data name="Integrations.GitHub.Config.ContinueInstruction" xml:space="preserve">
+    <value>Torna qui e continua.</value>
+  </data>
+  <data name="Widgets.GitHub.Common.NotConfigured" xml:space="preserve">
+    <value>Collega un account GitHub nelle integrazioni per usare questo widget.</value>
+  </data>
+  <data name="Widgets.GitHub.Common.AccountMissing" xml:space="preserve">
+    <value>L'account GitHub selezionato non esiste più. Scegline un altro.</value>
+  </data>
+  <data name="Widgets.GitHub.Common.Connecting" xml:space="preserve">
+    <value>Connessione a GitHub…</value>
+  </data>
+  <data name="Widgets.GitHub.Common.SignInAgain" xml:space="preserve">
+    <value>Accedi di nuovo a GitHub nelle integrazioni.</value>
+  </data>
+  <data name="Widgets.GitHub.Common.Loading" xml:space="preserve">
+    <value>Caricamento…</value>
+  </data>
+  <data name="Widgets.GitHub.Common.Account" xml:space="preserve">
+    <value>Account</value>
+  </data>
+  <data name="Widgets.GitHub.Common.AccountDescription" xml:space="preserve">
+    <value>L'account GitHub usato da questo widget.</value>
+  </data>
+  <data name="Widgets.GitHub.Common.FirstAccount" xml:space="preserve">
+    <value>Primo account</value>
+  </data>
+  <data name="Widgets.GitHub.Common.Title" xml:space="preserve">
+    <value>Titolo</value>
+  </data>
+  <data name="Widgets.GitHub.Common.TitlePlaceholder" xml:space="preserve">
+    <value>Titolo predefinito</value>
+  </data>
+  <data name="Widgets.GitHub.Common.AccentColor" xml:space="preserve">
+    <value>Colore di accento</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Name" xml:space="preserve">
+    <value>Issue di GitHub</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Description" xml:space="preserve">
+    <value>Conta ed elenca le issue aperte di GitHub che corrispondono ai tuoi filtri.</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.CounterLabel" xml:space="preserve">
+    <value>Issue aperte</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Empty" xml:space="preserve">
+    <value>Nessuna issue aperta</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Summary.One" xml:space="preserve">
+    <value>{count} issue aperta</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Issues.Summary.Other" xml:space="preserve">
+    <value>{count} issue aperte</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Issues.Sample.FirstTitle" xml:space="preserve">
+    <value>Arresto anomalo con file di configurazione vuoto</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Sample.SecondTitle" xml:space="preserve">
+    <value>Aggiungere la modalità scura alla pagina delle impostazioni</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Sample.ThirdTitle" xml:space="preserve">
+    <value>Documentare il processo di rilascio</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.Mode" xml:space="preserve">
+    <value>Visualizzazione</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.ModeDescription" xml:space="preserve">
+    <value>Mostra un conteggio, un elenco o entrambi.</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.ModeCombined" xml:space="preserve">
+    <value>Conteggio ed elenco</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.ModeCounter" xml:space="preserve">
+    <value>Conteggio</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.ModeList" xml:space="preserve">
+    <value>Elenco</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.Repositories" xml:space="preserve">
+    <value>Repository</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.RepositoriesDescription" xml:space="preserve">
+    <value>Separati da virgole, nel formato owner/name. Lascia vuoto per cercare in tutti i repository.</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.Organization" xml:space="preserve">
+    <value>Organizzazione</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.OrganizationDescription" xml:space="preserve">
+    <value>Solo le issue nei repository di questa organizzazione.</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.Assignee" xml:space="preserve">
+    <value>Assegnatario</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.AssigneeDescription" xml:space="preserve">
+    <value>Un nome utente GitHub, o @me per te stesso. Senza filtri vengono mostrate le issue assegnate a te.</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.Author" xml:space="preserve">
+    <value>Autore</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.AuthorDescription" xml:space="preserve">
+    <value>Un nome utente GitHub, o @me per te stesso.</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.Labels" xml:space="preserve">
+    <value>Etichette</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.LabelsDescription" xml:space="preserve">
+    <value>Separate da virgole. Le issue devono avere tutte le etichette.</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.Milestone" xml:space="preserve">
+    <value>Milestone</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.MilestoneDescription" xml:space="preserve">
+    <value>Il titolo della milestone.</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.Sort" xml:space="preserve">
+    <value>Ordina per</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.SortNewest" xml:space="preserve">
+    <value>Più recenti</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.SortOldest" xml:space="preserve">
+    <value>Meno recenti</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.SortUpdated" xml:space="preserve">
+    <value>Aggiornate di recente</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.SortComments" xml:space="preserve">
+    <value>Più commentate</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.Fields" xml:space="preserve">
+    <value>Dettagli</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.FieldsDescription" xml:space="preserve">
+    <value>Mostrati con ogni issue nell'elenco.</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.FieldNumber" xml:space="preserve">
+    <value>Numero</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.FieldRepository" xml:space="preserve">
+    <value>Repository</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.FieldLabels" xml:space="preserve">
+    <value>Etichette</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.FieldAssignee" xml:space="preserve">
+    <value>Assegnatario</value>
+  </data>
+  <data name="Widgets.GitHub.Activity.Name" xml:space="preserve">
+    <value>Attività GitHub</value>
+  </data>
+  <data name="Widgets.GitHub.Activity.Description" xml:space="preserve">
+    <value>Mostra i contributi GitHub come mappa di calore con totali giornalieri e serie.</value>
+  </data>
+  <data name="Widgets.GitHub.Activity.Contributions" xml:space="preserve">
+    <value>Contributi</value>
+  </data>
+  <data name="Widgets.GitHub.Activity.CurrentStreak" xml:space="preserve">
+    <value>Serie attuale</value>
+  </data>
+  <data name="Widgets.GitHub.Activity.LongestStreak" xml:space="preserve">
+    <value>Serie più lunga</value>
+  </data>
+  <data name="Widgets.GitHub.Activity.Streak.One" xml:space="preserve">
+    <value>Serie di {count} giorno</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Activity.Streak.Other" xml:space="preserve">
+    <value>Serie di {count} giorni</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Activity.Config.User" xml:space="preserve">
+    <value>Utente</value>
+  </data>
+  <data name="Widgets.GitHub.Activity.Config.UserDescription" xml:space="preserve">
+    <value>Un nome utente GitHub. Lascia vuoto per l'attività dell'account stesso.</value>
+  </data>
+  <data name="Widgets.GitHub.Activity.Config.Range" xml:space="preserve">
+    <value>Intervallo di tempo</value>
+  </data>
+  <data name="Widgets.GitHub.Activity.Config.RangeMonth" xml:space="preserve">
+    <value>Ultimo mese</value>
+  </data>
+  <data name="Widgets.GitHub.Activity.Config.RangeQuarter" xml:space="preserve">
+    <value>Ultimi 3 mesi</value>
+  </data>
+  <data name="Widgets.GitHub.Activity.Config.RangeHalfYear" xml:space="preserve">
+    <value>Ultimi 6 mesi</value>
+  </data>
+  <data name="Widgets.GitHub.Activity.Config.RangeYear" xml:space="preserve">
+    <value>Ultimi 12 mesi</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Name" xml:space="preserve">
+    <value>Pull request GitHub</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Description" xml:space="preserve">
+    <value>Conta ed elenca le pull request GitHub aperte, inclusa la tua coda di revisione.</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.CounterLabel" xml:space="preserve">
+    <value>Pull request aperte</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.ReviewQueueLabel" xml:space="preserve">
+    <value>Richieste di revisione</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Empty" xml:space="preserve">
+    <value>Nessuna pull request aperta</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.ReviewQueueEmpty" xml:space="preserve">
+    <value>Niente in attesa della tua revisione</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Summary.One" xml:space="preserve">
+    <value>{count} pull request aperta</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Summary.Other" xml:space="preserve">
+    <value>{count} pull request aperte</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.ReviewQueueSummary.One" xml:space="preserve">
+    <value>{count} richiesta di revisione</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.ReviewQueueSummary.Other" xml:space="preserve">
+    <value>{count} richieste di revisione</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.ReviewApproved" xml:space="preserve">
+    <value>Approvata</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.ReviewChangesRequested" xml:space="preserve">
+    <value>Modifiche richieste</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.ReviewRequired" xml:space="preserve">
+    <value>Revisione richiesta</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.ChecksPassing" xml:space="preserve">
+    <value>Controlli superati</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.ChecksFailing" xml:space="preserve">
+    <value>Controlli non superati</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.ChecksPending" xml:space="preserve">
+    <value>Controlli in corso</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Conflict" xml:space="preserve">
+    <value>Conflitto di merge</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Draft" xml:space="preserve">
+    <value>Bozza</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Sample.FirstTitle" xml:space="preserve">
+    <value>Pagina delle impostazioni più veloce</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Sample.SecondTitle" xml:space="preserve">
+    <value>Correzione del crash con file di configurazione vuoto</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Sample.ThirdTitle" xml:space="preserve">
+    <value>Aggiornamento del modello delle note di rilascio</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Config.ReviewRequested" xml:space="preserve">
+    <value>Solo le mie richieste di revisione</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Config.ReviewRequestedDescription" xml:space="preserve">
+    <value>Mostra le pull request di tutti i repository in attesa di una revisione da questo account o da uno dei suoi team.</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Config.AuthorDescription" xml:space="preserve">
+    <value>Un nome utente GitHub, oppure @me per te stesso. Senza filtri vengono mostrate le tue pull request.</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Config.Reviewer" xml:space="preserve">
+    <value>Revisionata da</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Config.ReviewerDescription" xml:space="preserve">
+    <value>Solo le pull request revisionate da questo utente GitHub. Usa @me per te stesso.</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Config.LabelsDescription" xml:space="preserve">
+    <value>Separa con virgole. Le pull request devono avere tutte le etichette.</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Config.Draft" xml:space="preserve">
+    <value>Bozze</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Config.DraftAny" xml:space="preserve">
+    <value>Includi le bozze</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Config.DraftOnly" xml:space="preserve">
+    <value>Solo bozze</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Config.DraftExclude" xml:space="preserve">
+    <value>Nascondi le bozze</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Config.Checks" xml:space="preserve">
+    <value>Stato CI</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Config.ChecksAny" xml:space="preserve">
+    <value>Qualsiasi stato</value>
+  </data>
+  <data name="Widgets.GitHub.Actions.Name" xml:space="preserve">
+    <value>GitHub Actions</value>
+  </data>
+  <data name="Widgets.GitHub.Actions.Description" xml:space="preserve">
+    <value>Mostra le ultime esecuzioni dei workflow di GitHub Actions con stato e cronologia.</value>
+  </data>
+  <data name="Widgets.GitHub.Actions.NoWorkflows" xml:space="preserve">
+    <value>Aggiungi un workflow nelle impostazioni del widget.</value>
+  </data>
+  <data name="Widgets.GitHub.Actions.NoRuns" xml:space="preserve">
+    <value>Nessuna esecuzione</value>
+  </data>
+  <data name="Widgets.GitHub.Actions.Queued" xml:space="preserve">
+    <value>In coda</value>
+  </data>
+  <data name="Widgets.GitHub.Actions.Running" xml:space="preserve">
+    <value>In esecuzione</value>
+  </data>
+  <data name="Widgets.GitHub.Actions.Succeeded" xml:space="preserve">
+    <value>Riuscita</value>
+  </data>
+  <data name="Widgets.GitHub.Actions.Failed" xml:space="preserve">
+    <value>Non riuscita</value>
+  </data>
+  <data name="Widgets.GitHub.Actions.Cancelled" xml:space="preserve">
+    <value>Annullata</value>
+  </data>
+  <data name="Widgets.GitHub.Actions.Completed" xml:space="preserve">
+    <value>Completata</value>
+  </data>
+  <data name="Widgets.GitHub.Actions.Sample.WorkflowName" xml:space="preserve">
+    <value>Build e test</value>
+  </data>
+  <data name="Widgets.GitHub.Actions.Config.Workflows" xml:space="preserve">
+    <value>Workflow</value>
+  </data>
+  <data name="Widgets.GitHub.Actions.Config.WorkflowsDescription" xml:space="preserve">
+    <value>Uno per riga, fino a quattro: owner/name, facoltativamente con :file-del-workflow e @branch, ad esempio octocat/hello-world:ci.yml@main.</value>
+  </data>
+  <data name="Widgets.GitHub.Notifications.Name" xml:space="preserve">
+    <value>Notifiche GitHub</value>
+  </data>
+  <data name="Widgets.GitHub.Notifications.Description" xml:space="preserve">
+    <value>Conta ed elenca le notifiche GitHub non lette. Tocca una notifica per aprirla e segnarla come letta.</value>
+  </data>
+  <data name="Widgets.GitHub.Notifications.CounterLabel" xml:space="preserve">
+    <value>Non lette</value>
+  </data>
+  <data name="Widgets.GitHub.Notifications.Summary.One" xml:space="preserve">
+    <value>{count} notifica non letta</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Notifications.Summary.Other" xml:space="preserve">
+    <value>{count} notifiche non lette</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Notifications.Empty" xml:space="preserve">
+    <value>Nessuna notifica non letta</value>
+  </data>
+  <data name="Widgets.GitHub.Notifications.Reason.Assign" xml:space="preserve">
+    <value>Assegnata</value>
+  </data>
+  <data name="Widgets.GitHub.Notifications.Reason.Author" xml:space="preserve">
+    <value>Autore</value>
+  </data>
+  <data name="Widgets.GitHub.Notifications.Reason.Comment" xml:space="preserve">
+    <value>Commento</value>
+  </data>
+  <data name="Widgets.GitHub.Notifications.Reason.CiActivity" xml:space="preserve">
+    <value>Attività CI</value>
+  </data>
+  <data name="Widgets.GitHub.Notifications.Reason.Mention" xml:space="preserve">
+    <value>Menzione</value>
+  </data>
+  <data name="Widgets.GitHub.Notifications.Reason.ReviewRequested" xml:space="preserve">
+    <value>Revisione richiesta</value>
+  </data>
+  <data name="Widgets.GitHub.Notifications.Reason.SecurityAlert" xml:space="preserve">
+    <value>Avviso di sicurezza</value>
+  </data>
+  <data name="Widgets.GitHub.Notifications.Reason.StateChange" xml:space="preserve">
+    <value>Cambio di stato</value>
+  </data>
+  <data name="Widgets.GitHub.Notifications.Reason.Subscribed" xml:space="preserve">
+    <value>Seguito</value>
+  </data>
+  <data name="Widgets.GitHub.Notifications.Reason.TeamMention" xml:space="preserve">
+    <value>Menzione del team</value>
+  </data>
+  <data name="Widgets.GitHub.Notifications.Config.RepositoryDescription" xml:space="preserve">
+    <value>Nel formato owner/name. Lascia vuoto per le notifiche di tutti i repository.</value>
+  </data>
+  <data name="Widgets.GitHub.Notifications.Config.Reasons" xml:space="preserve">
+    <value>Motivi</value>
+  </data>
+  <data name="Widgets.GitHub.Notifications.Config.ReasonsDescription" xml:space="preserve">
+    <value>Solo le notifiche per questi motivi. Non sceglierne nessuno per mostrarle tutte.</value>
+  </data>
+  <data name="Widgets.GitHub.Repository.Name" xml:space="preserve">
+    <value>Repository GitHub</value>
+  </data>
+  <data name="Widgets.GitHub.Repository.Description" xml:space="preserve">
+    <value>Mostra stelle, fork, osservatori, issue e pull request aperte e l'ultima release di un repository GitHub.</value>
+  </data>
+  <data name="Widgets.GitHub.Repository.NoRepository" xml:space="preserve">
+    <value>Scegli un repository nelle impostazioni del widget.</value>
+  </data>
+  <data name="Widgets.GitHub.Repository.Stars" xml:space="preserve">
+    <value>Stelle</value>
+  </data>
+  <data name="Widgets.GitHub.Repository.Forks" xml:space="preserve">
+    <value>Fork</value>
+  </data>
+  <data name="Widgets.GitHub.Repository.Watchers" xml:space="preserve">
+    <value>Osservatori</value>
+  </data>
+  <data name="Widgets.GitHub.Repository.LatestRelease" xml:space="preserve">
+    <value>Ultima release</value>
+  </data>
+  <data name="Widgets.GitHub.Repository.Downloads" xml:space="preserve">
+    <value>Download</value>
+  </data>
+  <data name="Widgets.GitHub.Repository.Config.RepositoryDescription" xml:space="preserve">
+    <value>Nel formato owner/name, ad esempio octocat/hello-world.</value>
+  </data>
+  <data name="Widgets.GitHub.Repository.Config.Metrics" xml:space="preserve">
+    <value>Valori mostrati</value>
+  </data>
+  <data name="Widgets.GitHub.Repository.Config.MetricsDescription" xml:space="preserve">
+    <value>Il primo viene mostrato in un widget a una cella.</value>
+  </data>
+  <data name="Widgets.GitHub.Common.NoRepository" xml:space="preserve">
+    <value>Aggiungi un repository nelle impostazioni del widget.</value>
+  </data>
+  <data name="Widgets.GitHub.Common.Repository" xml:space="preserve">
+    <value>Repository</value>
+  </data>
+  <data name="Widgets.GitHub.Common.RepositoryDescription" xml:space="preserve">
+    <value>Nel formato owner/name, oppure l'indirizzo GitHub del repository.</value>
+  </data>
+  <data name="Widgets.GitHub.Common.RepositoriesDescription" xml:space="preserve">
+    <value>Uno o più repository, separati da virgole, nel formato owner/name.</value>
+  </data>
+  <data name="Widgets.GitHub.Commits.Name" xml:space="preserve">
+    <value>Commit GitHub</value>
+  </data>
+  <data name="Widgets.GitHub.Commits.Description" xml:space="preserve">
+    <value>Attività dei commit e ultimi commit di un repository.</value>
+  </data>
+  <data name="Widgets.GitHub.Commits.CounterLabel" xml:space="preserve">
+    <value>Commit</value>
+  </data>
+  <data name="Widgets.GitHub.Commits.Empty" xml:space="preserve">
+    <value>Ancora nessun commit</value>
+  </data>
+  <data name="Widgets.GitHub.Commits.Summary.One" xml:space="preserve">
+    <value>{count} commit</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Commits.Summary.Other" xml:space="preserve">
+    <value>{count} commit</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Commits.Computing" xml:space="preserve">
+    <value>GitHub sta preparando le statistiche…</value>
+  </data>
+  <data name="Widgets.GitHub.Commits.Sample.FirstMessage" xml:space="preserve">
+    <value>Correggi il reindirizzamento dopo l'accesso</value>
+  </data>
+  <data name="Widgets.GitHub.Commits.Sample.SecondMessage" xml:space="preserve">
+    <value>Aggiungi un tema scuro alle impostazioni</value>
+  </data>
+  <data name="Widgets.GitHub.Commits.Sample.ThirdMessage" xml:space="preserve">
+    <value>Aggiorna le dipendenze</value>
+  </data>
+  <data name="Widgets.GitHub.Commits.Config.Branch" xml:space="preserve">
+    <value>Branch</value>
+  </data>
+  <data name="Widgets.GitHub.Commits.Config.BranchDescription" xml:space="preserve">
+    <value>Lascia vuoto per il branch predefinito. L'attività settimanale riguarda sempre il branch predefinito.</value>
+  </data>
+  <data name="Widgets.GitHub.Commits.Config.Range" xml:space="preserve">
+    <value>Periodo</value>
+  </data>
+  <data name="Widgets.GitHub.Commits.Config.RangeDescription" xml:space="preserve">
+    <value>Fino a due settimane mostra una barra al giorno dagli ultimi 100 commit, periodi più lunghi una barra a settimana.</value>
+  </data>
+  <data name="Widgets.GitHub.Commits.Config.RangeWeek" xml:space="preserve">
+    <value>7 giorni</value>
+  </data>
+  <data name="Widgets.GitHub.Commits.Config.RangeTwoWeeks" xml:space="preserve">
+    <value>14 giorni</value>
+  </data>
+  <data name="Widgets.GitHub.Commits.Config.RangeEightWeeks" xml:space="preserve">
+    <value>8 settimane</value>
+  </data>
+  <data name="Widgets.GitHub.Commits.Config.RangeQuarter" xml:space="preserve">
+    <value>12 settimane</value>
+  </data>
+  <data name="Widgets.GitHub.Commits.Config.RangeHalfYear" xml:space="preserve">
+    <value>26 settimane</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Name" xml:space="preserve">
+    <value>Attività GitHub</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Description" xml:space="preserve">
+    <value>Attività recenti in uno o più repository.</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Empty" xml:space="preserve">
+    <value>Nessuna attività recente</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Event.IssueOpened" xml:space="preserve">
+    <value>{actor} ha aperto la issue {target}</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Event.IssueClosed" xml:space="preserve">
+    <value>{actor} ha chiuso la issue {target}</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Event.IssueReopened" xml:space="preserve">
+    <value>{actor} ha riaperto la issue {target}</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Event.IssueUpdated" xml:space="preserve">
+    <value>{actor} ha aggiornato la issue {target}</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Event.PullRequestOpened" xml:space="preserve">
+    <value>{actor} ha aperto la pull request {target}</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Event.PullRequestClosed" xml:space="preserve">
+    <value>{actor} ha chiuso la pull request {target}</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Event.PullRequestReopened" xml:space="preserve">
+    <value>{actor} ha riaperto la pull request {target}</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Event.PullRequestUpdated" xml:space="preserve">
+    <value>{actor} ha aggiornato la pull request {target}</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Event.Reviewed" xml:space="preserve">
+    <value>{actor} ha revisionato {target}</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Event.Commented" xml:space="preserve">
+    <value>{actor} ha commentato {target}</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Event.Pushed" xml:space="preserve">
+    <value>{actor} ha eseguito il push su {target}</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Event.Released" xml:space="preserve">
+    <value>{actor} ha pubblicato la release {target}</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Event.Created" xml:space="preserve">
+    <value>{actor} ha creato {target}</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Event.Deleted" xml:space="preserve">
+    <value>{actor} ha eliminato {target}</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Event.Forked" xml:space="preserve">
+    <value>{actor} ha creato un fork di {target}</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Event.Starred" xml:space="preserve">
+    <value>{actor} ha aggiunto una stella a {target}</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Event.Other" xml:space="preserve">
+    <value>{actor} è stato attivo in {target}</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Sample.PullRequestTitle" xml:space="preserve">
+    <value>Aggiungi una ricerca alla documentazione</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Sample.IssueTitle" xml:space="preserve">
+    <value>Arresto anomalo all'apertura delle impostazioni</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Config.Types" xml:space="preserve">
+    <value>Attività</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Config.TypesDescription" xml:space="preserve">
+    <value>Quali tipi di attività mostrare.</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Config.TypeIssues" xml:space="preserve">
+    <value>Issue</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Config.TypePullRequests" xml:space="preserve">
+    <value>Pull request</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Config.TypeComments" xml:space="preserve">
+    <value>Commenti e revisioni</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Config.TypePushes" xml:space="preserve">
+    <value>Push</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Config.TypeReleases" xml:space="preserve">
+    <value>Release</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Config.TypeOther" xml:space="preserve">
+    <value>Altre attività</value>
+  </data>
+  <data name="Widgets.GitHub.Releases.Name" xml:space="preserve">
+    <value>Release GitHub</value>
+  </data>
+  <data name="Widgets.GitHub.Releases.Description" xml:space="preserve">
+    <value>L'ultima release di uno o più repository con i relativi download.</value>
+  </data>
+  <data name="Widgets.GitHub.Releases.Empty" xml:space="preserve">
+    <value>Nessuna release</value>
+  </data>
+  <data name="Widgets.GitHub.Releases.NoRelease" xml:space="preserve">
+    <value>Ancora nessuna release</value>
+  </data>
+  <data name="Widgets.GitHub.Releases.Prerelease" xml:space="preserve">
+    <value>{version} (pre-release)</value>
+  </data>
+  <data name="Widgets.GitHub.Releases.Detail.One" xml:space="preserve">
+    <value>{repository} · {count} download</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Releases.Detail.Other" xml:space="preserve">
+    <value>{repository} · {count} download</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Releases.Published" xml:space="preserve">
+    <value>{repository} · {time}</value>
+  </data>
+  <data name="Widgets.GitHub.Releases.Config.Prereleases" xml:space="preserve">
+    <value>Includi le pre-release</value>
+  </data>
+  <data name="Widgets.GitHub.Releases.Config.PrereleasesDescription" xml:space="preserve">
+    <value>Mostra la release più recente anche se è contrassegnata come pre-release.</value>
+  </data>
+  <data name="Widgets.GitHub.Deployments.Name" xml:space="preserve">
+    <value>Deployment GitHub</value>
+  </data>
+  <data name="Widgets.GitHub.Deployments.Description" xml:space="preserve">
+    <value>L'ultimo deployment di ogni ambiente di un repository.</value>
+  </data>
+  <data name="Widgets.GitHub.Deployments.Empty" xml:space="preserve">
+    <value>Ancora nessun deployment</value>
+  </data>
+  <data name="Widgets.GitHub.Deployments.Row" xml:space="preserve">
+    <value>{environment}: {state}</value>
+  </data>
+  <data name="Widgets.GitHub.Deployments.State.Success" xml:space="preserve">
+    <value>Distribuito</value>
+  </data>
+  <data name="Widgets.GitHub.Deployments.State.Failure" xml:space="preserve">
+    <value>Non riuscito</value>
+  </data>
+  <data name="Widgets.GitHub.Deployments.State.Error" xml:space="preserve">
+    <value>Errore</value>
+  </data>
+  <data name="Widgets.GitHub.Deployments.State.Inactive" xml:space="preserve">
+    <value>Inattivo</value>
+  </data>
+  <data name="Widgets.GitHub.Deployments.State.InProgress" xml:space="preserve">
+    <value>In corso</value>
+  </data>
+  <data name="Widgets.GitHub.Deployments.State.Queued" xml:space="preserve">
+    <value>In coda</value>
+  </data>
+  <data name="Widgets.GitHub.Deployments.State.Pending" xml:space="preserve">
+    <value>In attesa</value>
+  </data>
+  <data name="Widgets.GitHub.Deployments.State.Unknown" xml:space="preserve">
+    <value>Nessuno stato</value>
+  </data>
+  <data name="Widgets.GitHub.Deployments.Config.Environment" xml:space="preserve">
+    <value>Ambiente</value>
+  </data>
+  <data name="Widgets.GitHub.Deployments.Config.EnvironmentDescription" xml:space="preserve">
+    <value>Lascia vuoto per mostrare tutti gli ambienti.</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Name" xml:space="preserve">
+    <value>Avvisi di sicurezza GitHub</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Description" xml:space="preserve">
+    <value>Avvisi aperti di Dependabot, code scanning e secret scanning di uno o più repository.</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.CounterLabel" xml:space="preserve">
+    <value>Avvisi aperti</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Empty" xml:space="preserve">
+    <value>Nessun avviso di sicurezza aperto</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Unavailable" xml:space="preserve">
+    <value>{tool} non è disponibile per {repository}</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Detail" xml:space="preserve">
+    <value>{tool} · {repository}</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Tool.Dependabot" xml:space="preserve">
+    <value>Dependabot</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Tool.CodeScanning" xml:space="preserve">
+    <value>Code scanning</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Tool.SecretScanning" xml:space="preserve">
+    <value>Secret scanning</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Severity.Critical" xml:space="preserve">
+    <value>Critico</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Severity.High" xml:space="preserve">
+    <value>Alto</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Severity.Medium" xml:space="preserve">
+    <value>Medio</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Severity.Low" xml:space="preserve">
+    <value>Basso</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Severity.Other" xml:space="preserve">
+    <value>Altro</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Sample.FirstSummary" xml:space="preserve">
+    <value>Prototype pollution in lodash</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Sample.SecondSummary" xml:space="preserve">
+    <value>Server-side request forgery in axios</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Sample.ThirdSummary" xml:space="preserve">
+    <value>Query del database costruita da fonti controllate dall'utente</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Config.Types" xml:space="preserve">
+    <value>Tipi di avviso</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Config.TypesDescription" xml:space="preserve">
+    <value>Quali tipi di avviso mostrare. Ognuno deve essere attivato per il repository.</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Config.Severities" xml:space="preserve">
+    <value>Gravità</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Config.SeveritiesDescription" xml:space="preserve">
+    <value>Quali livelli di gravità contare ed elencare. Gli avvisi di secret scanning non hanno gravità e contano come Altro.</value>
+  </data>
+  <data name="Widgets.GitHub.BranchStatus.Name" xml:space="preserve">
+    <value>Stato del branch</value>
+  </data>
+  <data name="Widgets.GitHub.BranchStatus.Description" xml:space="preserve">
+    <value>Mostra quanto un branch è avanti o indietro rispetto alla base, il suo ultimo commit e i suoi controlli.</value>
+  </data>
+  <data name="Widgets.GitHub.BranchStatus.Ahead" xml:space="preserve">
+    <value>avanti</value>
+  </data>
+  <data name="Widgets.GitHub.BranchStatus.Behind" xml:space="preserve">
+    <value>indietro</value>
+  </data>
+  <data name="Widgets.GitHub.BranchStatus.ChooseBranch" xml:space="preserve">
+    <value>Scegli un repository e un branch nelle impostazioni del widget.</value>
+  </data>
+  <data name="Widgets.GitHub.BranchStatus.Checks.Passing" xml:space="preserve">
+    <value>Controlli superati</value>
+  </data>
+  <data name="Widgets.GitHub.BranchStatus.Checks.Failing" xml:space="preserve">
+    <value>Controlli non superati</value>
+  </data>
+  <data name="Widgets.GitHub.BranchStatus.Checks.Pending" xml:space="preserve">
+    <value>Controlli in corso</value>
+  </data>
+  <data name="Widgets.GitHub.BranchStatus.Checks.None" xml:space="preserve">
+    <value>Nessun controllo</value>
+  </data>
+  <data name="Widgets.GitHub.BranchStatus.Sample.CommitMessage" xml:space="preserve">
+    <value>Correggi il reindirizzamento dell'accesso</value>
+  </data>
+  <data name="Widgets.GitHub.BranchStatus.Config.Repository" xml:space="preserve">
+    <value>Repository</value>
+  </data>
+  <data name="Widgets.GitHub.BranchStatus.Config.RepositoryDescription" xml:space="preserve">
+    <value>Nel formato owner/name oppure l'indirizzo GitHub del repository.</value>
+  </data>
+  <data name="Widgets.GitHub.BranchStatus.Config.Branch" xml:space="preserve">
+    <value>Branch</value>
+  </data>
+  <data name="Widgets.GitHub.BranchStatus.Config.BranchDescription" xml:space="preserve">
+    <value>Il branch da monitorare.</value>
+  </data>
+  <data name="Widgets.GitHub.BranchStatus.Config.Base" xml:space="preserve">
+    <value>Branch di base</value>
+  </data>
+  <data name="Widgets.GitHub.BranchStatus.Config.BaseDescription" xml:space="preserve">
+    <value>Il branch con cui confrontare. Lascia vuoto per il branch predefinito del repository.</value>
+  </data>
+  <data name="Widgets.GitHub.Milestone.Name" xml:space="preserve">
+    <value>Milestone</value>
+  </data>
+  <data name="Widgets.GitHub.Milestone.Description" xml:space="preserve">
+    <value>Mostra l'avanzamento di una milestone, la sua scadenza e le issue rimanenti.</value>
+  </data>
+  <data name="Widgets.GitHub.Milestone.Remaining.One" xml:space="preserve">
+    <value>{count} issue aperta rimanente</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Milestone.Remaining.Other" xml:space="preserve">
+    <value>{count} issue aperte rimanenti</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Milestone.DueIn.One" xml:space="preserve">
+    <value>Scade tra {count} giorno</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Milestone.DueIn.Other" xml:space="preserve">
+    <value>Scade tra {count} giorni</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Milestone.DueToday" xml:space="preserve">
+    <value>Scade oggi</value>
+  </data>
+  <data name="Widgets.GitHub.Milestone.Overdue.One" xml:space="preserve">
+    <value>Scaduta da {count} giorno</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Milestone.Overdue.Other" xml:space="preserve">
+    <value>Scaduta da {count} giorni</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Milestone.NoDueDate" xml:space="preserve">
+    <value>Nessuna scadenza</value>
+  </data>
+  <data name="Widgets.GitHub.Milestone.Closed" xml:space="preserve">
+    <value>Chiusa</value>
+  </data>
+  <data name="Widgets.GitHub.Milestone.NotFound" xml:space="preserve">
+    <value>Nessuna milestone corrispondente.</value>
+  </data>
+  <data name="Widgets.GitHub.Milestone.ChooseRepository" xml:space="preserve">
+    <value>Scegli un repository nelle impostazioni del widget.</value>
+  </data>
+  <data name="Widgets.GitHub.Milestone.Config.Repository" xml:space="preserve">
+    <value>Repository</value>
+  </data>
+  <data name="Widgets.GitHub.Milestone.Config.RepositoryDescription" xml:space="preserve">
+    <value>Nel formato owner/name oppure l'indirizzo GitHub del repository.</value>
+  </data>
+  <data name="Widgets.GitHub.Milestone.Config.Milestone" xml:space="preserve">
+    <value>Milestone</value>
+  </data>
+  <data name="Widgets.GitHub.Milestone.Config.MilestoneDescription" xml:space="preserve">
+    <value>Il titolo della milestone. Lascia vuoto per la milestone aperta con la scadenza più vicina.</value>
+  </data>
+  <data name="Widgets.GitHub.Project.Name" xml:space="preserve">
+    <value>Progetto</value>
+  </data>
+  <data name="Widgets.GitHub.Project.Description" xml:space="preserve">
+    <value>Mostra gli elementi di un progetto GitHub raggruppati per stato.</value>
+  </data>
+  <data name="Widgets.GitHub.Project.Done" xml:space="preserve">
+    <value>completato</value>
+  </data>
+  <data name="Widgets.GitHub.Project.NoStatus" xml:space="preserve">
+    <value>Nessuno stato</value>
+  </data>
+  <data name="Widgets.GitHub.Project.Empty" xml:space="preserve">
+    <value>Nessun elemento in questo stato.</value>
+  </data>
+  <data name="Widgets.GitHub.Project.ChooseProject" xml:space="preserve">
+    <value>Scegli un numero di progetto nelle impostazioni del widget.</value>
+  </data>
+  <data name="Widgets.GitHub.Project.Sample.FirstItem" xml:space="preserve">
+    <value>Riprogettare la pagina delle impostazioni</value>
+  </data>
+  <data name="Widgets.GitHub.Project.Sample.SecondItem" xml:space="preserve">
+    <value>Aggiungere le scorciatoie da tastiera</value>
+  </data>
+  <data name="Widgets.GitHub.Project.Sample.ThirdItem" xml:space="preserve">
+    <value>Aggiornare la documentazione</value>
+  </data>
+  <data name="Widgets.GitHub.Project.Sample.FourthItem" xml:space="preserve">
+    <value>Correggere l'arresto anomalo dell'esportazione</value>
+  </data>
+  <data name="Widgets.GitHub.Project.Sample.FifthItem" xml:space="preserve">
+    <value>Pubblicare la versione 2.0</value>
+  </data>
+  <data name="Widgets.GitHub.Project.Config.Owner" xml:space="preserve">
+    <value>Proprietario</value>
+  </data>
+  <data name="Widgets.GitHub.Project.Config.OwnerDescription" xml:space="preserve">
+    <value>L'utente o l'organizzazione proprietaria del progetto. Lascia vuoto per i progetti dell'account.</value>
+  </data>
+  <data name="Widgets.GitHub.Project.Config.Number" xml:space="preserve">
+    <value>Numero del progetto</value>
+  </data>
+  <data name="Widgets.GitHub.Project.Config.NumberDescription" xml:space="preserve">
+    <value>Il numero nell'indirizzo del progetto, ad esempio 5 in /projects/5.</value>
+  </data>
+  <data name="Widgets.GitHub.Project.Config.Status" xml:space="preserve">
+    <value>Stato elencato</value>
+  </data>
+  <data name="Widgets.GitHub.Project.Config.StatusDescription" xml:space="preserve">
+    <value>Elenca gli elementi in questo stato. Lascia vuoto per il primo stato non completato.</value>
+  </data>
+  <data name="Widgets.GitHub.Project.Config.DoneStatus" xml:space="preserve">
+    <value>Stato completato</value>
+  </data>
+  <data name="Widgets.GitHub.Project.Config.DoneStatusDescription" xml:space="preserve">
+    <value>Lo stato che conta come completato per l'avanzamento.</value>
+  </data>
+  <data name="Widgets.GitHub.Traffic.Name" xml:space="preserve">
+    <value>Traffico del repository</value>
+  </data>
+  <data name="Widgets.GitHub.Traffic.Description" xml:space="preserve">
+    <value>Mostra le visualizzazioni e i cloni di un repository negli ultimi 14 giorni.</value>
+  </data>
+  <data name="Widgets.GitHub.Traffic.Views" xml:space="preserve">
+    <value>Visualizzazioni</value>
+  </data>
+  <data name="Widgets.GitHub.Traffic.Clones" xml:space="preserve">
+    <value>Cloni</value>
+  </data>
+  <data name="Widgets.GitHub.Traffic.UniqueViews" xml:space="preserve">
+    <value>Visitatori unici</value>
+  </data>
+  <data name="Widgets.GitHub.Traffic.UniqueClones" xml:space="preserve">
+    <value>Utenti unici che hanno clonato</value>
+  </data>
+  <data name="Widgets.GitHub.Traffic.UniqueVisitors.One" xml:space="preserve">
+    <value>{count} visitatore unico</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Traffic.UniqueVisitors.Other" xml:space="preserve">
+    <value>{count} visitatori unici</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Traffic.UniqueCloners.One" xml:space="preserve">
+    <value>{count} utente unico che ha clonato</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Traffic.UniqueCloners.Other" xml:space="preserve">
+    <value>{count} utenti unici che hanno clonato</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Traffic.ChooseRepository" xml:space="preserve">
+    <value>Scegli un repository nelle impostazioni del widget.</value>
+  </data>
+  <data name="Widgets.GitHub.Traffic.Config.Repository" xml:space="preserve">
+    <value>Repository</value>
+  </data>
+  <data name="Widgets.GitHub.Traffic.Config.RepositoryDescription" xml:space="preserve">
+    <value>Nel formato owner/name. Il traffico richiede l'accesso in scrittura al repository.</value>
+  </data>
+  <data name="Widgets.GitHub.Traffic.Config.Chart" xml:space="preserve">
+    <value>Grafico</value>
+  </data>
+  <data name="Widgets.GitHub.Traffic.Config.ChartDescription" xml:space="preserve">
+    <value>Quali numeri mostra il grafico.</value>
+  </data>
+  <data name="Widgets.GitHub.Status.Name" xml:space="preserve">
+    <value>Stato di GitHub</value>
+  </data>
+  <data name="Widgets.GitHub.Status.Description" xml:space="preserve">
+    <value>Mostra se GitHub funziona normalmente, quali servizi sono interessati e gli incidenti in corso.</value>
+  </data>
+  <data name="Widgets.GitHub.Status.Indicator.None" xml:space="preserve">
+    <value>Tutti i sistemi operativi</value>
+  </data>
+  <data name="Widgets.GitHub.Status.Indicator.Minor" xml:space="preserve">
+    <value>Disservizio lieve</value>
+  </data>
+  <data name="Widgets.GitHub.Status.Indicator.Major" xml:space="preserve">
+    <value>Disservizio grave</value>
+  </data>
+  <data name="Widgets.GitHub.Status.Indicator.Critical" xml:space="preserve">
+    <value>Disservizio critico</value>
+  </data>
+  <data name="Widgets.GitHub.Status.Maintenance" xml:space="preserve">
+    <value>In manutenzione</value>
+  </data>
+  <data name="Widgets.GitHub.Status.Component.Degraded" xml:space="preserve">
+    <value>Prestazioni ridotte</value>
+  </data>
+  <data name="Widgets.GitHub.Status.Component.PartialOutage" xml:space="preserve">
+    <value>Interruzione parziale</value>
+  </data>
+  <data name="Widgets.GitHub.Status.Component.MajorOutage" xml:space="preserve">
+    <value>Interruzione grave</value>
+  </data>
+  <data name="Widgets.GitHub.Status.Incident.Investigating" xml:space="preserve">
+    <value>In fase di analisi</value>
+  </data>
+  <data name="Widgets.GitHub.Status.Incident.Identified" xml:space="preserve">
+    <value>Causa individuata</value>
+  </data>
+  <data name="Widgets.GitHub.Status.Incident.Monitoring" xml:space="preserve">
+    <value>Correzione in monitoraggio</value>
+  </data>
+  <data name="Widgets.GitHub.Status.Incident.Update" xml:space="preserve">
+    <value>Aggiornamento pubblicato</value>
+  </data>
+  <data name="Widgets.GitHub.Status.Impact.Minor" xml:space="preserve">
+    <value>Impatto lieve</value>
+  </data>
+  <data name="Widgets.GitHub.Status.Impact.Major" xml:space="preserve">
+    <value>Impatto grave</value>
+  </data>
+  <data name="Widgets.GitHub.Status.Impact.Critical" xml:space="preserve">
+    <value>Impatto critico</value>
+  </data>
+  <data name="Widgets.GitHub.Status.Sample.IncidentName" xml:space="preserve">
+    <value>Ritardi nelle esecuzioni di Actions</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.UnreadNotifications" xml:space="preserve">
+    <value>Notifiche non lette</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.AssignedIssues" xml:space="preserve">
+    <value>Issue aperte assegnate a me</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.AuthoredPullRequests" xml:space="preserve">
+    <value>Le mie pull request aperte</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.ReviewRequests" xml:space="preserve">
+    <value>Pull request in attesa della mia revisione</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.ContributionsToday" xml:space="preserve">
+    <value>Contributi di oggi</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.CurrentStreak" xml:space="preserve">
+    <value>Serie di contributi attuale (giorni)</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.LongestStreak" xml:space="preserve">
+    <value>Serie di contributi più lunga (giorni)</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.Stars" xml:space="preserve">
+    <value>Stelle di {repository}</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.Forks" xml:space="preserve">
+    <value>Fork di {repository}</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.Watchers" xml:space="preserve">
+    <value>Osservatori di {repository}</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.OpenIssues" xml:space="preserve">
+    <value>Issue aperte in {repository}</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.OpenPullRequests" xml:space="preserve">
+    <value>Pull request aperte in {repository}</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.ReleaseTag" xml:space="preserve">
+    <value>Ultima release di {repository}</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.ReleaseDownloads" xml:space="preserve">
+    <value>Download dell'ultima release di {repository}</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.SecurityAlerts" xml:space="preserve">
+    <value>Avvisi di sicurezza aperti in {repository}</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.DeploymentStatus" xml:space="preserve">
+    <value>Stato dell'ultimo deployment di {repository}</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.MilestoneProgress" xml:space="preserve">
+    <value>Avanzamento del prossimo milestone di {repository}</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.WorkflowStatus" xml:space="preserve">
+    <value>Stato di {workflow} in {repository}</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.WorkflowConclusion" xml:space="preserve">
+    <value>Esito di {workflow} in {repository}</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.WorkflowDuration" xml:space="preserve">
+    <value>Durata di {workflow} in {repository}</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.TemplateRepository" xml:space="preserve">
+    <value>Repository osservato</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.TemplateWorkflow" xml:space="preserve">
+    <value>Workflow osservato</value>
+  </data>
+  <data name="Integrations.GitHub.Events.IssuesCategory" xml:space="preserve">
+    <value>Issue di GitHub</value>
+  </data>
+  <data name="Integrations.GitHub.Events.PullRequestsCategory" xml:space="preserve">
+    <value>Pull request di GitHub</value>
+  </data>
+  <data name="Integrations.GitHub.Events.ActionsCategory" xml:space="preserve">
+    <value>GitHub Actions</value>
+  </data>
+  <data name="Integrations.GitHub.Events.ActivityCategory" xml:space="preserve">
+    <value>Attività di GitHub</value>
+  </data>
+  <data name="Integrations.GitHub.Events.StatusCategory" xml:space="preserve">
+    <value>Stato di GitHub</value>
+  </data>
+  <data name="Integrations.GitHub.Events.NewIssueName" xml:space="preserve">
+    <value>Nuova issue</value>
+  </data>
+  <data name="Integrations.GitHub.Events.NewIssueDescription" xml:space="preserve">
+    <value>Qualcuno ha aperto una issue in un repository.</value>
+  </data>
+  <data name="Integrations.GitHub.Events.IssueAssignedName" xml:space="preserve">
+    <value>Issue assegnata</value>
+  </data>
+  <data name="Integrations.GitHub.Events.IssueAssignedDescription" xml:space="preserve">
+    <value>Una issue è stata assegnata a qualcuno. Scegli un assegnatario per reagire solo alle assegnazioni a quell'account.</value>
+  </data>
+  <data name="Integrations.GitHub.Events.IssueClosedName" xml:space="preserve">
+    <value>Issue chiusa</value>
+  </data>
+  <data name="Integrations.GitHub.Events.IssueClosedDescription" xml:space="preserve">
+    <value>Qualcuno ha chiuso una issue in un repository.</value>
+  </data>
+  <data name="Integrations.GitHub.Events.NewPullRequestName" xml:space="preserve">
+    <value>Nuova pull request</value>
+  </data>
+  <data name="Integrations.GitHub.Events.NewPullRequestDescription" xml:space="preserve">
+    <value>Qualcuno ha aperto una pull request in un repository.</value>
+  </data>
+  <data name="Integrations.GitHub.Events.ReviewRequestedName" xml:space="preserve">
+    <value>Revisione richiesta</value>
+  </data>
+  <data name="Integrations.GitHub.Events.ReviewRequestedDescription" xml:space="preserve">
+    <value>Qualcuno ha chiesto all'account di revisionare una pull request.</value>
+  </data>
+  <data name="Integrations.GitHub.Events.PullRequestMergedName" xml:space="preserve">
+    <value>Pull request unita</value>
+  </data>
+  <data name="Integrations.GitHub.Events.PullRequestMergedDescription" xml:space="preserve">
+    <value>Una pull request è stata unita in un repository.</value>
+  </data>
+  <data name="Integrations.GitHub.Events.WorkflowStartedName" xml:space="preserve">
+    <value>Esecuzione del workflow avviata</value>
+  </data>
+  <data name="Integrations.GitHub.Events.WorkflowStartedDescription" xml:space="preserve">
+    <value>È iniziata un'esecuzione di un workflow di GitHub Actions, o un suo nuovo tentativo.</value>
+  </data>
+  <data name="Integrations.GitHub.Events.WorkflowCompletedName" xml:space="preserve">
+    <value>Esecuzione del workflow completata</value>
+  </data>
+  <data name="Integrations.GitHub.Events.WorkflowCompletedDescription" xml:space="preserve">
+    <value>Un'esecuzione di un workflow di GitHub Actions è terminata, qualunque sia il risultato.</value>
+  </data>
+  <data name="Integrations.GitHub.Events.WorkflowFailedName" xml:space="preserve">
+    <value>Esecuzione del workflow non riuscita</value>
+  </data>
+  <data name="Integrations.GitHub.Events.WorkflowFailedDescription" xml:space="preserve">
+    <value>Un'esecuzione di un workflow di GitHub Actions è terminata con un errore, un timeout o un errore di avvio.</value>
+  </data>
+  <data name="Integrations.GitHub.Events.NewNotificationName" xml:space="preserve">
+    <value>Nuova notifica</value>
+  </data>
+  <data name="Integrations.GitHub.Events.NewNotificationDescription" xml:space="preserve">
+    <value>È arrivata una notifica di GitHub non letta o ha nuova attività.</value>
+  </data>
+  <data name="Integrations.GitHub.Events.NewReleaseName" xml:space="preserve">
+    <value>Nuova release</value>
+  </data>
+  <data name="Integrations.GitHub.Events.NewReleaseDescription" xml:space="preserve">
+    <value>È stata pubblicata una release in un repository. Le bozze vengono ignorate.</value>
+  </data>
+  <data name="Integrations.GitHub.Events.DeploymentStatusChangedName" xml:space="preserve">
+    <value>Stato del deployment cambiato</value>
+  </data>
+  <data name="Integrations.GitHub.Events.DeploymentStatusChangedDescription" xml:space="preserve">
+    <value>L'ultimo deployment di un ambiente ha segnalato un nuovo stato.</value>
+  </data>
+  <data name="Integrations.GitHub.Events.NewSecurityAlertName" xml:space="preserve">
+    <value>Nuovo avviso di sicurezza</value>
+  </data>
+  <data name="Integrations.GitHub.Events.NewSecurityAlertDescription" xml:space="preserve">
+    <value>Dependabot, la scansione del codice o la scansione dei segreti ha segnalato un nuovo avviso in un repository.</value>
+  </data>
+  <data name="Integrations.GitHub.Events.StatusChangedName" xml:space="preserve">
+    <value>Stato di GitHub cambiato</value>
+  </data>
+  <data name="Integrations.GitHub.Events.StatusChangedDescription" xml:space="preserve">
+    <value>Un componente del servizio GitHub ha cambiato stato, oppure un incidente è stato aperto, aggiornato o risolto.</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Account" xml:space="preserve">
+    <value>Account</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.AccountDescription" xml:space="preserve">
+    <value>L'account GitHub da osservare. Lascia vuoto per tutti gli account.</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.AllAccounts" xml:space="preserve">
+    <value>Tutti gli account</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.AccountLogin" xml:space="preserve">
+    <value>Nome utente dell'account</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Repository" xml:space="preserve">
+    <value>Repository</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.RepositoryDescription" xml:space="preserve">
+    <value>Un repository nel formato proprietario/nome. Lascia vuoto per i repository osservati dell'account.</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.WatchedRepositories" xml:space="preserve">
+    <value>Repository osservati</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Number" xml:space="preserve">
+    <value>Numero</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Title" xml:space="preserve">
+    <value>Titolo</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Url" xml:space="preserve">
+    <value>Link</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Author" xml:space="preserve">
+    <value>Autore</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Actor" xml:space="preserve">
+    <value>Eseguito da</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Assignee" xml:space="preserve">
+    <value>Assegnatario</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.AssigneeDescription" xml:space="preserve">
+    <value>Reagisci solo alle assegnazioni a questo account. Lascia vuoto per chiunque.</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Anyone" xml:space="preserve">
+    <value>Chiunque</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Time" xml:space="preserve">
+    <value>Momento</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Head" xml:space="preserve">
+    <value>Branch di origine</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Base" xml:space="preserve">
+    <value>Branch di destinazione</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Workflow" xml:space="preserve">
+    <value>Workflow</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.WorkflowDescription" xml:space="preserve">
+    <value>Il nome del file del workflow, ad esempio ci.yml. Lascia vuoto per tutti i workflow.</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.AllWorkflows" xml:space="preserve">
+    <value>Tutti i workflow</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.WorkflowName" xml:space="preserve">
+    <value>Nome del workflow</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.RunId" xml:space="preserve">
+    <value>ID esecuzione</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.RunNumber" xml:space="preserve">
+    <value>Numero esecuzione</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Attempt" xml:space="preserve">
+    <value>Tentativo</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Branch" xml:space="preserve">
+    <value>Branch</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.BranchDescription" xml:space="preserve">
+    <value>Reagisci solo alle esecuzioni su questo branch. Lascia vuoto per tutti i branch.</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.AllBranches" xml:space="preserve">
+    <value>Tutti i branch</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Trigger" xml:space="preserve">
+    <value>Attivato da</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Status" xml:space="preserve">
+    <value>Stato</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Conclusion" xml:space="preserve">
+    <value>Risultato</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.ThreadId" xml:space="preserve">
+    <value>ID conversazione</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Type" xml:space="preserve">
+    <value>Tipo</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Reason" xml:space="preserve">
+    <value>Motivo</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Tag" xml:space="preserve">
+    <value>Tag</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Name" xml:space="preserve">
+    <value>Nome</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.ReleaseType" xml:space="preserve">
+    <value>Tipo di release</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.ReleaseTypeDescription" xml:space="preserve">
+    <value>Reagisci solo alle release complete o solo alle pre-release. Lascia vuoto per entrambe.</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.AllReleaseTypes" xml:space="preserve">
+    <value>Release e pre-release</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.ReleaseTypeRelease" xml:space="preserve">
+    <value>Release complete</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.ReleaseTypePrerelease" xml:space="preserve">
+    <value>Pre-release</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Environment" xml:space="preserve">
+    <value>Ambiente</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.EnvironmentDescription" xml:space="preserve">
+    <value>Reagisci solo a questo ambiente di deployment. Lascia vuoto per tutti gli ambienti.</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.AllEnvironments" xml:space="preserve">
+    <value>Tutti gli ambienti</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.State" xml:space="preserve">
+    <value>Stato</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.PreviousState" xml:space="preserve">
+    <value>Stato precedente</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Description" xml:space="preserve">
+    <value>Descrizione</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Ref" xml:space="preserve">
+    <value>Ref</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Sha" xml:space="preserve">
+    <value>Commit</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Tool" xml:space="preserve">
+    <value>Strumento</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.ToolDescription" xml:space="preserve">
+    <value>Reagisci solo agli avvisi di questo strumento. Lascia vuoto per tutti gli strumenti.</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.AllTools" xml:space="preserve">
+    <value>Tutti gli strumenti</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.ToolDependabot" xml:space="preserve">
+    <value>Dependabot</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.ToolCodeScanning" xml:space="preserve">
+    <value>Scansione del codice</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.ToolSecretScanning" xml:space="preserve">
+    <value>Scansione dei segreti</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Severity" xml:space="preserve">
+    <value>Gravità</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Summary" xml:space="preserve">
+    <value>Riepilogo</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Package" xml:space="preserve">
+    <value>Pacchetto</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Kind" xml:space="preserve">
+    <value>Tipo</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.KindDescription" xml:space="preserve">
+    <value>Reagisci solo alle modifiche dei componenti o solo agli incidenti. Lascia vuoto per entrambi.</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.AllKinds" xml:space="preserve">
+    <value>Componenti e incidenti</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.KindComponent" xml:space="preserve">
+    <value>Componente</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.KindIncident" xml:space="preserve">
+    <value>Incidente</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.PreviousStatus" xml:space="preserve">
+    <value>Stato precedente</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Impact" xml:space="preserve">
+    <value>Impatto</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Indicator" xml:space="preserve">
+    <value>Stato generale</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.OpenRepository.Name" xml:space="preserve">
+    <value>Apri repository</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.OpenRepository.Description" xml:space="preserve">
+    <value>Apre un repository su GitHub nel browser.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.OpenIssueList.Name" xml:space="preserve">
+    <value>Apri elenco issue</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.OpenIssueList.Description" xml:space="preserve">
+    <value>Apre le issue di un repository o di un'organizzazione su GitHub, filtrate come scegli tu.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.OpenPullRequestList.Name" xml:space="preserve">
+    <value>Apri elenco pull request</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.OpenPullRequestList.Description" xml:space="preserve">
+    <value>Apre le pull request aperte di un repository o di un'organizzazione su GitHub, filtrate come scegli tu.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.OpenReviewQueue.Name" xml:space="preserve">
+    <value>Apri coda di revisione</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.OpenReviewQueue.Description" xml:space="preserve">
+    <value>Apre tutte le pull request aperte che richiedono la tua revisione, in tutti i repository.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.OpenNotifications.Name" xml:space="preserve">
+    <value>Apri notifiche</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.OpenNotifications.Description" xml:space="preserve">
+    <value>Apre le tue notifiche di GitHub, se vuoi solo quelle di un repository.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.OpenLatestRelease.Name" xml:space="preserve">
+    <value>Apri ultima release</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.OpenLatestRelease.Description" xml:space="preserve">
+    <value>Apre la release più recente di un repository su GitHub.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.OpenLatestWorkflowRun.Name" xml:space="preserve">
+    <value>Apri ultima esecuzione del workflow</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.OpenLatestWorkflowRun.Description" xml:space="preserve">
+    <value>Apre l'esecuzione GitHub Actions più recente di un repository, se vuoi di un solo workflow o branch.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.OpenProject.Name" xml:space="preserve">
+    <value>Apri progetto GitHub</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.OpenProject.Description" xml:space="preserve">
+    <value>Apre un progetto GitHub di un utente o di un'organizzazione tramite il suo numero.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.CreateIssue.Name" xml:space="preserve">
+    <value>Crea issue</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.CreateIssue.Description" xml:space="preserve">
+    <value>Crea una issue in un repository su GitHub.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.TriggerWorkflow.Name" xml:space="preserve">
+    <value>Avvia workflow</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.TriggerWorkflow.Description" xml:space="preserve">
+    <value>Avvia un workflow GitHub Actions che consente esecuzioni manuali, su un branch o un tag.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.RerunWorkflowRun.Name" xml:space="preserve">
+    <value>Riesegui esecuzione del workflow</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.RerunWorkflowRun.Description" xml:space="preserve">
+    <value>Esegue di nuovo tutti i job di un'esecuzione del workflow.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.RerunFailedJobs.Name" xml:space="preserve">
+    <value>Riesegui job non riusciti</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.RerunFailedJobs.Description" xml:space="preserve">
+    <value>Esegue di nuovo solo i job non riusciti di un'esecuzione del workflow.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.CancelWorkflowRun.Name" xml:space="preserve">
+    <value>Annulla esecuzione del workflow</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.CancelWorkflowRun.Description" xml:space="preserve">
+    <value>Annulla un'esecuzione del workflow in coda o in corso.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.MarkNotificationsRead.Name" xml:space="preserve">
+    <value>Segna notifiche come lette</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.MarkNotificationsRead.Description" xml:space="preserve">
+    <value>Segna come lette tutte le notifiche di GitHub, quelle di un repository o un singolo thread.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.RefreshData.Name" xml:space="preserve">
+    <value>Aggiorna dati GitHub</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.RefreshData.Description" xml:space="preserve">
+    <value>Recupera subito i dati usati da widget, variabili e trigger di un account.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.AccountDescription" xml:space="preserve">
+    <value>L'account GitHub da usare. Lascia vuoto per usare il primo account.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.RepositoryDescription" xml:space="preserve">
+    <value>Il repository nel formato owner/name.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.RepositoryPlaceholder" xml:space="preserve">
+    <value>owner/name</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.WorkflowOptionalDescription" xml:space="preserve">
+    <value>Il nome del file del workflow, come ci.yml, o il suo ID. Lascia vuoto per qualsiasi workflow.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.IncludePrereleases" xml:space="preserve">
+    <value>Includi pre-release</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.IncludePrereleasesDescription" xml:space="preserve">
+    <value>Apri la pre-release più recente se è più nuova dell'ultima release.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.Branch" xml:space="preserve">
+    <value>Branch</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.BranchDescription" xml:space="preserve">
+    <value>Solo le esecuzioni su questo branch. Lascia vuoto per tutti i branch.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.OwnerType" xml:space="preserve">
+    <value>Tipo di proprietario</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.OwnerUser" xml:space="preserve">
+    <value>Utente</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.OwnerOrganization" xml:space="preserve">
+    <value>Organizzazione</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.Owner" xml:space="preserve">
+    <value>Proprietario</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.OwnerDescription" xml:space="preserve">
+    <value>Il nome dell'utente o dell'organizzazione a cui appartiene il progetto.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.ProjectNumber" xml:space="preserve">
+    <value>Numero del progetto</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.Scope" xml:space="preserve">
+    <value>Cerca in</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.ScopeRepository" xml:space="preserve">
+    <value>Repository</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.ScopeOrganization" xml:space="preserve">
+    <value>Organizzazione</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.Organization" xml:space="preserve">
+    <value>Organizzazione</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.OrganizationDescription" xml:space="preserve">
+    <value>Il nome dell'organizzazione o dell'utente, come octo-org.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.State" xml:space="preserve">
+    <value>Stato</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.StateOpen" xml:space="preserve">
+    <value>Aperte</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.StateClosed" xml:space="preserve">
+    <value>Chiuse</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.StateAll" xml:space="preserve">
+    <value>Tutte</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.Assignee" xml:space="preserve">
+    <value>Assegnatario</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.LoginDescription" xml:space="preserve">
+    <value>Un login GitHub, o @me per questo account.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.Author" xml:space="preserve">
+    <value>Autore</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.Labels" xml:space="preserve">
+    <value>Etichette</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.LabelsDescription" xml:space="preserve">
+    <value>Separa più etichette con virgole.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.Milestone" xml:space="preserve">
+    <value>Milestone</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.Reviewer" xml:space="preserve">
+    <value>Revisore</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.ReviewerDescription" xml:space="preserve">
+    <value>Pull request che chiedono una revisione a questo login, o @me per questo account.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.Draft" xml:space="preserve">
+    <value>Bozze</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.DraftAny" xml:space="preserve">
+    <value>Bozze e pronte</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.DraftOnly" xml:space="preserve">
+    <value>Solo bozze</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.DraftExclude" xml:space="preserve">
+    <value>Solo pronte per la revisione</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.IssueTitle" xml:space="preserve">
+    <value>Titolo</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.IssueBody" xml:space="preserve">
+    <value>Descrizione</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.Assignees" xml:space="preserve">
+    <value>Assegnatari</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.AssigneesDescription" xml:space="preserve">
+    <value>Login GitHub, separati da virgole.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.ResultVariable" xml:space="preserve">
+    <value>Salva risultato in variabile</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.ResultVariableDescription" xml:space="preserve">
+    <value>Facoltativo. La variabile che riceve la nuova issue.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.ResultValue" xml:space="preserve">
+    <value>Valore da salvare</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.ResultUrl" xml:space="preserve">
+    <value>Link della issue</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.ResultNumber" xml:space="preserve">
+    <value>Numero della issue</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.Ref" xml:space="preserve">
+    <value>Branch o tag</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.RefDescription" xml:space="preserve">
+    <value>Lascia vuoto per il branch predefinito del repository.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.Inputs" xml:space="preserve">
+    <value>Input del workflow</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.InputsDescription" xml:space="preserve">
+    <value>Facoltativo. Un oggetto JSON che associa a ogni nome di input il suo valore.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.Run" xml:space="preserve">
+    <value>Esecuzione del workflow</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.RunLatest" xml:space="preserve">
+    <value>Esecuzione più recente</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.RunById" xml:space="preserve">
+    <value>Esecuzione per ID</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.RunId" xml:space="preserve">
+    <value>ID esecuzione</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.RunIdDescription" xml:space="preserve">
+    <value>Il numero alla fine dell'indirizzo dell'esecuzione su GitHub.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.MarkScope" xml:space="preserve">
+    <value>Notifiche</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.MarkAll" xml:space="preserve">
+    <value>Tutte le notifiche</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.MarkRepository" xml:space="preserve">
+    <value>Un repository</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.MarkThread" xml:space="preserve">
+    <value>Un thread</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.ThreadId" xml:space="preserve">
+    <value>ID thread</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.ThreadIdDescription" xml:space="preserve">
+    <value>L'ID di un thread di notifica, come lo riporta un trigger o una variabile GitHub.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.DataKind" xml:space="preserve">
+    <value>Dati</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.DataAll" xml:space="preserve">
+    <value>Tutto</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.DataNotifications" xml:space="preserve">
+    <value>Notifiche</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.DataIssues" xml:space="preserve">
+    <value>Issue</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.DataPullRequests" xml:space="preserve">
+    <value>Pull request</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.DataWorkflowRuns" xml:space="preserve">
+    <value>Esecuzioni dei workflow</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.DataReleases" xml:space="preserve">
+    <value>Release</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.DataRepositories" xml:space="preserve">
+    <value>Repository</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Errors.NoAccount" xml:space="preserve">
+    <value>Collega prima un account GitHub in Integrazioni.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Errors.AccountNotFound" xml:space="preserve">
+    <value>L'account GitHub selezionato non esiste più. Scegli un altro account.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Errors.EnterRepository" xml:space="preserve">
+    <value>Inserisci un repository nel formato owner/name.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Errors.EnterOrganization" xml:space="preserve">
+    <value>Inserisci un nome di organizzazione o utente valido.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Errors.EnterProject" xml:space="preserve">
+    <value>Inserisci il proprietario e il numero del progetto.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Errors.EnterTitle" xml:space="preserve">
+    <value>Inserisci un titolo per la issue.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Errors.EnterWorkflow" xml:space="preserve">
+    <value>Scegli un workflow.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Errors.InvalidInputs" xml:space="preserve">
+    <value>Gli input del workflow devono essere un oggetto JSON con valori di testo, numeri o true e false.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Errors.EnterRef" xml:space="preserve">
+    <value>Inserisci il branch o il tag su cui eseguire il workflow.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Errors.EnterRunId" xml:space="preserve">
+    <value>Inserisci un ID di esecuzione del workflow valido.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Errors.NoRun" xml:space="preserve">
+    <value>Nessuna esecuzione del workflow trovata.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Errors.NoActiveRun" xml:space="preserve">
+    <value>Nessuna esecuzione del workflow in coda o in corso trovata.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Errors.EnterThreadId" xml:space="preserve">
+    <value>Inserisci un ID thread di notifica valido.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Errors.WriteMissingPermission" xml:space="preserve">
+    <value>L'account non può farlo. Ricollegalo con le azioni che modificano GitHub attive, che concedono lo scope repo.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Errors.WriteNotFound" xml:space="preserve">
+    <value>GitHub non l'ha trovato, oppure l'account non può modificarlo. Controlla il nome e che l'account sia collegato con lo scope repo.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Errors.RateLimited" xml:space="preserve">
+    <value>Il limite di richieste di GitHub è stato raggiunto. Riprova più tardi.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Errors.Rejected" xml:space="preserve">
+    <value>GitHub ha rifiutato la richiesta. Controlla i valori di questa azione.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Errors.RunNotFinished" xml:space="preserve">
+    <value>L'esecuzione del workflow è ancora in coda o in corso. Riprova quando sarà terminata.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Errors.RunNotFailed" xml:space="preserve">
+    <value>L'esecuzione del workflow non ha job non riusciti da rieseguire.</value>
+  </data>
 </root>

@@ -27132,4 +27132,1937 @@ Macro Deck встановлено з репозиторію APT, тож післ
     <value>Залишилося днів: {count}</value>
     <comment>[plural]</comment>
   </data>
+  <data name="Integrations.GitHub.Errors.Unauthorized" xml:space="preserve">
+    <value>GitHub відхилив токен. Увійдіть знову в налаштуваннях інтеграції.</value>
+  </data>
+  <data name="Integrations.GitHub.Errors.MissingPermission" xml:space="preserve">
+    <value>Токен не має дозволу на це. Дозвольте відсутній доступ у налаштуваннях інтеграції.</value>
+  </data>
+  <data name="Integrations.GitHub.Errors.NotFound" xml:space="preserve">
+    <value>Не знайдено на GitHub. Перевірте назву та наявність доступу в облікового запису.</value>
+  </data>
+  <data name="Integrations.GitHub.Errors.FeatureDisabled" xml:space="preserve">
+    <value>Цю функцію вимкнено для репозиторію.</value>
+  </data>
+  <data name="Integrations.GitHub.Errors.FeatureUnavailable" xml:space="preserve">
+    <value>З детальним токеном це недоступно. Використайте класичний токен або увійдіть через GitHub.</value>
+  </data>
+  <data name="Integrations.GitHub.Errors.RateLimited" xml:space="preserve">
+    <value>Досягнуто ліміту запитів GitHub. Оновлення відновляться автоматично.</value>
+  </data>
+  <data name="Integrations.GitHub.Errors.Timeout" xml:space="preserve">
+    <value>GitHub не відповів вчасно.</value>
+  </data>
+  <data name="Integrations.GitHub.Errors.Invalid" xml:space="preserve">
+    <value>GitHub надіслав відповідь, яку не вдалося прочитати.</value>
+  </data>
+  <data name="Integrations.GitHub.Errors.Unreachable" xml:space="preserve">
+    <value>Зараз GitHub недоступний.</value>
+  </data>
+  <data name="Integrations.GitHub.Errors.BrowserUnsupported" xml:space="preserve">
+    <value>Тут не можна відкривати посилання.</value>
+  </data>
+  <data name="Integrations.GitHub.Errors.BrowserHostLocked" xml:space="preserve">
+    <value>Розблокуйте комп'ютер, щоб відкрити посилання.</value>
+  </data>
+  <data name="Integrations.GitHub.Errors.BrowserOutsideInteraction" xml:space="preserve">
+    <value>Посилання відкриваються лише натисканням.</value>
+  </data>
+  <data name="Integrations.GitHub.Errors.BrowserRefused" xml:space="preserve">
+    <value>Не вдалося відкрити посилання.</value>
+  </data>
+  <data name="Integrations.GitHub.Config.UnknownStep" xml:space="preserve">
+    <value>Невідомий крок налаштування. Почніть налаштування знову.</value>
+  </data>
+  <data name="Integrations.GitHub.Config.NamePlaceholder" xml:space="preserve">
+    <value>Мій обліковий запис GitHub</value>
+  </data>
+  <data name="Integrations.GitHub.Config.MethodKeep" xml:space="preserve">
+    <value>Залишити поточний вхід</value>
+  </data>
+  <data name="Integrations.GitHub.Config.MethodDevice" xml:space="preserve">
+    <value>Увійти через GitHub</value>
+  </data>
+  <data name="Integrations.GitHub.Config.MethodToken" xml:space="preserve">
+    <value>Використати особистий токен доступу</value>
+  </data>
+  <data name="Integrations.GitHub.Config.MethodLabel" xml:space="preserve">
+    <value>Спосіб входу</value>
+  </data>
+  <data name="Integrations.GitHub.Config.MethodDescription" xml:space="preserve">
+    <value>Увійдіть через GitHub у браузері або вставте особистий токен доступу.</value>
+  </data>
+  <data name="Integrations.GitHub.Config.TokenLabel" xml:space="preserve">
+    <value>Особистий токен доступу</value>
+  </data>
+  <data name="Integrations.GitHub.Config.TokenDescription" xml:space="preserve">
+    <value>Класичний або детальний токен. Він зберігається на цьому комп'ютері в зашифрованому вигляді.</value>
+  </data>
+  <data name="Integrations.GitHub.Config.PrivateRepositoriesLabel" xml:space="preserve">
+    <value>Приватні репозиторії</value>
+  </data>
+  <data name="Integrations.GitHub.Config.PrivateRepositoriesDescription" xml:space="preserve">
+    <value>Читати не лише публічні, а й приватні репозиторії.</value>
+  </data>
+  <data name="Integrations.GitHub.Config.WriteActionsLabel" xml:space="preserve">
+    <value>Дії, що змінюють GitHub</value>
+  </data>
+  <data name="Integrations.GitHub.Config.WriteActionsDescription" xml:space="preserve">
+    <value>Дозволяє дії, які створюють issues або запускають, перезапускають і скасовують workflow. GitHub надає це лише з повним доступом до репозиторіїв (repo).</value>
+  </data>
+  <data name="Integrations.GitHub.Config.SecurityAlertsLabel" xml:space="preserve">
+    <value>Сповіщення безпеки</value>
+  </data>
+  <data name="Integrations.GitHub.Config.SecurityAlertsDescription" xml:space="preserve">
+    <value>Читати сповіщення Dependabot, сканування коду та сканування секретів.</value>
+  </data>
+  <data name="Integrations.GitHub.Config.ProjectsLabel" xml:space="preserve">
+    <value>Проєкти</value>
+  </data>
+  <data name="Integrations.GitHub.Config.ProjectsDescription" xml:space="preserve">
+    <value>Читати дошки GitHub Projects.</value>
+  </data>
+  <data name="Integrations.GitHub.Config.AccountTitle" xml:space="preserve">
+    <value>Підключити GitHub</value>
+  </data>
+  <data name="Integrations.GitHub.Config.AccountDescription" xml:space="preserve">
+    <value>Виберіть, як Macro Deck входить і до чого має доступ. Запитується лише увімкнений доступ.</value>
+  </data>
+  <data name="Integrations.GitHub.Config.TokenLinkLabel" xml:space="preserve">
+    <value>Створити токен на GitHub</value>
+  </data>
+  <data name="Integrations.GitHub.Config.EnterpriseUrlLabel" xml:space="preserve">
+    <value>Адреса GitHub Enterprise Server</value>
+  </data>
+  <data name="Integrations.GitHub.Config.EnterpriseUrlDescription" xml:space="preserve">
+    <value>Для github.com залиште порожнім. Для GitHub Enterprise Server введіть адресу сервера.</value>
+  </data>
+  <data name="Integrations.GitHub.Config.ClientIdLabel" xml:space="preserve">
+    <value>ID клієнта OAuth-застосунку</value>
+  </data>
+  <data name="Integrations.GitHub.Config.ClientIdDescription" xml:space="preserve">
+    <value>Залиште порожнім, щоб використати застосунок Macro Deck. Обов'язково для входу через GitHub на GitHub Enterprise Server.</value>
+  </data>
+  <data name="Integrations.GitHub.Config.WatchTitle" xml:space="preserve">
+    <value>Репозиторії та робочі процеси</value>
+  </data>
+  <data name="Integrations.GitHub.Config.WatchDescription" xml:space="preserve">
+    <value>Виберіть репозиторії та робочі процеси, за якими стежать змінні й тригери. Це можна змінити пізніше.</value>
+  </data>
+  <data name="Integrations.GitHub.Config.RepositoryItemLabel" xml:space="preserve">
+    <value>Репозиторій</value>
+  </data>
+  <data name="Integrations.GitHub.Config.WorkflowRepositoryLabel" xml:space="preserve">
+    <value>Репозиторій</value>
+  </data>
+  <data name="Integrations.GitHub.Config.WorkflowFileLabel" xml:space="preserve">
+    <value>Робочий процес</value>
+  </data>
+  <data name="Integrations.GitHub.Config.WorkflowItemLabel" xml:space="preserve">
+    <value>Робочий процес</value>
+  </data>
+  <data name="Integrations.GitHub.Config.RepositoriesLabel" xml:space="preserve">
+    <value>Відстежувані репозиторії</value>
+  </data>
+  <data name="Integrations.GitHub.Config.RepositoriesDescription" xml:space="preserve">
+    <value>Репозиторії у форматі owner/name.</value>
+  </data>
+  <data name="Integrations.GitHub.Config.WorkflowFileDescription" xml:space="preserve">
+    <value>Назва файлу робочого процесу, наприклад ci.yml, або його ID.</value>
+  </data>
+  <data name="Integrations.GitHub.Config.WorkflowsLabel" xml:space="preserve">
+    <value>Відстежувані робочі процеси</value>
+  </data>
+  <data name="Integrations.GitHub.Config.WorkflowsDescription" xml:space="preserve">
+    <value>Робочі процеси, за запусками яких стежать змінні й тригери.</value>
+  </data>
+  <data name="Integrations.GitHub.Config.RefreshNormal" xml:space="preserve">
+    <value>Звичайна</value>
+  </data>
+  <data name="Integrations.GitHub.Config.RefreshHalf" xml:space="preserve">
+    <value>Удвічі рідше</value>
+  </data>
+  <data name="Integrations.GitHub.Config.RefreshQuarter" xml:space="preserve">
+    <value>Учетверо рідше</value>
+  </data>
+  <data name="Integrations.GitHub.Config.RefreshLabel" xml:space="preserve">
+    <value>Частота оновлення</value>
+  </data>
+  <data name="Integrations.GitHub.Config.RefreshDescription" xml:space="preserve">
+    <value>Оновлювати рідше, щоб заощаджувати ліміт запитів GitHub, коли багато віджетів використовують один обліковий запис.</value>
+  </data>
+  <data name="Integrations.GitHub.Config.EnterName" xml:space="preserve">
+    <value>Введіть назву.</value>
+  </data>
+  <data name="Integrations.GitHub.Config.EnterpriseUrlInvalid" xml:space="preserve">
+    <value>Введіть коректну адресу сервера, наприклад https://github.example.com.</value>
+  </data>
+  <data name="Integrations.GitHub.Config.EnterpriseUrlNotHttps" xml:space="preserve">
+    <value>Адреса сервера має використовувати https.</value>
+  </data>
+  <data name="Integrations.GitHub.Config.ClientIdRequiredForEnterprise" xml:space="preserve">
+    <value>Щоб увійти через GitHub, введіть ID клієнта OAuth-застосунку на вашому сервері.</value>
+  </data>
+  <data name="Integrations.GitHub.Config.NoStoredToken" xml:space="preserve">
+    <value>Токен не збережено. Увійдіть знову або введіть токен.</value>
+  </data>
+  <data name="Integrations.GitHub.Config.EnterToken" xml:space="preserve">
+    <value>Введіть особистий токен доступу.</value>
+  </data>
+  <data name="Integrations.GitHub.Config.DeviceFlowRejected" xml:space="preserve">
+    <value>GitHub відхилив вхід. Перевірте ID клієнта та чи ввімкнено device flow для застосунку.</value>
+  </data>
+  <data name="Integrations.GitHub.Config.RequestDeclined" xml:space="preserve">
+    <value>Вхід відхилено на GitHub.</value>
+  </data>
+  <data name="Integrations.GitHub.Config.TokenRejected" xml:space="preserve">
+    <value>GitHub відхилив токен. Перевірте, що він правильний і не прострочений.</value>
+  </data>
+  <data name="Integrations.GitHub.Config.RepositoryInvalid" xml:space="preserve">
+    <value>«{value}» не є репозиторієм у форматі owner/name.</value>
+  </data>
+  <data name="Integrations.GitHub.Config.WorkflowInvalid" xml:space="preserve">
+    <value>«{value}» не є коректним записом робочого процесу.</value>
+  </data>
+  <data name="Integrations.GitHub.Config.LinkTitle" xml:space="preserve">
+    <value>Вхід на GitHub</value>
+  </data>
+  <data name="Integrations.GitHub.Config.LinkDescription.One" xml:space="preserve">
+    <value>Введіть код нижче на GitHub. Строк дії: {count} хв.</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Integrations.GitHub.Config.LinkDescription.Other" xml:space="preserve">
+    <value>Введіть код нижче на GitHub. Строк дії: {count} хв.</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Integrations.GitHub.Config.LinkDescriptionExpired.One" xml:space="preserve">
+    <value>Попередній код прострочено, ось новий. Строк дії: {count} хв.</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Integrations.GitHub.Config.LinkDescriptionExpired.Other" xml:space="preserve">
+    <value>Попередній код прострочено, ось новий. Строк дії: {count} хв.</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Integrations.GitHub.Config.OpenGitHubLinkLabel" xml:space="preserve">
+    <value>Відкрити GitHub</value>
+  </data>
+  <data name="Integrations.GitHub.Config.WaitingTitle" xml:space="preserve">
+    <value>Очікування GitHub</value>
+  </data>
+  <data name="Integrations.GitHub.Config.WaitingDescription" xml:space="preserve">
+    <value>GitHub ще не підтвердив вхід. Завершіть вхід на GitHub і продовжте.</value>
+  </data>
+  <data name="Integrations.GitHub.Config.OpenGitHubInstruction" xml:space="preserve">
+    <value>Відкрийте GitHub у браузері.</value>
+  </data>
+  <data name="Integrations.GitHub.Config.EnterCodeInstruction" xml:space="preserve">
+    <value>Введіть цей код:</value>
+  </data>
+  <data name="Integrations.GitHub.Config.DeviceCodeLabel" xml:space="preserve">
+    <value>Код</value>
+  </data>
+  <data name="Integrations.GitHub.Config.ApproveInstruction" xml:space="preserve">
+    <value>Дозвольте доступ для Macro Deck.</value>
+  </data>
+  <data name="Integrations.GitHub.Config.ContinueInstruction" xml:space="preserve">
+    <value>Поверніться сюди й продовжте.</value>
+  </data>
+  <data name="Widgets.GitHub.Common.NotConfigured" xml:space="preserve">
+    <value>Щоб використовувати цей віджет, підключіть обліковий запис GitHub в інтеграціях.</value>
+  </data>
+  <data name="Widgets.GitHub.Common.AccountMissing" xml:space="preserve">
+    <value>Вибраного облікового запису GitHub більше не існує. Виберіть інший.</value>
+  </data>
+  <data name="Widgets.GitHub.Common.Connecting" xml:space="preserve">
+    <value>Підключення до GitHub…</value>
+  </data>
+  <data name="Widgets.GitHub.Common.SignInAgain" xml:space="preserve">
+    <value>Увійдіть у GitHub знову в інтеграціях.</value>
+  </data>
+  <data name="Widgets.GitHub.Common.Loading" xml:space="preserve">
+    <value>Завантаження…</value>
+  </data>
+  <data name="Widgets.GitHub.Common.Account" xml:space="preserve">
+    <value>Обліковий запис</value>
+  </data>
+  <data name="Widgets.GitHub.Common.AccountDescription" xml:space="preserve">
+    <value>Обліковий запис GitHub, який використовує цей віджет.</value>
+  </data>
+  <data name="Widgets.GitHub.Common.FirstAccount" xml:space="preserve">
+    <value>Перший обліковий запис</value>
+  </data>
+  <data name="Widgets.GitHub.Common.Title" xml:space="preserve">
+    <value>Заголовок</value>
+  </data>
+  <data name="Widgets.GitHub.Common.TitlePlaceholder" xml:space="preserve">
+    <value>Типовий заголовок</value>
+  </data>
+  <data name="Widgets.GitHub.Common.AccentColor" xml:space="preserve">
+    <value>Колір акценту</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Name" xml:space="preserve">
+    <value>Задачі GitHub</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Description" xml:space="preserve">
+    <value>Рахує та показує відкриті задачі GitHub, що відповідають фільтрам.</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.CounterLabel" xml:space="preserve">
+    <value>Відкриті задачі</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Empty" xml:space="preserve">
+    <value>Немає відкритих задач</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Summary.One" xml:space="preserve">
+    <value>Відкриті задачі: {count}</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Issues.Summary.Other" xml:space="preserve">
+    <value>Відкриті задачі: {count}</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Issues.Sample.FirstTitle" xml:space="preserve">
+    <value>Збій за порожнього файлу конфігурації</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Sample.SecondTitle" xml:space="preserve">
+    <value>Додати темну тему на сторінку налаштувань</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Sample.ThirdTitle" xml:space="preserve">
+    <value>Описати процес випуску</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.Mode" xml:space="preserve">
+    <value>Відображення</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.ModeDescription" xml:space="preserve">
+    <value>Показувати кількість, список або обидва.</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.ModeCombined" xml:space="preserve">
+    <value>Кількість і список</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.ModeCounter" xml:space="preserve">
+    <value>Кількість</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.ModeList" xml:space="preserve">
+    <value>Список</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.Repositories" xml:space="preserve">
+    <value>Репозиторії</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.RepositoriesDescription" xml:space="preserve">
+    <value>Через кому, у форматі owner/name. Залиште порожнім, щоб шукати в усіх репозиторіях.</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.Organization" xml:space="preserve">
+    <value>Організація</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.OrganizationDescription" xml:space="preserve">
+    <value>Лише задачі в репозиторіях цієї організації.</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.Assignee" xml:space="preserve">
+    <value>Виконавець</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.AssigneeDescription" xml:space="preserve">
+    <value>Ім'я користувача GitHub або @me для себе. Без фільтрів показуються задачі, призначені вам.</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.Author" xml:space="preserve">
+    <value>Автор</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.AuthorDescription" xml:space="preserve">
+    <value>Ім'я користувача GitHub або @me для себе.</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.Labels" xml:space="preserve">
+    <value>Мітки</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.LabelsDescription" xml:space="preserve">
+    <value>Через кому. Задача має мати всі мітки.</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.Milestone" xml:space="preserve">
+    <value>Віха</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.MilestoneDescription" xml:space="preserve">
+    <value>Назва віхи.</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.Sort" xml:space="preserve">
+    <value>Сортування</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.SortNewest" xml:space="preserve">
+    <value>Спочатку нові</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.SortOldest" xml:space="preserve">
+    <value>Спочатку старі</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.SortUpdated" xml:space="preserve">
+    <value>Нещодавно оновлені</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.SortComments" xml:space="preserve">
+    <value>Найбільше коментарів</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.Fields" xml:space="preserve">
+    <value>Відомості</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.FieldsDescription" xml:space="preserve">
+    <value>Показуються біля кожної задачі в списку.</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.FieldNumber" xml:space="preserve">
+    <value>Номер</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.FieldRepository" xml:space="preserve">
+    <value>Репозиторій</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.FieldLabels" xml:space="preserve">
+    <value>Мітки</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.FieldAssignee" xml:space="preserve">
+    <value>Виконавець</value>
+  </data>
+  <data name="Widgets.GitHub.Activity.Name" xml:space="preserve">
+    <value>Активність на GitHub</value>
+  </data>
+  <data name="Widgets.GitHub.Activity.Description" xml:space="preserve">
+    <value>Показує внесок на GitHub у вигляді теплової карти з підсумками за днями та серіями.</value>
+  </data>
+  <data name="Widgets.GitHub.Activity.Contributions" xml:space="preserve">
+    <value>Внесок</value>
+  </data>
+  <data name="Widgets.GitHub.Activity.CurrentStreak" xml:space="preserve">
+    <value>Поточна серія</value>
+  </data>
+  <data name="Widgets.GitHub.Activity.LongestStreak" xml:space="preserve">
+    <value>Найдовша серія</value>
+  </data>
+  <data name="Widgets.GitHub.Activity.Streak.One" xml:space="preserve">
+    <value>Серія: {count} день</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Activity.Streak.Other" xml:space="preserve">
+    <value>Серія (дні): {count}</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Activity.Config.User" xml:space="preserve">
+    <value>Користувач</value>
+  </data>
+  <data name="Widgets.GitHub.Activity.Config.UserDescription" xml:space="preserve">
+    <value>Ім’я користувача GitHub. Залиште порожнім, щоб показати активність самого облікового запису.</value>
+  </data>
+  <data name="Widgets.GitHub.Activity.Config.Range" xml:space="preserve">
+    <value>Період</value>
+  </data>
+  <data name="Widgets.GitHub.Activity.Config.RangeMonth" xml:space="preserve">
+    <value>Останній місяць</value>
+  </data>
+  <data name="Widgets.GitHub.Activity.Config.RangeQuarter" xml:space="preserve">
+    <value>Останні 3 місяці</value>
+  </data>
+  <data name="Widgets.GitHub.Activity.Config.RangeHalfYear" xml:space="preserve">
+    <value>Останні 6 місяців</value>
+  </data>
+  <data name="Widgets.GitHub.Activity.Config.RangeYear" xml:space="preserve">
+    <value>Останні 12 місяців</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Name" xml:space="preserve">
+    <value>Pull request’и GitHub</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Description" xml:space="preserve">
+    <value>Підраховує та показує відкриті pull request’и на GitHub, зокрема чергу на рев’ю.</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.CounterLabel" xml:space="preserve">
+    <value>Відкриті pull request’и</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.ReviewQueueLabel" xml:space="preserve">
+    <value>Запити на рев’ю</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Empty" xml:space="preserve">
+    <value>Немає відкритих pull request’ів</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.ReviewQueueEmpty" xml:space="preserve">
+    <value>Немає запитів, що очікують рев’ю</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Summary.One" xml:space="preserve">
+    <value>Відкриті pull request’и: {count}</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Summary.Other" xml:space="preserve">
+    <value>Відкриті pull request’и: {count}</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.ReviewQueueSummary.One" xml:space="preserve">
+    <value>Запити на рев’ю: {count}</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.ReviewQueueSummary.Other" xml:space="preserve">
+    <value>Запити на рев’ю: {count}</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.ReviewApproved" xml:space="preserve">
+    <value>Схвалено</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.ReviewChangesRequested" xml:space="preserve">
+    <value>Запитано зміни</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.ReviewRequired" xml:space="preserve">
+    <value>Потрібне рев’ю</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.ChecksPassing" xml:space="preserve">
+    <value>Перевірки пройдено</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.ChecksFailing" xml:space="preserve">
+    <value>Перевірки не пройдено</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.ChecksPending" xml:space="preserve">
+    <value>Перевірки тривають</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Conflict" xml:space="preserve">
+    <value>Конфлікт злиття</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Draft" xml:space="preserve">
+    <value>Чернетка</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Sample.FirstTitle" xml:space="preserve">
+    <value>Прискорення сторінки налаштувань</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Sample.SecondTitle" xml:space="preserve">
+    <value>Виправлення збою за порожнього файлу конфігурації</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Sample.ThirdTitle" xml:space="preserve">
+    <value>Оновлення шаблону приміток до випуску</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Config.ReviewRequested" xml:space="preserve">
+    <value>Лише мої запити на рев’ю</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Config.ReviewRequestedDescription" xml:space="preserve">
+    <value>Показує pull request’и з усіх репозиторіїв, які очікують рев’ю від цього облікового запису або однієї з його команд.</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Config.AuthorDescription" xml:space="preserve">
+    <value>Ім’я користувача GitHub або @me для себе. Без фільтрів показуються ваші власні pull request’и.</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Config.Reviewer" xml:space="preserve">
+    <value>Рецензент</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Config.ReviewerDescription" xml:space="preserve">
+    <value>Лише pull request’и, які перевірив цей користувач GitHub. Для себе використовуйте @me.</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Config.LabelsDescription" xml:space="preserve">
+    <value>Розділяйте комами. Pull request має мати всі мітки.</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Config.Draft" xml:space="preserve">
+    <value>Чернетки</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Config.DraftAny" xml:space="preserve">
+    <value>Разом із чернетками</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Config.DraftOnly" xml:space="preserve">
+    <value>Лише чернетки</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Config.DraftExclude" xml:space="preserve">
+    <value>Приховати чернетки</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Config.Checks" xml:space="preserve">
+    <value>Статус CI</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Config.ChecksAny" xml:space="preserve">
+    <value>Будь-який статус</value>
+  </data>
+  <data name="Widgets.GitHub.Actions.Name" xml:space="preserve">
+    <value>GitHub Actions</value>
+  </data>
+  <data name="Widgets.GitHub.Actions.Description" xml:space="preserve">
+    <value>Показує останні запуски робочих процесів GitHub Actions зі статусом та історією.</value>
+  </data>
+  <data name="Widgets.GitHub.Actions.NoWorkflows" xml:space="preserve">
+    <value>Додайте робочий процес у налаштуваннях віджета.</value>
+  </data>
+  <data name="Widgets.GitHub.Actions.NoRuns" xml:space="preserve">
+    <value>Запусків поки немає</value>
+  </data>
+  <data name="Widgets.GitHub.Actions.Queued" xml:space="preserve">
+    <value>У черзі</value>
+  </data>
+  <data name="Widgets.GitHub.Actions.Running" xml:space="preserve">
+    <value>Виконується</value>
+  </data>
+  <data name="Widgets.GitHub.Actions.Succeeded" xml:space="preserve">
+    <value>Успішно</value>
+  </data>
+  <data name="Widgets.GitHub.Actions.Failed" xml:space="preserve">
+    <value>Помилка</value>
+  </data>
+  <data name="Widgets.GitHub.Actions.Cancelled" xml:space="preserve">
+    <value>Скасовано</value>
+  </data>
+  <data name="Widgets.GitHub.Actions.Completed" xml:space="preserve">
+    <value>Завершено</value>
+  </data>
+  <data name="Widgets.GitHub.Actions.Sample.WorkflowName" xml:space="preserve">
+    <value>Збирання і тести</value>
+  </data>
+  <data name="Widgets.GitHub.Actions.Config.Workflows" xml:space="preserve">
+    <value>Робочі процеси</value>
+  </data>
+  <data name="Widgets.GitHub.Actions.Config.WorkflowsDescription" xml:space="preserve">
+    <value>По одному в рядку, не більше чотирьох: owner/name, за потреби з :файл-процесу та @гілка, наприклад octocat/hello-world:ci.yml@main.</value>
+  </data>
+  <data name="Widgets.GitHub.Notifications.Name" xml:space="preserve">
+    <value>Сповіщення GitHub</value>
+  </data>
+  <data name="Widgets.GitHub.Notifications.Description" xml:space="preserve">
+    <value>Підраховує та показує непрочитані сповіщення GitHub. Торкніться сповіщення, щоб відкрити його й позначити як прочитане.</value>
+  </data>
+  <data name="Widgets.GitHub.Notifications.CounterLabel" xml:space="preserve">
+    <value>Непрочитані</value>
+  </data>
+  <data name="Widgets.GitHub.Notifications.Summary.One" xml:space="preserve">
+    <value>Непрочитані сповіщення: {count}</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Notifications.Summary.Other" xml:space="preserve">
+    <value>Непрочитані сповіщення: {count}</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Notifications.Empty" xml:space="preserve">
+    <value>Немає непрочитаних сповіщень</value>
+  </data>
+  <data name="Widgets.GitHub.Notifications.Reason.Assign" xml:space="preserve">
+    <value>Призначено</value>
+  </data>
+  <data name="Widgets.GitHub.Notifications.Reason.Author" xml:space="preserve">
+    <value>Автор</value>
+  </data>
+  <data name="Widgets.GitHub.Notifications.Reason.Comment" xml:space="preserve">
+    <value>Коментар</value>
+  </data>
+  <data name="Widgets.GitHub.Notifications.Reason.CiActivity" xml:space="preserve">
+    <value>Активність CI</value>
+  </data>
+  <data name="Widgets.GitHub.Notifications.Reason.Mention" xml:space="preserve">
+    <value>Згадка</value>
+  </data>
+  <data name="Widgets.GitHub.Notifications.Reason.ReviewRequested" xml:space="preserve">
+    <value>Запит на рев’ю</value>
+  </data>
+  <data name="Widgets.GitHub.Notifications.Reason.SecurityAlert" xml:space="preserve">
+    <value>Сповіщення безпеки</value>
+  </data>
+  <data name="Widgets.GitHub.Notifications.Reason.StateChange" xml:space="preserve">
+    <value>Зміна стану</value>
+  </data>
+  <data name="Widgets.GitHub.Notifications.Reason.Subscribed" xml:space="preserve">
+    <value>Відстежується</value>
+  </data>
+  <data name="Widgets.GitHub.Notifications.Reason.TeamMention" xml:space="preserve">
+    <value>Згадка команди</value>
+  </data>
+  <data name="Widgets.GitHub.Notifications.Config.RepositoryDescription" xml:space="preserve">
+    <value>У форматі owner/name. Залиште порожнім для сповіщень з усіх репозиторіїв.</value>
+  </data>
+  <data name="Widgets.GitHub.Notifications.Config.Reasons" xml:space="preserve">
+    <value>Причини</value>
+  </data>
+  <data name="Widgets.GitHub.Notifications.Config.ReasonsDescription" xml:space="preserve">
+    <value>Лише сповіщення з цих причин. Не вибирайте нічого, щоб показати всі.</value>
+  </data>
+  <data name="Widgets.GitHub.Repository.Name" xml:space="preserve">
+    <value>Репозиторій GitHub</value>
+  </data>
+  <data name="Widgets.GitHub.Repository.Description" xml:space="preserve">
+    <value>Показує зірки, форки, спостерігачів, відкриті задачі та pull request’и, а також останній випуск репозиторію GitHub.</value>
+  </data>
+  <data name="Widgets.GitHub.Repository.NoRepository" xml:space="preserve">
+    <value>Виберіть репозиторій у налаштуваннях віджета.</value>
+  </data>
+  <data name="Widgets.GitHub.Repository.Stars" xml:space="preserve">
+    <value>Зірки</value>
+  </data>
+  <data name="Widgets.GitHub.Repository.Forks" xml:space="preserve">
+    <value>Форки</value>
+  </data>
+  <data name="Widgets.GitHub.Repository.Watchers" xml:space="preserve">
+    <value>Спостерігачі</value>
+  </data>
+  <data name="Widgets.GitHub.Repository.LatestRelease" xml:space="preserve">
+    <value>Останній випуск</value>
+  </data>
+  <data name="Widgets.GitHub.Repository.Downloads" xml:space="preserve">
+    <value>Завантаження</value>
+  </data>
+  <data name="Widgets.GitHub.Repository.Config.RepositoryDescription" xml:space="preserve">
+    <value>У форматі owner/name, наприклад octocat/hello-world.</value>
+  </data>
+  <data name="Widgets.GitHub.Repository.Config.Metrics" xml:space="preserve">
+    <value>Показувані значення</value>
+  </data>
+  <data name="Widgets.GitHub.Repository.Config.MetricsDescription" xml:space="preserve">
+    <value>У віджеті з однієї клітинки показується перше значення.</value>
+  </data>
+  <data name="Widgets.GitHub.Common.NoRepository" xml:space="preserve">
+    <value>Додайте репозиторій у налаштуваннях віджета.</value>
+  </data>
+  <data name="Widgets.GitHub.Common.Repository" xml:space="preserve">
+    <value>Репозиторій</value>
+  </data>
+  <data name="Widgets.GitHub.Common.RepositoryDescription" xml:space="preserve">
+    <value>У форматі owner/name або адреса репозиторію на GitHub.</value>
+  </data>
+  <data name="Widgets.GitHub.Common.RepositoriesDescription" xml:space="preserve">
+    <value>Один або кілька репозиторіїв через кому, у форматі owner/name.</value>
+  </data>
+  <data name="Widgets.GitHub.Commits.Name" xml:space="preserve">
+    <value>Коміти GitHub</value>
+  </data>
+  <data name="Widgets.GitHub.Commits.Description" xml:space="preserve">
+    <value>Активність комітів і останні коміти репозиторію.</value>
+  </data>
+  <data name="Widgets.GitHub.Commits.CounterLabel" xml:space="preserve">
+    <value>Коміти</value>
+  </data>
+  <data name="Widgets.GitHub.Commits.Empty" xml:space="preserve">
+    <value>Комітів поки немає</value>
+  </data>
+  <data name="Widgets.GitHub.Commits.Summary.One" xml:space="preserve">
+    <value>Коміти: {count}</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Commits.Summary.Other" xml:space="preserve">
+    <value>Коміти: {count}</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Commits.Computing" xml:space="preserve">
+    <value>GitHub готує статистику…</value>
+  </data>
+  <data name="Widgets.GitHub.Commits.Sample.FirstMessage" xml:space="preserve">
+    <value>Виправити перенаправлення після входу</value>
+  </data>
+  <data name="Widgets.GitHub.Commits.Sample.SecondMessage" xml:space="preserve">
+    <value>Додати темну тему до налаштувань</value>
+  </data>
+  <data name="Widgets.GitHub.Commits.Sample.ThirdMessage" xml:space="preserve">
+    <value>Оновити залежності</value>
+  </data>
+  <data name="Widgets.GitHub.Commits.Config.Branch" xml:space="preserve">
+    <value>Гілка</value>
+  </data>
+  <data name="Widgets.GitHub.Commits.Config.BranchDescription" xml:space="preserve">
+    <value>Залиште порожнім для типової гілки. Тижнева активність завжди стосується типової гілки.</value>
+  </data>
+  <data name="Widgets.GitHub.Commits.Config.Range" xml:space="preserve">
+    <value>Період</value>
+  </data>
+  <data name="Widgets.GitHub.Commits.Config.RangeDescription" xml:space="preserve">
+    <value>До двох тижнів показується стовпчик за день за останніми 100 комітами, для довших періодів — стовпчик за тиждень.</value>
+  </data>
+  <data name="Widgets.GitHub.Commits.Config.RangeWeek" xml:space="preserve">
+    <value>7 днів</value>
+  </data>
+  <data name="Widgets.GitHub.Commits.Config.RangeTwoWeeks" xml:space="preserve">
+    <value>14 днів</value>
+  </data>
+  <data name="Widgets.GitHub.Commits.Config.RangeEightWeeks" xml:space="preserve">
+    <value>8 тижнів</value>
+  </data>
+  <data name="Widgets.GitHub.Commits.Config.RangeQuarter" xml:space="preserve">
+    <value>12 тижнів</value>
+  </data>
+  <data name="Widgets.GitHub.Commits.Config.RangeHalfYear" xml:space="preserve">
+    <value>26 тижнів</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Name" xml:space="preserve">
+    <value>Стрічка активності GitHub</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Description" xml:space="preserve">
+    <value>Остання активність в одному або кількох репозиторіях.</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Empty" xml:space="preserve">
+    <value>Нещодавньої активності немає</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Event.IssueOpened" xml:space="preserve">
+    <value>{actor} відкриває задачу {target}</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Event.IssueClosed" xml:space="preserve">
+    <value>{actor} закриває задачу {target}</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Event.IssueReopened" xml:space="preserve">
+    <value>{actor} знову відкриває задачу {target}</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Event.IssueUpdated" xml:space="preserve">
+    <value>{actor} оновлює задачу {target}</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Event.PullRequestOpened" xml:space="preserve">
+    <value>{actor} відкриває пул-реквест {target}</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Event.PullRequestClosed" xml:space="preserve">
+    <value>{actor} закриває пул-реквест {target}</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Event.PullRequestReopened" xml:space="preserve">
+    <value>{actor} знову відкриває пул-реквест {target}</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Event.PullRequestUpdated" xml:space="preserve">
+    <value>{actor} оновлює пул-реквест {target}</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Event.Reviewed" xml:space="preserve">
+    <value>{actor} залишає рев'ю до {target}</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Event.Commented" xml:space="preserve">
+    <value>{actor} коментує {target}</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Event.Pushed" xml:space="preserve">
+    <value>{actor} надсилає зміни в {target}</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Event.Released" xml:space="preserve">
+    <value>{actor} публікує реліз {target}</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Event.Created" xml:space="preserve">
+    <value>{actor} створює {target}</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Event.Deleted" xml:space="preserve">
+    <value>{actor} видаляє {target}</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Event.Forked" xml:space="preserve">
+    <value>{actor} створює форк {target}</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Event.Starred" xml:space="preserve">
+    <value>{actor} позначає зіркою {target}</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Event.Other" xml:space="preserve">
+    <value>Активність {actor} у {target}</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Sample.PullRequestTitle" xml:space="preserve">
+    <value>Додати пошук у документацію</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Sample.IssueTitle" xml:space="preserve">
+    <value>Збій під час відкриття налаштувань</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Config.Types" xml:space="preserve">
+    <value>Активність</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Config.TypesDescription" xml:space="preserve">
+    <value>Які види активності показувати.</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Config.TypeIssues" xml:space="preserve">
+    <value>Задачі</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Config.TypePullRequests" xml:space="preserve">
+    <value>Пул-реквести</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Config.TypeComments" xml:space="preserve">
+    <value>Коментарі та рев'ю</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Config.TypePushes" xml:space="preserve">
+    <value>Надсилання змін</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Config.TypeReleases" xml:space="preserve">
+    <value>Релізи</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Config.TypeOther" xml:space="preserve">
+    <value>Інша активність</value>
+  </data>
+  <data name="Widgets.GitHub.Releases.Name" xml:space="preserve">
+    <value>Релізи GitHub</value>
+  </data>
+  <data name="Widgets.GitHub.Releases.Description" xml:space="preserve">
+    <value>Останній реліз одного або кількох репозиторіїв і кількість завантажень.</value>
+  </data>
+  <data name="Widgets.GitHub.Releases.Empty" xml:space="preserve">
+    <value>Релізів немає</value>
+  </data>
+  <data name="Widgets.GitHub.Releases.NoRelease" xml:space="preserve">
+    <value>Релізів поки немає</value>
+  </data>
+  <data name="Widgets.GitHub.Releases.Prerelease" xml:space="preserve">
+    <value>{version} (попередній випуск)</value>
+  </data>
+  <data name="Widgets.GitHub.Releases.Detail.One" xml:space="preserve">
+    <value>{repository} · завантаження: {count}</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Releases.Detail.Other" xml:space="preserve">
+    <value>{repository} · завантаження: {count}</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Releases.Published" xml:space="preserve">
+    <value>{repository} · {time}</value>
+  </data>
+  <data name="Widgets.GitHub.Releases.Config.Prereleases" xml:space="preserve">
+    <value>Включати попередні випуски</value>
+  </data>
+  <data name="Widgets.GitHub.Releases.Config.PrereleasesDescription" xml:space="preserve">
+    <value>Показувати найновіший реліз, навіть якщо він позначений як попередній.</value>
+  </data>
+  <data name="Widgets.GitHub.Deployments.Name" xml:space="preserve">
+    <value>Розгортання GitHub</value>
+  </data>
+  <data name="Widgets.GitHub.Deployments.Description" xml:space="preserve">
+    <value>Останнє розгортання кожного середовища репозиторію.</value>
+  </data>
+  <data name="Widgets.GitHub.Deployments.Empty" xml:space="preserve">
+    <value>Розгортань поки немає</value>
+  </data>
+  <data name="Widgets.GitHub.Deployments.Row" xml:space="preserve">
+    <value>{environment}: {state}</value>
+  </data>
+  <data name="Widgets.GitHub.Deployments.State.Success" xml:space="preserve">
+    <value>Розгорнуто</value>
+  </data>
+  <data name="Widgets.GitHub.Deployments.State.Failure" xml:space="preserve">
+    <value>Збій</value>
+  </data>
+  <data name="Widgets.GitHub.Deployments.State.Error" xml:space="preserve">
+    <value>Помилка</value>
+  </data>
+  <data name="Widgets.GitHub.Deployments.State.Inactive" xml:space="preserve">
+    <value>Неактивне</value>
+  </data>
+  <data name="Widgets.GitHub.Deployments.State.InProgress" xml:space="preserve">
+    <value>Виконується</value>
+  </data>
+  <data name="Widgets.GitHub.Deployments.State.Queued" xml:space="preserve">
+    <value>У черзі</value>
+  </data>
+  <data name="Widgets.GitHub.Deployments.State.Pending" xml:space="preserve">
+    <value>Очікує</value>
+  </data>
+  <data name="Widgets.GitHub.Deployments.State.Unknown" xml:space="preserve">
+    <value>Немає статусу</value>
+  </data>
+  <data name="Widgets.GitHub.Deployments.Config.Environment" xml:space="preserve">
+    <value>Середовище</value>
+  </data>
+  <data name="Widgets.GitHub.Deployments.Config.EnvironmentDescription" xml:space="preserve">
+    <value>Залиште порожнім, щоб показати всі середовища.</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Name" xml:space="preserve">
+    <value>Сповіщення безпеки GitHub</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Description" xml:space="preserve">
+    <value>Відкриті сповіщення Dependabot, сканування коду та сканування секретів одного або кількох репозиторіїв.</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.CounterLabel" xml:space="preserve">
+    <value>Відкриті сповіщення</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Empty" xml:space="preserve">
+    <value>Відкритих сповіщень безпеки немає</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Unavailable" xml:space="preserve">
+    <value>{tool} недоступне для {repository}</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Detail" xml:space="preserve">
+    <value>{tool} · {repository}</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Tool.Dependabot" xml:space="preserve">
+    <value>Dependabot</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Tool.CodeScanning" xml:space="preserve">
+    <value>Сканування коду</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Tool.SecretScanning" xml:space="preserve">
+    <value>Сканування секретів</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Severity.Critical" xml:space="preserve">
+    <value>Критичний</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Severity.High" xml:space="preserve">
+    <value>Високий</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Severity.Medium" xml:space="preserve">
+    <value>Середній</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Severity.Low" xml:space="preserve">
+    <value>Низький</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Severity.Other" xml:space="preserve">
+    <value>Інше</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Sample.FirstSummary" xml:space="preserve">
+    <value>Забруднення прототипу в lodash</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Sample.SecondSummary" xml:space="preserve">
+    <value>Підробка запитів на боці сервера в axios</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Sample.ThirdSummary" xml:space="preserve">
+    <value>Запит до бази даних із джерел, які контролює користувач</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Config.Types" xml:space="preserve">
+    <value>Типи сповіщень</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Config.TypesDescription" xml:space="preserve">
+    <value>Які види сповіщень показувати. Кожен має бути ввімкнений у репозиторії.</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Config.Severities" xml:space="preserve">
+    <value>Рівні серйозності</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Config.SeveritiesDescription" xml:space="preserve">
+    <value>Які рівні серйозності враховувати й показувати. Сповіщення сканування секретів не мають рівня й рахуються як «Інше».</value>
+  </data>
+  <data name="Widgets.GitHub.BranchStatus.Name" xml:space="preserve">
+    <value>Стан гілки</value>
+  </data>
+  <data name="Widgets.GitHub.BranchStatus.Description" xml:space="preserve">
+    <value>Показує, наскільки гілка випереджає базову або відстає від неї, її останній коміт і перевірки.</value>
+  </data>
+  <data name="Widgets.GitHub.BranchStatus.Ahead" xml:space="preserve">
+    <value>попереду</value>
+  </data>
+  <data name="Widgets.GitHub.BranchStatus.Behind" xml:space="preserve">
+    <value>позаду</value>
+  </data>
+  <data name="Widgets.GitHub.BranchStatus.ChooseBranch" xml:space="preserve">
+    <value>Виберіть репозиторій і гілку в налаштуваннях віджета.</value>
+  </data>
+  <data name="Widgets.GitHub.BranchStatus.Checks.Passing" xml:space="preserve">
+    <value>Перевірки пройдено</value>
+  </data>
+  <data name="Widgets.GitHub.BranchStatus.Checks.Failing" xml:space="preserve">
+    <value>Перевірки не пройдено</value>
+  </data>
+  <data name="Widgets.GitHub.BranchStatus.Checks.Pending" xml:space="preserve">
+    <value>Перевірки виконуються</value>
+  </data>
+  <data name="Widgets.GitHub.BranchStatus.Checks.None" xml:space="preserve">
+    <value>Немає перевірок</value>
+  </data>
+  <data name="Widgets.GitHub.BranchStatus.Sample.CommitMessage" xml:space="preserve">
+    <value>Виправити перенаправлення під час входу</value>
+  </data>
+  <data name="Widgets.GitHub.BranchStatus.Config.Repository" xml:space="preserve">
+    <value>Репозиторій</value>
+  </data>
+  <data name="Widgets.GitHub.BranchStatus.Config.RepositoryDescription" xml:space="preserve">
+    <value>У форматі owner/name або адреса репозиторію на GitHub.</value>
+  </data>
+  <data name="Widgets.GitHub.BranchStatus.Config.Branch" xml:space="preserve">
+    <value>Гілка</value>
+  </data>
+  <data name="Widgets.GitHub.BranchStatus.Config.BranchDescription" xml:space="preserve">
+    <value>Гілка, яку слід відстежувати.</value>
+  </data>
+  <data name="Widgets.GitHub.BranchStatus.Config.Base" xml:space="preserve">
+    <value>Базова гілка</value>
+  </data>
+  <data name="Widgets.GitHub.BranchStatus.Config.BaseDescription" xml:space="preserve">
+    <value>Гілка для порівняння. Залиште порожнім, щоб використати типову гілку репозиторію.</value>
+  </data>
+  <data name="Widgets.GitHub.Milestone.Name" xml:space="preserve">
+    <value>Віха</value>
+  </data>
+  <data name="Widgets.GitHub.Milestone.Description" xml:space="preserve">
+    <value>Показує прогрес віхи, її термін і задачі, що залишилися.</value>
+  </data>
+  <data name="Widgets.GitHub.Milestone.Remaining.One" xml:space="preserve">
+    <value>Залишилося відкритих задач: {count}</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Milestone.Remaining.Other" xml:space="preserve">
+    <value>Залишилося відкритих задач: {count}</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Milestone.DueIn.One" xml:space="preserve">
+    <value>Термін через днів: {count}</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Milestone.DueIn.Other" xml:space="preserve">
+    <value>Термін через днів: {count}</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Milestone.DueToday" xml:space="preserve">
+    <value>Термін сьогодні</value>
+  </data>
+  <data name="Widgets.GitHub.Milestone.Overdue.One" xml:space="preserve">
+    <value>Прострочено, днів: {count}</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Milestone.Overdue.Other" xml:space="preserve">
+    <value>Прострочено, днів: {count}</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Milestone.NoDueDate" xml:space="preserve">
+    <value>Без терміну</value>
+  </data>
+  <data name="Widgets.GitHub.Milestone.Closed" xml:space="preserve">
+    <value>Закрито</value>
+  </data>
+  <data name="Widgets.GitHub.Milestone.NotFound" xml:space="preserve">
+    <value>Відповідну віху не знайдено.</value>
+  </data>
+  <data name="Widgets.GitHub.Milestone.ChooseRepository" xml:space="preserve">
+    <value>Виберіть репозиторій у налаштуваннях віджета.</value>
+  </data>
+  <data name="Widgets.GitHub.Milestone.Config.Repository" xml:space="preserve">
+    <value>Репозиторій</value>
+  </data>
+  <data name="Widgets.GitHub.Milestone.Config.RepositoryDescription" xml:space="preserve">
+    <value>У форматі owner/name або адреса репозиторію на GitHub.</value>
+  </data>
+  <data name="Widgets.GitHub.Milestone.Config.Milestone" xml:space="preserve">
+    <value>Віха</value>
+  </data>
+  <data name="Widgets.GitHub.Milestone.Config.MilestoneDescription" xml:space="preserve">
+    <value>Назва віхи. Залиште порожнім, щоб показати відкриту віху з найближчим терміном.</value>
+  </data>
+  <data name="Widgets.GitHub.Project.Name" xml:space="preserve">
+    <value>Проєкт</value>
+  </data>
+  <data name="Widgets.GitHub.Project.Description" xml:space="preserve">
+    <value>Показує елементи проєкту GitHub, згруповані за статусом.</value>
+  </data>
+  <data name="Widgets.GitHub.Project.Done" xml:space="preserve">
+    <value>готово</value>
+  </data>
+  <data name="Widgets.GitHub.Project.NoStatus" xml:space="preserve">
+    <value>Без статусу</value>
+  </data>
+  <data name="Widgets.GitHub.Project.Empty" xml:space="preserve">
+    <value>У цьому статусі немає елементів.</value>
+  </data>
+  <data name="Widgets.GitHub.Project.ChooseProject" xml:space="preserve">
+    <value>Вкажіть номер проєкту в налаштуваннях віджета.</value>
+  </data>
+  <data name="Widgets.GitHub.Project.Sample.FirstItem" xml:space="preserve">
+    <value>Переробити сторінку налаштувань</value>
+  </data>
+  <data name="Widgets.GitHub.Project.Sample.SecondItem" xml:space="preserve">
+    <value>Додати сполучення клавіш</value>
+  </data>
+  <data name="Widgets.GitHub.Project.Sample.ThirdItem" xml:space="preserve">
+    <value>Оновити документацію</value>
+  </data>
+  <data name="Widgets.GitHub.Project.Sample.FourthItem" xml:space="preserve">
+    <value>Виправити збій під час експорту</value>
+  </data>
+  <data name="Widgets.GitHub.Project.Sample.FifthItem" xml:space="preserve">
+    <value>Випустити версію 2.0</value>
+  </data>
+  <data name="Widgets.GitHub.Project.Config.Owner" xml:space="preserve">
+    <value>Власник</value>
+  </data>
+  <data name="Widgets.GitHub.Project.Config.OwnerDescription" xml:space="preserve">
+    <value>Користувач або організація, яким належить проєкт. Залиште порожнім для проєктів самого облікового запису.</value>
+  </data>
+  <data name="Widgets.GitHub.Project.Config.Number" xml:space="preserve">
+    <value>Номер проєкту</value>
+  </data>
+  <data name="Widgets.GitHub.Project.Config.NumberDescription" xml:space="preserve">
+    <value>Номер в адресі проєкту, наприклад 5 у /projects/5.</value>
+  </data>
+  <data name="Widgets.GitHub.Project.Config.Status" xml:space="preserve">
+    <value>Статус для показу</value>
+  </data>
+  <data name="Widgets.GitHub.Project.Config.StatusDescription" xml:space="preserve">
+    <value>Показує елементи в цьому статусі. Залиште порожнім, щоб використати перший незавершений статус.</value>
+  </data>
+  <data name="Widgets.GitHub.Project.Config.DoneStatus" xml:space="preserve">
+    <value>Статус завершення</value>
+  </data>
+  <data name="Widgets.GitHub.Project.Config.DoneStatusDescription" xml:space="preserve">
+    <value>Статус, який вважається завершеним під час розрахунку прогресу.</value>
+  </data>
+  <data name="Widgets.GitHub.Traffic.Name" xml:space="preserve">
+    <value>Трафік репозиторію</value>
+  </data>
+  <data name="Widgets.GitHub.Traffic.Description" xml:space="preserve">
+    <value>Показує перегляди та клонування репозиторію за останні 14 днів.</value>
+  </data>
+  <data name="Widgets.GitHub.Traffic.Views" xml:space="preserve">
+    <value>Перегляди</value>
+  </data>
+  <data name="Widgets.GitHub.Traffic.Clones" xml:space="preserve">
+    <value>Клонування</value>
+  </data>
+  <data name="Widgets.GitHub.Traffic.UniqueViews" xml:space="preserve">
+    <value>Унікальні відвідувачі</value>
+  </data>
+  <data name="Widgets.GitHub.Traffic.UniqueClones" xml:space="preserve">
+    <value>Унікальні клонувальники</value>
+  </data>
+  <data name="Widgets.GitHub.Traffic.UniqueVisitors.One" xml:space="preserve">
+    <value>Унікальні відвідувачі: {count}</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Traffic.UniqueVisitors.Other" xml:space="preserve">
+    <value>Унікальні відвідувачі: {count}</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Traffic.UniqueCloners.One" xml:space="preserve">
+    <value>Унікальні клонувальники: {count}</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Traffic.UniqueCloners.Other" xml:space="preserve">
+    <value>Унікальні клонувальники: {count}</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Traffic.ChooseRepository" xml:space="preserve">
+    <value>Виберіть репозиторій у налаштуваннях віджета.</value>
+  </data>
+  <data name="Widgets.GitHub.Traffic.Config.Repository" xml:space="preserve">
+    <value>Репозиторій</value>
+  </data>
+  <data name="Widgets.GitHub.Traffic.Config.RepositoryDescription" xml:space="preserve">
+    <value>У форматі owner/name. Для трафіку потрібен доступ на запис до репозиторію.</value>
+  </data>
+  <data name="Widgets.GitHub.Traffic.Config.Chart" xml:space="preserve">
+    <value>Графік</value>
+  </data>
+  <data name="Widgets.GitHub.Traffic.Config.ChartDescription" xml:space="preserve">
+    <value>Які дані показує графік.</value>
+  </data>
+  <data name="Widgets.GitHub.Status.Name" xml:space="preserve">
+    <value>Стан GitHub</value>
+  </data>
+  <data name="Widgets.GitHub.Status.Description" xml:space="preserve">
+    <value>Показує, чи працює GitHub нормально, які сервіси зачеплено та чи є відкриті інциденти.</value>
+  </data>
+  <data name="Widgets.GitHub.Status.Indicator.None" xml:space="preserve">
+    <value>Усі системи працюють</value>
+  </data>
+  <data name="Widgets.GitHub.Status.Indicator.Minor" xml:space="preserve">
+    <value>Незначний збій сервісів</value>
+  </data>
+  <data name="Widgets.GitHub.Status.Indicator.Major" xml:space="preserve">
+    <value>Серйозний збій сервісів</value>
+  </data>
+  <data name="Widgets.GitHub.Status.Indicator.Critical" xml:space="preserve">
+    <value>Критичний збій сервісів</value>
+  </data>
+  <data name="Widgets.GitHub.Status.Maintenance" xml:space="preserve">
+    <value>Триває обслуговування</value>
+  </data>
+  <data name="Widgets.GitHub.Status.Component.Degraded" xml:space="preserve">
+    <value>Знижена продуктивність</value>
+  </data>
+  <data name="Widgets.GitHub.Status.Component.PartialOutage" xml:space="preserve">
+    <value>Частковий збій</value>
+  </data>
+  <data name="Widgets.GitHub.Status.Component.MajorOutage" xml:space="preserve">
+    <value>Серйозний збій</value>
+  </data>
+  <data name="Widgets.GitHub.Status.Incident.Investigating" xml:space="preserve">
+    <value>Розслідується</value>
+  </data>
+  <data name="Widgets.GitHub.Status.Incident.Identified" xml:space="preserve">
+    <value>Причину встановлено</value>
+  </data>
+  <data name="Widgets.GitHub.Status.Incident.Monitoring" xml:space="preserve">
+    <value>Виправлення відстежується</value>
+  </data>
+  <data name="Widgets.GitHub.Status.Incident.Update" xml:space="preserve">
+    <value>Опубліковано оновлення</value>
+  </data>
+  <data name="Widgets.GitHub.Status.Impact.Minor" xml:space="preserve">
+    <value>Незначний вплив</value>
+  </data>
+  <data name="Widgets.GitHub.Status.Impact.Major" xml:space="preserve">
+    <value>Серйозний вплив</value>
+  </data>
+  <data name="Widgets.GitHub.Status.Impact.Critical" xml:space="preserve">
+    <value>Критичний вплив</value>
+  </data>
+  <data name="Widgets.GitHub.Status.Sample.IncidentName" xml:space="preserve">
+    <value>Затримки запусків Actions</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.UnreadNotifications" xml:space="preserve">
+    <value>Непрочитані сповіщення</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.AssignedIssues" xml:space="preserve">
+    <value>Відкриті задачі, призначені мені</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.AuthoredPullRequests" xml:space="preserve">
+    <value>Мої відкриті pull request</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.ReviewRequests" xml:space="preserve">
+    <value>Pull request, що очікують мого рев’ю</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.ContributionsToday" xml:space="preserve">
+    <value>Внесок за сьогодні</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.CurrentStreak" xml:space="preserve">
+    <value>Поточна серія внеску (дні)</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.LongestStreak" xml:space="preserve">
+    <value>Найдовша серія внеску (дні)</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.Stars" xml:space="preserve">
+    <value>Зірки {repository}</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.Forks" xml:space="preserve">
+    <value>Форки {repository}</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.Watchers" xml:space="preserve">
+    <value>Спостерігачі {repository}</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.OpenIssues" xml:space="preserve">
+    <value>Відкриті задачі в {repository}</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.OpenPullRequests" xml:space="preserve">
+    <value>Відкриті pull request у {repository}</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.ReleaseTag" xml:space="preserve">
+    <value>Останній реліз {repository}</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.ReleaseDownloads" xml:space="preserve">
+    <value>Завантаження останнього релізу {repository}</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.SecurityAlerts" xml:space="preserve">
+    <value>Відкриті сповіщення безпеки в {repository}</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.DeploymentStatus" xml:space="preserve">
+    <value>Стан останнього розгортання {repository}</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.MilestoneProgress" xml:space="preserve">
+    <value>Прогрес наступної віхи {repository}</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.WorkflowStatus" xml:space="preserve">
+    <value>Стан {workflow} у {repository}</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.WorkflowConclusion" xml:space="preserve">
+    <value>Результат {workflow} у {repository}</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.WorkflowDuration" xml:space="preserve">
+    <value>Час виконання {workflow} у {repository}</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.TemplateRepository" xml:space="preserve">
+    <value>Відстежуваний репозиторій</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.TemplateWorkflow" xml:space="preserve">
+    <value>Відстежуваний workflow</value>
+  </data>
+  <data name="Integrations.GitHub.Events.IssuesCategory" xml:space="preserve">
+    <value>Задачі GitHub</value>
+  </data>
+  <data name="Integrations.GitHub.Events.PullRequestsCategory" xml:space="preserve">
+    <value>Pull request'и GitHub</value>
+  </data>
+  <data name="Integrations.GitHub.Events.ActionsCategory" xml:space="preserve">
+    <value>GitHub Actions</value>
+  </data>
+  <data name="Integrations.GitHub.Events.ActivityCategory" xml:space="preserve">
+    <value>Активність GitHub</value>
+  </data>
+  <data name="Integrations.GitHub.Events.StatusCategory" xml:space="preserve">
+    <value>Статус GitHub</value>
+  </data>
+  <data name="Integrations.GitHub.Events.NewIssueName" xml:space="preserve">
+    <value>Нова задача</value>
+  </data>
+  <data name="Integrations.GitHub.Events.NewIssueDescription" xml:space="preserve">
+    <value>У репозиторії відкрито задачу.</value>
+  </data>
+  <data name="Integrations.GitHub.Events.IssueAssignedName" xml:space="preserve">
+    <value>Задачу призначено</value>
+  </data>
+  <data name="Integrations.GitHub.Events.IssueAssignedDescription" xml:space="preserve">
+    <value>Задачу призначено виконавцю. Виберіть виконавця, щоб реагувати лише на призначення цьому обліковому запису.</value>
+  </data>
+  <data name="Integrations.GitHub.Events.IssueClosedName" xml:space="preserve">
+    <value>Задачу закрито</value>
+  </data>
+  <data name="Integrations.GitHub.Events.IssueClosedDescription" xml:space="preserve">
+    <value>У репозиторії закрито задачу.</value>
+  </data>
+  <data name="Integrations.GitHub.Events.NewPullRequestName" xml:space="preserve">
+    <value>Новий pull request</value>
+  </data>
+  <data name="Integrations.GitHub.Events.NewPullRequestDescription" xml:space="preserve">
+    <value>У репозиторії відкрито pull request.</value>
+  </data>
+  <data name="Integrations.GitHub.Events.ReviewRequestedName" xml:space="preserve">
+    <value>Запитано перевірку</value>
+  </data>
+  <data name="Integrations.GitHub.Events.ReviewRequestedDescription" xml:space="preserve">
+    <value>Обліковий запис попросили перевірити pull request.</value>
+  </data>
+  <data name="Integrations.GitHub.Events.PullRequestMergedName" xml:space="preserve">
+    <value>Pull request злито</value>
+  </data>
+  <data name="Integrations.GitHub.Events.PullRequestMergedDescription" xml:space="preserve">
+    <value>У репозиторії злито pull request.</value>
+  </data>
+  <data name="Integrations.GitHub.Events.WorkflowStartedName" xml:space="preserve">
+    <value>Запуск workflow розпочато</value>
+  </data>
+  <data name="Integrations.GitHub.Events.WorkflowStartedDescription" xml:space="preserve">
+    <value>Розпочався запуск workflow GitHub Actions або його нова спроба.</value>
+  </data>
+  <data name="Integrations.GitHub.Events.WorkflowCompletedName" xml:space="preserve">
+    <value>Запуск workflow завершено</value>
+  </data>
+  <data name="Integrations.GitHub.Events.WorkflowCompletedDescription" xml:space="preserve">
+    <value>Запуск workflow GitHub Actions завершився, незалежно від результату.</value>
+  </data>
+  <data name="Integrations.GitHub.Events.WorkflowFailedName" xml:space="preserve">
+    <value>Запуск workflow завершився помилкою</value>
+  </data>
+  <data name="Integrations.GitHub.Events.WorkflowFailedDescription" xml:space="preserve">
+    <value>Запуск workflow GitHub Actions завершився помилкою, перевищенням часу очікування або помилкою запуску.</value>
+  </data>
+  <data name="Integrations.GitHub.Events.NewNotificationName" xml:space="preserve">
+    <value>Нове сповіщення</value>
+  </data>
+  <data name="Integrations.GitHub.Events.NewNotificationDescription" xml:space="preserve">
+    <value>Надійшло непрочитане сповіщення GitHub або в ньому з'явилася нова активність.</value>
+  </data>
+  <data name="Integrations.GitHub.Events.NewReleaseName" xml:space="preserve">
+    <value>Новий випуск</value>
+  </data>
+  <data name="Integrations.GitHub.Events.NewReleaseDescription" xml:space="preserve">
+    <value>У репозиторії опубліковано випуск. Чернетки не враховуються.</value>
+  </data>
+  <data name="Integrations.GitHub.Events.DeploymentStatusChangedName" xml:space="preserve">
+    <value>Статус розгортання змінився</value>
+  </data>
+  <data name="Integrations.GitHub.Events.DeploymentStatusChangedDescription" xml:space="preserve">
+    <value>Останнє розгортання середовища повідомило новий статус.</value>
+  </data>
+  <data name="Integrations.GitHub.Events.NewSecurityAlertName" xml:space="preserve">
+    <value>Нове сповіщення безпеки</value>
+  </data>
+  <data name="Integrations.GitHub.Events.NewSecurityAlertDescription" xml:space="preserve">
+    <value>Dependabot, сканування коду або сканування секретів створили нове сповіщення в репозиторії.</value>
+  </data>
+  <data name="Integrations.GitHub.Events.StatusChangedName" xml:space="preserve">
+    <value>Статус GitHub змінився</value>
+  </data>
+  <data name="Integrations.GitHub.Events.StatusChangedDescription" xml:space="preserve">
+    <value>Компонент сервісу GitHub змінив статус, або інцидент відкрито, оновлено чи усунуто.</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Account" xml:space="preserve">
+    <value>Обліковий запис</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.AccountDescription" xml:space="preserve">
+    <value>Обліковий запис GitHub для відстеження. Залиште порожнім для всіх облікових записів.</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.AllAccounts" xml:space="preserve">
+    <value>Усі облікові записи</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.AccountLogin" xml:space="preserve">
+    <value>Логін облікового запису</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Repository" xml:space="preserve">
+    <value>Репозиторій</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.RepositoryDescription" xml:space="preserve">
+    <value>Репозиторій у форматі власник/назва. Залиште порожнім для відстежуваних репозиторіїв облікового запису.</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.WatchedRepositories" xml:space="preserve">
+    <value>Відстежувані репозиторії</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Number" xml:space="preserve">
+    <value>Номер</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Title" xml:space="preserve">
+    <value>Заголовок</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Url" xml:space="preserve">
+    <value>Посилання</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Author" xml:space="preserve">
+    <value>Автор</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Actor" xml:space="preserve">
+    <value>Ким виконано</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Assignee" xml:space="preserve">
+    <value>Виконавець</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.AssigneeDescription" xml:space="preserve">
+    <value>Реагувати лише на призначення цьому обліковому запису. Залиште порожнім для будь-кого.</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Anyone" xml:space="preserve">
+    <value>Будь-хто</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Time" xml:space="preserve">
+    <value>Час</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Head" xml:space="preserve">
+    <value>Вихідна гілка</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Base" xml:space="preserve">
+    <value>Цільова гілка</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Workflow" xml:space="preserve">
+    <value>Workflow</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.WorkflowDescription" xml:space="preserve">
+    <value>Ім'я файлу workflow, наприклад ci.yml. Залиште порожнім для всіх workflow.</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.AllWorkflows" xml:space="preserve">
+    <value>Усі workflow</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.WorkflowName" xml:space="preserve">
+    <value>Назва workflow</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.RunId" xml:space="preserve">
+    <value>ID запуску</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.RunNumber" xml:space="preserve">
+    <value>Номер запуску</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Attempt" xml:space="preserve">
+    <value>Спроба</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Branch" xml:space="preserve">
+    <value>Гілка</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.BranchDescription" xml:space="preserve">
+    <value>Реагувати лише на запуски в цій гілці. Залиште порожнім для всіх гілок.</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.AllBranches" xml:space="preserve">
+    <value>Усі гілки</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Trigger" xml:space="preserve">
+    <value>Причина запуску</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Status" xml:space="preserve">
+    <value>Статус</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Conclusion" xml:space="preserve">
+    <value>Результат</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.ThreadId" xml:space="preserve">
+    <value>ID гілки обговорення</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Type" xml:space="preserve">
+    <value>Тип</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Reason" xml:space="preserve">
+    <value>Причина</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Tag" xml:space="preserve">
+    <value>Тег</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Name" xml:space="preserve">
+    <value>Назва</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.ReleaseType" xml:space="preserve">
+    <value>Тип випуску</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.ReleaseTypeDescription" xml:space="preserve">
+    <value>Реагувати лише на повні випуски або лише на попередні. Залиште порожнім для обох.</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.AllReleaseTypes" xml:space="preserve">
+    <value>Випуски й попередні випуски</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.ReleaseTypeRelease" xml:space="preserve">
+    <value>Повні випуски</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.ReleaseTypePrerelease" xml:space="preserve">
+    <value>Попередні випуски</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Environment" xml:space="preserve">
+    <value>Середовище</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.EnvironmentDescription" xml:space="preserve">
+    <value>Реагувати лише на це середовище розгортання. Залиште порожнім для всіх середовищ.</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.AllEnvironments" xml:space="preserve">
+    <value>Усі середовища</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.State" xml:space="preserve">
+    <value>Стан</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.PreviousState" xml:space="preserve">
+    <value>Попередній стан</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Description" xml:space="preserve">
+    <value>Опис</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Ref" xml:space="preserve">
+    <value>Ref</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Sha" xml:space="preserve">
+    <value>Коміт</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Tool" xml:space="preserve">
+    <value>Інструмент</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.ToolDescription" xml:space="preserve">
+    <value>Реагувати лише на сповіщення цього інструмента. Залиште порожнім для всіх інструментів.</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.AllTools" xml:space="preserve">
+    <value>Усі інструменти</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.ToolDependabot" xml:space="preserve">
+    <value>Dependabot</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.ToolCodeScanning" xml:space="preserve">
+    <value>Сканування коду</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.ToolSecretScanning" xml:space="preserve">
+    <value>Сканування секретів</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Severity" xml:space="preserve">
+    <value>Серйозність</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Summary" xml:space="preserve">
+    <value>Підсумок</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Package" xml:space="preserve">
+    <value>Пакет</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Kind" xml:space="preserve">
+    <value>Вид</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.KindDescription" xml:space="preserve">
+    <value>Реагувати лише на зміни компонентів або лише на інциденти. Залиште порожнім для обох.</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.AllKinds" xml:space="preserve">
+    <value>Компоненти й інциденти</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.KindComponent" xml:space="preserve">
+    <value>Компонент</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.KindIncident" xml:space="preserve">
+    <value>Інцидент</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.PreviousStatus" xml:space="preserve">
+    <value>Попередній статус</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Impact" xml:space="preserve">
+    <value>Вплив</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Indicator" xml:space="preserve">
+    <value>Загальний статус</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.OpenRepository.Name" xml:space="preserve">
+    <value>Відкрити репозиторій</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.OpenRepository.Description" xml:space="preserve">
+    <value>Відкриває репозиторій GitHub у браузері.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.OpenIssueList.Name" xml:space="preserve">
+    <value>Відкрити список задач</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.OpenIssueList.Description" xml:space="preserve">
+    <value>Відкриває задачі репозиторію або організації на GitHub з вибраними фільтрами.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.OpenPullRequestList.Name" xml:space="preserve">
+    <value>Відкрити список pull request</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.OpenPullRequestList.Description" xml:space="preserve">
+    <value>Відкриває відкриті pull request репозиторію або організації на GitHub з вибраними фільтрами.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.OpenReviewQueue.Name" xml:space="preserve">
+    <value>Відкрити чергу перевірок</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.OpenReviewQueue.Description" xml:space="preserve">
+    <value>Відкриває всі відкриті pull request в усіх репозиторіях, де запитано вашу перевірку.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.OpenNotifications.Name" xml:space="preserve">
+    <value>Відкрити сповіщення</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.OpenNotifications.Description" xml:space="preserve">
+    <value>Відкриває сповіщення GitHub, за бажанням лише для одного репозиторію.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.OpenLatestRelease.Name" xml:space="preserve">
+    <value>Відкрити останній реліз</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.OpenLatestRelease.Description" xml:space="preserve">
+    <value>Відкриває найновіший реліз репозиторію на GitHub.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.OpenLatestWorkflowRun.Name" xml:space="preserve">
+    <value>Відкрити останній запуск робочого процесу</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.OpenLatestWorkflowRun.Description" xml:space="preserve">
+    <value>Відкриває найновіший запуск GitHub Actions у репозиторії, за бажанням для одного робочого процесу або гілки.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.OpenProject.Name" xml:space="preserve">
+    <value>Відкрити проєкт GitHub</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.OpenProject.Description" xml:space="preserve">
+    <value>Відкриває проєкт GitHub користувача або організації за його номером.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.CreateIssue.Name" xml:space="preserve">
+    <value>Створити задачу</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.CreateIssue.Description" xml:space="preserve">
+    <value>Створює задачу в репозиторії на GitHub.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.TriggerWorkflow.Name" xml:space="preserve">
+    <value>Запустити робочий процес</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.TriggerWorkflow.Description" xml:space="preserve">
+    <value>Запускає робочий процес GitHub Actions з ручним запуском на гілці або тегу.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.RerunWorkflowRun.Name" xml:space="preserve">
+    <value>Перезапустити робочий процес</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.RerunWorkflowRun.Description" xml:space="preserve">
+    <value>Повторно виконує всі завдання запуску робочого процесу.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.RerunFailedJobs.Name" xml:space="preserve">
+    <value>Перезапустити невдалі завдання</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.RerunFailedJobs.Description" xml:space="preserve">
+    <value>Повторно виконує лише невдалі завдання запуску робочого процесу.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.CancelWorkflowRun.Name" xml:space="preserve">
+    <value>Скасувати запуск робочого процесу</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.CancelWorkflowRun.Description" xml:space="preserve">
+    <value>Скасовує запуск робочого процесу, що очікує або виконується.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.MarkNotificationsRead.Name" xml:space="preserve">
+    <value>Позначити сповіщення як прочитані</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.MarkNotificationsRead.Description" xml:space="preserve">
+    <value>Позначає як прочитані всі сповіщення GitHub, сповіщення одного репозиторію або одну гілку обговорення.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.RefreshData.Name" xml:space="preserve">
+    <value>Оновити дані GitHub</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.RefreshData.Description" xml:space="preserve">
+    <value>Одразу завантажує дані, які використовують віджети, змінні та тригери облікового запису.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.AccountDescription" xml:space="preserve">
+    <value>Обліковий запис GitHub. Залиште порожнім, щоб використати перший обліковий запис.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.RepositoryDescription" xml:space="preserve">
+    <value>Репозиторій у форматі owner/name.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.RepositoryPlaceholder" xml:space="preserve">
+    <value>owner/name</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.WorkflowOptionalDescription" xml:space="preserve">
+    <value>Ім'я файлу робочого процесу, наприклад ci.yml, або його ID. Залиште порожнім для будь-якого робочого процесу.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.IncludePrereleases" xml:space="preserve">
+    <value>Включати попередні релізи</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.IncludePrereleasesDescription" xml:space="preserve">
+    <value>Відкривати найновіший попередній реліз, якщо він новіший за останній реліз.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.Branch" xml:space="preserve">
+    <value>Гілка</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.BranchDescription" xml:space="preserve">
+    <value>Лише запуски в цій гілці. Залиште порожнім для всіх гілок.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.OwnerType" xml:space="preserve">
+    <value>Тип власника</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.OwnerUser" xml:space="preserve">
+    <value>Користувач</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.OwnerOrganization" xml:space="preserve">
+    <value>Організація</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.Owner" xml:space="preserve">
+    <value>Власник</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.OwnerDescription" xml:space="preserve">
+    <value>Ім'я користувача або організації, якій належить проєкт.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.ProjectNumber" xml:space="preserve">
+    <value>Номер проєкту</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.Scope" xml:space="preserve">
+    <value>Де шукати</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.ScopeRepository" xml:space="preserve">
+    <value>Репозиторій</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.ScopeOrganization" xml:space="preserve">
+    <value>Організація</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.Organization" xml:space="preserve">
+    <value>Організація</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.OrganizationDescription" xml:space="preserve">
+    <value>Назва організації або ім'я користувача, наприклад octo-org.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.State" xml:space="preserve">
+    <value>Стан</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.StateOpen" xml:space="preserve">
+    <value>Відкриті</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.StateClosed" xml:space="preserve">
+    <value>Закриті</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.StateAll" xml:space="preserve">
+    <value>Усі</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.Assignee" xml:space="preserve">
+    <value>Виконавець</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.LoginDescription" xml:space="preserve">
+    <value>Логін GitHub або @me для цього облікового запису.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.Author" xml:space="preserve">
+    <value>Автор</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.Labels" xml:space="preserve">
+    <value>Мітки</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.LabelsDescription" xml:space="preserve">
+    <value>Розділяйте кілька міток комами.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.Milestone" xml:space="preserve">
+    <value>Віха</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.Reviewer" xml:space="preserve">
+    <value>Рецензент</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.ReviewerDescription" xml:space="preserve">
+    <value>Pull request, де запитано перевірку цього логіна, або @me для цього облікового запису.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.Draft" xml:space="preserve">
+    <value>Чернетки</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.DraftAny" xml:space="preserve">
+    <value>Чернетки й готові</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.DraftOnly" xml:space="preserve">
+    <value>Лише чернетки</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.DraftExclude" xml:space="preserve">
+    <value>Лише готові до перевірки</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.IssueTitle" xml:space="preserve">
+    <value>Заголовок</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.IssueBody" xml:space="preserve">
+    <value>Опис</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.Assignees" xml:space="preserve">
+    <value>Виконавці</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.AssigneesDescription" xml:space="preserve">
+    <value>Логіни GitHub через кому.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.ResultVariable" xml:space="preserve">
+    <value>Зберегти результат у змінну</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.ResultVariableDescription" xml:space="preserve">
+    <value>Необов'язково. Змінна, у яку записується нова задача.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.ResultValue" xml:space="preserve">
+    <value>Значення для збереження</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.ResultUrl" xml:space="preserve">
+    <value>Посилання на задачу</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.ResultNumber" xml:space="preserve">
+    <value>Номер задачі</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.Ref" xml:space="preserve">
+    <value>Гілка або тег</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.RefDescription" xml:space="preserve">
+    <value>Залиште порожнім для типової гілки репозиторію.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.Inputs" xml:space="preserve">
+    <value>Вхідні дані робочого процесу</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.InputsDescription" xml:space="preserve">
+    <value>Необов'язково. Об'єкт JSON, що зіставляє назву кожного входу з його значенням.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.Run" xml:space="preserve">
+    <value>Запуск робочого процесу</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.RunLatest" xml:space="preserve">
+    <value>Останній запуск</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.RunById" xml:space="preserve">
+    <value>Запуск за ID</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.RunId" xml:space="preserve">
+    <value>ID запуску</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.RunIdDescription" xml:space="preserve">
+    <value>Число в кінці адреси запуску на GitHub.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.MarkScope" xml:space="preserve">
+    <value>Сповіщення</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.MarkAll" xml:space="preserve">
+    <value>Усі сповіщення</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.MarkRepository" xml:space="preserve">
+    <value>Один репозиторій</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.MarkThread" xml:space="preserve">
+    <value>Одна гілка обговорення</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.ThreadId" xml:space="preserve">
+    <value>ID гілки обговорення</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.ThreadIdDescription" xml:space="preserve">
+    <value>ID гілки сповіщень, яку повідомляє тригер або змінна GitHub.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.DataKind" xml:space="preserve">
+    <value>Дані</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.DataAll" xml:space="preserve">
+    <value>Усе</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.DataNotifications" xml:space="preserve">
+    <value>Сповіщення</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.DataIssues" xml:space="preserve">
+    <value>Задачі</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.DataPullRequests" xml:space="preserve">
+    <value>Pull request</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.DataWorkflowRuns" xml:space="preserve">
+    <value>Запуски робочих процесів</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.DataReleases" xml:space="preserve">
+    <value>Релізи</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.DataRepositories" xml:space="preserve">
+    <value>Репозиторії</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Errors.NoAccount" xml:space="preserve">
+    <value>Спочатку підключіть обліковий запис GitHub у розділі «Інтеграції».</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Errors.AccountNotFound" xml:space="preserve">
+    <value>Вибраний обліковий запис GitHub більше не існує. Виберіть інший.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Errors.EnterRepository" xml:space="preserve">
+    <value>Введіть репозиторій у форматі owner/name.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Errors.EnterOrganization" xml:space="preserve">
+    <value>Введіть коректну назву організації або ім'я користувача.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Errors.EnterProject" xml:space="preserve">
+    <value>Введіть власника та номер проєкту.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Errors.EnterTitle" xml:space="preserve">
+    <value>Введіть заголовок задачі.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Errors.EnterWorkflow" xml:space="preserve">
+    <value>Виберіть робочий процес.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Errors.InvalidInputs" xml:space="preserve">
+    <value>Вхідні дані робочого процесу мають бути об'єктом JSON зі значеннями-текстом, числами або true і false.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Errors.EnterRef" xml:space="preserve">
+    <value>Введіть гілку або тег для запуску робочого процесу.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Errors.EnterRunId" xml:space="preserve">
+    <value>Введіть коректний ID запуску робочого процесу.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Errors.NoRun" xml:space="preserve">
+    <value>Запуск робочого процесу не знайдено.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Errors.NoActiveRun" xml:space="preserve">
+    <value>Запуск робочого процесу, що очікує або виконується, не знайдено.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Errors.EnterThreadId" xml:space="preserve">
+    <value>Введіть коректний ID гілки сповіщень.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Errors.WriteMissingPermission" xml:space="preserve">
+    <value>Обліковий запис не має на це прав. Підключіть його знову з увімкненими діями, що змінюють GitHub: це надає область repo.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Errors.WriteNotFound" xml:space="preserve">
+    <value>GitHub не знайшов це, або обліковий запис не може це змінити. Перевірте назву та що обліковий запис підключено з областю repo.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Errors.RateLimited" xml:space="preserve">
+    <value>Досягнуто ліміт запитів GitHub. Спробуйте пізніше.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Errors.Rejected" xml:space="preserve">
+    <value>GitHub відхилив запит. Перевірте значення цієї дії.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Errors.RunNotFinished" xml:space="preserve">
+    <value>Запуск робочого процесу ще в черзі або виконується. Повторіть спробу після його завершення.</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Errors.RunNotFailed" xml:space="preserve">
+    <value>У цьому запуску робочого процесу немає невдалих завдань для перезапуску.</value>
+  </data>
 </root>

@@ -270,6 +270,16 @@ assets:
     paths:
       - ui/runtime/styles/icons/discord.svg
 
+  - name: Simple Icons (GitHub logo)
+    url: https://github.com/simple-icons/simple-icons
+    license: CC0-1.0
+    licenseFile: third-party/licenses/CC0-1.0.txt
+    note: >-
+      GitHub mark of the built-in GitHub integration and its widgets. The logo is a trademark of GitHub, Inc. and is
+      used to identify the integrated service only.
+    paths:
+      - host/src/MacroDeckHost.Integrations/GitHub/Icons/widget/logo.svg
+
   - name: Simple Icons (operating system logos)
     url: https://github.com/simple-icons/simple-icons
     license: CC0-1.0
