@@ -1006,7 +1006,7 @@ the index variable gets `-1`, so an earlier answer is never used by mistake.
 ## Integrations and the Store
 
 Integrations connect Macro Deck to other apps: OBS, Home Assistant, Voicemeeter, Spotify,
-[SoundPad](/guide/soundpad/), [AutoHotkey](/guide/autohotkey/), Twitch, [YouTube](/guide/youtube/), [Jellyfin](/guide/jellyfin/), Discord,
+[SoundPad](/guide/soundpad/), [Voicemod](/guide/voicemod/), [AutoHotkey](/guide/autohotkey/), Twitch, [YouTube](/guide/youtube/), [Jellyfin](/guide/jellyfin/), Discord,
 [Discord Webhooks](/guide/discord-webhooks/), Google Calendar,
 Outlook Calendar, [email over IMAP](#connect-an-imap-account), [AdGuard Home](/guide/adguard-home/), [Jira Cloud](/guide/jira/), [Steam](/guide/steam/),
 [Ping](/guide/ping/), [Wake on LAN](/guide/wake-on-lan/), [Clipboard](/guide/clipboard/) and more. Turn on the ones you use under **Integrations**.
