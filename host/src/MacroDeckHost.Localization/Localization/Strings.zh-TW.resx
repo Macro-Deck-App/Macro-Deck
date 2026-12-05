@@ -18222,7 +18222,7 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
     <value>背景</value>
   </data>
   <data name="Settings.Startup.Description" xml:space="preserve">
-    <value>控制登入電腦時是否自動啟動 Macro Deck。</value>
+    <value>控制登入電腦時是否啟動 Macro Deck，以及啟動時是否開啟視窗。</value>
   </data>
   <data name="Settings.Startup.HideDockIconDescription" xml:space="preserve">
     <value>關閉視窗時，從 Dock 移除 Macro Deck，並保留在選單列中。最小化時會保留 Dock 圖示，而在登入時隱藏啟動的程式則不會顯示圖示。</value>
@@ -18231,7 +18231,7 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
     <value>在背景執行時隱藏 Dock 圖示</value>
   </data>
   <data name="Settings.Startup.StartMinimizedDescription" xml:space="preserve">
-    <value>登入時啟動的情況下，改為隱藏在系統匣中，而非開啟視窗。</value>
+    <value>無論是登入時啟動或手動開啟 Macro Deck，都會隱藏在系統匣中，而非開啟視窗。再次開啟 Macro Deck 即可顯示視窗。</value>
   </data>
   <data name="Settings.Startup.StartMinimizedLabel" xml:space="preserve">
     <value>啟動時最小化到系統匣</value>

@@ -46,6 +46,8 @@ fn main() {
             "save_backup",
             "get_hide_dock_icon",
             "set_hide_dock_icon",
+            "get_start_minimized",
+            "set_start_minimized",
             "set_appearance",
             "take_opened_files",
             "take_deep_links",

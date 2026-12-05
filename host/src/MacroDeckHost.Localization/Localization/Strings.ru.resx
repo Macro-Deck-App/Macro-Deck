@@ -18222,7 +18222,7 @@ Macro Deck установлен из репозитория APT, поэтому 
     <value>Фоновый режим</value>
   </data>
   <data name="Settings.Startup.Description" xml:space="preserve">
-    <value>Настройте, запускается ли Macro Deck автоматически при входе в компьютер.</value>
+    <value>Настройте, запускается ли Macro Deck при входе в компьютер и открывает ли он окно при запуске.</value>
   </data>
   <data name="Settings.Startup.HideDockIconDescription" xml:space="preserve">
     <value>Когда вы закрываете окно, Macro Deck убирается из Dock и остаётся в строке меню. При сворачивании значок в Dock остаётся, а запуск, скрытый при входе в систему, значка не показывает.</value>
@@ -18231,7 +18231,7 @@ Macro Deck установлен из репозитория APT, поэтому 
     <value>Скрывать значок в Dock при работе в фоне</value>
   </data>
   <data name="Settings.Startup.StartMinimizedDescription" xml:space="preserve">
-    <value>При запуске при входе в систему сразу прятаться в системном трее, не открывая окно.</value>
+    <value>Запускаться скрыто в системном трее вместо открытия окна, как при входе в систему, так и при ручном открытии Macro Deck. Повторное открытие Macro Deck показывает окно.</value>
   </data>
   <data name="Settings.Startup.StartMinimizedLabel" xml:space="preserve">
     <value>Запускать свёрнутым в трей</value>

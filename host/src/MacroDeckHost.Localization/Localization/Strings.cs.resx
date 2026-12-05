@@ -18221,7 +18221,7 @@ Tato přenosná kopie se neaktualizuje sama. Stáhněte přenosný ZIP z webu Ma
     <value>Pozadí</value>
   </data>
   <data name="Settings.Startup.Description" xml:space="preserve">
-    <value>Nastavte, zda se Macro Deck spouští automaticky po přihlášení do počítače.</value>
+    <value>Nastavte, zda se Macro Deck spouští po přihlášení do počítače a zda při spuštění otevírá své okno.</value>
   </data>
   <data name="Settings.Startup.HideDockIconDescription" xml:space="preserve">
     <value>Při zavření okna odebrat Macro Deck z Docku a ponechat ho v liště nabídek. Minimalizace ikonu v Docku zachovává a spuštění skryté při přihlášení ji nikdy nezobrazí.</value>
@@ -18230,7 +18230,7 @@ Tato přenosná kopie se neaktualizuje sama. Stáhněte přenosný ZIP z webu Ma
     <value>Skrýt ikonu v Docku při běhu na pozadí</value>
   </data>
   <data name="Settings.Startup.StartMinimizedDescription" xml:space="preserve">
-    <value>Při spuštění po přihlášení začít skrytě v systémové liště místo otevření okna.</value>
+    <value>Spouštět skrytě v systémové liště místo otevření okna, po přihlášení i při ručním otevření Macro Deck. Opětovné otevření Macro Deck zobrazí okno.</value>
   </data>
   <data name="Settings.Startup.StartMinimizedLabel" xml:space="preserve">
     <value>Spustit minimalizovaně do systémové lišty</value>

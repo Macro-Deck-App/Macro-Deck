@@ -18219,7 +18219,7 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
     <value>Hintergrund</value>
   </data>
   <data name="Settings.Startup.Description" xml:space="preserve">
-    <value>Lege fest, ob Macro Deck automatisch startet, wenn du dich an deinem Computer anmeldest.</value>
+    <value>Lege fest, ob Macro Deck bei der Anmeldung an deinem Computer startet und ob es beim Start sein Fenster öffnet.</value>
   </data>
   <data name="Settings.Startup.HideDockIconDescription" xml:space="preserve">
     <value>Beim Schließen des Fensters wird Macro Deck aus dem Dock entfernt und bleibt in der Menüleiste. Beim Minimieren bleibt das Dock-Symbol erhalten, und ein bei der Anmeldung verborgen gestarteter Vorgang zeigt von vornherein keins.</value>
@@ -18228,7 +18228,7 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
     <value>Dock-Symbol im Hintergrundbetrieb ausblenden</value>
   </data>
   <data name="Settings.Startup.StartMinimizedDescription" xml:space="preserve">
-    <value>Beim automatischen Start bei der Anmeldung im Infobereich verborgen starten, statt das Fenster zu öffnen.</value>
+    <value>Verborgen im Infobereich starten, statt das Fenster zu öffnen, sowohl bei der Anmeldung als auch wenn du Macro Deck selbst öffnest. Öffne Macro Deck erneut, um das Fenster anzuzeigen.</value>
   </data>
   <data name="Settings.Startup.StartMinimizedLabel" xml:space="preserve">
     <value>Minimiert im Infobereich starten</value>

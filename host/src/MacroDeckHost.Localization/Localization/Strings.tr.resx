@@ -18222,7 +18222,7 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
     <value>Arka plan</value>
   </data>
   <data name="Settings.Startup.Description" xml:space="preserve">
-    <value>Bilgisayarınıza oturum açtığınızda Macro Deck'in otomatik olarak başlatılıp başlatılmayacağını denetleyin.</value>
+    <value>Bilgisayarınıza oturum açtığınızda Macro Deck'in başlatılıp başlatılmayacağını ve başlarken penceresini açıp açmayacağını denetleyin.</value>
   </data>
   <data name="Settings.Startup.HideDockIconDescription" xml:space="preserve">
     <value>Pencereyi kapattığınızda Macro Deck'i Dock'tan kaldırıp menü çubuğunda bırakır. Küçültme Dock simgesini tutar; oturum açılırken gizli başlatılan bir çalıştırma ise hiç göstermez.</value>
@@ -18231,7 +18231,7 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
     <value>Arka planda çalışırken Dock simgesini gizle</value>
   </data>
   <data name="Settings.Startup.StartMinimizedDescription" xml:space="preserve">
-    <value>Oturum açıldığında başlatılırsa pencereyi açmak yerine sistem tepsisinde gizli başlar.</value>
+    <value>Hem oturum açıldığında hem de Macro Deck'i kendiniz açtığınızda, pencereyi açmak yerine sistem tepsisinde gizli başlar. Pencereyi göstermek için Macro Deck'i yeniden açın.</value>
   </data>
   <data name="Settings.Startup.StartMinimizedLabel" xml:space="preserve">
     <value>Tepsiye küçültülmüş başlat</value>

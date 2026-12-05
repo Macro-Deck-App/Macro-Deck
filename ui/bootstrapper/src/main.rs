@@ -40,6 +40,7 @@ mod quit_after_update;
 mod quit_request;
 mod redact;
 mod release_notes;
+mod start_minimized;
 mod tray_badge;
 mod ui_connection_log;
 mod update_channel;
@@ -317,6 +318,8 @@ fn main() {
             bridge::save_backup,
             dock_icon::get_hide_dock_icon,
             dock_icon::set_hide_dock_icon,
+            start_minimized::get_start_minimized,
+            start_minimized::set_start_minimized,
             appearance::set_appearance,
             menu::set_hotkey_capture,
             menu::take_menu_action,

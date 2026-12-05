@@ -243,6 +243,15 @@ is waiting, **Approvals** leaves the sidebar again.
 
 **Developer Tools > Trigger event** fires an event for real. Every automation listening to it runs.
 
+## Start in the tray
+
+**Settings > Startup > Start minimized to tray** keeps the window closed whenever Macro Deck starts, at
+sign-in and when you open it yourself. It does not need **Start with system**. Macro Deck then runs from
+the system tray, or the menu bar on macOS. Open Macro Deck again, or use its tray icon, to show the
+window. Opening a profile file or a Macro Deck link still opens the window, and so does a restart after
+an update. On a Linux desktop without a system tray, opening Macro Deck again is the way back to the
+window.
+
 ## Language
 
 **Settings > Language** switches every connected client at once, without a restart. Macro Deck is

@@ -18221,7 +18221,7 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
     <value>Działanie w tle</value>
   </data>
   <data name="Settings.Startup.Description" xml:space="preserve">
-    <value>Kontroluj, czy Macro Deck uruchamia się automatycznie po zalogowaniu do komputera.</value>
+    <value>Określ, czy Macro Deck uruchamia się po zalogowaniu do komputera i czy przy starcie otwiera swoje okno.</value>
   </data>
   <data name="Settings.Startup.HideDockIconDescription" xml:space="preserve">
     <value>Po zamknięciu okna usuwa Macro Deck z Docka, pozostawiając go na pasku menu. Zminimalizowanie zachowuje ikonę w Docku, a uruchomienie ukryte przy logowaniu nigdy jej nie pokazuje.</value>
@@ -18230,7 +18230,7 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
     <value>Ukryj ikonę w Docku podczas działania w tle</value>
   </data>
   <data name="Settings.Startup.StartMinimizedDescription" xml:space="preserve">
-    <value>Przy uruchomieniu podczas logowania startuj ukryty w zasobniku systemowym zamiast otwierać okno.</value>
+    <value>Uruchamianie w ukryciu w zasobniku systemowym zamiast otwierania okna, zarówno przy logowaniu, jak i przy ręcznym otwarciu Macro Deck. Ponowne otwarcie Macro Deck wyświetla okno.</value>
   </data>
   <data name="Settings.Startup.StartMinimizedLabel" xml:space="preserve">
     <value>Uruchamiaj zminimalizowane do zasobnika</value>

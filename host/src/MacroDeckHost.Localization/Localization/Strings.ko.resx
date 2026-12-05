@@ -18222,7 +18222,7 @@ Macro Deck 웹사이트에서 다운로드한 후 설치한 AppImage, DEB 또는
     <value>백그라운드</value>
   </data>
   <data name="Settings.Startup.Description" xml:space="preserve">
-    <value>컴퓨터에 로그인할 때 Macro Deck을 자동으로 실행할지 설정하세요.</value>
+    <value>컴퓨터에 로그인할 때 Macro Deck을 실행할지와 시작할 때 창을 열지 설정하세요.</value>
   </data>
   <data name="Settings.Startup.HideDockIconDescription" xml:space="preserve">
     <value>창을 닫으면 Dock에서 Macro Deck을 제거하고 메뉴 막대에 남깁니다. 최소화하면 Dock 아이콘이 유지되며, 로그인 시 숨김 상태로 시작하면 Dock 아이콘이 표시되지 않습니다.</value>
@@ -18231,7 +18231,7 @@ Macro Deck 웹사이트에서 다운로드한 후 설치한 AppImage, DEB 또는
     <value>백그라운드 실행 중 Dock 아이콘 숨기기</value>
   </data>
   <data name="Settings.Startup.StartMinimizedDescription" xml:space="preserve">
-    <value>로그인할 때 자동으로 실행되면 창을 열지 않고 시스템 트레이에 숨긴 상태로 시작합니다.</value>
+    <value>로그인할 때 실행되거나 직접 Macro Deck을 열 때 창을 열지 않고 시스템 트레이에 숨긴 상태로 시작합니다. Macro Deck을 다시 열면 창이 표시됩니다.</value>
   </data>
   <data name="Settings.Startup.StartMinimizedLabel" xml:space="preserve">
     <value>트레이로 최소화하여 시작</value>

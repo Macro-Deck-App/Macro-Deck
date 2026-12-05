@@ -18226,7 +18226,7 @@ This portable copy does not update itself. Download the portable ZIP from the Ma
     <value>Background</value>
   </data>
   <data name="Settings.Startup.Description" xml:space="preserve">
-    <value>Control whether Macro Deck launches automatically when you sign in to your computer.</value>
+    <value>Control whether Macro Deck launches when you sign in to your computer and whether it opens its window when it starts.</value>
   </data>
   <data name="Settings.Startup.HideDockIconDescription" xml:space="preserve">
     <value>When you close the window, remove Macro Deck from the Dock and leave it in the menu bar. Minimizing keeps the Dock icon, and a start that is hidden at sign-in never shows one.</value>
@@ -18235,7 +18235,7 @@ This portable copy does not update itself. Download the portable ZIP from the Ma
     <value>Hide Dock icon while running in background</value>
   </data>
   <data name="Settings.Startup.StartMinimizedDescription" xml:space="preserve">
-    <value>When launched at sign-in, start hidden in the system tray instead of opening the window.</value>
+    <value>Start hidden in the system tray instead of opening the window, both at sign-in and when you open Macro Deck yourself. Opening Macro Deck again shows the window.</value>
   </data>
   <data name="Settings.Startup.StartMinimizedLabel" xml:space="preserve">
     <value>Start minimized to tray</value>

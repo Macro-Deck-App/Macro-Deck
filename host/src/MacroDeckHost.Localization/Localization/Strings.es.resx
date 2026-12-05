@@ -18221,7 +18221,7 @@ Esta copia portátil no se actualiza sola. Descarga el ZIP portátil desde el si
     <value>Segundo plano</value>
   </data>
   <data name="Settings.Startup.Description" xml:space="preserve">
-    <value>Controla si Macro Deck se inicia automáticamente al iniciar sesión en tu equipo.</value>
+    <value>Controla si Macro Deck se inicia al iniciar sesión en tu equipo y si abre su ventana al iniciarse.</value>
   </data>
   <data name="Settings.Startup.HideDockIconDescription" xml:space="preserve">
     <value>Al cerrar la ventana, quita Macro Deck del Dock y déjalo en la barra de menús. Minimizar conserva el icono del Dock, y un inicio oculto al iniciar sesión nunca lo muestra.</value>
@@ -18230,7 +18230,7 @@ Esta copia portátil no se actualiza sola. Descarga el ZIP portátil desde el si
     <value>Ocultar el icono del Dock mientras se ejecuta en segundo plano</value>
   </data>
   <data name="Settings.Startup.StartMinimizedDescription" xml:space="preserve">
-    <value>Al iniciarse con el inicio de sesión, empieza oculto en la bandeja del sistema en lugar de abrir la ventana.</value>
+    <value>Empieza oculto en la bandeja del sistema en lugar de abrir la ventana, tanto al iniciar sesión como cuando abres Macro Deck tú mismo. Abre Macro Deck de nuevo para mostrar la ventana.</value>
   </data>
   <data name="Settings.Startup.StartMinimizedLabel" xml:space="preserve">
     <value>Iniciar minimizado en la bandeja</value>

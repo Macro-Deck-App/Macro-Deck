@@ -262,6 +262,11 @@ impl PendingDeepLinks {
     }
 }
 
+pub fn has_pending(app: &AppHandle) -> bool {
+    app.try_state::<PendingDeepLinks>()
+        .is_some_and(|pending| pending.is_waiting())
+}
+
 pub fn queue(app: &AppHandle, links: Vec<DeepLink>) {
     if links.is_empty() {
         return;

@@ -14,6 +14,25 @@ describe('StartupSettingsComponent', () => {
       Promise.resolve({ ...state, ...request, success: true, error: null }));
   }
 
+  let stored: boolean | null;
+  let setStartMinimized: jasmine.Spy<(enabled: boolean) => Promise<ShellStartMinimizedStatus>>;
+
+  function installShell(initial: boolean | null): void {
+    stored = initial;
+    setStartMinimized = jasmine.createSpy('setStartMinimized').and.callFake((enabled: boolean) => {
+      stored = enabled;
+      return Promise.resolve({ enabled, stored: true });
+    });
+    (window as { macroDeckShell?: unknown }).macroDeckShell = {
+      getStartMinimized: () => Promise.resolve({ enabled: stored === true, stored: stored !== null }),
+      setStartMinimized,
+    };
+  }
+
+  afterEach(() => {
+    delete (window as { macroDeckShell?: unknown }).macroDeckShell;
+  });
+
   beforeEach(async () => {
     api = jasmine.createSpyObj<ApiService>('ApiService', [
       'getAutostartSettings',
@@ -32,6 +51,7 @@ describe('StartupSettingsComponent', () => {
   async function create(): Promise<ComponentFixture<StartupSettingsComponent>> {
     const fixture = TestBed.createComponent(StartupSettingsComponent);
     fixture.detectChanges();
+    await new Promise(resolve => setTimeout(resolve));
     await fixture.whenStable();
     fixture.detectChanges();
     return fixture;
@@ -42,6 +62,7 @@ describe('StartupSettingsComponent', () => {
   }
 
   it('reflects the enabled autostart state from the host', async () => {
+    installShell(false);
     installApi({ supported: true, enabled: true, openMinimized: false });
     const fixture = await create();
 
@@ -53,16 +74,40 @@ describe('StartupSettingsComponent', () => {
     expect(fixture.nativeElement.querySelector('.startup__note')).toBeNull();
   });
 
-  it('disables the "start minimized" toggle while autostart is off', async () => {
+  it('offers "start minimized" while autostart is off', async () => {
+    installShell(false);
     installApi({ supported: true, enabled: false, openMinimized: false });
     const fixture = await create();
 
-    const inputs = toggles(fixture);
-    expect(inputs[0].disabled).toBeFalse();
-    expect(inputs[1].disabled).toBeTrue();
+    toggles(fixture)[1].click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(setStartMinimized).toHaveBeenCalledWith(true);
+    expect(api.updateAutostartSettings).not.toHaveBeenCalled();
+    expect(toggles(fixture)[1].checked).toBeTrue();
+  });
+
+  it('offers "start minimized" where the host cannot register autostart', async () => {
+    installShell(false);
+    const fixture = await create();
+
+    expect(toggles(fixture)[1].disabled).toBeFalse();
+    await fixture.componentInstance.setOpenMinimized(true);
+
+    expect(setStartMinimized).toHaveBeenCalledWith(true);
+    expect(api.updateAutostartSettings).not.toHaveBeenCalled();
+  });
+
+  it('hides "start minimized" outside the desktop app', async () => {
+    installApi({ supported: true, enabled: true, openMinimized: true });
+    const fixture = await create();
+
+    expect(toggles(fixture).length).toBe(1);
   });
 
   it('enables autostart through the host API and reflects the applied state', async () => {
+    installShell(true);
     installApi({ supported: true, enabled: false, openMinimized: false });
     const fixture = await create();
 
@@ -70,22 +115,26 @@ describe('StartupSettingsComponent', () => {
     await fixture.whenStable();
     fixture.detectChanges();
 
-    expect(api.updateAutostartSettings).toHaveBeenCalledWith({ enabled: true, openMinimized: false });
+    expect(api.updateAutostartSettings).toHaveBeenCalledWith({ enabled: true, openMinimized: true });
     expect(fixture.componentInstance.enabled()).toBeTrue();
   });
 
-  it('does not toggle "start minimized" while autostart is off', async () => {
-    installApi({ supported: true, enabled: false, openMinimized: false });
+  it('keeps "start minimized" when autostart is turned off', async () => {
+    installShell(true);
+    installApi({ supported: true, enabled: true, openMinimized: true });
     const fixture = await create();
 
-    await fixture.componentInstance.setOpenMinimized(true);
+    toggles(fixture)[0].click();
     await fixture.whenStable();
+    fixture.detectChanges();
 
-    expect(api.updateAutostartSettings).not.toHaveBeenCalled();
-    expect(fixture.componentInstance.openMinimized()).toBeFalse();
+    expect(api.updateAutostartSettings).toHaveBeenCalledWith({ enabled: false, openMinimized: true });
+    expect(toggles(fixture)[1].checked).toBeTrue();
+    expect(setStartMinimized).not.toHaveBeenCalled();
   });
 
-  it('persists "start minimized" through the host API when autostart is on', async () => {
+  it('keeps the autostart entry in step with "start minimized" when autostart is on', async () => {
+    installShell(false);
     installApi({ supported: true, enabled: true, openMinimized: false });
     const fixture = await create();
 
@@ -93,8 +142,40 @@ describe('StartupSettingsComponent', () => {
     await fixture.whenStable();
     fixture.detectChanges();
 
+    expect(setStartMinimized).toHaveBeenCalledWith(true);
     expect(api.updateAutostartSettings).toHaveBeenCalledWith({ enabled: true, openMinimized: true });
     expect(fixture.componentInstance.openMinimized()).toBeTrue();
+  });
+
+  it('adopts "start minimized" from an autostart entry an earlier version wrote', async () => {
+    installShell(null);
+    installApi({ supported: true, enabled: true, openMinimized: true });
+    const fixture = await create();
+
+    expect(setStartMinimized).toHaveBeenCalledWith(true);
+    expect(toggles(fixture)[1].checked).toBeTrue();
+  });
+
+  it('stores nothing for an unset preference when the host cannot be read', async () => {
+    installShell(null);
+    api.getAutostartSettings.and.rejectWith(new Error('offline'));
+    const fixture = await create();
+
+    expect(setStartMinimized).not.toHaveBeenCalled();
+    expect(toggles(fixture)[1].checked).toBeFalse();
+  });
+
+  it('restores "start minimized" when the shell cannot store it', async () => {
+    installShell(false);
+    installApi({ supported: true, enabled: true, openMinimized: false });
+    const fixture = await create();
+    setStartMinimized.and.rejectWith(new Error('write failed'));
+
+    await fixture.componentInstance.setOpenMinimized(true);
+
+    expect(fixture.componentInstance.openMinimized()).toBeFalse();
+    expect(fixture.componentInstance.openMinimizedBusy()).toBeFalse();
+    expect(api.updateAutostartSettings).not.toHaveBeenCalled();
   });
 
   it('shows a busy spinner and ignores further clicks while a change is in flight', async () => {
@@ -139,12 +220,12 @@ describe('StartupSettingsComponent', () => {
     expect(fixture.componentInstance.enabledBusy()).toBeFalse();
   });
 
-  it('shows the unsupported note and disables both toggles when the host is unreachable', async () => {
+  it('shows the unsupported note and disables autostart when the host is unreachable', async () => {
     api.getAutostartSettings.and.rejectWith(new Error('offline'));
     const fixture = await create();
 
     const inputs = toggles(fixture);
-    expect(inputs.every(input => input.disabled)).toBeTrue();
+    expect(inputs[0].disabled).toBeTrue();
     expect(fixture.nativeElement.querySelector('.startup__note')).toBeTruthy();
     expect(fixture.componentInstance.supported()).toBeFalse();
   });
@@ -152,8 +233,7 @@ describe('StartupSettingsComponent', () => {
   it('shows the unsupported note when the host reports autostart is not supported', async () => {
     const fixture = await create();
 
-    const inputs = toggles(fixture);
-    expect(inputs.every(input => input.disabled)).toBeTrue();
+    expect(toggles(fixture)[0].disabled).toBeTrue();
     expect(fixture.nativeElement.querySelector('.startup__note')).toBeTruthy();
   });
 });

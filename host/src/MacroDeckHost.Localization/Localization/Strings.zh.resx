@@ -18222,7 +18222,7 @@ Macro Deck 是通过 APT 软件源安装的，因此新版本在那里发布后�
     <value>后台</value>
   </data>
   <data name="Settings.Startup.Description" xml:space="preserve">
-    <value>控制 Macro Deck 是否在你登录电脑时自动启动。</value>
+    <value>控制登录电脑时是否启动 Macro Deck，以及启动时是否打开窗口。</value>
   </data>
   <data name="Settings.Startup.HideDockIconDescription" xml:space="preserve">
     <value>关闭窗口后，将 Macro Deck 从程序坞中移除，仅保留在菜单栏中。最小化会保留程序坞图标，而登录时隐藏启动则始终不会显示图标。</value>
@@ -18231,7 +18231,7 @@ Macro Deck 是通过 APT 软件源安装的，因此新版本在那里发布后�
     <value>在后台运行时隐藏程序坞图标</value>
   </data>
   <data name="Settings.Startup.StartMinimizedDescription" xml:space="preserve">
-    <value>在登录时启动的情况下，隐藏到系统托盘，而不是打开窗口。</value>
+    <value>在登录时启动或手动打开 Macro Deck 时，都隐藏到系统托盘，而不是打开窗口。再次打开 Macro Deck 即可显示窗口。</value>
   </data>
   <data name="Settings.Startup.StartMinimizedLabel" xml:space="preserve">
     <value>启动时最小化到托盘</value>
