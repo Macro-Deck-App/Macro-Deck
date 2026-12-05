@@ -250,6 +250,7 @@ internal sealed class VoicemodClient : IVoicemodClient
 		var buffer = new byte[16384];
 		using var message = new MemoryStream();
 		string? reason = null;
+		var skipping = false;
 
 		try
 		{
@@ -262,15 +263,26 @@ internal sealed class VoicemodClient : IVoicemodClient
 					break;
 				}
 
-				message.Write(buffer, 0, result.Count);
-				if (message.Length > MaxMessageBytes)
+				// One oversized reply (getMemes inlines every picture) must not take voices and switches offline.
+				if (!skipping)
 				{
-					reason = "message exceeded the size limit";
-					break;
+					message.Write(buffer, 0, result.Count);
+					if (message.Length > MaxMessageBytes)
+					{
+						skipping = true;
+						message.SetLength(0);
+						_logger.Warning("Skipped a Voicemod message larger than {Limit} bytes", MaxMessageBytes);
+					}
 				}
 
 				if (!result.EndOfMessage)
 				{
+					continue;
+				}
+
+				if (skipping)
+				{
+					skipping = false;
 					continue;
 				}
 

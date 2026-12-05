@@ -10,15 +10,14 @@ internal sealed class VoicemodConnectionTests
 		= "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5"
 		+ "ErkJggg==";
 
-	internal const string Soundboards =
-		"""
-		{"actionType":"getAllSoundboard","actionObject":{"soundboards":[
-		  {"id":"b1","name":"Memes","enabled":true,"sounds":[
-		    {"id":"s1","name":"Airhorn","enabled":true,"bitmapChecksum":"AA-BB"},
-		    {"id":"s2","name":"No picture","enabled":true,"bitmapChecksum":""},
-		    {"id":"s3","name":"Locked","enabled":false,"bitmapChecksum":"CC"}]},
-		  {"id":"b2","name":"Disabled board","enabled":false,"sounds":[{"id":"s4","name":"Hidden","enabled":true}]}]}}
-		""";
+	// Shaped like Voicemod's getMemes reference example; its table spells the field Filename.
+	internal const string Memes =
+		$$$"""
+		   {"actionType":"getMemes","actionObject":{"listOfMemes":[
+		     {"Name":"Airhorn","FileName":"78","Type":"PlayRestart","Image":"{{{Png}}}"},
+		     {"Name":"No picture","Filename":"79","Type":"PlayRestart","Image":""},
+		     {"Name":"No file name","Type":"PlayRestart","Image":""}]}}
+		   """;
 
 	internal const string Voices =
 		"""
@@ -29,7 +28,7 @@ internal sealed class VoicemodConnectionTests
 		""";
 
 	private readonly List<FakeVoicemodClient> _clients = [];
-	private int _iconReady;
+	private int _soundsChanged;
 
 	private FakeVoicemodClient Client => _clients[^1];
 
@@ -37,13 +36,7 @@ internal sealed class VoicemodConnectionTests
 	public void SetUp()
 	{
 		_clients.Clear();
-		_iconReady = 0;
-	}
-
-	internal static string Bitmap(string memeId, string base64)
-	{
-		var result = $$"""{"default":"{{base64}}"}""";
-		return $$"""{"actionType":"getBitmap","actionObject":{"memeId":"{{memeId}}","result":""" + result + "}}";
+		_soundsChanged = 0;
 	}
 
 	[Test]
@@ -55,27 +48,27 @@ internal sealed class VoicemodConnectionTests
 		Assert.That(Client.SentActions,
 			Is.SupersetOf(new[]
 			{
-				"getVoices", "getCurrentVoice", "getAllSoundboard", "getVoiceChangerStatus", "getHearMyselfStatus",
+				"getVoices", "getCurrentVoice", "getMemes", "getVoiceChangerStatus", "getHearMyselfStatus",
 				"getBackgroundEffectStatus", "getMuteMicStatus"
 			}));
 		Assert.That(Client.ClientKey, Is.EqualTo("key"));
 	}
 
 	[Test]
-	public async Task Voices_and_sounds_skip_disabled_entries()
+	public async Task Disabled_voices_are_skipped_and_sounds_are_known_by_their_file_name()
 	{
 		using var connection = await StartAsync();
 
 		Client.Push(Voices);
-		Client.Push(Soundboards);
+		Client.Push(Memes);
 
 		var state = connection.State;
 		Assert.Multiple(() =>
 		{
 			Assert.That(state.Voices.Select(voice => voice.Id), Is.EqualTo(new[] { "nofx", "cave" }));
 			Assert.That(state.CurrentVoice?.Name, Is.EqualTo("Cave"));
-			Assert.That(state.Sounds.Select(sound => sound.Id), Is.EqualTo(new[] { "s1", "s2" }));
-			Assert.That(state.Sounds[0].Soundboard, Is.EqualTo("Memes"));
+			Assert.That(state.Sounds.Select(sound => sound.Id), Is.EqualTo(new[] { "78", "79" }));
+			Assert.That(state.Sounds.Select(sound => sound.Name), Is.EqualTo(new[] { "Airhorn", "No picture" }));
 		});
 	}
 
@@ -136,6 +129,25 @@ internal sealed class VoicemodConnectionTests
 	}
 
 	[Test]
+	public async Task Two_overlapping_turn_on_presses_switch_it_on_once()
+	{
+		using var connection = await StartAsync(TimeSpan.FromSeconds(5));
+		Client.Push("""{"actionType":"toggleVoiceChanger","actionObject":{"value":false}}""");
+
+		var first = connection.SetToggleAsync(VoicemodToggle.VoiceChanger, true, CancellationToken.None);
+		var second = connection.SetToggleAsync(VoicemodToggle.VoiceChanger, true, CancellationToken.None);
+		await FakeVoicemodClient.WaitForAsync(() => Client.SentActions.Contains("toggleVoiceChanger"), "the toggle");
+		Client.Push("""{"actionType":"voiceChangerEnabledEvent","actionObject":{}}""");
+		await Task.WhenAll(first, second);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(Client.SentActions.Count(action => action == "toggleVoiceChanger"), Is.EqualTo(1));
+			Assert.That(connection.State.VoiceChanger, Is.True);
+		});
+	}
+
+	[Test]
 	public async Task A_switch_with_an_unknown_state_asks_first_and_never_toggles_blind()
 	{
 		using var connection = await StartAsync();
@@ -167,74 +179,50 @@ internal sealed class VoicemodConnectionTests
 	}
 
 	[Test]
-	public async Task A_missing_sound_picture_is_requested_once_and_reported_when_it_arrives()
+	public async Task A_sounds_picture_comes_with_the_sound_list_without_another_request()
 	{
 		using var connection = await StartAsync();
-		Client.Push(Soundboards);
-		var sound = connection.State.FindSound("s1")!;
+		var sentBefore = Client.Sent.Count;
 
-		var first = connection.TryGetIcon(sound);
-		var second = connection.TryGetIcon(sound);
-		Client.Push(Bitmap("s1", Png));
-		var icon = connection.TryGetIcon(sound);
+		Client.Push(Memes);
 
+		var airhorn = connection.State.FindSound("78")!;
 		Assert.Multiple(() =>
 		{
-			Assert.That(first, Is.Null);
-			Assert.That(second, Is.Null);
-			Assert.That(Client.SentActions.Count(action => action == "getBitmap"), Is.EqualTo(1));
-			Assert.That(_iconReady, Is.EqualTo(1));
-			Assert.That(icon?.MediaType, Is.EqualTo("image/png"));
-			Assert.That(icon?.Version, Is.Not.Empty);
+			Assert.That(airhorn.Icon?.MediaType, Is.EqualTo("image/png"));
+			Assert.That(airhorn.Icon?.Data, Is.EqualTo(Convert.FromBase64String(Png)));
+			Assert.That(airhorn.Icon?.Version, Is.Not.Empty);
+			Assert.That(connection.State.FindSound("79")!.Icon, Is.Null);
+			Assert.That(_soundsChanged, Is.EqualTo(1));
+			Assert.That(Client.Sent.Count, Is.EqualTo(sentBefore));
 		});
 	}
 
 	[Test]
-	public async Task A_sound_picture_in_an_unknown_format_shows_no_icon_and_is_not_requested_again()
+	public async Task A_sound_picture_in_an_unknown_format_shows_no_icon()
 	{
 		using var connection = await StartAsync();
-		Client.Push(Soundboards);
-		var sound = connection.State.FindSound("s1")!;
 
-		connection.TryGetIcon(sound);
-		Client.Push(Bitmap("s1", "AAECAwQF"));
-		var icon = connection.TryGetIcon(sound);
+		Client.Push(Memes.Replace(Png, "AAECAwQF"));
 
-		Assert.Multiple(() =>
-		{
-			Assert.That(icon, Is.Null);
-			Assert.That(_iconReady, Is.Zero);
-			Assert.That(Client.SentActions.Count(action => action == "getBitmap"), Is.EqualTo(1));
-		});
-	}
-
-	[Test]
-	public async Task A_sound_without_a_picture_is_never_requested()
-	{
-		using var connection = await StartAsync();
-		Client.Push(Soundboards);
-
-		var icon = connection.TryGetIcon(connection.State.FindSound("s2")!);
-
-		Assert.That(icon, Is.Null);
-		Assert.That(Client.SentActions, Does.Not.Contain("getBitmap"));
+		Assert.That(connection.State.FindSound("78")!.Icon, Is.Null);
 	}
 
 	[Test]
 	public async Task Refreshing_the_catalog_picks_up_a_sound_added_in_voicemod()
 	{
 		using var connection = await StartAsync();
-		Client.Push(Soundboards);
+		Client.Push(Memes);
 
 		var refresh = connection.RefreshCatalogAsync(TimeSpan.FromSeconds(5), CancellationToken.None);
 		await FakeVoicemodClient.WaitForAsync(()
-				=> Client.SentActions.Count(action => action == "getAllSoundboard") >= 2,
+				=> Client.SentActions.Count(action => action == "getMemes") >= 2,
 			"the refresh request");
 		Client.Push(Voices);
-		Client.Push(Soundboards.Replace("\"id\":\"s2\"", "\"id\":\"s9\""));
+		Client.Push(Memes.Replace("\"Filename\":\"79\"", "\"Filename\":\"99\""));
 		var state = await refresh;
 
-		Assert.That(state.FindSound("s9"), Is.Not.Null);
+		Assert.That(state.FindSound("99"), Is.Not.Null);
 	}
 
 	[Test]
@@ -278,7 +266,7 @@ internal sealed class VoicemodConnectionTests
 				return client;
 			},
 			"key",
-			onIconReady: () => Interlocked.Increment(ref _iconReady),
+			onSoundsChanged: () => Interlocked.Increment(ref _soundsChanged),
 			reconnectDelay: TimeSpan.FromMilliseconds(10),
 			statusTimeout: statusTimeout ?? TimeSpan.FromMilliseconds(100));
 		connection.Start();

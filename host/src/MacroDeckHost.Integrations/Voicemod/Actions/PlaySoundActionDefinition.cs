@@ -47,9 +47,8 @@ internal sealed class PlaySoundActionDefinition(Func<VoicemodConnection?> connec
 			[
 				.. state.Sounds
 					.Where(sound => string.IsNullOrEmpty(filter)
-						|| sound.Name.Contains(filter, StringComparison.CurrentCultureIgnoreCase)
-						|| sound.Soundboard.Contains(filter, StringComparison.CurrentCultureIgnoreCase))
-					.Select(sound => new ActionParameterOption { Value = sound.Id, Label = Label(sound) })
+						|| sound.Name.Contains(filter, StringComparison.CurrentCultureIgnoreCase))
+					.Select(sound => new ActionParameterOption { Value = sound.Id, Label = sound.Name })
 			],
 			CacheSeconds = 0
 		};
@@ -73,7 +72,7 @@ internal sealed class PlaySoundActionDefinition(Func<VoicemodConnection?> connec
 		IReadOnlyDictionary<string, object?> parameters,
 		CancellationToken cancellationToken)
 	{
-		var icon = Resolve(parameters) is { } sound ? connection()?.TryGetIcon(sound) : null;
+		var icon = Resolve(parameters)?.Icon;
 		return Task.FromResult(icon is null
 			? null
 			: new ActionIconSnapshot { Version = icon.Version, MediaType = icon.MediaType });
@@ -84,15 +83,10 @@ internal sealed class PlaySoundActionDefinition(Func<VoicemodConnection?> connec
 		string version,
 		CancellationToken cancellationToken)
 	{
-		var icon = Resolve(parameters) is { } sound ? connection()?.TryGetIcon(sound) : null;
+		var icon = Resolve(parameters)?.Icon;
 		return Task.FromResult(icon is not null && icon.Version == version
 			? new ActionIconContent(icon.Data, icon.MediaType)
 			: null);
-	}
-
-	private static string Label(VoicemodSound sound)
-	{
-		return string.IsNullOrEmpty(sound.Soundboard) ? sound.Name : $"{sound.Soundboard} / {sound.Name}";
 	}
 
 	private VoicemodSound? Resolve(IReadOnlyDictionary<string, object?> parameters)

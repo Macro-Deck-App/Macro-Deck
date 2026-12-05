@@ -1,3 +1,4 @@
+using System.Security.Cryptography;
 using System.Text.Json;
 using MacroDeckHost.Integrations.Voicemod.State;
 
@@ -29,46 +30,34 @@ internal static class VoicemodCatalogReader
 			?? VoicemodJson.String(message.Root, "currentVoice");
 	}
 
+	// playMeme plays a sound by the FileName getMemes lists; getAllSoundboard ids are a different id space.
 	public static IReadOnlyList<VoicemodSound> ReadSounds(JsonElement body)
 	{
 		var sounds = new List<VoicemodSound>();
-		foreach (var soundboard in VoicemodJson.Array(body, "soundboards"))
+		foreach (var meme in VoicemodJson.Array(body, "listOfMemes"))
 		{
-			if (VoicemodJson.Boolean(soundboard, "enabled") == false)
+			var fileName = VoicemodJson.String(meme, "FileName");
+			if (string.IsNullOrEmpty(fileName))
 			{
 				continue;
 			}
 
-			var soundboardName = VoicemodJson.String(soundboard, "name") ?? string.Empty;
-			foreach (var sound in VoicemodJson.Array(soundboard, "sounds"))
-			{
-				var id = VoicemodJson.String(sound, "id");
-				if (string.IsNullOrEmpty(id) || VoicemodJson.Boolean(sound, "enabled") == false)
-				{
-					continue;
-				}
-
-				sounds.Add(new VoicemodSound(id,
-					VoicemodJson.String(sound, "name") ?? id,
-					soundboardName,
-					VoicemodJson.String(sound, "bitmapChecksum")));
-			}
+			sounds.Add(new VoicemodSound(fileName,
+				VoicemodJson.String(meme, "Name") ?? fileName,
+				ToIcon(Decode(VoicemodJson.String(meme, "Image")))));
 		}
 
 		return sounds;
 	}
 
-	public static (string MemeId, byte[]? Image)? ReadSoundBitmap(JsonElement body)
+	private static VoicemodIcon? ToIcon(byte[]? data)
 	{
-		var memeId = VoicemodJson.String(body, "memeId");
-		if (string.IsNullOrEmpty(memeId))
+		if (data is null || VoicemodImageFormat.Sniff(data) is not { } mediaType)
 		{
 			return null;
 		}
 
-		var result = VoicemodJson.Property(body, "result") ?? body;
-		var encoded = VoicemodJson.String(result, "default") ?? VoicemodJson.String(result, "image");
-		return (memeId, Decode(encoded));
+		return new VoicemodIcon(Convert.ToHexString(SHA256.HashData(data))[..16], mediaType, data);
 	}
 
 	private static byte[]? Decode(string? encoded)

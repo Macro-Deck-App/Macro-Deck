@@ -34,7 +34,7 @@ the key again.
 | --- | --- |
 | Select Voice | Switches Voicemod to the voice you pick. While that voice is active, the button shows its active state |
 | Random Voice | Switches to a random voice, chosen from all voices, your free, favorite or custom voices |
-| Play Sound | Plays a sound you pick from your soundboards. The button shows the sound's picture and name |
+| Play Sound | Plays a sound you pick from your soundboards. The button can show the sound's picture and name |
 | Stop All Sounds | Stops every soundboard sound that is playing |
 | Voice Changer | Turns the voice changer on or off, or toggles it |
 | Hear Myself | Turns hearing your own changed voice on or off, or toggles it |
@@ -44,12 +44,19 @@ the key again.
 A voice you select is only heard while the voice changer is on. Picking from all voices with **Random
 Voice** needs Voicemod Pro.
 
-A **Play Sound** button takes the sound's picture from Voicemod and its name as the label. Voicemod sends the
-picture shortly after you choose the sound, so the button shows it a moment later. A sound without a
-picture in Voicemod shows just its name. You can still give the button your own icon or label.
+A **Play Sound** button can take the sound's picture and name from Voicemod:
 
-The pickers show the voices and sounds Voicemod has right now. Disabled voices, sounds and soundboards are
-left out. After you add a sound in Voicemod, open the picker again to see it.
+- For the picture, click the picture button in the action's header, **Use this action to provide the
+  button's icon**. The button shows the picture the sound has in Voicemod. For a sound without a picture in
+  Voicemod, the button keeps its own icon.
+- For the name, switch the button to **Multi state** and click the lightning button in the action's header,
+  **Use this action to provide the button's state**. The sound's name then becomes the button's label. A
+  button in **Single state** keeps its own label.
+
+You can still give the button your own icon or label instead.
+
+The pickers show the voices and sounds Voicemod has right now. Disabled voices are left out. After you add a
+sound in Voicemod, open the picker again to see it.
 
 The voice changer, hear myself, background effects and mute buttons show whether the switch is on. **Turn
 on** and **Turn off** do nothing when the switch already is in that state. Right after Voicemod starts, it

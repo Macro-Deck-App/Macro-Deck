@@ -85,17 +85,18 @@ internal sealed class VoicemodIntegrationTests
 	}
 
 	[Test]
-	public async Task Play_sound_sends_the_sound_id_as_file_name()
+	public async Task Play_sound_plays_the_file_name_voicemod_listed()
 	{
 		await ConnectAsync();
+		Client.Push(VoicemodConnectionTests.Memes);
 
-		var result = await Execute(VoicemodActions.PlaySoundId, new Dictionary<string, object> { ["sound"] = "s1" });
+		var result = await Execute(VoicemodActions.PlaySoundId, new Dictionary<string, object> { ["sound"] = "78" });
 
 		var played = Client.Sent.Single(message => message.Action == "playMeme").Payload!;
 		Assert.Multiple(() =>
 		{
 			Assert.That(result.Status, Is.EqualTo(ActionResultStatus.Succeeded));
-			Assert.That(played["FileName"], Is.EqualTo("s1"));
+			Assert.That(played["FileName"], Is.EqualTo("78"));
 			Assert.That(played["IsKeyDown"], Is.EqualTo(true));
 		});
 	}
@@ -127,11 +128,11 @@ internal sealed class VoicemodIntegrationTests
 	public async Task A_sound_button_takes_the_sound_name_and_a_new_sound_gets_a_new_state()
 	{
 		await ConnectAsync();
-		Client.Push(VoicemodConnectionTests.Soundboards);
+		Client.Push(VoicemodConnectionTests.Memes);
 		var action = (IStateProviderActionDefinition)Action(VoicemodActions.PlaySoundId);
 
-		var airhorn = await action.GetActionStateAsync(new Dictionary<string, object?> { ["sound"] = "s1" }, default);
-		var other = await action.GetActionStateAsync(new Dictionary<string, object?> { ["sound"] = "s2" }, default);
+		var airhorn = await action.GetActionStateAsync(new Dictionary<string, object?> { ["sound"] = "78" }, default);
+		var other = await action.GetActionStateAsync(new Dictionary<string, object?> { ["sound"] = "79" }, default);
 
 		Assert.Multiple(() =>
 		{
@@ -182,17 +183,18 @@ internal sealed class VoicemodIntegrationTests
 	}
 
 	[Test]
-	public async Task A_sound_button_icon_falls_back_until_the_picture_arrives_then_follows_it()
+	public async Task A_sound_button_shows_the_picture_that_came_with_the_sound_list()
 	{
 		await ConnectAsync();
-		Client.Push(VoicemodConnectionTests.Soundboards);
 		var action = (IIconProviderActionDefinition)Action(VoicemodActions.PlaySoundId);
-		var parameters = new Dictionary<string, object?> { ["sound"] = "s1" };
+		var parameters = new Dictionary<string, object?> { ["sound"] = "78" };
 
 		var before = await action.GetActionIconAsync(parameters, default);
-		Client.Push(VoicemodConnectionTests.Bitmap("s1", VoicemodConnectionTests.Png));
+		Client.Push(VoicemodConnectionTests.Memes);
 		var after = await action.GetActionIconAsync(parameters, default);
 		var content = await action.GetActionIconContentAsync(parameters, after!.Version, default);
+		var withoutPicture = await action.GetActionIconAsync(new Dictionary<string, object?> { ["sound"] = "79" },
+			default);
 
 		Assert.Multiple(() =>
 		{
@@ -202,15 +204,16 @@ internal sealed class VoicemodIntegrationTests
 			Assert.That(after.NoIcon, Is.False);
 			Assert.That(content!.MediaType, Is.EqualTo("image/png"));
 			Assert.That(content.Data, Is.EqualTo(Convert.FromBase64String(VoicemodConnectionTests.Png)));
+			Assert.That(withoutPicture, Is.Null);
 		});
 	}
 
 	[Test]
-	public async Task The_sound_picker_lists_soundboard_and_sound_names()
+	public async Task The_sound_picker_lists_the_sound_names()
 	{
 		await ConnectAsync();
 		Client.Push(VoicemodConnectionTests.Voices);
-		Client.Push(VoicemodConnectionTests.Soundboards);
+		Client.Push(VoicemodConnectionTests.Memes);
 		var action = (IDynamicOptionsActionDefinition)Action(VoicemodActions.PlaySoundId);
 
 		var options = await action.GetDynamicOptionsAsync(new DynamicOptionsContext
@@ -218,7 +221,7 @@ internal sealed class VoicemodIntegrationTests
 			default);
 
 		Assert.That(options.Options.Select(option => option.Label.ToString()),
-			Is.EqualTo(new[] { "Memes / Airhorn", "Memes / No picture" }));
+			Is.EqualTo(new[] { "Airhorn", "No picture" }));
 	}
 
 	private async Task ConnectAsync()

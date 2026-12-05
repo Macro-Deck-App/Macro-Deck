@@ -122,6 +122,32 @@ internal sealed class VoicemodClientTests
 	}
 
 	[Test]
+	public async Task An_oversized_message_is_skipped_and_the_session_keeps_running()
+	{
+		using var client = CreateClient([59129]);
+		var received = new List<VoicemodMessage>();
+		var disconnected = false;
+		client.MessageReceived += (_, message) => received.Add(message);
+		client.Disconnected += (_, _) => disconnected = true;
+
+		var connect = client.ConnectAsync("my-key", CancellationToken.None);
+		await _pair.ReceiveAsync();
+		await _pair.SendAsync(Authorized);
+		await connect;
+		var pictures = new string('A', VoicemodClient.MaxMessageBytes + 1);
+		await _pair.SendAsync(
+			$$$"""{"actionType":"getMemes","actionObject":{"listOfMemes":[{"Image":"{{{pictures}}}"}]}}""");
+		await _pair.SendAsync("""{"actionType":"voiceChangerEnabledEvent","actionObject":{}}""");
+
+		await FakeVoicemodClient.WaitForAsync(() => received.Count == 1, "the next message");
+		Assert.Multiple(() =>
+		{
+			Assert.That(received.Single().Type, Is.EqualTo("voiceChangerEnabledEvent"));
+			Assert.That(disconnected, Is.False);
+		});
+	}
+
+	[Test]
 	public async Task A_request_carries_an_action_an_id_and_the_payload()
 	{
 		using var client = CreateClient([59129]);

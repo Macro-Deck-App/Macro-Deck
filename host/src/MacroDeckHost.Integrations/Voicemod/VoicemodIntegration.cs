@@ -101,7 +101,7 @@ public sealed class VoicemodIntegration
 			var connection = new VoicemodConnection(_clientFactory,
 				clientKey,
 				OnStateChanged,
-				OnIconReady,
+				OnSoundsChanged,
 				_reconnectDelay);
 			_connection = connection;
 			connection.Start();
@@ -159,7 +159,7 @@ public sealed class VoicemodIntegration
 		_ = _variables?.RequestRefreshAsync();
 	}
 
-	private void OnIconReady()
+	private void OnSoundsChanged()
 	{
 		_ = _widgets?.InvalidateIconAsync(VoicemodActions.PlaySoundId);
 	}

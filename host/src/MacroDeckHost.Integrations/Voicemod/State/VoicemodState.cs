@@ -4,7 +4,9 @@ namespace MacroDeckHost.Integrations.Voicemod.State;
 
 internal sealed record VoicemodVoice(string Id, string Name);
 
-internal sealed record VoicemodSound(string Id, string Name, string Soundboard, string? BitmapChecksum);
+internal sealed record VoicemodIcon(string Version, string MediaType, byte[] Data);
+
+internal sealed record VoicemodSound(string Id, string Name, VoicemodIcon? Icon);
 
 internal sealed record VoicemodState
 {

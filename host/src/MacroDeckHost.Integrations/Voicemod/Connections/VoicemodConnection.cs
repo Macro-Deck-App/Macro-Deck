@@ -1,5 +1,3 @@
-using System.Collections.Concurrent;
-using System.Security.Cryptography;
 using MacroDeck.Sdk.Logging;
 using MacroDeckHost.Integrations.Voicemod.Protocol;
 using MacroDeckHost.Integrations.Voicemod.State;
@@ -14,26 +12,23 @@ internal enum VoicemodToggleOutcome
 	StateUnknown
 }
 
-internal sealed record VoicemodIcon(string Version, string MediaType, byte[] Data);
-
 internal sealed class VoicemodConnection : IDisposable
 {
 	private static readonly ILogger _logger =
 		IntegrationLog.For<VoicemodConnection>(VoicemodIntegration.IntegrationId);
 
 	private static readonly TimeSpan _maxReconnectDelay = TimeSpan.FromSeconds(30);
-	private static readonly TimeSpan _iconRetryDelay = TimeSpan.FromSeconds(60);
 
 	private readonly Func<IVoicemodClient> _clientFactory;
 	private readonly string _clientKey;
 	private readonly TimeSpan _reconnectDelay;
 	private readonly TimeSpan _statusTimeout;
 	private readonly Action? _onStateChanged;
-	private readonly Action? _onIconReady;
+	private readonly Action? _onSoundsChanged;
 	private readonly TimeProvider _time;
 	private readonly CancellationTokenSource _cts = new();
 	private readonly Lock _gate = new();
-	private readonly ConcurrentDictionary<string, IconEntry> _icons = new(StringComparer.Ordinal);
+	private readonly SemaphoreSlim _setGate = new(1, 1);
 
 	private IVoicemodClient? _client;
 	private VoicemodState _state = VoicemodState.Disconnected;
@@ -47,7 +42,7 @@ internal sealed class VoicemodConnection : IDisposable
 		Func<IVoicemodClient> clientFactory,
 		string clientKey,
 		Action? onStateChanged = null,
-		Action? onIconReady = null,
+		Action? onSoundsChanged = null,
 		TimeSpan? reconnectDelay = null,
 		TimeSpan? statusTimeout = null,
 		TimeProvider? time = null)
@@ -55,7 +50,7 @@ internal sealed class VoicemodConnection : IDisposable
 		_clientFactory = clientFactory;
 		_clientKey = clientKey;
 		_onStateChanged = onStateChanged;
-		_onIconReady = onIconReady;
+		_onSoundsChanged = onSoundsChanged;
 		_reconnectDelay = reconnectDelay ?? TimeSpan.FromSeconds(5);
 		_statusTimeout = statusTimeout ?? TimeSpan.FromSeconds(2);
 		_time = time ?? TimeProvider.System;
@@ -118,7 +113,16 @@ internal sealed class VoicemodConnection : IDisposable
 			return VoicemodToggleOutcome.NotConnected;
 		}
 
-		if (target is { } wanted)
+		if (target is not { } wanted)
+		{
+			return await TrySendAsync(protocol.ToggleAction, null, cancellationToken).ConfigureAwait(false)
+				? VoicemodToggleOutcome.Done
+				: VoicemodToggleOutcome.NotConnected;
+		}
+
+		// Voicemod only offers a toggle, so two overlapping on/off calls must not both see the old state.
+		await _setGate.WaitAsync(cancellationToken).ConfigureAwait(false);
+		try
 		{
 			var current = State.Get(toggle);
 			if (current is null)
@@ -138,11 +142,20 @@ internal sealed class VoicemodConnection : IDisposable
 			{
 				return VoicemodToggleOutcome.Done;
 			}
-		}
 
-		return await TrySendAsync(protocol.ToggleAction, null, cancellationToken).ConfigureAwait(false)
-			? VoicemodToggleOutcome.Done
-			: VoicemodToggleOutcome.NotConnected;
+			if (!await TrySendAsync(protocol.ToggleAction, null, cancellationToken).ConfigureAwait(false))
+			{
+				return VoicemodToggleOutcome.NotConnected;
+			}
+
+			await WaitForAsync(state => state.Get(toggle) == wanted, _statusTimeout, cancellationToken)
+				.ConfigureAwait(false);
+			return VoicemodToggleOutcome.Done;
+		}
+		finally
+		{
+			_setGate.Release();
+		}
 	}
 
 	public async Task<VoicemodState> RefreshCatalogAsync(TimeSpan timeout, CancellationToken cancellationToken)
@@ -161,34 +174,9 @@ internal sealed class VoicemodConnection : IDisposable
 		}
 
 		await TrySendAsync("getVoices", null, cancellationToken).ConfigureAwait(false);
-		await TrySendAsync("getAllSoundboard", null, cancellationToken).ConfigureAwait(false);
+		await TrySendAsync("getMemes", null, cancellationToken).ConfigureAwait(false);
 		return await WaitForAsync(_ => _voicesVersion != voices && _soundsVersion != sounds, timeout, cancellationToken)
 			.ConfigureAwait(false);
-	}
-
-	public VoicemodIcon? TryGetIcon(VoicemodSound sound)
-	{
-		if (string.IsNullOrEmpty(sound.BitmapChecksum))
-		{
-			return null;
-		}
-
-		var key = IconKey(sound.Id, sound.BitmapChecksum);
-		if (_icons.TryGetValue(key, out var entry) && entry.Icon is { } icon)
-		{
-			return icon;
-		}
-
-		if (IsConnected
-			&& (entry is null || !entry.Answered && _time.GetUtcNow() - entry.RequestedAt >= _iconRetryDelay))
-		{
-			_icons[key] = new IconEntry(null, false, _time.GetUtcNow());
-			_ = TrySendAsync("getBitmap",
-				new Dictionary<string, object?>(StringComparer.Ordinal) { ["memeId"] = sound.Id },
-				CancellationToken.None);
-		}
-
-		return null;
 	}
 
 	public void Dispose()
@@ -204,11 +192,6 @@ internal sealed class VoicemodConnection : IDisposable
 		_client = null;
 		Update(_ => VoicemodState.Disconnected);
 		_cts.Dispose();
-	}
-
-	private static string IconKey(string soundId, string checksum)
-	{
-		return soundId + "|" + checksum;
 	}
 
 	private async Task<VoicemodState> WaitForAsync(
@@ -332,18 +315,10 @@ internal sealed class VoicemodConnection : IDisposable
 			await client.ConnectAsync(_clientKey, cancellationToken).ConfigureAwait(false);
 			NeedsAuthentication = false;
 			_failures = 0;
-			foreach (var (key, entry) in _icons)
-			{
-				if (entry.Icon is null)
-				{
-					_icons.TryRemove(key, out _);
-				}
-			}
-
 			Update(state => state with { IsConnected = true });
 			_logger.Information("Connected to Voicemod");
 
-			string[] initial = ["getVoices", "getCurrentVoice", "getAllSoundboard"];
+			string[] initial = ["getVoices", "getCurrentVoice", "getMemes"];
 			foreach (var action in initial.Concat(VoicemodToggleProtocol.All.Select(toggle => toggle.StatusAction)))
 			{
 				await client.SendAsync(action, null, cancellationToken).ConfigureAwait(false);
@@ -388,12 +363,10 @@ internal sealed class VoicemodConnection : IDisposable
 				}
 
 				return;
-			case "getAllSoundboard":
+			case "getMemes":
 				var sounds = VoicemodCatalogReader.ReadSounds(message.Body);
 				Update(state => state with { Sounds = sounds }, () => _soundsVersion++);
-				return;
-			case "getBitmap":
-				StoreIcon(message);
+				_onSoundsChanged?.Invoke();
 				return;
 		}
 
@@ -414,43 +387,6 @@ internal sealed class VoicemodConnection : IDisposable
 		}
 	}
 
-	private void StoreIcon(VoicemodMessage message)
-	{
-		if (VoicemodCatalogReader.ReadSoundBitmap(message.Body) is not { } bitmap)
-		{
-			return;
-		}
-
-		var prefix = bitmap.MemeId + "|";
-		var stored = false;
-		foreach (var (key, entry) in _icons)
-		{
-			if (!key.StartsWith(prefix, StringComparison.Ordinal) || entry.Answered)
-			{
-				continue;
-			}
-
-			var icon = ToIcon(bitmap.Image);
-			_icons[key] = new IconEntry(icon, true, entry.RequestedAt);
-			stored |= icon is not null;
-		}
-
-		if (stored)
-		{
-			_onIconReady?.Invoke();
-		}
-	}
-
-	private static VoicemodIcon? ToIcon(byte[]? data)
-	{
-		if (data is null || VoicemodImageFormat.Sniff(data) is not { } mediaType)
-		{
-			return null;
-		}
-
-		return new VoicemodIcon(Convert.ToHexString(SHA256.HashData(data))[..16], mediaType, data);
-	}
-
 	private void Update(Func<VoicemodState, VoicemodState> change, Action? alsoUnderLock = null)
 	{
 		TaskCompletionSource changed;
@@ -465,6 +401,4 @@ internal sealed class VoicemodConnection : IDisposable
 		changed.TrySetResult();
 		_onStateChanged?.Invoke();
 	}
-
-	private sealed record IconEntry(VoicemodIcon? Icon, bool Answered, DateTimeOffset RequestedAt);
 }
