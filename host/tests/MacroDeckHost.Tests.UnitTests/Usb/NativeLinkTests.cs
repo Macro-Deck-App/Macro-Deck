@@ -137,11 +137,15 @@ public class NativeLinkTests
 	public async Task A_window_grant_never_raises_the_credit_above_the_protocol_window()
 	{
 		await HandshakeAsync();
-		_carrier.Send(LinkFrame.Open(5), LinkFrame.Window(5, 10_000_000));
+		_carrier.Send(LinkFrame.Open(5));
 		var local = await _dialer.AcceptedAsync();
 
+		// The grant must land before the first read: after one, it rightly returns the credit that read
+		// used, and more than one window then goes out in total.
+		_carrier.Send(LinkFrame.Window(5, 10_000_000));
+		await SyncAsync();
 		var writing = local.WriteAsync(new byte[1024 * 1024]).AsTask();
-		await Eventually.True(() => _carrier.DataOn(5).Length == LinkProtocol.InitialWindow,
+		await Eventually.True(() => _carrier.DataOn(5).Length >= LinkProtocol.InitialWindow,
 			"the stream used its credit");
 		await SyncAsync();
 
