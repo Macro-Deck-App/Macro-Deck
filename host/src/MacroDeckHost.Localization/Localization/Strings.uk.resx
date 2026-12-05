@@ -27208,7 +27208,7 @@ Macro Deck встановлено з репозиторію APT, тож післ
     <value>Дії, що змінюють GitHub</value>
   </data>
   <data name="Integrations.GitHub.Config.WriteActionsDescription" xml:space="preserve">
-    <value>Дозволяє дії, які створюють issues або запускають, перезапускають і скасовують workflow. GitHub надає це лише з повним доступом до репозиторіїв (repo).</value>
+    <value>Дозволяє дії, які створюють задачі або запускають, перезапускають і скасовують робочі процеси. GitHub надає це лише з повним доступом до репозиторіїв (repo).</value>
   </data>
   <data name="Integrations.GitHub.Config.SecurityAlertsLabel" xml:space="preserve">
     <value>Сповіщення безпеки</value>
@@ -27268,7 +27268,7 @@ Macro Deck встановлено з репозиторію APT, тож післ
     <value>Репозиторії у форматі owner/name.</value>
   </data>
   <data name="Integrations.GitHub.Config.WorkflowFileDescription" xml:space="preserve">
-    <value>Назва файлу робочого процесу, наприклад ci.yml, або його ID.</value>
+    <value>Ім'я файлу робочого процесу, наприклад ci.yml, або його ID.</value>
   </data>
   <data name="Integrations.GitHub.Config.WorkflowsLabel" xml:space="preserve">
     <value>Відстежувані робочі процеси</value>
@@ -28418,7 +28418,7 @@ Macro Deck встановлено з репозиторію APT, тож післ
     <value>Відстежуваний репозиторій</value>
   </data>
   <data name="Integrations.GitHub.Variables.TemplateWorkflow" xml:space="preserve">
-    <value>Відстежуваний workflow</value>
+    <value>Відстежуваний робочий процес</value>
   </data>
   <data name="Integrations.GitHub.Events.IssuesCategory" xml:space="preserve">
     <value>Задачі GitHub</value>
@@ -28472,22 +28472,22 @@ Macro Deck встановлено з репозиторію APT, тож післ
     <value>У репозиторії злито pull request.</value>
   </data>
   <data name="Integrations.GitHub.Events.WorkflowStartedName" xml:space="preserve">
-    <value>Запуск workflow розпочато</value>
+    <value>Запуск робочого процесу розпочато</value>
   </data>
   <data name="Integrations.GitHub.Events.WorkflowStartedDescription" xml:space="preserve">
-    <value>Розпочався запуск workflow GitHub Actions або його нова спроба.</value>
+    <value>Розпочався запуск робочого процесу GitHub Actions або його нова спроба.</value>
   </data>
   <data name="Integrations.GitHub.Events.WorkflowCompletedName" xml:space="preserve">
-    <value>Запуск workflow завершено</value>
+    <value>Запуск робочого процесу завершено</value>
   </data>
   <data name="Integrations.GitHub.Events.WorkflowCompletedDescription" xml:space="preserve">
-    <value>Запуск workflow GitHub Actions завершився, незалежно від результату.</value>
+    <value>Запуск робочого процесу GitHub Actions завершився, незалежно від результату.</value>
   </data>
   <data name="Integrations.GitHub.Events.WorkflowFailedName" xml:space="preserve">
-    <value>Запуск workflow завершився помилкою</value>
+    <value>Запуск робочого процесу завершився помилкою</value>
   </data>
   <data name="Integrations.GitHub.Events.WorkflowFailedDescription" xml:space="preserve">
-    <value>Запуск workflow GitHub Actions завершився помилкою, перевищенням часу очікування або помилкою запуску.</value>
+    <value>Запуск робочого процесу GitHub Actions завершився помилкою, перевищенням часу очікування або помилкою запуску.</value>
   </data>
   <data name="Integrations.GitHub.Events.NewNotificationName" xml:space="preserve">
     <value>Нове сповіщення</value>
@@ -28574,16 +28574,16 @@ Macro Deck встановлено з репозиторію APT, тож післ
     <value>Цільова гілка</value>
   </data>
   <data name="Integrations.GitHub.Events.Params.Workflow" xml:space="preserve">
-    <value>Workflow</value>
+    <value>Робочий процес</value>
   </data>
   <data name="Integrations.GitHub.Events.Params.WorkflowDescription" xml:space="preserve">
-    <value>Ім'я файлу workflow, наприклад ci.yml. Залиште порожнім для всіх workflow.</value>
+    <value>Ім'я файлу робочого процесу, наприклад ci.yml. Залиште порожнім для всіх робочих процесів.</value>
   </data>
   <data name="Integrations.GitHub.Events.Params.AllWorkflows" xml:space="preserve">
-    <value>Усі workflow</value>
+    <value>Усі робочі процеси</value>
   </data>
   <data name="Integrations.GitHub.Events.Params.WorkflowName" xml:space="preserve">
-    <value>Назва workflow</value>
+    <value>Назва робочого процесу</value>
   </data>
   <data name="Integrations.GitHub.Events.Params.RunId" xml:space="preserve">
     <value>ID запуску</value>

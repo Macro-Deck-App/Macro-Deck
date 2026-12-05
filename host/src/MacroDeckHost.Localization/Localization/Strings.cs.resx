@@ -27841,7 +27841,7 @@ Tato přenosná kopie se neaktualizuje sama. Stáhněte přenosný ZIP z webu Ma
     <value>26 týdnů</value>
   </data>
   <data name="Widgets.GitHub.ActivityFeed.Name" xml:space="preserve">
-    <value>Aktivita na GitHubu</value>
+    <value>Nedávná aktivita na GitHubu</value>
   </data>
   <data name="Widgets.GitHub.ActivityFeed.Description" xml:space="preserve">
     <value>Nedávná aktivita v jednom nebo více repozitářích.</value>
@@ -27943,7 +27943,7 @@ Tato přenosná kopie se neaktualizuje sama. Stáhněte přenosný ZIP z webu Ma
     <value>Zatím žádné vydání</value>
   </data>
   <data name="Widgets.GitHub.Releases.Prerelease" xml:space="preserve">
-    <value>{version} (předběžná verze)</value>
+    <value>{version} (předběžné vydání)</value>
   </data>
   <data name="Widgets.GitHub.Releases.Detail.One" xml:space="preserve">
     <value>{repository} · stažení: {count}</value>
@@ -27957,10 +27957,10 @@ Tato přenosná kopie se neaktualizuje sama. Stáhněte přenosný ZIP z webu Ma
     <value>{repository} · {time}</value>
   </data>
   <data name="Widgets.GitHub.Releases.Config.Prereleases" xml:space="preserve">
-    <value>Zahrnout předběžné verze</value>
+    <value>Zahrnout předběžná vydání</value>
   </data>
   <data name="Widgets.GitHub.Releases.Config.PrereleasesDescription" xml:space="preserve">
-    <value>Zobrazí nejnovější vydání i tehdy, když je označené jako předběžná verze.</value>
+    <value>Zobrazí nejnovější vydání i tehdy, když je označené jako předběžné vydání.</value>
   </data>
   <data name="Widgets.GitHub.Deployments.Name" xml:space="preserve">
     <value>Nasazení na GitHubu</value>

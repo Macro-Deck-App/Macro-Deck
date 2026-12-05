@@ -27186,7 +27186,7 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
     <value>Actions qui modifient GitHub</value>
   </data>
   <data name="Integrations.GitHub.Config.WriteActionsDescription" xml:space="preserve">
-    <value>Autorise les actions qui créent des issues ou lancent, relancent et annulent des workflows. GitHub ne l'accorde qu'avec un accès complet aux dépôts (repo).</value>
+    <value>Autorise les actions qui créent des tickets ou lancent, relancent et annulent des workflows. GitHub ne l'accorde qu'avec un accès complet aux dépôts (repo).</value>
   </data>
   <data name="Integrations.GitHub.Config.SecurityAlertsLabel" xml:space="preserve">
     <value>Alertes de sécurité</value>
@@ -27841,7 +27841,7 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
     <value>26 semaines</value>
   </data>
   <data name="Widgets.GitHub.ActivityFeed.Name" xml:space="preserve">
-    <value>Activité GitHub</value>
+    <value>Activité récente GitHub</value>
   </data>
   <data name="Widgets.GitHub.ActivityFeed.Description" xml:space="preserve">
     <value>Activité récente dans un ou plusieurs dépôts.</value>
@@ -28336,7 +28336,7 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
     <value>Notifications non lues</value>
   </data>
   <data name="Integrations.GitHub.Variables.AssignedIssues" xml:space="preserve">
-    <value>Issues ouvertes qui me sont assignées</value>
+    <value>Tickets ouverts qui me sont assignés</value>
   </data>
   <data name="Integrations.GitHub.Variables.AuthoredPullRequests" xml:space="preserve">
     <value>Mes pull requests ouvertes</value>
@@ -28363,7 +28363,7 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
     <value>Observateurs de {repository}</value>
   </data>
   <data name="Integrations.GitHub.Variables.OpenIssues" xml:space="preserve">
-    <value>Issues ouvertes dans {repository}</value>
+    <value>Tickets ouverts dans {repository}</value>
   </data>
   <data name="Integrations.GitHub.Variables.OpenPullRequests" xml:space="preserve">
     <value>Pull requests ouvertes dans {repository}</value>
@@ -28399,7 +28399,7 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
     <value>Workflow suivi</value>
   </data>
   <data name="Integrations.GitHub.Events.IssuesCategory" xml:space="preserve">
-    <value>Issues GitHub</value>
+    <value>Tickets GitHub</value>
   </data>
   <data name="Integrations.GitHub.Events.PullRequestsCategory" xml:space="preserve">
     <value>Pull requests GitHub</value>
@@ -28414,22 +28414,22 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
     <value>État de GitHub</value>
   </data>
   <data name="Integrations.GitHub.Events.NewIssueName" xml:space="preserve">
-    <value>Nouvelle issue</value>
+    <value>Nouveau ticket</value>
   </data>
   <data name="Integrations.GitHub.Events.NewIssueDescription" xml:space="preserve">
-    <value>Quelqu'un a ouvert une issue dans un dépôt.</value>
+    <value>Quelqu'un a ouvert un ticket dans un dépôt.</value>
   </data>
   <data name="Integrations.GitHub.Events.IssueAssignedName" xml:space="preserve">
-    <value>Issue assignée</value>
+    <value>Ticket assigné</value>
   </data>
   <data name="Integrations.GitHub.Events.IssueAssignedDescription" xml:space="preserve">
-    <value>Une issue a été assignée à quelqu'un. Choisis un responsable pour ne réagir qu'aux assignations à ce compte.</value>
+    <value>Un ticket a été assigné à quelqu'un. Choisis un responsable pour ne réagir qu'aux assignations à ce compte.</value>
   </data>
   <data name="Integrations.GitHub.Events.IssueClosedName" xml:space="preserve">
-    <value>Issue fermée</value>
+    <value>Ticket fermé</value>
   </data>
   <data name="Integrations.GitHub.Events.IssueClosedDescription" xml:space="preserve">
-    <value>Quelqu'un a fermé une issue dans un dépôt.</value>
+    <value>Quelqu'un a fermé un ticket dans un dépôt.</value>
   </data>
   <data name="Integrations.GitHub.Events.NewPullRequestName" xml:space="preserve">
     <value>Nouvelle pull request</value>
@@ -29041,6 +29041,6 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
     <value>L'exécution du workflow est encore en file d'attente ou en cours. Réessaie une fois qu'elle est terminée.</value>
   </data>
   <data name="Integrations.GitHub.Actions.Errors.RunNotFailed" xml:space="preserve">
-    <value>L'exécution du workflow n'a aucun job en échec à relancer.</value>
+    <value>L'exécution du workflow n'a aucune tâche en échec à relancer.</value>
   </data>
 </root>

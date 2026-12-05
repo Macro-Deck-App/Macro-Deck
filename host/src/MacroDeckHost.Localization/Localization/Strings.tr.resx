@@ -28412,7 +28412,7 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
     <value>{repository} içindeki {workflow} sonucu</value>
   </data>
   <data name="Integrations.GitHub.Variables.WorkflowDuration" xml:space="preserve">
-    <value>{repository} içindeki {workflow} çalışma süresi</value>
+    <value>{repository} içindeki {workflow} çalıştırma süresi</value>
   </data>
   <data name="Integrations.GitHub.Variables.TemplateRepository" xml:space="preserve">
     <value>İzlenen depo</value>
@@ -28472,22 +28472,22 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
     <value>Bir depoda bir çekme isteği birleştirildi.</value>
   </data>
   <data name="Integrations.GitHub.Events.WorkflowStartedName" xml:space="preserve">
-    <value>İş akışı çalışması başladı</value>
+    <value>İş akışı çalıştırması başladı</value>
   </data>
   <data name="Integrations.GitHub.Events.WorkflowStartedDescription" xml:space="preserve">
-    <value>Bir GitHub Actions iş akışı çalışması veya yeni bir denemesi başladı.</value>
+    <value>Bir GitHub Actions iş akışı çalıştırması veya yeni bir denemesi başladı.</value>
   </data>
   <data name="Integrations.GitHub.Events.WorkflowCompletedName" xml:space="preserve">
-    <value>İş akışı çalışması tamamlandı</value>
+    <value>İş akışı çalıştırması tamamlandı</value>
   </data>
   <data name="Integrations.GitHub.Events.WorkflowCompletedDescription" xml:space="preserve">
-    <value>Bir GitHub Actions iş akışı çalışması, sonucu ne olursa olsun bitti.</value>
+    <value>Bir GitHub Actions iş akışı çalıştırması, sonucu ne olursa olsun bitti.</value>
   </data>
   <data name="Integrations.GitHub.Events.WorkflowFailedName" xml:space="preserve">
-    <value>İş akışı çalışması başarısız oldu</value>
+    <value>İş akışı çalıştırması başarısız oldu</value>
   </data>
   <data name="Integrations.GitHub.Events.WorkflowFailedDescription" xml:space="preserve">
-    <value>Bir GitHub Actions iş akışı çalışması hata, zaman aşımı veya başlatma hatasıyla bitti.</value>
+    <value>Bir GitHub Actions iş akışı çalıştırması hata, zaman aşımı veya başlatma hatasıyla bitti.</value>
   </data>
   <data name="Integrations.GitHub.Events.NewNotificationName" xml:space="preserve">
     <value>Yeni bildirim</value>
@@ -28586,10 +28586,10 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
     <value>İş akışı adı</value>
   </data>
   <data name="Integrations.GitHub.Events.Params.RunId" xml:space="preserve">
-    <value>Çalışma kimliği</value>
+    <value>Çalıştırma kimliği</value>
   </data>
   <data name="Integrations.GitHub.Events.Params.RunNumber" xml:space="preserve">
-    <value>Çalışma numarası</value>
+    <value>Çalıştırma numarası</value>
   </data>
   <data name="Integrations.GitHub.Events.Params.Attempt" xml:space="preserve">
     <value>Deneme</value>
@@ -28598,7 +28598,7 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
     <value>Dal</value>
   </data>
   <data name="Integrations.GitHub.Events.Params.BranchDescription" xml:space="preserve">
-    <value>Yalnızca bu daldaki çalışmalara tepki verin. Tüm dallar için boş bırakın.</value>
+    <value>Yalnızca bu daldaki çalıştırmalara tepki verin. Tüm dallar için boş bırakın.</value>
   </data>
   <data name="Integrations.GitHub.Events.Params.AllBranches" xml:space="preserve">
     <value>Tüm dallar</value>

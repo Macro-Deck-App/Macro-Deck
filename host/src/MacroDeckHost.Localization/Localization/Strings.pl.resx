@@ -27252,7 +27252,7 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
     <value>Obserwowane workflow</value>
   </data>
   <data name="Integrations.GitHub.Config.WorkflowsDescription" xml:space="preserve">
-    <value>Workflow, których uruchomienia śledzą zmienne i wyzwalacze.</value>
+    <value>Workflow, których przebiegi śledzą zmienne i wyzwalacze.</value>
   </data>
   <data name="Integrations.GitHub.Config.RefreshNormal" xml:space="preserve">
     <value>Normalna</value>
@@ -27642,13 +27642,13 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
     <value>GitHub Actions</value>
   </data>
   <data name="Widgets.GitHub.Actions.Description" xml:space="preserve">
-    <value>Pokazuje ostatnie uruchomienia przepływów pracy GitHub Actions ze stanem i historią.</value>
+    <value>Pokazuje ostatnie przebiegi workflow GitHub Actions ze stanem i historią.</value>
   </data>
   <data name="Widgets.GitHub.Actions.NoWorkflows" xml:space="preserve">
-    <value>Dodaj przepływ pracy w ustawieniach widżetu.</value>
+    <value>Dodaj workflow w ustawieniach widżetu.</value>
   </data>
   <data name="Widgets.GitHub.Actions.NoRuns" xml:space="preserve">
-    <value>Brak uruchomień</value>
+    <value>Brak przebiegów</value>
   </data>
   <data name="Widgets.GitHub.Actions.Queued" xml:space="preserve">
     <value>W kolejce</value>
@@ -27672,10 +27672,10 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
     <value>Kompilacja i testy</value>
   </data>
   <data name="Widgets.GitHub.Actions.Config.Workflows" xml:space="preserve">
-    <value>Przepływy pracy</value>
+    <value>Workflow</value>
   </data>
   <data name="Widgets.GitHub.Actions.Config.WorkflowsDescription" xml:space="preserve">
-    <value>Jeden na wiersz, maksymalnie cztery: owner/name, opcjonalnie z :plik-przepływu i @gałąź, na przykład octocat/hello-world:ci.yml@main.</value>
+    <value>Jeden na wiersz, maksymalnie cztery: owner/name, opcjonalnie z :plik-workflow i @gałąź, na przykład octocat/hello-world:ci.yml@main.</value>
   </data>
   <data name="Widgets.GitHub.Notifications.Name" xml:space="preserve">
     <value>Powiadomienia GitHub</value>
@@ -27841,7 +27841,7 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
     <value>26 tygodni</value>
   </data>
   <data name="Widgets.GitHub.ActivityFeed.Name" xml:space="preserve">
-    <value>Aktywność na GitHubie</value>
+    <value>Najnowsza aktywność w GitHub</value>
   </data>
   <data name="Widgets.GitHub.ActivityFeed.Description" xml:space="preserve">
     <value>Najnowsza aktywność w jednym lub kilku repozytoriach.</value>
@@ -28330,7 +28330,7 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
     <value>Krytyczny wpływ</value>
   </data>
   <data name="Widgets.GitHub.Status.Sample.IncidentName" xml:space="preserve">
-    <value>Opóźnienia uruchomień Actions</value>
+    <value>Opóźnienia przebiegów Actions</value>
   </data>
   <data name="Integrations.GitHub.Variables.UnreadNotifications" xml:space="preserve">
     <value>Nieprzeczytane powiadomienia</value>
@@ -28798,10 +28798,10 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
     <value>Nazwa pliku workflow, np. ci.yml, lub jego ID. Pozostaw puste dla dowolnego workflow.</value>
   </data>
   <data name="Integrations.GitHub.Actions.Params.IncludePrereleases" xml:space="preserve">
-    <value>Uwzględnij wersje przedpremierowe</value>
+    <value>Uwzględnij wersje wstępne</value>
   </data>
   <data name="Integrations.GitHub.Actions.Params.IncludePrereleasesDescription" xml:space="preserve">
-    <value>Otwórz najnowszą wersję przedpremierową, jeśli jest nowsza niż ostatnie wydanie.</value>
+    <value>Otwórz najnowszą wersję wstępną, jeśli jest nowsza niż ostatnie wydanie.</value>
   </data>
   <data name="Integrations.GitHub.Actions.Params.Branch" xml:space="preserve">
     <value>Gałąź</value>

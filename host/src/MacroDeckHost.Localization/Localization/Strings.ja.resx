@@ -27863,7 +27863,7 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
     <value>26 週間</value>
   </data>
   <data name="Widgets.GitHub.ActivityFeed.Name" xml:space="preserve">
-    <value>GitHub アクティビティ</value>
+    <value>GitHub アクティビティフィード</value>
   </data>
   <data name="Widgets.GitHub.ActivityFeed.Description" xml:space="preserve">
     <value>1 つ以上のリポジトリの最近のアクティビティです。</value>
@@ -28027,16 +28027,16 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
     <value>空欄にするとすべての環境を表示します。</value>
   </data>
   <data name="Widgets.GitHub.SecurityAlerts.Name" xml:space="preserve">
-    <value>GitHub セキュリティ アラート</value>
+    <value>GitHub セキュリティアラート</value>
   </data>
   <data name="Widgets.GitHub.SecurityAlerts.Description" xml:space="preserve">
-    <value>1 つ以上のリポジトリの未解決の Dependabot、コード スキャン、シークレット スキャンのアラートです。</value>
+    <value>1 つ以上のリポジトリの未解決の Dependabot、コードスキャン、シークレットスキャンのアラートです。</value>
   </data>
   <data name="Widgets.GitHub.SecurityAlerts.CounterLabel" xml:space="preserve">
     <value>未解決のアラート</value>
   </data>
   <data name="Widgets.GitHub.SecurityAlerts.Empty" xml:space="preserve">
-    <value>未解決のセキュリティ アラートはありません</value>
+    <value>未解決のセキュリティアラートはありません</value>
   </data>
   <data name="Widgets.GitHub.SecurityAlerts.Unavailable" xml:space="preserve">
     <value>{repository} では {tool} を利用できません</value>
@@ -28048,10 +28048,10 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
     <value>Dependabot</value>
   </data>
   <data name="Widgets.GitHub.SecurityAlerts.Tool.CodeScanning" xml:space="preserve">
-    <value>コード スキャン</value>
+    <value>コードスキャン</value>
   </data>
   <data name="Widgets.GitHub.SecurityAlerts.Tool.SecretScanning" xml:space="preserve">
-    <value>シークレット スキャン</value>
+    <value>シークレットスキャン</value>
   </data>
   <data name="Widgets.GitHub.SecurityAlerts.Severity.Critical" xml:space="preserve">
     <value>重大</value>
@@ -28087,7 +28087,7 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
     <value>重大度</value>
   </data>
   <data name="Widgets.GitHub.SecurityAlerts.Config.SeveritiesDescription" xml:space="preserve">
-    <value>集計して一覧に表示する重大度です。シークレット スキャンのアラートには重大度がなく、「その他」として数えます。</value>
+    <value>集計して一覧に表示する重大度です。シークレットスキャンのアラートには重大度がなく、「その他」として数えます。</value>
   </data>
   <data name="Widgets.GitHub.BranchStatus.Name" xml:space="preserve">
     <value>ブランチの状態</value>
@@ -28730,16 +28730,16 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
     <value>GitHub でリポジトリまたは組織の Issue を、選んだ条件で絞り込んで開きます。</value>
   </data>
   <data name="Integrations.GitHub.Actions.OpenPullRequestList.Name" xml:space="preserve">
-    <value>プル リクエスト一覧を開く</value>
+    <value>プルリクエスト一覧を開く</value>
   </data>
   <data name="Integrations.GitHub.Actions.OpenPullRequestList.Description" xml:space="preserve">
-    <value>GitHub でリポジトリまたは組織のオープンなプル リクエストを、選んだ条件で絞り込んで開きます。</value>
+    <value>GitHub でリポジトリまたは組織のオープンなプルリクエストを、選んだ条件で絞り込んで開きます。</value>
   </data>
   <data name="Integrations.GitHub.Actions.OpenReviewQueue.Name" xml:space="preserve">
     <value>レビュー待ちを開く</value>
   </data>
   <data name="Integrations.GitHub.Actions.OpenReviewQueue.Description" xml:space="preserve">
-    <value>すべてのリポジトリで、レビューを依頼されているオープンなプル リクエストを開きます。</value>
+    <value>すべてのリポジトリで、レビューを依頼されているオープンなプルリクエストを開きます。</value>
   </data>
   <data name="Integrations.GitHub.Actions.OpenNotifications.Name" xml:space="preserve">
     <value>通知を開く</value>
@@ -28898,7 +28898,7 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
     <value>レビュアー</value>
   </data>
   <data name="Integrations.GitHub.Actions.Params.ReviewerDescription" xml:space="preserve">
-    <value>このログイン名にレビューを依頼しているプル リクエストです。このアカウントは @me で指定します。</value>
+    <value>このログイン名にレビューを依頼しているプルリクエストです。このアカウントは @me で指定します。</value>
   </data>
   <data name="Integrations.GitHub.Actions.Params.Draft" xml:space="preserve">
     <value>下書き</value>
@@ -28997,7 +28997,7 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
     <value>Issue</value>
   </data>
   <data name="Integrations.GitHub.Actions.Params.DataPullRequests" xml:space="preserve">
-    <value>プル リクエスト</value>
+    <value>プルリクエスト</value>
   </data>
   <data name="Integrations.GitHub.Actions.Params.DataWorkflowRuns" xml:space="preserve">
     <value>ワークフロー実行</value>

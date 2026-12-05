@@ -27664,10 +27664,10 @@ Esta cópia portátil não se atualiza sozinha. Baixe o ZIP portátil no site do
     <value>GitHub Actions</value>
   </data>
   <data name="Widgets.GitHub.Actions.Description" xml:space="preserve">
-    <value>Mostra as últimas execuções dos fluxos de trabalho do GitHub Actions com status e histórico.</value>
+    <value>Mostra as últimas execuções dos workflows do GitHub Actions com status e histórico.</value>
   </data>
   <data name="Widgets.GitHub.Actions.NoWorkflows" xml:space="preserve">
-    <value>Adicione um fluxo de trabalho nas configurações do widget.</value>
+    <value>Adicione um workflow nas configurações do widget.</value>
   </data>
   <data name="Widgets.GitHub.Actions.NoRuns" xml:space="preserve">
     <value>Nenhuma execução ainda</value>
@@ -27694,10 +27694,10 @@ Esta cópia portátil não se atualiza sozinha. Baixe o ZIP portátil no site do
     <value>Compilação e testes</value>
   </data>
   <data name="Widgets.GitHub.Actions.Config.Workflows" xml:space="preserve">
-    <value>Fluxos de trabalho</value>
+    <value>Workflows</value>
   </data>
   <data name="Widgets.GitHub.Actions.Config.WorkflowsDescription" xml:space="preserve">
-    <value>Um por linha, até quatro: owner/name, opcionalmente com :arquivo-do-fluxo e @branch, por exemplo octocat/hello-world:ci.yml@main.</value>
+    <value>Um por linha, até quatro: owner/name, opcionalmente com :arquivo-do-workflow e @branch, por exemplo octocat/hello-world:ci.yml@main.</value>
   </data>
   <data name="Widgets.GitHub.Notifications.Name" xml:space="preserve">
     <value>Notificações do GitHub</value>
@@ -27863,7 +27863,7 @@ Esta cópia portátil não se atualiza sozinha. Baixe o ZIP portátil no site do
     <value>26 semanas</value>
   </data>
   <data name="Widgets.GitHub.ActivityFeed.Name" xml:space="preserve">
-    <value>Atividade do GitHub</value>
+    <value>Atividade recente do GitHub</value>
   </data>
   <data name="Widgets.GitHub.ActivityFeed.Description" xml:space="preserve">
     <value>Atividade recente em um ou mais repositórios.</value>
@@ -28418,7 +28418,7 @@ Esta cópia portátil não se atualiza sozinha. Baixe o ZIP portátil no site do
     <value>Repositório observado</value>
   </data>
   <data name="Integrations.GitHub.Variables.TemplateWorkflow" xml:space="preserve">
-    <value>Fluxo de trabalho observado</value>
+    <value>Workflow acompanhado</value>
   </data>
   <data name="Integrations.GitHub.Events.IssuesCategory" xml:space="preserve">
     <value>Issues do GitHub</value>

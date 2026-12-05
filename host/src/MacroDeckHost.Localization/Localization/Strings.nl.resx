@@ -27214,7 +27214,7 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
     <value>Beveiligingswaarschuwingen</value>
   </data>
   <data name="Integrations.GitHub.Config.SecurityAlertsDescription" xml:space="preserve">
-    <value>Waarschuwingen van Dependabot, codescans en geheimscans lezen.</value>
+    <value>Waarschuwingen van Dependabot, codescans en secretscans lezen.</value>
   </data>
   <data name="Integrations.GitHub.Config.ProjectsLabel" xml:space="preserve">
     <value>Projecten</value>
@@ -27558,29 +27558,29 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
     <value>Afgelopen 12 maanden</value>
   </data>
   <data name="Widgets.GitHub.PullRequests.Name" xml:space="preserve">
-    <value>GitHub-pullrequests</value>
+    <value>GitHub-pull requests</value>
   </data>
   <data name="Widgets.GitHub.PullRequests.Description" xml:space="preserve">
-    <value>Telt en toont open GitHub-pullrequests, ook je reviewwachtrij.</value>
+    <value>Telt en toont open GitHub-pull requests, ook je reviewwachtrij.</value>
   </data>
   <data name="Widgets.GitHub.PullRequests.CounterLabel" xml:space="preserve">
-    <value>Open pullrequests</value>
+    <value>Open pull requests</value>
   </data>
   <data name="Widgets.GitHub.PullRequests.ReviewQueueLabel" xml:space="preserve">
     <value>Reviewverzoeken</value>
   </data>
   <data name="Widgets.GitHub.PullRequests.Empty" xml:space="preserve">
-    <value>Geen open pullrequests</value>
+    <value>Geen open pull requests</value>
   </data>
   <data name="Widgets.GitHub.PullRequests.ReviewQueueEmpty" xml:space="preserve">
     <value>Niets wacht op je review</value>
   </data>
   <data name="Widgets.GitHub.PullRequests.Summary.One" xml:space="preserve">
-    <value>{count} open pullrequest</value>
+    <value>{count} open pull request</value>
     <comment>[plural]</comment>
   </data>
   <data name="Widgets.GitHub.PullRequests.Summary.Other" xml:space="preserve">
-    <value>{count} open pullrequests</value>
+    <value>{count} open pull requests</value>
     <comment>[plural]</comment>
   </data>
   <data name="Widgets.GitHub.PullRequests.ReviewQueueSummary.One" xml:space="preserve">
@@ -27628,19 +27628,19 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
     <value>Alleen mijn reviewverzoeken</value>
   </data>
   <data name="Widgets.GitHub.PullRequests.Config.ReviewRequestedDescription" xml:space="preserve">
-    <value>Toont pullrequests uit alle repository's die wachten op een review van dit account of een van zijn teams.</value>
+    <value>Toont pull requests uit alle repository's die wachten op een review van dit account of een van zijn teams.</value>
   </data>
   <data name="Widgets.GitHub.PullRequests.Config.AuthorDescription" xml:space="preserve">
-    <value>Een GitHub-gebruikersnaam, of @me voor jezelf. Zonder filter worden je eigen pullrequests getoond.</value>
+    <value>Een GitHub-gebruikersnaam, of @me voor jezelf. Zonder filter worden je eigen pull requests getoond.</value>
   </data>
   <data name="Widgets.GitHub.PullRequests.Config.Reviewer" xml:space="preserve">
     <value>Gereviewd door</value>
   </data>
   <data name="Widgets.GitHub.PullRequests.Config.ReviewerDescription" xml:space="preserve">
-    <value>Alleen pullrequests die deze GitHub-gebruiker heeft gereviewd. Gebruik @me voor jezelf.</value>
+    <value>Alleen pull requests die deze GitHub-gebruiker heeft gereviewd. Gebruik @me voor jezelf.</value>
   </data>
   <data name="Widgets.GitHub.PullRequests.Config.LabelsDescription" xml:space="preserve">
-    <value>Scheid met komma's. Pullrequests moeten elk label hebben.</value>
+    <value>Scheid met komma's. Pull requests moeten elk label hebben.</value>
   </data>
   <data name="Widgets.GitHub.PullRequests.Config.Draft" xml:space="preserve">
     <value>Concepten</value>
@@ -27738,7 +27738,7 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
     <value>Review gevraagd</value>
   </data>
   <data name="Widgets.GitHub.Notifications.Reason.SecurityAlert" xml:space="preserve">
-    <value>Beveiligingsmelding</value>
+    <value>Beveiligingswaarschuwing</value>
   </data>
   <data name="Widgets.GitHub.Notifications.Reason.StateChange" xml:space="preserve">
     <value>Statuswijziging</value>
@@ -27762,7 +27762,7 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
     <value>GitHub-repository</value>
   </data>
   <data name="Widgets.GitHub.Repository.Description" xml:space="preserve">
-    <value>Toont sterren, forks, volgers, open issues en pullrequests en de nieuwste release van een GitHub-repository.</value>
+    <value>Toont sterren, forks, volgers, open issues en pull requests en de nieuwste release van een GitHub-repository.</value>
   </data>
   <data name="Widgets.GitHub.Repository.NoRepository" xml:space="preserve">
     <value>Kies een repository in de widgetinstellingen.</value>
@@ -27863,7 +27863,7 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
     <value>26 weken</value>
   </data>
   <data name="Widgets.GitHub.ActivityFeed.Name" xml:space="preserve">
-    <value>GitHub-activiteit</value>
+    <value>Recente GitHub-activiteit</value>
   </data>
   <data name="Widgets.GitHub.ActivityFeed.Description" xml:space="preserve">
     <value>Recente activiteit in een of meer repository's.</value>
@@ -27965,7 +27965,7 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
     <value>Nog geen release</value>
   </data>
   <data name="Widgets.GitHub.Releases.Prerelease" xml:space="preserve">
-    <value>{version} (voorlopige versie)</value>
+    <value>{version} (pre-release)</value>
   </data>
   <data name="Widgets.GitHub.Releases.Detail.One" xml:space="preserve">
     <value>{repository} · {count} download</value>
@@ -27979,10 +27979,10 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
     <value>{repository} · {time}</value>
   </data>
   <data name="Widgets.GitHub.Releases.Config.Prereleases" xml:space="preserve">
-    <value>Voorlopige versies meenemen</value>
+    <value>Pre-releases meenemen</value>
   </data>
   <data name="Widgets.GitHub.Releases.Config.PrereleasesDescription" xml:space="preserve">
-    <value>Toont de nieuwste release, ook als die als voorlopige versie is gemarkeerd.</value>
+    <value>Toont de nieuwste release, ook als die als pre-release is gemarkeerd.</value>
   </data>
   <data name="Widgets.GitHub.Deployments.Name" xml:space="preserve">
     <value>GitHub-deployments</value>
@@ -28508,10 +28508,10 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
     <value>De nieuwste deployment van een omgeving heeft een nieuwe status gemeld.</value>
   </data>
   <data name="Integrations.GitHub.Events.NewSecurityAlertName" xml:space="preserve">
-    <value>Nieuwe beveiligingsmelding</value>
+    <value>Nieuwe beveiligingswaarschuwing</value>
   </data>
   <data name="Integrations.GitHub.Events.NewSecurityAlertDescription" xml:space="preserve">
-    <value>Dependabot, codescanning of geheimscanning heeft een nieuwe melding gegeven in een repository.</value>
+    <value>Dependabot, een codescan of een secretscan heeft een nieuwe waarschuwing gegeven in een repository.</value>
   </data>
   <data name="Integrations.GitHub.Events.StatusChangedName" xml:space="preserve">
     <value>GitHub-status gewijzigd</value>
@@ -28535,7 +28535,7 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
     <value>Repository</value>
   </data>
   <data name="Integrations.GitHub.Events.Params.RepositoryDescription" xml:space="preserve">
-    <value>Een repository als eigenaar/naam. Laat leeg voor de gevolgde repository's van het account.</value>
+    <value>Een repository in de vorm owner/name. Laat leeg voor de gevolgde repository's van het account.</value>
   </data>
   <data name="Integrations.GitHub.Events.Params.WatchedRepositories" xml:space="preserve">
     <value>Gevolgde repository's</value>
@@ -28670,7 +28670,7 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
     <value>Tool</value>
   </data>
   <data name="Integrations.GitHub.Events.Params.ToolDescription" xml:space="preserve">
-    <value>Reageer alleen op meldingen van deze tool. Laat leeg voor alle tools.</value>
+    <value>Reageer alleen op waarschuwingen van deze tool. Laat leeg voor alle tools.</value>
   </data>
   <data name="Integrations.GitHub.Events.Params.AllTools" xml:space="preserve">
     <value>Alle tools</value>
@@ -28679,10 +28679,10 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
     <value>Dependabot</value>
   </data>
   <data name="Integrations.GitHub.Events.Params.ToolCodeScanning" xml:space="preserve">
-    <value>Codescanning</value>
+    <value>Codescan</value>
   </data>
   <data name="Integrations.GitHub.Events.Params.ToolSecretScanning" xml:space="preserve">
-    <value>Geheimscanning</value>
+    <value>Secretscan</value>
   </data>
   <data name="Integrations.GitHub.Events.Params.Severity" xml:space="preserve">
     <value>Ernst</value>
@@ -28739,7 +28739,7 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
     <value>Reviewwachtrij openen</value>
   </data>
   <data name="Integrations.GitHub.Actions.OpenReviewQueue.Description" xml:space="preserve">
-    <value>Opent alle openstaande pull requests die om je review vragen, in alle repositories.</value>
+    <value>Opent alle openstaande pull requests die om je review vragen, in alle repository's.</value>
   </data>
   <data name="Integrations.GitHub.Actions.OpenNotifications.Name" xml:space="preserve">
     <value>Meldingen openen</value>
@@ -29006,7 +29006,7 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
     <value>Releases</value>
   </data>
   <data name="Integrations.GitHub.Actions.Params.DataRepositories" xml:space="preserve">
-    <value>Repositories</value>
+    <value>Repository's</value>
   </data>
   <data name="Integrations.GitHub.Actions.Errors.NoAccount" xml:space="preserve">
     <value>Koppel eerst een GitHub-account bij Integraties.</value>

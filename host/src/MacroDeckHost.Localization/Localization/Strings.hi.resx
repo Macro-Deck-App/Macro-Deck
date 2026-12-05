@@ -27558,29 +27558,29 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
     <value>पिछले 12 महीने</value>
   </data>
   <data name="Widgets.GitHub.PullRequests.Name" xml:space="preserve">
-    <value>GitHub पुल अनुरोध</value>
+    <value>GitHub पुल रिक्वेस्ट</value>
   </data>
   <data name="Widgets.GitHub.PullRequests.Description" xml:space="preserve">
-    <value>GitHub के खुले पुल अनुरोध गिनता और सूचीबद्ध करता है, आपकी समीक्षा कतार सहित।</value>
+    <value>GitHub के खुले पुल रिक्वेस्ट गिनता और सूचीबद्ध करता है, आपकी समीक्षा कतार सहित।</value>
   </data>
   <data name="Widgets.GitHub.PullRequests.CounterLabel" xml:space="preserve">
-    <value>खुले पुल अनुरोध</value>
+    <value>खुले पुल रिक्वेस्ट</value>
   </data>
   <data name="Widgets.GitHub.PullRequests.ReviewQueueLabel" xml:space="preserve">
     <value>समीक्षा अनुरोध</value>
   </data>
   <data name="Widgets.GitHub.PullRequests.Empty" xml:space="preserve">
-    <value>कोई खुला पुल अनुरोध नहीं</value>
+    <value>कोई खुला पुल रिक्वेस्ट नहीं</value>
   </data>
   <data name="Widgets.GitHub.PullRequests.ReviewQueueEmpty" xml:space="preserve">
     <value>आपकी समीक्षा की प्रतीक्षा में कुछ भी नहीं है</value>
   </data>
   <data name="Widgets.GitHub.PullRequests.Summary.One" xml:space="preserve">
-    <value>खुले पुल अनुरोध: {count}</value>
+    <value>खुले पुल रिक्वेस्ट: {count}</value>
     <comment>[plural]</comment>
   </data>
   <data name="Widgets.GitHub.PullRequests.Summary.Other" xml:space="preserve">
-    <value>खुले पुल अनुरोध: {count}</value>
+    <value>खुले पुल रिक्वेस्ट: {count}</value>
     <comment>[plural]</comment>
   </data>
   <data name="Widgets.GitHub.PullRequests.ReviewQueueSummary.One" xml:space="preserve">
@@ -27628,19 +27628,19 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
     <value>केवल मेरे समीक्षा अनुरोध</value>
   </data>
   <data name="Widgets.GitHub.PullRequests.Config.ReviewRequestedDescription" xml:space="preserve">
-    <value>सभी रिपॉज़िटरी के वे पुल अनुरोध दिखाता है जो इस खाते या इसकी किसी टीम की समीक्षा की प्रतीक्षा में हैं।</value>
+    <value>सभी रिपॉज़िटरी के वे पुल रिक्वेस्ट दिखाता है जो इस खाते या इसकी किसी टीम की समीक्षा की प्रतीक्षा में हैं।</value>
   </data>
   <data name="Widgets.GitHub.PullRequests.Config.AuthorDescription" xml:space="preserve">
-    <value>GitHub उपयोगकर्ता नाम, या अपने लिए @me। बिना फ़िल्टर के आपके अपने पुल अनुरोध दिखाए जाते हैं।</value>
+    <value>GitHub उपयोगकर्ता नाम, या अपने लिए @me। बिना फ़िल्टर के आपके अपने पुल रिक्वेस्ट दिखाए जाते हैं।</value>
   </data>
   <data name="Widgets.GitHub.PullRequests.Config.Reviewer" xml:space="preserve">
     <value>समीक्षक</value>
   </data>
   <data name="Widgets.GitHub.PullRequests.Config.ReviewerDescription" xml:space="preserve">
-    <value>केवल वे पुल अनुरोध जिनकी समीक्षा इस GitHub उपयोगकर्ता ने की है। अपने लिए @me का उपयोग करें।</value>
+    <value>केवल वे पुल रिक्वेस्ट जिनकी समीक्षा इस GitHub उपयोगकर्ता ने की है। अपने लिए @me का उपयोग करें।</value>
   </data>
   <data name="Widgets.GitHub.PullRequests.Config.LabelsDescription" xml:space="preserve">
-    <value>अल्पविराम से अलग करें। पुल अनुरोधों पर हर लेबल होना चाहिए।</value>
+    <value>अल्पविराम से अलग करें। पुल रिक्वेस्ट पर हर लेबल होना चाहिए।</value>
   </data>
   <data name="Widgets.GitHub.PullRequests.Config.Draft" xml:space="preserve">
     <value>ड्राफ़्ट</value>
@@ -27762,7 +27762,7 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
     <value>GitHub रिपॉज़िटरी</value>
   </data>
   <data name="Widgets.GitHub.Repository.Description" xml:space="preserve">
-    <value>GitHub रिपॉज़िटरी के स्टार, फ़ोर्क, वॉचर, खुले इश्यू और पुल अनुरोध तथा नवीनतम रिलीज़ दिखाता है।</value>
+    <value>GitHub रिपॉज़िटरी के स्टार, फ़ोर्क, वॉचर, खुले इश्यू और पुल रिक्वेस्ट तथा नवीनतम रिलीज़ दिखाता है।</value>
   </data>
   <data name="Widgets.GitHub.Repository.NoRepository" xml:space="preserve">
     <value>विजेट सेटिंग में एक रिपॉज़िटरी चुनें।</value>
@@ -28415,7 +28415,7 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
     <value>{repository} में {workflow} का रन टाइम</value>
   </data>
   <data name="Integrations.GitHub.Variables.TemplateRepository" xml:space="preserve">
-    <value>देखी जा रही रिपॉजिटरी</value>
+    <value>देखी जा रही रिपॉज़िटरी</value>
   </data>
   <data name="Integrations.GitHub.Variables.TemplateWorkflow" xml:space="preserve">
     <value>देखा जा रहा वर्कफ़्लो</value>
@@ -28508,10 +28508,10 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
     <value>किसी एनवायरनमेंट के नवीनतम डिप्लॉयमेंट ने नई स्थिति बताई।</value>
   </data>
   <data name="Integrations.GitHub.Events.NewSecurityAlertName" xml:space="preserve">
-    <value>नई सुरक्षा चेतावनी</value>
+    <value>नया सुरक्षा अलर्ट</value>
   </data>
   <data name="Integrations.GitHub.Events.NewSecurityAlertDescription" xml:space="preserve">
-    <value>Dependabot, कोड स्कैनिंग या सीक्रेट स्कैनिंग ने रिपॉज़िटरी में नई चेतावनी दी।</value>
+    <value>Dependabot, कोड स्कैनिंग या सीक्रेट स्कैनिंग ने रिपॉज़िटरी में नया अलर्ट दिया।</value>
   </data>
   <data name="Integrations.GitHub.Events.StatusChangedName" xml:space="preserve">
     <value>GitHub स्थिति बदली</value>

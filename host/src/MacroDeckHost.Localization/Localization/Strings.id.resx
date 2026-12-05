@@ -27208,7 +27208,7 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
     <value>Tindakan yang mengubah GitHub</value>
   </data>
   <data name="Integrations.GitHub.Config.WriteActionsDescription" xml:space="preserve">
-    <value>Mengizinkan tindakan yang membuat issue atau menjalankan, menjalankan ulang, dan membatalkan workflow. GitHub hanya memberikannya dengan akses repositori penuh (repo).</value>
+    <value>Mengizinkan tindakan yang membuat isu atau menjalankan, menjalankan ulang, dan membatalkan alur kerja. GitHub hanya memberikannya dengan akses repositori penuh (repo).</value>
   </data>
   <data name="Integrations.GitHub.Config.SecurityAlertsLabel" xml:space="preserve">
     <value>Peringatan keamanan</value>
@@ -27664,13 +27664,13 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
     <value>GitHub Actions</value>
   </data>
   <data name="Widgets.GitHub.Actions.Description" xml:space="preserve">
-    <value>Menampilkan proses terbaru alur kerja GitHub Actions beserta status dan riwayatnya.</value>
+    <value>Menampilkan eksekusi terbaru alur kerja GitHub Actions beserta status dan riwayatnya.</value>
   </data>
   <data name="Widgets.GitHub.Actions.NoWorkflows" xml:space="preserve">
     <value>Tambahkan alur kerja di pengaturan widget.</value>
   </data>
   <data name="Widgets.GitHub.Actions.NoRuns" xml:space="preserve">
-    <value>Belum ada proses</value>
+    <value>Belum ada eksekusi</value>
   </data>
   <data name="Widgets.GitHub.Actions.Queued" xml:space="preserve">
     <value>Dalam antrean</value>
@@ -27697,7 +27697,7 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
     <value>Alur kerja</value>
   </data>
   <data name="Widgets.GitHub.Actions.Config.WorkflowsDescription" xml:space="preserve">
-    <value>Satu per baris, hingga empat: owner/name, opsional dengan :berkas-alur-kerja dan @cabang, misalnya octocat/hello-world:ci.yml@main.</value>
+    <value>Satu per baris, hingga empat: owner/name, opsional dengan :berkas-alur-kerja dan @branch, misalnya octocat/hello-world:ci.yml@main.</value>
   </data>
   <data name="Widgets.GitHub.Notifications.Name" xml:space="preserve">
     <value>Notifikasi GitHub</value>
@@ -27863,7 +27863,7 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
     <value>26 minggu</value>
   </data>
   <data name="Widgets.GitHub.ActivityFeed.Name" xml:space="preserve">
-    <value>Aktivitas GitHub</value>
+    <value>Aktivitas terbaru GitHub</value>
   </data>
   <data name="Widgets.GitHub.ActivityFeed.Description" xml:space="preserve">
     <value>Aktivitas terbaru di satu atau beberapa repositori.</value>
@@ -28358,7 +28358,7 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
     <value>Notifikasi belum dibaca</value>
   </data>
   <data name="Integrations.GitHub.Variables.AssignedIssues" xml:space="preserve">
-    <value>Issue terbuka yang ditugaskan kepada saya</value>
+    <value>Isu terbuka yang ditugaskan kepada saya</value>
   </data>
   <data name="Integrations.GitHub.Variables.AuthoredPullRequests" xml:space="preserve">
     <value>Pull request terbuka saya</value>
@@ -28385,7 +28385,7 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
     <value>Pemantau {repository}</value>
   </data>
   <data name="Integrations.GitHub.Variables.OpenIssues" xml:space="preserve">
-    <value>Issue terbuka di {repository}</value>
+    <value>Isu terbuka di {repository}</value>
   </data>
   <data name="Integrations.GitHub.Variables.OpenPullRequests" xml:space="preserve">
     <value>Pull request terbuka di {repository}</value>
@@ -28412,7 +28412,7 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
     <value>Hasil {workflow} di {repository}</value>
   </data>
   <data name="Integrations.GitHub.Variables.WorkflowDuration" xml:space="preserve">
-    <value>Waktu proses {workflow} di {repository}</value>
+    <value>Durasi eksekusi {workflow} di {repository}</value>
   </data>
   <data name="Integrations.GitHub.Variables.TemplateRepository" xml:space="preserve">
     <value>Repositori yang dipantau</value>
@@ -28421,7 +28421,7 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
     <value>Alur kerja yang dipantau</value>
   </data>
   <data name="Integrations.GitHub.Events.IssuesCategory" xml:space="preserve">
-    <value>Issue GitHub</value>
+    <value>Isu GitHub</value>
   </data>
   <data name="Integrations.GitHub.Events.PullRequestsCategory" xml:space="preserve">
     <value>Pull request GitHub</value>
@@ -28436,22 +28436,22 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
     <value>Status GitHub</value>
   </data>
   <data name="Integrations.GitHub.Events.NewIssueName" xml:space="preserve">
-    <value>Issue baru</value>
+    <value>Isu baru</value>
   </data>
   <data name="Integrations.GitHub.Events.NewIssueDescription" xml:space="preserve">
-    <value>Seseorang membuka issue di repositori.</value>
+    <value>Seseorang membuka isu di repositori.</value>
   </data>
   <data name="Integrations.GitHub.Events.IssueAssignedName" xml:space="preserve">
-    <value>Issue ditugaskan</value>
+    <value>Isu ditugaskan</value>
   </data>
   <data name="Integrations.GitHub.Events.IssueAssignedDescription" xml:space="preserve">
-    <value>Issue ditugaskan kepada seseorang. Pilih penerima tugas agar hanya bereaksi terhadap penugasan ke akun tersebut.</value>
+    <value>Isu ditugaskan kepada seseorang. Pilih penerima tugas agar hanya bereaksi terhadap penugasan ke akun tersebut.</value>
   </data>
   <data name="Integrations.GitHub.Events.IssueClosedName" xml:space="preserve">
-    <value>Issue ditutup</value>
+    <value>Isu ditutup</value>
   </data>
   <data name="Integrations.GitHub.Events.IssueClosedDescription" xml:space="preserve">
-    <value>Seseorang menutup issue di repositori.</value>
+    <value>Seseorang menutup isu di repositori.</value>
   </data>
   <data name="Integrations.GitHub.Events.NewPullRequestName" xml:space="preserve">
     <value>Pull request baru</value>
@@ -28472,22 +28472,22 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
     <value>Pull request digabungkan di repositori.</value>
   </data>
   <data name="Integrations.GitHub.Events.WorkflowStartedName" xml:space="preserve">
-    <value>Eksekusi workflow dimulai</value>
+    <value>Eksekusi alur kerja dimulai</value>
   </data>
   <data name="Integrations.GitHub.Events.WorkflowStartedDescription" xml:space="preserve">
-    <value>Eksekusi workflow GitHub Actions, atau percobaan barunya, dimulai.</value>
+    <value>Eksekusi alur kerja GitHub Actions, atau percobaan barunya, dimulai.</value>
   </data>
   <data name="Integrations.GitHub.Events.WorkflowCompletedName" xml:space="preserve">
-    <value>Eksekusi workflow selesai</value>
+    <value>Eksekusi alur kerja selesai</value>
   </data>
   <data name="Integrations.GitHub.Events.WorkflowCompletedDescription" xml:space="preserve">
-    <value>Eksekusi workflow GitHub Actions selesai, apa pun hasilnya.</value>
+    <value>Eksekusi alur kerja GitHub Actions selesai, apa pun hasilnya.</value>
   </data>
   <data name="Integrations.GitHub.Events.WorkflowFailedName" xml:space="preserve">
-    <value>Eksekusi workflow gagal</value>
+    <value>Eksekusi alur kerja gagal</value>
   </data>
   <data name="Integrations.GitHub.Events.WorkflowFailedDescription" xml:space="preserve">
-    <value>Eksekusi workflow GitHub Actions berakhir dengan kegagalan, waktu habis, atau kegagalan saat memulai.</value>
+    <value>Eksekusi alur kerja GitHub Actions berakhir dengan kegagalan, waktu habis, atau kegagalan saat memulai.</value>
   </data>
   <data name="Integrations.GitHub.Events.NewNotificationName" xml:space="preserve">
     <value>Notifikasi baru</value>
@@ -28574,16 +28574,16 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
     <value>Branch tujuan</value>
   </data>
   <data name="Integrations.GitHub.Events.Params.Workflow" xml:space="preserve">
-    <value>Workflow</value>
+    <value>Alur kerja</value>
   </data>
   <data name="Integrations.GitHub.Events.Params.WorkflowDescription" xml:space="preserve">
-    <value>Nama file workflow, misalnya ci.yml. Biarkan kosong untuk semua workflow.</value>
+    <value>Nama file alur kerja, misalnya ci.yml. Biarkan kosong untuk semua alur kerja.</value>
   </data>
   <data name="Integrations.GitHub.Events.Params.AllWorkflows" xml:space="preserve">
-    <value>Semua workflow</value>
+    <value>Semua alur kerja</value>
   </data>
   <data name="Integrations.GitHub.Events.Params.WorkflowName" xml:space="preserve">
-    <value>Nama workflow</value>
+    <value>Nama alur kerja</value>
   </data>
   <data name="Integrations.GitHub.Events.Params.RunId" xml:space="preserve">
     <value>ID eksekusi</value>
@@ -28757,7 +28757,7 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
     <value>Buka eksekusi alur kerja terbaru</value>
   </data>
   <data name="Integrations.GitHub.Actions.OpenLatestWorkflowRun.Description" xml:space="preserve">
-    <value>Membuka eksekusi GitHub Actions terbaru sebuah repositori, bisa untuk satu alur kerja atau cabang saja.</value>
+    <value>Membuka eksekusi GitHub Actions terbaru sebuah repositori, bisa untuk satu alur kerja atau branch saja.</value>
   </data>
   <data name="Integrations.GitHub.Actions.OpenProject.Name" xml:space="preserve">
     <value>Buka proyek GitHub</value>
@@ -28775,7 +28775,7 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
     <value>Picu alur kerja</value>
   </data>
   <data name="Integrations.GitHub.Actions.TriggerWorkflow.Description" xml:space="preserve">
-    <value>Memulai alur kerja GitHub Actions yang mendukung eksekusi manual pada cabang atau tag.</value>
+    <value>Memulai alur kerja GitHub Actions yang mendukung eksekusi manual pada branch atau tag.</value>
   </data>
   <data name="Integrations.GitHub.Actions.RerunWorkflowRun.Name" xml:space="preserve">
     <value>Jalankan ulang eksekusi alur kerja</value>
@@ -28826,10 +28826,10 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
     <value>Buka pra-rilis terbaru jika lebih baru daripada rilis terakhir.</value>
   </data>
   <data name="Integrations.GitHub.Actions.Params.Branch" xml:space="preserve">
-    <value>Cabang</value>
+    <value>Branch</value>
   </data>
   <data name="Integrations.GitHub.Actions.Params.BranchDescription" xml:space="preserve">
-    <value>Hanya eksekusi pada cabang ini. Biarkan kosong untuk semua cabang.</value>
+    <value>Hanya eksekusi pada branch ini. Biarkan kosong untuk semua branch.</value>
   </data>
   <data name="Integrations.GitHub.Actions.Params.OwnerType" xml:space="preserve">
     <value>Jenis pemilik</value>
@@ -28940,10 +28940,10 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
     <value>Nomor isu</value>
   </data>
   <data name="Integrations.GitHub.Actions.Params.Ref" xml:space="preserve">
-    <value>Cabang atau tag</value>
+    <value>Branch atau tag</value>
   </data>
   <data name="Integrations.GitHub.Actions.Params.RefDescription" xml:space="preserve">
-    <value>Biarkan kosong untuk cabang bawaan repositori.</value>
+    <value>Biarkan kosong untuk branch bawaan repositori.</value>
   </data>
   <data name="Integrations.GitHub.Actions.Params.Inputs" xml:space="preserve">
     <value>Input alur kerja</value>
@@ -29033,7 +29033,7 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
     <value>Input alur kerja harus berupa objek JSON dengan nilai teks, angka, atau true dan false.</value>
   </data>
   <data name="Integrations.GitHub.Actions.Errors.EnterRef" xml:space="preserve">
-    <value>Masukkan cabang atau tag untuk menjalankan alur kerja.</value>
+    <value>Masukkan branch atau tag untuk menjalankan alur kerja.</value>
   </data>
   <data name="Integrations.GitHub.Actions.Errors.EnterRunId" xml:space="preserve">
     <value>Masukkan ID eksekusi alur kerja yang valid.</value>
@@ -29063,6 +29063,6 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
     <value>Eksekusi alur kerja masih dalam antrean atau sedang berjalan. Coba lagi setelah selesai.</value>
   </data>
   <data name="Integrations.GitHub.Actions.Errors.RunNotFailed" xml:space="preserve">
-    <value>Eksekusi alur kerja tidak memiliki job gagal untuk dijalankan ulang.</value>
+    <value>Eksekusi alur kerja tidak memiliki tugas gagal untuk dijalankan ulang.</value>
   </data>
 </root>

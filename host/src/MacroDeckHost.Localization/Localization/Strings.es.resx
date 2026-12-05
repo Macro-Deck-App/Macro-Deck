@@ -27186,7 +27186,7 @@ Esta copia portátil no se actualiza sola. Descarga el ZIP portátil desde el si
     <value>Acciones que modifican GitHub</value>
   </data>
   <data name="Integrations.GitHub.Config.WriteActionsDescription" xml:space="preserve">
-    <value>Permite acciones que crean issues o ejecutan, vuelven a ejecutar y cancelan workflows. GitHub solo lo concede con acceso completo a los repositorios (repo).</value>
+    <value>Permite acciones que crean issues o ejecutan, vuelven a ejecutar y cancelan flujos de trabajo. GitHub solo lo concede con acceso completo a los repositorios (repo).</value>
   </data>
   <data name="Integrations.GitHub.Config.SecurityAlertsLabel" xml:space="preserve">
     <value>Alertas de seguridad</value>
@@ -27841,7 +27841,7 @@ Esta copia portátil no se actualiza sola. Descarga el ZIP portátil desde el si
     <value>26 semanas</value>
   </data>
   <data name="Widgets.GitHub.ActivityFeed.Name" xml:space="preserve">
-    <value>Actividad de GitHub</value>
+    <value>Actividad reciente de GitHub</value>
   </data>
   <data name="Widgets.GitHub.ActivityFeed.Description" xml:space="preserve">
     <value>Actividad reciente en uno o varios repositorios.</value>
@@ -28450,22 +28450,22 @@ Esta copia portátil no se actualiza sola. Descarga el ZIP portátil desde el si
     <value>Se fusionó una pull request en un repositorio.</value>
   </data>
   <data name="Integrations.GitHub.Events.WorkflowStartedName" xml:space="preserve">
-    <value>Ejecución de workflow iniciada</value>
+    <value>Ejecución de flujo de trabajo iniciada</value>
   </data>
   <data name="Integrations.GitHub.Events.WorkflowStartedDescription" xml:space="preserve">
-    <value>Comenzó una ejecución de un workflow de GitHub Actions, o un nuevo intento de ella.</value>
+    <value>Comenzó una ejecución de un flujo de trabajo de GitHub Actions, o un nuevo intento de ella.</value>
   </data>
   <data name="Integrations.GitHub.Events.WorkflowCompletedName" xml:space="preserve">
-    <value>Ejecución de workflow completada</value>
+    <value>Ejecución de flujo de trabajo completada</value>
   </data>
   <data name="Integrations.GitHub.Events.WorkflowCompletedDescription" xml:space="preserve">
-    <value>Terminó una ejecución de un workflow de GitHub Actions, sea cual sea su resultado.</value>
+    <value>Terminó una ejecución de un flujo de trabajo de GitHub Actions, sea cual sea su resultado.</value>
   </data>
   <data name="Integrations.GitHub.Events.WorkflowFailedName" xml:space="preserve">
-    <value>Ejecución de workflow fallida</value>
+    <value>Ejecución de flujo de trabajo fallida</value>
   </data>
   <data name="Integrations.GitHub.Events.WorkflowFailedDescription" xml:space="preserve">
-    <value>Una ejecución de un workflow de GitHub Actions terminó con un fallo, un tiempo de espera agotado o un fallo de inicio.</value>
+    <value>Una ejecución de un flujo de trabajo de GitHub Actions terminó con un fallo, un tiempo de espera agotado o un fallo de inicio.</value>
   </data>
   <data name="Integrations.GitHub.Events.NewNotificationName" xml:space="preserve">
     <value>Nueva notificación</value>
@@ -28552,16 +28552,16 @@ Esta copia portátil no se actualiza sola. Descarga el ZIP portátil desde el si
     <value>Rama de destino</value>
   </data>
   <data name="Integrations.GitHub.Events.Params.Workflow" xml:space="preserve">
-    <value>Workflow</value>
+    <value>Flujo de trabajo</value>
   </data>
   <data name="Integrations.GitHub.Events.Params.WorkflowDescription" xml:space="preserve">
-    <value>El nombre del archivo del workflow, por ejemplo ci.yml. Déjalo vacío para todos los workflows.</value>
+    <value>El nombre del archivo del flujo de trabajo, por ejemplo ci.yml. Déjalo vacío para todos los flujos de trabajo.</value>
   </data>
   <data name="Integrations.GitHub.Events.Params.AllWorkflows" xml:space="preserve">
-    <value>Todos los workflows</value>
+    <value>Todos los flujos de trabajo</value>
   </data>
   <data name="Integrations.GitHub.Events.Params.WorkflowName" xml:space="preserve">
-    <value>Nombre del workflow</value>
+    <value>Nombre del flujo de trabajo</value>
   </data>
   <data name="Integrations.GitHub.Events.Params.RunId" xml:space="preserve">
     <value>ID de ejecución</value>
@@ -28795,7 +28795,7 @@ Esta copia portátil no se actualiza sola. Descarga el ZIP portátil desde el si
     <value>owner/name</value>
   </data>
   <data name="Integrations.GitHub.Actions.Params.WorkflowOptionalDescription" xml:space="preserve">
-    <value>El nombre del archivo del flujo de trabajo, como ci.yml, o su ID. Déjalo vacío para cualquier flujo.</value>
+    <value>El nombre del archivo del flujo de trabajo, como ci.yml, o su ID. Déjalo vacío para cualquier flujo de trabajo.</value>
   </data>
   <data name="Integrations.GitHub.Actions.Params.IncludePrereleases" xml:space="preserve">
     <value>Incluir versiones preliminares</value>

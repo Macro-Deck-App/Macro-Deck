@@ -27744,7 +27744,7 @@ Macro Deck 是通过 APT 软件源安装的，因此新版本在那里发布后�
     <value>GitHub 仓库</value>
   </data>
   <data name="Widgets.GitHub.Repository.Description" xml:space="preserve">
-    <value>显示 GitHub 仓库的星标、复刻、关注者、未关闭的议题和拉取请求以及最新发布。</value>
+    <value>显示 GitHub 仓库的星标、复刻、关注者、未关闭的议题和拉取请求以及最新发行版。</value>
   </data>
   <data name="Widgets.GitHub.Repository.NoRepository" xml:space="preserve">
     <value>在组件设置中选择一个仓库。</value>
@@ -27759,7 +27759,7 @@ Macro Deck 是通过 APT 软件源安装的，因此新版本在那里发布后�
     <value>关注者</value>
   </data>
   <data name="Widgets.GitHub.Repository.LatestRelease" xml:space="preserve">
-    <value>最新发布</value>
+    <value>最新发行版</value>
   </data>
   <data name="Widgets.GitHub.Repository.Downloads" xml:space="preserve">
     <value>下载次数</value>
@@ -27887,7 +27887,7 @@ Macro Deck 是通过 APT 软件源安装的，因此新版本在那里发布后�
     <value>{actor} 推送到了 {target}</value>
   </data>
   <data name="Widgets.GitHub.ActivityFeed.Event.Released" xml:space="preserve">
-    <value>{actor} 发布了版本 {target}</value>
+    <value>{actor} 发布了发行版 {target}</value>
   </data>
   <data name="Widgets.GitHub.ActivityFeed.Event.Created" xml:space="preserve">
     <value>{actor} 创建了 {target}</value>
@@ -27929,25 +27929,25 @@ Macro Deck 是通过 APT 软件源安装的，因此新版本在那里发布后�
     <value>推送</value>
   </data>
   <data name="Widgets.GitHub.ActivityFeed.Config.TypeReleases" xml:space="preserve">
-    <value>版本发布</value>
+    <value>发行版</value>
   </data>
   <data name="Widgets.GitHub.ActivityFeed.Config.TypeOther" xml:space="preserve">
     <value>其他动态</value>
   </data>
   <data name="Widgets.GitHub.Releases.Name" xml:space="preserve">
-    <value>GitHub 版本发布</value>
+    <value>GitHub 发行版</value>
   </data>
   <data name="Widgets.GitHub.Releases.Description" xml:space="preserve">
-    <value>一个或多个仓库的最新版本及其下载次数。</value>
+    <value>一个或多个仓库的最新发行版及其下载次数。</value>
   </data>
   <data name="Widgets.GitHub.Releases.Empty" xml:space="preserve">
-    <value>没有版本</value>
+    <value>没有发行版</value>
   </data>
   <data name="Widgets.GitHub.Releases.NoRelease" xml:space="preserve">
-    <value>暂无版本</value>
+    <value>暂无发行版</value>
   </data>
   <data name="Widgets.GitHub.Releases.Prerelease" xml:space="preserve">
-    <value>{version}（预发布）</value>
+    <value>{version}（预发行版）</value>
   </data>
   <data name="Widgets.GitHub.Releases.Detail.One" xml:space="preserve">
     <value>{repository} · {count} 次下载</value>
@@ -27961,10 +27961,10 @@ Macro Deck 是通过 APT 软件源安装的，因此新版本在那里发布后�
     <value>{repository} · {time}</value>
   </data>
   <data name="Widgets.GitHub.Releases.Config.Prereleases" xml:space="preserve">
-    <value>包含预发布版本</value>
+    <value>包含预发行版</value>
   </data>
   <data name="Widgets.GitHub.Releases.Config.PrereleasesDescription" xml:space="preserve">
-    <value>即使最新版本被标记为预发布也显示它。</value>
+    <value>即使最新发行版被标记为预发行版也显示它。</value>
   </data>
   <data name="Widgets.GitHub.Deployments.Name" xml:space="preserve">
     <value>GitHub 部署</value>
@@ -28616,7 +28616,7 @@ Macro Deck 是通过 APT 软件源安装的，因此新版本在那里发布后�
     <value>仅响应正式发行版或仅响应预发行版。留空则两者都响应。</value>
   </data>
   <data name="Integrations.GitHub.Events.Params.AllReleaseTypes" xml:space="preserve">
-    <value>正式版和预发行版</value>
+    <value>正式发行版和预发行版</value>
   </data>
   <data name="Integrations.GitHub.Events.Params.ReleaseTypeRelease" xml:space="preserve">
     <value>正式发行版</value>

@@ -27208,7 +27208,7 @@ Macro Deck установлен из репозитория APT, поэтому 
     <value>Действия, изменяющие GitHub</value>
   </data>
   <data name="Integrations.GitHub.Config.WriteActionsDescription" xml:space="preserve">
-    <value>Разрешает действия, которые создают issues или запускают, перезапускают и отменяют workflow. GitHub предоставляет это только при полном доступе к репозиториям (repo).</value>
+    <value>Разрешает действия, которые создают задачи или запускают, перезапускают и отменяют рабочие процессы. GitHub предоставляет это только при полном доступе к репозиториям (repo).</value>
   </data>
   <data name="Integrations.GitHub.Config.SecurityAlertsLabel" xml:space="preserve">
     <value>Оповещения безопасности</value>
@@ -28418,7 +28418,7 @@ Macro Deck установлен из репозитория APT, поэтому 
     <value>Отслеживаемый репозиторий</value>
   </data>
   <data name="Integrations.GitHub.Variables.TemplateWorkflow" xml:space="preserve">
-    <value>Отслеживаемый workflow</value>
+    <value>Отслеживаемый рабочий процесс</value>
   </data>
   <data name="Integrations.GitHub.Events.IssuesCategory" xml:space="preserve">
     <value>Задачи GitHub</value>
@@ -28472,22 +28472,22 @@ Macro Deck установлен из репозитория APT, поэтому 
     <value>В репозитории слит pull request.</value>
   </data>
   <data name="Integrations.GitHub.Events.WorkflowStartedName" xml:space="preserve">
-    <value>Запуск workflow начат</value>
+    <value>Запуск рабочего процесса начат</value>
   </data>
   <data name="Integrations.GitHub.Events.WorkflowStartedDescription" xml:space="preserve">
-    <value>Начался запуск workflow GitHub Actions или его новая попытка.</value>
+    <value>Начался запуск рабочего процесса GitHub Actions или его новая попытка.</value>
   </data>
   <data name="Integrations.GitHub.Events.WorkflowCompletedName" xml:space="preserve">
-    <value>Запуск workflow завершён</value>
+    <value>Запуск рабочего процесса завершён</value>
   </data>
   <data name="Integrations.GitHub.Events.WorkflowCompletedDescription" xml:space="preserve">
-    <value>Запуск workflow GitHub Actions завершился, независимо от результата.</value>
+    <value>Запуск рабочего процесса GitHub Actions завершился, независимо от результата.</value>
   </data>
   <data name="Integrations.GitHub.Events.WorkflowFailedName" xml:space="preserve">
-    <value>Запуск workflow завершился ошибкой</value>
+    <value>Запуск рабочего процесса завершился ошибкой</value>
   </data>
   <data name="Integrations.GitHub.Events.WorkflowFailedDescription" xml:space="preserve">
-    <value>Запуск workflow GitHub Actions завершился ошибкой, превышением времени ожидания или ошибкой запуска.</value>
+    <value>Запуск рабочего процесса GitHub Actions завершился ошибкой, превышением времени ожидания или ошибкой запуска.</value>
   </data>
   <data name="Integrations.GitHub.Events.NewNotificationName" xml:space="preserve">
     <value>Новое уведомление</value>
@@ -28574,16 +28574,16 @@ Macro Deck установлен из репозитория APT, поэтому 
     <value>Целевая ветка</value>
   </data>
   <data name="Integrations.GitHub.Events.Params.Workflow" xml:space="preserve">
-    <value>Workflow</value>
+    <value>Рабочий процесс</value>
   </data>
   <data name="Integrations.GitHub.Events.Params.WorkflowDescription" xml:space="preserve">
-    <value>Имя файла workflow, например ci.yml. Оставьте пустым для всех workflow.</value>
+    <value>Имя файла рабочего процесса, например ci.yml. Оставьте пустым для всех рабочих процессов.</value>
   </data>
   <data name="Integrations.GitHub.Events.Params.AllWorkflows" xml:space="preserve">
-    <value>Все workflow</value>
+    <value>Все рабочие процессы</value>
   </data>
   <data name="Integrations.GitHub.Events.Params.WorkflowName" xml:space="preserve">
-    <value>Название workflow</value>
+    <value>Название рабочего процесса</value>
   </data>
   <data name="Integrations.GitHub.Events.Params.RunId" xml:space="preserve">
     <value>ID запуска</value>

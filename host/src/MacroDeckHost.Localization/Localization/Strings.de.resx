@@ -27250,7 +27250,7 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
     <value>Beobachtete Workflows</value>
   </data>
   <data name="Integrations.GitHub.Config.WorkflowsDescription" xml:space="preserve">
-    <value>Workflows, deren Ausführungen Variablen und Auslöser folgen.</value>
+    <value>Workflows, deren Läufen Variablen und Auslöser folgen.</value>
   </data>
   <data name="Integrations.GitHub.Config.RefreshNormal" xml:space="preserve">
     <value>Normal</value>
@@ -27839,7 +27839,7 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
     <value>26 Wochen</value>
   </data>
   <data name="Widgets.GitHub.ActivityFeed.Name" xml:space="preserve">
-    <value>GitHub-Aktivitäten</value>
+    <value>Neueste GitHub-Aktivitäten</value>
   </data>
   <data name="Widgets.GitHub.ActivityFeed.Description" xml:space="preserve">
     <value>Neueste Aktivitäten in einem oder mehreren Repositorys.</value>
@@ -28328,7 +28328,7 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
     <value>Kritische Auswirkung</value>
   </data>
   <data name="Widgets.GitHub.Status.Sample.IncidentName" xml:space="preserve">
-    <value>Verzögerungen bei Actions-Ausführungen</value>
+    <value>Verzögerungen bei Actions-Läufen</value>
   </data>
   <data name="Integrations.GitHub.Variables.UnreadNotifications" xml:space="preserve">
     <value>Ungelesene Benachrichtigungen</value>
@@ -28709,13 +28709,13 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
     <value>Pull-Request-Liste öffnen</value>
   </data>
   <data name="Integrations.GitHub.Actions.OpenPullRequestList.Description" xml:space="preserve">
-    <value>Öffnet die offenen Pull Requests eines Repositorys oder einer Organisation auf GitHub, gefiltert nach deiner Wahl.</value>
+    <value>Öffnet die offenen Pull-Requests eines Repositorys oder einer Organisation auf GitHub, gefiltert nach deiner Wahl.</value>
   </data>
   <data name="Integrations.GitHub.Actions.OpenReviewQueue.Name" xml:space="preserve">
     <value>Review-Warteschlange öffnen</value>
   </data>
   <data name="Integrations.GitHub.Actions.OpenReviewQueue.Description" xml:space="preserve">
-    <value>Öffnet alle offenen Pull Requests, die dich um ein Review bitten, über alle Repositorys hinweg.</value>
+    <value>Öffnet alle offenen Pull-Requests, die dich um ein Review bitten, über alle Repositorys hinweg.</value>
   </data>
   <data name="Integrations.GitHub.Actions.OpenNotifications.Name" xml:space="preserve">
     <value>Benachrichtigungen öffnen</value>
@@ -28874,7 +28874,7 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
     <value>Reviewer</value>
   </data>
   <data name="Integrations.GitHub.Actions.Params.ReviewerDescription" xml:space="preserve">
-    <value>Pull Requests, die dieses Login um ein Review bitten, oder @me für dieses Konto.</value>
+    <value>Pull-Requests, die dieses Login um ein Review bitten, oder @me für dieses Konto.</value>
   </data>
   <data name="Integrations.GitHub.Actions.Params.Draft" xml:space="preserve">
     <value>Entwürfe</value>
@@ -28973,7 +28973,7 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
     <value>Issues</value>
   </data>
   <data name="Integrations.GitHub.Actions.Params.DataPullRequests" xml:space="preserve">
-    <value>Pull Requests</value>
+    <value>Pull-Requests</value>
   </data>
   <data name="Integrations.GitHub.Actions.Params.DataWorkflowRuns" xml:space="preserve">
     <value>Workflow-Läufe</value>

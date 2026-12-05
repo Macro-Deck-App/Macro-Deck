@@ -27863,7 +27863,7 @@
     <value>26 أسبوعًا</value>
   </data>
   <data name="Widgets.GitHub.ActivityFeed.Name" xml:space="preserve">
-    <value>نشاط GitHub</value>
+    <value>أحدث نشاط على GitHub</value>
   </data>
   <data name="Widgets.GitHub.ActivityFeed.Description" xml:space="preserve">
     <value>أحدث نشاط في مستودع واحد أو أكثر.</value>
@@ -28418,7 +28418,7 @@
     <value>المستودع المتابَع</value>
   </data>
   <data name="Integrations.GitHub.Variables.TemplateWorkflow" xml:space="preserve">
-    <value>سير العمل المتابَع</value>
+    <value>مسار العمل المتابَع</value>
   </data>
   <data name="Integrations.GitHub.Events.IssuesCategory" xml:space="preserve">
     <value>مشكلات GitHub</value>
@@ -28472,22 +28472,22 @@
     <value>تم دمج طلب سحب في مستودع.</value>
   </data>
   <data name="Integrations.GitHub.Events.WorkflowStartedName" xml:space="preserve">
-    <value>بدأ تشغيل سير العمل</value>
+    <value>بدأ تشغيل مسار العمل</value>
   </data>
   <data name="Integrations.GitHub.Events.WorkflowStartedDescription" xml:space="preserve">
-    <value>بدأ تشغيل سير عمل GitHub Actions أو محاولة جديدة منه.</value>
+    <value>بدأ تشغيل مسار عمل GitHub Actions أو محاولة جديدة منه.</value>
   </data>
   <data name="Integrations.GitHub.Events.WorkflowCompletedName" xml:space="preserve">
-    <value>اكتمل تشغيل سير العمل</value>
+    <value>اكتمل تشغيل مسار العمل</value>
   </data>
   <data name="Integrations.GitHub.Events.WorkflowCompletedDescription" xml:space="preserve">
-    <value>انتهى تشغيل سير عمل GitHub Actions أيًا كانت نتيجته.</value>
+    <value>انتهى تشغيل مسار عمل GitHub Actions أيًا كانت نتيجته.</value>
   </data>
   <data name="Integrations.GitHub.Events.WorkflowFailedName" xml:space="preserve">
-    <value>فشل تشغيل سير العمل</value>
+    <value>فشل تشغيل مسار العمل</value>
   </data>
   <data name="Integrations.GitHub.Events.WorkflowFailedDescription" xml:space="preserve">
-    <value>انتهى تشغيل سير عمل GitHub Actions بفشل أو انتهاء مهلة أو فشل في البدء.</value>
+    <value>انتهى تشغيل مسار عمل GitHub Actions بفشل أو انتهاء مهلة أو فشل في البدء.</value>
   </data>
   <data name="Integrations.GitHub.Events.NewNotificationName" xml:space="preserve">
     <value>إشعار جديد</value>
@@ -28574,16 +28574,16 @@
     <value>الفرع الهدف</value>
   </data>
   <data name="Integrations.GitHub.Events.Params.Workflow" xml:space="preserve">
-    <value>سير العمل</value>
+    <value>مسار العمل</value>
   </data>
   <data name="Integrations.GitHub.Events.Params.WorkflowDescription" xml:space="preserve">
-    <value>اسم ملف سير العمل، مثل ci.yml. اتركه فارغًا لكل مسارات العمل.</value>
+    <value>اسم ملف مسار العمل، مثل ci.yml. اتركه فارغًا لكل مسارات العمل.</value>
   </data>
   <data name="Integrations.GitHub.Events.Params.AllWorkflows" xml:space="preserve">
     <value>كل مسارات العمل</value>
   </data>
   <data name="Integrations.GitHub.Events.Params.WorkflowName" xml:space="preserve">
-    <value>اسم سير العمل</value>
+    <value>اسم مسار العمل</value>
   </data>
   <data name="Integrations.GitHub.Events.Params.RunId" xml:space="preserve">
     <value>معرّف التشغيل</value>

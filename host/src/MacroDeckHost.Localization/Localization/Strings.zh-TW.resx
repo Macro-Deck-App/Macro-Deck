@@ -27208,7 +27208,7 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
     <value>會變更 GitHub 的動作</value>
   </data>
   <data name="Integrations.GitHub.Config.WriteActionsDescription" xml:space="preserve">
-    <value>允許建立議題，以及執行、重新執行和取消工作流程的動作。GitHub 僅在完整儲存庫存取權限 (repo) 下授予此權限。</value>
+    <value>允許建立議題，以及執行、重新執行和取消工作流程的動作。GitHub 僅在完整存放庫存取權限 (repo) 下授予此權限。</value>
   </data>
   <data name="Integrations.GitHub.Config.SecurityAlertsLabel" xml:space="preserve">
     <value>安全性警示</value>
@@ -27762,7 +27762,7 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
     <value>GitHub 存放庫</value>
   </data>
   <data name="Widgets.GitHub.Repository.Description" xml:space="preserve">
-    <value>顯示 GitHub 存放庫的星號、分支、關注者、未關閉的議題與提取要求，以及最新版本。</value>
+    <value>顯示 GitHub 存放庫的星號、分叉、關注者、未關閉的議題與提取要求，以及最新發行版本。</value>
   </data>
   <data name="Widgets.GitHub.Repository.NoRepository" xml:space="preserve">
     <value>在小工具設定中選擇一個存放庫。</value>
@@ -27771,13 +27771,13 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
     <value>星號</value>
   </data>
   <data name="Widgets.GitHub.Repository.Forks" xml:space="preserve">
-    <value>分支</value>
+    <value>分叉</value>
   </data>
   <data name="Widgets.GitHub.Repository.Watchers" xml:space="preserve">
     <value>關注者</value>
   </data>
   <data name="Widgets.GitHub.Repository.LatestRelease" xml:space="preserve">
-    <value>最新版本</value>
+    <value>最新發行版本</value>
   </data>
   <data name="Widgets.GitHub.Repository.Downloads" xml:space="preserve">
     <value>下載次數</value>
@@ -27905,7 +27905,7 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
     <value>{actor} 推送到 {target}</value>
   </data>
   <data name="Widgets.GitHub.ActivityFeed.Event.Released" xml:space="preserve">
-    <value>{actor} 發布了版本 {target}</value>
+    <value>{actor} 發布了發行版本 {target}</value>
   </data>
   <data name="Widgets.GitHub.ActivityFeed.Event.Created" xml:space="preserve">
     <value>{actor} 建立了 {target}</value>
@@ -27914,7 +27914,7 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
     <value>{actor} 刪除了 {target}</value>
   </data>
   <data name="Widgets.GitHub.ActivityFeed.Event.Forked" xml:space="preserve">
-    <value>{actor} 分支了 {target}</value>
+    <value>{actor} 分叉了 {target}</value>
   </data>
   <data name="Widgets.GitHub.ActivityFeed.Event.Starred" xml:space="preserve">
     <value>{actor} 為 {target} 加上星號</value>
@@ -27947,22 +27947,22 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
     <value>推送</value>
   </data>
   <data name="Widgets.GitHub.ActivityFeed.Config.TypeReleases" xml:space="preserve">
-    <value>版本發布</value>
+    <value>發行版本</value>
   </data>
   <data name="Widgets.GitHub.ActivityFeed.Config.TypeOther" xml:space="preserve">
     <value>其他動態</value>
   </data>
   <data name="Widgets.GitHub.Releases.Name" xml:space="preserve">
-    <value>GitHub 版本發布</value>
+    <value>GitHub 發行版本</value>
   </data>
   <data name="Widgets.GitHub.Releases.Description" xml:space="preserve">
-    <value>一個或多個存放庫的最新版本及其下載次數。</value>
+    <value>一個或多個存放庫的最新發行版本及其下載次數。</value>
   </data>
   <data name="Widgets.GitHub.Releases.Empty" xml:space="preserve">
-    <value>沒有版本</value>
+    <value>沒有發行版本</value>
   </data>
   <data name="Widgets.GitHub.Releases.NoRelease" xml:space="preserve">
-    <value>尚無版本</value>
+    <value>尚無發行版本</value>
   </data>
   <data name="Widgets.GitHub.Releases.Prerelease" xml:space="preserve">
     <value>{version}（預先發行）</value>
@@ -27982,7 +27982,7 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
     <value>包含預先發行版本</value>
   </data>
   <data name="Widgets.GitHub.Releases.Config.PrereleasesDescription" xml:space="preserve">
-    <value>即使最新版本標記為預先發行也會顯示。</value>
+    <value>即使最新發行版本標記為預先發行版本也會顯示。</value>
   </data>
   <data name="Widgets.GitHub.Deployments.Name" xml:space="preserve">
     <value>GitHub 部署</value>
@@ -28379,7 +28379,7 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
     <value>{repository} 的星號數</value>
   </data>
   <data name="Integrations.GitHub.Variables.Forks" xml:space="preserve">
-    <value>{repository} 的分支數</value>
+    <value>{repository} 的分叉數</value>
   </data>
   <data name="Integrations.GitHub.Variables.Watchers" xml:space="preserve">
     <value>{repository} 的關注者</value>
@@ -28634,7 +28634,7 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
     <value>僅回應正式發行版本或僅回應預先發行版本。留空則兩者都回應。</value>
   </data>
   <data name="Integrations.GitHub.Events.Params.AllReleaseTypes" xml:space="preserve">
-    <value>正式版本和預先發行版本</value>
+    <value>正式發行版本和預先發行版本</value>
   </data>
   <data name="Integrations.GitHub.Events.Params.ReleaseTypeRelease" xml:space="preserve">
     <value>正式發行版本</value>
@@ -28718,46 +28718,46 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
     <value>整體狀態</value>
   </data>
   <data name="Integrations.GitHub.Actions.OpenRepository.Name" xml:space="preserve">
-    <value>開啟儲存庫</value>
+    <value>開啟存放庫</value>
   </data>
   <data name="Integrations.GitHub.Actions.OpenRepository.Description" xml:space="preserve">
-    <value>在瀏覽器中開啟 GitHub 上的儲存庫。</value>
+    <value>在瀏覽器中開啟 GitHub 上的存放庫。</value>
   </data>
   <data name="Integrations.GitHub.Actions.OpenIssueList.Name" xml:space="preserve">
     <value>開啟議題清單</value>
   </data>
   <data name="Integrations.GitHub.Actions.OpenIssueList.Description" xml:space="preserve">
-    <value>在 GitHub 上開啟儲存庫或組織的議題，並依所選條件篩選。</value>
+    <value>在 GitHub 上開啟存放庫或組織的議題，並依所選條件篩選。</value>
   </data>
   <data name="Integrations.GitHub.Actions.OpenPullRequestList.Name" xml:space="preserve">
     <value>開啟提取要求清單</value>
   </data>
   <data name="Integrations.GitHub.Actions.OpenPullRequestList.Description" xml:space="preserve">
-    <value>在 GitHub 上開啟儲存庫或組織中未關閉的提取要求，並依所選條件篩選。</value>
+    <value>在 GitHub 上開啟存放庫或組織中未關閉的提取要求，並依所選條件篩選。</value>
   </data>
   <data name="Integrations.GitHub.Actions.OpenReviewQueue.Name" xml:space="preserve">
     <value>開啟審查佇列</value>
   </data>
   <data name="Integrations.GitHub.Actions.OpenReviewQueue.Description" xml:space="preserve">
-    <value>開啟所有儲存庫中請求您審查的未關閉提取要求。</value>
+    <value>開啟所有存放庫中請求您審查的未關閉提取要求。</value>
   </data>
   <data name="Integrations.GitHub.Actions.OpenNotifications.Name" xml:space="preserve">
     <value>開啟通知</value>
   </data>
   <data name="Integrations.GitHub.Actions.OpenNotifications.Description" xml:space="preserve">
-    <value>開啟 GitHub 通知，可選擇只顯示某個儲存庫的通知。</value>
+    <value>開啟 GitHub 通知，可選擇只顯示某個存放庫的通知。</value>
   </data>
   <data name="Integrations.GitHub.Actions.OpenLatestRelease.Name" xml:space="preserve">
     <value>開啟最新發行版本</value>
   </data>
   <data name="Integrations.GitHub.Actions.OpenLatestRelease.Description" xml:space="preserve">
-    <value>在 GitHub 上開啟儲存庫的最新發行版本。</value>
+    <value>在 GitHub 上開啟存放庫的最新發行版本。</value>
   </data>
   <data name="Integrations.GitHub.Actions.OpenLatestWorkflowRun.Name" xml:space="preserve">
     <value>開啟最新工作流程執行</value>
   </data>
   <data name="Integrations.GitHub.Actions.OpenLatestWorkflowRun.Description" xml:space="preserve">
-    <value>開啟儲存庫最新的 GitHub Actions 執行，可限定某個工作流程或分支。</value>
+    <value>開啟存放庫最新的 GitHub Actions 執行，可限定某個工作流程或分支。</value>
   </data>
   <data name="Integrations.GitHub.Actions.OpenProject.Name" xml:space="preserve">
     <value>開啟 GitHub 專案</value>
@@ -28769,7 +28769,7 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
     <value>建立議題</value>
   </data>
   <data name="Integrations.GitHub.Actions.CreateIssue.Description" xml:space="preserve">
-    <value>在 GitHub 儲存庫中建立議題。</value>
+    <value>在 GitHub 存放庫中建立議題。</value>
   </data>
   <data name="Integrations.GitHub.Actions.TriggerWorkflow.Name" xml:space="preserve">
     <value>觸發工作流程</value>
@@ -28799,7 +28799,7 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
     <value>將通知標示為已讀</value>
   </data>
   <data name="Integrations.GitHub.Actions.MarkNotificationsRead.Description" xml:space="preserve">
-    <value>將所有 GitHub 通知、某個儲存庫的通知或單一討論串標示為已讀。</value>
+    <value>將所有 GitHub 通知、某個存放庫的通知或單一討論串標示為已讀。</value>
   </data>
   <data name="Integrations.GitHub.Actions.RefreshData.Name" xml:space="preserve">
     <value>重新整理 GitHub 資料</value>
@@ -28811,7 +28811,7 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
     <value>要使用的 GitHub 帳戶。留空則使用第一個帳戶。</value>
   </data>
   <data name="Integrations.GitHub.Actions.Params.RepositoryDescription" xml:space="preserve">
-    <value>格式為 owner/name 的儲存庫。</value>
+    <value>格式為 owner/name 的存放庫。</value>
   </data>
   <data name="Integrations.GitHub.Actions.Params.RepositoryPlaceholder" xml:space="preserve">
     <value>owner/name</value>
@@ -28853,7 +28853,7 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
     <value>搜尋範圍</value>
   </data>
   <data name="Integrations.GitHub.Actions.Params.ScopeRepository" xml:space="preserve">
-    <value>儲存庫</value>
+    <value>存放庫</value>
   </data>
   <data name="Integrations.GitHub.Actions.Params.ScopeOrganization" xml:space="preserve">
     <value>組織</value>
@@ -28943,7 +28943,7 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
     <value>分支或標籤</value>
   </data>
   <data name="Integrations.GitHub.Actions.Params.RefDescription" xml:space="preserve">
-    <value>留空則使用儲存庫的預設分支。</value>
+    <value>留空則使用存放庫的預設分支。</value>
   </data>
   <data name="Integrations.GitHub.Actions.Params.Inputs" xml:space="preserve">
     <value>工作流程輸入</value>
@@ -28973,7 +28973,7 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
     <value>所有通知</value>
   </data>
   <data name="Integrations.GitHub.Actions.Params.MarkRepository" xml:space="preserve">
-    <value>單一儲存庫</value>
+    <value>單一存放庫</value>
   </data>
   <data name="Integrations.GitHub.Actions.Params.MarkThread" xml:space="preserve">
     <value>單一討論串</value>
@@ -29006,7 +29006,7 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
     <value>發行版本</value>
   </data>
   <data name="Integrations.GitHub.Actions.Params.DataRepositories" xml:space="preserve">
-    <value>儲存庫</value>
+    <value>存放庫</value>
   </data>
   <data name="Integrations.GitHub.Actions.Errors.NoAccount" xml:space="preserve">
     <value>請先在「整合」中連結 GitHub 帳戶。</value>
@@ -29015,7 +29015,7 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
     <value>所選的 GitHub 帳戶已不存在。請選擇其他帳戶。</value>
   </data>
   <data name="Integrations.GitHub.Actions.Errors.EnterRepository" xml:space="preserve">
-    <value>請輸入 owner/name 格式的儲存庫。</value>
+    <value>請輸入 owner/name 格式的存放庫。</value>
   </data>
   <data name="Integrations.GitHub.Actions.Errors.EnterOrganization" xml:space="preserve">
     <value>請輸入有效的組織名稱或使用者名稱。</value>
