@@ -1,9 +1,11 @@
 using MacroDeckHost.Application.Variables;
+using MacroDeckHost.Integrations.FileSystem;
 using MacroDeckHost.Integrations.System;
 using MacroDeckHost.Integrations.System.State;
 using MacroDeckHost.Platform.Focus;
 using MacroDeckHost.Platform.Lock;
 using MacroDeckHost.Integrations.System.Metrics;
+using MacroDeckHost.Tests.UnitTests.FileSystem;
 using MacroDeckHost.Tests.UnitTests.TestSupport;
 using System.Runtime.CompilerServices;
 using System.Threading.Channels;
@@ -17,6 +19,7 @@ using MacroDeck.Sdk.Notifications;
 using MacroDeck.Sdk.Scripts;
 using MacroDeck.Sdk.Variables;
 using MacroDeck.Sdk.Widgets;
+using Serilog.Core;
 
 namespace MacroDeckHost.Tests.UnitTests.System;
 
@@ -59,6 +62,15 @@ public class SystemIntegrationTests
 			new FakePowerService(powerSupported),
 			lockStateReader ?? new FakeLockStateReader(),
 			() => focusWatcher ?? new FakeFocusedApplicationWatcher());
+	}
+
+	[Test]
+	public void The_icon_is_its_own_and_not_the_File_System_icon()
+	{
+		using var integration = Create();
+		using var fileSystem = new FileSystemIntegration(new FakeTrash(), TimeProvider.System, Logger.None);
+
+		Assert.That(integration.GetIcon(), Is.Not.EqualTo(fileSystem.GetIcon()));
 	}
 
 	[Test]
