@@ -27898,4 +27898,1937 @@ Macro Deck 是通过 APT 软件源安装的，因此新版本在那里发布后�
   <data name="Integrations.FileSystem.Errors.ContainsDrive" xml:space="preserve">
     <value>{path} 中包含已挂载的驱动器 {drive}，因此无法永久删除或移动到其他驱动器。未做任何更改。</value>
   </data>
+  <data name="Integrations.GitHub.Errors.Unauthorized" xml:space="preserve">
+    <value>GitHub 拒绝了该令牌。请在集成设置中重新登录。</value>
+  </data>
+  <data name="Integrations.GitHub.Errors.MissingPermission" xml:space="preserve">
+    <value>该令牌没有此权限。请在集成设置中允许缺少的访问权限。</value>
+  </data>
+  <data name="Integrations.GitHub.Errors.NotFound" xml:space="preserve">
+    <value>在 GitHub 上找不到。请检查名称，并确认该账户可以访问。</value>
+  </data>
+  <data name="Integrations.GitHub.Errors.FeatureDisabled" xml:space="preserve">
+    <value>该仓库已关闭此功能。</value>
+  </data>
+  <data name="Integrations.GitHub.Errors.FeatureUnavailable" xml:space="preserve">
+    <value>细粒度令牌不支持此功能。请使用经典令牌或通过 GitHub 登录。</value>
+  </data>
+  <data name="Integrations.GitHub.Errors.RateLimited" xml:space="preserve">
+    <value>已达到 GitHub 的请求限制。更新会自动恢复。</value>
+  </data>
+  <data name="Integrations.GitHub.Errors.Timeout" xml:space="preserve">
+    <value>GitHub 未及时响应。</value>
+  </data>
+  <data name="Integrations.GitHub.Errors.Invalid" xml:space="preserve">
+    <value>GitHub 返回了无法读取的响应。</value>
+  </data>
+  <data name="Integrations.GitHub.Errors.Unreachable" xml:space="preserve">
+    <value>目前无法连接 GitHub。</value>
+  </data>
+  <data name="Integrations.GitHub.Errors.BrowserUnsupported" xml:space="preserve">
+    <value>此处无法打开链接。</value>
+  </data>
+  <data name="Integrations.GitHub.Errors.BrowserHostLocked" xml:space="preserve">
+    <value>请解锁电脑以打开链接。</value>
+  </data>
+  <data name="Integrations.GitHub.Errors.BrowserOutsideInteraction" xml:space="preserve">
+    <value>只能通过按下来打开链接。</value>
+  </data>
+  <data name="Integrations.GitHub.Errors.BrowserRefused" xml:space="preserve">
+    <value>无法打开链接。</value>
+  </data>
+  <data name="Integrations.GitHub.Config.UnknownStep" xml:space="preserve">
+    <value>未知的设置步骤。请重新开始设置。</value>
+  </data>
+  <data name="Integrations.GitHub.Config.NamePlaceholder" xml:space="preserve">
+    <value>我的 GitHub 账户</value>
+  </data>
+  <data name="Integrations.GitHub.Config.MethodKeep" xml:space="preserve">
+    <value>保留当前登录</value>
+  </data>
+  <data name="Integrations.GitHub.Config.MethodDevice" xml:space="preserve">
+    <value>通过 GitHub 登录</value>
+  </data>
+  <data name="Integrations.GitHub.Config.MethodToken" xml:space="preserve">
+    <value>使用个人访问令牌</value>
+  </data>
+  <data name="Integrations.GitHub.Config.MethodLabel" xml:space="preserve">
+    <value>登录方式</value>
+  </data>
+  <data name="Integrations.GitHub.Config.MethodDescription" xml:space="preserve">
+    <value>在浏览器中通过 GitHub 登录，或粘贴个人访问令牌。</value>
+  </data>
+  <data name="Integrations.GitHub.Config.TokenLabel" xml:space="preserve">
+    <value>个人访问令牌</value>
+  </data>
+  <data name="Integrations.GitHub.Config.TokenDescription" xml:space="preserve">
+    <value>经典令牌或细粒度令牌。它会加密存储在这台电脑上。</value>
+  </data>
+  <data name="Integrations.GitHub.Config.PrivateRepositoriesLabel" xml:space="preserve">
+    <value>私有仓库</value>
+  </data>
+  <data name="Integrations.GitHub.Config.PrivateRepositoriesDescription" xml:space="preserve">
+    <value>除公开仓库外，也读取私有仓库。</value>
+  </data>
+  <data name="Integrations.GitHub.Config.WriteActionsLabel" xml:space="preserve">
+    <value>会更改 GitHub 的操作</value>
+  </data>
+  <data name="Integrations.GitHub.Config.WriteActionsDescription" xml:space="preserve">
+    <value>允许创建议题，以及运行、重新运行和取消工作流的操作。GitHub 仅在完整仓库访问权限 (repo) 下授予此权限。</value>
+  </data>
+  <data name="Integrations.GitHub.Config.SecurityAlertsLabel" xml:space="preserve">
+    <value>安全警报</value>
+  </data>
+  <data name="Integrations.GitHub.Config.SecurityAlertsDescription" xml:space="preserve">
+    <value>读取 Dependabot、代码扫描和密钥扫描警报。</value>
+  </data>
+  <data name="Integrations.GitHub.Config.ProjectsLabel" xml:space="preserve">
+    <value>项目</value>
+  </data>
+  <data name="Integrations.GitHub.Config.ProjectsDescription" xml:space="preserve">
+    <value>读取 GitHub Projects 看板。</value>
+  </data>
+  <data name="Integrations.GitHub.Config.AccountTitle" xml:space="preserve">
+    <value>连接 GitHub</value>
+  </data>
+  <data name="Integrations.GitHub.Config.AccountDescription" xml:space="preserve">
+    <value>选择 Macro Deck 的登录方式及可访问的内容。只会请求已开启的访问权限。</value>
+  </data>
+  <data name="Integrations.GitHub.Config.TokenLinkLabel" xml:space="preserve">
+    <value>在 GitHub 上创建令牌</value>
+  </data>
+  <data name="Integrations.GitHub.Config.EnterpriseUrlLabel" xml:space="preserve">
+    <value>GitHub Enterprise Server 地址</value>
+  </data>
+  <data name="Integrations.GitHub.Config.EnterpriseUrlDescription" xml:space="preserve">
+    <value>使用 github.com 时留空。使用 GitHub Enterprise Server 时，请输入服务器地址。</value>
+  </data>
+  <data name="Integrations.GitHub.Config.ClientIdLabel" xml:space="preserve">
+    <value>OAuth 应用客户端 ID</value>
+  </data>
+  <data name="Integrations.GitHub.Config.ClientIdDescription" xml:space="preserve">
+    <value>留空则使用 Macro Deck 应用。在 GitHub Enterprise Server 上通过 GitHub 登录时必填。</value>
+  </data>
+  <data name="Integrations.GitHub.Config.WatchTitle" xml:space="preserve">
+    <value>仓库和工作流</value>
+  </data>
+  <data name="Integrations.GitHub.Config.WatchDescription" xml:space="preserve">
+    <value>选择变量和触发器要跟踪的仓库和工作流。之后可以更改。</value>
+  </data>
+  <data name="Integrations.GitHub.Config.RepositoryItemLabel" xml:space="preserve">
+    <value>仓库</value>
+  </data>
+  <data name="Integrations.GitHub.Config.WorkflowRepositoryLabel" xml:space="preserve">
+    <value>仓库</value>
+  </data>
+  <data name="Integrations.GitHub.Config.WorkflowFileLabel" xml:space="preserve">
+    <value>工作流</value>
+  </data>
+  <data name="Integrations.GitHub.Config.WorkflowItemLabel" xml:space="preserve">
+    <value>工作流</value>
+  </data>
+  <data name="Integrations.GitHub.Config.RepositoriesLabel" xml:space="preserve">
+    <value>关注的仓库</value>
+  </data>
+  <data name="Integrations.GitHub.Config.RepositoriesDescription" xml:space="preserve">
+    <value>格式为 owner/name 的仓库。</value>
+  </data>
+  <data name="Integrations.GitHub.Config.WorkflowFileDescription" xml:space="preserve">
+    <value>工作流文件名（如 ci.yml）或其 ID。</value>
+  </data>
+  <data name="Integrations.GitHub.Config.WorkflowsLabel" xml:space="preserve">
+    <value>关注的工作流</value>
+  </data>
+  <data name="Integrations.GitHub.Config.WorkflowsDescription" xml:space="preserve">
+    <value>变量和触发器跟踪其运行的工作流。</value>
+  </data>
+  <data name="Integrations.GitHub.Config.RefreshNormal" xml:space="preserve">
+    <value>正常</value>
+  </data>
+  <data name="Integrations.GitHub.Config.RefreshHalf" xml:space="preserve">
+    <value>频率减半</value>
+  </data>
+  <data name="Integrations.GitHub.Config.RefreshQuarter" xml:space="preserve">
+    <value>频率降至四分之一</value>
+  </data>
+  <data name="Integrations.GitHub.Config.RefreshLabel" xml:space="preserve">
+    <value>更新频率</value>
+  </data>
+  <data name="Integrations.GitHub.Config.RefreshDescription" xml:space="preserve">
+    <value>当多个小组件共用一个账户时，降低更新频率以节省 GitHub 的请求限额。</value>
+  </data>
+  <data name="Integrations.GitHub.Config.EnterName" xml:space="preserve">
+    <value>请输入名称。</value>
+  </data>
+  <data name="Integrations.GitHub.Config.EnterpriseUrlInvalid" xml:space="preserve">
+    <value>请输入有效的服务器地址，例如 https://github.example.com。</value>
+  </data>
+  <data name="Integrations.GitHub.Config.EnterpriseUrlNotHttps" xml:space="preserve">
+    <value>服务器地址必须使用 https。</value>
+  </data>
+  <data name="Integrations.GitHub.Config.ClientIdRequiredForEnterprise" xml:space="preserve">
+    <value>要通过 GitHub 登录，请输入服务器上 OAuth 应用的客户端 ID。</value>
+  </data>
+  <data name="Integrations.GitHub.Config.NoStoredToken" xml:space="preserve">
+    <value>未存储令牌。请重新登录或输入令牌。</value>
+  </data>
+  <data name="Integrations.GitHub.Config.EnterToken" xml:space="preserve">
+    <value>请输入个人访问令牌。</value>
+  </data>
+  <data name="Integrations.GitHub.Config.DeviceFlowRejected" xml:space="preserve">
+    <value>GitHub 拒绝了登录。请检查客户端 ID，并确认该应用已启用设备流程。</value>
+  </data>
+  <data name="Integrations.GitHub.Config.RequestDeclined" xml:space="preserve">
+    <value>登录已在 GitHub 上被拒绝。</value>
+  </data>
+  <data name="Integrations.GitHub.Config.TokenRejected" xml:space="preserve">
+    <value>GitHub 拒绝了该令牌。请检查令牌是否正确且未过期。</value>
+  </data>
+  <data name="Integrations.GitHub.Config.RepositoryInvalid" xml:space="preserve">
+    <value>“{value}”不是 owner/name 格式的仓库。</value>
+  </data>
+  <data name="Integrations.GitHub.Config.WorkflowInvalid" xml:space="preserve">
+    <value>“{value}”不是有效的工作流条目。</value>
+  </data>
+  <data name="Integrations.GitHub.Config.LinkTitle" xml:space="preserve">
+    <value>在 GitHub 上登录</value>
+  </data>
+  <data name="Integrations.GitHub.Config.LinkDescription.One" xml:space="preserve">
+    <value>请在 GitHub 上输入下方代码。代码将在 {count} 分钟后过期。</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Integrations.GitHub.Config.LinkDescription.Other" xml:space="preserve">
+    <value>请在 GitHub 上输入下方代码。代码将在 {count} 分钟后过期。</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Integrations.GitHub.Config.LinkDescriptionExpired.One" xml:space="preserve">
+    <value>之前的代码已过期，这是新代码。代码将在 {count} 分钟后过期。</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Integrations.GitHub.Config.LinkDescriptionExpired.Other" xml:space="preserve">
+    <value>之前的代码已过期，这是新代码。代码将在 {count} 分钟后过期。</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Integrations.GitHub.Config.OpenGitHubLinkLabel" xml:space="preserve">
+    <value>打开 GitHub</value>
+  </data>
+  <data name="Integrations.GitHub.Config.WaitingTitle" xml:space="preserve">
+    <value>正在等待 GitHub</value>
+  </data>
+  <data name="Integrations.GitHub.Config.WaitingDescription" xml:space="preserve">
+    <value>GitHub 尚未确认登录。请在 GitHub 上完成登录，然后继续。</value>
+  </data>
+  <data name="Integrations.GitHub.Config.OpenGitHubInstruction" xml:space="preserve">
+    <value>在浏览器中打开 GitHub。</value>
+  </data>
+  <data name="Integrations.GitHub.Config.EnterCodeInstruction" xml:space="preserve">
+    <value>输入此代码：</value>
+  </data>
+  <data name="Integrations.GitHub.Config.DeviceCodeLabel" xml:space="preserve">
+    <value>代码</value>
+  </data>
+  <data name="Integrations.GitHub.Config.ApproveInstruction" xml:space="preserve">
+    <value>批准 Macro Deck 的访问。</value>
+  </data>
+  <data name="Integrations.GitHub.Config.ContinueInstruction" xml:space="preserve">
+    <value>返回此处并继续。</value>
+  </data>
+  <data name="Widgets.GitHub.Common.NotConfigured" xml:space="preserve">
+    <value>请在集成中连接 GitHub 账户以使用此小组件。</value>
+  </data>
+  <data name="Widgets.GitHub.Common.AccountMissing" xml:space="preserve">
+    <value>所选 GitHub 账户已不存在。请选择其他账户。</value>
+  </data>
+  <data name="Widgets.GitHub.Common.Connecting" xml:space="preserve">
+    <value>正在连接 GitHub…</value>
+  </data>
+  <data name="Widgets.GitHub.Common.SignInAgain" xml:space="preserve">
+    <value>请在集成中重新登录 GitHub。</value>
+  </data>
+  <data name="Widgets.GitHub.Common.Loading" xml:space="preserve">
+    <value>正在加载…</value>
+  </data>
+  <data name="Widgets.GitHub.Common.Account" xml:space="preserve">
+    <value>账户</value>
+  </data>
+  <data name="Widgets.GitHub.Common.AccountDescription" xml:space="preserve">
+    <value>此小组件使用的 GitHub 账户。</value>
+  </data>
+  <data name="Widgets.GitHub.Common.FirstAccount" xml:space="preserve">
+    <value>第一个账户</value>
+  </data>
+  <data name="Widgets.GitHub.Common.Title" xml:space="preserve">
+    <value>标题</value>
+  </data>
+  <data name="Widgets.GitHub.Common.TitlePlaceholder" xml:space="preserve">
+    <value>默认标题</value>
+  </data>
+  <data name="Widgets.GitHub.Common.AccentColor" xml:space="preserve">
+    <value>强调色</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Name" xml:space="preserve">
+    <value>GitHub 议题</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Description" xml:space="preserve">
+    <value>统计并列出符合筛选条件的 GitHub 未关闭议题。</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.CounterLabel" xml:space="preserve">
+    <value>未关闭的议题</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Empty" xml:space="preserve">
+    <value>没有未关闭的议题</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Summary.One" xml:space="preserve">
+    <value>{count} 个未关闭的议题</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Issues.Summary.Other" xml:space="preserve">
+    <value>{count} 个未关闭的议题</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Issues.Sample.FirstTitle" xml:space="preserve">
+    <value>配置文件为空时崩溃</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Sample.SecondTitle" xml:space="preserve">
+    <value>为设置页面添加深色模式</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Sample.ThirdTitle" xml:space="preserve">
+    <value>记录发布流程</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.Mode" xml:space="preserve">
+    <value>显示</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.ModeDescription" xml:space="preserve">
+    <value>显示数量、列表或两者。</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.ModeCombined" xml:space="preserve">
+    <value>数量和列表</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.ModeCounter" xml:space="preserve">
+    <value>数量</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.ModeList" xml:space="preserve">
+    <value>列表</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.Repositories" xml:space="preserve">
+    <value>仓库</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.RepositoriesDescription" xml:space="preserve">
+    <value>用逗号分隔，格式为 owner/name。留空则搜索所有仓库。</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.Organization" xml:space="preserve">
+    <value>组织</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.OrganizationDescription" xml:space="preserve">
+    <value>仅限此组织仓库中的议题。</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.Assignee" xml:space="preserve">
+    <value>负责人</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.AssigneeDescription" xml:space="preserve">
+    <value>GitHub 用户名，或用 @me 表示自己。未设置任何筛选条件时，显示分配给你的议题。</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.Author" xml:space="preserve">
+    <value>作者</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.AuthorDescription" xml:space="preserve">
+    <value>GitHub 用户名，或用 @me 表示自己。</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.Labels" xml:space="preserve">
+    <value>标签</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.LabelsDescription" xml:space="preserve">
+    <value>用逗号分隔。议题必须包含所有标签。</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.Milestone" xml:space="preserve">
+    <value>里程碑</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.MilestoneDescription" xml:space="preserve">
+    <value>里程碑标题。</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.Sort" xml:space="preserve">
+    <value>排序方式</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.SortNewest" xml:space="preserve">
+    <value>最新</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.SortOldest" xml:space="preserve">
+    <value>最早</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.SortUpdated" xml:space="preserve">
+    <value>最近更新</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.SortComments" xml:space="preserve">
+    <value>评论最多</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.Fields" xml:space="preserve">
+    <value>详细信息</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.FieldsDescription" xml:space="preserve">
+    <value>在列表中随每个议题显示。</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.FieldNumber" xml:space="preserve">
+    <value>编号</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.FieldRepository" xml:space="preserve">
+    <value>仓库</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.FieldLabels" xml:space="preserve">
+    <value>标签</value>
+  </data>
+  <data name="Widgets.GitHub.Issues.Config.FieldAssignee" xml:space="preserve">
+    <value>负责人</value>
+  </data>
+  <data name="Widgets.GitHub.Activity.Name" xml:space="preserve">
+    <value>GitHub 活动</value>
+  </data>
+  <data name="Widgets.GitHub.Activity.Description" xml:space="preserve">
+    <value>以热力图显示 GitHub 贡献，并显示每日总数和连续天数。</value>
+  </data>
+  <data name="Widgets.GitHub.Activity.Contributions" xml:space="preserve">
+    <value>贡献</value>
+  </data>
+  <data name="Widgets.GitHub.Activity.CurrentStreak" xml:space="preserve">
+    <value>当前连续</value>
+  </data>
+  <data name="Widgets.GitHub.Activity.LongestStreak" xml:space="preserve">
+    <value>最长连续</value>
+  </data>
+  <data name="Widgets.GitHub.Activity.Streak.One" xml:space="preserve">
+    <value>连续 {count} 天</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Activity.Streak.Other" xml:space="preserve">
+    <value>连续 {count} 天</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Activity.Config.User" xml:space="preserve">
+    <value>用户</value>
+  </data>
+  <data name="Widgets.GitHub.Activity.Config.UserDescription" xml:space="preserve">
+    <value>GitHub 用户名。留空则显示该账户自身的活动。</value>
+  </data>
+  <data name="Widgets.GitHub.Activity.Config.Range" xml:space="preserve">
+    <value>时间范围</value>
+  </data>
+  <data name="Widgets.GitHub.Activity.Config.RangeMonth" xml:space="preserve">
+    <value>最近一个月</value>
+  </data>
+  <data name="Widgets.GitHub.Activity.Config.RangeQuarter" xml:space="preserve">
+    <value>最近 3 个月</value>
+  </data>
+  <data name="Widgets.GitHub.Activity.Config.RangeHalfYear" xml:space="preserve">
+    <value>最近 6 个月</value>
+  </data>
+  <data name="Widgets.GitHub.Activity.Config.RangeYear" xml:space="preserve">
+    <value>最近 12 个月</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Name" xml:space="preserve">
+    <value>GitHub 拉取请求</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Description" xml:space="preserve">
+    <value>统计并列出 GitHub 上未关闭的拉取请求，包括待审查队列。</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.CounterLabel" xml:space="preserve">
+    <value>未关闭的拉取请求</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.ReviewQueueLabel" xml:space="preserve">
+    <value>审查请求</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Empty" xml:space="preserve">
+    <value>没有未关闭的拉取请求</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.ReviewQueueEmpty" xml:space="preserve">
+    <value>没有等待审查的内容</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Summary.One" xml:space="preserve">
+    <value>{count} 个未关闭的拉取请求</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Summary.Other" xml:space="preserve">
+    <value>{count} 个未关闭的拉取请求</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.ReviewQueueSummary.One" xml:space="preserve">
+    <value>{count} 个审查请求</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.ReviewQueueSummary.Other" xml:space="preserve">
+    <value>{count} 个审查请求</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.ReviewApproved" xml:space="preserve">
+    <value>已批准</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.ReviewChangesRequested" xml:space="preserve">
+    <value>需要修改</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.ReviewRequired" xml:space="preserve">
+    <value>需要审查</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.ChecksPassing" xml:space="preserve">
+    <value>检查通过</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.ChecksFailing" xml:space="preserve">
+    <value>检查失败</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.ChecksPending" xml:space="preserve">
+    <value>检查进行中</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Conflict" xml:space="preserve">
+    <value>合并冲突</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Draft" xml:space="preserve">
+    <value>草稿</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Sample.FirstTitle" xml:space="preserve">
+    <value>加快设置页面</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Sample.SecondTitle" xml:space="preserve">
+    <value>修复配置文件为空时的崩溃</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Sample.ThirdTitle" xml:space="preserve">
+    <value>更新发布说明模板</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Config.ReviewRequested" xml:space="preserve">
+    <value>仅我的审查请求</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Config.ReviewRequestedDescription" xml:space="preserve">
+    <value>显示所有仓库中等待此账户或其团队审查的拉取请求。</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Config.AuthorDescription" xml:space="preserve">
+    <value>GitHub 用户名，或用 @me 表示自己。未设置筛选条件时显示自己的拉取请求。</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Config.Reviewer" xml:space="preserve">
+    <value>审查者</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Config.ReviewerDescription" xml:space="preserve">
+    <value>仅显示此 GitHub 用户审查过的拉取请求。用 @me 表示自己。</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Config.LabelsDescription" xml:space="preserve">
+    <value>用逗号分隔。拉取请求必须带有所有标签。</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Config.Draft" xml:space="preserve">
+    <value>草稿</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Config.DraftAny" xml:space="preserve">
+    <value>包括草稿</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Config.DraftOnly" xml:space="preserve">
+    <value>仅草稿</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Config.DraftExclude" xml:space="preserve">
+    <value>隐藏草稿</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Config.Checks" xml:space="preserve">
+    <value>CI 状态</value>
+  </data>
+  <data name="Widgets.GitHub.PullRequests.Config.ChecksAny" xml:space="preserve">
+    <value>任意状态</value>
+  </data>
+  <data name="Widgets.GitHub.Actions.Name" xml:space="preserve">
+    <value>GitHub Actions</value>
+  </data>
+  <data name="Widgets.GitHub.Actions.Description" xml:space="preserve">
+    <value>显示 GitHub Actions 工作流的最近运行及其状态和历史记录。</value>
+  </data>
+  <data name="Widgets.GitHub.Actions.NoWorkflows" xml:space="preserve">
+    <value>在组件设置中添加工作流。</value>
+  </data>
+  <data name="Widgets.GitHub.Actions.NoRuns" xml:space="preserve">
+    <value>暂无运行</value>
+  </data>
+  <data name="Widgets.GitHub.Actions.Queued" xml:space="preserve">
+    <value>排队中</value>
+  </data>
+  <data name="Widgets.GitHub.Actions.Running" xml:space="preserve">
+    <value>运行中</value>
+  </data>
+  <data name="Widgets.GitHub.Actions.Succeeded" xml:space="preserve">
+    <value>成功</value>
+  </data>
+  <data name="Widgets.GitHub.Actions.Failed" xml:space="preserve">
+    <value>失败</value>
+  </data>
+  <data name="Widgets.GitHub.Actions.Cancelled" xml:space="preserve">
+    <value>已取消</value>
+  </data>
+  <data name="Widgets.GitHub.Actions.Completed" xml:space="preserve">
+    <value>已完成</value>
+  </data>
+  <data name="Widgets.GitHub.Actions.Sample.WorkflowName" xml:space="preserve">
+    <value>构建和测试</value>
+  </data>
+  <data name="Widgets.GitHub.Actions.Config.Workflows" xml:space="preserve">
+    <value>工作流</value>
+  </data>
+  <data name="Widgets.GitHub.Actions.Config.WorkflowsDescription" xml:space="preserve">
+    <value>每行一个，最多四个：owner/name，可附加 :工作流文件 和 @分支，例如 octocat/hello-world:ci.yml@main。</value>
+  </data>
+  <data name="Widgets.GitHub.Notifications.Name" xml:space="preserve">
+    <value>GitHub 通知</value>
+  </data>
+  <data name="Widgets.GitHub.Notifications.Description" xml:space="preserve">
+    <value>统计并列出未读的 GitHub 通知。点按一条即可打开并标记为已读。</value>
+  </data>
+  <data name="Widgets.GitHub.Notifications.CounterLabel" xml:space="preserve">
+    <value>未读</value>
+  </data>
+  <data name="Widgets.GitHub.Notifications.Summary.One" xml:space="preserve">
+    <value>{count} 条未读通知</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Notifications.Summary.Other" xml:space="preserve">
+    <value>{count} 条未读通知</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Notifications.Empty" xml:space="preserve">
+    <value>没有未读通知</value>
+  </data>
+  <data name="Widgets.GitHub.Notifications.Reason.Assign" xml:space="preserve">
+    <value>已分配</value>
+  </data>
+  <data name="Widgets.GitHub.Notifications.Reason.Author" xml:space="preserve">
+    <value>作者</value>
+  </data>
+  <data name="Widgets.GitHub.Notifications.Reason.Comment" xml:space="preserve">
+    <value>评论</value>
+  </data>
+  <data name="Widgets.GitHub.Notifications.Reason.CiActivity" xml:space="preserve">
+    <value>CI 活动</value>
+  </data>
+  <data name="Widgets.GitHub.Notifications.Reason.Mention" xml:space="preserve">
+    <value>提及</value>
+  </data>
+  <data name="Widgets.GitHub.Notifications.Reason.ReviewRequested" xml:space="preserve">
+    <value>请求审查</value>
+  </data>
+  <data name="Widgets.GitHub.Notifications.Reason.SecurityAlert" xml:space="preserve">
+    <value>安全警报</value>
+  </data>
+  <data name="Widgets.GitHub.Notifications.Reason.StateChange" xml:space="preserve">
+    <value>状态变更</value>
+  </data>
+  <data name="Widgets.GitHub.Notifications.Reason.Subscribed" xml:space="preserve">
+    <value>已关注</value>
+  </data>
+  <data name="Widgets.GitHub.Notifications.Reason.TeamMention" xml:space="preserve">
+    <value>团队提及</value>
+  </data>
+  <data name="Widgets.GitHub.Notifications.Config.RepositoryDescription" xml:space="preserve">
+    <value>格式为 owner/name。留空则显示所有仓库的通知。</value>
+  </data>
+  <data name="Widgets.GitHub.Notifications.Config.Reasons" xml:space="preserve">
+    <value>原因</value>
+  </data>
+  <data name="Widgets.GitHub.Notifications.Config.ReasonsDescription" xml:space="preserve">
+    <value>仅显示这些原因的通知。不选择则显示全部。</value>
+  </data>
+  <data name="Widgets.GitHub.Repository.Name" xml:space="preserve">
+    <value>GitHub 仓库</value>
+  </data>
+  <data name="Widgets.GitHub.Repository.Description" xml:space="preserve">
+    <value>显示 GitHub 仓库的星标、复刻、关注者、未关闭的议题和拉取请求以及最新发行版。</value>
+  </data>
+  <data name="Widgets.GitHub.Repository.NoRepository" xml:space="preserve">
+    <value>在组件设置中选择一个仓库。</value>
+  </data>
+  <data name="Widgets.GitHub.Repository.Stars" xml:space="preserve">
+    <value>星标</value>
+  </data>
+  <data name="Widgets.GitHub.Repository.Forks" xml:space="preserve">
+    <value>复刻</value>
+  </data>
+  <data name="Widgets.GitHub.Repository.Watchers" xml:space="preserve">
+    <value>关注者</value>
+  </data>
+  <data name="Widgets.GitHub.Repository.LatestRelease" xml:space="preserve">
+    <value>最新发行版</value>
+  </data>
+  <data name="Widgets.GitHub.Repository.Downloads" xml:space="preserve">
+    <value>下载次数</value>
+  </data>
+  <data name="Widgets.GitHub.Repository.Config.RepositoryDescription" xml:space="preserve">
+    <value>格式为 owner/name，例如 octocat/hello-world。</value>
+  </data>
+  <data name="Widgets.GitHub.Repository.Config.Metrics" xml:space="preserve">
+    <value>显示的数值</value>
+  </data>
+  <data name="Widgets.GitHub.Repository.Config.MetricsDescription" xml:space="preserve">
+    <value>单格组件只显示第一项。</value>
+  </data>
+  <data name="Widgets.GitHub.Common.NoRepository" xml:space="preserve">
+    <value>请在小组件设置中添加仓库。</value>
+  </data>
+  <data name="Widgets.GitHub.Common.Repository" xml:space="preserve">
+    <value>仓库</value>
+  </data>
+  <data name="Widgets.GitHub.Common.RepositoryDescription" xml:space="preserve">
+    <value>格式为 owner/name，或填写仓库的 GitHub 地址。</value>
+  </data>
+  <data name="Widgets.GitHub.Common.RepositoriesDescription" xml:space="preserve">
+    <value>一个或多个仓库，用逗号分隔，格式为 owner/name。</value>
+  </data>
+  <data name="Widgets.GitHub.Commits.Name" xml:space="preserve">
+    <value>GitHub 提交</value>
+  </data>
+  <data name="Widgets.GitHub.Commits.Description" xml:space="preserve">
+    <value>仓库的提交活动和最新提交。</value>
+  </data>
+  <data name="Widgets.GitHub.Commits.CounterLabel" xml:space="preserve">
+    <value>提交</value>
+  </data>
+  <data name="Widgets.GitHub.Commits.Empty" xml:space="preserve">
+    <value>暂无提交</value>
+  </data>
+  <data name="Widgets.GitHub.Commits.Summary.One" xml:space="preserve">
+    <value>{count} 次提交</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Commits.Summary.Other" xml:space="preserve">
+    <value>{count} 次提交</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Commits.Computing" xml:space="preserve">
+    <value>GitHub 正在准备统计数据…</value>
+  </data>
+  <data name="Widgets.GitHub.Commits.Sample.FirstMessage" xml:space="preserve">
+    <value>修复登录后的重定向</value>
+  </data>
+  <data name="Widgets.GitHub.Commits.Sample.SecondMessage" xml:space="preserve">
+    <value>为设置添加深色主题</value>
+  </data>
+  <data name="Widgets.GitHub.Commits.Sample.ThirdMessage" xml:space="preserve">
+    <value>更新依赖项</value>
+  </data>
+  <data name="Widgets.GitHub.Commits.Config.Branch" xml:space="preserve">
+    <value>分支</value>
+  </data>
+  <data name="Widgets.GitHub.Commits.Config.BranchDescription" xml:space="preserve">
+    <value>留空则使用默认分支。每周活动始终统计默认分支。</value>
+  </data>
+  <data name="Widgets.GitHub.Commits.Config.Range" xml:space="preserve">
+    <value>时间段</value>
+  </data>
+  <data name="Widgets.GitHub.Commits.Config.RangeDescription" xml:space="preserve">
+    <value>两周以内按天显示最近 100 次提交，更长时间段按周显示。</value>
+  </data>
+  <data name="Widgets.GitHub.Commits.Config.RangeWeek" xml:space="preserve">
+    <value>7 天</value>
+  </data>
+  <data name="Widgets.GitHub.Commits.Config.RangeTwoWeeks" xml:space="preserve">
+    <value>14 天</value>
+  </data>
+  <data name="Widgets.GitHub.Commits.Config.RangeEightWeeks" xml:space="preserve">
+    <value>8 周</value>
+  </data>
+  <data name="Widgets.GitHub.Commits.Config.RangeQuarter" xml:space="preserve">
+    <value>12 周</value>
+  </data>
+  <data name="Widgets.GitHub.Commits.Config.RangeHalfYear" xml:space="preserve">
+    <value>26 周</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Name" xml:space="preserve">
+    <value>GitHub 动态</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Description" xml:space="preserve">
+    <value>一个或多个仓库的最新动态。</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Empty" xml:space="preserve">
+    <value>暂无最新动态</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Event.IssueOpened" xml:space="preserve">
+    <value>{actor} 创建了议题 {target}</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Event.IssueClosed" xml:space="preserve">
+    <value>{actor} 关闭了议题 {target}</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Event.IssueReopened" xml:space="preserve">
+    <value>{actor} 重新打开了议题 {target}</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Event.IssueUpdated" xml:space="preserve">
+    <value>{actor} 更新了议题 {target}</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Event.PullRequestOpened" xml:space="preserve">
+    <value>{actor} 创建了拉取请求 {target}</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Event.PullRequestClosed" xml:space="preserve">
+    <value>{actor} 关闭了拉取请求 {target}</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Event.PullRequestReopened" xml:space="preserve">
+    <value>{actor} 重新打开了拉取请求 {target}</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Event.PullRequestUpdated" xml:space="preserve">
+    <value>{actor} 更新了拉取请求 {target}</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Event.Reviewed" xml:space="preserve">
+    <value>{actor} 审查了 {target}</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Event.Commented" xml:space="preserve">
+    <value>{actor} 评论了 {target}</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Event.Pushed" xml:space="preserve">
+    <value>{actor} 推送到了 {target}</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Event.Released" xml:space="preserve">
+    <value>{actor} 发布了发行版 {target}</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Event.Created" xml:space="preserve">
+    <value>{actor} 创建了 {target}</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Event.Deleted" xml:space="preserve">
+    <value>{actor} 删除了 {target}</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Event.Forked" xml:space="preserve">
+    <value>{actor} 复刻了 {target}</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Event.Starred" xml:space="preserve">
+    <value>{actor} 星标了 {target}</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Event.Other" xml:space="preserve">
+    <value>{actor} 在 {target} 中有动态</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Sample.PullRequestTitle" xml:space="preserve">
+    <value>为文档添加搜索</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Sample.IssueTitle" xml:space="preserve">
+    <value>打开设置时崩溃</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Config.Types" xml:space="preserve">
+    <value>动态</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Config.TypesDescription" xml:space="preserve">
+    <value>要显示的动态类型。</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Config.TypeIssues" xml:space="preserve">
+    <value>议题</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Config.TypePullRequests" xml:space="preserve">
+    <value>拉取请求</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Config.TypeComments" xml:space="preserve">
+    <value>评论和审查</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Config.TypePushes" xml:space="preserve">
+    <value>推送</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Config.TypeReleases" xml:space="preserve">
+    <value>发行版</value>
+  </data>
+  <data name="Widgets.GitHub.ActivityFeed.Config.TypeOther" xml:space="preserve">
+    <value>其他动态</value>
+  </data>
+  <data name="Widgets.GitHub.Releases.Name" xml:space="preserve">
+    <value>GitHub 发行版</value>
+  </data>
+  <data name="Widgets.GitHub.Releases.Description" xml:space="preserve">
+    <value>一个或多个仓库的最新发行版及其下载次数。</value>
+  </data>
+  <data name="Widgets.GitHub.Releases.Empty" xml:space="preserve">
+    <value>没有发行版</value>
+  </data>
+  <data name="Widgets.GitHub.Releases.NoRelease" xml:space="preserve">
+    <value>暂无发行版</value>
+  </data>
+  <data name="Widgets.GitHub.Releases.Prerelease" xml:space="preserve">
+    <value>{version}（预发行版）</value>
+  </data>
+  <data name="Widgets.GitHub.Releases.Detail.One" xml:space="preserve">
+    <value>{repository} · {count} 次下载</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Releases.Detail.Other" xml:space="preserve">
+    <value>{repository} · {count} 次下载</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Releases.Published" xml:space="preserve">
+    <value>{repository} · {time}</value>
+  </data>
+  <data name="Widgets.GitHub.Releases.Config.Prereleases" xml:space="preserve">
+    <value>包含预发行版</value>
+  </data>
+  <data name="Widgets.GitHub.Releases.Config.PrereleasesDescription" xml:space="preserve">
+    <value>即使最新发行版被标记为预发行版也显示它。</value>
+  </data>
+  <data name="Widgets.GitHub.Deployments.Name" xml:space="preserve">
+    <value>GitHub 部署</value>
+  </data>
+  <data name="Widgets.GitHub.Deployments.Description" xml:space="preserve">
+    <value>仓库中每个环境的最新部署。</value>
+  </data>
+  <data name="Widgets.GitHub.Deployments.Empty" xml:space="preserve">
+    <value>暂无部署</value>
+  </data>
+  <data name="Widgets.GitHub.Deployments.Row" xml:space="preserve">
+    <value>{environment}：{state}</value>
+  </data>
+  <data name="Widgets.GitHub.Deployments.State.Success" xml:space="preserve">
+    <value>已部署</value>
+  </data>
+  <data name="Widgets.GitHub.Deployments.State.Failure" xml:space="preserve">
+    <value>失败</value>
+  </data>
+  <data name="Widgets.GitHub.Deployments.State.Error" xml:space="preserve">
+    <value>错误</value>
+  </data>
+  <data name="Widgets.GitHub.Deployments.State.Inactive" xml:space="preserve">
+    <value>非活动</value>
+  </data>
+  <data name="Widgets.GitHub.Deployments.State.InProgress" xml:space="preserve">
+    <value>进行中</value>
+  </data>
+  <data name="Widgets.GitHub.Deployments.State.Queued" xml:space="preserve">
+    <value>排队中</value>
+  </data>
+  <data name="Widgets.GitHub.Deployments.State.Pending" xml:space="preserve">
+    <value>等待中</value>
+  </data>
+  <data name="Widgets.GitHub.Deployments.State.Unknown" xml:space="preserve">
+    <value>无状态</value>
+  </data>
+  <data name="Widgets.GitHub.Deployments.Config.Environment" xml:space="preserve">
+    <value>环境</value>
+  </data>
+  <data name="Widgets.GitHub.Deployments.Config.EnvironmentDescription" xml:space="preserve">
+    <value>留空则显示所有环境。</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Name" xml:space="preserve">
+    <value>GitHub 安全警报</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Description" xml:space="preserve">
+    <value>一个或多个仓库中未解决的 Dependabot、代码扫描和机密扫描警报。</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.CounterLabel" xml:space="preserve">
+    <value>未解决的警报</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Empty" xml:space="preserve">
+    <value>没有未解决的安全警报</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Unavailable" xml:space="preserve">
+    <value>{repository} 无法使用 {tool}</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Detail" xml:space="preserve">
+    <value>{tool} · {repository}</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Tool.Dependabot" xml:space="preserve">
+    <value>Dependabot</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Tool.CodeScanning" xml:space="preserve">
+    <value>代码扫描</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Tool.SecretScanning" xml:space="preserve">
+    <value>机密扫描</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Severity.Critical" xml:space="preserve">
+    <value>严重</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Severity.High" xml:space="preserve">
+    <value>高</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Severity.Medium" xml:space="preserve">
+    <value>中</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Severity.Low" xml:space="preserve">
+    <value>低</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Severity.Other" xml:space="preserve">
+    <value>其他</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Sample.FirstSummary" xml:space="preserve">
+    <value>lodash 中的原型污染</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Sample.SecondSummary" xml:space="preserve">
+    <value>axios 中的服务器端请求伪造</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Sample.ThirdSummary" xml:space="preserve">
+    <value>根据用户控制的来源构建的数据库查询</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Config.Types" xml:space="preserve">
+    <value>警报类型</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Config.TypesDescription" xml:space="preserve">
+    <value>要显示的警报类型。每种类型都需要在仓库中启用。</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Config.Severities" xml:space="preserve">
+    <value>严重程度</value>
+  </data>
+  <data name="Widgets.GitHub.SecurityAlerts.Config.SeveritiesDescription" xml:space="preserve">
+    <value>要统计和列出的严重程度。机密扫描警报没有严重程度，计为“其他”。</value>
+  </data>
+  <data name="Widgets.GitHub.BranchStatus.Name" xml:space="preserve">
+    <value>分支状态</value>
+  </data>
+  <data name="Widgets.GitHub.BranchStatus.Description" xml:space="preserve">
+    <value>显示分支相对基准分支领先或落后多少、最新提交及其检查。</value>
+  </data>
+  <data name="Widgets.GitHub.BranchStatus.Ahead" xml:space="preserve">
+    <value>领先</value>
+  </data>
+  <data name="Widgets.GitHub.BranchStatus.Behind" xml:space="preserve">
+    <value>落后</value>
+  </data>
+  <data name="Widgets.GitHub.BranchStatus.ChooseBranch" xml:space="preserve">
+    <value>请在小组件设置中选择仓库和分支。</value>
+  </data>
+  <data name="Widgets.GitHub.BranchStatus.Checks.Passing" xml:space="preserve">
+    <value>检查通过</value>
+  </data>
+  <data name="Widgets.GitHub.BranchStatus.Checks.Failing" xml:space="preserve">
+    <value>检查失败</value>
+  </data>
+  <data name="Widgets.GitHub.BranchStatus.Checks.Pending" xml:space="preserve">
+    <value>检查进行中</value>
+  </data>
+  <data name="Widgets.GitHub.BranchStatus.Checks.None" xml:space="preserve">
+    <value>无检查</value>
+  </data>
+  <data name="Widgets.GitHub.BranchStatus.Sample.CommitMessage" xml:space="preserve">
+    <value>修复登录重定向</value>
+  </data>
+  <data name="Widgets.GitHub.BranchStatus.Config.Repository" xml:space="preserve">
+    <value>仓库</value>
+  </data>
+  <data name="Widgets.GitHub.BranchStatus.Config.RepositoryDescription" xml:space="preserve">
+    <value>格式为 owner/name，或仓库的 GitHub 地址。</value>
+  </data>
+  <data name="Widgets.GitHub.BranchStatus.Config.Branch" xml:space="preserve">
+    <value>分支</value>
+  </data>
+  <data name="Widgets.GitHub.BranchStatus.Config.BranchDescription" xml:space="preserve">
+    <value>要关注的分支。</value>
+  </data>
+  <data name="Widgets.GitHub.BranchStatus.Config.Base" xml:space="preserve">
+    <value>基准分支</value>
+  </data>
+  <data name="Widgets.GitHub.BranchStatus.Config.BaseDescription" xml:space="preserve">
+    <value>用于比较的分支。留空则使用仓库的默认分支。</value>
+  </data>
+  <data name="Widgets.GitHub.Milestone.Name" xml:space="preserve">
+    <value>里程碑</value>
+  </data>
+  <data name="Widgets.GitHub.Milestone.Description" xml:space="preserve">
+    <value>显示里程碑的进度、截止日期和剩余议题。</value>
+  </data>
+  <data name="Widgets.GitHub.Milestone.Remaining.One" xml:space="preserve">
+    <value>剩余 {count} 个未关闭的议题</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Milestone.Remaining.Other" xml:space="preserve">
+    <value>剩余 {count} 个未关闭的议题</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Milestone.DueIn.One" xml:space="preserve">
+    <value>{count} 天后到期</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Milestone.DueIn.Other" xml:space="preserve">
+    <value>{count} 天后到期</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Milestone.DueToday" xml:space="preserve">
+    <value>今天到期</value>
+  </data>
+  <data name="Widgets.GitHub.Milestone.Overdue.One" xml:space="preserve">
+    <value>已逾期 {count} 天</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Milestone.Overdue.Other" xml:space="preserve">
+    <value>已逾期 {count} 天</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Milestone.NoDueDate" xml:space="preserve">
+    <value>无截止日期</value>
+  </data>
+  <data name="Widgets.GitHub.Milestone.Closed" xml:space="preserve">
+    <value>已关闭</value>
+  </data>
+  <data name="Widgets.GitHub.Milestone.NotFound" xml:space="preserve">
+    <value>没有匹配的里程碑。</value>
+  </data>
+  <data name="Widgets.GitHub.Milestone.ChooseRepository" xml:space="preserve">
+    <value>请在小组件设置中选择仓库。</value>
+  </data>
+  <data name="Widgets.GitHub.Milestone.Config.Repository" xml:space="preserve">
+    <value>仓库</value>
+  </data>
+  <data name="Widgets.GitHub.Milestone.Config.RepositoryDescription" xml:space="preserve">
+    <value>格式为 owner/name，或仓库的 GitHub 地址。</value>
+  </data>
+  <data name="Widgets.GitHub.Milestone.Config.Milestone" xml:space="preserve">
+    <value>里程碑</value>
+  </data>
+  <data name="Widgets.GitHub.Milestone.Config.MilestoneDescription" xml:space="preserve">
+    <value>里程碑的标题。留空则显示最近到期的未关闭里程碑。</value>
+  </data>
+  <data name="Widgets.GitHub.Project.Name" xml:space="preserve">
+    <value>项目</value>
+  </data>
+  <data name="Widgets.GitHub.Project.Description" xml:space="preserve">
+    <value>按状态分组显示 GitHub 项目的条目。</value>
+  </data>
+  <data name="Widgets.GitHub.Project.Done" xml:space="preserve">
+    <value>已完成</value>
+  </data>
+  <data name="Widgets.GitHub.Project.NoStatus" xml:space="preserve">
+    <value>无状态</value>
+  </data>
+  <data name="Widgets.GitHub.Project.Empty" xml:space="preserve">
+    <value>此状态下没有条目。</value>
+  </data>
+  <data name="Widgets.GitHub.Project.ChooseProject" xml:space="preserve">
+    <value>请在小组件设置中选择项目编号。</value>
+  </data>
+  <data name="Widgets.GitHub.Project.Sample.FirstItem" xml:space="preserve">
+    <value>重新设计设置页面</value>
+  </data>
+  <data name="Widgets.GitHub.Project.Sample.SecondItem" xml:space="preserve">
+    <value>添加键盘快捷键</value>
+  </data>
+  <data name="Widgets.GitHub.Project.Sample.ThirdItem" xml:space="preserve">
+    <value>更新文档</value>
+  </data>
+  <data name="Widgets.GitHub.Project.Sample.FourthItem" xml:space="preserve">
+    <value>修复导出时崩溃</value>
+  </data>
+  <data name="Widgets.GitHub.Project.Sample.FifthItem" xml:space="preserve">
+    <value>发布 2.0 版本</value>
+  </data>
+  <data name="Widgets.GitHub.Project.Config.Owner" xml:space="preserve">
+    <value>所有者</value>
+  </data>
+  <data name="Widgets.GitHub.Project.Config.OwnerDescription" xml:space="preserve">
+    <value>拥有该项目的用户或组织。留空则使用该账户自己的项目。</value>
+  </data>
+  <data name="Widgets.GitHub.Project.Config.Number" xml:space="preserve">
+    <value>项目编号</value>
+  </data>
+  <data name="Widgets.GitHub.Project.Config.NumberDescription" xml:space="preserve">
+    <value>项目地址中的编号，例如 /projects/5 中的 5。</value>
+  </data>
+  <data name="Widgets.GitHub.Project.Config.Status" xml:space="preserve">
+    <value>列出的状态</value>
+  </data>
+  <data name="Widgets.GitHub.Project.Config.StatusDescription" xml:space="preserve">
+    <value>列出此状态下的条目。留空则使用第一个未完成的状态。</value>
+  </data>
+  <data name="Widgets.GitHub.Project.Config.DoneStatus" xml:space="preserve">
+    <value>完成状态</value>
+  </data>
+  <data name="Widgets.GitHub.Project.Config.DoneStatusDescription" xml:space="preserve">
+    <value>在进度中计为已完成的状态。</value>
+  </data>
+  <data name="Widgets.GitHub.Traffic.Name" xml:space="preserve">
+    <value>仓库流量</value>
+  </data>
+  <data name="Widgets.GitHub.Traffic.Description" xml:space="preserve">
+    <value>显示仓库最近 14 天的浏览量和克隆数。</value>
+  </data>
+  <data name="Widgets.GitHub.Traffic.Views" xml:space="preserve">
+    <value>浏览量</value>
+  </data>
+  <data name="Widgets.GitHub.Traffic.Clones" xml:space="preserve">
+    <value>克隆数</value>
+  </data>
+  <data name="Widgets.GitHub.Traffic.UniqueViews" xml:space="preserve">
+    <value>独立访客</value>
+  </data>
+  <data name="Widgets.GitHub.Traffic.UniqueClones" xml:space="preserve">
+    <value>独立克隆者</value>
+  </data>
+  <data name="Widgets.GitHub.Traffic.UniqueVisitors.One" xml:space="preserve">
+    <value>{count} 位独立访客</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Traffic.UniqueVisitors.Other" xml:space="preserve">
+    <value>{count} 位独立访客</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Traffic.UniqueCloners.One" xml:space="preserve">
+    <value>{count} 位独立克隆者</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Traffic.UniqueCloners.Other" xml:space="preserve">
+    <value>{count} 位独立克隆者</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.GitHub.Traffic.ChooseRepository" xml:space="preserve">
+    <value>请在小组件设置中选择仓库。</value>
+  </data>
+  <data name="Widgets.GitHub.Traffic.Config.Repository" xml:space="preserve">
+    <value>仓库</value>
+  </data>
+  <data name="Widgets.GitHub.Traffic.Config.RepositoryDescription" xml:space="preserve">
+    <value>格式为 owner/name。查看流量需要该仓库的推送权限。</value>
+  </data>
+  <data name="Widgets.GitHub.Traffic.Config.Chart" xml:space="preserve">
+    <value>图表</value>
+  </data>
+  <data name="Widgets.GitHub.Traffic.Config.ChartDescription" xml:space="preserve">
+    <value>图表显示的数据。</value>
+  </data>
+  <data name="Widgets.GitHub.Status.Name" xml:space="preserve">
+    <value>GitHub 状态</value>
+  </data>
+  <data name="Widgets.GitHub.Status.Description" xml:space="preserve">
+    <value>显示 GitHub 是否正常运行、哪些服务受到影响以及未解决的事件。</value>
+  </data>
+  <data name="Widgets.GitHub.Status.Indicator.None" xml:space="preserve">
+    <value>所有系统运行正常</value>
+  </data>
+  <data name="Widgets.GitHub.Status.Indicator.Minor" xml:space="preserve">
+    <value>轻微服务中断</value>
+  </data>
+  <data name="Widgets.GitHub.Status.Indicator.Major" xml:space="preserve">
+    <value>严重服务中断</value>
+  </data>
+  <data name="Widgets.GitHub.Status.Indicator.Critical" xml:space="preserve">
+    <value>重大服务中断</value>
+  </data>
+  <data name="Widgets.GitHub.Status.Maintenance" xml:space="preserve">
+    <value>维护中</value>
+  </data>
+  <data name="Widgets.GitHub.Status.Component.Degraded" xml:space="preserve">
+    <value>性能下降</value>
+  </data>
+  <data name="Widgets.GitHub.Status.Component.PartialOutage" xml:space="preserve">
+    <value>部分中断</value>
+  </data>
+  <data name="Widgets.GitHub.Status.Component.MajorOutage" xml:space="preserve">
+    <value>严重中断</value>
+  </data>
+  <data name="Widgets.GitHub.Status.Incident.Investigating" xml:space="preserve">
+    <value>调查中</value>
+  </data>
+  <data name="Widgets.GitHub.Status.Incident.Identified" xml:space="preserve">
+    <value>已确定原因</value>
+  </data>
+  <data name="Widgets.GitHub.Status.Incident.Monitoring" xml:space="preserve">
+    <value>正在监控修复情况</value>
+  </data>
+  <data name="Widgets.GitHub.Status.Incident.Update" xml:space="preserve">
+    <value>已发布更新</value>
+  </data>
+  <data name="Widgets.GitHub.Status.Impact.Minor" xml:space="preserve">
+    <value>轻微影响</value>
+  </data>
+  <data name="Widgets.GitHub.Status.Impact.Major" xml:space="preserve">
+    <value>严重影响</value>
+  </data>
+  <data name="Widgets.GitHub.Status.Impact.Critical" xml:space="preserve">
+    <value>重大影响</value>
+  </data>
+  <data name="Widgets.GitHub.Status.Sample.IncidentName" xml:space="preserve">
+    <value>Actions 运行延迟</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.UnreadNotifications" xml:space="preserve">
+    <value>未读通知</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.AssignedIssues" xml:space="preserve">
+    <value>分配给我的未关闭议题</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.AuthoredPullRequests" xml:space="preserve">
+    <value>我的未关闭拉取请求</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.ReviewRequests" xml:space="preserve">
+    <value>等待我审查的拉取请求</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.ContributionsToday" xml:space="preserve">
+    <value>今日贡献</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.CurrentStreak" xml:space="preserve">
+    <value>当前连续贡献天数</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.LongestStreak" xml:space="preserve">
+    <value>最长连续贡献天数</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.Stars" xml:space="preserve">
+    <value>{repository} 的星标数</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.Forks" xml:space="preserve">
+    <value>{repository} 的复刻数</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.Watchers" xml:space="preserve">
+    <value>{repository} 的关注者</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.OpenIssues" xml:space="preserve">
+    <value>{repository} 中未关闭的议题</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.OpenPullRequests" xml:space="preserve">
+    <value>{repository} 中未关闭的拉取请求</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.ReleaseTag" xml:space="preserve">
+    <value>{repository} 的最新发行版</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.ReleaseDownloads" xml:space="preserve">
+    <value>{repository} 最新发行版的下载量</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.SecurityAlerts" xml:space="preserve">
+    <value>{repository} 中未解决的安全警报</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.DeploymentStatus" xml:space="preserve">
+    <value>{repository} 最近一次部署的状态</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.MilestoneProgress" xml:space="preserve">
+    <value>{repository} 下一个里程碑的进度</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.WorkflowStatus" xml:space="preserve">
+    <value>{repository} 中 {workflow} 的状态</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.WorkflowConclusion" xml:space="preserve">
+    <value>{repository} 中 {workflow} 的结果</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.WorkflowDuration" xml:space="preserve">
+    <value>{repository} 中 {workflow} 的运行时长</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.TemplateRepository" xml:space="preserve">
+    <value>关注的仓库</value>
+  </data>
+  <data name="Integrations.GitHub.Variables.TemplateWorkflow" xml:space="preserve">
+    <value>关注的工作流</value>
+  </data>
+  <data name="Integrations.GitHub.Events.IssuesCategory" xml:space="preserve">
+    <value>GitHub 议题</value>
+  </data>
+  <data name="Integrations.GitHub.Events.PullRequestsCategory" xml:space="preserve">
+    <value>GitHub 拉取请求</value>
+  </data>
+  <data name="Integrations.GitHub.Events.ActionsCategory" xml:space="preserve">
+    <value>GitHub Actions</value>
+  </data>
+  <data name="Integrations.GitHub.Events.ActivityCategory" xml:space="preserve">
+    <value>GitHub 动态</value>
+  </data>
+  <data name="Integrations.GitHub.Events.StatusCategory" xml:space="preserve">
+    <value>GitHub 状态</value>
+  </data>
+  <data name="Integrations.GitHub.Events.NewIssueName" xml:space="preserve">
+    <value>新议题</value>
+  </data>
+  <data name="Integrations.GitHub.Events.NewIssueDescription" xml:space="preserve">
+    <value>有人在仓库中创建了议题。</value>
+  </data>
+  <data name="Integrations.GitHub.Events.IssueAssignedName" xml:space="preserve">
+    <value>议题已分配</value>
+  </data>
+  <data name="Integrations.GitHub.Events.IssueAssignedDescription" xml:space="preserve">
+    <value>议题被分配给某人。选择一个负责人，即可只响应分配给该账户的议题。</value>
+  </data>
+  <data name="Integrations.GitHub.Events.IssueClosedName" xml:space="preserve">
+    <value>议题已关闭</value>
+  </data>
+  <data name="Integrations.GitHub.Events.IssueClosedDescription" xml:space="preserve">
+    <value>有人关闭了仓库中的议题。</value>
+  </data>
+  <data name="Integrations.GitHub.Events.NewPullRequestName" xml:space="preserve">
+    <value>新拉取请求</value>
+  </data>
+  <data name="Integrations.GitHub.Events.NewPullRequestDescription" xml:space="preserve">
+    <value>有人在仓库中创建了拉取请求。</value>
+  </data>
+  <data name="Integrations.GitHub.Events.ReviewRequestedName" xml:space="preserve">
+    <value>已请求审查</value>
+  </data>
+  <data name="Integrations.GitHub.Events.ReviewRequestedDescription" xml:space="preserve">
+    <value>有人请求该账户审查拉取请求。</value>
+  </data>
+  <data name="Integrations.GitHub.Events.PullRequestMergedName" xml:space="preserve">
+    <value>拉取请求已合并</value>
+  </data>
+  <data name="Integrations.GitHub.Events.PullRequestMergedDescription" xml:space="preserve">
+    <value>仓库中的拉取请求已合并。</value>
+  </data>
+  <data name="Integrations.GitHub.Events.WorkflowStartedName" xml:space="preserve">
+    <value>工作流运行已开始</value>
+  </data>
+  <data name="Integrations.GitHub.Events.WorkflowStartedDescription" xml:space="preserve">
+    <value>GitHub Actions 工作流运行或其新的尝试已开始。</value>
+  </data>
+  <data name="Integrations.GitHub.Events.WorkflowCompletedName" xml:space="preserve">
+    <value>工作流运行已完成</value>
+  </data>
+  <data name="Integrations.GitHub.Events.WorkflowCompletedDescription" xml:space="preserve">
+    <value>GitHub Actions 工作流运行已结束，无论结果如何。</value>
+  </data>
+  <data name="Integrations.GitHub.Events.WorkflowFailedName" xml:space="preserve">
+    <value>工作流运行失败</value>
+  </data>
+  <data name="Integrations.GitHub.Events.WorkflowFailedDescription" xml:space="preserve">
+    <value>GitHub Actions 工作流运行以失败、超时或启动失败结束。</value>
+  </data>
+  <data name="Integrations.GitHub.Events.NewNotificationName" xml:space="preserve">
+    <value>新通知</value>
+  </data>
+  <data name="Integrations.GitHub.Events.NewNotificationDescription" xml:space="preserve">
+    <value>收到一条未读的 GitHub 通知，或通知有新动态。</value>
+  </data>
+  <data name="Integrations.GitHub.Events.NewReleaseName" xml:space="preserve">
+    <value>新发行版</value>
+  </data>
+  <data name="Integrations.GitHub.Events.NewReleaseDescription" xml:space="preserve">
+    <value>仓库中发布了发行版。草稿会被忽略。</value>
+  </data>
+  <data name="Integrations.GitHub.Events.DeploymentStatusChangedName" xml:space="preserve">
+    <value>部署状态已更改</value>
+  </data>
+  <data name="Integrations.GitHub.Events.DeploymentStatusChangedDescription" xml:space="preserve">
+    <value>某个环境的最新部署报告了新状态。</value>
+  </data>
+  <data name="Integrations.GitHub.Events.NewSecurityAlertName" xml:space="preserve">
+    <value>新安全警报</value>
+  </data>
+  <data name="Integrations.GitHub.Events.NewSecurityAlertDescription" xml:space="preserve">
+    <value>Dependabot、代码扫描或机密扫描在仓库中发出了新警报。</value>
+  </data>
+  <data name="Integrations.GitHub.Events.StatusChangedName" xml:space="preserve">
+    <value>GitHub 状态已更改</value>
+  </data>
+  <data name="Integrations.GitHub.Events.StatusChangedDescription" xml:space="preserve">
+    <value>GitHub 服务组件的状态发生变化，或有事件被创建、更新或解决。</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Account" xml:space="preserve">
+    <value>账户</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.AccountDescription" xml:space="preserve">
+    <value>要关注的 GitHub 账户。留空则适用于所有账户。</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.AllAccounts" xml:space="preserve">
+    <value>所有账户</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.AccountLogin" xml:space="preserve">
+    <value>账户登录名</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Repository" xml:space="preserve">
+    <value>仓库</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.RepositoryDescription" xml:space="preserve">
+    <value>格式为 所有者/名称 的仓库。留空则使用该账户关注的仓库。</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.WatchedRepositories" xml:space="preserve">
+    <value>关注的仓库</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Number" xml:space="preserve">
+    <value>编号</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Title" xml:space="preserve">
+    <value>标题</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Url" xml:space="preserve">
+    <value>链接</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Author" xml:space="preserve">
+    <value>作者</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Actor" xml:space="preserve">
+    <value>操作者</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Assignee" xml:space="preserve">
+    <value>负责人</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.AssigneeDescription" xml:space="preserve">
+    <value>仅响应分配给此账户的议题。留空则适用于任何人。</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Anyone" xml:space="preserve">
+    <value>任何人</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Time" xml:space="preserve">
+    <value>时间</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Head" xml:space="preserve">
+    <value>源分支</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Base" xml:space="preserve">
+    <value>目标分支</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Workflow" xml:space="preserve">
+    <value>工作流</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.WorkflowDescription" xml:space="preserve">
+    <value>工作流文件名，例如 ci.yml。留空则适用于所有工作流。</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.AllWorkflows" xml:space="preserve">
+    <value>所有工作流</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.WorkflowName" xml:space="preserve">
+    <value>工作流名称</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.RunId" xml:space="preserve">
+    <value>运行 ID</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.RunNumber" xml:space="preserve">
+    <value>运行编号</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Attempt" xml:space="preserve">
+    <value>尝试次数</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Branch" xml:space="preserve">
+    <value>分支</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.BranchDescription" xml:space="preserve">
+    <value>仅响应此分支上的运行。留空则适用于所有分支。</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.AllBranches" xml:space="preserve">
+    <value>所有分支</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Trigger" xml:space="preserve">
+    <value>触发方式</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Status" xml:space="preserve">
+    <value>状态</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Conclusion" xml:space="preserve">
+    <value>结果</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.ThreadId" xml:space="preserve">
+    <value>会话 ID</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Type" xml:space="preserve">
+    <value>类型</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Reason" xml:space="preserve">
+    <value>原因</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Tag" xml:space="preserve">
+    <value>标签</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Name" xml:space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.ReleaseType" xml:space="preserve">
+    <value>发行版类型</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.ReleaseTypeDescription" xml:space="preserve">
+    <value>仅响应正式发行版或仅响应预发行版。留空则两者都响应。</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.AllReleaseTypes" xml:space="preserve">
+    <value>正式发行版和预发行版</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.ReleaseTypeRelease" xml:space="preserve">
+    <value>正式发行版</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.ReleaseTypePrerelease" xml:space="preserve">
+    <value>预发行版</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Environment" xml:space="preserve">
+    <value>环境</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.EnvironmentDescription" xml:space="preserve">
+    <value>仅响应此部署环境。留空则适用于所有环境。</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.AllEnvironments" xml:space="preserve">
+    <value>所有环境</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.State" xml:space="preserve">
+    <value>状态</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.PreviousState" xml:space="preserve">
+    <value>之前的状态</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Description" xml:space="preserve">
+    <value>描述</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Ref" xml:space="preserve">
+    <value>引用</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Sha" xml:space="preserve">
+    <value>提交</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Tool" xml:space="preserve">
+    <value>工具</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.ToolDescription" xml:space="preserve">
+    <value>仅响应此工具的警报。留空则适用于所有工具。</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.AllTools" xml:space="preserve">
+    <value>所有工具</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.ToolDependabot" xml:space="preserve">
+    <value>Dependabot</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.ToolCodeScanning" xml:space="preserve">
+    <value>代码扫描</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.ToolSecretScanning" xml:space="preserve">
+    <value>机密扫描</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Severity" xml:space="preserve">
+    <value>严重程度</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Summary" xml:space="preserve">
+    <value>摘要</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Package" xml:space="preserve">
+    <value>软件包</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Kind" xml:space="preserve">
+    <value>种类</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.KindDescription" xml:space="preserve">
+    <value>仅响应组件变化或仅响应事件。留空则两者都响应。</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.AllKinds" xml:space="preserve">
+    <value>组件和事件</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.KindComponent" xml:space="preserve">
+    <value>组件</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.KindIncident" xml:space="preserve">
+    <value>事件</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.PreviousStatus" xml:space="preserve">
+    <value>之前的状态</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Impact" xml:space="preserve">
+    <value>影响</value>
+  </data>
+  <data name="Integrations.GitHub.Events.Params.Indicator" xml:space="preserve">
+    <value>总体状态</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.OpenRepository.Name" xml:space="preserve">
+    <value>打开仓库</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.OpenRepository.Description" xml:space="preserve">
+    <value>在浏览器中打开 GitHub 上的仓库。</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.OpenIssueList.Name" xml:space="preserve">
+    <value>打开议题列表</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.OpenIssueList.Description" xml:space="preserve">
+    <value>在 GitHub 上打开仓库或组织的议题，并按所选条件筛选。</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.OpenPullRequestList.Name" xml:space="preserve">
+    <value>打开拉取请求列表</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.OpenPullRequestList.Description" xml:space="preserve">
+    <value>在 GitHub 上打开仓库或组织中未关闭的拉取请求，并按所选条件筛选。</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.OpenReviewQueue.Name" xml:space="preserve">
+    <value>打开审查队列</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.OpenReviewQueue.Description" xml:space="preserve">
+    <value>打开所有仓库中请求审查的未关闭拉取请求。</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.OpenNotifications.Name" xml:space="preserve">
+    <value>打开通知</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.OpenNotifications.Description" xml:space="preserve">
+    <value>打开 GitHub 通知，可选择只显示某个仓库的通知。</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.OpenLatestRelease.Name" xml:space="preserve">
+    <value>打开最新发行版</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.OpenLatestRelease.Description" xml:space="preserve">
+    <value>在 GitHub 上打开仓库的最新发行版。</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.OpenLatestWorkflowRun.Name" xml:space="preserve">
+    <value>打开最新工作流运行</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.OpenLatestWorkflowRun.Description" xml:space="preserve">
+    <value>打开仓库最新的 GitHub Actions 运行，可限定某个工作流或分支。</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.OpenProject.Name" xml:space="preserve">
+    <value>打开 GitHub 项目</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.OpenProject.Description" xml:space="preserve">
+    <value>按编号打开用户或组织的 GitHub 项目。</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.CreateIssue.Name" xml:space="preserve">
+    <value>创建议题</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.CreateIssue.Description" xml:space="preserve">
+    <value>在 GitHub 仓库中创建议题。</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.TriggerWorkflow.Name" xml:space="preserve">
+    <value>触发工作流</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.TriggerWorkflow.Description" xml:space="preserve">
+    <value>在分支或标签上启动支持手动运行的 GitHub Actions 工作流。</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.RerunWorkflowRun.Name" xml:space="preserve">
+    <value>重新运行工作流</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.RerunWorkflowRun.Description" xml:space="preserve">
+    <value>重新运行工作流运行中的所有作业。</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.RerunFailedJobs.Name" xml:space="preserve">
+    <value>重新运行失败的作业</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.RerunFailedJobs.Description" xml:space="preserve">
+    <value>只重新运行工作流运行中失败的作业。</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.CancelWorkflowRun.Name" xml:space="preserve">
+    <value>取消工作流运行</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.CancelWorkflowRun.Description" xml:space="preserve">
+    <value>取消排队中或正在运行的工作流运行。</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.MarkNotificationsRead.Name" xml:space="preserve">
+    <value>将通知标记为已读</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.MarkNotificationsRead.Description" xml:space="preserve">
+    <value>将所有 GitHub 通知、某个仓库的通知或单个会话标记为已读。</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.RefreshData.Name" xml:space="preserve">
+    <value>刷新 GitHub 数据</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.RefreshData.Description" xml:space="preserve">
+    <value>立即获取某个账户的小组件、变量和触发器所用的数据。</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.AccountDescription" xml:space="preserve">
+    <value>要使用的 GitHub 账户。留空则使用第一个账户。</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.RepositoryDescription" xml:space="preserve">
+    <value>格式为 owner/name 的仓库。</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.RepositoryPlaceholder" xml:space="preserve">
+    <value>owner/name</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.WorkflowOptionalDescription" xml:space="preserve">
+    <value>工作流文件名（如 ci.yml）或其 ID。留空则不限工作流。</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.IncludePrereleases" xml:space="preserve">
+    <value>包括预发行版</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.IncludePrereleasesDescription" xml:space="preserve">
+    <value>如果最新的预发行版比最新发行版更新，则打开它。</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.Branch" xml:space="preserve">
+    <value>分支</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.BranchDescription" xml:space="preserve">
+    <value>仅限此分支上的运行。留空则包括所有分支。</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.OwnerType" xml:space="preserve">
+    <value>所有者类型</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.OwnerUser" xml:space="preserve">
+    <value>用户</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.OwnerOrganization" xml:space="preserve">
+    <value>组织</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.Owner" xml:space="preserve">
+    <value>所有者</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.OwnerDescription" xml:space="preserve">
+    <value>拥有该项目的用户名或组织名。</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.ProjectNumber" xml:space="preserve">
+    <value>项目编号</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.Scope" xml:space="preserve">
+    <value>查找范围</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.ScopeRepository" xml:space="preserve">
+    <value>仓库</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.ScopeOrganization" xml:space="preserve">
+    <value>组织</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.Organization" xml:space="preserve">
+    <value>组织</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.OrganizationDescription" xml:space="preserve">
+    <value>组织名或用户名，如 octo-org。</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.State" xml:space="preserve">
+    <value>状态</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.StateOpen" xml:space="preserve">
+    <value>未关闭</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.StateClosed" xml:space="preserve">
+    <value>已关闭</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.StateAll" xml:space="preserve">
+    <value>全部</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.Assignee" xml:space="preserve">
+    <value>负责人</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.LoginDescription" xml:space="preserve">
+    <value>GitHub 登录名，或用 @me 表示此账户。</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.Author" xml:space="preserve">
+    <value>作者</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.Labels" xml:space="preserve">
+    <value>标签</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.LabelsDescription" xml:space="preserve">
+    <value>多个标签之间用逗号分隔。</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.Milestone" xml:space="preserve">
+    <value>里程碑</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.Reviewer" xml:space="preserve">
+    <value>审查者</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.ReviewerDescription" xml:space="preserve">
+    <value>请求此登录名审查的拉取请求，或用 @me 表示此账户。</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.Draft" xml:space="preserve">
+    <value>草稿</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.DraftAny" xml:space="preserve">
+    <value>草稿和就绪</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.DraftOnly" xml:space="preserve">
+    <value>仅草稿</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.DraftExclude" xml:space="preserve">
+    <value>仅可审查</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.IssueTitle" xml:space="preserve">
+    <value>标题</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.IssueBody" xml:space="preserve">
+    <value>描述</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.Assignees" xml:space="preserve">
+    <value>负责人</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.AssigneesDescription" xml:space="preserve">
+    <value>GitHub 登录名，用逗号分隔。</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.ResultVariable" xml:space="preserve">
+    <value>将结果存入变量</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.ResultVariableDescription" xml:space="preserve">
+    <value>可选。接收新议题的变量。</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.ResultValue" xml:space="preserve">
+    <value>要存储的值</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.ResultUrl" xml:space="preserve">
+    <value>议题链接</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.ResultNumber" xml:space="preserve">
+    <value>议题编号</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.Ref" xml:space="preserve">
+    <value>分支或标签</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.RefDescription" xml:space="preserve">
+    <value>留空则使用仓库的默认分支。</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.Inputs" xml:space="preserve">
+    <value>工作流输入</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.InputsDescription" xml:space="preserve">
+    <value>可选。将每个输入名称映射到其值的 JSON 对象。</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.Run" xml:space="preserve">
+    <value>工作流运行</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.RunLatest" xml:space="preserve">
+    <value>最新运行</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.RunById" xml:space="preserve">
+    <value>按 ID 指定运行</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.RunId" xml:space="preserve">
+    <value>运行 ID</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.RunIdDescription" xml:space="preserve">
+    <value>GitHub 上该运行地址末尾的数字。</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.MarkScope" xml:space="preserve">
+    <value>通知</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.MarkAll" xml:space="preserve">
+    <value>所有通知</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.MarkRepository" xml:space="preserve">
+    <value>单个仓库</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.MarkThread" xml:space="preserve">
+    <value>单个会话</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.ThreadId" xml:space="preserve">
+    <value>会话 ID</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.ThreadIdDescription" xml:space="preserve">
+    <value>通知会话的 ID，可从 GitHub 触发器或变量获得。</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.DataKind" xml:space="preserve">
+    <value>数据</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.DataAll" xml:space="preserve">
+    <value>全部</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.DataNotifications" xml:space="preserve">
+    <value>通知</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.DataIssues" xml:space="preserve">
+    <value>议题</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.DataPullRequests" xml:space="preserve">
+    <value>拉取请求</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.DataWorkflowRuns" xml:space="preserve">
+    <value>工作流运行</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.DataReleases" xml:space="preserve">
+    <value>发行版</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Params.DataRepositories" xml:space="preserve">
+    <value>仓库</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Errors.NoAccount" xml:space="preserve">
+    <value>请先在“集成”中连接 GitHub 账户。</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Errors.AccountNotFound" xml:space="preserve">
+    <value>所选的 GitHub 账户已不存在。请选择其他账户。</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Errors.EnterRepository" xml:space="preserve">
+    <value>请输入 owner/name 格式的仓库。</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Errors.EnterOrganization" xml:space="preserve">
+    <value>请输入有效的组织名或用户名。</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Errors.EnterProject" xml:space="preserve">
+    <value>请输入项目所有者和项目编号。</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Errors.EnterTitle" xml:space="preserve">
+    <value>请输入议题标题。</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Errors.EnterWorkflow" xml:space="preserve">
+    <value>请选择工作流。</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Errors.InvalidInputs" xml:space="preserve">
+    <value>工作流输入必须是 JSON 对象，其值为文本、数字或 true、false。</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Errors.EnterRef" xml:space="preserve">
+    <value>请输入运行工作流的分支或标签。</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Errors.EnterRunId" xml:space="preserve">
+    <value>请输入有效的工作流运行 ID。</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Errors.NoRun" xml:space="preserve">
+    <value>未找到工作流运行。</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Errors.NoActiveRun" xml:space="preserve">
+    <value>未找到排队中或正在运行的工作流运行。</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Errors.EnterThreadId" xml:space="preserve">
+    <value>请输入有效的通知会话 ID。</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Errors.WriteMissingPermission" xml:space="preserve">
+    <value>该账户无权执行此操作。请在开启“会更改 GitHub 的操作”后重新连接，这会授予 repo 权限范围。</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Errors.WriteNotFound" xml:space="preserve">
+    <value>GitHub 未找到该项，或此账户无法更改它。请检查名称，并确认账户连接时具有 repo 权限范围。</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Errors.RateLimited" xml:space="preserve">
+    <value>已达到 GitHub 的速率限制。请稍后再试。</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Errors.Rejected" xml:space="preserve">
+    <value>GitHub 拒绝了该请求。请检查此操作的值。</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Errors.RunNotFinished" xml:space="preserve">
+    <value>工作流运行仍在排队或进行中。请在完成后重试。</value>
+  </data>
+  <data name="Integrations.GitHub.Actions.Errors.RunNotFailed" xml:space="preserve">
+    <value>该工作流运行没有可重新运行的失败作业。</value>
+  </data>
 </root>

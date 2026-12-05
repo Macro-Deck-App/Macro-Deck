@@ -2977,6 +2977,12 @@ Simple Icons (Discord glyph)
   Note: Discord glyph of the configuration UI and web client icon set.
   Texts: [127]
 
+Simple Icons (GitHub logo)
+  License: CC0-1.0
+  URL: https://github.com/simple-icons/simple-icons
+  Note: GitHub mark of the built-in GitHub integration and its widgets. The logo is a trademark of GitHub, Inc. and is used to identify the integrated service only.
+  Texts: [127]
+
 Simple Icons (operating system logos)
   License: CC0-1.0
   URL: https://github.com/simple-icons/simple-icons
@@ -15512,7 +15518,7 @@ and labelled as such in comments in the individual source files. All
 have been licensed under extremely permissive terms.
 ------------------------------------------------------------------------------
 
-[127] dunce, Simple Icons (Discord glyph), Simple Icons (operating system logos)
+[127] dunce, Simple Icons (Discord glyph), Simple Icons (GitHub logo), Simple Icons (operating system logos)
 --------------------------------------------------------------------------------
 Creative Commons Legal Code
 
