@@ -215,7 +215,9 @@ internal sealed class PingWidgetTests
 
 		await session.DisposeAsync();
 
-		Assert.That(_context.OwnVariables.OpenWindows, Is.Empty);
+		// A window still being handed to the session at close is released by the opening task.
+		await CalendarTree.WaitForAsync(() => _context.OwnVariables.OpenWindows.Count == 0,
+			"the closed widget kept its latency history window");
 	}
 
 	[Test]
