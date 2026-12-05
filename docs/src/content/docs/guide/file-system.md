@@ -56,7 +56,7 @@ not kept, and hard links to the old file keep the old content.
 | **Create Folder** | Creates a folder and any missing folders above it. It does nothing if the folder already exists. |
 | **Rename Folder** | Gives a folder a **New name** in the same place. |
 | **Move Folder** | Moves a folder and everything in it to the **Destination**, also to another drive. |
-| **Copy Folder** | Copies a folder and everything in it, hidden files included, to the **Destination**. If a folder with the same name is already there, it stops unless **Merge into the existing folder** is on. |
+| **Copy Folder** | Copies a folder and everything in it, hidden files included, to the **Destination**. Links to other folders inside it are left out. If a folder with the same name is already there, it stops unless **Merge into the existing folder** is on. |
 | **Delete Folder** | Moves a folder to the trash or deletes it permanently. |
 | **Folder Exists** | Writes `true` or `false` into a Boolean variable. |
 | **List Folder** | Saves the **Files**, **Folders** or **Files and folders** in a folder in a Text variable, one per line, sorted by name. **Show as** chooses between **Full paths** and **Names only**. **Save count to variable** optionally saves how many entries were found in a Number variable. |
@@ -99,6 +99,8 @@ are.
 
 - Drives, mounted volumes, your home folder and the folders that contain it are never deleted, moved, renamed or
   copied as a whole, also not under another spelling such as a link to them.
+- A folder that has another drive mounted somewhere inside it, such as a NAS share or a USB stick under `/media`,
+  cannot be deleted permanently or moved to another drive. Moving it to the trash still works.
 - A folder is never copied or moved into itself, also not through a link that points into it.
 - **Move Folder** to another drive copies the folder and then deletes only what it copied, so files that appear in the
   folder during the move stay where they are and the action reports it. A folder that contains a link cannot be
@@ -156,8 +158,9 @@ The integration provides these variables:
 | `file_system_folder_<name>_files` | The number of files in a monitored folder. |
 
 The last event only changes for a change that at least one of your triggers asked for, and the integration's own
-actions never change it. These variables are shared by everything that runs: when two automations run at the same
-time, one may already have replaced the other's values. Within one flow, rely on what the step itself gives you:
+actions never change it. These variables update a moment after the action or change, so the next step of the same
+flow may still see the previous value, and when two automations run at the same time one may already have replaced
+the other's values. Within one flow, rely on what the step itself gives you:
 the variable an action saves its result to under **Save to variable**, and the values a trigger's event carries.
 
 The File System integration has no variables for drives. The System integration already shows every disk as

@@ -27730,4 +27730,7 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
   <data name="Integrations.FileSystem.Issues.FolderSizeFailed.Description" xml:space="preserve">
     <value>{folder} konnte nicht gemessen werden. Macro Deck versucht es beim nächsten Intervall erneut.</value>
   </data>
+  <data name="Integrations.FileSystem.Errors.ContainsDrive" xml:space="preserve">
+    <value>{path} enthält das eingehängte Laufwerk {drive} und kann daher weder endgültig gelöscht noch auf ein anderes Laufwerk verschoben werden. Es wurde nichts geändert.</value>
+  </data>
 </root>

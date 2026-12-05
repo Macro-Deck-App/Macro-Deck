@@ -27754,4 +27754,7 @@
   <data name="Integrations.FileSystem.Issues.FolderSizeFailed.Description" xml:space="preserve">
     <value>تعذّر قياس {folder}. سيحاول Macro Deck مرة أخرى في الفاصل الزمني التالي.</value>
   </data>
+  <data name="Integrations.FileSystem.Errors.ContainsDrive" xml:space="preserve">
+    <value>يحتوي {path} على محرك الأقراص المُركّب {drive}، لذا لا يمكن حذفه نهائيًا أو نقله إلى محرك أقراص آخر. لم يتم تغيير أي شيء.</value>
+  </data>
 </root>

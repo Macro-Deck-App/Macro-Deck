@@ -27732,4 +27732,7 @@ Questa copia portatile non si aggiorna da sola. Scarica lo ZIP portatile dal sit
   <data name="Integrations.FileSystem.Issues.FolderSizeFailed.Description" xml:space="preserve">
     <value>Impossibile misurare {folder}. Macro Deck riprova all'intervallo successivo.</value>
   </data>
+  <data name="Integrations.FileSystem.Errors.ContainsDrive" xml:space="preserve">
+    <value>{path} contiene l'unità montata {drive}, quindi non può essere eliminata definitivamente né spostata su un'altra unità. Non è stato modificato nulla.</value>
+  </data>
 </root>

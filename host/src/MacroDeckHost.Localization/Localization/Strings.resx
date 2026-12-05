@@ -27762,4 +27762,7 @@ This portable copy does not update itself. Download the portable ZIP from the Ma
   <data name="Integrations.FileSystem.Issues.FolderSizeFailed.Description" xml:space="preserve">
     <value>{folder} could not be measured. Macro Deck tries again at the next interval.</value>
   </data>
+  <data name="Integrations.FileSystem.Errors.ContainsDrive" xml:space="preserve">
+    <value>{path} contains the mounted drive {drive}, so it cannot be deleted permanently or moved to another drive. Nothing was changed.</value>
+  </data>
 </root>

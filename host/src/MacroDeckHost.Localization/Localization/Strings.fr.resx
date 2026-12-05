@@ -27732,4 +27732,7 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
   <data name="Integrations.FileSystem.Issues.FolderSizeFailed.Description" xml:space="preserve">
     <value>{folder} n'a pas pu être mesuré. Macro Deck réessaie à l'intervalle suivant.</value>
   </data>
+  <data name="Integrations.FileSystem.Errors.ContainsDrive" xml:space="preserve">
+    <value>{path} contient le lecteur monté {drive} : il ne peut donc pas être supprimé définitivement ni déplacé vers un autre lecteur. Rien n'a été modifié.</value>
+  </data>
 </root>

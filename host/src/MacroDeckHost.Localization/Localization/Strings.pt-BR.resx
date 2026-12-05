@@ -27754,4 +27754,7 @@ Esta cópia portátil não se atualiza sozinha. Baixe o ZIP portátil no site do
   <data name="Integrations.FileSystem.Issues.FolderSizeFailed.Description" xml:space="preserve">
     <value>Não foi possível medir {folder}. O Macro Deck tenta novamente no próximo intervalo.</value>
   </data>
+  <data name="Integrations.FileSystem.Errors.ContainsDrive" xml:space="preserve">
+    <value>{path} contém a unidade montada {drive}, por isso não pode ser excluído permanentemente nem movido para outra unidade. Nada foi alterado.</value>
+  </data>
 </root>

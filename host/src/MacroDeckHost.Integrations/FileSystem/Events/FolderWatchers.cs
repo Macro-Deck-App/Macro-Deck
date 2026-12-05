@@ -230,7 +230,6 @@ internal sealed class FolderWatchers : IDisposable
 		return bound;
 	}
 
-	// Recorded before the events are published, so an automation triggered by one already reads it.
 	private void Record(string kind, string path, string? oldPath)
 	{
 		_activity.RecordEvent(kind, path, oldPath);

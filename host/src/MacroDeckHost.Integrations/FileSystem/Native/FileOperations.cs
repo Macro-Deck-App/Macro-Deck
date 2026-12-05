@@ -252,6 +252,7 @@ internal static class FileOperations
 
 		if (includeContents)
 		{
+			EnsureNoMountInside(path);
 			TreeWalker.Walk(path, cancellationToken);
 		}
 
@@ -364,6 +365,15 @@ internal static class FileOperations
 		}
 	}
 
+	// A mount point is not a link on macOS and Linux, so recursing would reach the other drive's files.
+	private static void EnsureNoMountInside(string folder)
+	{
+		if (PathIdentity.FindMountInside(folder) is { } mount)
+		{
+			throw FileSystemErrors.Fail(ActionErrorCodes.ProviderRejected, Strings.ContainsDrive(folder, mount));
+		}
+	}
+
 	private static void MoveAcrossVolumes(string source, string target, CancellationToken cancellationToken)
 	{
 		if (PathIdentity.IsLink(source))
@@ -371,6 +381,7 @@ internal static class FileOperations
 			throw FileSystemErrors.Fail(ActionErrorCodes.ProviderRejected, Strings.LinkBlocksMove(source));
 		}
 
+		EnsureNoMountInside(source);
 		var items = TreeWalker.Walk(source, cancellationToken);
 		if (items.FirstOrDefault(entry => entry.IsLink) is { IsLink: true } link)
 		{

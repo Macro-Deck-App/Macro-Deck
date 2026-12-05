@@ -27754,4 +27754,7 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
   <data name="Integrations.FileSystem.Issues.FolderSizeFailed.Description" xml:space="preserve">
     <value>{folder} मापा नहीं जा सका। Macro Deck अगले अंतराल पर फिर से कोशिश करेगा।</value>
   </data>
+  <data name="Integrations.FileSystem.Errors.ContainsDrive" xml:space="preserve">
+    <value>{path} में माउंट की गई ड्राइव {drive} है, इसलिए इसे स्थायी रूप से हटाया या किसी दूसरी ड्राइव पर ले जाया नहीं जा सकता। कुछ भी नहीं बदला गया।</value>
+  </data>
 </root>

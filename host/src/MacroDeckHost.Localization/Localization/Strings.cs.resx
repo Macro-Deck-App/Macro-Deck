@@ -27732,4 +27732,7 @@ Tato přenosná kopie se neaktualizuje sama. Stáhněte přenosný ZIP z webu Ma
   <data name="Integrations.FileSystem.Issues.FolderSizeFailed.Description" xml:space="preserve">
     <value>Složku {folder} nelze změřit. Macro Deck to zkusí znovu v dalším intervalu.</value>
   </data>
+  <data name="Integrations.FileSystem.Errors.ContainsDrive" xml:space="preserve">
+    <value>{path} obsahuje připojenou jednotku {drive}, proto ji nelze trvale odstranit ani přesunout na jinou jednotku. Nic nebylo změněno.</value>
+  </data>
 </root>

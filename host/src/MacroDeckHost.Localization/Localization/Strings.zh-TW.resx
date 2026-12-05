@@ -27754,4 +27754,7 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
   <data name="Integrations.FileSystem.Issues.FolderSizeFailed.Description" xml:space="preserve">
     <value>無法測量 {folder}。Macro Deck 會在下一個間隔重試。</value>
   </data>
+  <data name="Integrations.FileSystem.Errors.ContainsDrive" xml:space="preserve">
+    <value>{path} 中包含已掛接的磁碟機 {drive}，因此無法永久刪除或移動到其他磁碟機。未進行任何變更。</value>
+  </data>
 </root>

@@ -27754,4 +27754,7 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
   <data name="Integrations.FileSystem.Issues.FolderSizeFailed.Description" xml:space="preserve">
     <value>{folder} tidak dapat diukur. Macro Deck mencoba lagi pada interval berikutnya.</value>
   </data>
+  <data name="Integrations.FileSystem.Errors.ContainsDrive" xml:space="preserve">
+    <value>{path} berisi drive terpasang {drive}, jadi tidak dapat dihapus permanen atau dipindahkan ke drive lain. Tidak ada yang diubah.</value>
+  </data>
 </root>

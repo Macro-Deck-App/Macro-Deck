@@ -27754,4 +27754,7 @@ Macro Deck встановлено з репозиторію APT, тож післ
   <data name="Integrations.FileSystem.Issues.FolderSizeFailed.Description" xml:space="preserve">
     <value>Не вдалося виміряти папку {folder}. Macro Deck спробує ще раз у наступному інтервалі.</value>
   </data>
+  <data name="Integrations.FileSystem.Errors.ContainsDrive" xml:space="preserve">
+    <value>{path} містить підключений диск {drive}, тому його не можна видалити остаточно або перемістити на інший диск. Нічого не змінено.</value>
+  </data>
 </root>

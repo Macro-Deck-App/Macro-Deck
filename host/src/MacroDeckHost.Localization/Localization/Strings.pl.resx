@@ -27732,4 +27732,7 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
   <data name="Integrations.FileSystem.Issues.FolderSizeFailed.Description" xml:space="preserve">
     <value>Nie można zmierzyć folderu {folder}. Macro Deck spróbuje ponownie w następnym interwale.</value>
   </data>
+  <data name="Integrations.FileSystem.Errors.ContainsDrive" xml:space="preserve">
+    <value>{path} zawiera zamontowany dysk {drive}, dlatego nie można go trwale usunąć ani przenieść na inny dysk. Nic nie zostało zmienione.</value>
+  </data>
 </root>

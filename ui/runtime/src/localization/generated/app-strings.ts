@@ -3574,6 +3574,7 @@ export const AppStrings = {
 			Errors: {
 				AccessDenied: 'macrodeck.app:Integrations.FileSystem.Errors.AccessDenied',
 				AlreadyExists: 'macrodeck.app:Integrations.FileSystem.Errors.AlreadyExists',
+				ContainsDrive: 'macrodeck.app:Integrations.FileSystem.Errors.ContainsDrive',
 				DestinationIsLink: 'macrodeck.app:Integrations.FileSystem.Errors.DestinationIsLink',
 				Failed: 'macrodeck.app:Integrations.FileSystem.Errors.Failed',
 				FileNotFound: 'macrodeck.app:Integrations.FileSystem.Errors.FileNotFound',
@@ -13938,6 +13939,7 @@ export const AppStringsDefaults: Readonly<Record<string, string>> = {
 	'macrodeck.app:Integrations.FileSystem.Actions.WriteFile.NewLineDescription': 'Ends the added text with a line break, so every append starts on a new line.',
 	'macrodeck.app:Integrations.FileSystem.Errors.AccessDenied': 'Macro Deck has no permission to access {path}.',
 	'macrodeck.app:Integrations.FileSystem.Errors.AlreadyExists': '{path} already exists.',
+	'macrodeck.app:Integrations.FileSystem.Errors.ContainsDrive': '{path} contains the mounted drive {drive}, so it cannot be deleted permanently or moved to another drive. Nothing was changed.',
 	'macrodeck.app:Integrations.FileSystem.Errors.DestinationIsLink': '{path} is a link. Macro Deck does not write through links, so nothing was changed.',
 	'macrodeck.app:Integrations.FileSystem.Errors.Failed': 'The file operation on {path} failed.',
 	'macrodeck.app:Integrations.FileSystem.Errors.FileNotFound': 'The file {path} does not exist.',

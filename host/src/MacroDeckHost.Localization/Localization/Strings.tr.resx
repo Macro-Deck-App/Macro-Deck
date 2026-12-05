@@ -27754,4 +27754,7 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
   <data name="Integrations.FileSystem.Issues.FolderSizeFailed.Description" xml:space="preserve">
     <value>{folder} ölçülemedi. Macro Deck bir sonraki aralıkta yeniden dener.</value>
   </data>
+  <data name="Integrations.FileSystem.Errors.ContainsDrive" xml:space="preserve">
+    <value>{path}, bağlı {drive} sürücüsünü içerdiği için kalıcı olarak silinemez veya başka bir sürücüye taşınamaz. Hiçbir şey değiştirilmedi.</value>
+  </data>
 </root>

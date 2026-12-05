@@ -251,7 +251,7 @@ internal sealed class FileSystemFoldersPage : IAsyncDisposable
 					Description = Strings.NameDescription(),
 					Binding = Bind.To(_editName)
 				},
-				new UiStringInput
+				new UiFolderInput
 				{
 					Key = "edit-path",
 					LiteralOnly = true,

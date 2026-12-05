@@ -110,6 +110,32 @@ internal static class PathIdentity
 			=> WindowsFileIdentity.TryGet(candidate, out var other) && other == identity);
 	}
 
+	public static string? FindMountInside(string folder)
+	{
+		IEnumerable<string> mounts;
+		try
+		{
+			mounts = [.. DriveInfo.GetDrives().Select(drive => drive.RootDirectory.FullName)];
+		}
+		catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+		{
+			mounts = [];
+		}
+
+		return FindMountInside(folder, mounts);
+	}
+
+	internal static string? FindMountInside(string folder, IEnumerable<string> mounts)
+	{
+		var normalized = FileSystemPaths.Normalize(folder);
+		var canonical = Canonical(normalized);
+		return mounts.Select(FileSystemPaths.Normalize)
+			.FirstOrDefault(mount => !FileSystemPaths.AreSame(mount, normalized)
+				&& !FileSystemPaths.AreSame(mount, canonical)
+				&& (FileSystemPaths.IsSameOrInside(normalized, mount)
+					|| FileSystemPaths.IsSameOrInside(canonical, mount)));
+	}
+
 	public static bool IsLexicallyProtected(string path)
 	{
 		var normalized = FileSystemPaths.Normalize(path);

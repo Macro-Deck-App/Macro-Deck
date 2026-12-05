@@ -27736,4 +27736,7 @@ Macro Deck 是通过 APT 软件源安装的，因此新版本在那里发布后�
   <data name="Integrations.FileSystem.Issues.FolderSizeFailed.Description" xml:space="preserve">
     <value>无法测量 {folder}。Macro Deck 会在下一个间隔重试。</value>
   </data>
+  <data name="Integrations.FileSystem.Errors.ContainsDrive" xml:space="preserve">
+    <value>{path} 中包含已挂载的驱动器 {drive}，因此无法永久删除或移动到其他驱动器。未做任何更改。</value>
+  </data>
 </root>

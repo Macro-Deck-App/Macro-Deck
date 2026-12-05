@@ -27754,4 +27754,7 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
   <data name="Integrations.FileSystem.Issues.FolderSizeFailed.Description" xml:space="preserve">
     <value>{folder} を測定できませんでした。Macro Deck は次の間隔で再試行します。</value>
   </data>
+  <data name="Integrations.FileSystem.Errors.ContainsDrive" xml:space="preserve">
+    <value>{path} にはマウントされたドライブ {drive} が含まれているため、完全に削除したり別のドライブに移動したりできません。何も変更されていません。</value>
+  </data>
 </root>

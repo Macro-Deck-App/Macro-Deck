@@ -27754,4 +27754,7 @@ Macro Deck установлен из репозитория APT, поэтому 
   <data name="Integrations.FileSystem.Issues.FolderSizeFailed.Description" xml:space="preserve">
     <value>Не удалось измерить папку {folder}. Macro Deck повторит попытку в следующем интервале.</value>
   </data>
+  <data name="Integrations.FileSystem.Errors.ContainsDrive" xml:space="preserve">
+    <value>{path} содержит подключённый диск {drive}, поэтому его нельзя удалить безвозвратно или переместить на другой диск. Ничего не изменено.</value>
+  </data>
 </root>

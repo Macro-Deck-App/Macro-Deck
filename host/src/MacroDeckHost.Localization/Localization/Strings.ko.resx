@@ -27754,4 +27754,7 @@ Macro Deck 웹사이트에서 다운로드한 후 설치한 AppImage, DEB 또는
   <data name="Integrations.FileSystem.Issues.FolderSizeFailed.Description" xml:space="preserve">
     <value>{folder}을(를) 측정할 수 없습니다. Macro Deck이 다음 간격에 다시 시도합니다.</value>
   </data>
+  <data name="Integrations.FileSystem.Errors.ContainsDrive" xml:space="preserve">
+    <value>{path}에 마운트된 드라이브 {drive}이(가) 있어 영구 삭제하거나 다른 드라이브로 이동할 수 없습니다. 변경된 내용이 없습니다.</value>
+  </data>
 </root>

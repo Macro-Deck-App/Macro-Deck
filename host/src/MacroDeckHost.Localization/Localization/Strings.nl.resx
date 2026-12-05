@@ -27754,4 +27754,7 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
   <data name="Integrations.FileSystem.Issues.FolderSizeFailed.Description" xml:space="preserve">
     <value>{folder} kon niet worden gemeten. Macro Deck probeert het bij het volgende interval opnieuw.</value>
   </data>
+  <data name="Integrations.FileSystem.Errors.ContainsDrive" xml:space="preserve">
+    <value>{path} bevat het gekoppelde station {drive} en kan daarom niet definitief worden verwijderd of naar een ander station worden verplaatst. Er is niets gewijzigd.</value>
+  </data>
 </root>

@@ -118,7 +118,6 @@ internal abstract class FileSystemActionDefinition : IActionDefinition
 		return Read(context, FileSystemParameters.PathName) ?? Read(context, FileSystemParameters.SourceName);
 	}
 
-	// The snapshot is taken before the action returns, so a flow step right after it already reads it.
 	private async Task RecordAsync(ActionExecutionContext context, string outcome, LocalizedText error)
 	{
 		var raw = PrimaryPath(context)?.Trim() ?? string.Empty;

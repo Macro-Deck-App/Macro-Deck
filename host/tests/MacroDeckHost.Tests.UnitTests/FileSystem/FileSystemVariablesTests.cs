@@ -34,7 +34,7 @@ internal sealed class FileSystemVariablesTests
 	}
 
 	[Test]
-	public async Task A_succeeded_action_is_readable_as_the_last_action_as_soon_as_it_returns()
+	public async Task A_succeeded_action_is_recorded_as_the_last_action()
 	{
 		var created = _folder.Combine("new");
 
@@ -100,7 +100,7 @@ internal sealed class FileSystemVariablesTests
 	}
 
 	[Test]
-	public async Task A_watched_change_is_the_last_event_before_the_event_is_published()
+	public async Task A_watched_change_is_recorded_as_the_last_event()
 	{
 		_context.Bind(FakeFileSystemContext.Binding(FileSystemEventIds.FileCreated, _folder.Root, "*.txt"));
 		await WaitForWatchingAsync();

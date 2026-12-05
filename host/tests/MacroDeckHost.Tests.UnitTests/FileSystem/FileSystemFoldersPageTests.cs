@@ -68,6 +68,16 @@ internal sealed partial class FileSystemFoldersPageTests
 	}
 
 	[Test]
+	public void The_folder_is_chosen_with_the_folder_picker()
+	{
+		var host = Open();
+
+		Activate(host, "empty-add");
+
+		Assert.That(FindByKey(host, "edit-path")!.Type, Is.EqualTo(UiConfigPrimitives.Folder));
+	}
+
+	[Test]
 	public async Task Adding_a_folder_from_the_dialog_stores_it_with_the_default_interval()
 	{
 		var host = Open();
