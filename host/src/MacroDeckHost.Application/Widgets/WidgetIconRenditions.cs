@@ -21,10 +21,13 @@ public static class WidgetIconRenditions
 {
 	public const int DefaultSize = 256;
 
+	// The last size is above every stored variant, so the icon service answers it with the master itself.
+	private static readonly int[] _renditionSizes = [..IconVariants.TargetSizes, IconVariants.MaxMasterEdge];
+
 	public static int Bucket(int requestedSize)
 	{
-		return IconVariants.TargetSizes.Where(size => size >= requestedSize)
-			.DefaultIfEmpty(IconVariants.TargetSizes.Max())
+		return _renditionSizes.Where(size => size >= requestedSize)
+			.DefaultIfEmpty(_renditionSizes.Max())
 			.Min();
 	}
 
@@ -91,7 +94,7 @@ public static class WidgetIconRenditions
 
 	private static IEnumerable<(int Size, bool StaticFrame)> Candidates(int size)
 	{
-		foreach (var candidate in IconVariants.TargetSizes.Where(target => target <= size).OrderDescending())
+		foreach (var candidate in _renditionSizes.Where(target => target <= size).OrderDescending())
 		{
 			yield return (candidate, false);
 		}
