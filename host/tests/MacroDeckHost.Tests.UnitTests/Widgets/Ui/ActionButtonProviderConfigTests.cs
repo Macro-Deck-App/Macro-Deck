@@ -202,6 +202,30 @@ public class ActionButtonProviderConfigTests
 	}
 
 	[Test]
+	public async Task State_ids_of_the_full_allowed_length_render_next_to_an_icon_provider()
+	{
+		var first = "s" + new string('a', 63);
+		var second = "s" + new string('b', 63);
+		_mute.Answer = (_, _) => Task.FromResult<ActionStateSnapshot?>(ControllableStateProviderAction.Snapshot(
+			new ActionStateDefinition(first, "First"),
+			new ActionStateDefinition(second, "Second")));
+		var host = Render(new { stateMode = true, flows = Flow(Block("b1", "cover"), Block("b2", "mute")) });
+		host.ById("flows").Raise(UiConfigEvents.Provide, new { capability = "icon", blockId = "b1", enabled = true });
+		await host.SettleAsync();
+
+		host.ById("flows").Raise(UiConfigEvents.Provide, new { capability = "state", blockId = "b2", enabled = true });
+		await host.SettleAsync();
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(ProviderBlockId(host), Is.EqualTo("b2"));
+			Assert.That(StateIds(host), Is.EqualTo(new[] { first, second }).AsCollection);
+			Assert.That(host.ById("iconProvider").Property(UiConfigProperties.Value)!.Value.ValueKind,
+				Is.EqualTo(JsonValueKind.Object));
+		});
+	}
+
+	[Test]
 	public async Task Stopping_a_provider_asks_first()
 	{
 		var host = Render(new { flows = Flow(Block("b1", "mute"), Block("b2", "cover")) });
@@ -211,7 +235,8 @@ public class ActionButtonProviderConfigTests
 
 		var stopState = host.ById("root.properties.stateProviderStatus.removeStateProvider");
 		var stopIcon = host.ByType("button")
-			.Single(button => button.Id.EndsWith("removeIconProvider-unmuted", StringComparison.Ordinal));
+			.Single(button => button.Id.Contains(".removeIconProvider-", StringComparison.Ordinal)
+				&& !button.Id.EndsWith("Fallback", StringComparison.Ordinal));
 
 		Assert.Multiple(() =>
 		{
