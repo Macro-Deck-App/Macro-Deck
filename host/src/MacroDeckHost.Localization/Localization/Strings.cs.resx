@@ -26604,4 +26604,626 @@ Tato přenosná kopie se neaktualizuje sama. Stáhněte přenosný ZIP z webu Ma
   <data name="Integrations.Clipboard.Variables.Text" xml:space="preserve">
     <value>Text schránky</value>
   </data>
+  <data name="Integrations.FileSystem.Name" xml:space="preserve">
+    <value>Systém souborů</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.File" xml:space="preserve">
+    <value>Soubor</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.Folder" xml:space="preserve">
+    <value>Složka</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.Source" xml:space="preserve">
+    <value>Zdrojový soubor</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.SourceFolder" xml:space="preserve">
+    <value>Zdrojová složka</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.PathDescription" xml:space="preserve">
+    <value>Úplná cesta v počítači, na kterém běží Macro Deck. ~ označuje domovskou složku.</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.Destination" xml:space="preserve">
+    <value>Cíl</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.DestinationDescription" xml:space="preserve">
+    <value>Nová úplná cesta. Pokud jde o existující složku, položka se umístí do ní a ponechá si svůj název.</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.Content" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.ContentDescription" xml:space="preserve">
+    <value>Text k zápisu. Uloží se v kódování UTF-8.</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.NewName" xml:space="preserve">
+    <value>Nový název</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.NewNameDescription" xml:space="preserve">
+    <value>Pouze nový název, bez složky.</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.OutputVariable" xml:space="preserve">
+    <value>Uložit do proměnné</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.IfExists" xml:space="preserve">
+    <value>Pokud už existuje</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.IfExistsFail" xml:space="preserve">
+    <value>Zastavit s chybou</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.IfExistsOverwrite" xml:space="preserve">
+    <value>Nahradit</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.IfExistsKeep" xml:space="preserve">
+    <value>Ponechat stávající</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.IfExistsTargetDescription" xml:space="preserve">
+    <value>Co se stane, když v cíli už existuje soubor se stejným názvem.</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.DeleteMode" xml:space="preserve">
+    <value>Způsob odstranění</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.DeleteModeTrash" xml:space="preserve">
+    <value>Přesunout do koše</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.DeleteModePermanent" xml:space="preserve">
+    <value>Odstranit trvale</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.DeleteModeDescription" xml:space="preserve">
+    <value>Trvale odstraněné položky nelze obnovit. Pokud položku nelze přesunout do koše, akce skončí chybou a nic neodstraní.</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.Filter" xml:space="preserve">
+    <value>Filtr názvů</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.FilterDescription" xml:space="preserve">
+    <value>Názvy, které se mají zahrnout: * zastupuje libovolný text a ? jeden znak. Více vzorů oddělte znakem ;, například *.mp4;*.mkv. * odpovídá všemu.</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.Recursive" xml:space="preserve">
+    <value>Zahrnout podsložky</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.RecursiveDescription" xml:space="preserve">
+    <value>Prohledat také všechny podsložky.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CreateFile.Name" xml:space="preserve">
+    <value>Vytvořit soubor</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CreateFile.Description" xml:space="preserve">
+    <value>Vytvoří soubor, volitelně i s textem.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CreateFile.IfExistsDescription" xml:space="preserve">
+    <value>Co se stane, když soubor už existuje.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ReadFile.Name" xml:space="preserve">
+    <value>Přečíst soubor</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ReadFile.Description" xml:space="preserve">
+    <value>Načte textový soubor o velikosti až 1 MB do proměnné.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ReadFile.OutputVariableDescription" xml:space="preserve">
+    <value>Textová proměnná, do které se uloží obsah souboru.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.WriteFile.Name" xml:space="preserve">
+    <value>Zapsat do souboru</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.WriteFile.Description" xml:space="preserve">
+    <value>Nahradí text souboru nebo přidá text na jeho konec. Chybějící soubor se vytvoří.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.WriteFile.Mode" xml:space="preserve">
+    <value>Režim</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.WriteFile.ModeDescription" xml:space="preserve">
+    <value>Připojit přidá text na konec souboru. Nahradit přepíše celý soubor.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.WriteFile.ModeReplace" xml:space="preserve">
+    <value>Nahradit</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.WriteFile.ModeAppend" xml:space="preserve">
+    <value>Připojit</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.WriteFile.NewLine" xml:space="preserve">
+    <value>Přidat zalomení řádku</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.WriteFile.NewLineDescription" xml:space="preserve">
+    <value>Ukončí přidaný text zalomením řádku, takže každé připojení začne na novém řádku.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CopyFile.Name" xml:space="preserve">
+    <value>Kopírovat soubor</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CopyFile.Description" xml:space="preserve">
+    <value>Zkopíruje soubor na jiné místo.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.MoveFile.Name" xml:space="preserve">
+    <value>Přesunout soubor</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.MoveFile.Description" xml:space="preserve">
+    <value>Přesune soubor na jiné místo, i na jiný disk.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.RenameFile.Name" xml:space="preserve">
+    <value>Přejmenovat soubor</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.RenameFile.Description" xml:space="preserve">
+    <value>Přejmenuje soubor v rámci stejné složky.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.DeleteFile.Name" xml:space="preserve">
+    <value>Odstranit soubor</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.DeleteFile.Description" xml:space="preserve">
+    <value>Přesune soubor do koše nebo ho trvale odstraní.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileExists.Name" xml:space="preserve">
+    <value>Soubor existuje</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileExists.Description" xml:space="preserve">
+    <value>Zkontroluje, zda soubor existuje.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileExists.OutputVariableDescription" xml:space="preserve">
+    <value>Booleovská proměnná, do které se uloží true nebo false.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.Name" xml:space="preserve">
+    <value>Získat informace o souboru</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.Description" xml:space="preserve">
+    <value>Uloží do proměnné údaj o souboru, například jeho velikost nebo čas poslední změny.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.Property" xml:space="preserve">
+    <value>Údaj</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.PropertyDescription" xml:space="preserve">
+    <value>Velikost je v bajtech. Data se uvádějí ve formátu 2026-03-14T09:30:00 v místním čase.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.Size" xml:space="preserve">
+    <value>Velikost v bajtech</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.Modified" xml:space="preserve">
+    <value>Poslední změna</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.Created" xml:space="preserve">
+    <value>Vytvořeno</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.FileName" xml:space="preserve">
+    <value>Název</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.NameWithoutExtension" xml:space="preserve">
+    <value>Název bez přípony</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.Extension" xml:space="preserve">
+    <value>Přípona</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.Folder" xml:space="preserve">
+    <value>Složka</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.FullPath" xml:space="preserve">
+    <value>Úplná cesta</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.OutputVariableDescription" xml:space="preserve">
+    <value>Proměnná, do které se uloží údaj. Pro velikost použijte číselnou proměnnou.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CreateFolder.Name" xml:space="preserve">
+    <value>Vytvořit složku</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CreateFolder.Description" xml:space="preserve">
+    <value>Vytvoří složku i všechny chybějící nadřazené složky. Pokud složka už existuje, neudělá nic.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.RenameFolder.Name" xml:space="preserve">
+    <value>Přejmenovat složku</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.RenameFolder.Description" xml:space="preserve">
+    <value>Přejmenuje složku ve stejném umístění.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.MoveFolder.Name" xml:space="preserve">
+    <value>Přesunout složku</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.MoveFolder.Description" xml:space="preserve">
+    <value>Přesune složku i s celým obsahem na jiné místo, i na jiný disk.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CopyFolder.Name" xml:space="preserve">
+    <value>Kopírovat složku</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CopyFolder.Description" xml:space="preserve">
+    <value>Zkopíruje složku i s celým obsahem na jiné místo.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CopyFolder.IfExistsDescription" xml:space="preserve">
+    <value>Co se při slučování stane, když kopírovaný soubor už ve složce v cíli existuje.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.DeleteFolder.Name" xml:space="preserve">
+    <value>Odstranit složku</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.DeleteFolder.Description" xml:space="preserve">
+    <value>Přesune složku do koše nebo ji trvale odstraní.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.DeleteFolder.IncludeContents" xml:space="preserve">
+    <value>Včetně obsahu</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.DeleteFolder.IncludeContentsDescription" xml:space="preserve">
+    <value>Nutné k odstranění složky, která není prázdná. Odstraní se i veškerý její obsah.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FolderExists.Name" xml:space="preserve">
+    <value>Složka existuje</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FolderExists.Description" xml:space="preserve">
+    <value>Zkontroluje, zda složka existuje.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FolderExists.OutputVariableDescription" xml:space="preserve">
+    <value>Booleovská proměnná, do které se uloží true nebo false.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.Name" xml:space="preserve">
+    <value>Vypsat obsah složky</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.Description" xml:space="preserve">
+    <value>Uloží soubory nebo složky v dané složce do proměnné, každou položku na samostatný řádek.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.Kind" xml:space="preserve">
+    <value>Vypsat</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.KindFiles" xml:space="preserve">
+    <value>Soubory</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.KindFolders" xml:space="preserve">
+    <value>Složky</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.KindBoth" xml:space="preserve">
+    <value>Soubory a složky</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.Format" xml:space="preserve">
+    <value>Zobrazit jako</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.FormatFullPaths" xml:space="preserve">
+    <value>Úplné cesty</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.FormatNames" xml:space="preserve">
+    <value>Pouze názvy</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.OutputVariableDescription" xml:space="preserve">
+    <value>Textová proměnná, do které se uloží seznam, jedna položka na řádek.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.CountVariable" xml:space="preserve">
+    <value>Uložit počet do proměnné</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.CountVariableDescription" xml:space="preserve">
+    <value>Volitelné. Číselná proměnná, do které se uloží počet nalezených položek.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FindFile.Name" xml:space="preserve">
+    <value>Najít nejnovější nebo nejstarší soubor</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FindFile.Description" xml:space="preserve">
+    <value>Uloží do proměnné úplnou cestu k souboru ve složce, který byl změněn naposledy nebo nejdříve.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FindFile.Which" xml:space="preserve">
+    <value>Najít</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FindFile.WhichDescription" xml:space="preserve">
+    <value>Porovnává čas poslední změny souborů.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FindFile.Newest" xml:space="preserve">
+    <value>Nejnovější soubor</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FindFile.Oldest" xml:space="preserve">
+    <value>Nejstarší soubor</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FindFile.OutputVariableDescription" xml:space="preserve">
+    <value>Textová proměnná, do které se uloží úplná cesta k souboru.</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FileCreated.Name" xml:space="preserve">
+    <value>Soubor vytvořen</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FileCreated.Description" xml:space="preserve">
+    <value>Ve složce byl vytvořen soubor nebo složka.</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FileModified.Name" xml:space="preserve">
+    <value>Soubor změněn</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FileModified.Description" xml:space="preserve">
+    <value>Soubor ve složce byl změněn.</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FileDeleted.Name" xml:space="preserve">
+    <value>Soubor odstraněn</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FileDeleted.Description" xml:space="preserve">
+    <value>Ze složky byl odstraněn soubor nebo složka.</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FileRenamed.Name" xml:space="preserve">
+    <value>Soubor přejmenován</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FileRenamed.Description" xml:space="preserve">
+    <value>Soubor nebo složka ve složce byly přejmenovány.</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FolderChanged.Name" xml:space="preserve">
+    <value>Obsah složky změněn</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FolderChanged.Description" xml:space="preserve">
+    <value>Ve složce bylo něco vytvořeno, změněno, odstraněno nebo přejmenováno. Série rychlých změn přijde jako jedna událost.</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.Folder" xml:space="preserve">
+    <value>Složka</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FolderDescription" xml:space="preserve">
+    <value>Sledovaná složka jako úplná cesta v počítači, na kterém běží Macro Deck.</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.RecursiveDescription" xml:space="preserve">
+    <value>Sledovat také všechny podsložky.</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.Path" xml:space="preserve">
+    <value>Cesta</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.ItemName" xml:space="preserve">
+    <value>Název</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.IsFolder" xml:space="preserve">
+    <value>Je složka</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.OldPath" xml:space="preserve">
+    <value>Předchozí cesta</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.OldName" xml:space="preserve">
+    <value>Předchozí název</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.ChangeCount" xml:space="preserve">
+    <value>Počet změn</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderMissing.Title" xml:space="preserve">
+    <value>Sledovaná složka neexistuje</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderMissing.Description" xml:space="preserve">
+    <value>{folder} neexistuje. Její spouštěče začnou fungovat, jakmile bude vytvořena.</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.WatchFailed.Title" xml:space="preserve">
+    <value>Složku nelze sledovat</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.WatchFailed.Description" xml:space="preserve">
+    <value>Macro Deck nemůže sledovat {folder}. Zkontrolujte, zda má Macro Deck ke složce přístup. V Linuxu může sledování mnoha podsložek překročit systémový limit sledování. Macro Deck to automaticky zkusí znovu.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.NoPath" xml:space="preserve">
+    <value>Zadejte cestu.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.FolderPathNotAbsolute" xml:space="preserve">
+    <value>Cesta ke složce musí být úplná.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.InvalidPath" xml:space="preserve">
+    <value>{path} není platná cesta.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.InvalidName" xml:space="preserve">
+    <value>{name} není platný název. Zadejte název bez složky.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.FileNotFound" xml:space="preserve">
+    <value>Soubor {path} neexistuje.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.FolderNotFound" xml:space="preserve">
+    <value>Složka {path} neexistuje.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.PathNotFound" xml:space="preserve">
+    <value>{path} nebylo nalezeno.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.NotAFile" xml:space="preserve">
+    <value>{path} není soubor.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.NotAFolder" xml:space="preserve">
+    <value>{path} není složka.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.AlreadyExists" xml:space="preserve">
+    <value>{path} už existuje.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.AccessDenied" xml:space="preserve">
+    <value>Macro Deck nemá oprávnění k přístupu k {path}.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.InUse" xml:space="preserve">
+    <value>{path} používá jiný program.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.Failed" xml:space="preserve">
+    <value>Operace se souborem {path} se nezdařila.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.Protected" xml:space="preserve">
+    <value>{path} je jednotka, domovská složka nebo složka, která ji obsahuje. Nelze ji odstranit, přesunout, přejmenovat ani zkopírovat jako celek.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.IntoItself" xml:space="preserve">
+    <value>Složku {path} nelze zkopírovat ani přesunout do sebe samé.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.TooManyEntries" xml:space="preserve">
+    <value>{path} obsahuje více souborů a složek, než povoluje limit ({limit}). Nic nebylo změněno.</value>
+    <comment>[limit:int]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Errors.TooManyToSearch" xml:space="preserve">
+    <value>{path} obsahuje více souborů a složek, než povoluje limit ({limit}), a nelze jej prohledat. Vyberte menší složku nebo vypněte Zahrnout podsložky.</value>
+    <comment>[limit:int]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Errors.FolderNotEmpty" xml:space="preserve">
+    <value>Složka {path} není prázdná. Zapněte „Včetně obsahu“, aby se odstranila i se vším, co obsahuje.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.TrashUnavailable" xml:space="preserve">
+    <value>{path} nelze přesunout do koše, proto nebylo nic odstraněno. Zvolte místo toho „Odstranit trvale“.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.FileTooLarge" xml:space="preserve">
+    <value>Soubor {path} je větší než 1 MB a nelze ho načíst do proměnné.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.ReadTimedOut" xml:space="preserve">
+    <value>Čtení {path} trvalo příliš dlouho.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.NoneFound" xml:space="preserve">
+    <value>V {path} nebyl nalezen žádný odpovídající soubor.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.NoVariable" xml:space="preserve">
+    <value>Vyberte proměnnou.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.VariableNotWritten" xml:space="preserve">
+    <value>Proměnnou {variable} se nepodařilo zapsat.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.PathHasEmptySegment" xml:space="preserve">
+    <value>Cesta {path} obsahuje prázdný název složky nebo „..“, často kvůli prázdné proměnné. Nic nebylo změněno.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.DestinationIsLink" xml:space="preserve">
+    <value>{path} je odkaz. Macro Deck přes odkazy nezapisuje, proto nebylo nic změněno.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.LinkBlocksMove" xml:space="preserve">
+    <value>Složku nelze přesunout na jinou jednotku, protože {path} je odkaz. Nic nebylo změněno.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.MovePartlyLeft" xml:space="preserve">
+    <value>Složka byla zkopírována na nové místo, ale {path} stále obsahuje položky, které se během přesunu objevily nebo změnily. Zůstaly na původním místě.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CopyFolder.Merge" xml:space="preserve">
+    <value>Sloučit s existující složkou</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CopyFolder.MergeDescription" xml:space="preserve">
+    <value>Kopíruje do složky se stejným názvem, která už v cíli existuje. Když je vypnuto, akce se zastaví, pokud taková složka existuje.</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.LastAction" xml:space="preserve">
+    <value>Poslední akce se soubory</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.LastPath" xml:space="preserve">
+    <value>Cesta poslední akce se soubory</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.LastResult" xml:space="preserve">
+    <value>Výsledek poslední akce se soubory</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.LastError" xml:space="preserve">
+    <value>Chyba poslední akce se soubory</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.LastEvent" xml:space="preserve">
+    <value>Poslední událost souborů</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.LastEventPath" xml:space="preserve">
+    <value>Cesta poslední události souborů</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.LastEventName" xml:space="preserve">
+    <value>Název poslední události souborů</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.LastEventOldPath" xml:space="preserve">
+    <value>Předchozí cesta poslední události souborů</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.LastEventTime" xml:space="preserve">
+    <value>Čas poslední události souborů</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.FolderSize" xml:space="preserve">
+    <value>{name}: velikost</value>
+    <comment>[name:string]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Variables.FolderFiles" xml:space="preserve">
+    <value>{name}: počet souborů</value>
+    <comment>[name:string]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.Title" xml:space="preserve">
+    <value>Sledované složky</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.Intro" xml:space="preserve">
+    <value>Macro Deck měří velikost těchto složek ve zvoleném intervalu a poskytuje ji jako proměnné. Složky pouze čte a nikdy v nich nic nemění.</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.AddFolder" xml:space="preserve">
+    <value>Přidat složku</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.EmptyTitle" xml:space="preserve">
+    <value>Žádné sledované složky</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.EmptyText" xml:space="preserve">
+    <value>Přidejte složku a její velikost a počet souborů budou k dispozici jako proměnné.</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.AddTitle" xml:space="preserve">
+    <value>Přidat sledovanou složku</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.EditTitle" xml:space="preserve">
+    <value>Upravit sledovanou složku</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.NameLabel" xml:space="preserve">
+    <value>Název</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.NameDescription" xml:space="preserve">
+    <value>Používá se v názvech proměnných. Ty zůstanou stejné i po pozdějším přejmenování složky zde.</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.IntervalLabel" xml:space="preserve">
+    <value>Měřit každých (minut)</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.IntervalDescription" xml:space="preserve">
+    <value>Každé měření přečte všechny položky ve složce a jejích podsložkách. Pro velké složky zvolte delší interval.</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.RemoveTitle" xml:space="preserve">
+    <value>Ukončit sledování</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.RemoveMessage" xml:space="preserve">
+    <value>Ukončit sledování složky {name}? Její proměnné budou odstraněny. Složka a její obsah zůstanou beze změny.</value>
+    <comment>[name:string]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.ReadOnly" xml:space="preserve">
+    <value>Seznam sledovaných složek nelze přečíst, a proto jej nyní nelze změnit.</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.OperationFailed" xml:space="preserve">
+    <value>Změnu nelze uložit.</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.NotRunning" xml:space="preserve">
+    <value>Pro sledování složek zapněte integraci Systém souborů.</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.InvalidName" xml:space="preserve">
+    <value>Zadejte název o délce nejvýše {limit} znaků.</value>
+    <comment>[limit:int]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.DuplicateName" xml:space="preserve">
+    <value>Tento název již používá jiná sledovaná složka.</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.InvalidInterval" xml:space="preserve">
+    <value>Zadejte celý počet minut od {min} do {max}.</value>
+    <comment>[min:int] [max:int]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.TooMany" xml:space="preserve">
+    <value>Maximální počet sledovaných složek: {limit}.</value>
+    <comment>[limit:int]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.Gone" xml:space="preserve">
+    <value>Tato složka se již nesleduje.</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.RowPending.One" xml:space="preserve">
+    <value>{path} · interval {count} min · zatím neměřeno</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.RowPending.Other" xml:space="preserve">
+    <value>{path} · interval {count} min · zatím neměřeno</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.RowMeasured.One" xml:space="preserve">
+    <value>{path} · interval {count} min · změřeno {time}</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.RowMeasured.Other" xml:space="preserve">
+    <value>{path} · interval {count} min · změřeno {time}</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.RowMissing" xml:space="preserve">
+    <value>{path} · složka nenalezena</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.RowDenied" xml:space="preserve">
+    <value>{path} · bez přístupu</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.RowTooLarge" xml:space="preserve">
+    <value>{path} · více položek, než je limit ({limit})</value>
+    <comment>[limit:int]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.RowFailed" xml:space="preserve">
+    <value>{path} · nelze změřit</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.SizeBadge.One" xml:space="preserve">
+    <value>{size} GB · souborů: {count}</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.SizeBadge.Other" xml:space="preserve">
+    <value>{size} GB · souborů: {count}</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderSizeMissing.Title" xml:space="preserve">
+    <value>Sledovaná složka neexistuje</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderSizeMissing.Description" xml:space="preserve">
+    <value>Složka {folder} neexistuje. Její proměnné velikosti nejsou k dispozici, dokud znovu nebude existovat.</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderSizeDenied.Title" xml:space="preserve">
+    <value>Sledovanou složku nelze přečíst</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderSizeDenied.Description" xml:space="preserve">
+    <value>Macro Deck nemá přístup ke složce {folder}, a proto její velikost není k dispozici. V systému macOS povolte přístup v Nastavení systému &gt; Soukromí a zabezpečení.</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderTooLarge.Title" xml:space="preserve">
+    <value>Sledovaná složka je příliš velká na měření</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderTooLarge.Description" xml:space="preserve">
+    <value>Složka {folder} obsahuje více souborů a složek, než je limit ({limit}), a proto její velikost není k dispozici. Místo toho sledujte menší podsložku.</value>
+    <comment>[limit:int]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderSizeFailed.Title" xml:space="preserve">
+    <value>Sledovanou složku nelze změřit</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderSizeFailed.Description" xml:space="preserve">
+    <value>Složku {folder} nelze změřit. Macro Deck to zkusí znovu v dalším intervalu.</value>
+  </data>
 </root>

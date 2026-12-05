@@ -26604,4 +26604,626 @@ Esta copia portátil no se actualiza sola. Descarga el ZIP portátil desde el si
   <data name="Integrations.Clipboard.Variables.Text" xml:space="preserve">
     <value>Texto del portapapeles</value>
   </data>
+  <data name="Integrations.FileSystem.Name" xml:space="preserve">
+    <value>Sistema de archivos</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.File" xml:space="preserve">
+    <value>Archivo</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.Folder" xml:space="preserve">
+    <value>Carpeta</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.Source" xml:space="preserve">
+    <value>Archivo de origen</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.SourceFolder" xml:space="preserve">
+    <value>Carpeta de origen</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.PathDescription" xml:space="preserve">
+    <value>Una ruta completa en el equipo donde se ejecuta Macro Deck. ~ representa tu carpeta personal.</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.Destination" xml:space="preserve">
+    <value>Destino</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.DestinationDescription" xml:space="preserve">
+    <value>La nueva ruta completa. Si es una carpeta existente, el elemento va a esa carpeta y conserva su nombre.</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.Content" xml:space="preserve">
+    <value>Texto</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.ContentDescription" xml:space="preserve">
+    <value>El texto que se escribe. Se guarda como UTF-8.</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.NewName" xml:space="preserve">
+    <value>Nuevo nombre</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.NewNameDescription" xml:space="preserve">
+    <value>Solo el nuevo nombre, sin carpeta.</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.OutputVariable" xml:space="preserve">
+    <value>Guardar en variable</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.IfExists" xml:space="preserve">
+    <value>Si ya existe</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.IfExistsFail" xml:space="preserve">
+    <value>Detener con un error</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.IfExistsOverwrite" xml:space="preserve">
+    <value>Reemplazarlo</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.IfExistsKeep" xml:space="preserve">
+    <value>Conservar el existente</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.IfExistsTargetDescription" xml:space="preserve">
+    <value>Qué ocurre cuando ya hay un archivo con el mismo nombre en el destino.</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.DeleteMode" xml:space="preserve">
+    <value>Eliminación</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.DeleteModeTrash" xml:space="preserve">
+    <value>Mover a la papelera</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.DeleteModePermanent" xml:space="preserve">
+    <value>Eliminar permanentemente</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.DeleteModeDescription" xml:space="preserve">
+    <value>Los elementos eliminados permanentemente no se pueden restaurar. Si un elemento no se puede mover a la papelera, la acción se detiene con un error y no elimina nada.</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.Filter" xml:space="preserve">
+    <value>Filtro de nombre</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.FilterDescription" xml:space="preserve">
+    <value>Los nombres que se incluyen, con * para cualquier texto y ? para un solo carácter. Separa varios con ; por ejemplo *.mp4;*.mkv. * coincide con todo.</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.Recursive" xml:space="preserve">
+    <value>Incluir subcarpetas</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.RecursiveDescription" xml:space="preserve">
+    <value>Busca también dentro de todas las subcarpetas.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CreateFile.Name" xml:space="preserve">
+    <value>Crear archivo</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CreateFile.Description" xml:space="preserve">
+    <value>Crea un archivo, opcionalmente con texto.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CreateFile.IfExistsDescription" xml:space="preserve">
+    <value>Qué ocurre cuando el archivo ya existe.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ReadFile.Name" xml:space="preserve">
+    <value>Leer archivo</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ReadFile.Description" xml:space="preserve">
+    <value>Lee un archivo de texto de hasta 1 MB en una variable.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ReadFile.OutputVariableDescription" xml:space="preserve">
+    <value>La variable de texto que recibe el contenido del archivo.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.WriteFile.Name" xml:space="preserve">
+    <value>Escribir en archivo</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.WriteFile.Description" xml:space="preserve">
+    <value>Reemplaza el texto de un archivo o añade texto al final. Si el archivo no existe, se crea.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.WriteFile.Mode" xml:space="preserve">
+    <value>Modo</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.WriteFile.ModeDescription" xml:space="preserve">
+    <value>Añadir al final agrega el texto al final del archivo. Reemplazar sobrescribe todo el archivo.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.WriteFile.ModeReplace" xml:space="preserve">
+    <value>Reemplazar</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.WriteFile.ModeAppend" xml:space="preserve">
+    <value>Añadir al final</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.WriteFile.NewLine" xml:space="preserve">
+    <value>Añadir un salto de línea</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.WriteFile.NewLineDescription" xml:space="preserve">
+    <value>Termina el texto añadido con un salto de línea, para que cada adición empiece en una línea nueva.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CopyFile.Name" xml:space="preserve">
+    <value>Copiar archivo</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CopyFile.Description" xml:space="preserve">
+    <value>Copia un archivo a otro lugar.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.MoveFile.Name" xml:space="preserve">
+    <value>Mover archivo</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.MoveFile.Description" xml:space="preserve">
+    <value>Mueve un archivo a otro lugar, también a otra unidad.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.RenameFile.Name" xml:space="preserve">
+    <value>Cambiar nombre de archivo</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.RenameFile.Description" xml:space="preserve">
+    <value>Da a un archivo un nuevo nombre en la misma carpeta.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.DeleteFile.Name" xml:space="preserve">
+    <value>Eliminar archivo</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.DeleteFile.Description" xml:space="preserve">
+    <value>Mueve un archivo a la papelera o lo elimina permanentemente.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileExists.Name" xml:space="preserve">
+    <value>El archivo existe</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileExists.Description" xml:space="preserve">
+    <value>Comprueba si un archivo existe.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileExists.OutputVariableDescription" xml:space="preserve">
+    <value>La variable booleana que recibe true o false.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.Name" xml:space="preserve">
+    <value>Obtener información del archivo</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.Description" xml:space="preserve">
+    <value>Guarda en una variable un dato de un archivo, como su tamaño o cuándo se modificó.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.Property" xml:space="preserve">
+    <value>Dato</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.PropertyDescription" xml:space="preserve">
+    <value>El tamaño está en bytes. Las fechas usan el formato 2026-03-14T09:30:00 en hora local.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.Size" xml:space="preserve">
+    <value>Tamaño en bytes</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.Modified" xml:space="preserve">
+    <value>Última modificación</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.Created" xml:space="preserve">
+    <value>Creación</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.FileName" xml:space="preserve">
+    <value>Nombre</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.NameWithoutExtension" xml:space="preserve">
+    <value>Nombre sin extensión</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.Extension" xml:space="preserve">
+    <value>Extensión</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.Folder" xml:space="preserve">
+    <value>Carpeta</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.FullPath" xml:space="preserve">
+    <value>Ruta completa</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.OutputVariableDescription" xml:space="preserve">
+    <value>La variable que recibe el dato. Usa una variable numérica para el tamaño.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CreateFolder.Name" xml:space="preserve">
+    <value>Crear carpeta</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CreateFolder.Description" xml:space="preserve">
+    <value>Crea una carpeta y todas las carpetas superiores que falten. No hace nada si ya existe.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.RenameFolder.Name" xml:space="preserve">
+    <value>Cambiar nombre de carpeta</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.RenameFolder.Description" xml:space="preserve">
+    <value>Da a una carpeta un nuevo nombre en el mismo lugar.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.MoveFolder.Name" xml:space="preserve">
+    <value>Mover carpeta</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.MoveFolder.Description" xml:space="preserve">
+    <value>Mueve una carpeta con todo su contenido a otro lugar, también a otra unidad.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CopyFolder.Name" xml:space="preserve">
+    <value>Copiar carpeta</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CopyFolder.Description" xml:space="preserve">
+    <value>Copia una carpeta con todo su contenido a otro lugar.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CopyFolder.IfExistsDescription" xml:space="preserve">
+    <value>Al combinar, qué ocurre cuando un archivo de la copia ya existe en la carpeta de destino.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.DeleteFolder.Name" xml:space="preserve">
+    <value>Eliminar carpeta</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.DeleteFolder.Description" xml:space="preserve">
+    <value>Mueve una carpeta a la papelera o la elimina permanentemente.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.DeleteFolder.IncludeContents" xml:space="preserve">
+    <value>Incluir contenido</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.DeleteFolder.IncludeContentsDescription" xml:space="preserve">
+    <value>Necesario para eliminar una carpeta que no está vacía. También se elimina todo lo que contiene.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FolderExists.Name" xml:space="preserve">
+    <value>La carpeta existe</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FolderExists.Description" xml:space="preserve">
+    <value>Comprueba si una carpeta existe.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FolderExists.OutputVariableDescription" xml:space="preserve">
+    <value>La variable booleana que recibe true o false.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.Name" xml:space="preserve">
+    <value>Listar carpeta</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.Description" xml:space="preserve">
+    <value>Guarda en una variable los archivos o carpetas de una carpeta, uno por línea.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.Kind" xml:space="preserve">
+    <value>Listar</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.KindFiles" xml:space="preserve">
+    <value>Archivos</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.KindFolders" xml:space="preserve">
+    <value>Carpetas</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.KindBoth" xml:space="preserve">
+    <value>Archivos y carpetas</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.Format" xml:space="preserve">
+    <value>Mostrar como</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.FormatFullPaths" xml:space="preserve">
+    <value>Rutas completas</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.FormatNames" xml:space="preserve">
+    <value>Solo nombres</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.OutputVariableDescription" xml:space="preserve">
+    <value>La variable de texto que recibe la lista, una entrada por línea.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.CountVariable" xml:space="preserve">
+    <value>Guardar el recuento en variable</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.CountVariableDescription" xml:space="preserve">
+    <value>Opcional. Una variable numérica que recibe cuántas entradas se encontraron.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FindFile.Name" xml:space="preserve">
+    <value>Buscar archivo más reciente o más antiguo</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FindFile.Description" xml:space="preserve">
+    <value>Guarda en una variable la ruta completa del archivo de una carpeta modificado más recientemente o hace más tiempo.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FindFile.Which" xml:space="preserve">
+    <value>Buscar</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FindFile.WhichDescription" xml:space="preserve">
+    <value>Compara cuándo se modificaron los archivos por última vez.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FindFile.Newest" xml:space="preserve">
+    <value>Archivo más reciente</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FindFile.Oldest" xml:space="preserve">
+    <value>Archivo más antiguo</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FindFile.OutputVariableDescription" xml:space="preserve">
+    <value>La variable de texto que recibe la ruta completa del archivo.</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FileCreated.Name" xml:space="preserve">
+    <value>Archivo creado</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FileCreated.Description" xml:space="preserve">
+    <value>Se creó un archivo o una carpeta en una carpeta.</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FileModified.Name" xml:space="preserve">
+    <value>Archivo modificado</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FileModified.Description" xml:space="preserve">
+    <value>Se modificó un archivo de una carpeta.</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FileDeleted.Name" xml:space="preserve">
+    <value>Archivo eliminado</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FileDeleted.Description" xml:space="preserve">
+    <value>Se eliminó un archivo o una carpeta de una carpeta.</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FileRenamed.Name" xml:space="preserve">
+    <value>Archivo renombrado</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FileRenamed.Description" xml:space="preserve">
+    <value>Se cambió el nombre de un archivo o una carpeta de una carpeta.</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FolderChanged.Name" xml:space="preserve">
+    <value>Contenido de la carpeta cambiado</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FolderChanged.Description" xml:space="preserve">
+    <value>Algo de una carpeta se creó, modificó, eliminó o cambió de nombre. Varios cambios seguidos llegan como un solo evento.</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.Folder" xml:space="preserve">
+    <value>Carpeta</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FolderDescription" xml:space="preserve">
+    <value>La carpeta que se vigila, como ruta completa en el equipo donde se ejecuta Macro Deck.</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.RecursiveDescription" xml:space="preserve">
+    <value>Vigila también todas las subcarpetas.</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.Path" xml:space="preserve">
+    <value>Ruta</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.ItemName" xml:space="preserve">
+    <value>Nombre</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.IsFolder" xml:space="preserve">
+    <value>Es una carpeta</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.OldPath" xml:space="preserve">
+    <value>Ruta anterior</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.OldName" xml:space="preserve">
+    <value>Nombre anterior</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.ChangeCount" xml:space="preserve">
+    <value>Número de cambios</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderMissing.Title" xml:space="preserve">
+    <value>Una carpeta vigilada no existe</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderMissing.Description" xml:space="preserve">
+    <value>{folder} no existe. Sus disparadores empiezan a funcionar en cuanto se cree.</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.WatchFailed.Title" xml:space="preserve">
+    <value>No se puede vigilar una carpeta</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.WatchFailed.Description" xml:space="preserve">
+    <value>Macro Deck no puede vigilar {folder}. Comprueba que tenga acceso a la carpeta. En Linux, vigilar muchas subcarpetas puede superar el límite de vigilancia del sistema. Macro Deck lo vuelve a intentar automáticamente.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.NoPath" xml:space="preserve">
+    <value>Escribe una ruta.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.FolderPathNotAbsolute" xml:space="preserve">
+    <value>La ruta de la carpeta debe ser completa.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.InvalidPath" xml:space="preserve">
+    <value>{path} no es una ruta válida.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.InvalidName" xml:space="preserve">
+    <value>{name} no es un nombre válido. Escribe un nombre sin carpeta.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.FileNotFound" xml:space="preserve">
+    <value>El archivo {path} no existe.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.FolderNotFound" xml:space="preserve">
+    <value>La carpeta {path} no existe.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.PathNotFound" xml:space="preserve">
+    <value>No se encontró {path}.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.NotAFile" xml:space="preserve">
+    <value>{path} no es un archivo.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.NotAFolder" xml:space="preserve">
+    <value>{path} no es una carpeta.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.AlreadyExists" xml:space="preserve">
+    <value>{path} ya existe.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.AccessDenied" xml:space="preserve">
+    <value>Macro Deck no tiene permiso para acceder a {path}.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.InUse" xml:space="preserve">
+    <value>{path} está en uso por otro programa.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.Failed" xml:space="preserve">
+    <value>Falló la operación de archivo en {path}.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.Protected" xml:space="preserve">
+    <value>{path} es una unidad, tu carpeta personal o una carpeta que la contiene. No se puede eliminar, mover, renombrar ni copiar entero.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.IntoItself" xml:space="preserve">
+    <value>La carpeta {path} no se puede copiar ni mover dentro de sí misma.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.TooManyEntries" xml:space="preserve">
+    <value>{path} contiene más de {limit} archivos y carpetas. No se cambió nada.</value>
+    <comment>[limit:int]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Errors.TooManyToSearch" xml:space="preserve">
+    <value>{path} contiene más de {limit} archivos y carpetas, demasiados para buscar. Elige una carpeta más pequeña o desactiva Incluir subcarpetas.</value>
+    <comment>[limit:int]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Errors.FolderNotEmpty" xml:space="preserve">
+    <value>La carpeta {path} no está vacía. Activa Incluir contenido para eliminarla con todo lo que contiene.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.TrashUnavailable" xml:space="preserve">
+    <value>No se pudo mover {path} a la papelera, así que no se eliminó nada. Elige Eliminar permanentemente en su lugar.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.FileTooLarge" xml:space="preserve">
+    <value>El archivo {path} supera 1 MB y no se puede leer en una variable.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.ReadTimedOut" xml:space="preserve">
+    <value>La lectura de {path} tardó demasiado.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.NoneFound" xml:space="preserve">
+    <value>No se encontró ningún archivo coincidente en {path}.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.NoVariable" xml:space="preserve">
+    <value>Elige una variable.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.VariableNotWritten" xml:space="preserve">
+    <value>No se ha podido escribir la variable {variable}.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.PathHasEmptySegment" xml:space="preserve">
+    <value>La ruta {path} contiene un nombre de carpeta vacío o "..", a menudo porque una variable en ella está vacía. No se cambió nada.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.DestinationIsLink" xml:space="preserve">
+    <value>{path} es un enlace. Macro Deck no escribe a través de enlaces, así que no se cambió nada.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.LinkBlocksMove" xml:space="preserve">
+    <value>La carpeta no se puede mover a otra unidad porque {path} es un enlace. No se cambió nada.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.MovePartlyLeft" xml:space="preserve">
+    <value>La carpeta se copió a su nuevo lugar, pero {path} aún contiene elementos que aparecieron o cambiaron durante el traslado. Se dejaron allí.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CopyFolder.Merge" xml:space="preserve">
+    <value>Combinar con la carpeta existente</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CopyFolder.MergeDescription" xml:space="preserve">
+    <value>Copia dentro de una carpeta con el mismo nombre que ya existe en el destino. Si está desactivado, la acción se detiene cuando esa carpeta existe.</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.LastAction" xml:space="preserve">
+    <value>Última acción de archivos</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.LastPath" xml:space="preserve">
+    <value>Ruta de la última acción de archivos</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.LastResult" xml:space="preserve">
+    <value>Resultado de la última acción de archivos</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.LastError" xml:space="preserve">
+    <value>Error de la última acción de archivos</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.LastEvent" xml:space="preserve">
+    <value>Último evento de archivos</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.LastEventPath" xml:space="preserve">
+    <value>Ruta del último evento de archivos</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.LastEventName" xml:space="preserve">
+    <value>Nombre del último evento de archivos</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.LastEventOldPath" xml:space="preserve">
+    <value>Ruta anterior del último evento de archivos</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.LastEventTime" xml:space="preserve">
+    <value>Hora del último evento de archivos</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.FolderSize" xml:space="preserve">
+    <value>{name}: tamaño</value>
+    <comment>[name:string]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Variables.FolderFiles" xml:space="preserve">
+    <value>{name}: número de archivos</value>
+    <comment>[name:string]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.Title" xml:space="preserve">
+    <value>Carpetas supervisadas</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.Intro" xml:space="preserve">
+    <value>Macro Deck mide el tamaño de estas carpetas en el intervalo que elijas y lo ofrece como variables. Solo lee las carpetas y nunca cambia nada en ellas.</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.AddFolder" xml:space="preserve">
+    <value>Añadir carpeta</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.EmptyTitle" xml:space="preserve">
+    <value>No hay carpetas supervisadas</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.EmptyText" xml:space="preserve">
+    <value>Añade una carpeta para obtener su tamaño y su número de archivos como variables.</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.AddTitle" xml:space="preserve">
+    <value>Añadir carpeta supervisada</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.EditTitle" xml:space="preserve">
+    <value>Editar carpeta supervisada</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.NameLabel" xml:space="preserve">
+    <value>Nombre</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.NameDescription" xml:space="preserve">
+    <value>Se usa en los nombres de las variables. Estos no cambian si más adelante cambias aquí el nombre de la carpeta.</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.IntervalLabel" xml:space="preserve">
+    <value>Medir cada (minutos)</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.IntervalDescription" xml:space="preserve">
+    <value>Cada medición lee todas las entradas de la carpeta y de sus subcarpetas. Elige un intervalo más largo para carpetas grandes.</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.RemoveTitle" xml:space="preserve">
+    <value>Dejar de supervisar</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.RemoveMessage" xml:space="preserve">
+    <value>¿Dejar de supervisar {name}? Sus variables se eliminan. La carpeta y su contenido no cambian.</value>
+    <comment>[name:string]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.ReadOnly" xml:space="preserve">
+    <value>No se pudo leer la lista de carpetas supervisadas, así que ahora no se puede modificar.</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.OperationFailed" xml:space="preserve">
+    <value>No se pudo guardar el cambio.</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.NotRunning" xml:space="preserve">
+    <value>Activa la integración Sistema de archivos para supervisar carpetas.</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.InvalidName" xml:space="preserve">
+    <value>Introduce un nombre de hasta {limit} caracteres.</value>
+    <comment>[limit:int]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.DuplicateName" xml:space="preserve">
+    <value>Otra carpeta supervisada ya usa este nombre.</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.InvalidInterval" xml:space="preserve">
+    <value>Introduce un número entero de minutos entre {min} y {max}.</value>
+    <comment>[min:int] [max:int]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.TooMany" xml:space="preserve">
+    <value>Puedes supervisar hasta {limit} carpetas.</value>
+    <comment>[limit:int]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.Gone" xml:space="preserve">
+    <value>Esta carpeta ya no se supervisa.</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.RowPending.One" xml:space="preserve">
+    <value>{path} · cada {count} minuto · aún sin medir</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.RowPending.Other" xml:space="preserve">
+    <value>{path} · cada {count} minutos · aún sin medir</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.RowMeasured.One" xml:space="preserve">
+    <value>{path} · cada {count} minuto · medida {time}</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.RowMeasured.Other" xml:space="preserve">
+    <value>{path} · cada {count} minutos · medida {time}</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.RowMissing" xml:space="preserve">
+    <value>{path} · carpeta no encontrada</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.RowDenied" xml:space="preserve">
+    <value>{path} · sin acceso</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.RowTooLarge" xml:space="preserve">
+    <value>{path} · más de {limit} entradas</value>
+    <comment>[limit:int]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.RowFailed" xml:space="preserve">
+    <value>{path} · no se pudo medir</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.SizeBadge.One" xml:space="preserve">
+    <value>{size} GB · {count} archivo</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.SizeBadge.Other" xml:space="preserve">
+    <value>{size} GB · {count} archivos</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderSizeMissing.Title" xml:space="preserve">
+    <value>Una carpeta supervisada no existe</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderSizeMissing.Description" xml:space="preserve">
+    <value>{folder} no existe. Sus variables de tamaño no están disponibles hasta que vuelva a existir.</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderSizeDenied.Title" xml:space="preserve">
+    <value>No se puede leer una carpeta supervisada</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderSizeDenied.Description" xml:space="preserve">
+    <value>Macro Deck no tiene acceso a {folder}, así que su tamaño no está disponible. En macOS, permite el acceso en Ajustes del Sistema &gt; Privacidad y seguridad.</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderTooLarge.Title" xml:space="preserve">
+    <value>Una carpeta supervisada es demasiado grande para medirla</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderTooLarge.Description" xml:space="preserve">
+    <value>{folder} contiene más de {limit} archivos y carpetas, así que su tamaño no está disponible. Supervisa en su lugar una subcarpeta más pequeña.</value>
+    <comment>[limit:int]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderSizeFailed.Title" xml:space="preserve">
+    <value>No se pudo medir una carpeta supervisada</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderSizeFailed.Description" xml:space="preserve">
+    <value>No se pudo medir {folder}. Macro Deck lo vuelve a intentar en el siguiente intervalo.</value>
+  </data>
 </root>

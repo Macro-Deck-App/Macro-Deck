@@ -26626,4 +26626,626 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
   <data name="Integrations.Clipboard.Variables.Text" xml:space="preserve">
     <value>क्लिपबोर्ड टेक्स्ट</value>
   </data>
+  <data name="Integrations.FileSystem.Name" xml:space="preserve">
+    <value>फ़ाइल सिस्टम</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.File" xml:space="preserve">
+    <value>फ़ाइल</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.Folder" xml:space="preserve">
+    <value>फ़ोल्डर</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.Source" xml:space="preserve">
+    <value>स्रोत फ़ाइल</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.SourceFolder" xml:space="preserve">
+    <value>स्रोत फ़ोल्डर</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.PathDescription" xml:space="preserve">
+    <value>Macro Deck चलाने वाले कंप्यूटर पर पूरा पथ। ~ आपके होम फ़ोल्डर को दर्शाता है।</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.Destination" xml:space="preserve">
+    <value>गंतव्य</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.DestinationDescription" xml:space="preserve">
+    <value>नया पूरा पथ। यदि यह कोई मौजूदा फ़ोल्डर है, तो आइटम अपने नाम के साथ उसी फ़ोल्डर में चला जाता है।</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.Content" xml:space="preserve">
+    <value>टेक्स्ट</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.ContentDescription" xml:space="preserve">
+    <value>लिखा जाने वाला टेक्स्ट। इसे UTF-8 में सहेजा जाता है।</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.NewName" xml:space="preserve">
+    <value>नया नाम</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.NewNameDescription" xml:space="preserve">
+    <value>केवल नया नाम, फ़ोल्डर के बिना।</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.OutputVariable" xml:space="preserve">
+    <value>वेरिएबल में सहेजें</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.IfExists" xml:space="preserve">
+    <value>यदि पहले से मौजूद हो</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.IfExistsFail" xml:space="preserve">
+    <value>त्रुटि के साथ रोकें</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.IfExistsOverwrite" xml:space="preserve">
+    <value>इसे बदलें</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.IfExistsKeep" xml:space="preserve">
+    <value>मौजूदा को रखें</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.IfExistsTargetDescription" xml:space="preserve">
+    <value>गंतव्य पर उसी नाम की फ़ाइल पहले से होने पर क्या होता है।</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.DeleteMode" xml:space="preserve">
+    <value>हटाने का तरीका</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.DeleteModeTrash" xml:space="preserve">
+    <value>ट्रैश में ले जाएं</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.DeleteModePermanent" xml:space="preserve">
+    <value>स्थायी रूप से हटाएं</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.DeleteModeDescription" xml:space="preserve">
+    <value>स्थायी रूप से हटाए गए आइटम पुनर्स्थापित नहीं किए जा सकते। यदि किसी आइटम को ट्रैश में नहीं ले जाया जा सकता, तो क्रिया त्रुटि के साथ रुक जाती है और कुछ भी नहीं हटाती।</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.Filter" xml:space="preserve">
+    <value>नाम फ़िल्टर</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.FilterDescription" xml:space="preserve">
+    <value>शामिल किए जाने वाले नाम, किसी भी टेक्स्ट के लिए * और एक वर्ण के लिए ? के साथ। कई नामों को ; से अलग करें, उदाहरण के लिए *.mp4;*.mkv। * हर चीज़ से मेल खाता है।</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.Recursive" xml:space="preserve">
+    <value>सबफ़ोल्डर शामिल करें</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.RecursiveDescription" xml:space="preserve">
+    <value>हर सबफ़ोल्डर के अंदर भी खोजता है।</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CreateFile.Name" xml:space="preserve">
+    <value>फ़ाइल बनाएं</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CreateFile.Description" xml:space="preserve">
+    <value>एक फ़ाइल बनाता है, चाहें तो उसमें टेक्स्ट के साथ।</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CreateFile.IfExistsDescription" xml:space="preserve">
+    <value>फ़ाइल पहले से मौजूद होने पर क्या होता है।</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ReadFile.Name" xml:space="preserve">
+    <value>फ़ाइल पढ़ें</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ReadFile.Description" xml:space="preserve">
+    <value>1 MB तक की टेक्स्ट फ़ाइल को वेरिएबल में पढ़ता है।</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ReadFile.OutputVariableDescription" xml:space="preserve">
+    <value>वह टेक्स्ट वेरिएबल जिसमें फ़ाइल की सामग्री आती है।</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.WriteFile.Name" xml:space="preserve">
+    <value>फ़ाइल में लिखें</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.WriteFile.Description" xml:space="preserve">
+    <value>फ़ाइल का टेक्स्ट बदलता है या उसके अंत में टेक्स्ट जोड़ता है। फ़ाइल न होने पर उसे बना दिया जाता है।</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.WriteFile.Mode" xml:space="preserve">
+    <value>मोड</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.WriteFile.ModeDescription" xml:space="preserve">
+    <value>“अंत में जोड़ें” टेक्स्ट को फ़ाइल के अंत में जोड़ता है। “बदलें” पूरी फ़ाइल को अधिलेखित करता है।</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.WriteFile.ModeReplace" xml:space="preserve">
+    <value>बदलें</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.WriteFile.ModeAppend" xml:space="preserve">
+    <value>अंत में जोड़ें</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.WriteFile.NewLine" xml:space="preserve">
+    <value>लाइन ब्रेक जोड़ें</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.WriteFile.NewLineDescription" xml:space="preserve">
+    <value>जोड़े गए टेक्स्ट के अंत में लाइन ब्रेक लगाता है, ताकि हर बार जोड़ा गया टेक्स्ट नई लाइन से शुरू हो।</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CopyFile.Name" xml:space="preserve">
+    <value>फ़ाइल कॉपी करें</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CopyFile.Description" xml:space="preserve">
+    <value>फ़ाइल को किसी दूसरी जगह कॉपी करता है।</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.MoveFile.Name" xml:space="preserve">
+    <value>फ़ाइल ले जाएं</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.MoveFile.Description" xml:space="preserve">
+    <value>फ़ाइल को किसी दूसरी जगह ले जाता है, दूसरी ड्राइव पर भी।</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.RenameFile.Name" xml:space="preserve">
+    <value>फ़ाइल का नाम बदलें</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.RenameFile.Description" xml:space="preserve">
+    <value>उसी फ़ोल्डर में फ़ाइल को नया नाम देता है।</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.DeleteFile.Name" xml:space="preserve">
+    <value>फ़ाइल हटाएं</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.DeleteFile.Description" xml:space="preserve">
+    <value>फ़ाइल को ट्रैश में ले जाता है या स्थायी रूप से हटाता है।</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileExists.Name" xml:space="preserve">
+    <value>फ़ाइल मौजूद है या नहीं</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileExists.Description" xml:space="preserve">
+    <value>जांचता है कि फ़ाइल मौजूद है या नहीं।</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileExists.OutputVariableDescription" xml:space="preserve">
+    <value>वह बूलियन वेरिएबल जिसमें true या false आता है।</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.Name" xml:space="preserve">
+    <value>फ़ाइल की जानकारी पाएं</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.Description" xml:space="preserve">
+    <value>फ़ाइल का कोई विवरण, जैसे उसका आकार या उसमें पिछला बदलाव कब हुआ, वेरिएबल में सहेजता है।</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.Property" xml:space="preserve">
+    <value>विवरण</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.PropertyDescription" xml:space="preserve">
+    <value>आकार बाइट में होता है। तारीखें स्थानीय समय में 2026-03-14T09:30:00 प्रारूप में होती हैं।</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.Size" xml:space="preserve">
+    <value>आकार (बाइट में)</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.Modified" xml:space="preserve">
+    <value>पिछला बदलाव</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.Created" xml:space="preserve">
+    <value>बनाने का समय</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.FileName" xml:space="preserve">
+    <value>नाम</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.NameWithoutExtension" xml:space="preserve">
+    <value>एक्सटेंशन के बिना नाम</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.Extension" xml:space="preserve">
+    <value>एक्सटेंशन</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.Folder" xml:space="preserve">
+    <value>फ़ोल्डर</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.FullPath" xml:space="preserve">
+    <value>पूरा पथ</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.OutputVariableDescription" xml:space="preserve">
+    <value>वह वेरिएबल जिसमें विवरण आता है। आकार के लिए संख्या वेरिएबल का उपयोग करें।</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CreateFolder.Name" xml:space="preserve">
+    <value>फ़ोल्डर बनाएं</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CreateFolder.Description" xml:space="preserve">
+    <value>फ़ोल्डर और उसके ऊपर के सभी अनुपलब्ध फ़ोल्डर बनाता है। फ़ोल्डर पहले से मौजूद होने पर कुछ नहीं करता।</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.RenameFolder.Name" xml:space="preserve">
+    <value>फ़ोल्डर का नाम बदलें</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.RenameFolder.Description" xml:space="preserve">
+    <value>उसी स्थान पर फ़ोल्डर को नया नाम देता है।</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.MoveFolder.Name" xml:space="preserve">
+    <value>फ़ोल्डर ले जाएं</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.MoveFolder.Description" xml:space="preserve">
+    <value>फ़ोल्डर और उसकी सारी सामग्री को किसी दूसरी जगह ले जाता है, दूसरी ड्राइव पर भी।</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CopyFolder.Name" xml:space="preserve">
+    <value>फ़ोल्डर कॉपी करें</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CopyFolder.Description" xml:space="preserve">
+    <value>फ़ोल्डर और उसकी सारी सामग्री को किसी दूसरी जगह कॉपी करता है।</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CopyFolder.IfExistsDescription" xml:space="preserve">
+    <value>मर्ज करते समय, कॉपी की कोई फ़ाइल गंतव्य के फ़ोल्डर में पहले से मौजूद होने पर क्या होता है।</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.DeleteFolder.Name" xml:space="preserve">
+    <value>फ़ोल्डर हटाएं</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.DeleteFolder.Description" xml:space="preserve">
+    <value>फ़ोल्डर को ट्रैश में ले जाता है या स्थायी रूप से हटाता है।</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.DeleteFolder.IncludeContents" xml:space="preserve">
+    <value>सामग्री शामिल करें</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.DeleteFolder.IncludeContentsDescription" xml:space="preserve">
+    <value>जो फ़ोल्डर खाली नहीं है, उसे हटाने के लिए आवश्यक। उसके अंदर की सारी सामग्री भी हट जाती है।</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FolderExists.Name" xml:space="preserve">
+    <value>फ़ोल्डर मौजूद है या नहीं</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FolderExists.Description" xml:space="preserve">
+    <value>जांचता है कि फ़ोल्डर मौजूद है या नहीं।</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FolderExists.OutputVariableDescription" xml:space="preserve">
+    <value>वह बूलियन वेरिएबल जिसमें true या false आता है।</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.Name" xml:space="preserve">
+    <value>फ़ोल्डर की सूची बनाएं</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.Description" xml:space="preserve">
+    <value>फ़ोल्डर की फ़ाइलें या फ़ोल्डर वेरिएबल में सहेजता है, हर पंक्ति में एक।</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.Kind" xml:space="preserve">
+    <value>सूची में</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.KindFiles" xml:space="preserve">
+    <value>फ़ाइलें</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.KindFolders" xml:space="preserve">
+    <value>फ़ोल्डर</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.KindBoth" xml:space="preserve">
+    <value>फ़ाइलें और फ़ोल्डर</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.Format" xml:space="preserve">
+    <value>इस रूप में दिखाएं</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.FormatFullPaths" xml:space="preserve">
+    <value>पूरे पथ</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.FormatNames" xml:space="preserve">
+    <value>केवल नाम</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.OutputVariableDescription" xml:space="preserve">
+    <value>वह टेक्स्ट वेरिएबल जिसमें सूची आती है, हर पंक्ति में एक प्रविष्टि।</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.CountVariable" xml:space="preserve">
+    <value>गिनती वेरिएबल में सहेजें</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.CountVariableDescription" xml:space="preserve">
+    <value>वैकल्पिक। वह संख्या वेरिएबल जिसमें मिली प्रविष्टियों की गिनती आती है।</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FindFile.Name" xml:space="preserve">
+    <value>सबसे नई या सबसे पुरानी फ़ाइल खोजें</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FindFile.Description" xml:space="preserve">
+    <value>फ़ोल्डर में सबसे हाल में या सबसे पहले बदली गई फ़ाइल का पूरा पथ वेरिएबल में सहेजता है।</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FindFile.Which" xml:space="preserve">
+    <value>खोजें</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FindFile.WhichDescription" xml:space="preserve">
+    <value>फ़ाइलों में पिछले बदलाव के समय की तुलना करता है।</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FindFile.Newest" xml:space="preserve">
+    <value>सबसे नई फ़ाइल</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FindFile.Oldest" xml:space="preserve">
+    <value>सबसे पुरानी फ़ाइल</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FindFile.OutputVariableDescription" xml:space="preserve">
+    <value>वह टेक्स्ट वेरिएबल जिसमें फ़ाइल का पूरा पथ आता है।</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FileCreated.Name" xml:space="preserve">
+    <value>फ़ाइल बनाई गई</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FileCreated.Description" xml:space="preserve">
+    <value>किसी फ़ोल्डर में फ़ाइल या फ़ोल्डर बनाया गया।</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FileModified.Name" xml:space="preserve">
+    <value>फ़ाइल बदली गई</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FileModified.Description" xml:space="preserve">
+    <value>किसी फ़ोल्डर में फ़ाइल बदली गई।</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FileDeleted.Name" xml:space="preserve">
+    <value>फ़ाइल हटाई गई</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FileDeleted.Description" xml:space="preserve">
+    <value>किसी फ़ोल्डर से फ़ाइल या फ़ोल्डर हटाया गया।</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FileRenamed.Name" xml:space="preserve">
+    <value>फ़ाइल का नाम बदला गया</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FileRenamed.Description" xml:space="preserve">
+    <value>किसी फ़ोल्डर में फ़ाइल या फ़ोल्डर का नाम बदला गया।</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FolderChanged.Name" xml:space="preserve">
+    <value>फ़ोल्डर की सामग्री बदली</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FolderChanged.Description" xml:space="preserve">
+    <value>किसी फ़ोल्डर में कुछ बनाया, बदला या हटाया गया, या उसका नाम बदला गया। लगातार हुए कई बदलाव एक ही इवेंट के रूप में आते हैं।</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.Folder" xml:space="preserve">
+    <value>फ़ोल्डर</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FolderDescription" xml:space="preserve">
+    <value>निगरानी के लिए फ़ोल्डर, Macro Deck चलाने वाले कंप्यूटर पर पूरे पथ के रूप में।</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.RecursiveDescription" xml:space="preserve">
+    <value>हर सबफ़ोल्डर की भी निगरानी करता है।</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.Path" xml:space="preserve">
+    <value>पथ</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.ItemName" xml:space="preserve">
+    <value>नाम</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.IsFolder" xml:space="preserve">
+    <value>फ़ोल्डर है</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.OldPath" xml:space="preserve">
+    <value>पिछला पथ</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.OldName" xml:space="preserve">
+    <value>पिछला नाम</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.ChangeCount" xml:space="preserve">
+    <value>बदलावों की संख्या</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderMissing.Title" xml:space="preserve">
+    <value>निगरानी वाला फ़ोल्डर मौजूद नहीं है</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderMissing.Description" xml:space="preserve">
+    <value>{folder} मौजूद नहीं है। इसके बनते ही इसके ट्रिगर काम करना शुरू कर देंगे।</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.WatchFailed.Title" xml:space="preserve">
+    <value>किसी फ़ोल्डर की निगरानी नहीं हो सकती</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.WatchFailed.Description" xml:space="preserve">
+    <value>Macro Deck {folder} की निगरानी नहीं कर सकता। जांचें कि Macro Deck को इस फ़ोल्डर तक पहुंच है। Linux पर, कई सबफ़ोल्डरों की निगरानी से सिस्टम की निगरानी सीमा पार हो सकती है। Macro Deck अपने आप फिर से प्रयास करता है।</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.NoPath" xml:space="preserve">
+    <value>पथ दर्ज करें।</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.FolderPathNotAbsolute" xml:space="preserve">
+    <value>फ़ोल्डर पथ पूरा पथ होना चाहिए।</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.InvalidPath" xml:space="preserve">
+    <value>{path} मान्य पथ नहीं है।</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.InvalidName" xml:space="preserve">
+    <value>{name} मान्य नाम नहीं है। फ़ोल्डर के बिना नाम दर्ज करें।</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.FileNotFound" xml:space="preserve">
+    <value>फ़ाइल {path} मौजूद नहीं है।</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.FolderNotFound" xml:space="preserve">
+    <value>फ़ोल्डर {path} मौजूद नहीं है।</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.PathNotFound" xml:space="preserve">
+    <value>{path} नहीं मिला।</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.NotAFile" xml:space="preserve">
+    <value>{path} फ़ाइल नहीं है।</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.NotAFolder" xml:space="preserve">
+    <value>{path} फ़ोल्डर नहीं है।</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.AlreadyExists" xml:space="preserve">
+    <value>{path} पहले से मौजूद है।</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.AccessDenied" xml:space="preserve">
+    <value>Macro Deck को {path} तक पहुंचने की अनुमति नहीं है।</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.InUse" xml:space="preserve">
+    <value>{path} किसी दूसरे प्रोग्राम द्वारा उपयोग में है।</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.Failed" xml:space="preserve">
+    <value>{path} पर फ़ाइल ऑपरेशन विफल रहा।</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.Protected" xml:space="preserve">
+    <value>{path} एक ड्राइव, आपका होम फ़ोल्डर या उसे शामिल करने वाला फ़ोल्डर है। इसे पूरी तरह से हटाया, ले जाया या कॉपी नहीं किया जा सकता, न ही इसका नाम बदला जा सकता है।</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.IntoItself" xml:space="preserve">
+    <value>फ़ोल्डर {path} को उसके अपने अंदर कॉपी नहीं किया जा सकता और न ही ले जाया जा सकता।</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.TooManyEntries" xml:space="preserve">
+    <value>{path} में फ़ाइलों और फ़ोल्डरों की संख्या {limit} से अधिक है। कुछ भी नहीं बदला गया।</value>
+    <comment>[limit:int]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Errors.TooManyToSearch" xml:space="preserve">
+    <value>{path} में फ़ाइलों और फ़ोल्डरों की संख्या {limit} से अधिक है, इसलिए खोज नहीं की जा सकती। छोटा फ़ोल्डर चुनें या सबफ़ोल्डर शामिल करें बंद करें।</value>
+    <comment>[limit:int]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Errors.FolderNotEmpty" xml:space="preserve">
+    <value>फ़ोल्डर {path} खाली नहीं है। इसे अंदर की सारी सामग्री सहित हटाने के लिए “सामग्री शामिल करें” चालू करें।</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.TrashUnavailable" xml:space="preserve">
+    <value>{path} को ट्रैश में नहीं ले जाया जा सका, इसलिए कुछ भी नहीं हटाया गया। इसके बजाय “स्थायी रूप से हटाएं” चुनें।</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.FileTooLarge" xml:space="preserve">
+    <value>फ़ाइल {path} 1 MB से बड़ी है और उसे वेरिएबल में नहीं पढ़ा जा सकता।</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.ReadTimedOut" xml:space="preserve">
+    <value>{path} को पढ़ने में बहुत अधिक समय लगा।</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.NoneFound" xml:space="preserve">
+    <value>{path} में कोई मेल खाती फ़ाइल नहीं मिली।</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.NoVariable" xml:space="preserve">
+    <value>एक वेरिएबल चुनें।</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.VariableNotWritten" xml:space="preserve">
+    <value>वेरिएबल {variable} में लिखा नहीं जा सका।</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.PathHasEmptySegment" xml:space="preserve">
+    <value>पथ {path} में कोई खाली फ़ोल्डर नाम या ".." है, अक्सर इसलिए कि उसमें कोई वेरिएबल खाली है। कुछ भी नहीं बदला गया।</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.DestinationIsLink" xml:space="preserve">
+    <value>{path} एक लिंक है। Macro Deck लिंक के ज़रिए नहीं लिखता, इसलिए कुछ भी नहीं बदला गया।</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.LinkBlocksMove" xml:space="preserve">
+    <value>फ़ोल्डर को दूसरी ड्राइव पर नहीं ले जाया जा सकता, क्योंकि {path} एक लिंक है। कुछ भी नहीं बदला गया।</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.MovePartlyLeft" xml:space="preserve">
+    <value>फ़ोल्डर को नई जगह पर कॉपी कर दिया गया, लेकिन {path} में अब भी ऐसे आइटम हैं जो ले जाने के दौरान जुड़े या बदले। उन्हें वहीं छोड़ दिया गया।</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CopyFolder.Merge" xml:space="preserve">
+    <value>मौजूदा फ़ोल्डर में मर्ज करें</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CopyFolder.MergeDescription" xml:space="preserve">
+    <value>गंतव्य पर पहले से मौजूद उसी नाम के फ़ोल्डर में कॉपी करता है। बंद होने पर, वह फ़ोल्डर मौजूद हो तो कार्रवाई रुक जाती है।</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.LastAction" xml:space="preserve">
+    <value>अंतिम फ़ाइल कार्रवाई</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.LastPath" xml:space="preserve">
+    <value>अंतिम फ़ाइल कार्रवाई का पाथ</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.LastResult" xml:space="preserve">
+    <value>अंतिम फ़ाइल कार्रवाई का परिणाम</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.LastError" xml:space="preserve">
+    <value>अंतिम फ़ाइल कार्रवाई की त्रुटि</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.LastEvent" xml:space="preserve">
+    <value>अंतिम फ़ाइल इवेंट</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.LastEventPath" xml:space="preserve">
+    <value>अंतिम फ़ाइल इवेंट का पाथ</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.LastEventName" xml:space="preserve">
+    <value>अंतिम फ़ाइल इवेंट का नाम</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.LastEventOldPath" xml:space="preserve">
+    <value>अंतिम फ़ाइल इवेंट का पिछला पाथ</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.LastEventTime" xml:space="preserve">
+    <value>अंतिम फ़ाइल इवेंट का समय</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.FolderSize" xml:space="preserve">
+    <value>{name}: आकार</value>
+    <comment>[name:string]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Variables.FolderFiles" xml:space="preserve">
+    <value>{name}: फ़ाइलों की संख्या</value>
+    <comment>[name:string]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.Title" xml:space="preserve">
+    <value>मॉनिटर किए जा रहे फ़ोल्डर</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.Intro" xml:space="preserve">
+    <value>Macro Deck आपके चुने गए अंतराल पर इन फ़ोल्डरों का आकार मापता है और उसे वेरिएबल के रूप में देता है। यह फ़ोल्डरों को केवल पढ़ता है और उनमें कभी कुछ नहीं बदलता।</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.AddFolder" xml:space="preserve">
+    <value>फ़ोल्डर जोड़ें</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.EmptyTitle" xml:space="preserve">
+    <value>कोई मॉनिटर किया जा रहा फ़ोल्डर नहीं</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.EmptyText" xml:space="preserve">
+    <value>किसी फ़ोल्डर का आकार और फ़ाइलों की संख्या वेरिएबल के रूप में पाने के लिए उसे जोड़ें।</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.AddTitle" xml:space="preserve">
+    <value>मॉनिटर करने के लिए फ़ोल्डर जोड़ें</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.EditTitle" xml:space="preserve">
+    <value>मॉनिटर किया जा रहा फ़ोल्डर संपादित करें</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.NameLabel" xml:space="preserve">
+    <value>नाम</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.NameDescription" xml:space="preserve">
+    <value>वेरिएबल के नामों में इस्तेमाल होता है। बाद में यहाँ फ़ोल्डर का नाम बदलने पर भी वे नाम वही रहते हैं।</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.IntervalLabel" xml:space="preserve">
+    <value>हर (मिनट) में मापें</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.IntervalDescription" xml:space="preserve">
+    <value>हर माप फ़ोल्डर और उसके सबफ़ोल्डरों की हर प्रविष्टि को पढ़ता है। बड़े फ़ोल्डरों के लिए लंबा अंतराल चुनें।</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.RemoveTitle" xml:space="preserve">
+    <value>मॉनिटरिंग बंद करें</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.RemoveMessage" xml:space="preserve">
+    <value>क्या आप {name} की मॉनिटरिंग बंद करना चाहते हैं? इसके वेरिएबल हटा दिए जाएँगे। फ़ोल्डर और उसकी सामग्री जैसी है वैसी रहेगी।</value>
+    <comment>[name:string]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.ReadOnly" xml:space="preserve">
+    <value>मॉनिटर किए जा रहे फ़ोल्डरों की सूची पढ़ी नहीं जा सकी, इसलिए अभी इसे बदला नहीं जा सकता।</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.OperationFailed" xml:space="preserve">
+    <value>बदलाव सहेजा नहीं जा सका।</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.NotRunning" xml:space="preserve">
+    <value>फ़ोल्डर मॉनिटर करने के लिए फ़ाइल सिस्टम इंटीग्रेशन चालू करें।</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.InvalidName" xml:space="preserve">
+    <value>अधिकतम {limit} वर्णों वाला नाम दर्ज करें।</value>
+    <comment>[limit:int]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.DuplicateName" xml:space="preserve">
+    <value>यह नाम पहले से किसी दूसरे मॉनिटर किए जा रहे फ़ोल्डर में इस्तेमाल हो रहा है।</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.InvalidInterval" xml:space="preserve">
+    <value>{min} से {max} तक मिनटों की पूर्ण संख्या दर्ज करें।</value>
+    <comment>[min:int] [max:int]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.TooMany" xml:space="preserve">
+    <value>मॉनिटर किए जा सकने वाले फ़ोल्डरों की सीमा: {limit}।</value>
+    <comment>[limit:int]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.Gone" xml:space="preserve">
+    <value>यह फ़ोल्डर अब मॉनिटर नहीं किया जा रहा है।</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.RowPending.One" xml:space="preserve">
+    <value>{path} · अंतराल: {count} मिनट · अभी मापा नहीं गया</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.RowPending.Other" xml:space="preserve">
+    <value>{path} · अंतराल: {count} मिनट · अभी मापा नहीं गया</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.RowMeasured.One" xml:space="preserve">
+    <value>{path} · अंतराल: {count} मिनट · मापा गया {time}</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.RowMeasured.Other" xml:space="preserve">
+    <value>{path} · अंतराल: {count} मिनट · मापा गया {time}</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.RowMissing" xml:space="preserve">
+    <value>{path} · फ़ोल्डर नहीं मिला</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.RowDenied" xml:space="preserve">
+    <value>{path} · पहुँच नहीं है</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.RowTooLarge" xml:space="preserve">
+    <value>{path} · प्रविष्टियाँ सीमा ({limit}) से अधिक</value>
+    <comment>[limit:int]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.RowFailed" xml:space="preserve">
+    <value>{path} · मापा नहीं जा सका</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.SizeBadge.One" xml:space="preserve">
+    <value>{size} GB · फ़ाइलें: {count}</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.SizeBadge.Other" xml:space="preserve">
+    <value>{size} GB · फ़ाइलें: {count}</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderSizeMissing.Title" xml:space="preserve">
+    <value>मॉनिटर किया जा रहा एक फ़ोल्डर मौजूद नहीं है</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderSizeMissing.Description" xml:space="preserve">
+    <value>{folder} मौजूद नहीं है। इसके दोबारा मौजूद होने तक इसके आकार वाले वेरिएबल उपलब्ध नहीं हैं।</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderSizeDenied.Title" xml:space="preserve">
+    <value>मॉनिटर किया जा रहा एक फ़ोल्डर पढ़ा नहीं जा सकता</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderSizeDenied.Description" xml:space="preserve">
+    <value>Macro Deck के पास {folder} की पहुँच नहीं है, इसलिए इसका आकार उपलब्ध नहीं है। macOS पर सिस्टम सेटिंग्स &gt; गोपनीयता और सुरक्षा में पहुँच की अनुमति दें।</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderTooLarge.Title" xml:space="preserve">
+    <value>मॉनिटर किया जा रहा एक फ़ोल्डर मापने के लिए बहुत बड़ा है</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderTooLarge.Description" xml:space="preserve">
+    <value>{folder} में फ़ाइलों और फ़ोल्डरों की संख्या {limit} से अधिक है, इसलिए इसका आकार उपलब्ध नहीं है। इसके बजाय कोई छोटा सबफ़ोल्डर मॉनिटर करें।</value>
+    <comment>[limit:int]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderSizeFailed.Title" xml:space="preserve">
+    <value>मॉनिटर किया जा रहा एक फ़ोल्डर मापा नहीं जा सका</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderSizeFailed.Description" xml:space="preserve">
+    <value>{folder} मापा नहीं जा सका। Macro Deck अगले अंतराल पर फिर से कोशिश करेगा।</value>
+  </data>
 </root>
