@@ -17,15 +17,17 @@
         [checked]="enabled()"
         (changed)="setEnabled($event)" />
     </shared-settings-row>
-    <shared-settings-row
-      [label]="'macrodeck.app:Settings.Startup.StartMinimizedLabel' | translate"
-      [description]="'macrodeck.app:Settings.Startup.StartMinimizedDescription' | translate">
-      <shared-toggle-switch
-        [disabled]="!loaded() || !supported() || !enabled()"
-        [busy]="openMinimizedBusy()"
-        [checked]="openMinimized()"
-        (changed)="setOpenMinimized($event)" />
-    </shared-settings-row>
+    @if (openMinimizedAvailable()) {
+      <shared-settings-row
+        [label]="'macrodeck.app:Settings.Startup.StartMinimizedLabel' | translate"
+        [description]="'macrodeck.app:Settings.Startup.StartMinimizedDescription' | translate">
+        <shared-toggle-switch
+          [disabled]="!loaded()"
+          [busy]="openMinimizedBusy()"
+          [checked]="openMinimized()"
+          (changed)="setOpenMinimized($event)" />
+      </shared-settings-row>
+    }
   </shared-settings-section>
 
   <app-dock-icon-settings />

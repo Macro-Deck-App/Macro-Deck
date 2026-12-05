@@ -18222,7 +18222,7 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
     <value>पृष्ठभूमि</value>
   </data>
   <data name="Settings.Startup.Description" xml:space="preserve">
-    <value>नियंत्रित करें कि आपके कंप्यूटर में साइन इन करने पर Macro Deck अपने आप शुरू हो या नहीं।</value>
+    <value>नियंत्रित करें कि आपके कंप्यूटर में साइन इन करने पर Macro Deck शुरू हो या नहीं और शुरू होने पर वह अपनी विंडो खोले या नहीं।</value>
   </data>
   <data name="Settings.Startup.HideDockIconDescription" xml:space="preserve">
     <value>विंडो बंद करने पर Macro Deck को Dock से हटाकर मेनू बार में रखें। मिनिमाइज़ करने पर Dock आइकन रहता है, और साइन इन पर छिपकर शुरू होने वाला स्टार्ट कभी आइकन नहीं दिखाता।</value>
@@ -18231,7 +18231,7 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
     <value>पृष्ठभूमि में चलते समय Dock आइकन छिपाएँ</value>
   </data>
   <data name="Settings.Startup.StartMinimizedDescription" xml:space="preserve">
-    <value>साइन इन पर अपने आप शुरू होने पर विंडो खोलने के बजाय सिस्टम ट्रे में छिपकर शुरू करें।</value>
+    <value>साइन इन पर और Macro Deck को स्वयं खोलने पर, दोनों बार विंडो खोलने के बजाय सिस्टम ट्रे में छिपकर शुरू करें। विंडो दिखाने के लिए Macro Deck को फिर से खोलें।</value>
   </data>
   <data name="Settings.Startup.StartMinimizedLabel" xml:space="preserve">
     <value>ट्रे में मिनिमाइज़ करके शुरू करें</value>

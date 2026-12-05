@@ -18221,7 +18221,7 @@ Questa copia portatile non si aggiorna da sola. Scarica lo ZIP portatile dal sit
     <value>Sfondo</value>
   </data>
   <data name="Settings.Startup.Description" xml:space="preserve">
-    <value>Controlla se Macro Deck si avvia automaticamente quando accedi al tuo computer.</value>
+    <value>Controlla se Macro Deck si avvia quando accedi al tuo computer e se apre la sua finestra all'avvio.</value>
   </data>
   <data name="Settings.Startup.HideDockIconDescription" xml:space="preserve">
     <value>Quando chiudi la finestra, rimuovi Macro Deck dal Dock lasciandolo nella barra dei menu. Ridurre a icona mantiene l'icona nel Dock, e un avvio nascosto all'accesso non ne mostra mai una.</value>
@@ -18230,7 +18230,7 @@ Questa copia portatile non si aggiorna da sola. Scarica lo ZIP portatile dal sit
     <value>Nascondi l'icona nel Dock durante l'esecuzione in background</value>
   </data>
   <data name="Settings.Startup.StartMinimizedDescription" xml:space="preserve">
-    <value>Quando viene avviato all'accesso, parte nascosto nella system tray invece di aprire la finestra.</value>
+    <value>Parti nascosto nella system tray invece di aprire la finestra, sia all'accesso sia quando apri tu Macro Deck. Apri di nuovo Macro Deck per mostrare la finestra.</value>
   </data>
   <data name="Settings.Startup.StartMinimizedLabel" xml:space="preserve">
     <value>Avvia ridotto a icona nella tray</value>

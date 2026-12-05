@@ -18222,7 +18222,7 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
     <value>Achtergrond</value>
   </data>
   <data name="Settings.Startup.Description" xml:space="preserve">
-    <value>Bepaal of Macro Deck automatisch start wanneer je je bij je computer aanmeldt.</value>
+    <value>Bepaal of Macro Deck start wanneer je je bij je computer aanmeldt en of het bij het starten zijn venster opent.</value>
   </data>
   <data name="Settings.Startup.HideDockIconDescription" xml:space="preserve">
     <value>Wanneer je het venster sluit, verwijder Macro Deck uit het Dock en laat het in de menubalk staan. Minimaliseren houdt het Dock-pictogram, en een start die bij het aanmelden verborgen is, toont er nooit een.</value>
@@ -18231,7 +18231,7 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
     <value>Dock-pictogram verbergen terwijl het op de achtergrond draait</value>
   </data>
   <data name="Settings.Startup.StartMinimizedDescription" xml:space="preserve">
-    <value>Start bij het aanmelden verborgen in het systeemvak in plaats van het venster te openen.</value>
+    <value>Start verborgen in het systeemvak in plaats van het venster te openen, zowel bij het aanmelden als wanneer je Macro Deck zelf opent. Open Macro Deck opnieuw om het venster te tonen.</value>
   </data>
   <data name="Settings.Startup.StartMinimizedLabel" xml:space="preserve">
     <value>Geminimaliseerd starten in het systeemvak</value>

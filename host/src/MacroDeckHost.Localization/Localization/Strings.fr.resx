@@ -18221,7 +18221,7 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
     <value>Arrière-plan</value>
   </data>
   <data name="Settings.Startup.Description" xml:space="preserve">
-    <value>Contrôle si Macro Deck se lance automatiquement lorsque tu te connectes à ton ordinateur.</value>
+    <value>Contrôle si Macro Deck se lance lorsque tu te connectes à ton ordinateur et s'il ouvre sa fenêtre au démarrage.</value>
   </data>
   <data name="Settings.Startup.HideDockIconDescription" xml:space="preserve">
     <value>Lorsque tu fermes la fenêtre, retire Macro Deck du Dock et le laisse dans la barre de menus. La réduction conserve l'icône du Dock, et un lancement masqué à la connexion n'en affiche jamais.</value>
@@ -18230,7 +18230,7 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
     <value>Masquer l'icône du Dock en arrière-plan</value>
   </data>
   <data name="Settings.Startup.StartMinimizedDescription" xml:space="preserve">
-    <value>Lorsqu'il est lancé à la connexion, démarre masqué dans la zone de notification au lieu d'ouvrir la fenêtre.</value>
+    <value>Démarre masqué dans la zone de notification au lieu d'ouvrir la fenêtre, à la connexion comme lorsque tu ouvres Macro Deck toi-même. Ouvre de nouveau Macro Deck pour afficher la fenêtre.</value>
   </data>
   <data name="Settings.Startup.StartMinimizedLabel" xml:space="preserve">
     <value>Démarrer réduit dans la zone de notification</value>

@@ -18222,7 +18222,7 @@
     <value>الخلفية</value>
   </data>
   <data name="Settings.Startup.Description" xml:space="preserve">
-    <value>تحكّم في تشغيل Macro Deck تلقائيًا عند تسجيل دخولك إلى الكمبيوتر.</value>
+    <value>تحكّم في تشغيل Macro Deck عند تسجيل دخولك إلى الكمبيوتر وفي فتحه لنافذته عند بدء التشغيل.</value>
   </data>
   <data name="Settings.Startup.HideDockIconDescription" xml:space="preserve">
     <value>عند إغلاق النافذة، أزل Macro Deck من Dock واتركه في شريط القائمة. يُبقي التصغير أيقونة Dock، وبدء التشغيل المخفي عند تسجيل الدخول لا يُظهرها أبدًا.</value>
@@ -18231,7 +18231,7 @@
     <value>إخفاء أيقونة Dock أثناء العمل في الخلفية</value>
   </data>
   <data name="Settings.Startup.StartMinimizedDescription" xml:space="preserve">
-    <value>عند التشغيل أثناء تسجيل الدخول، ابدأ مخفيًا في علبة النظام بدلًا من فتح النافذة.</value>
+    <value>ابدأ مخفيًا في علبة النظام بدلًا من فتح النافذة، سواء عند تسجيل الدخول أو عند فتح Macro Deck يدويًا. افتح Macro Deck مرة أخرى لعرض النافذة.</value>
   </data>
   <data name="Settings.Startup.StartMinimizedLabel" xml:space="preserve">
     <value>البدء مصغّرًا في العلبة</value>

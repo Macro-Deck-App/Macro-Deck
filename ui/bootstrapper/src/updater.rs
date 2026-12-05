@@ -1331,7 +1331,11 @@ async fn perform_install(
         quit_after_update::forget(app);
     }
     match result {
-        Ok(()) if after == AfterInstall::Restart => app.restart(),
+        Ok(()) if after == AfterInstall::Restart => {
+            // The restarted process must count as a relaunch, or a start minimized preference would hide it.
+            std::env::set_var(crate::host::RELAUNCH_MARKER_ENVIRONMENT_VARIABLE, "1");
+            app.restart()
+        }
         Ok(()) => Ok(()),
         Err(error) => {
             post_update_changelog::forget(app);

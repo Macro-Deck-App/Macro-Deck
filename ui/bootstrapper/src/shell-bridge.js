@@ -165,6 +165,12 @@
     setHideDockIcon: function (enabled) {
       return invoke('set_hide_dock_icon', { enabled: enabled === true });
     },
+    getStartMinimized: function () {
+      return invoke('get_start_minimized');
+    },
+    setStartMinimized: function (enabled) {
+      return invoke('set_start_minimized', { enabled: enabled === true });
+    },
     setAppearance: function (themeMode, accentColor) {
       return invoke('set_appearance', { themeMode: String(themeMode), accentColor: String(accentColor) });
     },

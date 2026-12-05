@@ -18222,7 +18222,7 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
     <value>Latar belakang</value>
   </data>
   <data name="Settings.Startup.Description" xml:space="preserve">
-    <value>Atur apakah Macro Deck dijalankan otomatis saat Anda masuk ke komputer.</value>
+    <value>Atur apakah Macro Deck dijalankan saat masuk ke komputer dan apakah jendelanya dibuka saat dimulai.</value>
   </data>
   <data name="Settings.Startup.HideDockIconDescription" xml:space="preserve">
     <value>Saat jendela ditutup, hapus Macro Deck dari Dock dan biarkan di bilah menu. Meminimalkan tetap menyimpan ikon Dock, dan awal yang disembunyikan saat masuk tidak pernah menampilkannya.</value>
@@ -18231,7 +18231,7 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
     <value>Sembunyikan ikon Dock saat berjalan di latar belakang</value>
   </data>
   <data name="Settings.Startup.StartMinimizedDescription" xml:space="preserve">
-    <value>Saat dijalankan waktu masuk, mulai tersembunyi di baki sistem alih-alih membuka jendela.</value>
+    <value>Mulai tersembunyi di baki sistem alih-alih membuka jendela, baik saat masuk maupun saat Macro Deck dibuka secara manual. Buka Macro Deck lagi untuk menampilkan jendela.</value>
   </data>
   <data name="Settings.Startup.StartMinimizedLabel" xml:space="preserve">
     <value>Mulai diminimalkan ke baki</value>

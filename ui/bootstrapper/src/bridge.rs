@@ -124,11 +124,52 @@ pub const FILE_DROP_EVENT: &str = "file-drop";
 static CURSOR_ERROR_LOGGED: std::sync::atomic::AtomicBool =
     std::sync::atomic::AtomicBool::new(false);
 
-pub fn should_start_hidden(_app: &AppHandle) -> bool {
+#[derive(Clone, Copy, Default)]
+pub struct LaunchContext {
+    pub packaged: bool,
+    pub link: bool,
+    pub pending_work: bool,
+    pub window_requested: bool,
+    pub relaunched: bool,
+    pub launch_flags: bool,
+    pub stored: Option<bool>,
+}
+
+pub fn starts_hidden(launch: LaunchContext) -> bool {
+    if !launch.packaged || launch.link || launch.pending_work || launch.window_requested {
+        return false;
+    }
+    // A relaunch restores the session it replaces: hidden only when it was itself a hidden autostart.
+    if launch.relaunched {
+        return launch.launch_flags;
+    }
+    launch.stored.unwrap_or(launch.launch_flags)
+}
+
+pub fn should_start_hidden(app: &AppHandle) -> bool {
     let arguments = crate::deep_links::launch_arguments();
-    host::is_packaged()
-        && !crate::deep_links::is_link_invocation(&arguments)
-        && has_launch_flags(arguments.into_iter())
+    let launch_flags = has_launch_flags(arguments.iter().cloned());
+    let mut stored = crate::start_minimized::stored(app);
+    if crate::start_minimized::adopted_from_launch_flags(stored, launch_flags) {
+        match crate::start_minimized::store(app, true) {
+            Ok(()) => stored = Some(true),
+            Err(error) => logging::warn(&format!(
+                "[startup] could not store the start minimized preference: {error}"
+            )),
+        }
+    }
+    starts_hidden(LaunchContext {
+        packaged: host::is_packaged(),
+        link: crate::deep_links::is_link_invocation(&arguments),
+        pending_work: crate::opened_files::has_pending(app) || crate::deep_links::has_pending(app),
+        window_requested: window::window_requested_before_ready(),
+        relaunched: std::env::var_os(host::RELAUNCH_MARKER_ENVIRONMENT_VARIABLE).is_some()
+            || arguments
+                .iter()
+                .any(|arg| arg == crate::quit_after_update::RELAUNCH_ARG),
+        launch_flags,
+        stored,
+    })
 }
 
 pub fn has_launch_flags(args: impl Iterator<Item = String>) -> bool {
@@ -623,7 +664,7 @@ mod tests {
         assert!(script.contains("encodeURIComponent"));
     }
 
-    const SHARED_COMMANDS: [&str; 24] = [
+    const SHARED_COMMANDS: [&str; 26] = [
         "get_host_port",
         "reauthenticate",
         "report_ui_connection",
@@ -657,6 +698,8 @@ mod tests {
         // what the UI asks to find out whether to render it at all (issue #378).
         "get_hide_dock_icon",
         "set_hide_dock_icon",
+        "get_start_minimized",
+        "set_start_minimized",
     ];
 
     const IN_APP_UPDATE_COMMANDS: [&str; 1] = ["install_update"];
@@ -807,6 +850,96 @@ mod tests {
         );
         assert!(parse_save_file_extensions("").is_empty());
         assert!(parse_save_file_extensions("../*, a b").is_empty());
+    }
+
+    fn fresh_manual_launch() -> LaunchContext {
+        LaunchContext {
+            packaged: true,
+            ..LaunchContext::default()
+        }
+    }
+
+    #[test]
+    fn a_fresh_launch_follows_the_stored_preference() {
+        assert!(starts_hidden(LaunchContext {
+            stored: Some(true),
+            ..fresh_manual_launch()
+        }));
+        assert!(!starts_hidden(LaunchContext {
+            stored: Some(false),
+            ..fresh_manual_launch()
+        }));
+        assert!(!starts_hidden(LaunchContext {
+            stored: Some(false),
+            launch_flags: true,
+            ..fresh_manual_launch()
+        }));
+    }
+
+    #[test]
+    fn an_unset_preference_keeps_the_autostart_flag_rule() {
+        assert!(starts_hidden(LaunchContext {
+            launch_flags: true,
+            ..fresh_manual_launch()
+        }));
+        assert!(!starts_hidden(fresh_manual_launch()));
+    }
+
+    #[test]
+    fn a_launch_that_asks_for_something_always_shows_the_window() {
+        for launch in [
+            LaunchContext {
+                link: true,
+                ..fresh_manual_launch()
+            },
+            LaunchContext {
+                pending_work: true,
+                ..fresh_manual_launch()
+            },
+            LaunchContext {
+                window_requested: true,
+                ..fresh_manual_launch()
+            },
+        ] {
+            assert!(!starts_hidden(LaunchContext {
+                stored: Some(true),
+                launch_flags: true,
+                ..launch
+            }));
+        }
+    }
+
+    #[test]
+    fn a_relaunch_restores_the_session_it_replaces() {
+        assert!(!starts_hidden(LaunchContext {
+            relaunched: true,
+            stored: Some(true),
+            ..fresh_manual_launch()
+        }));
+        assert!(starts_hidden(LaunchContext {
+            relaunched: true,
+            stored: Some(true),
+            launch_flags: true,
+            ..fresh_manual_launch()
+        }));
+    }
+
+    #[test]
+    fn a_development_build_never_starts_hidden() {
+        assert!(!starts_hidden(LaunchContext {
+            packaged: false,
+            stored: Some(true),
+            launch_flags: true,
+            ..LaunchContext::default()
+        }));
+    }
+
+    #[test]
+    fn shell_bridge_exposes_the_start_minimized_commands() {
+        let script = include_str!("shell-bridge.js");
+
+        assert!(script.contains("getStartMinimized"));
+        assert!(script.contains("setStartMinimized"));
     }
 
     #[test]

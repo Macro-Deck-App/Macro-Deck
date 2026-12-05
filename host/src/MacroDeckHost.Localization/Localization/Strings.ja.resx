@@ -18222,7 +18222,7 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
     <value>バックグラウンド</value>
   </data>
   <data name="Settings.Startup.Description" xml:space="preserve">
-    <value>コンピューターにサインインしたときに Macro Deck を自動で起動するかどうかを設定します。</value>
+    <value>コンピューターへのサインイン時に Macro Deck を起動するかどうかと、起動時にウィンドウを開くかどうかを設定します。</value>
   </data>
   <data name="Settings.Startup.HideDockIconDescription" xml:space="preserve">
     <value>ウィンドウを閉じると、Macro Deck を Dock から削除してメニューバーに残します。最小化した場合は Dock のアイコンが残ります。サインイン時に非表示で起動した場合は、Dock アイコンは表示されません。</value>
@@ -18231,7 +18231,7 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
     <value>バックグラウンド実行中は Dock アイコンを非表示</value>
   </data>
   <data name="Settings.Startup.StartMinimizedDescription" xml:space="preserve">
-    <value>サインイン時に起動した場合、ウィンドウを開かずにシステムトレイに非表示で起動します。</value>
+    <value>サインイン時の起動でも手動で開いた場合でも、ウィンドウを開かずにシステムトレイに非表示で起動します。もう一度 Macro Deck を開くとウィンドウが表示されます。</value>
   </data>
   <data name="Settings.Startup.StartMinimizedLabel" xml:space="preserve">
     <value>起動時はトレイに最小化</value>
