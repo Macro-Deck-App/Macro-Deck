@@ -27291,6 +27291,631 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
     <value>残り {count} 日</value>
     <comment>[plural]</comment>
   </data>
+  <data name="Integrations.FileSystem.Name" xml:space="preserve">
+    <value>ファイルシステム</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.File" xml:space="preserve">
+    <value>ファイル</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.Folder" xml:space="preserve">
+    <value>フォルダー</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.Source" xml:space="preserve">
+    <value>元のファイル</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.SourceFolder" xml:space="preserve">
+    <value>元のフォルダー</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.PathDescription" xml:space="preserve">
+    <value>Macro Deck を実行しているコンピューター上のフルパスです。~ はホームフォルダーを表します。</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.Destination" xml:space="preserve">
+    <value>保存先</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.DestinationDescription" xml:space="preserve">
+    <value>新しいフルパスです。既存のフォルダーを指定した場合、項目は名前を変えずにそのフォルダーに入ります。</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.Content" xml:space="preserve">
+    <value>テキスト</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.ContentDescription" xml:space="preserve">
+    <value>書き込むテキストです。UTF-8 で保存されます。</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.NewName" xml:space="preserve">
+    <value>新しい名前</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.NewNameDescription" xml:space="preserve">
+    <value>フォルダーを含まない、新しい名前だけを指定します。</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.OutputVariable" xml:space="preserve">
+    <value>変数に保存</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.IfExists" xml:space="preserve">
+    <value>すでに存在する場合</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.IfExistsFail" xml:space="preserve">
+    <value>エラーで停止</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.IfExistsOverwrite" xml:space="preserve">
+    <value>置き換え</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.IfExistsKeep" xml:space="preserve">
+    <value>既存のものを保持</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.IfExistsTargetDescription" xml:space="preserve">
+    <value>保存先に同じ名前のファイルがすでにある場合の動作です。</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.DeleteMode" xml:space="preserve">
+    <value>削除方法</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.DeleteModeTrash" xml:space="preserve">
+    <value>ゴミ箱に移動</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.DeleteModePermanent" xml:space="preserve">
+    <value>完全に削除</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.DeleteModeDescription" xml:space="preserve">
+    <value>完全に削除した項目は復元できません。項目をゴミ箱に移動できない場合、アクションはエラーで停止し、何も削除しません。</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.Filter" xml:space="preserve">
+    <value>名前フィルター</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.FilterDescription" xml:space="preserve">
+    <value>含める名前です。* は任意の文字列、? は 1 文字を表します。複数指定するには ; で区切ります（例: *.mp4;*.mkv）。* はすべてに一致します。</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.Recursive" xml:space="preserve">
+    <value>サブフォルダーを含める</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.RecursiveDescription" xml:space="preserve">
+    <value>すべてのサブフォルダー内も検索します。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CreateFile.Name" xml:space="preserve">
+    <value>ファイルを作成</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CreateFile.Description" xml:space="preserve">
+    <value>ファイルを作成します。テキストを書き込むこともできます。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CreateFile.IfExistsDescription" xml:space="preserve">
+    <value>ファイルがすでに存在する場合の動作です。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ReadFile.Name" xml:space="preserve">
+    <value>ファイルを読み込む</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ReadFile.Description" xml:space="preserve">
+    <value>1 MB までのテキストファイルを変数に読み込みます。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ReadFile.OutputVariableDescription" xml:space="preserve">
+    <value>ファイルの内容を受け取るテキスト変数です。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.WriteFile.Name" xml:space="preserve">
+    <value>ファイルに書き込む</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.WriteFile.Description" xml:space="preserve">
+    <value>ファイルのテキストを置き換えるか、末尾にテキストを追加します。ファイルがない場合は作成されます。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.WriteFile.Mode" xml:space="preserve">
+    <value>モード</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.WriteFile.ModeDescription" xml:space="preserve">
+    <value>「末尾に追加」はテキストをファイルの末尾に追加します。「置き換え」はファイル全体を上書きします。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.WriteFile.ModeReplace" xml:space="preserve">
+    <value>置き換え</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.WriteFile.ModeAppend" xml:space="preserve">
+    <value>末尾に追加</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.WriteFile.NewLine" xml:space="preserve">
+    <value>改行を追加</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.WriteFile.NewLineDescription" xml:space="preserve">
+    <value>追加するテキストの最後に改行を入れ、追加のたびに新しい行から始まるようにします。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CopyFile.Name" xml:space="preserve">
+    <value>ファイルをコピー</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CopyFile.Description" xml:space="preserve">
+    <value>ファイルを別の場所にコピーします。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.MoveFile.Name" xml:space="preserve">
+    <value>ファイルを移動</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.MoveFile.Description" xml:space="preserve">
+    <value>ファイルを別の場所に移動します。別のドライブにも移動できます。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.RenameFile.Name" xml:space="preserve">
+    <value>ファイル名を変更</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.RenameFile.Description" xml:space="preserve">
+    <value>同じフォルダー内でファイルに新しい名前を付けます。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.DeleteFile.Name" xml:space="preserve">
+    <value>ファイルを削除</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.DeleteFile.Description" xml:space="preserve">
+    <value>ファイルをゴミ箱に移動するか、完全に削除します。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileExists.Name" xml:space="preserve">
+    <value>ファイルの存在確認</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileExists.Description" xml:space="preserve">
+    <value>ファイルが存在するかどうかを確認します。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileExists.OutputVariableDescription" xml:space="preserve">
+    <value>true または false を受け取る真偽値変数です。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.Name" xml:space="preserve">
+    <value>ファイル情報を取得</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.Description" xml:space="preserve">
+    <value>サイズや更新日時など、ファイルの情報を変数に保存します。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.Property" xml:space="preserve">
+    <value>情報</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.PropertyDescription" xml:space="preserve">
+    <value>サイズの単位はバイトです。日付はローカル時刻で 2026-03-14T09:30:00 の形式です。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.Size" xml:space="preserve">
+    <value>サイズ（バイト）</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.Modified" xml:space="preserve">
+    <value>最終更新日時</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.Created" xml:space="preserve">
+    <value>作成日時</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.FileName" xml:space="preserve">
+    <value>名前</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.NameWithoutExtension" xml:space="preserve">
+    <value>拡張子なしの名前</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.Extension" xml:space="preserve">
+    <value>拡張子</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.Folder" xml:space="preserve">
+    <value>フォルダー</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.FullPath" xml:space="preserve">
+    <value>フルパス</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.OutputVariableDescription" xml:space="preserve">
+    <value>情報を受け取る変数です。サイズには数値変数を使用してください。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CreateFolder.Name" xml:space="preserve">
+    <value>フォルダーを作成</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CreateFolder.Description" xml:space="preserve">
+    <value>フォルダーと、その上位で不足しているフォルダーを作成します。すでに存在する場合は何もしません。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.RenameFolder.Name" xml:space="preserve">
+    <value>フォルダー名を変更</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.RenameFolder.Description" xml:space="preserve">
+    <value>同じ場所でフォルダーに新しい名前を付けます。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.MoveFolder.Name" xml:space="preserve">
+    <value>フォルダーを移動</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.MoveFolder.Description" xml:space="preserve">
+    <value>フォルダーとその中身をすべて別の場所に移動します。別のドライブにも移動できます。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CopyFolder.Name" xml:space="preserve">
+    <value>フォルダーをコピー</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CopyFolder.Description" xml:space="preserve">
+    <value>フォルダーとその中身をすべて別の場所にコピーします。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CopyFolder.IfExistsDescription" xml:space="preserve">
+    <value>統合時に、コピーするファイルが保存先のフォルダーにすでに存在する場合の動作です。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.DeleteFolder.Name" xml:space="preserve">
+    <value>フォルダーを削除</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.DeleteFolder.Description" xml:space="preserve">
+    <value>フォルダーをゴミ箱に移動するか、完全に削除します。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.DeleteFolder.IncludeContents" xml:space="preserve">
+    <value>中身を含める</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.DeleteFolder.IncludeContentsDescription" xml:space="preserve">
+    <value>空でないフォルダーを削除するには必須です。中身もすべて削除されます。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FolderExists.Name" xml:space="preserve">
+    <value>フォルダーの存在確認</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FolderExists.Description" xml:space="preserve">
+    <value>フォルダーが存在するかどうかを確認します。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FolderExists.OutputVariableDescription" xml:space="preserve">
+    <value>true または false を受け取る真偽値変数です。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.Name" xml:space="preserve">
+    <value>フォルダーの一覧を取得</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.Description" xml:space="preserve">
+    <value>フォルダー内のファイルまたはフォルダーを、1 行に 1 つずつ変数に保存します。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.Kind" xml:space="preserve">
+    <value>一覧の対象</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.KindFiles" xml:space="preserve">
+    <value>ファイル</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.KindFolders" xml:space="preserve">
+    <value>フォルダー</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.KindBoth" xml:space="preserve">
+    <value>ファイルとフォルダー</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.Format" xml:space="preserve">
+    <value>表示形式</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.FormatFullPaths" xml:space="preserve">
+    <value>フルパス</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.FormatNames" xml:space="preserve">
+    <value>名前のみ</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.OutputVariableDescription" xml:space="preserve">
+    <value>一覧を受け取るテキスト変数です。1 行に 1 項目ずつ入ります。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.CountVariable" xml:space="preserve">
+    <value>件数を変数に保存</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.CountVariableDescription" xml:space="preserve">
+    <value>省略可能です。見つかった項目の数を受け取る数値変数です。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FindFile.Name" xml:space="preserve">
+    <value>最新または最古のファイルを検索</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FindFile.Description" xml:space="preserve">
+    <value>フォルダー内で最も新しく、または最も古く更新されたファイルのフルパスを変数に保存します。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FindFile.Which" xml:space="preserve">
+    <value>検索対象</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FindFile.WhichDescription" xml:space="preserve">
+    <value>ファイルの最終更新日時を比較します。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FindFile.Newest" xml:space="preserve">
+    <value>最新のファイル</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FindFile.Oldest" xml:space="preserve">
+    <value>最も古いファイル</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FindFile.OutputVariableDescription" xml:space="preserve">
+    <value>ファイルのフルパスを受け取るテキスト変数です。</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FileCreated.Name" xml:space="preserve">
+    <value>ファイル作成</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FileCreated.Description" xml:space="preserve">
+    <value>フォルダー内でファイルまたはフォルダーが作成されました。</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FileModified.Name" xml:space="preserve">
+    <value>ファイル変更</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FileModified.Description" xml:space="preserve">
+    <value>フォルダー内のファイルが変更されました。</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FileDeleted.Name" xml:space="preserve">
+    <value>ファイル削除</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FileDeleted.Description" xml:space="preserve">
+    <value>フォルダーからファイルまたはフォルダーが削除されました。</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FileRenamed.Name" xml:space="preserve">
+    <value>ファイル名変更</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FileRenamed.Description" xml:space="preserve">
+    <value>フォルダー内のファイルまたはフォルダーの名前が変更されました。</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FolderChanged.Name" xml:space="preserve">
+    <value>フォルダーの内容変更</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FolderChanged.Description" xml:space="preserve">
+    <value>フォルダー内で何かが作成、変更、削除、または名前変更されました。短時間に続いた変更は 1 つのイベントにまとめて届きます。</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.Folder" xml:space="preserve">
+    <value>フォルダー</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FolderDescription" xml:space="preserve">
+    <value>監視するフォルダーです。Macro Deck を実行しているコンピューター上のフルパスで指定します。</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.RecursiveDescription" xml:space="preserve">
+    <value>すべてのサブフォルダーも監視します。</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.Path" xml:space="preserve">
+    <value>パス</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.ItemName" xml:space="preserve">
+    <value>名前</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.IsFolder" xml:space="preserve">
+    <value>フォルダーかどうか</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.OldPath" xml:space="preserve">
+    <value>変更前のパス</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.OldName" xml:space="preserve">
+    <value>変更前の名前</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.ChangeCount" xml:space="preserve">
+    <value>変更数</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderMissing.Title" xml:space="preserve">
+    <value>監視対象のフォルダーが存在しません</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderMissing.Description" xml:space="preserve">
+    <value>{folder} が存在しません。フォルダーが作成されるとすぐに、そのトリガーが動作を開始します。</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.WatchFailed.Title" xml:space="preserve">
+    <value>フォルダーを監視できません</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.WatchFailed.Description" xml:space="preserve">
+    <value>Macro Deck は {folder} を監視できません。Macro Deck にフォルダーへのアクセス権があるか確認してください。Linux では、多数のサブフォルダーを監視するとシステムの監視数の上限を超えることがあります。Macro Deck は自動的に再試行します。</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.NoPath" xml:space="preserve">
+    <value>パスを入力してください。</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.FolderPathNotAbsolute" xml:space="preserve">
+    <value>フォルダーのパスはフルパスで指定してください。</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.InvalidPath" xml:space="preserve">
+    <value>{path} は有効なパスではありません。</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.InvalidName" xml:space="preserve">
+    <value>{name} は有効な名前ではありません。フォルダーを含まない名前を入力してください。</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.FileNotFound" xml:space="preserve">
+    <value>ファイル {path} は存在しません。</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.FolderNotFound" xml:space="preserve">
+    <value>フォルダー {path} は存在しません。</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.PathNotFound" xml:space="preserve">
+    <value>{path} が見つかりませんでした。</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.NotAFile" xml:space="preserve">
+    <value>{path} はファイルではありません。</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.NotAFolder" xml:space="preserve">
+    <value>{path} はフォルダーではありません。</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.AlreadyExists" xml:space="preserve">
+    <value>{path} はすでに存在します。</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.AccessDenied" xml:space="preserve">
+    <value>Macro Deck には {path} へのアクセス権がありません。</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.InUse" xml:space="preserve">
+    <value>{path} は別のプログラムで使用中です。</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.Failed" xml:space="preserve">
+    <value>{path} に対するファイル操作に失敗しました。</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.Protected" xml:space="preserve">
+    <value>{path} はドライブ、ホームフォルダー、またはホームフォルダーを含むフォルダーです。全体を削除、移動、名前変更、コピーすることはできません。</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.IntoItself" xml:space="preserve">
+    <value>フォルダー {path} をそれ自体の中にコピーまたは移動することはできません。</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.TooManyEntries" xml:space="preserve">
+    <value>{path} には {limit} 個を超えるファイルとフォルダーが含まれています。何も変更されていません。</value>
+    <comment>[limit:int]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Errors.TooManyToSearch" xml:space="preserve">
+    <value>{path} には {limit} 個を超えるファイルとフォルダーが含まれているため、検索できません。小さいフォルダーを選ぶか、「サブフォルダーを含める」をオフにしてください。</value>
+    <comment>[limit:int]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Errors.FolderNotEmpty" xml:space="preserve">
+    <value>フォルダー {path} は空ではありません。中身ごと削除するには、「中身を含める」をオンにしてください。</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.TrashUnavailable" xml:space="preserve">
+    <value>{path} をゴミ箱に移動できなかったため、何も削除されていません。代わりに「完全に削除」を選択してください。</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.FileTooLarge" xml:space="preserve">
+    <value>ファイル {path} は 1 MB を超えているため、変数に読み込めません。</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.ReadTimedOut" xml:space="preserve">
+    <value>{path} の読み込みに時間がかかりすぎました。</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.NoneFound" xml:space="preserve">
+    <value>{path} に一致するファイルが見つかりませんでした。</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.NoVariable" xml:space="preserve">
+    <value>変数を選択してください。</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.VariableNotWritten" xml:space="preserve">
+    <value>変数 {variable} に書き込めませんでした。</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.PathHasEmptySegment" xml:space="preserve">
+    <value>パス {path} に空のフォルダー名または「..」が含まれています。多くの場合、パス内の変数が空であることが原因です。何も変更されていません。</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.DestinationIsLink" xml:space="preserve">
+    <value>{path} はリンクです。Macro Deck はリンクを経由して書き込まないため、何も変更されていません。</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.LinkBlocksMove" xml:space="preserve">
+    <value>{path} がリンクのため、フォルダーを別のドライブに移動できません。何も変更されていません。</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.MovePartlyLeft" xml:space="preserve">
+    <value>フォルダーは新しい場所にコピーされましたが、{path} には移動中に追加または変更された項目が残っています。それらはそのまま残されています。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CopyFolder.Merge" xml:space="preserve">
+    <value>既存のフォルダーに統合</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CopyFolder.MergeDescription" xml:space="preserve">
+    <value>保存先にすでにある同じ名前のフォルダーにコピーします。オフの場合、そのフォルダーが存在するとアクションは停止します。</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.LastAction" xml:space="preserve">
+    <value>最後のファイル操作</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.LastPath" xml:space="preserve">
+    <value>最後のファイル操作のパス</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.LastResult" xml:space="preserve">
+    <value>最後のファイル操作の結果</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.LastError" xml:space="preserve">
+    <value>最後のファイル操作のエラー</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.LastEvent" xml:space="preserve">
+    <value>最後のファイルイベント</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.LastEventPath" xml:space="preserve">
+    <value>最後のファイルイベントのパス</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.LastEventName" xml:space="preserve">
+    <value>最後のファイルイベントの名前</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.LastEventOldPath" xml:space="preserve">
+    <value>最後のファイルイベントの以前のパス</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.LastEventTime" xml:space="preserve">
+    <value>最後のファイルイベントの時刻</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.FolderSize" xml:space="preserve">
+    <value>{name}: サイズ</value>
+    <comment>[name:string]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Variables.FolderFiles" xml:space="preserve">
+    <value>{name}: ファイル数</value>
+    <comment>[name:string]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.Title" xml:space="preserve">
+    <value>監視フォルダー</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.Intro" xml:space="preserve">
+    <value>Macro Deck は選択した間隔でこれらのフォルダーのサイズを測定し、変数として提供します。フォルダーは読み取るだけで、中身を変更することはありません。</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.AddFolder" xml:space="preserve">
+    <value>フォルダーを追加</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.EmptyTitle" xml:space="preserve">
+    <value>監視フォルダーはありません</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.EmptyText" xml:space="preserve">
+    <value>フォルダーを追加すると、そのサイズとファイル数を変数として利用できます。</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.AddTitle" xml:space="preserve">
+    <value>監視フォルダーを追加</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.EditTitle" xml:space="preserve">
+    <value>監視フォルダーを編集</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.NameLabel" xml:space="preserve">
+    <value>名前</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.NameDescription" xml:space="preserve">
+    <value>変数名に使われます。後でここでフォルダー名を変更しても、変数名は変わりません。</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.IntervalLabel" xml:space="preserve">
+    <value>測定間隔（分）</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.IntervalDescription" xml:space="preserve">
+    <value>測定のたびに、フォルダーとそのサブフォルダー内のすべての項目を読み取ります。大きなフォルダーには長めの間隔を選んでください。</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.RemoveTitle" xml:space="preserve">
+    <value>監視を停止</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.RemoveMessage" xml:space="preserve">
+    <value>{name} の監視を停止しますか？変数は削除されます。フォルダーとその内容はそのまま残ります。</value>
+    <comment>[name:string]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.ReadOnly" xml:space="preserve">
+    <value>監視フォルダーの一覧を読み取れなかったため、現在は変更できません。</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.OperationFailed" xml:space="preserve">
+    <value>変更を保存できませんでした。</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.NotRunning" xml:space="preserve">
+    <value>フォルダーを監視するには、ファイルシステム連携をオンにしてください。</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.InvalidName" xml:space="preserve">
+    <value>{limit} 文字以内の名前を入力してください。</value>
+    <comment>[limit:int]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.DuplicateName" xml:space="preserve">
+    <value>この名前は別の監視フォルダーで既に使われています。</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.InvalidInterval" xml:space="preserve">
+    <value>{min} から {max} までの整数で分数を入力してください。</value>
+    <comment>[min:int] [max:int]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.TooMany" xml:space="preserve">
+    <value>監視できるフォルダーは最大 {limit} 個です。</value>
+    <comment>[limit:int]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.Gone" xml:space="preserve">
+    <value>このフォルダーは監視されなくなりました。</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.RowPending.One" xml:space="preserve">
+    <value>{path} · {count} 分ごと · 未測定</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.RowPending.Other" xml:space="preserve">
+    <value>{path} · {count} 分ごと · 未測定</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.RowMeasured.One" xml:space="preserve">
+    <value>{path} · {count} 分ごと · 測定日時 {time}</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.RowMeasured.Other" xml:space="preserve">
+    <value>{path} · {count} 分ごと · 測定日時 {time}</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.RowMissing" xml:space="preserve">
+    <value>{path} · フォルダーが見つかりません</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.RowDenied" xml:space="preserve">
+    <value>{path} · アクセス権がありません</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.RowTooLarge" xml:space="preserve">
+    <value>{path} · {limit} 項目を超えています</value>
+    <comment>[limit:int]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.RowFailed" xml:space="preserve">
+    <value>{path} · 測定できませんでした</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.SizeBadge.One" xml:space="preserve">
+    <value>{size} GB · {count} ファイル</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.SizeBadge.Other" xml:space="preserve">
+    <value>{size} GB · {count} ファイル</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderSizeMissing.Title" xml:space="preserve">
+    <value>監視フォルダーが存在しません</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderSizeMissing.Description" xml:space="preserve">
+    <value>{folder} が存在しません。再び存在するまで、サイズの変数は利用できません。</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderSizeDenied.Title" xml:space="preserve">
+    <value>監視フォルダーを読み取れません</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderSizeDenied.Description" xml:space="preserve">
+    <value>Macro Deck は {folder} にアクセスできないため、サイズを利用できません。macOS では、システム設定 &gt; プライバシーとセキュリティでアクセスを許可してください。</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderTooLarge.Title" xml:space="preserve">
+    <value>監視フォルダーが大きすぎて測定できません</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderTooLarge.Description" xml:space="preserve">
+    <value>{folder} には {limit} 個を超えるファイルとフォルダーが含まれているため、サイズを利用できません。代わりに小さいサブフォルダーを監視してください。</value>
+    <comment>[limit:int]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderSizeFailed.Title" xml:space="preserve">
+    <value>監視フォルダーを測定できませんでした</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderSizeFailed.Description" xml:space="preserve">
+    <value>{folder} を測定できませんでした。Macro Deck は次の間隔で再試行します。</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.ContainsDrive" xml:space="preserve">
+    <value>{path} にはマウントされたドライブ {drive} が含まれているため、完全に削除したり別のドライブに移動したりできません。何も変更されていません。</value>
+  </data>
   <data name="Integrations.GitHub.Errors.Unauthorized" xml:space="preserve">
     <value>GitHub がトークンを拒否しました。連携の設定でもう一度サインインしてください。</value>
   </data>

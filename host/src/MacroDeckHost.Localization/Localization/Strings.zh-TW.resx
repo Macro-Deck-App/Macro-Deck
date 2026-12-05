@@ -27291,6 +27291,631 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
     <value>剩餘 {count} 天</value>
     <comment>[plural]</comment>
   </data>
+  <data name="Integrations.FileSystem.Name" xml:space="preserve">
+    <value>檔案系統</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.File" xml:space="preserve">
+    <value>檔案</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.Folder" xml:space="preserve">
+    <value>資料夾</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.Source" xml:space="preserve">
+    <value>來源檔案</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.SourceFolder" xml:space="preserve">
+    <value>來源資料夾</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.PathDescription" xml:space="preserve">
+    <value>執行 Macro Deck 的電腦上的完整路徑。~ 代表使用者資料夾。</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.Destination" xml:space="preserve">
+    <value>目的地</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.DestinationDescription" xml:space="preserve">
+    <value>新的完整路徑。若為現有的資料夾，項目會放入該資料夾並保留原名稱。</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.Content" xml:space="preserve">
+    <value>文字</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.ContentDescription" xml:space="preserve">
+    <value>要寫入的文字，以 UTF-8 儲存。</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.NewName" xml:space="preserve">
+    <value>新名稱</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.NewNameDescription" xml:space="preserve">
+    <value>僅填寫新名稱，不含資料夾。</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.OutputVariable" xml:space="preserve">
+    <value>儲存至變數</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.IfExists" xml:space="preserve">
+    <value>若已存在</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.IfExistsFail" xml:space="preserve">
+    <value>停止並顯示錯誤</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.IfExistsOverwrite" xml:space="preserve">
+    <value>取代</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.IfExistsKeep" xml:space="preserve">
+    <value>保留現有項目</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.IfExistsTargetDescription" xml:space="preserve">
+    <value>目的地已有同名檔案時的處理方式。</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.DeleteMode" xml:space="preserve">
+    <value>刪除方式</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.DeleteModeTrash" xml:space="preserve">
+    <value>移至垃圾桶</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.DeleteModePermanent" xml:space="preserve">
+    <value>永久刪除</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.DeleteModeDescription" xml:space="preserve">
+    <value>永久刪除的項目無法還原。若某個項目無法移至垃圾桶，動作會因錯誤而停止，且不會刪除任何內容。</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.Filter" xml:space="preserve">
+    <value>名稱篩選</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.FilterDescription" xml:space="preserve">
+    <value>要包含的名稱，* 代表任意文字，? 代表一個字元。多個名稱以 ; 分隔，例如 *.mp4;*.mkv。* 符合所有項目。</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.Recursive" xml:space="preserve">
+    <value>包含子資料夾</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.RecursiveDescription" xml:space="preserve">
+    <value>一併搜尋所有子資料夾。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CreateFile.Name" xml:space="preserve">
+    <value>建立檔案</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CreateFile.Description" xml:space="preserve">
+    <value>建立檔案，並可選擇寫入文字。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CreateFile.IfExistsDescription" xml:space="preserve">
+    <value>檔案已存在時的處理方式。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ReadFile.Name" xml:space="preserve">
+    <value>讀取檔案</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ReadFile.Description" xml:space="preserve">
+    <value>將 1 MB 以內的文字檔讀入變數。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ReadFile.OutputVariableDescription" xml:space="preserve">
+    <value>接收檔案內容的文字變數。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.WriteFile.Name" xml:space="preserve">
+    <value>寫入檔案</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.WriteFile.Description" xml:space="preserve">
+    <value>取代檔案中的文字，或在結尾附加文字。檔案不存在時會自動建立。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.WriteFile.Mode" xml:space="preserve">
+    <value>模式</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.WriteFile.ModeDescription" xml:space="preserve">
+    <value>「附加」會將文字加到檔案結尾，「取代」會覆寫整個檔案。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.WriteFile.ModeReplace" xml:space="preserve">
+    <value>取代</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.WriteFile.ModeAppend" xml:space="preserve">
+    <value>附加</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.WriteFile.NewLine" xml:space="preserve">
+    <value>加入換行</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.WriteFile.NewLineDescription" xml:space="preserve">
+    <value>在加入的文字結尾加上換行，讓每次附加都從新的一行開始。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CopyFile.Name" xml:space="preserve">
+    <value>複製檔案</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CopyFile.Description" xml:space="preserve">
+    <value>將檔案複製到其他位置。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.MoveFile.Name" xml:space="preserve">
+    <value>移動檔案</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.MoveFile.Description" xml:space="preserve">
+    <value>將檔案移動到其他位置，也可移到其他磁碟機。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.RenameFile.Name" xml:space="preserve">
+    <value>重新命名檔案</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.RenameFile.Description" xml:space="preserve">
+    <value>在同一資料夾中為檔案指定新名稱。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.DeleteFile.Name" xml:space="preserve">
+    <value>刪除檔案</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.DeleteFile.Description" xml:space="preserve">
+    <value>將檔案移至垃圾桶或永久刪除。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileExists.Name" xml:space="preserve">
+    <value>檔案是否存在</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileExists.Description" xml:space="preserve">
+    <value>檢查檔案是否存在。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileExists.OutputVariableDescription" xml:space="preserve">
+    <value>接收 true 或 false 的布林值變數。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.Name" xml:space="preserve">
+    <value>取得檔案資訊</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.Description" xml:space="preserve">
+    <value>將檔案的某項資訊（例如大小或修改時間）儲存至變數。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.Property" xml:space="preserve">
+    <value>資訊</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.PropertyDescription" xml:space="preserve">
+    <value>大小以位元組為單位。日期採用本機時間，格式為 2026-03-14T09:30:00。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.Size" xml:space="preserve">
+    <value>大小（位元組）</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.Modified" xml:space="preserve">
+    <value>上次修改時間</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.Created" xml:space="preserve">
+    <value>建立時間</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.FileName" xml:space="preserve">
+    <value>名稱</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.NameWithoutExtension" xml:space="preserve">
+    <value>不含副檔名的名稱</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.Extension" xml:space="preserve">
+    <value>副檔名</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.Folder" xml:space="preserve">
+    <value>資料夾</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.FullPath" xml:space="preserve">
+    <value>完整路徑</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.OutputVariableDescription" xml:space="preserve">
+    <value>接收該資訊的變數。大小請使用數值變數。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CreateFolder.Name" xml:space="preserve">
+    <value>建立資料夾</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CreateFolder.Description" xml:space="preserve">
+    <value>建立資料夾及其上層缺少的資料夾。資料夾已存在時不執行任何動作。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.RenameFolder.Name" xml:space="preserve">
+    <value>重新命名資料夾</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.RenameFolder.Description" xml:space="preserve">
+    <value>在原位置為資料夾指定新名稱。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.MoveFolder.Name" xml:space="preserve">
+    <value>移動資料夾</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.MoveFolder.Description" xml:space="preserve">
+    <value>將資料夾及其中所有內容移動到其他位置，也可移到其他磁碟機。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CopyFolder.Name" xml:space="preserve">
+    <value>複製資料夾</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CopyFolder.Description" xml:space="preserve">
+    <value>將資料夾及其中所有內容複製到其他位置。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CopyFolder.IfExistsDescription" xml:space="preserve">
+    <value>合併時，複製的檔案在目的地資料夾中已存在時的處理方式。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.DeleteFolder.Name" xml:space="preserve">
+    <value>刪除資料夾</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.DeleteFolder.Description" xml:space="preserve">
+    <value>將資料夾移至垃圾桶或永久刪除。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.DeleteFolder.IncludeContents" xml:space="preserve">
+    <value>包含內容</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.DeleteFolder.IncludeContentsDescription" xml:space="preserve">
+    <value>刪除非空白資料夾時必須開啟。其中的所有內容也會一併刪除。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FolderExists.Name" xml:space="preserve">
+    <value>資料夾是否存在</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FolderExists.Description" xml:space="preserve">
+    <value>檢查資料夾是否存在。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FolderExists.OutputVariableDescription" xml:space="preserve">
+    <value>接收 true 或 false 的布林值變數。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.Name" xml:space="preserve">
+    <value>列出資料夾內容</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.Description" xml:space="preserve">
+    <value>將資料夾中的檔案或資料夾儲存至變數，每行一個。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.Kind" xml:space="preserve">
+    <value>列出</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.KindFiles" xml:space="preserve">
+    <value>檔案</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.KindFolders" xml:space="preserve">
+    <value>資料夾</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.KindBoth" xml:space="preserve">
+    <value>檔案和資料夾</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.Format" xml:space="preserve">
+    <value>顯示為</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.FormatFullPaths" xml:space="preserve">
+    <value>完整路徑</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.FormatNames" xml:space="preserve">
+    <value>僅名稱</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.OutputVariableDescription" xml:space="preserve">
+    <value>接收清單的文字變數，每行一個項目。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.CountVariable" xml:space="preserve">
+    <value>將數量儲存至變數</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.CountVariableDescription" xml:space="preserve">
+    <value>選填。接收找到的項目數量的數值變數。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FindFile.Name" xml:space="preserve">
+    <value>尋找最新或最舊的檔案</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FindFile.Description" xml:space="preserve">
+    <value>將資料夾中最近或最早修改之檔案的完整路徑儲存至變數。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FindFile.Which" xml:space="preserve">
+    <value>尋找</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FindFile.WhichDescription" xml:space="preserve">
+    <value>比較檔案的上次修改時間。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FindFile.Newest" xml:space="preserve">
+    <value>最新的檔案</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FindFile.Oldest" xml:space="preserve">
+    <value>最舊的檔案</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FindFile.OutputVariableDescription" xml:space="preserve">
+    <value>接收檔案完整路徑的文字變數。</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FileCreated.Name" xml:space="preserve">
+    <value>檔案已建立</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FileCreated.Description" xml:space="preserve">
+    <value>資料夾中建立了檔案或資料夾。</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FileModified.Name" xml:space="preserve">
+    <value>檔案已變更</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FileModified.Description" xml:space="preserve">
+    <value>資料夾中的檔案已變更。</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FileDeleted.Name" xml:space="preserve">
+    <value>檔案已刪除</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FileDeleted.Description" xml:space="preserve">
+    <value>資料夾中的檔案或資料夾已刪除。</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FileRenamed.Name" xml:space="preserve">
+    <value>檔案已重新命名</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FileRenamed.Description" xml:space="preserve">
+    <value>資料夾中的檔案或資料夾已重新命名。</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FolderChanged.Name" xml:space="preserve">
+    <value>資料夾內容已變更</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FolderChanged.Description" xml:space="preserve">
+    <value>資料夾中有項目被建立、變更、刪除或重新命名。短時間內的多次變更會合併為一個事件。</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.Folder" xml:space="preserve">
+    <value>資料夾</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FolderDescription" xml:space="preserve">
+    <value>要監看的資料夾，以執行 Macro Deck 的電腦上的完整路徑表示。</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.RecursiveDescription" xml:space="preserve">
+    <value>一併監看所有子資料夾。</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.Path" xml:space="preserve">
+    <value>路徑</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.ItemName" xml:space="preserve">
+    <value>名稱</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.IsFolder" xml:space="preserve">
+    <value>是資料夾</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.OldPath" xml:space="preserve">
+    <value>原路徑</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.OldName" xml:space="preserve">
+    <value>原名稱</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.ChangeCount" xml:space="preserve">
+    <value>變更次數</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderMissing.Title" xml:space="preserve">
+    <value>監看的資料夾不存在</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderMissing.Description" xml:space="preserve">
+    <value>{folder} 不存在。資料夾建立後，其觸發器會立即開始運作。</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.WatchFailed.Title" xml:space="preserve">
+    <value>無法監看資料夾</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.WatchFailed.Description" xml:space="preserve">
+    <value>Macro Deck 無法監看 {folder}。請確認 Macro Deck 有權存取該資料夾。在 Linux 上，監看大量子資料夾可能會超過系統的監看數量上限。Macro Deck 會自動重試。</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.NoPath" xml:space="preserve">
+    <value>請輸入路徑。</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.FolderPathNotAbsolute" xml:space="preserve">
+    <value>資料夾路徑必須是完整路徑。</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.InvalidPath" xml:space="preserve">
+    <value>{path} 不是有效的路徑。</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.InvalidName" xml:space="preserve">
+    <value>{name} 不是有效的名稱。請輸入不含資料夾的名稱。</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.FileNotFound" xml:space="preserve">
+    <value>檔案 {path} 不存在。</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.FolderNotFound" xml:space="preserve">
+    <value>資料夾 {path} 不存在。</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.PathNotFound" xml:space="preserve">
+    <value>找不到 {path}。</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.NotAFile" xml:space="preserve">
+    <value>{path} 不是檔案。</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.NotAFolder" xml:space="preserve">
+    <value>{path} 不是資料夾。</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.AlreadyExists" xml:space="preserve">
+    <value>{path} 已存在。</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.AccessDenied" xml:space="preserve">
+    <value>Macro Deck 沒有存取 {path} 的權限。</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.InUse" xml:space="preserve">
+    <value>{path} 正由其他程式使用中。</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.Failed" xml:space="preserve">
+    <value>對 {path} 的檔案操作失敗。</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.Protected" xml:space="preserve">
+    <value>{path} 是磁碟機、使用者資料夾或包含使用者資料夾的資料夾，無法整體刪除、移動、重新命名或複製。</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.IntoItself" xml:space="preserve">
+    <value>無法將資料夾 {path} 複製或移動到其本身之中。</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.TooManyEntries" xml:space="preserve">
+    <value>{path} 包含超過 {limit} 個檔案和資料夾。未進行任何變更。</value>
+    <comment>[limit:int]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Errors.TooManyToSearch" xml:space="preserve">
+    <value>{path} 包含超過 {limit} 個檔案和資料夾，無法搜尋。請選擇較小的資料夾，或關閉「包含子資料夾」。</value>
+    <comment>[limit:int]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Errors.FolderNotEmpty" xml:space="preserve">
+    <value>資料夾 {path} 不是空的。開啟「包含內容」即可連同其中所有內容一併刪除。</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.TrashUnavailable" xml:space="preserve">
+    <value>無法將 {path} 移至垃圾桶，因此未刪除任何內容。請改選「永久刪除」。</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.FileTooLarge" xml:space="preserve">
+    <value>檔案 {path} 大於 1 MB，無法讀入變數。</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.ReadTimedOut" xml:space="preserve">
+    <value>讀取 {path} 花費的時間過長。</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.NoneFound" xml:space="preserve">
+    <value>在 {path} 中找不到符合的檔案。</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.NoVariable" xml:space="preserve">
+    <value>請選取變數。</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.VariableNotWritten" xml:space="preserve">
+    <value>無法寫入變數 {variable}。</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.PathHasEmptySegment" xml:space="preserve">
+    <value>路徑 {path} 包含空白的資料夾名稱或「..」，通常是因為其中的變數為空。未進行任何變更。</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.DestinationIsLink" xml:space="preserve">
+    <value>{path} 是連結。Macro Deck 不會透過連結寫入，因此未進行任何變更。</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.LinkBlocksMove" xml:space="preserve">
+    <value>由於 {path} 是連結，無法將資料夾移動到其他磁碟機。未進行任何變更。</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.MovePartlyLeft" xml:space="preserve">
+    <value>資料夾已複製到新位置，但 {path} 中仍有在移動期間出現或變更的項目。這些項目保留在原處。</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CopyFolder.Merge" xml:space="preserve">
+    <value>合併到現有資料夾</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CopyFolder.MergeDescription" xml:space="preserve">
+    <value>複製到目的地已存在的同名資料夾中。關閉時，若該資料夾已存在，動作會停止。</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.LastAction" xml:space="preserve">
+    <value>上次檔案動作</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.LastPath" xml:space="preserve">
+    <value>上次檔案動作的路徑</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.LastResult" xml:space="preserve">
+    <value>上次檔案動作的結果</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.LastError" xml:space="preserve">
+    <value>上次檔案動作的錯誤</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.LastEvent" xml:space="preserve">
+    <value>上次檔案事件</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.LastEventPath" xml:space="preserve">
+    <value>上次檔案事件的路徑</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.LastEventName" xml:space="preserve">
+    <value>上次檔案事件的名稱</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.LastEventOldPath" xml:space="preserve">
+    <value>上次檔案事件的原路徑</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.LastEventTime" xml:space="preserve">
+    <value>上次檔案事件的時間</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.FolderSize" xml:space="preserve">
+    <value>{name}：大小</value>
+    <comment>[name:string]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Variables.FolderFiles" xml:space="preserve">
+    <value>{name}：檔案數</value>
+    <comment>[name:string]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.Title" xml:space="preserve">
+    <value>監視的資料夾</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.Intro" xml:space="preserve">
+    <value>Macro Deck 會依所選間隔測量這些資料夾的大小，並以變數提供。它只會讀取這些資料夾，絕不會變更其中任何內容。</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.AddFolder" xml:space="preserve">
+    <value>新增資料夾</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.EmptyTitle" xml:space="preserve">
+    <value>沒有監視的資料夾</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.EmptyText" xml:space="preserve">
+    <value>新增資料夾即可取得其大小和檔案數作為變數。</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.AddTitle" xml:space="preserve">
+    <value>新增監視的資料夾</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.EditTitle" xml:space="preserve">
+    <value>編輯監視的資料夾</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.NameLabel" xml:space="preserve">
+    <value>名稱</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.NameDescription" xml:space="preserve">
+    <value>用於變數名稱。之後在此重新命名資料夾時，變數名稱保持不變。</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.IntervalLabel" xml:space="preserve">
+    <value>測量間隔（分鐘）</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.IntervalDescription" xml:space="preserve">
+    <value>每次測量都會讀取資料夾及其子資料夾中的每個項目。大型資料夾請選擇較長的間隔。</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.RemoveTitle" xml:space="preserve">
+    <value>停止監視</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.RemoveMessage" xml:space="preserve">
+    <value>要停止監視 {name} 嗎？其變數將被刪除。資料夾及其內容保持不變。</value>
+    <comment>[name:string]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.ReadOnly" xml:space="preserve">
+    <value>無法讀取監視的資料夾清單，因此目前無法變更。</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.OperationFailed" xml:space="preserve">
+    <value>無法儲存變更。</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.NotRunning" xml:space="preserve">
+    <value>請開啟「檔案系統」整合以監視資料夾。</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.InvalidName" xml:space="preserve">
+    <value>請輸入最多 {limit} 個字元的名稱。</value>
+    <comment>[limit:int]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.DuplicateName" xml:space="preserve">
+    <value>其他監視的資料夾已使用此名稱。</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.InvalidInterval" xml:space="preserve">
+    <value>請輸入 {min} 到 {max} 之間的整數分鐘數。</value>
+    <comment>[min:int] [max:int]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.TooMany" xml:space="preserve">
+    <value>最多可監視 {limit} 個資料夾。</value>
+    <comment>[limit:int]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.Gone" xml:space="preserve">
+    <value>此資料夾已不再受監視。</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.RowPending.One" xml:space="preserve">
+    <value>{path} · 每 {count} 分鐘 · 尚未測量</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.RowPending.Other" xml:space="preserve">
+    <value>{path} · 每 {count} 分鐘 · 尚未測量</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.RowMeasured.One" xml:space="preserve">
+    <value>{path} · 每 {count} 分鐘 · 測量於 {time}</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.RowMeasured.Other" xml:space="preserve">
+    <value>{path} · 每 {count} 分鐘 · 測量於 {time}</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.RowMissing" xml:space="preserve">
+    <value>{path} · 找不到資料夾</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.RowDenied" xml:space="preserve">
+    <value>{path} · 無存取權限</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.RowTooLarge" xml:space="preserve">
+    <value>{path} · 超過 {limit} 個項目</value>
+    <comment>[limit:int]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.RowFailed" xml:space="preserve">
+    <value>{path} · 無法測量</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.SizeBadge.One" xml:space="preserve">
+    <value>{size} GB · {count} 個檔案</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.SizeBadge.Other" xml:space="preserve">
+    <value>{size} GB · {count} 個檔案</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderSizeMissing.Title" xml:space="preserve">
+    <value>監視的資料夾不存在</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderSizeMissing.Description" xml:space="preserve">
+    <value>{folder} 不存在。在它重新存在之前，其大小變數無法使用。</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderSizeDenied.Title" xml:space="preserve">
+    <value>無法讀取監視的資料夾</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderSizeDenied.Description" xml:space="preserve">
+    <value>Macro Deck 無法存取 {folder}，因此無法取得其大小。在 macOS 上，請在「系統設定」&gt;「隱私權與安全性」中允許存取。</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderTooLarge.Title" xml:space="preserve">
+    <value>監視的資料夾太大，無法測量</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderTooLarge.Description" xml:space="preserve">
+    <value>{folder} 包含超過 {limit} 個檔案和資料夾，因此無法取得其大小。請改為監視較小的子資料夾。</value>
+    <comment>[limit:int]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderSizeFailed.Title" xml:space="preserve">
+    <value>無法測量監視的資料夾</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderSizeFailed.Description" xml:space="preserve">
+    <value>無法測量 {folder}。Macro Deck 會在下一個間隔重試。</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.ContainsDrive" xml:space="preserve">
+    <value>{path} 中包含已掛接的磁碟機 {drive}，因此無法永久刪除或移動到其他磁碟機。未進行任何變更。</value>
+  </data>
   <data name="Integrations.GitHub.Errors.Unauthorized" xml:space="preserve">
     <value>GitHub 拒絕了此權杖。請在整合設定中重新登入。</value>
   </data>

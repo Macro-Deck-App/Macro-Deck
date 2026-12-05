@@ -1179,9 +1179,8 @@ public sealed partial class SystemIntegration
 	private static byte[] LoadIcon()
 	{
 		var assembly = typeof(SystemIntegration).Assembly;
-		var name = assembly.GetManifestResourceNames()
-			.First(n => n.EndsWith("system-icon.svg", StringComparison.Ordinal));
-		using var stream = assembly.GetManifestResourceStream(name)!;
+		using var stream = assembly.GetManifestResourceStream(
+			$"{typeof(SystemIntegration).Namespace}.Icons.system-icon.svg")!;
 		using var memory = new MemoryStream();
 		stream.CopyTo(memory);
 		return memory.ToArray();

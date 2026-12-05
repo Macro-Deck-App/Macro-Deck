@@ -145,7 +145,7 @@ export default defineConfig({
 								},
 								{
 									label: 'Using Macro Deck',
-									items: ['guide/concepts', 'guide/fonts', 'guide/tips', 'guide/obs-studio', 'guide/soundpad', 'guide/voicemod', 'guide/autohotkey', 'guide/youtube', 'guide/jellyfin', 'guide/adguard-home', 'guide/jira', 'guide/github', 'guide/ping', 'guide/steam', 'guide/rss-feeds', 'guide/discord-webhooks', 'guide/wake-on-lan', 'guide/clipboard', 'guide/updates', 'guide/backups', 'guide/ai-clients', 'guide/troubleshooting'],
+									items: ['guide/concepts', 'guide/fonts', 'guide/tips', 'guide/obs-studio', 'guide/soundpad', 'guide/voicemod', 'guide/autohotkey', 'guide/youtube', 'guide/jellyfin', 'guide/adguard-home', 'guide/jira', 'guide/github', 'guide/ping', 'guide/steam', 'guide/rss-feeds', 'guide/discord-webhooks', 'guide/wake-on-lan', 'guide/clipboard', 'guide/file-system', 'guide/updates', 'guide/backups', 'guide/ai-clients', 'guide/troubleshooting'],
 								},
 								{
 									label: 'Reference',
