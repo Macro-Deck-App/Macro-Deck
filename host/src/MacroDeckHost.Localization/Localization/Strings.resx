@@ -14140,6 +14140,165 @@ This portable copy does not update itself. Download the portable ZIP from the Ma
   <data name="Integrations.Voicemeeter.Variables.StripRouted" xml:space="preserve">
     <value>Routed to {bus}</value>
   </data>
+  <data name="Integrations.Voicemod.Actions.BackgroundEffects.Description" xml:space="preserve">
+    <value>Turns the background effects of the current voice on or off</value>
+  </data>
+  <data name="Integrations.Voicemod.Actions.BackgroundEffects.Name" xml:space="preserve">
+    <value>Background Effects</value>
+  </data>
+  <data name="Integrations.Voicemod.Actions.HearMyself.Description" xml:space="preserve">
+    <value>Turns hearing your own changed voice on or off</value>
+  </data>
+  <data name="Integrations.Voicemod.Actions.HearMyself.Name" xml:space="preserve">
+    <value>Hear Myself</value>
+  </data>
+  <data name="Integrations.Voicemod.Actions.ModeLabel" xml:space="preserve">
+    <value>Action</value>
+  </data>
+  <data name="Integrations.Voicemod.Actions.MuteMicrophone.Description" xml:space="preserve">
+    <value>Mutes or unmutes your microphone in Voicemod</value>
+  </data>
+  <data name="Integrations.Voicemod.Actions.MuteMicrophone.Name" xml:space="preserve">
+    <value>Mute Microphone</value>
+  </data>
+  <data name="Integrations.Voicemod.Actions.MuteOption" xml:space="preserve">
+    <value>Mute</value>
+  </data>
+  <data name="Integrations.Voicemod.Actions.PlaySound.Description" xml:space="preserve">
+    <value>Plays a sound from your Voicemod soundboards</value>
+  </data>
+  <data name="Integrations.Voicemod.Actions.PlaySound.Name" xml:space="preserve">
+    <value>Play Sound</value>
+  </data>
+  <data name="Integrations.Voicemod.Actions.PlaySound.SoundDescription" xml:space="preserve">
+    <value>The soundboard sound to play. A button can show its picture and name.</value>
+  </data>
+  <data name="Integrations.Voicemod.Actions.PlaySound.SoundLabel" xml:space="preserve">
+    <value>Sound</value>
+  </data>
+  <data name="Integrations.Voicemod.Actions.RandomVoice.AllVoicesOption" xml:space="preserve">
+    <value>All voices (Voicemod Pro)</value>
+  </data>
+  <data name="Integrations.Voicemod.Actions.RandomVoice.CustomVoicesOption" xml:space="preserve">
+    <value>Custom voices</value>
+  </data>
+  <data name="Integrations.Voicemod.Actions.RandomVoice.Description" xml:space="preserve">
+    <value>Switches Voicemod to a random voice</value>
+  </data>
+  <data name="Integrations.Voicemod.Actions.RandomVoice.FavoriteVoicesOption" xml:space="preserve">
+    <value>Favorite voices</value>
+  </data>
+  <data name="Integrations.Voicemod.Actions.RandomVoice.FreeVoicesOption" xml:space="preserve">
+    <value>Free voices</value>
+  </data>
+  <data name="Integrations.Voicemod.Actions.RandomVoice.ModeDescription" xml:space="preserve">
+    <value>Which voices the random pick comes from.</value>
+  </data>
+  <data name="Integrations.Voicemod.Actions.RandomVoice.ModeLabel" xml:space="preserve">
+    <value>Choose from</value>
+  </data>
+  <data name="Integrations.Voicemod.Actions.RandomVoice.Name" xml:space="preserve">
+    <value>Random Voice</value>
+  </data>
+  <data name="Integrations.Voicemod.Actions.SelectVoice.Description" xml:space="preserve">
+    <value>Switches Voicemod to the chosen voice</value>
+  </data>
+  <data name="Integrations.Voicemod.Actions.SelectVoice.Name" xml:space="preserve">
+    <value>Select Voice</value>
+  </data>
+  <data name="Integrations.Voicemod.Actions.SelectVoice.VoiceDescription" xml:space="preserve">
+    <value>The Voicemod voice to switch to. It is only heard while the voice changer is on.</value>
+  </data>
+  <data name="Integrations.Voicemod.Actions.SelectVoice.VoiceLabel" xml:space="preserve">
+    <value>Voice</value>
+  </data>
+  <data name="Integrations.Voicemod.Actions.StopAllSounds.Description" xml:space="preserve">
+    <value>Stops every Voicemod soundboard sound that is playing</value>
+  </data>
+  <data name="Integrations.Voicemod.Actions.StopAllSounds.Name" xml:space="preserve">
+    <value>Stop All Sounds</value>
+  </data>
+  <data name="Integrations.Voicemod.Actions.ToggleOption" xml:space="preserve">
+    <value>Toggle</value>
+  </data>
+  <data name="Integrations.Voicemod.Actions.TurnOffOption" xml:space="preserve">
+    <value>Turn off</value>
+  </data>
+  <data name="Integrations.Voicemod.Actions.TurnOnOption" xml:space="preserve">
+    <value>Turn on</value>
+  </data>
+  <data name="Integrations.Voicemod.Actions.UnmuteOption" xml:space="preserve">
+    <value>Unmute</value>
+  </data>
+  <data name="Integrations.Voicemod.Actions.VoiceChanger.Description" xml:space="preserve">
+    <value>Turns the Voicemod voice changer on or off</value>
+  </data>
+  <data name="Integrations.Voicemod.Actions.VoiceChanger.Name" xml:space="preserve">
+    <value>Voice Changer</value>
+  </data>
+  <data name="Integrations.Voicemod.Config.ApiKeyDescription" xml:space="preserve">
+    <value>The Control API key Voicemod emailed to you.</value>
+  </data>
+  <data name="Integrations.Voicemod.Config.ApiKeyLabel" xml:space="preserve">
+    <value>API key</value>
+  </data>
+  <data name="Integrations.Voicemod.Config.ApiKeyRejectedError" xml:space="preserve">
+    <value>Voicemod rejected this API key. Check it and try again.</value>
+  </data>
+  <data name="Integrations.Voicemod.Config.Description" xml:space="preserve">
+    <value>Macro Deck controls Voicemod on this computer through the Voicemod Control API.</value>
+  </data>
+  <data name="Integrations.Voicemod.Config.DeveloperPortalLinkLabel" xml:space="preserve">
+    <value>Voicemod developer portal</value>
+  </data>
+  <data name="Integrations.Voicemod.Config.EnterApiKeyError" xml:space="preserve">
+    <value>Enter your Voicemod API key.</value>
+  </data>
+  <data name="Integrations.Voicemod.Config.GetApiKeyInstruction" xml:space="preserve">
+    <value>Request a free Control API key on the Voicemod developer portal. Voicemod sends it to you by email.</value>
+  </data>
+  <data name="Integrations.Voicemod.Config.KeepVoicemodRunningInstruction" xml:space="preserve">
+    <value>Keep Voicemod running while you finish the setup, so Macro Deck can check the key.</value>
+  </data>
+  <data name="Integrations.Voicemod.Config.NotRunningError" xml:space="preserve">
+    <value>Voicemod is not running. Start Voicemod and try again.</value>
+  </data>
+  <data name="Integrations.Voicemod.Config.Title" xml:space="preserve">
+    <value>Connect Voicemod</value>
+  </data>
+  <data name="Integrations.Voicemod.Config.UnknownStep" xml:space="preserve">
+    <value>Unknown setup step.</value>
+  </data>
+  <data name="Integrations.Voicemod.Errors.NotConnected" xml:space="preserve">
+    <value>Voicemod is not running or not connected.</value>
+  </data>
+  <data name="Integrations.Voicemod.Errors.NotSetUp" xml:space="preserve">
+    <value>Voicemod is not set up.</value>
+  </data>
+  <data name="Integrations.Voicemod.Errors.SoundRequired" xml:space="preserve">
+    <value>Choose a sound.</value>
+  </data>
+  <data name="Integrations.Voicemod.Errors.StateUnknown" xml:space="preserve">
+    <value>Voicemod has not reported yet whether this is on or off. Try again.</value>
+  </data>
+  <data name="Integrations.Voicemod.Errors.VoiceRequired" xml:space="preserve">
+    <value>Choose a voice.</value>
+  </data>
+  <data name="Integrations.Voicemod.Issues.ApiKeyRejectedDescription" xml:space="preserve">
+    <value>Check the API key from the Voicemod developer portal and enter it again.</value>
+  </data>
+  <data name="Integrations.Voicemod.Issues.ApiKeyRejectedTitle" xml:space="preserve">
+    <value>Voicemod rejected the API key</value>
+  </data>
+  <data name="Integrations.Voicemod.Issues.OpenSetupActionLabel" xml:space="preserve">
+    <value>Open setup</value>
+  </data>
+  <data name="Integrations.Voicemod.Variables.CurrentVoice" xml:space="preserve">
+    <value>Current voice</value>
+  </data>
+  <data name="Integrations.Voicemod.Variables.MicrophoneMuted" xml:space="preserve">
+    <value>Microphone muted</value>
+  </data>
   <data name="Integrations.Weather.Config.CelsiusOption" xml:space="preserve">
     <value>Celsius (°C)</value>
   </data>
