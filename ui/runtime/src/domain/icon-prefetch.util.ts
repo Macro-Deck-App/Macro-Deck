@@ -9,11 +9,17 @@ export interface IconPrefetchTarget {
   size: number;
 }
 
+// 1024 is above every stored size variant, so the host answers it with the icon's full-size master.
+export const ICON_FULL_SIZE = 1024;
+
 export function iconSizeBucket(px: number): number {
   if (px <= 128) {
     return 128;
   }
-  return px <= 256 ? 256 : 512;
+  if (px <= 256) {
+    return 256;
+  }
+  return px <= 512 ? 512 : ICON_FULL_SIZE;
 }
 
 export function widgetIconZoomFactor(widget: GridWidget): number {

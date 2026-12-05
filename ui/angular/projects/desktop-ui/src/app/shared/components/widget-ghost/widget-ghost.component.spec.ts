@@ -20,6 +20,7 @@ class TestTreeWidgetComponent implements IWidgetComponent {
   @Input() width = 0;
   @Input() height = 0;
   @Input() disabled = false;
+  @Input() contentScale = 1;
   @Input() widgetId?: string;
   @Input() ghost = false;
   @Output() pressedChange = new EventEmitter<boolean>();

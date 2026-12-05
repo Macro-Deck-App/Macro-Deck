@@ -19,31 +19,31 @@ describe('icon resolution', () => {
   afterEach(() => window.localStorage.removeItem(STORAGE_KEY));
 
   it('starts on automatic and remembers a choice across reloads', () => {
-    expect(new IconResolutionStore().get()).toBe('auto');
+    expect(new IconResolutionStore(() => 1).get()).toBe('auto');
 
-    new IconResolutionStore().set(512);
+    new IconResolutionStore(() => 1).set(512);
 
-    expect(new IconResolutionStore().get()).toBe(512);
+    expect(new IconResolutionStore(() => 1).get()).toBe(512);
   });
 
   it('falls back to automatic for a stored value it does not know', () => {
     window.localStorage.setItem(STORAGE_KEY, '300');
 
-    expect(new IconResolutionStore().get()).toBe('auto');
+    expect(new IconResolutionStore(() => 1).get()).toBe('auto');
   });
 
   it('still works when storage refuses to be read', () => {
     spyOn(Object.getPrototypeOf(window.localStorage) as Storage, 'getItem').and.throwError('denied');
     spyOn(Object.getPrototypeOf(window.localStorage) as Storage, 'setItem').and.throwError('denied');
 
-    const store = new IconResolutionStore();
+    const store = new IconResolutionStore(() => 1);
     store.set(128);
 
     expect(store.get()).toBe(128);
   });
 
   it('asks for a fixed resolution whatever the icon is painted at', () => {
-    const store = new IconResolutionStore();
+    const store = new IconResolutionStore(() => 1);
     store.set(128);
 
     expect(store.sizeFor(icon, { displayPx: 900, widgetId: 'w' })).toBe(128);
@@ -51,30 +51,42 @@ describe('icon resolution', () => {
   });
 
   it('never sizes a resource that is not an icon', () => {
-    const store = new IconResolutionStore();
+    const store = new IconResolutionStore(() => 1);
     expect(store.sizeFor(artwork, { displayPx: 90, widgetId: 'w' })).toBeUndefined();
 
     store.set(512);
     expect(store.sizeFor(artwork, { displayPx: 90, widgetId: 'w' })).toBeUndefined();
   });
 
-  it('picks the automatic resolution from the painted size in css pixels', () => {
-    const store = new IconResolutionStore();
+  it('picks the automatic resolution from the painted size in device pixels', () => {
+    const standard = new IconResolutionStore(() => 1);
 
-    expect(store.sizeFor(icon, { displayPx: 96, widgetId: 'phone' })).toBe(128);
-    expect(store.sizeFor(icon, { displayPx: 200, widgetId: 'tablet' })).toBe(256);
-    expect(store.sizeFor(icon, { displayPx: 400, widgetId: 'wall' })).toBe(512);
+    expect(standard.sizeFor(icon, { displayPx: 96, widgetId: 'phone' })).toBe(128);
+    expect(standard.sizeFor(icon, { displayPx: 200, widgetId: 'tablet' })).toBe(256);
+    expect(standard.sizeFor(icon, { displayPx: 400, widgetId: 'wall' })).toBe(512);
+
+    const retina = new IconResolutionStore(() => 2);
+
+    expect(retina.sizeFor(icon, { displayPx: 96, widgetId: 'phone' })).toBe(256);
+    expect(retina.sizeFor(icon, { displayPx: 200, widgetId: 'tablet' })).toBe(512);
+  });
+
+  it('asks for the full-size icon when a tile is drawn larger than 512 device pixels', () => {
+    const store = new IconResolutionStore(() => 1);
+
+    expect(store.sizeFor(icon, { displayPx: 950, widgetId: 'tall' })).toBe(1024);
+    expect(new IconResolutionStore(() => 3).sizeFor(icon, { displayPx: 322, widgetId: 'tall' })).toBe(1024);
   });
 
   it('leaves the host default in place when it does not know the painted size', () => {
-    const store = new IconResolutionStore();
+    const store = new IconResolutionStore(() => 1);
 
     expect(store.sizeFor(icon)).toBeUndefined();
     expect(store.sizeFor(icon, { displayPx: 0, widgetId: 'w' })).toBeUndefined();
   });
 
   it('never steps an icon down again when the deck shrinks', () => {
-    const store = new IconResolutionStore();
+    const store = new IconResolutionStore(() => 1);
 
     expect(store.sizeFor(icon, { displayPx: 200, widgetId: 'w' })).toBe(256);
     expect(store.sizeFor(icon, { displayPx: 120, widgetId: 'w' })).toBe(256);
@@ -82,7 +94,7 @@ describe('icon resolution', () => {
   });
 
   it('reports the automatic resolutions used by the widgets on screen', () => {
-    const store = new IconResolutionStore();
+    const store = new IconResolutionStore(() => 1);
     store.sizeFor(icon, { displayPx: 100, widgetId: 'a' });
     store.sizeFor(icon, { displayPx: 200, widgetId: 'b' });
     store.sizeFor(icon, { displayPx: 400, widgetId: 'elsewhere' });
@@ -105,7 +117,7 @@ describe('icon resolution', () => {
     afterEach(() => container.remove());
 
     it('makes the painted icons ask for the newly chosen resolution', () => {
-      const store = new IconResolutionStore();
+      const store = new IconResolutionStore(() => 1);
       const urls: string[] = [];
       const host: UiRenderHost = {
         localization: { translate: (scope, key) => `${scope}:${key}` },

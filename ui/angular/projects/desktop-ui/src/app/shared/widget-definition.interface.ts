@@ -6,6 +6,7 @@ export interface IWidgetComponent {
   width: number;
   height: number;
   disabled: boolean;
+  contentScale: number;
   widgetId?: string;
   valueChange?: EventEmitter<Partial<WidgetData>>;
   trigger?: EventEmitter<ActionButtonTriggerType>;

@@ -28,6 +28,7 @@ class TestWidgetComponent implements IWidgetComponent {
   @Input() width = 0;
   @Input() height = 0;
   @Input() disabled = false;
+  @Input() contentScale = 1;
   @Input() widgetId?: string;
   @Output() pressedChange = new EventEmitter<boolean>();
 }
