@@ -199,6 +199,7 @@ assets:
       - host/src/MacroDeckHost.Infrastructure/IconPacks/Included/zap.svg
       - host/src/MacroDeckHost.Integrations/Clipboard/Icons/clipboard-icon.svg
       - host/src/MacroDeckHost.Integrations/Feeds/Icons/widget/rss.svg
+      - host/src/MacroDeckHost.Integrations/FileSystem/Icons/file-system-icon.svg
       - host/src/MacroDeckHost.Integrations/Http/Icons/http-icon.svg
       - host/src/MacroDeckHost.Integrations/Imap/Icons/imap-icon.svg
       - host/src/MacroDeckHost.Integrations/Keyboard/Icons/keyboard-icon.svg

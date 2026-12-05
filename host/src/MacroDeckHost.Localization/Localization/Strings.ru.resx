@@ -27291,4 +27291,629 @@ Macro Deck установлен из репозитория APT, поэтому 
     <value>Осталось дней: {count}</value>
     <comment>[plural]</comment>
   </data>
+  <data name="Integrations.FileSystem.Name" xml:space="preserve">
+    <value>Файловая система</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.File" xml:space="preserve">
+    <value>Файл</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.Folder" xml:space="preserve">
+    <value>Папка</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.Source" xml:space="preserve">
+    <value>Исходный файл</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.SourceFolder" xml:space="preserve">
+    <value>Исходная папка</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.PathDescription" xml:space="preserve">
+    <value>Полный путь на компьютере, где работает Macro Deck. ~ обозначает домашнюю папку.</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.Destination" xml:space="preserve">
+    <value>Назначение</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.DestinationDescription" xml:space="preserve">
+    <value>Новый полный путь. Если это существующая папка, элемент помещается в неё и сохраняет своё имя.</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.Content" xml:space="preserve">
+    <value>Текст</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.ContentDescription" xml:space="preserve">
+    <value>Записываемый текст. Сохраняется в кодировке UTF-8.</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.NewName" xml:space="preserve">
+    <value>Новое имя</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.NewNameDescription" xml:space="preserve">
+    <value>Только новое имя, без папки.</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.OutputVariable" xml:space="preserve">
+    <value>Сохранить в переменную</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.IfExists" xml:space="preserve">
+    <value>Если уже существует</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.IfExistsFail" xml:space="preserve">
+    <value>Остановить с ошибкой</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.IfExistsOverwrite" xml:space="preserve">
+    <value>Заменить</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.IfExistsKeep" xml:space="preserve">
+    <value>Оставить существующий</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.IfExistsTargetDescription" xml:space="preserve">
+    <value>Что происходит, если в месте назначения уже есть файл с таким же именем.</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.DeleteMode" xml:space="preserve">
+    <value>Способ удаления</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.DeleteModeTrash" xml:space="preserve">
+    <value>Переместить в корзину</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.DeleteModePermanent" xml:space="preserve">
+    <value>Удалить безвозвратно</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.DeleteModeDescription" xml:space="preserve">
+    <value>Безвозвратно удалённые элементы восстановить нельзя. Если элемент не удаётся переместить в корзину, действие завершается с ошибкой и ничего не удаляет.</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.Filter" xml:space="preserve">
+    <value>Фильтр имён</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.FilterDescription" xml:space="preserve">
+    <value>Имена для включения: * обозначает любой текст, ? — один символ. Несколько шаблонов разделяйте символом ;, например *.mp4;*.mkv. * соответствует всему.</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.Recursive" xml:space="preserve">
+    <value>Включить вложенные папки</value>
+  </data>
+  <data name="Integrations.FileSystem.Parameters.RecursiveDescription" xml:space="preserve">
+    <value>Искать также во всех вложенных папках.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CreateFile.Name" xml:space="preserve">
+    <value>Создать файл</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CreateFile.Description" xml:space="preserve">
+    <value>Создаёт файл, при необходимости с текстом.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CreateFile.IfExistsDescription" xml:space="preserve">
+    <value>Что происходит, если файл уже существует.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ReadFile.Name" xml:space="preserve">
+    <value>Прочитать файл</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ReadFile.Description" xml:space="preserve">
+    <value>Считывает текстовый файл размером до 1 MB в переменную.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ReadFile.OutputVariableDescription" xml:space="preserve">
+    <value>Текстовая переменная, в которую записывается содержимое файла.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.WriteFile.Name" xml:space="preserve">
+    <value>Записать в файл</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.WriteFile.Description" xml:space="preserve">
+    <value>Заменяет текст файла или добавляет текст в его конец. Отсутствующий файл создаётся.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.WriteFile.Mode" xml:space="preserve">
+    <value>Режим</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.WriteFile.ModeDescription" xml:space="preserve">
+    <value>«Добавить в конец» дописывает текст в конец файла. «Заменить» перезаписывает весь файл.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.WriteFile.ModeReplace" xml:space="preserve">
+    <value>Заменить</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.WriteFile.ModeAppend" xml:space="preserve">
+    <value>Добавить в конец</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.WriteFile.NewLine" xml:space="preserve">
+    <value>Добавить перевод строки</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.WriteFile.NewLineDescription" xml:space="preserve">
+    <value>Завершает добавленный текст переводом строки, чтобы каждое добавление начиналось с новой строки.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CopyFile.Name" xml:space="preserve">
+    <value>Копировать файл</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CopyFile.Description" xml:space="preserve">
+    <value>Копирует файл в другое место.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.MoveFile.Name" xml:space="preserve">
+    <value>Переместить файл</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.MoveFile.Description" xml:space="preserve">
+    <value>Перемещает файл в другое место, в том числе на другой диск.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.RenameFile.Name" xml:space="preserve">
+    <value>Переименовать файл</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.RenameFile.Description" xml:space="preserve">
+    <value>Даёт файлу новое имя в той же папке.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.DeleteFile.Name" xml:space="preserve">
+    <value>Удалить файл</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.DeleteFile.Description" xml:space="preserve">
+    <value>Перемещает файл в корзину или удаляет его безвозвратно.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileExists.Name" xml:space="preserve">
+    <value>Файл существует</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileExists.Description" xml:space="preserve">
+    <value>Проверяет, существует ли файл.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileExists.OutputVariableDescription" xml:space="preserve">
+    <value>Логическая переменная, в которую записывается true или false.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.Name" xml:space="preserve">
+    <value>Получить сведения о файле</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.Description" xml:space="preserve">
+    <value>Сохраняет в переменную сведения о файле, например его размер или время последнего изменения.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.Property" xml:space="preserve">
+    <value>Сведения</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.PropertyDescription" xml:space="preserve">
+    <value>Размер указывается в байтах. Даты имеют формат 2026-03-14T09:30:00 по местному времени.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.Size" xml:space="preserve">
+    <value>Размер в байтах</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.Modified" xml:space="preserve">
+    <value>Последнее изменение</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.Created" xml:space="preserve">
+    <value>Создан</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.FileName" xml:space="preserve">
+    <value>Имя</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.NameWithoutExtension" xml:space="preserve">
+    <value>Имя без расширения</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.Extension" xml:space="preserve">
+    <value>Расширение</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.Folder" xml:space="preserve">
+    <value>Папка</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.FullPath" xml:space="preserve">
+    <value>Полный путь</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FileInfo.OutputVariableDescription" xml:space="preserve">
+    <value>Переменная, в которую записываются сведения. Для размера используйте числовую переменную.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CreateFolder.Name" xml:space="preserve">
+    <value>Создать папку</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CreateFolder.Description" xml:space="preserve">
+    <value>Создаёт папку и все недостающие родительские папки. Если папка уже существует, ничего не делает.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.RenameFolder.Name" xml:space="preserve">
+    <value>Переименовать папку</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.RenameFolder.Description" xml:space="preserve">
+    <value>Даёт папке новое имя в том же расположении.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.MoveFolder.Name" xml:space="preserve">
+    <value>Переместить папку</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.MoveFolder.Description" xml:space="preserve">
+    <value>Перемещает папку со всем содержимым в другое место, в том числе на другой диск.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CopyFolder.Name" xml:space="preserve">
+    <value>Копировать папку</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CopyFolder.Description" xml:space="preserve">
+    <value>Копирует папку со всем содержимым в другое место.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CopyFolder.IfExistsDescription" xml:space="preserve">
+    <value>Что происходит при объединении, если копируемый файл уже существует в папке назначения.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.DeleteFolder.Name" xml:space="preserve">
+    <value>Удалить папку</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.DeleteFolder.Description" xml:space="preserve">
+    <value>Перемещает папку в корзину или удаляет её безвозвратно.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.DeleteFolder.IncludeContents" xml:space="preserve">
+    <value>Вместе с содержимым</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.DeleteFolder.IncludeContentsDescription" xml:space="preserve">
+    <value>Требуется для удаления непустой папки. Всё её содержимое тоже удаляется.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FolderExists.Name" xml:space="preserve">
+    <value>Папка существует</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FolderExists.Description" xml:space="preserve">
+    <value>Проверяет, существует ли папка.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FolderExists.OutputVariableDescription" xml:space="preserve">
+    <value>Логическая переменная, в которую записывается true или false.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.Name" xml:space="preserve">
+    <value>Список содержимого папки</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.Description" xml:space="preserve">
+    <value>Сохраняет в переменную файлы или папки, находящиеся в папке, по одному в строке.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.Kind" xml:space="preserve">
+    <value>Что выводить</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.KindFiles" xml:space="preserve">
+    <value>Файлы</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.KindFolders" xml:space="preserve">
+    <value>Папки</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.KindBoth" xml:space="preserve">
+    <value>Файлы и папки</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.Format" xml:space="preserve">
+    <value>Формат</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.FormatFullPaths" xml:space="preserve">
+    <value>Полные пути</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.FormatNames" xml:space="preserve">
+    <value>Только имена</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.OutputVariableDescription" xml:space="preserve">
+    <value>Текстовая переменная, в которую записывается список, по одной записи в строке.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.CountVariable" xml:space="preserve">
+    <value>Сохранить количество в переменную</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.ListFolder.CountVariableDescription" xml:space="preserve">
+    <value>Необязательно. Числовая переменная, в которую записывается количество найденных записей.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FindFile.Name" xml:space="preserve">
+    <value>Найти самый новый или самый старый файл</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FindFile.Description" xml:space="preserve">
+    <value>Сохраняет в переменную полный путь к файлу в папке, который изменялся позже или раньше всех остальных.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FindFile.Which" xml:space="preserve">
+    <value>Найти</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FindFile.WhichDescription" xml:space="preserve">
+    <value>Сравнивает время последнего изменения файлов.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FindFile.Newest" xml:space="preserve">
+    <value>Самый новый файл</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FindFile.Oldest" xml:space="preserve">
+    <value>Самый старый файл</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.FindFile.OutputVariableDescription" xml:space="preserve">
+    <value>Текстовая переменная, в которую записывается полный путь к файлу.</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FileCreated.Name" xml:space="preserve">
+    <value>Файл создан</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FileCreated.Description" xml:space="preserve">
+    <value>В папке создан файл или папка.</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FileModified.Name" xml:space="preserve">
+    <value>Файл изменён</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FileModified.Description" xml:space="preserve">
+    <value>Файл в папке изменён.</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FileDeleted.Name" xml:space="preserve">
+    <value>Файл удалён</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FileDeleted.Description" xml:space="preserve">
+    <value>Из папки удалён файл или папка.</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FileRenamed.Name" xml:space="preserve">
+    <value>Файл переименован</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FileRenamed.Description" xml:space="preserve">
+    <value>Файл или папка в папке переименованы.</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FolderChanged.Name" xml:space="preserve">
+    <value>Содержимое папки изменено</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FolderChanged.Description" xml:space="preserve">
+    <value>В папке что-то создано, изменено, удалено или переименовано. Серия быстрых изменений приходит как одно событие.</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.Folder" xml:space="preserve">
+    <value>Папка</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.FolderDescription" xml:space="preserve">
+    <value>Отслеживаемая папка — полный путь на компьютере, где работает Macro Deck.</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.RecursiveDescription" xml:space="preserve">
+    <value>Отслеживать также все вложенные папки.</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.Path" xml:space="preserve">
+    <value>Путь</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.ItemName" xml:space="preserve">
+    <value>Имя</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.IsFolder" xml:space="preserve">
+    <value>Это папка</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.OldPath" xml:space="preserve">
+    <value>Прежний путь</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.OldName" xml:space="preserve">
+    <value>Прежнее имя</value>
+  </data>
+  <data name="Integrations.FileSystem.Events.ChangeCount" xml:space="preserve">
+    <value>Количество изменений</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderMissing.Title" xml:space="preserve">
+    <value>Отслеживаемая папка не существует</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderMissing.Description" xml:space="preserve">
+    <value>{folder} не существует. Её триггеры начнут работать, как только она будет создана.</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.WatchFailed.Title" xml:space="preserve">
+    <value>Не удаётся отслеживать папку</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.WatchFailed.Description" xml:space="preserve">
+    <value>Macro Deck не может отслеживать {folder}. Проверьте, есть ли у Macro Deck доступ к этой папке. В Linux отслеживание множества вложенных папок может превысить системный лимит отслеживания. Macro Deck автоматически повторит попытку.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.NoPath" xml:space="preserve">
+    <value>Укажите путь.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.FolderPathNotAbsolute" xml:space="preserve">
+    <value>Путь к папке должен быть полным.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.InvalidPath" xml:space="preserve">
+    <value>{path} не является допустимым путём.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.InvalidName" xml:space="preserve">
+    <value>{name} не является допустимым именем. Укажите имя без папки.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.FileNotFound" xml:space="preserve">
+    <value>Файл {path} не существует.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.FolderNotFound" xml:space="preserve">
+    <value>Папка {path} не существует.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.PathNotFound" xml:space="preserve">
+    <value>{path} не найден.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.NotAFile" xml:space="preserve">
+    <value>{path} не является файлом.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.NotAFolder" xml:space="preserve">
+    <value>{path} не является папкой.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.AlreadyExists" xml:space="preserve">
+    <value>{path} уже существует.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.AccessDenied" xml:space="preserve">
+    <value>У Macro Deck нет разрешения на доступ к {path}.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.InUse" xml:space="preserve">
+    <value>{path} используется другой программой.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.Failed" xml:space="preserve">
+    <value>Не удалось выполнить файловую операцию с {path}.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.Protected" xml:space="preserve">
+    <value>{path} — это диск, домашняя папка или папка, которая её содержит. Такой элемент нельзя удалить, переместить, переименовать или скопировать целиком.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.IntoItself" xml:space="preserve">
+    <value>Папку {path} нельзя скопировать или переместить в саму себя.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.TooManyEntries" xml:space="preserve">
+    <value>{path} содержит больше файлов и папок, чем допускает лимит ({limit}). Ничего не изменено.</value>
+    <comment>[limit:int]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Errors.TooManyToSearch" xml:space="preserve">
+    <value>{path} содержит больше файлов и папок, чем допускает лимит ({limit}), поэтому поиск невозможен. Выберите папку меньше или отключите «Включить вложенные папки».</value>
+    <comment>[limit:int]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Errors.FolderNotEmpty" xml:space="preserve">
+    <value>Папка {path} не пуста. Включите «Вместе с содержимым», чтобы удалить её со всем, что в ней находится.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.TrashUnavailable" xml:space="preserve">
+    <value>Не удалось переместить {path} в корзину, поэтому ничего не удалено. Выберите вместо этого «Удалить безвозвратно».</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.FileTooLarge" xml:space="preserve">
+    <value>Файл {path} больше 1 MB, и его нельзя считать в переменную.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.ReadTimedOut" xml:space="preserve">
+    <value>Чтение {path} заняло слишком много времени.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.NoneFound" xml:space="preserve">
+    <value>В {path} не найдено подходящих файлов.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.NoVariable" xml:space="preserve">
+    <value>Выберите переменную.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.VariableNotWritten" xml:space="preserve">
+    <value>Не удалось записать переменную {variable}.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.PathHasEmptySegment" xml:space="preserve">
+    <value>Путь {path} содержит пустое имя папки или «..», часто из-за пустой переменной. Ничего не изменено.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.DestinationIsLink" xml:space="preserve">
+    <value>{path} — это ссылка. Macro Deck не записывает через ссылки, поэтому ничего не изменено.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.LinkBlocksMove" xml:space="preserve">
+    <value>Папку нельзя переместить на другой диск, так как {path} — это ссылка. Ничего не изменено.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.MovePartlyLeft" xml:space="preserve">
+    <value>Папка скопирована в новое место, но в {path} остались элементы, которые появились или изменились во время перемещения. Они оставлены на месте.</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CopyFolder.Merge" xml:space="preserve">
+    <value>Объединить с существующей папкой</value>
+  </data>
+  <data name="Integrations.FileSystem.Actions.CopyFolder.MergeDescription" xml:space="preserve">
+    <value>Копирует в папку с тем же именем, которая уже есть в месте назначения. Если выключено, действие останавливается, когда такая папка существует.</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.LastAction" xml:space="preserve">
+    <value>Последнее действие с файлами</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.LastPath" xml:space="preserve">
+    <value>Путь последнего действия с файлами</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.LastResult" xml:space="preserve">
+    <value>Результат последнего действия с файлами</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.LastError" xml:space="preserve">
+    <value>Ошибка последнего действия с файлами</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.LastEvent" xml:space="preserve">
+    <value>Последнее событие файлов</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.LastEventPath" xml:space="preserve">
+    <value>Путь последнего события файлов</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.LastEventName" xml:space="preserve">
+    <value>Имя последнего события файлов</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.LastEventOldPath" xml:space="preserve">
+    <value>Предыдущий путь последнего события файлов</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.LastEventTime" xml:space="preserve">
+    <value>Время последнего события файлов</value>
+  </data>
+  <data name="Integrations.FileSystem.Variables.FolderSize" xml:space="preserve">
+    <value>{name}: размер</value>
+    <comment>[name:string]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Variables.FolderFiles" xml:space="preserve">
+    <value>{name}: количество файлов</value>
+    <comment>[name:string]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.Title" xml:space="preserve">
+    <value>Отслеживаемые папки</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.Intro" xml:space="preserve">
+    <value>Macro Deck измеряет размер этих папок с выбранным интервалом и предоставляет его в виде переменных. Папки только читаются, в них ничего не изменяется.</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.AddFolder" xml:space="preserve">
+    <value>Добавить папку</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.EmptyTitle" xml:space="preserve">
+    <value>Нет отслеживаемых папок</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.EmptyText" xml:space="preserve">
+    <value>Добавьте папку, чтобы получить её размер и количество файлов в виде переменных.</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.AddTitle" xml:space="preserve">
+    <value>Добавить отслеживаемую папку</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.EditTitle" xml:space="preserve">
+    <value>Изменить отслеживаемую папку</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.NameLabel" xml:space="preserve">
+    <value>Название</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.NameDescription" xml:space="preserve">
+    <value>Используется в именах переменных. Они не меняются, если позже переименовать папку здесь.</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.IntervalLabel" xml:space="preserve">
+    <value>Измерять каждые (минуты)</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.IntervalDescription" xml:space="preserve">
+    <value>Каждое измерение читает все элементы папки и её подпапок. Для больших папок выберите более длинный интервал.</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.RemoveTitle" xml:space="preserve">
+    <value>Прекратить отслеживание</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.RemoveMessage" xml:space="preserve">
+    <value>Прекратить отслеживание папки {name}? Её переменные будут удалены. Папка и её содержимое останутся без изменений.</value>
+    <comment>[name:string]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.ReadOnly" xml:space="preserve">
+    <value>Не удалось прочитать список отслеживаемых папок, поэтому сейчас его нельзя изменить.</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.OperationFailed" xml:space="preserve">
+    <value>Не удалось сохранить изменение.</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.NotRunning" xml:space="preserve">
+    <value>Включите интеграцию «Файловая система», чтобы отслеживать папки.</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.InvalidName" xml:space="preserve">
+    <value>Введите название длиной не более {limit} знаков.</value>
+    <comment>[limit:int]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.DuplicateName" xml:space="preserve">
+    <value>Это название уже используется другой отслеживаемой папкой.</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.InvalidInterval" xml:space="preserve">
+    <value>Введите целое число минут от {min} до {max}.</value>
+    <comment>[min:int] [max:int]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.TooMany" xml:space="preserve">
+    <value>Максимальное число отслеживаемых папок: {limit}.</value>
+    <comment>[limit:int]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.Gone" xml:space="preserve">
+    <value>Эта папка больше не отслеживается.</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.RowPending.One" xml:space="preserve">
+    <value>{path} · интервал {count} мин · ещё не измерено</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.RowPending.Other" xml:space="preserve">
+    <value>{path} · интервал {count} мин · ещё не измерено</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.RowMeasured.One" xml:space="preserve">
+    <value>{path} · интервал {count} мин · измерено {time}</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.RowMeasured.Other" xml:space="preserve">
+    <value>{path} · интервал {count} мин · измерено {time}</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.RowMissing" xml:space="preserve">
+    <value>{path} · папка не найдена</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.RowDenied" xml:space="preserve">
+    <value>{path} · нет доступа</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.RowTooLarge" xml:space="preserve">
+    <value>{path} · элементов больше, чем допускает лимит ({limit})</value>
+    <comment>[limit:int]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.RowFailed" xml:space="preserve">
+    <value>{path} · не удалось измерить</value>
+  </data>
+  <data name="Integrations.FileSystem.Page.SizeBadge.One" xml:space="preserve">
+    <value>{size} ГБ · файлов: {count}</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Page.SizeBadge.Other" xml:space="preserve">
+    <value>{size} ГБ · файлов: {count}</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderSizeMissing.Title" xml:space="preserve">
+    <value>Отслеживаемая папка не существует</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderSizeMissing.Description" xml:space="preserve">
+    <value>Папка {folder} не существует. Её переменные размера недоступны, пока она снова не появится.</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderSizeDenied.Title" xml:space="preserve">
+    <value>Не удаётся прочитать отслеживаемую папку</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderSizeDenied.Description" xml:space="preserve">
+    <value>У Macro Deck нет доступа к папке {folder}, поэтому её размер недоступен. В macOS разрешите доступ в разделе «Системные настройки» &gt; «Конфиденциальность и безопасность».</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderTooLarge.Title" xml:space="preserve">
+    <value>Отслеживаемая папка слишком велика для измерения</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderTooLarge.Description" xml:space="preserve">
+    <value>Папка {folder} содержит больше файлов и папок, чем допускает лимит ({limit}), поэтому её размер недоступен. Отслеживайте вместо неё подпапку поменьше.</value>
+    <comment>[limit:int]</comment>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderSizeFailed.Title" xml:space="preserve">
+    <value>Не удалось измерить отслеживаемую папку</value>
+  </data>
+  <data name="Integrations.FileSystem.Issues.FolderSizeFailed.Description" xml:space="preserve">
+    <value>Не удалось измерить папку {folder}. Macro Deck повторит попытку в следующем интервале.</value>
+  </data>
+  <data name="Integrations.FileSystem.Errors.ContainsDrive" xml:space="preserve">
+    <value>{path} содержит подключённый диск {drive}, поэтому его нельзя удалить безвозвратно или переместить на другой диск. Ничего не изменено.</value>
+  </data>
 </root>
