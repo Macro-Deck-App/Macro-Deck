@@ -19,7 +19,7 @@ export class IconResolutionStore {
   private readonly listeners: Array<() => void> = [];
   private readonly observedListeners: Array<() => void> = [];
 
-  constructor() {
+  constructor(private readonly devicePixelRatio: () => number = () => window.devicePixelRatio || 1) {
     this.resolution = IconResolutionStore.readPreference();
   }
 
@@ -61,7 +61,7 @@ export class IconResolutionStore {
     // would otherwise swap every URL and refetch, and flap when it sits right on the boundary.
     const key = `${hint?.widgetId ?? ''}|${resource!.resourceId}`;
     const previous = this.observed[key] ?? 0;
-    const size = Math.max(previous, iconSizeBucket(displayPx));
+    const size = Math.max(previous, iconSizeBucket(displayPx * this.devicePixelRatio()));
     if (size !== previous) {
       this.observed[key] = size;
       notify(this.observedListeners);

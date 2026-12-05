@@ -81,6 +81,8 @@ public class PluginRuntimeController : ControllerBase
 							AppStrings.Errors.Plugins.TakenOverByDevelopmentBuild(),
 						PluginSupervisorError.HostShuttingDown => AppStrings.Errors.Plugins.HostShuttingDown(),
 						PluginSupervisorError.HostNotReady => AppStrings.Errors.Plugins.HostNotReady(),
+						PluginSupervisorError.IntegrationSwitchedOff =>
+							AppStrings.Errors.Plugins.IntegrationSwitchedOff(),
 						_ => result.Message ?? string.Empty
 					}
 				});
@@ -100,6 +102,7 @@ public class PluginRuntimeController : ControllerBase
 			PluginSupervisorError.IntegrityFailed => "integrity_failed",
 			PluginSupervisorError.TakenOverByDevelopmentBuild => "taken_over_by_development_build",
 			PluginSupervisorError.HostNotReady => "host_not_ready",
+			PluginSupervisorError.IntegrationSwitchedOff => "integration_switched_off",
 			_ => "failed"
 		};
 	}
@@ -170,6 +173,7 @@ public class PluginRuntimeController : ControllerBase
 			PluginStopReason.HealthFailure => "health_failure",
 			PluginStopReason.LaunchFailure => "launch_failure",
 			PluginStopReason.DevelopmentTakeover => "development_takeover",
+			PluginStopReason.IntegrationSwitchedOff => "integration_switched_off",
 			_ => "none"
 		};
 	}

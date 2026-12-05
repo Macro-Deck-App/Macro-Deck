@@ -13,7 +13,8 @@ export type PluginRuntimeStopReason =
   | 'crash'
   | 'health_failure'
   | 'launch_failure'
-  | 'development_takeover';
+  | 'development_takeover'
+  | 'integration_switched_off';
 
 export interface PluginRuntimeInfo {
   pluginId: string;

@@ -15,8 +15,10 @@ describe('ConfigFlowService', () => {
   let submitResponses: SubmitConfigFlowStepResponse[];
   let notifications: Subject<ConfigFlowAuthorizedNotification>;
   let editResponse: StartConfigFlowResponse;
+  let abandoned: { integrationId: string; flowId: string }[];
 
   beforeEach(() => {
+    abandoned = [];
     openedLinks = [];
     submitted = [];
     submitResponses = [];
@@ -47,6 +49,10 @@ describe('ConfigFlowService', () => {
       submitConfigFlowStep: (_integrationId: string, request: SubmitConfigFlowStepRequest) => {
         submitted.push(request);
         return Promise.resolve(submitResponses.shift() ?? { kind: 'Complete' as const });
+      },
+      abandonConfigFlow: (integrationId: string, flowId: string): Promise<void> => {
+        abandoned.push({ integrationId, flowId });
+        return Promise.resolve();
       },
       onNotification: () => notifications.asObservable(),
     };
@@ -270,6 +276,45 @@ describe('ConfigFlowService', () => {
     expect(submitted.map(request => request.stepId)).toEqual(['credentials', 'authorize', 'credentials']);
     expect(openedLinks).toEqual([AUTH_URL, AUTH_URL]);
     expect(service.waitingForAuth()).toBeTrue();
+  });
+
+  it('abandons a started flow on the host when it is closed unfinished', async () => {
+    submitResponses.push({ kind: 'External', externalUrl: AUTH_URL, resumeStepId: 'authorize' });
+    await startAndSubmitCredentials();
+
+    service.reset();
+    service.reset();
+
+    expect(abandoned).toEqual([{ integrationId: 'spotify', flowId: 'flow-1' }]);
+  });
+
+  it('abandons nothing when a completed flow is closed', async () => {
+    await startAndSubmitCredentials();
+
+    const completed = service.done();
+
+    service.reset();
+
+    expect(completed).toBeTrue();
+    expect(abandoned).toEqual([]);
+  });
+
+  it('abandons nothing when no flow was started', () => {
+    service.reset();
+
+    expect(abandoned).toEqual([]);
+  });
+
+  it('still closes the dialog state when the host cannot be told about the abandoned flow', async () => {
+    const api = TestBed.inject(ApiService) as unknown as { abandonConfigFlow: () => Promise<void> };
+    api.abandonConfigFlow = () => Promise.reject(new Error('offline'));
+    await service.start('spotify');
+
+    service.reset();
+    await Promise.resolve();
+
+    expect(service.flowId()).toBeNull();
+    expect(service.integrationId()).toBeNull();
   });
 
   it('does not treat an empty array as satisfying a required MultiSelect field', () => {

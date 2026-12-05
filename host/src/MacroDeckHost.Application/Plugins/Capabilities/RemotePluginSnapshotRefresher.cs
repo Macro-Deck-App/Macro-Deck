@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Text.Json;
 using MacroDeck.Plugin.Protocol.Assets;
 using MacroDeck.Plugin.Protocol.Capabilities;
@@ -29,6 +30,7 @@ public sealed class RemotePluginSnapshotRefresher
 {
 	private readonly IPluginCapabilityInvoker _invoker;
 	private readonly IRemotePluginSnapshotStore _store;
+	private readonly ConcurrentDictionary<(string PluginId, string Kind), string> _appliedKindPayloads = new();
 
 	private readonly
 		Dictionary<string, Func<RemotePluginCapabilitySnapshot, JsonElement?, RemotePluginCapabilitySnapshot>> _mappers;
@@ -87,6 +89,12 @@ public sealed class RemotePluginSnapshotRefresher
 	{
 		ArgumentException.ThrowIfNullOrEmpty(pluginId);
 		ArgumentNullException.ThrowIfNull(acceptedKinds);
+
+		// A full describe rewrites every kind, so a payload remembered from before it proves nothing.
+		foreach (var key in _appliedKindPayloads.Keys.Where(key => key.PluginId == pluginId))
+		{
+			_appliedKindPayloads.TryRemove(key, out _);
+		}
 
 		// Recorded regardless of which kinds this host build actually knows how to describe below - a
 		// kind this build cannot yet describe was still accepted, and RegisterInstalledButStoppedAsync
@@ -184,6 +192,7 @@ public sealed class RemotePluginSnapshotRefresher
 		string localId;
 		string operation;
 		Func<RemotePluginCapabilitySnapshot, JsonElement?, RemotePluginCapabilitySnapshot> mapper;
+		string payload;
 
 		if (_stateUpdateOperations.TryGetValue(kind, out var narrow))
 		{
@@ -205,6 +214,7 @@ public sealed class RemotePluginSnapshotRefresher
 					cancellationToken)
 				.ConfigureAwait(false);
 
+			payload = data?.GetRawText() ?? string.Empty;
 			snapshot = mapper(snapshot, data);
 		}
 		catch (Exception exception) when (exception is RemoteCapabilityException or OperationCanceledException)
@@ -217,7 +227,16 @@ public sealed class RemotePluginSnapshotRefresher
 			snapshot = adjust(snapshot);
 		}
 
+		var unchanged = _appliedKindPayloads.TryGetValue((pluginId, kind), out var applied)
+			&& string.Equals(applied, payload, StringComparison.Ordinal)
+			&& snapshot.AcceptedKinds.SequenceEqual(previous.AcceptedKinds, StringComparer.Ordinal);
+		if (unchanged)
+		{
+			return new RemotePluginSnapshotRefreshResult(previous, []) { Previous = previous, Unchanged = true };
+		}
+
 		await _store.SaveAsync(snapshot, cancellationToken).ConfigureAwait(false);
+		_appliedKindPayloads[(pluginId, kind)] = payload;
 
 		return new RemotePluginSnapshotRefreshResult(snapshot, []) { Previous = previous };
 	}
@@ -559,4 +578,6 @@ public sealed record RemotePluginSnapshotRefreshResult(
 	public bool AllSucceeded => FailedKinds.Count == 0;
 
 	public RemotePluginCapabilitySnapshot? Previous { get; init; }
+
+	public bool Unchanged { get; init; }
 }

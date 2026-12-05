@@ -3055,6 +3055,9 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
   <data name="Errors.Plugins.DeveloperTokenNotRevoked" xml:space="preserve">
     <value>Révoque le jeton avant de le supprimer.</value>
   </data>
+  <data name="Errors.Plugins.IntegrationSwitchedOff" xml:space="preserve">
+    <value>L'intégration de cette extension est désactivée, l'extension n'a donc pas été démarrée. Active l'intégration pour la démarrer.</value>
+  </data>
   <data name="Errors.Plugins.NoDeveloperToken" xml:space="preserve">
     <value>Aucun jeton développeur avec cet identifiant n'existe.</value>
   </data>

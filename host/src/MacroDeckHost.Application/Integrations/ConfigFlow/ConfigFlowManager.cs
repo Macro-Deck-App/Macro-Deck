@@ -2,6 +2,7 @@ using System.Collections.Concurrent;
 using System.Text.Json;
 using MacroDeckHost.Application.Configuration;
 using MacroDeckHost.Application.Plugins.Capabilities;
+using MacroDeckHost.Application.Plugins.Runtime;
 using MacroDeckHost.Application.Secrets;
 using MacroDeckHost.Application.Secrets.Approvals;
 using MacroDeckHost.Application.Services;
@@ -33,6 +34,7 @@ public class ConfigFlowManager : IConfigFlowManager
 	private readonly ILogger _logger;
 	private readonly IIntegrationConfigMutationCoordinator? _mutations;
 	private readonly IHostHttp _http;
+	private readonly IPluginSetupGate? _pluginSetup;
 	private readonly ConcurrentDictionary<Guid, ActiveFlow> _flows = new();
 
 	public ConfigFlowManager(
@@ -47,8 +49,10 @@ public class ConfigFlowManager : IConfigFlowManager
 		IUiSessionBroker uiSessionBroker,
 		ILogger logger,
 		IIntegrationConfigMutationCoordinator? mutations = null,
-		IHostHttp? http = null)
+		IHostHttp? http = null,
+		IPluginSetupGate? pluginSetup = null)
 	{
+		_pluginSetup = pluginSetup;
 		_http = http ?? DefaultHostHttp.Instance;
 		_registry = registry;
 		_scopeFactory = scopeFactory;
@@ -82,6 +86,31 @@ public class ConfigFlowManager : IConfigFlowManager
 		string? title,
 		Guid? entryId,
 		SecretApprovalMode writer,
+		CancellationToken cancellationToken)
+	{
+		var hold = _pluginSetup is null ? null : await _pluginSetup.HoldAsync(integrationId, cancellationToken);
+		var started = false;
+		try
+		{
+			var outcome = await StartHeldAsync(integrationId, title, entryId, writer, hold, cancellationToken);
+			started = outcome.FlowId != Guid.Empty;
+			return outcome;
+		}
+		finally
+		{
+			if (hold is { } unused && !started)
+			{
+				_pluginSetup!.Release(integrationId, unused);
+			}
+		}
+	}
+
+	private async Task<ConfigFlowStartOutcome> StartHeldAsync(
+		string integrationId,
+		string? title,
+		Guid? entryId,
+		SecretApprovalMode writer,
+		Guid? pluginSetupHold,
 		CancellationToken cancellationToken)
 	{
 		var integration = _registry.Integrations.FirstOrDefault(i => i.Id == integrationId);
@@ -170,6 +199,7 @@ public class ConfigFlowManager : IConfigFlowManager
 			}
 		}
 
+		active.PluginSetupHold = pluginSetupHold;
 		RememberSecretFields(active, result.NextStep);
 		_flows[flowId] = active;
 
@@ -278,6 +308,11 @@ public class ConfigFlowManager : IConfigFlowManager
 		if (!_flows.TryGetValue(flowId, out var active))
 		{
 			return new ConfigFlowSubmitOutcome(false, ConfigFlowResultKind.Error, null, null, null, null);
+		}
+
+		if (active.PluginSetupHold is { } hold)
+		{
+			_pluginSetup?.Renew(active.IntegrationId, hold);
 		}
 
 		LocalizedText? refusal = null;
@@ -397,10 +432,17 @@ public class ConfigFlowManager : IConfigFlowManager
 			case ConfigFlowResultKind.Complete when !result.StoresEntry:
 				_flows.TryRemove(flowId, out _);
 				_oauth.Release(active.OAuthState);
-				await CloseConfigUiSessionsAsync(flowId, cancellationToken);
-				await LiftDisabledChoiceWithoutUsableEntryAsync(active.IntegrationId,
-					scope.ServiceProvider,
-					cancellationToken);
+				try
+				{
+					await CloseConfigUiSessionsAsync(flowId, cancellationToken);
+					await LiftDisabledChoiceWithoutUsableEntryAsync(active.IntegrationId,
+						scope.ServiceProvider,
+						cancellationToken);
+				}
+				finally
+				{
+					ReleasePluginSetup(active);
+				}
 
 				_logger.Information("Config flow for '{IntegrationId}' completed without an entry",
 					active.IntegrationId);
@@ -461,12 +503,19 @@ public class ConfigFlowManager : IConfigFlowManager
 
 				_flows.TryRemove(flowId, out _);
 				_oauth.Release(active.OAuthState);
-				await CloseConfigUiSessionsAsync(flowId, cancellationToken);
-
-				if (_mutations is null)
+				try
 				{
-					_registry.SetEnabled(active.IntegrationId, true);
-					await _lifecycle.ReinitializeAsync(active.IntegrationId, cancellationToken);
+					await CloseConfigUiSessionsAsync(flowId, cancellationToken);
+
+					if (_mutations is null)
+					{
+						_registry.SetEnabled(active.IntegrationId, true);
+						await _lifecycle.ReinitializeAsync(active.IntegrationId, cancellationToken);
+					}
+				}
+				finally
+				{
+					ReleasePluginSetup(active);
 				}
 
 				_logger.Information("Config flow for '{IntegrationId}' completed; entry {EntryId} {Outcome}",
@@ -489,6 +538,7 @@ public class ConfigFlowManager : IConfigFlowManager
 		}
 
 		_oauth.Release(active.OAuthState);
+		ReleasePluginSetup(active);
 		await CloseConfigUiSessionsAsync(flowId, cancellationToken);
 
 		switch (active.Flow)
@@ -502,6 +552,15 @@ public class ConfigFlowManager : IConfigFlowManager
 		}
 
 		_logger.Information("Config flow for '{IntegrationId}' abandoned", active.IntegrationId);
+	}
+
+	private void ReleasePluginSetup(ActiveFlow active)
+	{
+		if (active.PluginSetupHold is { } hold)
+		{
+			active.PluginSetupHold = null;
+			_pluginSetup?.Release(active.IntegrationId, hold);
+		}
 	}
 
 	// Completing a flow that stores nothing is the user setting the integration up, so a stored off
@@ -704,6 +763,8 @@ public class ConfigFlowManager : IConfigFlowManager
 		}
 
 		public string IntegrationId { get; }
+
+		public Guid? PluginSetupHold { get; set; }
 
 		public SecretApprovalMode Writer { get; }
 

@@ -3054,6 +3054,9 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
   <data name="Errors.Plugins.DeveloperTokenNotRevoked" xml:space="preserve">
     <value>Widerrufe das Token, bevor du es entfernst.</value>
   </data>
+  <data name="Errors.Plugins.IntegrationSwitchedOff" xml:space="preserve">
+    <value>Die Integration dieses Plugins ist ausgeschaltet, daher wurde das Plugin nicht gestartet. Schalte die Integration ein, um es zu starten.</value>
+  </data>
   <data name="Errors.Plugins.NoDeveloperToken" xml:space="preserve">
     <value>Es existiert kein Entwickler-Token mit dieser ID.</value>
   </data>

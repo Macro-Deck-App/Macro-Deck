@@ -51,6 +51,7 @@ public sealed class PluginSupervisor : IPluginSupervisor
 	private readonly ILogger _logger;
 	private readonly IPluginIconPackSync? _iconPackSync;
 	private readonly UserSessionEnd _sessionEnd;
+	private readonly IPluginRunPolicy? _runPolicy;
 	private readonly Random _random = new();
 	private bool _pausedForSessionEnd;
 	private volatile bool _hostShuttingDown;
@@ -76,9 +77,11 @@ public sealed class PluginSupervisor : IPluginSupervisor
 		PluginSupervisorOptions options,
 		ILogger logger,
 		IPluginIconPackSync? iconPackSync = null,
-		UserSessionEnd? sessionEnd = null)
+		UserSessionEnd? sessionEnd = null,
+		IPluginRunPolicy? runPolicy = null)
 	{
 		_iconPackSync = iconPackSync;
+		_runPolicy = runPolicy;
 		_sessionEnd = sessionEnd ?? new UserSessionEnd();
 		_manifestReader = manifestReader;
 		_catalog = catalog;
@@ -227,6 +230,11 @@ public sealed class PluginSupervisor : IPluginSupervisor
 					await PersistStartedUnlessStopped(entry, stamp);
 					await PublishRuntimeChanged(ct);
 				}
+				else if (result.Error == PluginSupervisorError.IntegrationSwitchedOff)
+				{
+					// The start is only deferred, so switching the integration on must bring the plugin up.
+					await PersistStartedUnlessStopped(entry, stamp);
+				}
 
 				return result;
 			}
@@ -310,6 +318,11 @@ public sealed class PluginSupervisor : IPluginSupervisor
 			if (_takeovers.IsActive(pluginId))
 			{
 				return TakenOver();
+			}
+
+			if (!MayRun(pluginId))
+			{
+				return SwitchedOff();
 			}
 
 			var entry = GetOrCreateEntry(pluginId);
@@ -633,7 +646,7 @@ public sealed class PluginSupervisor : IPluginSupervisor
 						entry.Gate.Release();
 					}
 				}
-				else if (installed?.ActiveVersion is null)
+				else if (installed?.ActiveVersion is null || !MayRun(entry.PluginId))
 				{
 					await entry.Gate.WaitAsync(ct);
 					try
@@ -657,6 +670,10 @@ public sealed class PluginSupervisor : IPluginSupervisor
 				await StopLiveInstanceForTakeover(entry, ct);
 				break;
 
+			case PluginRuntimeState.Starting or PluginRuntimeState.Running when !MayRun(entry.PluginId):
+				await StopSwitchedOffInstance(entry, ct);
+				break;
+
 			case PluginRuntimeState.Starting:
 				await EvaluateStarting(entry, session, now, ct);
 				break;
@@ -673,7 +690,12 @@ public sealed class PluginSupervisor : IPluginSupervisor
 
 	private bool MayRelaunchStopped(PluginRuntimeEntry entry)
 	{
-		return !entry.TerminalLaunchFailure && !_takeovers.IsActive(entry.PluginId);
+		return !entry.TerminalLaunchFailure && !_takeovers.IsActive(entry.PluginId) && MayRun(entry.PluginId);
+	}
+
+	private bool MayRun(string pluginId)
+	{
+		return _runPolicy?.MayRun(pluginId) ?? true;
 	}
 
 	// Skips the tick while another launch or an installer hold owns the plugin. The catalog is read again
@@ -698,6 +720,7 @@ public sealed class PluginSupervisor : IPluginSupervisor
 					|| expectedState == PluginRuntimeState.Stopped && !MayRelaunchStopped(entry)
 					|| expectedState == PluginRuntimeState.Stopped && !IsDesiredStarted(entry.PluginId)
 					|| expectedState == PluginRuntimeState.Backoff && _takeovers.IsActive(entry.PluginId)
+					|| !MayRun(entry.PluginId)
 					|| !TryResolveInstalled(entry.PluginId, out var installed)
 					|| installed!.ActiveVersion is null)
 				{
@@ -993,6 +1016,40 @@ public sealed class PluginSupervisor : IPluginSupervisor
 		}
 	}
 
+	private async Task StopSwitchedOffInstance(PluginRuntimeEntry entry, CancellationToken ct)
+	{
+		IPluginProcess? doomed;
+		string? doomedLaunchId;
+
+		await entry.Gate.WaitAsync(ct);
+		try
+		{
+			doomed = entry.PendingIntent == PluginStopReason.None ? entry.Process : null;
+			doomedLaunchId = entry.LaunchId;
+			if (doomed is not null)
+			{
+				entry.PendingIntent = PluginStopReason.IntegrationSwitchedOff;
+				entry.State = PluginRuntimeState.Stopping;
+			}
+			else if (entry.Process is null)
+			{
+				entry.State = PluginRuntimeState.Stopped;
+				entry.Health = PluginHealthState.Unknown;
+				entry.NextRestartAt = null;
+				entry.LastStopReason = PluginStopReason.IntegrationSwitchedOff;
+			}
+		}
+		finally
+		{
+			entry.Gate.Release();
+		}
+
+		if (doomed is not null)
+		{
+			_ = TerminateInBackground(entry, doomed, doomedLaunchId, CancellationToken.None);
+		}
+	}
+
 	private async Task TerminateForTakeoverInBackground(
 		PluginRuntimeEntry entry,
 		IPluginProcess process,
@@ -1257,6 +1314,7 @@ public sealed class PluginSupervisor : IPluginSupervisor
 				case PluginStopReason.Update:
 				case PluginStopReason.ManualRestart:
 				case PluginStopReason.DevelopmentTakeover:
+				case PluginStopReason.IntegrationSwitchedOff:
 					entry.State = PluginRuntimeState.Stopped;
 					entry.Health = PluginHealthState.Unknown;
 					entry.NextRestartAt = null;
@@ -1470,6 +1528,11 @@ public sealed class PluginSupervisor : IPluginSupervisor
 		if (_takeovers.IsActive(installed.PluginId))
 		{
 			return TakenOver();
+		}
+
+		if (!MayRun(installed.PluginId))
+		{
+			return SwitchedOff();
 		}
 
 		CancellationToken launchCancelled;
@@ -1882,6 +1945,12 @@ public sealed class PluginSupervisor : IPluginSupervisor
 	{
 		return PluginSupervisorResult.Fail(PluginSupervisorError.TakenOverByDevelopmentBuild,
 			"A development build has taken over this plugin id; it resumes when the takeover ends.");
+	}
+
+	private static PluginSupervisorResult SwitchedOff()
+	{
+		return PluginSupervisorResult.Fail(PluginSupervisorError.IntegrationSwitchedOff,
+			"The plugin's integration is switched off; it starts when the integration is switched on.");
 	}
 
 	private PluginSupervisorResult NotSupervisable(string pluginId)

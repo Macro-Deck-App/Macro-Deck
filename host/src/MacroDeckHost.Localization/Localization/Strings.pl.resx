@@ -3055,6 +3055,9 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
   <data name="Errors.Plugins.DeveloperTokenNotRevoked" xml:space="preserve">
     <value>Przed usunięciem należy odwołać token.</value>
   </data>
+  <data name="Errors.Plugins.IntegrationSwitchedOff" xml:space="preserve">
+    <value>Integracja tej wtyczki jest wyłączona, więc wtyczka nie została uruchomiona. Włącz integrację, aby ją uruchomić.</value>
+  </data>
   <data name="Errors.Plugins.NoDeveloperToken" xml:space="preserve">
     <value>Nie istnieje token dewelopera o tym identyfikatorze.</value>
   </data>

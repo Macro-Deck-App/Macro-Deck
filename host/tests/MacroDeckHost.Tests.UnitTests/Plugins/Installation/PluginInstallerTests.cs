@@ -39,6 +39,7 @@ internal sealed class PluginInstallerTests
 	private PluginInstaller _installer = null!;
 	private Func<IPluginIconPackSync?, PluginInstaller> _newInstaller = null!;
 	private RecordingConsentNotifier _adbConsent = null!;
+	private SwitchableRunPolicy _runPolicy = null!;
 	private FakeIntegrationRegistrar _integrationRegistrar = null!;
 	private FakePluginTrustEvaluator _trust = null!;
 	private IPluginTrustEvaluator _trustEvaluator = null!;
@@ -97,6 +98,7 @@ internal sealed class PluginInstallerTests
 		_trustEvaluator = _trust;
 
 		_adbConsent = new RecordingConsentNotifier();
+		_runPolicy = new SwitchableRunPolicy();
 		_newInstaller = iconPackSync => new PluginInstaller(_paths,
 			new PluginArtifactReader(manifestReader, Serilog.Core.Logger.None),
 			new PluginArtifactAcquirer(new NoHttpClientFactory(),
@@ -116,7 +118,10 @@ internal sealed class PluginInstallerTests
 			TimeProvider.System,
 			Serilog.Core.Logger.None,
 			_adbConsent,
-			iconPackSync);
+			iconPackSync,
+			null,
+			null,
+			_runPolicy);
 		_installer = _newInstaller(null);
 	}
 
@@ -717,6 +722,66 @@ internal sealed class PluginInstallerTests
 			Assert.That(Directory.Exists(VersionDirectory("1.0.0")), Is.True);
 			Assert.That(Directory.Exists(VersionDirectory("1.1.0")), Is.False);
 		});
+	}
+
+	[Test]
+	public async Task An_update_of_a_plugin_whose_integration_is_switched_off_activates_without_a_health_wait()
+	{
+		await Install(BuildArtifact());
+		var startsBeforeUpdate = _supervisor.Starts.Count;
+		SwitchIntegrationOff();
+		_supervisor.UnhealthyPlugins.Add(PluginId);
+
+		var result = await Install(BuildArtifact("1.1.0", fileName: "plugin-110.macroDeckPlugin"));
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(result.Success, Is.True, result.ErrorMessage);
+			Assert.That(result.Activated, Is.True);
+			Assert.That(result.RolledBack, Is.False);
+			Assert.That(result.PreviousVersion, Is.EqualTo("1.0.0"));
+			Assert.That(ActiveVersion(), Is.EqualTo("1.1.0"));
+			Assert.That(Directory.Exists(VersionDirectory("1.1.0")), Is.True);
+			Assert.That(_supervisor.Starts,
+				Has.Count.EqualTo(startsBeforeUpdate + 1),
+				"the start is asked for so the supervisor launches the plugin once it is switched on");
+			Assert.That(RuntimeState(), Is.Not.EqualTo(PluginRuntimeState.Running));
+			Assert.That(_integrationRegistrar.IsRegistered(PluginId),
+				Is.True,
+				"a switched-off plugin must stay listed so it can be switched on again");
+		});
+	}
+
+	[Test]
+	public async Task A_first_install_of_a_plugin_whose_integration_is_switched_off_succeeds_without_running_it()
+	{
+		SwitchIntegrationOff();
+
+		var result = await Install(BuildArtifact());
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(result.Success, Is.True, result.ErrorMessage);
+			Assert.That(result.Activated, Is.True);
+			Assert.That(result.RolledBack, Is.False);
+			Assert.That(ActiveVersion(), Is.EqualTo("1.0.0"));
+			Assert.That(_supervisor.Starts, Is.EqualTo(new[] { PluginId }));
+			Assert.That(RuntimeState(), Is.Not.EqualTo(PluginRuntimeState.Running));
+			Assert.That(_integrationRegistrar.IsRegistered(PluginId), Is.True);
+		});
+	}
+
+	private void SwitchIntegrationOff()
+	{
+		_runPolicy.MayRunPlugin = false;
+		_supervisor.StartOutcome = _ => _runPolicy.MayRunPlugin
+			? null
+			: PluginSupervisorResult.Fail(PluginSupervisorError.IntegrationSwitchedOff);
+	}
+
+	private PluginRuntimeState RuntimeState()
+	{
+		return _supervisor.Snapshot().Single(snapshot => snapshot.PluginId == PluginId).State;
 	}
 
 	[Test]
@@ -1599,6 +1664,16 @@ internal sealed class PluginInstallerTests
 		public HttpClient CreateClient(string name)
 		{
 			throw new InvalidOperationException("A unit test must not reach the network.");
+		}
+	}
+
+	private sealed class SwitchableRunPolicy : IPluginRunPolicy
+	{
+		public bool MayRunPlugin { get; set; } = true;
+
+		public bool MayRun(string pluginId)
+		{
+			return MayRunPlugin;
 		}
 	}
 }
