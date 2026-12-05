@@ -133,12 +133,21 @@ public static class HostApis
 	/// </summary>
 	public const string DesktopNotifications = "desktop-notifications";
 
+	/// <summary>
+	/// The <c>browser</c> host api: opens a web page in the default browser of the computer Macro Deck runs on, plus
+	/// a <c>host.state</c> push on registration of whether this plugin can, as <see cref="BrowserStateDto" />.
+	/// Gated per plugin by <c>host:browser</c> and answered only in answer to the user, see
+	/// <see cref="HostOperations.Browser.Open" />. A host that predates it answers <c>CAPABILITY_UNSUPPORTED</c> and
+	/// pushes nothing.
+	/// </summary>
+	public const string Browser = "browser";
+
 	public static readonly IReadOnlyList<string> All =
 	[
 		Variables, UserVariables, Config, Deck, Scripts, Widgets, Notifications, ActionInteractions, Ui,
 		Devices, VariableValues, Layouts, FolderViews, WidgetTypes, EventBindings, ScreenSavers, Adb, Messaging,
 		IconPacks, VideoStreams, Colors, Batteries, Weather, Locale, Http, CompanionDevices, MusicPlayers,
-		DesktopNotifications
+		DesktopNotifications, Browser
 	];
 
 	private static readonly HashSet<string> _known = new(All, StringComparer.Ordinal);

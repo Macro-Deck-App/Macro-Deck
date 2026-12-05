@@ -677,6 +677,11 @@ public class Startup
 		services.AddSingleton<IPluginDesktopNotificationAccessPolicy, PluginDesktopNotificationAccessPolicy>();
 		services.AddSingleton<PluginDesktopNotificationCallbacks>();
 		services.AddSingleton<PluginDesktopNotificationInvokeRunner>();
+		services.AddSingleton<HostBrowserGrants>();
+		services.AddSingleton<HostBrowserService>();
+		services.AddSingleton<IPluginBrowserAccessPolicy, PluginBrowserAccessPolicy>();
+		services.AddSingleton<PluginBrowserCallbacks>();
+		services.AddSingleton<PluginBrowserInvokeRunner>();
 		services.AddSingleton<INotificationHandler<PluginPairingRequestedNotification>,
 			PluginPairingSystemNotificationHandler>();
 		services.AddSingleton<INotificationHandler<DeviceRemovedNotification>, CompanionDeviceRemovedHandler>();

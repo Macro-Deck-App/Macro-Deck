@@ -313,7 +313,7 @@ A failed or timed-out invoke counts as the default: the entry is stored as the f
 | `host.cancel` | plugin → host | `reason` - best-effort cancellation of a `host.invoke` |
 | `host.state` | host → plugin | `api` (required), `data` - the list a plugin's synchronous members serve from |
 
-APIs: `variables`, `user-variables`, `config`, `deck`, `scripts`, `widgets`, `notifications`, `action-interactions`, `ui`, `devices`, `variable-values`, `layouts`, `folder-views`, `widget-types`, `screensavers`, `adb`, `messaging`, `icon-packs`, `video-streams`, `colors`, `batteries`, `weather`, `locale`, `companion-devices`, `music-players`, `desktop-notifications`, and the push-only `event-bindings` and `http`. There is no `events` api; use `event.publish`. A plugin ignores a `host.state` api it does not know.
+APIs: `variables`, `user-variables`, `config`, `deck`, `scripts`, `widgets`, `notifications`, `action-interactions`, `ui`, `devices`, `variable-values`, `layouts`, `folder-views`, `widget-types`, `screensavers`, `adb`, `messaging`, `icon-packs`, `video-streams`, `colors`, `batteries`, `weather`, `locale`, `companion-devices`, `music-players`, `desktop-notifications`, `browser`, and the push-only `event-bindings` and `http`. There is no `events` api; use `event.publish`. A plugin ignores a `host.state` api it does not know.
 
 `host.state` for `config` has no `data`: it means "your config changed, re-read it". Built from the schema:
 
@@ -342,6 +342,7 @@ APIs: `variables`, `user-variables`, `config`, `deck`, `scripts`, `widgets`, `no
 | `locale` | `time-of-day-format` takes no arguments and answers `culture`, the culture name of the Macro Deck interface, and `hourCycle`, `h12` or `h23`: the user's time format setting, or the operating system's when it follows the system. A plugin maps a culture it cannot load or an hour cycle it does not know to its current culture and `h23`. `language` takes no arguments and answers `culture`, the culture name of the Macro Deck interface; a plugin maps a culture it cannot load to its current UI culture. The host also pushes a `host.state` for `locale` to every plugin, with `revision` and `culture`, on registration and whenever the user changes the language; a push at or below the last applied `revision` is stale. A host without the api, or without `language`, answers `CAPABILITY_UNSUPPORTED` and pushes nothing. See [Formatting a time of day](/features/localization/#formatting-a-time-of-day) and [Reading the language](/features/localization/#reading-the-language). |
 | `companion-devices` | Gated per plugin, runs off the session's dispatch loop, at most 4 calls in flight per plugin - see [`companion-devices`](#companion-devices). |
 | `desktop-notifications` | Gated per plugin by `host:desktop-notifications`, runs off the session's dispatch loop, at most 4 calls in flight per plugin - see [`desktop-notifications`](#desktop-notifications). |
+| `browser` | Gated per plugin by `host:browser` and answered only in answer to the user, runs off the session's dispatch loop, at most 4 calls in flight per plugin - see [`browser`](#browser). |
 | `music-players` | Not gated: every plugin reads every provider's players. `album-color` runs off the session's dispatch loop and shares the limit of 4 artwork lookups in flight per plugin - see [`music-players`](#music-players). |
 | `http` | Push-only `host.state`, no `host.invoke` operations. `data` carries `userAgent`, the User-Agent the user configured or the host's default, sent on registration and whenever the user changes it. See [Outgoing HTTP requests](/reference/plugin-hosting/#outgoing-http-requests). |
 
@@ -862,6 +863,52 @@ The `desktop-notifications` `host.state` push is per plugin and sent on registra
 `supported` is `true` when the plugin may show desktop notifications and the computer offers them. A host
 without this api never pushes it and answers every `desktop-notifications` invoke with
 `CAPABILITY_UNSUPPORTED`; the .NET SDK then reports `IsSupported` as `false` and does not call it.
+
+#### `browser`
+
+```json
+{"type":"host.invoke","id":"<uuid-v7>","deadlineMs":30000,
+ "payload":{"api":"browser","operation":"open","arguments":{"url":"https://example.com/issue/1"}}}
+```
+
+```json
+{"type":"host.result","id":"<uuid-v7>","correlationId":"<host-invoke-id>","payload":{"data":{"result":"Opened"}}}
+```
+
+Opens a web page in the default browser of the computer Macro Deck runs on. Shapes are in
+[`BrowserDtos.cs`](https://github.com/Macro-Deck-App/Macro-Deck/blob/main/protocol/src/MacroDeck.Plugin.Protocol/Callbacks/BrowserDtos.cs).
+The SDK side is [Opening web pages on the computer](/features/host-browser/). To open a page on the client
+that raised a UI event instead, use `ui`/`origin.open-url`.
+
+| Operation | Arguments | Result `data` |
+| --- | --- | --- |
+| `open` | `url` | `result`: `Opened`, `OutsideInteraction`, `HostLocked` or `Unsupported` |
+
+- **Access is per plugin.** An installed plugin needs `host:browser` in its manifest; a self-registered
+  session counts as declaring it. Without it a call is refused with `BROWSER_NOT_ALLOWED`.
+- **Only in answer to the user.** Each time one of the plugin's actions runs, as a flow step or on its own, and each time a
+  discrete user event (`press`, `long-press`, `double-press`, `tap`, `change`, `adjust`, `swipe`,
+  `drag-end`) reaches one of its UI sessions from a web client or a device, the plugin may open one page
+  within the next 10 seconds. Any other call answers `OutsideInteraction`, and a call while the computer is
+  locked `HostLocked`; neither is an error. The grant belongs to the plugin, not to a call path.
+- **Only web pages.** A `url` that is not an absolute `http` or `https` URL is `INVALID_PAYLOAD`, and uses no
+  grant.
+- **At most 4 calls in flight per plugin.** A fifth is refused at once with a retryable `RATE_LIMITED`.
+  Calls also count toward the per-plugin callback throttle, and one beyond it is a retryable
+  `RATE_LIMITED` too.
+
+A client treats a `result` it does not know as a refusal. The `browser` `host.state` push is per plugin and
+sent on registration, as `BrowserStateDto`:
+
+```json
+{"type":"host.state","id":"<uuid-v7>","payload":{"api":"browser","data":{"supported":true}}}
+```
+
+`supported` is `true` when the plugin may open pages and the computer can open them. A host without this
+api never pushes it and answers every `browser` invoke with `CAPABILITY_UNSUPPORTED`; the .NET SDK then
+reports `IsSupported` as `false` and answers `Unsupported` without calling it. Once the push arrived, the
+.NET SDK calls the host even when `supported` is `false`, so a plugin without `host:browser` learns
+`NotAllowed`.
 
 #### `music-players`
 

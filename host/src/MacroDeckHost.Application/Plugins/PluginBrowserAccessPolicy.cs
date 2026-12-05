@@ -1,0 +1,23 @@
+using MacroDeck.Plugin.Packaging.Manifest;
+using MacroDeckHost.Application.Plugins.Runtime;
+
+namespace MacroDeckHost.Application.Plugins;
+
+public interface IPluginBrowserAccessPolicy
+{
+	bool IsAllowed(string pluginId);
+}
+
+public sealed class PluginBrowserAccessPolicy(
+	IPluginSessionRegistry sessionRegistry,
+	IPluginInstallationCatalog installationCatalog,
+	IPluginManifestReader manifestReader) : IPluginBrowserAccessPolicy
+{
+	private readonly PluginPermissionDeclarations _declarations =
+		new(PluginPermissions.HostBrowser, sessionRegistry, installationCatalog, manifestReader);
+
+	public bool IsAllowed(string pluginId)
+	{
+		return _declarations.IsGrantable(pluginId);
+	}
+}

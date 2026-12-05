@@ -15,6 +15,7 @@ public class HostApiStabilityTests
 		"action-interactions",
 		"adb",
 		"batteries",
+		"browser",
 		"colors",
 		"companion-devices",
 		"config",
@@ -91,7 +92,8 @@ public class HostApiStabilityTests
 			[HostApis.Http] = [],
 			[HostApis.CompanionDevices] = ["wait", "send", "request", "screenshot"],
 			[HostApis.MusicPlayers] = ["album-color"],
-			[HostApis.DesktopNotifications] = ["show"]
+			[HostApis.DesktopNotifications] = ["show"],
+			[HostApis.Browser] = ["open"]
 		};
 
 	[Test]

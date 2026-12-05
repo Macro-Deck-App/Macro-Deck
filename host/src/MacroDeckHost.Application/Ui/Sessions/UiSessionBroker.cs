@@ -6,6 +6,7 @@ using MacroDeck.Ui.Components;
 using MacroDeck.Ui.Model.Surfaces;
 using MacroDeck.Ui.Model.Versioning;
 using MacroDeckHost.Application.Actions;
+using MacroDeckHost.Application.Applications;
 using MacroDeckHost.Application.Integrations;
 using MacroDeckHost.Application.HostLocking;
 using MacroDeckHost.Application.Plugins;
@@ -34,6 +35,7 @@ public sealed class UiSessionBroker : IUiSessionBroker, IUiEventOriginTracker, I
 	private readonly IIntegrationRegistry _integrations;
 	private readonly TimeProvider _timeProvider;
 	private readonly IHostLockState? _lockState;
+	private readonly HostBrowserGrants? _browserGrants;
 	private readonly ILogger _logger;
 
 	private static readonly HashSet<string> _discreteEvents = new(StringComparer.Ordinal)
@@ -58,9 +60,11 @@ public sealed class UiSessionBroker : IUiSessionBroker, IUiEventOriginTracker, I
 		IIntegrationRegistry integrations,
 		TimeProvider timeProvider,
 		ILogger logger,
-		IHostLockState? lockState = null)
+		IHostLockState? lockState = null,
+		HostBrowserGrants? browserGrants = null)
 	{
 		_lockState = lockState;
+		_browserGrants = browserGrants;
 		_resolver = resolver;
 		_transport = transport;
 		_registry = registry;
@@ -93,6 +97,7 @@ public sealed class UiSessionBroker : IUiSessionBroker, IUiEventOriginTracker, I
 		var context = new SessionContext
 		{
 			SessionId = sessionId,
+			ProviderId = providerId,
 			Provider = provider,
 			MaxTreeBytes = MaxTreeBytesFor(provider, surface),
 			PluginSessionId = CurrentPluginSessionId(providerId),
@@ -276,7 +281,9 @@ public sealed class UiSessionBroker : IUiSessionBroker, IUiEventOriginTracker, I
 		}
 		else
 		{
-			context.ProviderPump.Enqueue(ct => DispatchEventAsync(context, command, ct));
+			// Only a client that names itself acts for a user; any other web connection opens no host page.
+			var grantsBrowser = !string.IsNullOrEmpty(actingClientId);
+			context.ProviderPump.Enqueue(ct => DispatchEventAsync(context, command, ct, grantsBrowser));
 		}
 
 		return new UiSendEventResponse { Accepted = true };
@@ -475,7 +482,7 @@ public sealed class UiSessionBroker : IUiSessionBroker, IUiEventOriginTracker, I
 			return false;
 		}
 
-		context.ProviderPump.Enqueue(ct => DispatchEventAsync(context, command, ct));
+		context.ProviderPump.Enqueue(ct => DispatchEventAsync(context, command, ct, true));
 		return true;
 	}
 
@@ -823,8 +830,14 @@ public sealed class UiSessionBroker : IUiSessionBroker, IUiEventOriginTracker, I
 	private async Task DispatchEventAsync(
 		SessionContext context,
 		UiSessionEventCommand command,
-		CancellationToken cancellationToken)
+		CancellationToken cancellationToken,
+		bool grantsBrowser = false)
 	{
+		if (grantsBrowser && _discreteEvents.Contains(command.Name))
+		{
+			_browserGrants?.Grant(context.ProviderId);
+		}
+
 		try
 		{
 			await context.Provider.DispatchEventAsync(context.SessionId, command, cancellationToken)
@@ -1129,6 +1142,8 @@ public sealed class UiSessionBroker : IUiSessionBroker, IUiEventOriginTracker, I
 		public long SnapshotsDelivered;
 
 		public required string SessionId { get; init; }
+
+		public required string ProviderId { get; init; }
 
 		public required IUiSessionProvider Provider { get; init; }
 

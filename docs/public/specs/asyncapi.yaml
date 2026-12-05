@@ -51,6 +51,7 @@ x-macrodeck-error-codes:
   - WIDGET_NOT_OWNED
   - WIDGET_DATA_INVALID
   - WIDGET_TYPE_QUOTA_EXCEEDED
+  - BROWSER_NOT_ALLOWED
 
 # Drift anchor: MacroDeck.Plugin.Protocol.Errors.ProtocolCloseCodes
 x-macrodeck-close-codes:
@@ -115,6 +116,7 @@ x-macrodeck-host-operations:
   companion-devices: [wait, send, request, screenshot]
   music-players: [album-color]
   desktop-notifications: [show]
+  browser: [open]
 
 # Drift anchor: MacroDeck.Plugin.Protocol.Assets.AssetKinds.All - the kind values an asset.begin may carry.
 x-macrodeck-asset-kinds:
@@ -810,7 +812,8 @@ components:
             colors api it is a ColorWatchStateDto, for the batteries api a BatteryStateDto, for the adb
             api an AdbStateDto, for the http api an HttpStateDto, for the companion-devices api a
             CompanionDevicesStateDto, for the music-players api a MusicPlayersStateDto, for the
-            desktop-notifications api a DesktopNotificationsStateDto, for the locale api a LocaleStateDto.
+            desktop-notifications api a DesktopNotificationsStateDto, for the locale api a LocaleStateDto,
+            for the browser api a BrowserStateDto.
 
     ColorsResolveArguments:
       type: object
@@ -1176,6 +1179,44 @@ components:
         title:
           type: string
         message:
+          type: string
+
+    BrowserStateDto:
+      type: object
+      description: >-
+        Mirrors MacroDeck.Plugin.Protocol.Callbacks.BrowserStateDto, the data of a browser host.state, per
+        plugin, sent on registration: whether this plugin may open web pages in the default browser of the
+        computer Macro Deck runs on, meaning its manifest declares host:browser (or the session is
+        self-registered) and the computer can open them. A host that predates it pushes nothing, and an SDK
+        that predates it ignores the push.
+      required: [supported]
+      properties:
+        supported:
+          type: boolean
+
+    BrowserOpenArguments:
+      type: object
+      description: >-
+        Mirrors MacroDeck.Plugin.Protocol.Callbacks.BrowserOpenArguments, the arguments of browser/open.
+        Refused with BROWSER_NOT_ALLOWED unless the plugin's manifest declares host:browser, with
+        INVALID_PAYLOAD when url is not an absolute http or https URL, and with RATE_LIMITED like any other
+        call beyond the plugin's callback budget. Answered with a BrowserOpenResultDto otherwise.
+      required: [url]
+      properties:
+        url:
+          type: string
+
+    BrowserOpenResultDto:
+      type: object
+      description: >-
+        Mirrors MacroDeck.Plugin.Protocol.Callbacks.BrowserOpenResultDto, the answer of browser/open. Opened
+        when the host handed the page to the operating system; OutsideInteraction when no action of
+        this plugin ran and no discrete user event reached one of its UI sessions within the last ten
+        seconds, or that interaction already opened a page; HostLocked while the computer is locked;
+        Unsupported when the computer cannot open pages. A client treats any other value as a refusal.
+      required: [result]
+      properties:
+        result:
           type: string
 
     MusicPlayersStateDto:

@@ -13,7 +13,7 @@ or shipped but not implemented, is stated as such.
 | --- | --- | --- |
 | Host | Everything: it owns state, credentials, secrets and install decisions | - |
 | Desktop app, over the private loopback port | **Admin**, with a per-launch secret instead of a token | A process running as the same user can read that secret - see [loopback trust](#loopback-trust-needs-a-per-launch-secret) |
-| Plugin process | Scope `plugin`: the plugin protocol surface, and nothing else | Not sandboxed: it runs with the user's full privileges. Declared permissions are [not enforced](#permissions-declared-not-enforced), except `host:adb`, `host:companion-devices` and `host:desktop-notifications` |
+| Plugin process | Scope `plugin`: the plugin protocol surface, and nothing else | Not sandboxed: it runs with the user's full privileges. Declared permissions are [not enforced](#permissions-declared-not-enforced), except `host:adb`, `host:companion-devices`, `host:desktop-notifications` and `host:browser` |
 | Deck clients (web client, companion) | Scope `client`: the viewer-safe endpoints | Plugin endpoints refuse them |
 | LAN callers and browsers | The public listener's API and web client | Every plugin endpoint refuses them |
 | MCP clients (AI assistants) | Scope `mcp`: the tools of [the MCP server](/reference/mcp/), on the public and the loopback listener | Never a secret value; see [MCP clients](#mcp-clients) |
@@ -368,7 +368,7 @@ digest, and every declared file's hash and size. See [`sign`](/cli/signing/#sign
 
 <a id="permissions-declared-not-enforced"></a>
 
-## Permissions: declared, and enforced only for ADB, Companion devices and desktop notifications
+## Permissions: declared, and enforced only for ADB, Companion devices, desktop notifications and web pages
 
 ```json
 { "permissions": ["host:variables", "host:adb"] }
@@ -378,13 +378,13 @@ A manifest may declare permissions from a fixed vocabulary (`host:variables` thr
 mirroring the host callback surface one for one. They are parsed, shape-validated, persisted and surfaced
 through the installed-plugins API so a consent surface has something real to render.
 
-**The host gates exactly three host APIs on a declared permission: `adb`, on `host:adb`,
-`companion-devices`, on `host:companion-devices`, and `desktop-notifications`, on
-`host:desktop-notifications`.** Every other host callback is served whether or not the calling plugin declared the permission that covers it. Plugins that
+**The host gates exactly four host APIs on a declared permission: `adb`, on `host:adb`,
+`companion-devices`, on `host:companion-devices`, `desktop-notifications`, on
+`host:desktop-notifications`, and `browser`, on `host:browser`.** Every other host callback is served whether or not the calling plugin declared the permission that covers it. Plugins that
 predate the vocabulary declare nothing, so a default-deny posture for the rest would break every plugin
 already running, and a default-allow posture would not be a boundary worth the name.
 
-All three are enforced because they were new: no existing plugin relied on them. A plugin reaches Macro Deck's
+All four are enforced because they were new: no existing plugin relied on them. A plugin reaches Macro Deck's
 ADB connection only when ADB is enabled, the user has left **Allow plugins to use ADB** on, and the active
 version of the installed plugin declares `host:adb`. Installing a plugin that declares it while ADB or
 that setting is off asks the user whether to turn both on. A self-registered session, admitted through a
@@ -434,6 +434,16 @@ setting: such a notification carries only the text the plugin chose, and the ope
 notification settings for Macro Deck still apply. A plugin could show its own notifications without Macro
 Deck, so this too is user control rather than isolation. See
 [Desktop notifications](/features/notifications/#desktop-notifications).
+
+<a id="host-browser"></a>
+
+**Web pages on the computer need the declaration and an interaction.** A plugin opens a web page in the
+default browser of the computer Macro Deck runs on only when the active version of the installed plugin
+declares `host:browser`, a self-registered session counting as declaring it, and only in answer to the user:
+see [Web pages opened on the computer](#web-pages-opened-on-the-computer). There is no separate setting. A
+plugin process could start a browser itself, so this too is user control rather than isolation. See
+[Opening web pages on the computer](/features/host-browser/) and
+[ADR 0116](https://github.com/Macro-Deck-App/Macro-Deck/blob/main/engineering/decisions/0116-plugins-open-host-browser-pages-only-in-answer-to-the-user.md).
 
 Treat the other declared permissions as documentation of intent, not as a constraint on what a plugin can
 reach.
@@ -516,6 +526,25 @@ covers it. Opening a page on someone's phone is visible and can be abused, so th
 The desktop UI runs on the computer Macro Deck runs on, so a press there opens the page in that computer's
 browser. What the page itself does is up to the site, as with any link the user follows.
 
+### Web pages opened on the computer
+
+An integration can also open a page in the default browser of the computer Macro Deck runs on, through
+[`IIntegrationContext.Browser`](/features/host-browser/) or the `browser`/`open` call, for example to show
+the issue a deck button just created. A page appearing on a computer can be just as unwelcome as one on a
+phone, so the same rules apply, adapted to a computer nobody may be sitting at:
+
+- **Web pages only**, checked as for a client link.
+- **Only in answer to the user.** Each time one of the integration's actions runs, as a flow step whatever
+  started the flow or on its own, and each time a press, tap, change, adjustment, swipe or drop on one of its views
+  reaches it from a web client that acts for a signed-in client or from a device, the integration may open
+  one page within the next 10 seconds. Revealing a view or moving the pointer opens nothing. The grant
+  belongs to the integration, not to the action or event that earned it, so other work of the same
+  integration running at that moment may use it; it still opens one page, never more.
+- **Never while the computer is locked.** A press on a deck does not open a browser on a computer whose user
+  stepped away.
+- **Plugins declare it and pay for it.** A plugin needs `host:browser`, and each call counts against its
+  callback throttle. An integration built into Macro Deck is bounded by the one-page rule alone.
+
 ## Battery devices
 
 Every plugin can read every [battery device](/features/batteries/) in Macro Deck: the ones other plugins
@@ -561,7 +590,7 @@ Read this before deciding what a plugin should be trusted with.
 | Limitation | Detail |
 | --- | --- |
 | A plugin runs with the user's full privileges | A managed plugin is an ordinary child process: no sandbox, container, separate account or privilege reduction. It can do anything the user can - read and write their files, open network connections, start processes. Installing one is equivalent to running any other downloaded program |
-| Permissions are not a boundary | A plugin that declares nothing can still reach every host API except `adb`, `companion-devices` and `desktop-notifications`, and even these gate only Macro Deck's own connections and notifications, not a plugin's own - see [above](#permissions-declared-not-enforced) |
+| Permissions are not a boundary | A plugin that declares nothing can still reach every host API except `adb`, `companion-devices`, `desktop-notifications` and `browser`, and even these gate only Macro Deck's own connections, notifications and browser launches, not a plugin's own - see [above](#permissions-declared-not-enforced) |
 | An unsigned plugin is still admitted on your say-so | See [signing](#signing-the-creator-portal-signs-and-the-host-verifies-before-install-and-before-every-load). For an unsigned install the declared-digest check is corruption detection, not a boundary: whoever can rewrite the binary can rewrite the unsigned manifest. Trust rests on where you got the file |
 | Revocation stops new installs only | A plugin installed before its certificate or issuer was revoked keeps running; the Store marks it, and removing it is your decision |
 | A process running as the same user can become admin | It can read the desktop app's loopback secret. The model defends against LAN callers, browsers and other local accounts, not a hostile process running as the same user |

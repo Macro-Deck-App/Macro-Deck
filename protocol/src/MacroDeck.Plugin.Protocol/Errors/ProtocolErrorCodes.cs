@@ -92,6 +92,10 @@ public static class ProtocolErrorCodes
 	/// <c>host:desktop-notifications</c>.</summary>
 	public const string DesktopNotificationsNotAllowed = "DESKTOP_NOTIFICATIONS_NOT_ALLOWED";
 
+	/// <summary>A <c>browser</c> call refused because the plugin's manifest does not declare
+	/// <c>host:browser</c>.</summary>
+	public const string BrowserNotAllowed = "BROWSER_NOT_ALLOWED";
+
 	/// <summary>A <c>widgets</c>/<c>set-data</c> naming a widget that does not exist.</summary>
 	public const string WidgetNotFound = "WIDGET_NOT_FOUND";
 
@@ -118,6 +122,6 @@ public static class ProtocolErrorCodes
 		AdbNotEnabled, AdbNotAllowed, AdbFailed, UiResourceQuotaExceeded,
 		PluginIconNotFound, IconPackInvalid, IconPackSyncNotAllowed, IconNotFound, CompanionDevicesNotAllowed,
 		DesktopNotificationsNotAllowed, WidgetNotFound, WidgetNotOwned, WidgetDataInvalid,
-		WidgetTypeQuotaExceeded
+		WidgetTypeQuotaExceeded, BrowserNotAllowed
 	];
 }

@@ -7,6 +7,7 @@ using MacroDeck.Sdk.Decks;
 using MacroDeck.Sdk.Events;
 using MacroDeck.Sdk.Http;
 using MacroDeck.Sdk.Limits;
+using MacroDeck.Sdk.Links;
 using MacroDeck.Sdk.Locale;
 using MacroDeck.Sdk.Messaging;
 using MacroDeck.Sdk.MusicPlayer;
@@ -149,6 +150,15 @@ public interface IIntegrationContext
 	/// reports <see cref="IDesktopNotifier.IsSupported" /> as <c>false</c> and shows nothing.
 	/// </summary>
 	IDesktopNotifier DesktopNotifications => UnsupportedDesktopNotifier.Instance;
+
+	/// <summary>
+	/// Opens web pages in the default browser of the computer Macro Deck runs on, in answer to one of this
+	/// integration's actions or a user interaction with its UI, see <see cref="IHostBrowser" />. In a plugin it is
+	/// the same instance dependency injection resolves. A context from a Macro Deck without it, and any
+	/// implementation that does not override this member, reports <see cref="IHostBrowser.IsSupported" /> as
+	/// <c>false</c> and opens nothing.
+	/// </summary>
+	IHostBrowser Browser => UnsupportedHostBrowser.Instance;
 
 	/// <summary>
 	/// The per-plugin call budgets of the Macro Deck this integration is connected to, see

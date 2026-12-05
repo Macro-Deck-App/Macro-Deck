@@ -678,6 +678,12 @@ public class RemoteIntegrationContextTests
 			covered.Add((HostApis.DesktopNotifications, operation));
 		}
 
+		// browser is covered by RemoteHostBrowserTests.
+		foreach (var operation in HostOperations.Browser.All)
+		{
+			covered.Add((HostApis.Browser, operation));
+		}
+
 		var declared = HostApis.All.SelectMany(api => HostOperations.For(api).Select(operation => (api, operation)));
 
 		Assert.That(declared, Is.SubsetOf(covered));

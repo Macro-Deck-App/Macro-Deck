@@ -22,6 +22,7 @@ import { KeyboardComboEditorComponent } from '../forms/keyboard-combo-editor/key
 import { KeyboardSequenceEditorComponent } from '../forms/keyboard-sequence-editor/keyboard-sequence-editor.component';
 import { ComboboxComponent, ComboboxOption } from '../forms/combobox/combobox.component';
 import { FilePathInputComponent } from '../forms/file-path-input/file-path-input.component';
+import { KeyValueEditorComponent } from '../forms/keyvalue-editor/keyvalue-editor.component';
 import { ActionOptionsService } from '../../services/action-options.service';
 
 @Component({
@@ -40,6 +41,7 @@ import { ActionOptionsService } from '../../services/action-options.service';
     KeyboardComboEditorComponent,
     KeyboardSequenceEditorComponent,
     FilePathInputComponent,
+    KeyValueEditorComponent,
     LocalizedTextPipe,
     TranslatePipe,
   ],
@@ -216,6 +218,9 @@ import { ActionOptionsService } from '../../services/action-options.service';
             </shared-button>
           </div>
         }
+        @case ('keyvalue') {
+          <shared-keyvalue-editor [value]="keyValueMap" (valueChange)="emit($event)" />
+        }
         @case ('number') {
           <input
             class="cf-input"
@@ -292,7 +297,7 @@ export class ConfigFieldComponent implements OnDestroy {
     this.localization.translateKey(AppStrings.ConfigFlow.ClearStoredSecret));
 
   get controlType(): 'secret' | 'choice' | 'boolean' | 'number' | 'multiselect' | 'widget-target' | 'hotkey' | 'file' | 'folder' | 'folder-list' | 'text-list'
-    | 'keyboard-combo' | 'keyboard-sequence' | 'autocomplete' | 'text' {
+    | 'keyboard-combo' | 'keyboard-sequence' | 'autocomplete' | 'keyvalue' | 'text' {
     switch (this.field.type) {
       case ActionParameterType.Password:
       case ActionParameterType.Secret:
@@ -319,6 +324,8 @@ export class ConfigFieldComponent implements OnDestroy {
         return 'file';
       case ActionParameterType.Folder:
         return 'folder';
+      case ActionParameterType.KeyValue:
+        return 'keyvalue';
       case ActionParameterType.Array:
         return this.field.itemTemplate?.type === ActionParameterType.Folder ? 'folder-list' : 'text-list';
       default:
@@ -356,6 +363,11 @@ export class ConfigFieldComponent implements OnDestroy {
 
   get arrayValue(): string[] {
     return Array.isArray(this.value) ? this.value : [];
+  }
+
+  // A stored map can come back as an object or as its JSON text, depending on how the host kept it.
+  get keyValueMap(): Record<string, string> {
+    return toStringMap(typeof this.value === 'string' ? parseJson(this.value) : this.value);
   }
 
   setListItem(index: number, value: string): void {
@@ -430,4 +442,29 @@ export class ConfigFieldComponent implements OnDestroy {
       if (request === this.latestOptionsRequest) this.sourceOptionsLoading.set(false);
     }
   }
+}
+
+function parseJson(text: string): unknown {
+  try {
+    return JSON.parse(text);
+  } catch {
+    return null;
+  }
+}
+
+function toStringMap(value: unknown): Record<string, string> {
+  const map: Record<string, string> = {};
+  if (Array.isArray(value)) {
+    for (const entry of value) {
+      if (entry && typeof entry === 'object' && typeof (entry as { key?: unknown }).key === 'string') {
+        const { key, value: item } = entry as { key: string; value?: unknown };
+        map[key] = item == null ? '' : String(item);
+      }
+    }
+  } else if (value && typeof value === 'object') {
+    for (const [key, item] of Object.entries(value)) {
+      map[key] = item == null ? '' : String(item);
+    }
+  }
+  return map;
 }

@@ -145,7 +145,7 @@ export default defineConfig({
 								},
 								{
 									label: 'Using Macro Deck',
-									items: ['guide/concepts', 'guide/fonts', 'guide/tips', 'guide/obs-studio', 'guide/soundpad', 'guide/autohotkey', 'guide/youtube', 'guide/jellyfin', 'guide/adguard-home', 'guide/ping', 'guide/steam', 'guide/rss-feeds', 'guide/discord-webhooks', 'guide/wake-on-lan', 'guide/clipboard', 'guide/updates', 'guide/backups', 'guide/ai-clients', 'guide/troubleshooting'],
+									items: ['guide/concepts', 'guide/fonts', 'guide/tips', 'guide/obs-studio', 'guide/soundpad', 'guide/autohotkey', 'guide/youtube', 'guide/jellyfin', 'guide/adguard-home', 'guide/jira', 'guide/ping', 'guide/steam', 'guide/rss-feeds', 'guide/discord-webhooks', 'guide/wake-on-lan', 'guide/clipboard', 'guide/updates', 'guide/backups', 'guide/ai-clients', 'guide/troubleshooting'],
 								},
 								{
 									label: 'Reference',
@@ -198,6 +198,7 @@ export default defineConfig({
 										{ label: 'Screensavers', link: '/ui/views/screensavers/' },
 										'features/integration-issues',
 										'features/notifications',
+										{ label: 'Web pages on the computer', slug: 'features/host-browser' },
 										'features/settings-migrations',
 										{ label: 'Integration storage', slug: 'features/integration-storage' },
 										'features/localization',

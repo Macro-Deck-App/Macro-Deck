@@ -413,7 +413,7 @@ internal sealed class PluginConnection : IAsyncDisposable
 			.ConfigureAwait(false);
 
 		// Macro Deck pushes these on registration. A test session is self-registered, which counts as declaring
-		// host:desktop-notifications.
+		// host:desktop-notifications and host:browser.
 		await SendUnpromptedAsync(new ProtocolEnvelope
 			{
 				Type = MessageTypes.HostState,
@@ -423,6 +423,20 @@ internal sealed class PluginConnection : IAsyncDisposable
 						Api = HostApis.DesktopNotifications,
 						Data = JsonSerializer.SerializeToElement(new DesktopNotificationsStateDto
 								{ Supported = _context.DesktopNotifications.IsSupported },
+							PluginProtocolJson.Options)
+					},
+					PluginProtocolJson.Options)
+			})
+			.ConfigureAwait(false);
+		await SendUnpromptedAsync(new ProtocolEnvelope
+			{
+				Type = MessageTypes.HostState,
+				Id = NewId(),
+				Payload = JsonSerializer.SerializeToElement(new HostStatePayload
+					{
+						Api = HostApis.Browser,
+						Data = JsonSerializer.SerializeToElement(new BrowserStateDto
+								{ Supported = _context.Browser.IsSupported },
 							PluginProtocolJson.Options)
 					},
 					PluginProtocolJson.Options)

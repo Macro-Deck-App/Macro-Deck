@@ -18,7 +18,7 @@ under [behaviour changes that moved no version](/ui/reference/compatibility/#beh
 | UI model | `MacroDeck.Ui`, `MacroDeck.Ui.Model`, `MacroDeck.Ui.Testing` | Frozen like the SDK; the UI model's wire major is negotiated separately - see [the UI model majors](#ui-model-majors). |
 | Protocol | `MacroDeck.Plugin.Protocol`: the envelope, DTOs, message types, error codes | Append-only within a protocol major; a break needs a new major. |
 | Plugin HTTP and WebSocket | `/api/plugins/*`, `/plugins/ws` | Existing endpoints keep their shape and meaning - see [the protocol reference](/reference/protocol/). |
-| Capability and host API catalogues | `device-provider`/`devices`, `layout-provider`/`layouts`, `folder-view-provider`/`folder-views`, `widget-type-provider`/`widget-types`, `screensaver-provider`/`screensavers`, `messaging`/`messaging`, `video-stream-provider`/`video-streams`, `calendar`, `config-entries`, `battery-provider`/`batteries`, `email-inbox`, `companion-device-entries`, `locale`, `companion-devices`, `music-players`, `desktop-notifications`, `event-bindings`, `http` | Names stay; see [capability operations](/reference/protocol/#capability-operations). |
+| Capability and host API catalogues | `device-provider`/`devices`, `layout-provider`/`layouts`, `folder-view-provider`/`folder-views`, `widget-type-provider`/`widget-types`, `screensaver-provider`/`screensavers`, `messaging`/`messaging`, `video-stream-provider`/`video-streams`, `calendar`, `config-entries`, `battery-provider`/`batteries`, `email-inbox`, `companion-device-entries`, `locale`, `companion-devices`, `music-players`, `desktop-notifications`, `browser`, `event-bindings`, `http` | Names stay; see [capability operations](/reference/protocol/#capability-operations). |
 | Manifest and package format | `manifest.json`, the `.macroDeckPlugin` package | An existing manifest and package keep installing - see [the manifest reference](/reference/manifest/). |
 | Analyzer diagnostic ids | `MDP1001`, …, the `MDLOC` family `MDLOC001`-`MDLOC008` | An id keeps its meaning and is never reused - see [analyzers](/reference/analyzers/). |
 | Conformance check ids | `MDC0305`, … | Stable, so you can gate CI on them - see [conformance](/reference/conformance/). |
@@ -416,6 +416,17 @@ What did **not** need a major:
   `ShowAsync` completes without showing anything, without throwing. An older plugin ignores the push, and an
   older host installs a manifest that declares `host:desktop-notifications` with the `unknown-permission`
   warning. The permission is enforced from the start, which breaks no plugin because none used the API before.
+- [Opening web pages on the computer](/features/host-browser/) added `IIntegrationContext.Browser`, the
+  `MacroDeck.Sdk.Links` types `IHostBrowser`, `HostBrowserOpenResult` and `UnsupportedHostBrowser`, the
+  `browser` host API (`open`) with a per-plugin `host.state` push on registration, the error code
+  `BROWSER_NOT_ALLOWED`, the permission `host:browser`, and `FakeHostBrowser` in `MacroDeck.Plugin.Testing`,
+  all within major `3`. `Browser` is a default interface member returning `UnsupportedHostBrowser.Instance`, so
+  an existing `IIntegrationContext` implementation keeps compiling and loading and opens nothing. An older
+  host pushes nothing and answers `CAPABILITY_UNSUPPORTED`; the SDK then reports `IsSupported` as `false` and
+  `OpenAsync` answers `Unsupported` without throwing. An older plugin ignores the push, and an older host
+  installs a manifest that declares `host:browser` with the `unknown-permission` warning. The permission is
+  enforced from the start, which breaks no plugin because none used the API before; see
+  [ADR 0116](https://github.com/Macro-Deck-App/Macro-Deck/blob/main/engineering/decisions/0116-plugins-open-host-browser-pages-only-in-answer-to-the-user.md).
 - Colour variables added `VariableType.Color`, whose values travel as an ordinary `text` value, and an
   optional `allowAlpha` field on `ActionParameterDto` (`ActionParameter.AllowAlpha`), all within major `3`.
 - [Batteries](/features/batteries/) added a capability kind, `battery-provider`, at capability version
