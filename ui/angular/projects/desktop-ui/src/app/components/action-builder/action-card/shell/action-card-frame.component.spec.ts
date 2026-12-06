@@ -2,9 +2,13 @@ import { provideZonelessChangeDetection, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Subject } from 'rxjs';
 
+import { By } from '@angular/platform-browser';
+
 import { ApiService } from '@shared';
-import type { ActionBlock } from '@macro-deck/runtime';
+import type { ActionBlock, ActionBlockDefinition } from '@macro-deck/runtime';
 import { ActionClipboardService } from '../../../../services/action-clipboard.service';
+import { IntegrationService } from '../../../../services/integration.service';
+import { TooltipDirective } from '../../../overlay/tooltip/tooltip.directive';
 import { ActionFlowStore } from '../../services/action-flow.store';
 import { ActionCardFrameComponent } from './action-card-frame.component';
 
@@ -320,5 +324,122 @@ describe('ActionCardFrameComponent comment', () => {
     fixture.detectChanges();
 
     expect(commentButton().getAttribute('aria-label')).toBe('Edit comment: Retry on failure');
+  });
+});
+
+describe('ActionCardFrameComponent source icon', () => {
+  const installed = [
+    { id: 'obs', name: 'OBS Studio', hasIcon: true, iconVersion: 'v7' },
+    { id: 'app.macro-deck.widget', name: 'Widget', hasIcon: false, iconVersion: null },
+  ];
+  const systemNames = new Map([['app.macro-deck.deck', 'Deck']]);
+
+  function render(block: ActionBlock, definitions: ActionBlockDefinition[] = []): ComponentFixture<ActionCardFrameComponent> {
+    const api = fakeApiService() as jasmine.SpyObj<ApiService>;
+    Object.defineProperty(api, 'getIntegrationIconUrl', {
+      value: (id: string, version?: string | null) => `/api/integrations/${id}/icon?v=${version}`,
+    });
+    TestBed.configureTestingModule({
+      imports: [ActionCardFrameComponent],
+      providers: [
+        provideZonelessChangeDetection(),
+        ActionFlowStore,
+        { provide: ApiService, useValue: api },
+        {
+          provide: IntegrationService,
+          useValue: {
+            integrations: signal(installed),
+            displayName: (id: string) => installed.find(i => i.id === id)?.name ?? systemNames.get(id) ?? id,
+          },
+        },
+      ],
+    });
+    const store = TestBed.inject(ActionFlowStore);
+    store.availableBlocks.set(definitions);
+    store.flows.set([{ triggerId: 't', triggerType: 'onShortPress', children: [block] }]);
+    const fixture = TestBed.createComponent(ActionCardFrameComponent);
+    fixture.componentRef.setInput('block', block);
+    fixture.detectChanges();
+    return fixture;
+  }
+
+  function header(fixture: ComponentFixture<ActionCardFrameComponent>): HTMLElement {
+    return fixture.nativeElement.querySelector('.action-card-header') as HTMLElement;
+  }
+
+  function sourceName(fixture: ComponentFixture<ActionCardFrameComponent>): string | null {
+    const source = fixture.debugElement.query(By.css('.action-source'));
+    return source ? source.injector.get(TooltipDirective).sharedTooltip : null;
+  }
+
+  function action(integrationId: string): ActionBlock {
+    return {
+      id: `block-${integrationId}`,
+      type: 'action',
+      blockType: `${integrationId}.set-volume`,
+      label: 'Set Volume',
+      color: '#000',
+      integrationId,
+      actionId: 'set-volume',
+      parameters: [{ name: 'volume', type: 'number', label: 'Volume', value: 50 }],
+    };
+  }
+
+  it('leads the header with the integration icon, before the enable switch', () => {
+    const fixture = render(action('obs'));
+
+    const first = header(fixture).firstElementChild as HTMLElement;
+    expect(first.classList).toContain('action-source');
+    expect(first.querySelector('img')?.getAttribute('src')).toBe('/api/integrations/obs/icon?v=v7');
+    expect(header(fixture).querySelector('.action-source + shared-toggle-switch')).not.toBeNull();
+  });
+
+  it('names the providing integration on hover and in the header accessible name', () => {
+    const fixture = render(action('obs'), [{
+      blockType: 'obs.set-volume', type: 'action', label: 'Set Volume', color: '#000',
+      category: 'OBS Studio', categoryId: 'obs', integrationId: 'obs', actionId: 'set-volume',
+    }]);
+
+    expect(sourceName(fixture)).toBe('OBS Studio');
+    expect(fixture.nativeElement.querySelector('.action-source').getAttribute('aria-label')).toBe('OBS Studio');
+  });
+
+  it('falls back to the glyph the action picker shows when the integration has no icon', () => {
+    const widget = render(action('app.macro-deck.widget'));
+    expect(widget.nativeElement.querySelector('.action-source img')).toBeNull();
+    expect(widget.nativeElement.querySelector('.action-source .icon-action-button-type')).not.toBeNull();
+    expect(sourceName(widget)).toBe('Widget');
+  });
+
+  it('names a system integration and shows its glyph', () => {
+    const deck = render(action('app.macro-deck.deck'));
+
+    expect(deck.nativeElement.querySelector('.action-source .icon-grid')).not.toBeNull();
+    expect(sourceName(deck)).toBe('Deck');
+  });
+
+  it('shows a generic glyph and the id for an integration that is not installed', () => {
+    const fixture = render(action('com.example.gone'));
+
+    expect(fixture.nativeElement.querySelector('.action-source .icon-puzzle')).not.toBeNull();
+    expect(sourceName(fixture)).toBe('com.example.gone');
+  });
+
+  it('marks logic blocks as Logic', () => {
+    const fixture = render({ id: 'wait-1', type: 'delay', blockType: 'wait', label: 'Wait', color: '#000' });
+
+    expect(fixture.nativeElement.querySelector('.action-source .icon-code')).not.toBeNull();
+    expect(sourceName(fixture)).toBe('Logic');
+  });
+
+  it('keeps the icon when the card is expanded', () => {
+    const fixture = render(action('obs'));
+    expect(header(fixture).querySelector('.action-source img')).not.toBeNull();
+
+    header(fixture).click();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('.action-card.collapsed')).toBeNull();
+    expect(header(fixture).querySelector('.action-source img')).not.toBeNull();
   });
 });

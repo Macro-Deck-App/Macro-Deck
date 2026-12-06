@@ -13,10 +13,10 @@ import {
 import { FormsModule } from '@angular/forms';
 
 import { AppStrings, isListInsideLoop } from '@macro-deck/runtime';
-import { ApiService, InputComponent, LocalizationService, ModalComponent, dismissModal } from '@shared';
+import { InputComponent, LocalizationService, ModalComponent, dismissModal } from '@shared';
 import type { ActionBlockDefinition } from '@macro-deck/runtime';
 import { ActionFlowStore } from '../services/action-flow.store';
-import { IntegrationService } from '../../../services/integration.service';
+import { ActionSourceService } from '../services/action-source.service';
 import { ActionCapabilitiesComponent } from './action-capabilities.component';
 
 interface PickerCategory {
@@ -36,14 +36,6 @@ interface PickerCategory {
   styleUrls: ['./action-picker.component.scss', '../action-card/action-colors.scss'],
 })
 export class ActionPickerComponent {
-  private static readonly CategoryGlyphs: Readonly<Record<string, string>> = {
-    'app.macro-deck.deck': 'icon-grid',
-    'app.macro-deck.scripts': 'icon-list-play',
-    'app.macro-deck.variables': 'icon-braces-x',
-    'app.macro-deck.widget': 'icon-action-button-type',
-    Logic: 'icon-code',
-  };
-
   @Input({ required: true })
   set definitions(value: ActionBlockDefinition[]) {
     this.definitionsInput.set(value ?? []);
@@ -54,8 +46,7 @@ export class ActionPickerComponent {
   @Output() readonly closed = new EventEmitter<void>();
 
   protected readonly store = inject(ActionFlowStore, { optional: true });
-  private readonly api = inject(ApiService);
-  private readonly integrationService = inject(IntegrationService);
+  private readonly sources = inject(ActionSourceService);
   private readonly localization = inject(LocalizationService);
 
   protected readonly heading = computed(() =>
@@ -84,9 +75,7 @@ export class ActionPickerComponent {
         map.set(def.category, {
           name: def.category,
           iconUrl: this.iconUrlFor(def.integrationId),
-          fallbackIcon: def.icon
-            ?? ActionPickerComponent.CategoryGlyphs[def.categoryId ?? '']
-            ?? 'icon-puzzle',
+          fallbackIcon: this.sources.glyphFor(def),
           count: 1,
         });
       }
@@ -110,13 +99,11 @@ export class ActionPickerComponent {
   });
 
   glyphFor(def: ActionBlockDefinition): string {
-    return def.icon ?? ActionPickerComponent.CategoryGlyphs[def.categoryId ?? ''] ?? 'icon-puzzle';
+    return this.sources.glyphFor(def);
   }
 
   iconUrlFor(integrationId?: string): string | null {
-    if (!integrationId) return null;
-    const integration = this.integrationService.integrations().find(i => i.id === integrationId);
-    return integration?.hasIcon ? this.api.getIntegrationIconUrl(integrationId, integration.iconVersion) : null;
+    return this.sources.iconUrlFor(integrationId);
   }
 
   colorClass(def: ActionBlockDefinition): string {
