@@ -587,6 +587,9 @@
   <data name="Automations.DiscardChangesHeading" xml:space="preserve">
     <value>Buang perubahan</value>
   </data>
+  <data name="Automations.DiscardChangesLeaveMessage" xml:space="preserve">
+    <value>Otomasi ini memiliki perubahan yang belum disimpan. Tinggalkan halaman dan buang perubahan tersebut?</value>
+  </data>
   <data name="Automations.DiscardChangesMessage" xml:space="preserve">
     <value>Otomasi ini memiliki perubahan yang belum disimpan. Beralih ke “{name}” dan buang perubahannya?</value>
   </data>
@@ -20431,6 +20434,12 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
   <data name="Variables.Manager.DeleteMessage" xml:space="preserve">
     <value>Yakin ingin menghapus vars.{name}?</value>
   </data>
+  <data name="Variables.Manager.FindReferencesAction" xml:space="preserve">
+    <value>Temukan referensi</value>
+  </data>
+  <data name="Variables.Manager.NotUsed" xml:space="preserve">
+    <value>Tidak digunakan</value>
+  </data>
   <data name="Variables.Manager.TypeColor" xml:space="preserve">
     <value>Warna</value>
   </data>
@@ -20523,6 +20532,14 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
   </data>
   <data name="Variables.Manager.TypeText" xml:space="preserve">
     <value>Teks</value>
+  </data>
+  <data name="Variables.Manager.UsageCount.One" xml:space="preserve">
+    <value>{count} penggunaan</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Variables.Manager.UsageCount.Other" xml:space="preserve">
+    <value>{count} penggunaan</value>
+    <comment>[plural][count:int]</comment>
   </data>
   <data name="Variables.Manager.ValueUnavailable" xml:space="preserve">
     <value>Nilai saat ini tidak tersedia (penyedia tidak mengembalikan apa pun atau nilai sudah usang)</value>
@@ -20630,6 +20647,36 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
   </data>
   <data name="Variables.Picker.PickHeading" xml:space="preserve">
     <value>Pilih variabel</value>
+  </data>
+  <data name="Variables.References.Empty" xml:space="preserve">
+    <value>Variabel ini tidak digunakan di mana pun.</value>
+  </data>
+  <data name="Variables.References.FoldersHeading" xml:space="preserve">
+    <value>Folder</value>
+  </data>
+  <data name="Variables.References.LoadFailed" xml:space="preserve">
+    <value>Referensi tidak dapat dimuat.</value>
+  </data>
+  <data name="Variables.References.OpenAction" xml:space="preserve">
+    <value>Buka</value>
+  </data>
+  <data name="Variables.References.ProfilesHeading" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="Variables.References.TemplateVariablesHeading" xml:space="preserve">
+    <value>Variabel templat</value>
+  </data>
+  <data name="Variables.References.Title" xml:space="preserve">
+    <value>Tempat {name} digunakan</value>
+  </data>
+  <data name="Variables.References.WidgetLabel" xml:space="preserve">
+    <value>{type} “{label}”</value>
+  </data>
+  <data name="Variables.References.WidgetPlace" xml:space="preserve">
+    <value>{profile} / {folder}, kolom {column}, baris {row}</value>
+  </data>
+  <data name="Variables.References.WidgetsHeading" xml:space="preserve">
+    <value>Widget</value>
   </data>
   <data name="Variables.Source.Other" xml:space="preserve">
     <value>Lainnya</value>

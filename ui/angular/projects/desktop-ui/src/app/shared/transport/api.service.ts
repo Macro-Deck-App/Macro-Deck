@@ -81,6 +81,8 @@ import {
   DeleteSecretResponse,
   DeleteVariableRequest,
   DeleteVariableResponse,
+  GetVariableReferenceCountsResponse,
+  GetVariableReferencesResponse,
   DeleteWidgetRequest,
   DeleteWidgetResponse,
   DeleteWidgetsRequest,
@@ -2589,6 +2591,14 @@ export class ApiService {
 
   deleteVariable(request: DeleteVariableRequest): Promise<DeleteVariableResponse> {
     return this.http('DELETE', `/api/variables/${request.id}`);
+  }
+
+  getVariableReferenceCounts(): Promise<GetVariableReferenceCountsResponse> {
+    return this.http('GET', '/api/variables/reference-counts');
+  }
+
+  getVariableReferences(id: string): Promise<GetVariableReferencesResponse> {
+    return this.http('GET', `/api/variables/${encodeURIComponent(id)}/references`);
   }
 
   setVariableValue(request: SetVariableValueRequest): Promise<SetVariableValueResponse> {

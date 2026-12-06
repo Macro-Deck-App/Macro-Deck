@@ -1439,6 +1439,8 @@ export {
   type VariableCatalogProvider,
   type GetVariableCatalogProvidersRequest,
   type GetVariableCatalogProvidersResponse,
+  type GetVariableReferenceCountsResponse,
+  type GetVariableReferencesResponse,
   type GetVariablesRequest,
   type GetVariablesResponse,
   type RenameCatalogVariableRequest,
@@ -1455,6 +1457,8 @@ export {
   type UnbindCatalogVariableResponse,
   type UpdateVariableRequest,
   type UpdateVariableResponse,
+  type VariableUsage,
+  type VariableUsageKind,
   type VariablesChangedEvent,
 } from './protocol/messages/variable';
 export {

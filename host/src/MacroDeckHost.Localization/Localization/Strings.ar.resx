@@ -587,6 +587,9 @@
   <data name="Automations.DiscardChangesHeading" xml:space="preserve">
     <value>تجاهل التغييرات</value>
   </data>
+  <data name="Automations.DiscardChangesLeaveMessage" xml:space="preserve">
+    <value>توجد تغييرات غير محفوظة في هذه الأتمتة. هل تريد مغادرة الصفحة وتجاهلها؟</value>
+  </data>
   <data name="Automations.DiscardChangesMessage" xml:space="preserve">
     <value>توجد تغييرات غير محفوظة في هذه الأتمتة. هل تريد الانتقال إلى “{name}” وتجاهلها؟</value>
   </data>
@@ -20431,6 +20434,12 @@
   <data name="Variables.Manager.DeleteMessage" xml:space="preserve">
     <value>هل أنت متأكد من حذف vars.{name}؟</value>
   </data>
+  <data name="Variables.Manager.FindReferencesAction" xml:space="preserve">
+    <value>البحث عن المراجع</value>
+  </data>
+  <data name="Variables.Manager.NotUsed" xml:space="preserve">
+    <value>غير مستخدم</value>
+  </data>
   <data name="Variables.Manager.TypeColor" xml:space="preserve">
     <value>اللون</value>
   </data>
@@ -20523,6 +20532,14 @@
   </data>
   <data name="Variables.Manager.TypeText" xml:space="preserve">
     <value>نص</value>
+  </data>
+  <data name="Variables.Manager.UsageCount.One" xml:space="preserve">
+    <value>استخدام واحد</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Variables.Manager.UsageCount.Other" xml:space="preserve">
+    <value>عدد الاستخدامات: {count}</value>
+    <comment>[plural][count:int]</comment>
   </data>
   <data name="Variables.Manager.ValueUnavailable" xml:space="preserve">
     <value>القيمة غير متاحة حاليًا (لم يُرجع المزود شيئًا أو أن القيمة قديمة)</value>
@@ -20630,6 +20647,36 @@
   </data>
   <data name="Variables.Picker.PickHeading" xml:space="preserve">
     <value>اختر متغيرًا</value>
+  </data>
+  <data name="Variables.References.Empty" xml:space="preserve">
+    <value>لا يُستخدم هذا المتغير في أي مكان.</value>
+  </data>
+  <data name="Variables.References.FoldersHeading" xml:space="preserve">
+    <value>المجلدات</value>
+  </data>
+  <data name="Variables.References.LoadFailed" xml:space="preserve">
+    <value>تعذّر تحميل المراجع.</value>
+  </data>
+  <data name="Variables.References.OpenAction" xml:space="preserve">
+    <value>فتح</value>
+  </data>
+  <data name="Variables.References.ProfilesHeading" xml:space="preserve">
+    <value>الملفات الشخصية</value>
+  </data>
+  <data name="Variables.References.TemplateVariablesHeading" xml:space="preserve">
+    <value>متغيرات القوالب</value>
+  </data>
+  <data name="Variables.References.Title" xml:space="preserve">
+    <value>أماكن استخدام {name}</value>
+  </data>
+  <data name="Variables.References.WidgetLabel" xml:space="preserve">
+    <value>{type} “{label}”</value>
+  </data>
+  <data name="Variables.References.WidgetPlace" xml:space="preserve">
+    <value>{profile} / {folder}، العمود {column}، الصف {row}</value>
+  </data>
+  <data name="Variables.References.WidgetsHeading" xml:space="preserve">
+    <value>الأدوات</value>
   </data>
   <data name="Variables.Source.Other" xml:space="preserve">
     <value>أخرى</value>

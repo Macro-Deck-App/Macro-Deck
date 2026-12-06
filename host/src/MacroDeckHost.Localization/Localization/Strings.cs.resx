@@ -588,6 +588,9 @@
   <data name="Automations.DiscardChangesHeading" xml:space="preserve">
     <value>Zahodit změny</value>
   </data>
+  <data name="Automations.DiscardChangesLeaveMessage" xml:space="preserve">
+    <value>Tato automatizace má neuložené změny. Opustit stránku a zahodit je?</value>
+  </data>
   <data name="Automations.DiscardChangesMessage" xml:space="preserve">
     <value>Tato automatizace má neuložené změny. Přepnout na „{name}“ a zahodit je?</value>
   </data>
@@ -20430,6 +20433,12 @@ Tato přenosná kopie se neaktualizuje sama. Stáhněte přenosný ZIP z webu Ma
   <data name="Variables.Manager.DeleteMessage" xml:space="preserve">
     <value>Opravdu odstranit vars.{name}?</value>
   </data>
+  <data name="Variables.Manager.FindReferencesAction" xml:space="preserve">
+    <value>Najít použití</value>
+  </data>
+  <data name="Variables.Manager.NotUsed" xml:space="preserve">
+    <value>Nepoužito</value>
+  </data>
   <data name="Variables.Manager.TypeColor" xml:space="preserve">
     <value>Barva</value>
   </data>
@@ -20522,6 +20531,14 @@ Tato přenosná kopie se neaktualizuje sama. Stáhněte přenosný ZIP z webu Ma
   </data>
   <data name="Variables.Manager.TypeText" xml:space="preserve">
     <value>Text</value>
+  </data>
+  <data name="Variables.Manager.UsageCount.One" xml:space="preserve">
+    <value>{count} použití</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Variables.Manager.UsageCount.Other" xml:space="preserve">
+    <value>Počet použití: {count}</value>
+    <comment>[plural][count:int]</comment>
   </data>
   <data name="Variables.Manager.ValueUnavailable" xml:space="preserve">
     <value>Hodnota momentálně není k dispozici (poskytovatel nevrátil žádnou hodnotu nebo je neaktuální)</value>
@@ -20629,6 +20646,36 @@ Tato přenosná kopie se neaktualizuje sama. Stáhněte přenosný ZIP z webu Ma
   </data>
   <data name="Variables.Picker.PickHeading" xml:space="preserve">
     <value>Vyberte proměnnou</value>
+  </data>
+  <data name="Variables.References.Empty" xml:space="preserve">
+    <value>Tato proměnná se nikde nepoužívá.</value>
+  </data>
+  <data name="Variables.References.FoldersHeading" xml:space="preserve">
+    <value>Složky</value>
+  </data>
+  <data name="Variables.References.LoadFailed" xml:space="preserve">
+    <value>Použití se nepodařilo načíst.</value>
+  </data>
+  <data name="Variables.References.OpenAction" xml:space="preserve">
+    <value>Otevřít</value>
+  </data>
+  <data name="Variables.References.ProfilesHeading" xml:space="preserve">
+    <value>Profily</value>
+  </data>
+  <data name="Variables.References.TemplateVariablesHeading" xml:space="preserve">
+    <value>Šablonové proměnné</value>
+  </data>
+  <data name="Variables.References.Title" xml:space="preserve">
+    <value>Kde se používá {name}</value>
+  </data>
+  <data name="Variables.References.WidgetLabel" xml:space="preserve">
+    <value>{type} „{label}“</value>
+  </data>
+  <data name="Variables.References.WidgetPlace" xml:space="preserve">
+    <value>{profile} / {folder}, sloupec {column}, řádek {row}</value>
+  </data>
+  <data name="Variables.References.WidgetsHeading" xml:space="preserve">
+    <value>Widgety</value>
   </data>
   <data name="Variables.Source.Other" xml:space="preserve">
     <value>Jiné</value>

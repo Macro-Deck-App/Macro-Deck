@@ -645,6 +645,44 @@ public class AuthPolicyMatrixTests
 	}
 
 	[Test]
+	public async Task Variable_references_are_admin_only_and_report_an_unknown_variable()
+	{
+		var path = $"/api/variables/{Guid.NewGuid()}/references";
+		var client = await Send(HttpMethod.Get, path, _clientToken);
+		var anonymous = await Send(HttpMethod.Get, path, null);
+		var admin = await Send(HttpMethod.Get, path, _adminToken);
+		var body = JsonElement.Parse(await admin.Content.ReadAsStringAsync());
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(client.StatusCode, Is.EqualTo(HttpStatusCode.Forbidden));
+			Assert.That(anonymous.StatusCode, Is.EqualTo(HttpStatusCode.Unauthorized));
+			Assert.That(admin.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+			Assert.That(body.GetProperty("success").GetBoolean(), Is.False);
+			Assert.That(body.GetProperty("error").GetProperty("code").GetString(), Is.EqualTo("NotFound"));
+		});
+	}
+
+	[Test]
+	public async Task Variable_usage_counts_are_admin_only()
+	{
+		const string path = "/api/variables/reference-counts";
+		var client = await Send(HttpMethod.Get, path, _clientToken);
+		var anonymous = await Send(HttpMethod.Get, path, null);
+		var admin = await Send(HttpMethod.Get, path, _adminToken);
+		var body = JsonElement.Parse(await admin.Content.ReadAsStringAsync());
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(client.StatusCode, Is.EqualTo(HttpStatusCode.Forbidden));
+			Assert.That(anonymous.StatusCode, Is.EqualTo(HttpStatusCode.Unauthorized));
+			Assert.That(admin.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+			Assert.That(body.GetProperty("success").GetBoolean(), Is.True);
+			Assert.That(body.GetProperty("counts").ValueKind, Is.EqualTo(JsonValueKind.Object));
+		});
+	}
+
+	[Test]
 	public async Task The_colour_palette_is_admin_only()
 	{
 		var get = await Send(HttpMethod.Get, "/api/settings/color-palette", _clientToken);

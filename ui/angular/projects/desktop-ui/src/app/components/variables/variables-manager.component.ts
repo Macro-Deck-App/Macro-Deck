@@ -11,6 +11,7 @@ import {
   effect,
   inject,
   signal,
+  untracked,
   viewChild,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -36,7 +37,13 @@ import { VariableCatalogIdInputComponent } from './variable-catalog-id-input.com
 import { VariableCreateDialogComponent } from './variable-create-dialog.component';
 import { VariableCatalogRow, createVariableCatalogRows } from './variable-catalog-rows';
 import { VariableGroupHeaderComponent } from './variable-group-header.component';
-import { VARIABLE_ROW_HEIGHT, VARIABLE_ROW_INDENT, VariableRowComponent } from './variable-row.component';
+import {
+  VARIABLE_ROW_HEIGHT,
+  VARIABLE_ROW_INDENT,
+  VARIABLE_ROW_WITH_NOTE_HEIGHT,
+  VariableRowComponent,
+} from './variable-row.component';
+import { VariableReferencesDialogComponent } from './variable-references-dialog.component';
 
 interface TemplateSettingsForm {
   variableId: string;
@@ -90,6 +97,7 @@ const CLASSIFICATION_LABEL_KEYS: Record<VariableClassification, string> = {
     VariableCatalogIdInputComponent,
     VariableCreateDialogComponent,
     VariableGroupHeaderComponent,
+    VariableReferencesDialogComponent,
     VariableRowComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -141,6 +149,7 @@ export class VariablesManagerComponent implements OnInit {
   }
 
   @Output() pick = new EventEmitter<Variable>();
+  @Output() referenceOpening = new EventEmitter<void>();
 
   private readonly unboundExpandedDefault = signal(false);
   private readonly unboundGroups = signal<ReadonlyMap<string, boolean>>(new Map());
@@ -253,6 +262,9 @@ export class VariablesManagerComponent implements OnInit {
   readonly editingVariableId = signal<string | null>(null);
   readonly editingValue = signal<string>('');
   readonly deleteCandidate = signal<Variable | null>(null);
+  readonly referencesCandidate = signal<Variable | null>(null);
+  readonly findReferencesLabel = computed(() =>
+    this.localization.translateKey(AppStrings.Variables.Manager.FindReferencesAction));
   readonly writeError = signal<string | null>(null);
   readonly shareFailed = signal(false);
   readonly unbindCandidate = signal<Variable | null>(null);
@@ -293,7 +305,7 @@ export class VariablesManagerComponent implements OnInit {
 
   readonly showGroupHeaders = computed(() => this.sourceState().kind === 'all');
 
-  readonly rowHeight = VARIABLE_ROW_HEIGHT;
+  readonly rowHeight = computed(() => (this.isPickMode() ? VARIABLE_ROW_HEIGHT : VARIABLE_ROW_WITH_NOTE_HEIGHT));
   readonly catalogIndent = VARIABLE_ROW_INDENT;
 
   readonly loadingLabel = computed(() =>
@@ -758,6 +770,51 @@ export class VariablesManagerComponent implements OnInit {
     if (!v) return;
     await this.variableService.delete(v.id);
     this.deleteCandidate.set(null);
+  }
+
+  private readonly usageCounts = signal<Record<string, number> | null>(null);
+  private usageCountsSeq = 0;
+
+  private readonly usageCountsKey = computed(() => {
+    if (this.isPickMode()) return null;
+    return JSON.stringify((this.variablesOverride() ?? this.variableService.globalVariables())
+      .map(v => [v.id, v.name, v.templateSource?.template ?? null]));
+  });
+
+  private readonly usageCountsEffect = effect(() => {
+    if (this.usageCountsKey() === null) return;
+    untracked(() => void this.loadUsageCounts());
+  });
+
+  private async loadUsageCounts(): Promise<void> {
+    const seq = ++this.usageCountsSeq;
+    const counts = await this.variableService.referenceCounts().catch(() => null);
+    if (seq === this.usageCountsSeq) {
+      this.usageCounts.set(counts);
+    }
+  }
+
+  usageLabel(variable: Variable): string | null {
+    if (!this.canFindReferences(variable)) return null;
+    const count = this.usageCounts()?.[variable.id];
+    if (count === undefined) return this.findReferencesLabel();
+    return count === 0
+      ? this.localization.translateKey(AppStrings.Variables.Manager.NotUsed)
+      : this.localization.translateKey(AppStrings.Variables.Manager.UsageCount, { count });
+  }
+
+  canFindReferences(variable: Variable): boolean {
+    return !isEventParameter(variable);
+  }
+
+  findReferences(variable: Variable): void {
+    if (!this.canFindReferences(variable)) return;
+    this.referencesCandidate.set(variable);
+  }
+
+  onReferenceOpening(): void {
+    this.referencesCandidate.set(null);
+    this.referenceOpening.emit();
   }
 
   isBoundDynamic(variable: Variable): boolean {

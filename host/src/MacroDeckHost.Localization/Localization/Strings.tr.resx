@@ -587,6 +587,9 @@
   <data name="Automations.DiscardChangesHeading" xml:space="preserve">
     <value>Değişiklikleri at</value>
   </data>
+  <data name="Automations.DiscardChangesLeaveMessage" xml:space="preserve">
+    <value>Bu otomasyonda kaydedilmemiş değişiklikler var. Sayfadan çıkıp bunları atmak ister misiniz?</value>
+  </data>
   <data name="Automations.DiscardChangesMessage" xml:space="preserve">
     <value>Bu otomasyonda kaydedilmemiş değişiklikler var. “{name}” otomasyonuna geçilsin ve bu değişiklikler atılsın mı?</value>
   </data>
@@ -20431,6 +20434,12 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
   <data name="Variables.Manager.DeleteMessage" xml:space="preserve">
     <value>vars.{name} değişkenini silmek istediğinizden emin misiniz?</value>
   </data>
+  <data name="Variables.Manager.FindReferencesAction" xml:space="preserve">
+    <value>Başvuruları bul</value>
+  </data>
+  <data name="Variables.Manager.NotUsed" xml:space="preserve">
+    <value>Kullanılmıyor</value>
+  </data>
   <data name="Variables.Manager.TypeColor" xml:space="preserve">
     <value>Renk</value>
   </data>
@@ -20523,6 +20532,14 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
   </data>
   <data name="Variables.Manager.TypeText" xml:space="preserve">
     <value>Metin</value>
+  </data>
+  <data name="Variables.Manager.UsageCount.One" xml:space="preserve">
+    <value>{count} kullanım</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Variables.Manager.UsageCount.Other" xml:space="preserve">
+    <value>{count} kullanım</value>
+    <comment>[plural][count:int]</comment>
   </data>
   <data name="Variables.Manager.ValueUnavailable" xml:space="preserve">
     <value>Değer şu anda kullanılamıyor (sağlayıcı bir şey döndürmedi veya değer eski)</value>
@@ -20630,6 +20647,36 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
   </data>
   <data name="Variables.Picker.PickHeading" xml:space="preserve">
     <value>Bir değişken seçin</value>
+  </data>
+  <data name="Variables.References.Empty" xml:space="preserve">
+    <value>Bu değişken hiçbir yerde kullanılmıyor.</value>
+  </data>
+  <data name="Variables.References.FoldersHeading" xml:space="preserve">
+    <value>Klasörler</value>
+  </data>
+  <data name="Variables.References.LoadFailed" xml:space="preserve">
+    <value>Başvurular yüklenemedi.</value>
+  </data>
+  <data name="Variables.References.OpenAction" xml:space="preserve">
+    <value>Aç</value>
+  </data>
+  <data name="Variables.References.ProfilesHeading" xml:space="preserve">
+    <value>Profiller</value>
+  </data>
+  <data name="Variables.References.TemplateVariablesHeading" xml:space="preserve">
+    <value>Şablon değişkenleri</value>
+  </data>
+  <data name="Variables.References.Title" xml:space="preserve">
+    <value>{name} nerede kullanılıyor</value>
+  </data>
+  <data name="Variables.References.WidgetLabel" xml:space="preserve">
+    <value>{type} “{label}”</value>
+  </data>
+  <data name="Variables.References.WidgetPlace" xml:space="preserve">
+    <value>{profile} / {folder}, sütun {column}, satır {row}</value>
+  </data>
+  <data name="Variables.References.WidgetsHeading" xml:space="preserve">
+    <value>Widget'lar</value>
   </data>
   <data name="Variables.Source.Other" xml:space="preserve">
     <value>Diğer</value>

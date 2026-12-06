@@ -587,6 +587,9 @@
   <data name="Automations.DiscardChangesHeading" xml:space="preserve">
     <value>捨棄變更</value>
   </data>
+  <data name="Automations.DiscardChangesLeaveMessage" xml:space="preserve">
+    <value>此自動化有未儲存的變更。要離開頁面並捨棄這些變更嗎？</value>
+  </data>
   <data name="Automations.DiscardChangesMessage" xml:space="preserve">
     <value>此自動化有未儲存的變更。要切換到「{name}」並捨棄這些變更嗎？</value>
   </data>
@@ -20431,6 +20434,12 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
   <data name="Variables.Manager.DeleteMessage" xml:space="preserve">
     <value>確定要刪除 vars.{name} 嗎？</value>
   </data>
+  <data name="Variables.Manager.FindReferencesAction" xml:space="preserve">
+    <value>尋找參照</value>
+  </data>
+  <data name="Variables.Manager.NotUsed" xml:space="preserve">
+    <value>未使用</value>
+  </data>
   <data name="Variables.Manager.TypeColor" xml:space="preserve">
     <value>顏色</value>
   </data>
@@ -20523,6 +20532,14 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
   </data>
   <data name="Variables.Manager.TypeText" xml:space="preserve">
     <value>文字</value>
+  </data>
+  <data name="Variables.Manager.UsageCount.One" xml:space="preserve">
+    <value>{count} 處使用</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Variables.Manager.UsageCount.Other" xml:space="preserve">
+    <value>{count} 處使用</value>
+    <comment>[plural][count:int]</comment>
   </data>
   <data name="Variables.Manager.ValueUnavailable" xml:space="preserve">
     <value>目前無法取得值（提供者未回傳任何內容，或值已過期）</value>
@@ -20630,6 +20647,36 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
   </data>
   <data name="Variables.Picker.PickHeading" xml:space="preserve">
     <value>選擇變數</value>
+  </data>
+  <data name="Variables.References.Empty" xml:space="preserve">
+    <value>此變數未在任何地方使用。</value>
+  </data>
+  <data name="Variables.References.FoldersHeading" xml:space="preserve">
+    <value>資料夾</value>
+  </data>
+  <data name="Variables.References.LoadFailed" xml:space="preserve">
+    <value>無法載入參照。</value>
+  </data>
+  <data name="Variables.References.OpenAction" xml:space="preserve">
+    <value>開啟</value>
+  </data>
+  <data name="Variables.References.ProfilesHeading" xml:space="preserve">
+    <value>設定檔</value>
+  </data>
+  <data name="Variables.References.TemplateVariablesHeading" xml:space="preserve">
+    <value>範本變數</value>
+  </data>
+  <data name="Variables.References.Title" xml:space="preserve">
+    <value>{name} 的使用位置</value>
+  </data>
+  <data name="Variables.References.WidgetLabel" xml:space="preserve">
+    <value>{type}「{label}」</value>
+  </data>
+  <data name="Variables.References.WidgetPlace" xml:space="preserve">
+    <value>{profile} / {folder}，第 {column} 欄，第 {row} 列</value>
+  </data>
+  <data name="Variables.References.WidgetsHeading" xml:space="preserve">
+    <value>小工具</value>
   </data>
   <data name="Variables.Source.Other" xml:space="preserve">
     <value>其他</value>

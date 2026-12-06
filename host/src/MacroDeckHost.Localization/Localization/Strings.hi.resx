@@ -587,6 +587,9 @@
   <data name="Automations.DiscardChangesHeading" xml:space="preserve">
     <value>बदलाव छोड़ें</value>
   </data>
+  <data name="Automations.DiscardChangesLeaveMessage" xml:space="preserve">
+    <value>इस ऑटोमेशन में बिना सहेजे बदलाव हैं। पेज छोड़ें और उन्हें त्यागें?</value>
+  </data>
   <data name="Automations.DiscardChangesMessage" xml:space="preserve">
     <value>इस ऑटोमेशन में बिना सहेजे बदलाव हैं। “{name}” पर जाएँ और उन्हें छोड़ दें?</value>
   </data>
@@ -20431,6 +20434,12 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
   <data name="Variables.Manager.DeleteMessage" xml:space="preserve">
     <value>क्या आप सच में vars.{name} हटाना चाहते हैं?</value>
   </data>
+  <data name="Variables.Manager.FindReferencesAction" xml:space="preserve">
+    <value>संदर्भ खोजें</value>
+  </data>
+  <data name="Variables.Manager.NotUsed" xml:space="preserve">
+    <value>उपयोग नहीं किया गया</value>
+  </data>
   <data name="Variables.Manager.TypeColor" xml:space="preserve">
     <value>रंग</value>
   </data>
@@ -20523,6 +20532,14 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
   </data>
   <data name="Variables.Manager.TypeText" xml:space="preserve">
     <value>टेक्स्ट</value>
+  </data>
+  <data name="Variables.Manager.UsageCount.One" xml:space="preserve">
+    <value>{count} उपयोग</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Variables.Manager.UsageCount.Other" xml:space="preserve">
+    <value>उपयोग: {count}</value>
+    <comment>[plural][count:int]</comment>
   </data>
   <data name="Variables.Manager.ValueUnavailable" xml:space="preserve">
     <value>मान अभी उपलब्ध नहीं (प्रदाता ने कुछ नहीं लौटाया या मान पुराना है)</value>
@@ -20630,6 +20647,36 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
   </data>
   <data name="Variables.Picker.PickHeading" xml:space="preserve">
     <value>एक वेरिएबल चुनें</value>
+  </data>
+  <data name="Variables.References.Empty" xml:space="preserve">
+    <value>यह वेरिएबल कहीं भी उपयोग नहीं किया गया है।</value>
+  </data>
+  <data name="Variables.References.FoldersHeading" xml:space="preserve">
+    <value>फ़ोल्डर</value>
+  </data>
+  <data name="Variables.References.LoadFailed" xml:space="preserve">
+    <value>संदर्भ लोड नहीं किए जा सके।</value>
+  </data>
+  <data name="Variables.References.OpenAction" xml:space="preserve">
+    <value>खोलें</value>
+  </data>
+  <data name="Variables.References.ProfilesHeading" xml:space="preserve">
+    <value>प्रोफ़ाइल</value>
+  </data>
+  <data name="Variables.References.TemplateVariablesHeading" xml:space="preserve">
+    <value>टेम्पलेट वेरिएबल</value>
+  </data>
+  <data name="Variables.References.Title" xml:space="preserve">
+    <value>{name} कहाँ उपयोग किया गया है</value>
+  </data>
+  <data name="Variables.References.WidgetLabel" xml:space="preserve">
+    <value>{type} “{label}”</value>
+  </data>
+  <data name="Variables.References.WidgetPlace" xml:space="preserve">
+    <value>{profile} / {folder}, कॉलम {column}, पंक्ति {row}</value>
+  </data>
+  <data name="Variables.References.WidgetsHeading" xml:space="preserve">
+    <value>विजेट</value>
   </data>
   <data name="Variables.Source.Other" xml:space="preserve">
     <value>अन्य</value>

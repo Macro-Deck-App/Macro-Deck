@@ -1,4 +1,6 @@
-import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, Router } from '@angular/router';
 
 import { ActionBlockDefinition, ActionFlow, AppStrings, SCRIPT_TRIGGER_TYPE, Script, ScriptInput, ScriptInputValue, ScriptUsage, scriptActionCount, scriptInputVariables } from '@macro-deck/runtime';
 import { ButtonComponent, ErrorBannerComponent, LocalizationService, ToastService, TranslatePipe, VariableService } from '@shared';
@@ -54,6 +56,9 @@ export class ScriptsPageComponent implements OnInit, ConfirmsNavigation {
   private readonly cutOrigin = inject(ActionCutOriginService);
 
   private resolveLeave: ((leave: boolean) => void) | null = null;
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  private readonly destroyRef = inject(DestroyRef);
 
   protected readonly triggerTabs = computed(() => [
     { triggerType: SCRIPT_TRIGGER_TYPE, label: this.localization.translateKey(AppStrings.Scripts.ActionsTabLabel) },
@@ -155,9 +160,32 @@ export class ScriptsPageComponent implements OnInit, ConfirmsNavigation {
     this.availableActionBlocks.set(this.actionService.getActionBlockDefinitions());
 
     const first = this.scripts.sortedScripts()[0];
-    if (first) {
+    if (first && !this.route.snapshot.queryParamMap.get('id')) {
       this.select(first);
     }
+
+    this.route.queryParamMap
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(params => this.openRequested(params.get('id')));
+  }
+
+  private openRequested(id: string | null): void {
+    if (!id) {
+      return;
+    }
+
+    const sorted = this.scripts.sortedScripts();
+    const requested = sorted.find(script => script.id === id) ?? (this.selectedScriptId() ? undefined : sorted[0]);
+    if (requested) {
+      this.select(requested);
+    }
+
+    void this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { id: null },
+      queryParamsHandling: 'merge',
+      replaceUrl: true,
+    });
   }
 
   protected actionCount(script: Script): number {

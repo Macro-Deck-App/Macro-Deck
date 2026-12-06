@@ -767,6 +767,35 @@ Some things to know:
   Macro Deck cannot see. Avoid it.
 - When you export widgets, a template variable travels as its template and renders again after import.
 
+### Find where a variable is used
+
+Before you delete a variable, check what still uses it. On the **Variables** page, the small line under
+each variable says how many places use it, or **Not used**. Click that line to see the list. The variable
+browser of the action editor shows the same line. The list shows every place that reads or writes the
+variable:
+
+- **Widgets**, with their profile, folder, column and row: labels and other text, **State mapping**,
+  colors, the variable a slider, graph or gauge follows, and the widget's actions and triggers.
+- **Folders** and **Profiles** whose background color follows the variable.
+- **Automations** and **Scripts**, in their actions, conditions and **Variable Changed**,
+  **Variable Created** and **Variable Deleted** triggers.
+- **Template variables** whose template reads it, and the accent color under **Appearance**.
+
+**Open** next to an entry takes you there: a widget opens in its editor, switching profile if needed, and
+an automation or script opens with that item selected. If the page you are on has unsaved changes,
+Macro Deck asks first.
+
+The list follows the same rules as the flows themselves (see
+[Variables of a widget, script or automation](#variables-of-a-widget-script-or-automation)):
+
+- A widget, script or automation with its own variable of the same name is listed for the global one
+  only where it still reaches it, such as an automation's **Variable Changed** trigger.
+- A widget's own variable always lists that widget, and also any other widget or automation whose
+  **Variable Changed**, **Variable Created** or **Variable Deleted** trigger watches it.
+
+A plugin's own widget that stores a variable's name in its own settings, not as `{{ vars.name }}`, cannot
+be found this way.
+
 ### Share variables with another Macro Deck
 
 With **Macro Deck Delegate**, one Macro Deck can use the variables of another one, for example to show
