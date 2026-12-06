@@ -587,6 +587,9 @@
   <data name="Automations.DiscardChangesHeading" xml:space="preserve">
     <value>Скасувати зміни</value>
   </data>
+  <data name="Automations.DiscardChangesLeaveMessage" xml:space="preserve">
+    <value>В автоматизації є незбережені зміни. Залишити сторінку та скасувати їх?</value>
+  </data>
   <data name="Automations.DiscardChangesMessage" xml:space="preserve">
     <value>В автоматизації є незбережені зміни. Перейти до «{name}» і скасувати їх?</value>
   </data>
@@ -20585,6 +20588,12 @@ Macro Deck встановлено з репозиторію APT, тож післ
   <data name="Variables.Manager.DeleteMessage" xml:space="preserve">
     <value>Ви впевнені, що хочете видалити vars.{name}?</value>
   </data>
+  <data name="Variables.Manager.FindReferencesAction" xml:space="preserve">
+    <value>Знайти використання</value>
+  </data>
+  <data name="Variables.Manager.NotUsed" xml:space="preserve">
+    <value>Не використовується</value>
+  </data>
   <data name="Variables.Manager.TypeColor" xml:space="preserve">
     <value>Колір</value>
   </data>
@@ -20677,6 +20686,14 @@ Macro Deck встановлено з репозиторію APT, тож післ
   </data>
   <data name="Variables.Manager.TypeText" xml:space="preserve">
     <value>Текстова</value>
+  </data>
+  <data name="Variables.Manager.UsageCount.One" xml:space="preserve">
+    <value>{count} використання</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Variables.Manager.UsageCount.Other" xml:space="preserve">
+    <value>Використань: {count}</value>
+    <comment>[plural][count:int]</comment>
   </data>
   <data name="Variables.Manager.ValueUnavailable" xml:space="preserve">
     <value>Значення зараз недоступне (провайдер нічого не повернув або значення застаріло)</value>
@@ -20784,6 +20801,36 @@ Macro Deck встановлено з репозиторію APT, тож післ
   </data>
   <data name="Variables.Picker.PickHeading" xml:space="preserve">
     <value>Виберіть змінну</value>
+  </data>
+  <data name="Variables.References.Empty" xml:space="preserve">
+    <value>Ця змінна ніде не використовується.</value>
+  </data>
+  <data name="Variables.References.FoldersHeading" xml:space="preserve">
+    <value>Папки</value>
+  </data>
+  <data name="Variables.References.LoadFailed" xml:space="preserve">
+    <value>Не вдалося завантажити використання.</value>
+  </data>
+  <data name="Variables.References.OpenAction" xml:space="preserve">
+    <value>Відкрити</value>
+  </data>
+  <data name="Variables.References.ProfilesHeading" xml:space="preserve">
+    <value>Профілі</value>
+  </data>
+  <data name="Variables.References.TemplateVariablesHeading" xml:space="preserve">
+    <value>Шаблонні змінні</value>
+  </data>
+  <data name="Variables.References.Title" xml:space="preserve">
+    <value>Де використовується {name}</value>
+  </data>
+  <data name="Variables.References.WidgetLabel" xml:space="preserve">
+    <value>{type} «{label}»</value>
+  </data>
+  <data name="Variables.References.WidgetPlace" xml:space="preserve">
+    <value>{profile} / {folder}, стовпець {column}, рядок {row}</value>
+  </data>
+  <data name="Variables.References.WidgetsHeading" xml:space="preserve">
+    <value>Віджети</value>
   </data>
   <data name="Variables.Source.Other" xml:space="preserve">
     <value>Інші</value>

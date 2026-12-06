@@ -587,6 +587,9 @@
   <data name="Automations.DiscardChangesHeading" xml:space="preserve">
     <value>Отменить изменения</value>
   </data>
+  <data name="Automations.DiscardChangesLeaveMessage" xml:space="preserve">
+    <value>В этой автоматизации есть несохранённые изменения. Покинуть страницу и отменить их?</value>
+  </data>
   <data name="Automations.DiscardChangesMessage" xml:space="preserve">
     <value>В этой автоматизации есть несохранённые изменения. Перейти к «{name}» и отменить их?</value>
   </data>
@@ -20585,6 +20588,12 @@ Macro Deck установлен из репозитория APT, поэтому 
   <data name="Variables.Manager.DeleteMessage" xml:space="preserve">
     <value>Удалить vars.{name}?</value>
   </data>
+  <data name="Variables.Manager.FindReferencesAction" xml:space="preserve">
+    <value>Найти использования</value>
+  </data>
+  <data name="Variables.Manager.NotUsed" xml:space="preserve">
+    <value>Не используется</value>
+  </data>
   <data name="Variables.Manager.TypeColor" xml:space="preserve">
     <value>Цвет</value>
   </data>
@@ -20677,6 +20686,14 @@ Macro Deck установлен из репозитория APT, поэтому 
   </data>
   <data name="Variables.Manager.TypeText" xml:space="preserve">
     <value>Текстовая</value>
+  </data>
+  <data name="Variables.Manager.UsageCount.One" xml:space="preserve">
+    <value>{count} использование</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Variables.Manager.UsageCount.Other" xml:space="preserve">
+    <value>Использований: {count}</value>
+    <comment>[plural][count:int]</comment>
   </data>
   <data name="Variables.Manager.ValueUnavailable" xml:space="preserve">
     <value>Значение сейчас недоступно (поставщик ничего не вернул или значение устарело)</value>
@@ -20784,6 +20801,36 @@ Macro Deck установлен из репозитория APT, поэтому 
   </data>
   <data name="Variables.Picker.PickHeading" xml:space="preserve">
     <value>Выберите переменную</value>
+  </data>
+  <data name="Variables.References.Empty" xml:space="preserve">
+    <value>Эта переменная нигде не используется.</value>
+  </data>
+  <data name="Variables.References.FoldersHeading" xml:space="preserve">
+    <value>Папки</value>
+  </data>
+  <data name="Variables.References.LoadFailed" xml:space="preserve">
+    <value>Не удалось загрузить использования.</value>
+  </data>
+  <data name="Variables.References.OpenAction" xml:space="preserve">
+    <value>Открыть</value>
+  </data>
+  <data name="Variables.References.ProfilesHeading" xml:space="preserve">
+    <value>Профили</value>
+  </data>
+  <data name="Variables.References.TemplateVariablesHeading" xml:space="preserve">
+    <value>Шаблонные переменные</value>
+  </data>
+  <data name="Variables.References.Title" xml:space="preserve">
+    <value>Где используется {name}</value>
+  </data>
+  <data name="Variables.References.WidgetLabel" xml:space="preserve">
+    <value>{type} «{label}»</value>
+  </data>
+  <data name="Variables.References.WidgetPlace" xml:space="preserve">
+    <value>{profile} / {folder}, столбец {column}, строка {row}</value>
+  </data>
+  <data name="Variables.References.WidgetsHeading" xml:space="preserve">
+    <value>Виджеты</value>
   </data>
   <data name="Variables.Source.Other" xml:space="preserve">
     <value>Другое</value>

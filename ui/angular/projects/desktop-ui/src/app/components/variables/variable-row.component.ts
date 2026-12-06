@@ -7,6 +7,8 @@ import { variableTypeLabels } from '../../domain/variable-source.util';
 
 export const VARIABLE_ROW_HEIGHT = 60;
 
+export const VARIABLE_ROW_WITH_NOTE_HEIGHT = 78;
+
 export const VARIABLE_ROW_INDENT = 20;
 
 @Component({
@@ -29,6 +31,9 @@ export class VariableRowComponent {
   readonly primaryMono = input(true);
   readonly secondary = input<string | null>(null);
   readonly secondaryMono = input(false);
+  readonly note = input<string | null>(null);
+  readonly noteInteractive = input(false);
+  readonly noteTitle = input<string | null>(null);
   readonly type = input<VariableType | null | undefined>(null);
   readonly value = input<string | null>(null);
   readonly unavailable = input<string | null>(null);
@@ -43,6 +48,7 @@ export class VariableRowComponent {
   readonly expanded = input(false);
 
   readonly activate = output<void>();
+  readonly noteActivate = output<void>();
 
   protected readonly indent = computed(() => this.depth() * VARIABLE_ROW_INDENT);
 

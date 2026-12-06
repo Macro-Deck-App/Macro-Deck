@@ -13,6 +13,15 @@
         <span class="vr-secondary" [class.vr-mono]="secondaryMono()" [title]="text">{{ text }}</span>
       }
     </span>
+    @if (note(); as text) {
+      @if (noteInteractive() && !interactive()) {
+        <button type="button" class="vr-note vr-note-button" [title]="noteTitle() ?? text" (click)="noteActivate.emit()">
+          {{ text }}
+        </button>
+      } @else {
+        <span class="vr-note" [title]="text">{{ text }}</span>
+      }
+    }
   </span>
   <span class="vr-side">
     @if (unavailable(); as reason) {

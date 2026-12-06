@@ -587,6 +587,9 @@
   <data name="Automations.DiscardChangesHeading" xml:space="preserve">
     <value>Wijzigingen weggooien</value>
   </data>
+  <data name="Automations.DiscardChangesLeaveMessage" xml:space="preserve">
+    <value>Deze automatisering heeft niet-opgeslagen wijzigingen. De pagina verlaten en ze verwerpen?</value>
+  </data>
   <data name="Automations.DiscardChangesMessage" xml:space="preserve">
     <value>Deze automatisering heeft niet-opgeslagen wijzigingen. Overschakelen naar “{name}” en ze weggooien?</value>
   </data>
@@ -20585,6 +20588,12 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
   <data name="Variables.Manager.DeleteMessage" xml:space="preserve">
     <value>Weet je zeker dat je vars.{name} wilt verwijderen?</value>
   </data>
+  <data name="Variables.Manager.FindReferencesAction" xml:space="preserve">
+    <value>Verwijzingen zoeken</value>
+  </data>
+  <data name="Variables.Manager.NotUsed" xml:space="preserve">
+    <value>Niet gebruikt</value>
+  </data>
   <data name="Variables.Manager.TypeColor" xml:space="preserve">
     <value>Kleur</value>
   </data>
@@ -20677,6 +20686,14 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
   </data>
   <data name="Variables.Manager.TypeText" xml:space="preserve">
     <value>Tekst</value>
+  </data>
+  <data name="Variables.Manager.UsageCount.One" xml:space="preserve">
+    <value>{count} keer gebruikt</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Variables.Manager.UsageCount.Other" xml:space="preserve">
+    <value>{count} keer gebruikt</value>
+    <comment>[plural][count:int]</comment>
   </data>
   <data name="Variables.Manager.ValueUnavailable" xml:space="preserve">
     <value>Waarde is op dit moment niet beschikbaar (provider heeft niets geleverd of waarde is verouderd)</value>
@@ -20784,6 +20801,36 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
   </data>
   <data name="Variables.Picker.PickHeading" xml:space="preserve">
     <value>Kies een variabele</value>
+  </data>
+  <data name="Variables.References.Empty" xml:space="preserve">
+    <value>Deze variabele wordt nergens gebruikt.</value>
+  </data>
+  <data name="Variables.References.FoldersHeading" xml:space="preserve">
+    <value>Mappen</value>
+  </data>
+  <data name="Variables.References.LoadFailed" xml:space="preserve">
+    <value>De verwijzingen kunnen niet worden geladen.</value>
+  </data>
+  <data name="Variables.References.OpenAction" xml:space="preserve">
+    <value>Openen</value>
+  </data>
+  <data name="Variables.References.ProfilesHeading" xml:space="preserve">
+    <value>Profielen</value>
+  </data>
+  <data name="Variables.References.TemplateVariablesHeading" xml:space="preserve">
+    <value>Sjabloonvariabelen</value>
+  </data>
+  <data name="Variables.References.Title" xml:space="preserve">
+    <value>Waar {name} wordt gebruikt</value>
+  </data>
+  <data name="Variables.References.WidgetLabel" xml:space="preserve">
+    <value>{type} ‘{label}’</value>
+  </data>
+  <data name="Variables.References.WidgetPlace" xml:space="preserve">
+    <value>{profile} / {folder}, kolom {column}, rij {row}</value>
+  </data>
+  <data name="Variables.References.WidgetsHeading" xml:space="preserve">
+    <value>Widgets</value>
   </data>
   <data name="Variables.Source.Other" xml:space="preserve">
     <value>Overig</value>

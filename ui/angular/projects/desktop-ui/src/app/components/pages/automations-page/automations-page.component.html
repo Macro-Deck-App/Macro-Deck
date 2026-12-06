@@ -141,3 +141,14 @@
     (confirm)="confirmDiscardAndSwitch()"
     (cancel)="pendingSelection.set(null)" />
 }
+
+@if (confirmingLeave()) {
+  <shared-confirmation-modal
+    [heading]="'macrodeck.app:Automations.DiscardChangesHeading' | translate"
+    [message]="'macrodeck.app:Automations.DiscardChangesLeaveMessage' | translate"
+    [confirmText]="'macrodeck.app:Automations.DiscardAction' | translate"
+    [cancelText]="'macrodeck.app:Scripts.KeepEditingAction' | translate"
+    [danger]="true"
+    (confirm)="onDiscardAndLeave()"
+    (cancel)="onKeepEditing()" />
+}

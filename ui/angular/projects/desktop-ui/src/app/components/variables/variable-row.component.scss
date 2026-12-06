@@ -93,6 +93,29 @@
   color: var(--color-text-muted);
 }
 
+.vr-note {
+  @include ds.truncate;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.vr-note-button {
+  align-self: flex-start;
+  max-width: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-size: var(--text-xs);
+  text-align: start;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--color-accent);
+    text-decoration: underline;
+  }
+}
+
 .vr-side {
   display: flex;
   align-items: center;

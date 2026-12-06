@@ -1,13 +1,13 @@
 using System.Text.Json;
-using System.Text.RegularExpressions;
 using MacroDeckHost.Application.Integrations.ConfigFlow;
 using MacroDeckHost.Application.Secrets.Approvals;
+using MacroDeckHost.Application.Variables.References;
 
 namespace MacroDeckHost.Application.Mcp;
 
 public sealed record McpBlockReferences(IReadOnlySet<string> Variables, IReadOnlySet<string> EventParameters);
 
-public static partial class McpTemplateReferences
+public static class McpTemplateReferences
 {
 	public static McpBlockReferences OfNonSecretParameters(FlowBlockContent block)
 	{
@@ -20,52 +20,9 @@ public static partial class McpTemplateReferences
 				continue;
 			}
 
-			Collect(parameter.Value, variables, events);
+			TemplateReferenceCollector.Collect(parameter.Value, variables, events);
 		}
 
 		return new McpBlockReferences(variables, events);
 	}
-
-	private static void Collect(JsonElement value, HashSet<string> variables, HashSet<string> events)
-	{
-		switch (value.ValueKind)
-		{
-			case JsonValueKind.String:
-				foreach (Match match in LiquidReference().Matches(value.GetString() ?? string.Empty))
-				{
-					var name = match.Groups["dotted"].Success
-						? match.Groups["dotted"].Value
-						: match.Groups["quoted"].Value;
-					(match.Groups["root"].Value == "event" ? events : variables).Add(name);
-				}
-
-				break;
-			case JsonValueKind.Object:
-				foreach (var property in value.EnumerateObject())
-				{
-					if (property.Value.ValueKind == JsonValueKind.String && property.Name is "$var" or "$event")
-					{
-						(property.Name == "$event" ? events : variables).Add(property.Value.GetString()
-							?? string.Empty);
-					}
-					else
-					{
-						Collect(property.Value, variables, events);
-					}
-				}
-
-				break;
-			case JsonValueKind.Array:
-				foreach (var item in value.EnumerateArray())
-				{
-					Collect(item, variables, events);
-				}
-
-				break;
-		}
-	}
-
-	[GeneratedRegex(
-		"""\b(?<root>vars|event)(?:\.(?<dotted>[A-Za-z_][A-Za-z0-9_]*)|\[\s*["'](?<quoted>[^"']+)["']\s*\])""")]
-	private static partial Regex LiquidReference();
 }

@@ -587,6 +587,9 @@
   <data name="Automations.DiscardChangesHeading" xml:space="preserve">
     <value>変更を破棄</value>
   </data>
+  <data name="Automations.DiscardChangesLeaveMessage" xml:space="preserve">
+    <value>このオートメーションには保存されていない変更があります。ページを離れて、変更を破棄しますか？</value>
+  </data>
   <data name="Automations.DiscardChangesMessage" xml:space="preserve">
     <value>このオートメーションには未保存の変更があります。「{name}」に切り替えて、変更を破棄しますか？</value>
   </data>
@@ -20585,6 +20588,12 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
   <data name="Variables.Manager.DeleteMessage" xml:space="preserve">
     <value>vars.{name} を削除してもよろしいですか？</value>
   </data>
+  <data name="Variables.Manager.FindReferencesAction" xml:space="preserve">
+    <value>参照を検索</value>
+  </data>
+  <data name="Variables.Manager.NotUsed" xml:space="preserve">
+    <value>未使用</value>
+  </data>
   <data name="Variables.Manager.TypeColor" xml:space="preserve">
     <value>色</value>
   </data>
@@ -20677,6 +20686,14 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
   </data>
   <data name="Variables.Manager.TypeText" xml:space="preserve">
     <value>テキスト</value>
+  </data>
+  <data name="Variables.Manager.UsageCount.One" xml:space="preserve">
+    <value>{count} か所で使用</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Variables.Manager.UsageCount.Other" xml:space="preserve">
+    <value>{count} か所で使用</value>
+    <comment>[plural][count:int]</comment>
   </data>
   <data name="Variables.Manager.ValueUnavailable" xml:space="preserve">
     <value>現在値を取得できません (提供元から値が返されなかったか、値が古くなっています)</value>
@@ -20784,6 +20801,36 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
   </data>
   <data name="Variables.Picker.PickHeading" xml:space="preserve">
     <value>変数を選択</value>
+  </data>
+  <data name="Variables.References.Empty" xml:space="preserve">
+    <value>この変数はどこでも使用されていません。</value>
+  </data>
+  <data name="Variables.References.FoldersHeading" xml:space="preserve">
+    <value>フォルダー</value>
+  </data>
+  <data name="Variables.References.LoadFailed" xml:space="preserve">
+    <value>参照を読み込めませんでした。</value>
+  </data>
+  <data name="Variables.References.OpenAction" xml:space="preserve">
+    <value>開く</value>
+  </data>
+  <data name="Variables.References.ProfilesHeading" xml:space="preserve">
+    <value>プロファイル</value>
+  </data>
+  <data name="Variables.References.TemplateVariablesHeading" xml:space="preserve">
+    <value>テンプレート変数</value>
+  </data>
+  <data name="Variables.References.Title" xml:space="preserve">
+    <value>{name} の使用箇所</value>
+  </data>
+  <data name="Variables.References.WidgetLabel" xml:space="preserve">
+    <value>{type}「{label}」</value>
+  </data>
+  <data name="Variables.References.WidgetPlace" xml:space="preserve">
+    <value>{profile} / {folder}、{column} 列 {row} 行</value>
+  </data>
+  <data name="Variables.References.WidgetsHeading" xml:space="preserve">
+    <value>ウィジェット</value>
   </data>
   <data name="Variables.Source.Other" xml:space="preserve">
     <value>その他</value>

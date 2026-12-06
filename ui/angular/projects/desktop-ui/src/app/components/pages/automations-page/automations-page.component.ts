@@ -1,12 +1,15 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   OnInit,
   ViewChild,
   computed,
   inject,
   signal,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, Router } from '@angular/router';
 
 import { ActionBlockDefinition, ActionFlow, AppStrings, generateBlockId } from '@macro-deck/runtime';
 import { ButtonComponent, ErrorBannerComponent, LocalizationService, ToastService, ToggleSwitchComponent, TranslatePipe, VariableService } from '@shared';
@@ -24,6 +27,7 @@ import { ActionCutOriginService } from '../../../services/action-cut-origin.serv
 import { ActionService } from '../../../services/action.service';
 import { AutomationService } from '../../../services/automation.service';
 import { IntegrationService } from '../../../services/integration.service';
+import { ConfirmsNavigation } from '../../../guards';
 
 import { AutomationEditDialogComponent, AutomationEditResult } from './automation-edit-dialog.component';
 
@@ -47,7 +51,7 @@ import { AutomationEditDialogComponent, AutomationEditResult } from './automatio
   templateUrl: './automations-page.component.html',
   styleUrls: ['./automations-page.component.scss'],
 })
-export class AutomationsPageComponent implements OnInit {
+export class AutomationsPageComponent implements OnInit, ConfirmsNavigation {
   @ViewChild(ActionBuilderComponent) private builder?: ActionBuilderComponent;
 
   private readonly localization = inject(LocalizationService);
@@ -58,6 +62,10 @@ export class AutomationsPageComponent implements OnInit {
   private readonly variableService = inject(VariableService);
   private readonly toasts = inject(ToastService);
   private readonly cutOrigin = inject(ActionCutOriginService);
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  private readonly destroyRef = inject(DestroyRef);
+  private resolveLeave: ((leave: boolean) => void) | null = null;
 
   protected readonly selectedAutomationId = signal<string | null>(null);
   protected readonly availableActionBlocks = signal<ActionBlockDefinition[]>([]);
@@ -71,6 +79,7 @@ export class AutomationsPageComponent implements OnInit {
   protected readonly editDialogMode = signal<'create' | 'edit' | null>(null);
   protected readonly pendingDelete = signal<Automation | null>(null);
   protected readonly pendingSelection = signal<Automation | null>(null);
+  protected readonly confirmingLeave = signal(false);
 
   protected readonly flowOwner = computed<ActionFlowOwner | null>(() => {
     const id = this.selectedAutomationId();
@@ -110,9 +119,57 @@ export class AutomationsPageComponent implements OnInit {
     this.availableActionBlocks.set(this.actionService.getActionBlockDefinitions());
 
     const first = this.automations.sortedAutomations()[0];
-    if (first) {
+    if (first && !this.route.snapshot.queryParamMap.get('id')) {
       this.applySelection(first);
     }
+
+    this.route.queryParamMap
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(params => this.openRequested(params.get('id')));
+  }
+
+  private openRequested(id: string | null): void {
+    if (!id) {
+      return;
+    }
+
+    const sorted = this.automations.sortedAutomations();
+    const requested = sorted.find(automation => automation.id === id);
+    if (requested) {
+      this.select(requested);
+    } else if (!this.selectedAutomationId() && sorted[0]) {
+      this.applySelection(sorted[0]);
+    }
+
+    void this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { id: null },
+      queryParamsHandling: 'merge',
+      replaceUrl: true,
+    });
+  }
+
+  confirmNavigation(): Promise<boolean> | boolean {
+    if (!this.isDirty()) return true;
+    if (this.resolveLeave) return false;
+
+    this.confirmingLeave.set(true);
+    return new Promise<boolean>(resolve => { this.resolveLeave = resolve; });
+  }
+
+  protected onDiscardAndLeave(): void {
+    this.settleLeave(true);
+  }
+
+  protected onKeepEditing(): void {
+    this.settleLeave(false);
+  }
+
+  private settleLeave(leave: boolean): void {
+    this.confirmingLeave.set(false);
+    const resolve = this.resolveLeave;
+    this.resolveLeave = null;
+    resolve?.(leave);
   }
 
   protected actionCount(automation: Automation): number {

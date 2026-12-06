@@ -587,6 +587,9 @@
   <data name="Automations.DiscardChangesHeading" xml:space="preserve">
     <value>변경 사항 버리기</value>
   </data>
+  <data name="Automations.DiscardChangesLeaveMessage" xml:space="preserve">
+    <value>이 자동화에 저장되지 않은 변경 사항이 있습니다. 페이지를 나가고 변경 사항을 버리시겠습니까?</value>
+  </data>
   <data name="Automations.DiscardChangesMessage" xml:space="preserve">
     <value>이 자동화에 저장되지 않은 변경 사항이 있습니다. “{name}”(으)로 전환하고 변경 사항을 버리시겠습니까?</value>
   </data>
@@ -20585,6 +20588,12 @@ Macro Deck 웹사이트에서 다운로드한 후 설치한 AppImage, DEB 또는
   <data name="Variables.Manager.DeleteMessage" xml:space="preserve">
     <value>vars.{name}을(를) 삭제하시겠습니까?</value>
   </data>
+  <data name="Variables.Manager.FindReferencesAction" xml:space="preserve">
+    <value>참조 찾기</value>
+  </data>
+  <data name="Variables.Manager.NotUsed" xml:space="preserve">
+    <value>사용되지 않음</value>
+  </data>
   <data name="Variables.Manager.TypeColor" xml:space="preserve">
     <value>색</value>
   </data>
@@ -20677,6 +20686,14 @@ Macro Deck 웹사이트에서 다운로드한 후 설치한 AppImage, DEB 또는
   </data>
   <data name="Variables.Manager.TypeText" xml:space="preserve">
     <value>텍스트</value>
+  </data>
+  <data name="Variables.Manager.UsageCount.One" xml:space="preserve">
+    <value>{count}곳에서 사용</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Variables.Manager.UsageCount.Other" xml:space="preserve">
+    <value>{count}곳에서 사용</value>
+    <comment>[plural][count:int]</comment>
   </data>
   <data name="Variables.Manager.ValueUnavailable" xml:space="preserve">
     <value>현재 값을 사용할 수 없습니다(제공자가 값을 반환하지 않았거나 값이 오래되었습니다)</value>
@@ -20784,6 +20801,36 @@ Macro Deck 웹사이트에서 다운로드한 후 설치한 AppImage, DEB 또는
   </data>
   <data name="Variables.Picker.PickHeading" xml:space="preserve">
     <value>변수 선택</value>
+  </data>
+  <data name="Variables.References.Empty" xml:space="preserve">
+    <value>이 변수는 어디에서도 사용되지 않습니다.</value>
+  </data>
+  <data name="Variables.References.FoldersHeading" xml:space="preserve">
+    <value>폴더</value>
+  </data>
+  <data name="Variables.References.LoadFailed" xml:space="preserve">
+    <value>참조를 불러올 수 없습니다.</value>
+  </data>
+  <data name="Variables.References.OpenAction" xml:space="preserve">
+    <value>열기</value>
+  </data>
+  <data name="Variables.References.ProfilesHeading" xml:space="preserve">
+    <value>프로필</value>
+  </data>
+  <data name="Variables.References.TemplateVariablesHeading" xml:space="preserve">
+    <value>템플릿 변수</value>
+  </data>
+  <data name="Variables.References.Title" xml:space="preserve">
+    <value>{name} 사용 위치</value>
+  </data>
+  <data name="Variables.References.WidgetLabel" xml:space="preserve">
+    <value>{type} “{label}”</value>
+  </data>
+  <data name="Variables.References.WidgetPlace" xml:space="preserve">
+    <value>{profile} / {folder}, {column}열 {row}행</value>
+  </data>
+  <data name="Variables.References.WidgetsHeading" xml:space="preserve">
+    <value>위젯</value>
   </data>
   <data name="Variables.Source.Other" xml:space="preserve">
     <value>기타</value>

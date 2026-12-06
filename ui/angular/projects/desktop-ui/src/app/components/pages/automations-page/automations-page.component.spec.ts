@@ -1,6 +1,7 @@
 import { provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Subject } from 'rxjs';
+import { ActivatedRoute, ParamMap, Router, convertToParamMap } from '@angular/router';
+import { BehaviorSubject, Subject } from 'rxjs';
 
 import { ActionFlow } from '@macro-deck/runtime';
 import { ApiService, ToastService } from '@shared';
@@ -10,6 +11,11 @@ import { AutomationService } from '../../../services/automation.service';
 import { AutomationsPageComponent } from './automations-page.component';
 
 interface PageAccess {
+  ngOnInit(): Promise<void>;
+  confirmNavigation(): Promise<boolean> | boolean;
+  confirmingLeave(): boolean;
+  onDiscardAndLeave(): void;
+  onKeepEditing(): void;
   selectedAutomationId(): string | null;
   selectedAutomation(): Automation | null;
   draftFlows(): ActionFlow[];
@@ -39,6 +45,8 @@ describe('AutomationsPageComponent', () => {
   let automations: jasmine.SpyObj<AutomationService>;
   let toasts: jasmine.SpyObj<ToastService>;
   let stored: Automation[];
+  let queryParams: BehaviorSubject<ParamMap>;
+  let navigate: jasmine.Spy;
 
   function eventFlow(
     triggerId: string,
@@ -101,6 +109,14 @@ describe('AutomationsPageComponent', () => {
     automations.duplicateAutomation.and.resolveTo({ success: true, data: automation('c', 'Alpha (copy)') });
 
     toasts = jasmine.createSpyObj<ToastService>('ToastService', ['show']);
+    queryParams = new BehaviorSubject<ParamMap>(convertToParamMap({}));
+    navigate = jasmine.createSpy('navigate').and.resolveTo(true);
+    const route = {
+      queryParamMap: queryParams,
+      get snapshot() {
+        return { queryParamMap: queryParams.value };
+      },
+    };
 
     TestBed.configureTestingModule({
       imports: [AutomationsPageComponent],
@@ -109,6 +125,8 @@ describe('AutomationsPageComponent', () => {
         { provide: ApiService, useValue: apiSpy },
         { provide: AutomationService, useValue: automations },
         { provide: ToastService, useValue: toasts },
+        { provide: ActivatedRoute, useValue: route },
+        { provide: Router, useValue: { navigate } },
       ],
     })
       .overrideComponent(AutomationsPageComponent, { set: { template: '', imports: [] } });
@@ -166,6 +184,76 @@ describe('AutomationsPageComponent', () => {
 
     expect(page.selectedAutomationId()).toBe('b');
     expect(page.isDirty()).toBeFalse();
+  });
+
+  describe('opened from a reference', () => {
+    it('selects the requested automation instead of the first one', async () => {
+      queryParams.next(convertToParamMap({ id: 'b' }));
+
+      await page.ngOnInit();
+
+      expect(page.selectedAutomationId()).toBe('b');
+    });
+
+    it('drops the request from the address so a later one for the same automation still opens it', async () => {
+      await page.ngOnInit();
+      queryParams.next(convertToParamMap({ id: 'b' }));
+      page.select(stored[0]);
+      queryParams.next(convertToParamMap({ id: 'b' }));
+
+      expect(page.selectedAutomationId()).toBe('b');
+      expect(navigate).toHaveBeenCalledWith([], jasmine.objectContaining({ queryParams: { id: null }, replaceUrl: true }));
+    });
+
+    it('asks before replacing unsaved edits with the requested automation', async () => {
+      await page.ngOnInit();
+      page.onFlowsChange([]);
+
+      queryParams.next(convertToParamMap({ id: 'b' }));
+
+      expect(page.selectedAutomationId()).toBe('a');
+      expect(page.pendingSelection()?.id).toBe('b');
+    });
+
+    it('falls back to the first automation when the requested one no longer exists', async () => {
+      queryParams.next(convertToParamMap({ id: 'gone' }));
+
+      await page.ngOnInit();
+
+      expect(page.selectedAutomationId()).toBe('a');
+    });
+  });
+
+  describe('leaving the page', () => {
+    it('lets the router through while the draft matches what is stored', () => {
+      selectFirst();
+
+      expect(page.confirmNavigation()).toBeTrue();
+      expect(page.confirmingLeave()).toBeFalse();
+    });
+
+    it('holds the navigation and leaves only once the edits are discarded', async () => {
+      selectFirst();
+      page.onFlowsChange([]);
+
+      const leaving = page.confirmNavigation();
+      expect(page.confirmingLeave()).toBeTrue();
+
+      page.onDiscardAndLeave();
+      await expectAsync(leaving as Promise<boolean>).toBeResolvedTo(true);
+    });
+
+    it('stays when the user keeps editing', async () => {
+      selectFirst();
+      page.onFlowsChange([]);
+
+      const leaving = page.confirmNavigation();
+      page.onKeepEditing();
+
+      await expectAsync(leaving as Promise<boolean>).toBeResolvedTo(false);
+      expect(page.selectedAutomationId()).toBe('a');
+      expect(page.confirmingLeave()).toBeFalse();
+    });
   });
 
   it('does not allow saving an invalid flow', () => {

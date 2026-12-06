@@ -1,6 +1,7 @@
 import { provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Subject } from 'rxjs';
+import { ActivatedRoute, ParamMap, Router, convertToParamMap } from '@angular/router';
+import { BehaviorSubject, Subject } from 'rxjs';
 
 import { ActionFlow, Script, ScriptInput, ScriptInputValue, ScriptUsage } from '@macro-deck/runtime';
 import { ApiService, ToastService } from '@shared';
@@ -10,6 +11,7 @@ import { ActionConfigSessionFlusher } from '../../action-builder/services/action
 import { ScriptsPageComponent } from './scripts-page.component';
 
 interface PageAccess {
+  ngOnInit(): Promise<void>;
   selectedScriptId(): string | null;
   selectedScript(): Script | null;
   draftFlows(): ActionFlow[];
@@ -47,6 +49,8 @@ describe('ScriptsPageComponent', () => {
   let scripts: jasmine.SpyObj<ScriptService>;
   let toasts: jasmine.SpyObj<ToastService>;
   let stored: Script[];
+  let queryParams: BehaviorSubject<ParamMap>;
+  let navigate: jasmine.Spy;
 
   function script(
     id: string,
@@ -90,6 +94,14 @@ describe('ScriptsPageComponent', () => {
     scripts.getUsages.and.resolveTo([]);
 
     toasts = jasmine.createSpyObj<ToastService>('ToastService', ['show']);
+    queryParams = new BehaviorSubject<ParamMap>(convertToParamMap({}));
+    navigate = jasmine.createSpy('navigate').and.resolveTo(true);
+    const route = {
+      queryParamMap: queryParams,
+      get snapshot() {
+        return { queryParamMap: queryParams.value };
+      },
+    };
 
     TestBed.configureTestingModule({
       imports: [ScriptsPageComponent],
@@ -98,6 +110,8 @@ describe('ScriptsPageComponent', () => {
         { provide: ApiService, useValue: apiSpy },
         { provide: ScriptService, useValue: scripts },
         { provide: ToastService, useValue: toasts },
+        { provide: ActivatedRoute, useValue: route },
+        { provide: Router, useValue: { navigate } },
       ],
     })
       .overrideComponent(ScriptsPageComponent, { set: { template: '', imports: [] } });
@@ -246,6 +260,26 @@ describe('ScriptsPageComponent', () => {
 
     expect(page.deleteMessage()).toContain('deleted permanently');
     expect(page.deleteMessage()).not.toContain('is run by');
+  });
+
+  describe('opened from a reference', () => {
+    it('selects the requested script instead of the first one', async () => {
+      queryParams.next(convertToParamMap({ id: 'b' }));
+
+      await page.ngOnInit();
+
+      expect(page.selectedScriptId()).toBe('b');
+    });
+
+    it('opens the same script again after another one was picked in between', async () => {
+      await page.ngOnInit();
+      queryParams.next(convertToParamMap({ id: 'b' }));
+      page.select(stored[0]);
+      queryParams.next(convertToParamMap({ id: 'b' }));
+
+      expect(page.selectedScriptId()).toBe('b');
+      expect(navigate).toHaveBeenCalledWith([], jasmine.objectContaining({ queryParams: { id: null }, replaceUrl: true }));
+    });
   });
 
   describe('leaving the page', () => {

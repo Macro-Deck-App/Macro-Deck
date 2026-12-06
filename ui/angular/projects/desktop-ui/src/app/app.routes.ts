@@ -29,7 +29,8 @@ export const routes: Routes = [
       },
       {
         path: 'automations',
-        loadComponent: () => import('./components/pages').then(m => m.AutomationsPageComponent)
+        loadComponent: () => import('./components/pages').then(m => m.AutomationsPageComponent),
+        canDeactivate: [unsavedChangesGuard]
       },
       {
         path: 'approvals',

@@ -588,6 +588,9 @@
   <data name="Automations.DiscardChangesHeading" xml:space="preserve">
     <value>Annuler les modifications</value>
   </data>
+  <data name="Automations.DiscardChangesLeaveMessage" xml:space="preserve">
+    <value>Cette automatisation contient des modifications non enregistrées. Quitter la page et les annuler ?</value>
+  </data>
   <data name="Automations.DiscardChangesMessage" xml:space="preserve">
     <value>Cette automatisation a des modifications non enregistrées. Basculer vers « {name} » et les annuler ?</value>
   </data>
@@ -20584,6 +20587,12 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
   <data name="Variables.Manager.DeleteMessage" xml:space="preserve">
     <value>Veux-tu vraiment supprimer vars.{name} ?</value>
   </data>
+  <data name="Variables.Manager.FindReferencesAction" xml:space="preserve">
+    <value>Rechercher les références</value>
+  </data>
+  <data name="Variables.Manager.NotUsed" xml:space="preserve">
+    <value>Non utilisée</value>
+  </data>
   <data name="Variables.Manager.TypeColor" xml:space="preserve">
     <value>Couleur</value>
   </data>
@@ -20676,6 +20685,14 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
   </data>
   <data name="Variables.Manager.TypeText" xml:space="preserve">
     <value>Texte</value>
+  </data>
+  <data name="Variables.Manager.UsageCount.One" xml:space="preserve">
+    <value>{count} utilisation</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Variables.Manager.UsageCount.Other" xml:space="preserve">
+    <value>{count} utilisations</value>
+    <comment>[plural][count:int]</comment>
   </data>
   <data name="Variables.Manager.ValueUnavailable" xml:space="preserve">
     <value>Valeur actuellement indisponible (le fournisseur n'a rien renvoyé ou la valeur est périmée)</value>
@@ -20783,6 +20800,36 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
   </data>
   <data name="Variables.Picker.PickHeading" xml:space="preserve">
     <value>Choisir une variable</value>
+  </data>
+  <data name="Variables.References.Empty" xml:space="preserve">
+    <value>Cette variable n’est utilisée nulle part.</value>
+  </data>
+  <data name="Variables.References.FoldersHeading" xml:space="preserve">
+    <value>Dossiers</value>
+  </data>
+  <data name="Variables.References.LoadFailed" xml:space="preserve">
+    <value>Impossible de charger les références.</value>
+  </data>
+  <data name="Variables.References.OpenAction" xml:space="preserve">
+    <value>Ouvrir</value>
+  </data>
+  <data name="Variables.References.ProfilesHeading" xml:space="preserve">
+    <value>Profils</value>
+  </data>
+  <data name="Variables.References.TemplateVariablesHeading" xml:space="preserve">
+    <value>Variables de modèle</value>
+  </data>
+  <data name="Variables.References.Title" xml:space="preserve">
+    <value>Où {name} est utilisée</value>
+  </data>
+  <data name="Variables.References.WidgetLabel" xml:space="preserve">
+    <value>{type} « {label} »</value>
+  </data>
+  <data name="Variables.References.WidgetPlace" xml:space="preserve">
+    <value>{profile} / {folder}, colonne {column}, ligne {row}</value>
+  </data>
+  <data name="Variables.References.WidgetsHeading" xml:space="preserve">
+    <value>Widgets</value>
   </data>
   <data name="Variables.Source.Other" xml:space="preserve">
     <value>Autre</value>
