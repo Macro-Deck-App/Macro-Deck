@@ -96,7 +96,7 @@ async function openEditor(page, host, profile, widgetId) {
 }
 
 function actionCard(page, label) {
-  return page.getByRole('button', { name: new RegExp(`^Disable action ${label}\\b`) });
+  return page.getByRole('button', { name: new RegExp(`\\bDisable action ${label}\\b`) });
 }
 
 test('the key combo recorder stores the key per layout and sided modifiers', async ({ page, api, host }) => {
