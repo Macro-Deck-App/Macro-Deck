@@ -1405,6 +1405,29 @@ export class FolderService {
     }
   }
 
+  async batchEditWidgets(
+    editedWidgetId: string,
+    widgetIds: readonly string[],
+    baseline: WidgetData,
+    edited: WidgetData,
+  ): Promise<Result & { skipped?: boolean }> {
+    const type = this.findWidget(editedWidgetId)?.type;
+    if (!type) return { success: false };
+
+    try {
+      const response = await this.api.batchEditWidgets({
+        editedWidgetId,
+        widgetIds: [...widgetIds],
+        baselineData: this.serializeWidgetData(type, baseline),
+        editedData: this.serializeWidgetData(type, edited),
+      });
+      return { success: response.success, skipped: response.skipped, error: this.styleError(response.error) };
+    } catch (error) {
+      console.error('Failed to apply the batch edit:', error);
+      return { success: false };
+    }
+  }
+
   private styleError(error: Result['error']): Result['error'] {
     return error && { ...error, message: resolveLocalizedText(error.message as LocalizedText, this.localization) };
   }

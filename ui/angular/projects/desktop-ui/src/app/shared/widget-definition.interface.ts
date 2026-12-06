@@ -36,6 +36,7 @@ export interface IWidgetEditorComponent {
    */
   reload?: () => void;
   followLiveData?: () => void;
+  editBaseline?: () => import('@macro-deck/runtime').WidgetData | null;
   unsavedChanges?: boolean;
 }
 

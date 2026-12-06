@@ -1517,6 +1517,8 @@ export {
   type LabelTextUpdatedEvent,
   type PasteWidgetStyleRequest,
   type PasteWidgetStyleResponse,
+  type BatchEditWidgetsRequest,
+  type BatchEditWidgetsResponse,
   type SetWidgetPinnedRequest,
   type SetWidgetPinnedResponse,
   type SetWidgetsPinnedRequest,

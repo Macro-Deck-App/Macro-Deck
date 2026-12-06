@@ -71,6 +71,36 @@ test('the Action Button font size survives blur, save and reload', async ({ page
   await expect(page.getByRole('spinbutton', { name: 'Size (%)' })).toHaveValue('23');
 });
 
+test('a font size changed while editing several buttons lands on all of them and leaves their labels alone', async ({ page, api, host }) => {
+  const profile = await api.profile('E2E Batch Edit', { columns: 3, rows: 2 });
+  const buttons = [];
+  for (const [index, label] of ['one', 'two', 'three'].entries()) {
+    buttons.push(await api.actionButton(profile.rootFolder.id, { label, x: index, y: 0 }));
+  }
+  await openDesktopProfile(page, host, profile.name);
+  for (const button of buttons) {
+    await desktopTile(page, button.id).click({ modifiers: ['ControlOrMeta'] });
+  }
+  await expect(page.locator('.widget-chrome.is-selected')).toHaveCount(buttons.length);
+  await desktopTile(page, buttons[1].id).click({ button: 'right' });
+  await page.locator('.menu-item').filter({ hasText: /^\s*Edit 3 widgets\s*$/ }).click();
+  await expect(page.getByText('Loading editor…')).toBeHidden({ timeout: 20_000 });
+  await expect(page.getByText('Editing 3 widgets.', { exact: false })).toBeVisible();
+
+  const size = page.getByRole('spinbutton', { name: 'Size (%)' });
+  await typeInto(size, '23');
+  await blur(page);
+  const apply = page.getByRole('button', { name: 'Apply to 3 widgets', exact: true });
+  await apply.click();
+  await expect(apply).toBeHidden();
+
+  for (const [index, label] of ['one', 'two', 'three'].entries()) {
+    const stored = (await api.findWidget(buttons[index].id)).parsed;
+    expect(stored.fontSize).toBe(23);
+    expect(stored.label).toBe(label);
+  }
+});
+
 test('the History Graph chart maximum keeps every typed digit through save and reload', async ({ page, api, host }) => {
   const profile = await api.profile('E2E Graph Maximum', { columns: 3, rows: 2 });
   await api.variable('e2e_graph_value', { type: 'numeric', value: 0 });

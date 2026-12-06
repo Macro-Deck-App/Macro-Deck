@@ -92,6 +92,7 @@ export class DeckEditorGridComponent implements OnChanges, OnDestroy {
 
   @Output() widgetDelete = new EventEmitter<string>();
   @Output() widgetEdit = new EventEmitter<GridWidget>();
+  @Output() widgetsEdit = new EventEmitter<GridWidget[]>();
   @Output() widgetRun = new EventEmitter<GridWidget>();
   @Output() widgetCopy = new EventEmitter<GridWidget>();
   @Output() widgetCut = new EventEmitter<GridWidget>();
@@ -474,6 +475,18 @@ export class DeckEditorGridComponent implements OnChanges, OnDestroy {
     return hasRunnableFlow(parseStoredFlows(data.flows), DEFAULT_TRIGGER_TYPE);
   }
 
+  menuCanEditSelection(): boolean {
+    const widget = this.contextMenu().widget;
+    if (!widget || this.menuSelectionCount() <= 1) return false;
+    return this.selectedWidgets().every(w => w.type === widget.type);
+  }
+
+  private selectedWidgets(): GridWidget[] {
+    return this.widgets
+      .filter(w => this.selectedWidgetIds.has(w.id))
+      .sort((a, b) => a.y - b.y || a.x - b.x);
+  }
+
   menuAnyPinned(): boolean {
     const widget = this.contextMenu().widget;
     if (!widget) return false;
@@ -502,7 +515,8 @@ export class DeckEditorGridComponent implements OnChanges, OnDestroy {
     if (!widget) return;
     switch (action) {
       case 'edit':
-        this.widgetEdit.emit(widget);
+        if (this.menuCanEditSelection()) this.widgetsEdit.emit(this.selectedWidgets());
+        else this.widgetEdit.emit(widget);
         break;
       case 'run':
         this.widgetRun.emit(widget);

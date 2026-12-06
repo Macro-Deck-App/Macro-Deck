@@ -354,6 +354,58 @@ describe('WidgetConfigurationEditorComponent', () => {
     });
   });
 
+  describe('the baseline a batch edit is compared against', () => {
+    async function openWithProviderDefault(): Promise<{
+      fixture: ComponentFixture<WidgetConfigurationEditorComponent>;
+      edited: GridWidget;
+    }> {
+      const edited = widget({ data: { label: 'Before' } as WidgetData });
+      const fixture = await createFixture(edited);
+      configHandle().root.set(configRoot([
+        propertiesRegion([stringField('label', 'Before'), stringField('seededByProvider', 'default')]),
+      ]));
+      await settle(fixture);
+      return { fixture, edited };
+    }
+
+    it('differs from the draft only in the field the user changed, not in the defaults the tree seeds', async () => {
+      const { fixture, edited } = await openWithProviderDefault();
+      const label = stringField('label', 'Edited');
+
+      fixture.debugElement.injector.get(UiNodeEventBus).emit(label, UiConfigEvents.Change, 'Edited');
+      configHandle().root.set(configRoot([
+        propertiesRegion([label, stringField('seededByProvider', 'default')]),
+      ]));
+      await settle(fixture);
+
+      expect(edited.data).toEqual({ label: 'Edited', seededByProvider: 'default' } as unknown as WidgetData);
+      expect(fixture.componentInstance.editBaseline())
+        .toEqual({ label: 'Before', seededByProvider: 'default' } as unknown as WidgetData);
+    });
+
+    it('stays what the widget was opened with when the session is reopened with an edited draft', async () => {
+      const { fixture } = await openWithProviderDefault();
+
+      fixture.componentRef.setInput('widget', widget({ data: { label: 'After' } as WidgetData }));
+      fixture.componentInstance.reload();
+      await settle(fixture);
+      configHandle2().root.set(configRoot([propertiesRegion([stringField('label', 'After')])]));
+      await settle(fixture);
+
+      expect(fixture.componentInstance.editBaseline())
+        .toEqual({ label: 'Before', seededByProvider: 'default' } as unknown as WidgetData);
+    });
+
+    it('hands out a copy, so a caller cannot change what later edits are compared against', async () => {
+      const { fixture } = await openWithProviderDefault();
+
+      (fixture.componentInstance.editBaseline() as unknown as Record<string, unknown>)['label'] = 'Tampered';
+
+      expect(fixture.componentInstance.editBaseline())
+        .toEqual({ label: 'Before', seededByProvider: 'default' } as unknown as WidgetData);
+    });
+  });
+
   describe('following a live change of the stored widget', () => {
     const OLD = '#3b82f6';
     const NEW = '#ef4444';

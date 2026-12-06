@@ -3310,6 +3310,12 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
   <data name="Errors.Variables.ValueNotAccepted" xml:space="preserve">
     <value>Nilai tidak dapat digunakan untuk variabel ini.</value>
   </data>
+  <data name="Errors.Widgets.BatchEditMixedTypes" xml:space="preserve">
+    <value>Hanya widget dengan jenis yang sama yang dapat diedit bersama.</value>
+  </data>
+  <data name="Errors.Widgets.BatchEditRejected" xml:space="preserve">
+    <value>Perubahan ini tidak dapat diterapkan ke pilihan ini.</value>
+  </data>
   <data name="Errors.Widgets.DataMustBeJsonObject" xml:space="preserve">
     <value>Data widget harus berupa objek JSON.</value>
   </data>
@@ -21054,6 +21060,34 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
   <data name="WidgetEditor.Page.BackToDeck" xml:space="preserve">
     <value>Kembali ke deck</value>
   </data>
+  <data name="WidgetEditor.Page.BatchApplyLabel.One" xml:space="preserve">
+    <value>Terapkan ke {count} widget</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="WidgetEditor.Page.BatchApplyLabel.Other" xml:space="preserve">
+    <value>Terapkan ke {count} widget</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="WidgetEditor.Page.BatchBanner.One" xml:space="preserve">
+    <value>Mengedit {count} widget. Nilai yang ditampilkan berasal dari salah satunya. Hanya yang diubah yang diterapkan ke semuanya. Status dan tindakan yang sudah ada diedit per widget.</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="WidgetEditor.Page.BatchBanner.Other" xml:space="preserve">
+    <value>Mengedit {count} widget. Nilai yang ditampilkan berasal dari salah satunya. Hanya yang diubah yang diterapkan ke semuanya. Status dan tindakan yang sudah ada diedit per widget.</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="WidgetEditor.Page.BatchButtonNotice" xml:space="preserve">
+    <value>Ikon dan teks label tidak diterapkan ke tombol dengan beberapa status. Label tambahan diedit per tombol.</value>
+  </data>
+  <data name="WidgetEditor.Page.BatchFailedToast" xml:space="preserve">
+    <value>Tidak dapat menerapkan perubahan ke semua widget</value>
+  </data>
+  <data name="WidgetEditor.Page.BatchSkippedToast" xml:space="preserve">
+    <value>Beberapa perubahan tidak diterapkan. Status, tindakan yang sudah ada, dan label tambahan diedit per widget, serta ikon dan teks label tidak diterapkan ke tombol dengan beberapa status.</value>
+  </data>
+  <data name="WidgetEditor.Page.BatchUnsavedChangesMessage" xml:space="preserve">
+    <value>Perubahan belum diterapkan ke widget yang dipilih.</value>
+  </data>
   <data name="WidgetEditor.Page.CutMoveFailedToast" xml:space="preserve">
     <value>Aksi yang dipindahkan tidak dapat dihapus dari lokasi asalnya</value>
   </data>
@@ -21625,6 +21659,14 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
   </data>
   <data name="Widgets.ContextMenu.Edit" xml:space="preserve">
     <value>Edit</value>
+  </data>
+  <data name="Widgets.ContextMenu.EditCount.One" xml:space="preserve">
+    <value>Edit {count} widget</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.ContextMenu.EditCount.Other" xml:space="preserve">
+    <value>Edit {count} widget</value>
+    <comment>[plural]</comment>
   </data>
   <data name="Widgets.ContextMenu.EveryFolderInProfile" xml:space="preserve">
     <value>Setiap folder di profil ini</value>

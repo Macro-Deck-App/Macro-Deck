@@ -3310,6 +3310,12 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
   <data name="Errors.Variables.ValueNotAccepted" xml:space="preserve">
     <value>Der Wert kann für diese Variable nicht verwendet werden.</value>
   </data>
+  <data name="Errors.Widgets.BatchEditMixedTypes" xml:space="preserve">
+    <value>Nur Widgets desselben Typs können gemeinsam bearbeitet werden.</value>
+  </data>
+  <data name="Errors.Widgets.BatchEditRejected" xml:space="preserve">
+    <value>Diese Änderungen können auf diese Auswahl nicht angewendet werden.</value>
+  </data>
   <data name="Errors.Widgets.DataMustBeJsonObject" xml:space="preserve">
     <value>Die Widget-Daten müssen ein JSON-Objekt sein.</value>
   </data>
@@ -21051,6 +21057,34 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
   <data name="WidgetEditor.Page.BackToDeck" xml:space="preserve">
     <value>Zurück zum Deck</value>
   </data>
+  <data name="WidgetEditor.Page.BatchApplyLabel.One" xml:space="preserve">
+    <value>Auf {count} Widget anwenden</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="WidgetEditor.Page.BatchApplyLabel.Other" xml:space="preserve">
+    <value>Auf {count} Widgets anwenden</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="WidgetEditor.Page.BatchBanner.One" xml:space="preserve">
+    <value>{count} Widget wird bearbeitet. Nur was du änderst, wird angewendet. Zustände und bestehende Aktionen werden pro Widget bearbeitet.</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="WidgetEditor.Page.BatchBanner.Other" xml:space="preserve">
+    <value>{count} Widgets werden bearbeitet. Die angezeigten Werte stammen von einem davon. Nur was du änderst, wird auf alle angewendet. Zustände und bestehende Aktionen werden pro Widget bearbeitet.</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="WidgetEditor.Page.BatchButtonNotice" xml:space="preserve">
+    <value>Symbol und Beschriftungstext werden nicht auf Buttons mit mehreren Zuständen angewendet. Zusätzliche Beschriftungen werden pro Button bearbeitet.</value>
+  </data>
+  <data name="WidgetEditor.Page.BatchFailedToast" xml:space="preserve">
+    <value>Die Änderungen konnten nicht auf alle Widgets angewendet werden</value>
+  </data>
+  <data name="WidgetEditor.Page.BatchSkippedToast" xml:space="preserve">
+    <value>Einige Änderungen wurden nicht angewendet. Zustände, bestehende Aktionen und zusätzliche Beschriftungen werden pro Widget bearbeitet, und Symbol und Beschriftungstext werden nicht auf Buttons mit mehreren Zuständen angewendet.</value>
+  </data>
+  <data name="WidgetEditor.Page.BatchUnsavedChangesMessage" xml:space="preserve">
+    <value>Die Änderungen wurden noch nicht auf die ausgewählten Widgets angewendet.</value>
+  </data>
   <data name="WidgetEditor.Page.CutMoveFailedToast" xml:space="preserve">
     <value>Die verschobene Aktion konnte an der Ausschneide-Stelle nicht entfernt werden</value>
   </data>
@@ -21604,6 +21638,14 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
   </data>
   <data name="Widgets.ContextMenu.Edit" xml:space="preserve">
     <value>Bearbeiten</value>
+  </data>
+  <data name="Widgets.ContextMenu.EditCount.One" xml:space="preserve">
+    <value>{count} Widget bearbeiten</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Widgets.ContextMenu.EditCount.Other" xml:space="preserve">
+    <value>{count} Widgets bearbeiten</value>
+    <comment>[plural]</comment>
   </data>
   <data name="Widgets.ContextMenu.EveryFolderInProfile" xml:space="preserve">
     <value>Jeder Ordner in diesem Profil</value>

@@ -3,12 +3,14 @@
     <div class="editor-header-start">
       <h1 class="editor-title">{{ widgetTypeName }}</h1>
     </div>
-    <shared-segmented-control
-      class="editor-mode-switch"
-      [ariaLabel]="'macrodeck.app:WidgetEditor.Page.EditorModeAriaLabel' | translate"
-      [options]="modeOptions()"
-      [value]="mode()"
-      (valueChange)="onModeChange($event)" />
+    @if (!batchMode()) {
+      <shared-segmented-control
+        class="editor-mode-switch"
+        [ariaLabel]="'macrodeck.app:WidgetEditor.Page.EditorModeAriaLabel' | translate"
+        [options]="modeOptions()"
+        [value]="mode()"
+        (valueChange)="onModeChange($event)" />
+    }
     <shared-cursor-position class="editor-cursor-position" />
   </div>
 
@@ -24,6 +26,17 @@
              component when editorRef is still null, so hiding this pane behind an @if would strand
              editorRef non-null with the component gone, and the visual editor would never come back. -->
         <div class="editor-pane" [class.editor-pane--hidden]="mode() !== 'visual'">
+          @if (batchMode()) {
+            <div class="editor-batch-banner" role="note">
+              <span class="icon icon-info icon-sm" aria-hidden="true"></span>
+              <p>
+                {{ batchBanner() }}
+                @if (batchButtonNotice()) {
+                  {{ 'macrodeck.app:WidgetEditor.Page.BatchButtonNotice' | translate }}
+                }
+              </p>
+            </div>
+          }
           @if (editorError()) {
             <div class="editor-load-error">
               <span class="icon icon-alert-triangle icon-lg" aria-hidden="true"></span>
@@ -94,7 +107,7 @@
     [message]="leaveMessage()"
     [confirmText]="'macrodeck.app:WidgetEditor.Page.DiscardChangesAction' | translate"
     [cancelText]="'macrodeck.app:WidgetEditor.Page.KeepEditingAction' | translate"
-    [altText]="canSave() ? ('macrodeck.app:WidgetEditor.Page.SaveAndCloseLabel' | translate) : ''"
+    [altText]="leaveSaveLabel()"
     [danger]="true"
     (confirm)="onDiscardChanges()"
     (cancel)="onKeepEditing()"

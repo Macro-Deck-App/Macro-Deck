@@ -180,6 +180,8 @@ export class WidgetConfigurationEditorComponent implements IWidgetEditorComponen
   private lastShownDraft: WidgetData | null = null;
   private lastOpenedDraft: WidgetData | null = null;
 
+  private baseline: WidgetData | null = null;
+
   private treeDraft: WidgetData | null = null;
 
   private builtIn = false;
@@ -238,6 +240,10 @@ export class WidgetConfigurationEditorComponent implements IWidgetEditorComponen
 
     if (!this.seenTree) {
       this.seenTree = true;
+      // Kept from the first session only: a later one opens with the draft, edits included.
+      if (!this.baseline && this.openedWith) {
+        this.baseline = composeConfigDraft(root, structuredClone(this.openedWith) as unknown as Draft) as unknown as WidgetData;
+      }
       if (!deepEqual(this.widget.data, this.openedWith)) this.reopen();
       else this.lastOpenedDraft = this.rememberShownDraft();
       return;
@@ -268,6 +274,10 @@ export class WidgetConfigurationEditorComponent implements IWidgetEditorComponen
     // produce itself is worth it.
     if (deepEqual(this.widget.data, this.treeDraft)) return;
     this.reopen();
+  }
+
+  editBaseline(): WidgetData | null {
+    return this.baseline ? structuredClone(this.baseline) : null;
   }
 
   followLiveData(): void {

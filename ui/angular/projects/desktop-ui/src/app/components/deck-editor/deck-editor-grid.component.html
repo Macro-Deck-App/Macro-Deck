@@ -121,6 +121,7 @@
     [pinScope]="contextMenu().widget?.pinScope"
     [selectionCount]="menuSelectionCount()"
     [canRun]="menuCanRun()"
+    [canEditSelection]="menuCanEditSelection()"
     (action)="onContextMenuAction($event)"
     (closed)="closeContextMenu()">
   </shared-widget-context-menu>

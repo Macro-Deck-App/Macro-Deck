@@ -37,6 +37,7 @@ export class WidgetContextMenuComponent {
   readonly pinScope = input<PinScope | undefined>(undefined);
   readonly selectionCount = input(1);
   readonly canRun = input(false);
+  readonly canEditSelection = input(false);
 
   readonly action = output<WidgetContextMenuAction>();
   readonly closed = output<void>();
@@ -76,6 +77,7 @@ export class WidgetContextMenuComponent {
       };
 
       return [
+        ...(this.canEditSelection() ? [{ id: 'edit', label: t(AppStrings.Widgets.ContextMenu.EditCount, { count }), icon: 'icon-pencil' } as ContextMenuItem] : []),
         { id: 'copy', label: t(AppStrings.Widgets.ContextMenu.CopyCount, { count }), icon: 'icon-copy' },
         { id: 'cut', label: t(AppStrings.Widgets.ContextMenu.Cut), icon: 'icon-scissors' },
         pasteStyleItem,
