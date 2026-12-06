@@ -17371,6 +17371,43 @@ This portable copy does not update itself. Download the portable ZIP from the Ma
   <data name="Settings.Developer.ModeLabel" xml:space="preserve">
     <value>Developer Mode</value>
   </data>
+  <data name="Settings.Devices.Cleanup.Action" xml:space="preserve">
+    <value>Clean up</value>
+  </data>
+  <data name="Settings.Devices.Cleanup.Apply" xml:space="preserve">
+    <value>Select devices</value>
+  </data>
+  <data name="Settings.Devices.Cleanup.Custom" xml:space="preserve">
+    <value>Custom…</value>
+  </data>
+  <data name="Settings.Devices.Cleanup.CustomHeading" xml:space="preserve">
+    <value>Select inactive devices</value>
+  </data>
+  <data name="Settings.Devices.Cleanup.CustomInvalid" xml:space="preserve">
+    <value>Enter a whole number of 1 or more.</value>
+  </data>
+  <data name="Settings.Devices.Cleanup.CustomLabel" xml:space="preserve">
+    <value>Inactive for at least this many days</value>
+  </data>
+  <data name="Settings.Devices.Cleanup.InactiveFor.One" xml:space="preserve">
+    <value>Inactive for {count} day</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Cleanup.InactiveFor.Other" xml:space="preserve">
+    <value>Inactive for {count} days</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Cleanup.NoResult" xml:space="preserve">
+    <value>No inactive devices found. Connected, pinned devices and this device are never selected.</value>
+  </data>
+  <data name="Settings.Devices.Cleanup.Result.One" xml:space="preserve">
+    <value>{count} inactive device selected</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Cleanup.Result.Other" xml:space="preserve">
+    <value>{count} inactive devices selected</value>
+    <comment>[plural][count:int]</comment>
+  </data>
   <data name="Settings.Devices.ClientTypeAdminUi" xml:space="preserve">
     <value>Admin UI</value>
   </data>
@@ -17403,6 +17440,29 @@ This portable copy does not update itself. Download the portable ZIP from the Ma
   <data name="Settings.Devices.EmptyMessage" xml:space="preserve">
     <value>Devices that sign in to Macro Deck appear here.</value>
   </data>
+  <data name="Settings.Devices.Filter.Action" xml:space="preserve">
+    <value>Filter</value>
+  </data>
+  <data name="Settings.Devices.Filter.EmptyHeading" xml:space="preserve">
+    <value>No device matches the filters</value>
+  </data>
+  <data name="Settings.Devices.Filter.EmptyMessage" xml:space="preserve">
+    <value>Change or clear the filters to see more devices.</value>
+  </data>
+  <data name="Settings.Devices.Filter.ProvidersHeading" xml:space="preserve">
+    <value>Provided by</value>
+  </data>
+  <data name="Settings.Devices.Filter.ShownCount.One" xml:space="preserve">
+    <value>{shown} of {count} device</value>
+    <comment>[plural][count:int][shown:int] count is the total number of devices, shown the number left by the filters.</comment>
+  </data>
+  <data name="Settings.Devices.Filter.ShownCount.Other" xml:space="preserve">
+    <value>{shown} of {count} devices</value>
+    <comment>[plural][count:int][shown:int] count is the total number of devices, shown the number left by the filters.</comment>
+  </data>
+  <data name="Settings.Devices.Filter.TypesHeading" xml:space="preserve">
+    <value>Type</value>
+  </data>
   <data name="Settings.Devices.LastSeenPrefix" xml:space="preserve">
     <value>last seen {time}</value>
     <comment>[time:string]</comment>
@@ -17422,6 +17482,18 @@ This portable copy does not update itself. Download the portable ZIP from the Ma
   <data name="Settings.Devices.LogoutConfirmMessage" xml:space="preserve">
     <value>{name} will be signed out and disconnected. It will need to sign in again.</value>
     <comment>[name:string]</comment>
+  </data>
+  <data name="Settings.Devices.Pin.Failed" xml:space="preserve">
+    <value>Could not change the pin</value>
+  </data>
+  <data name="Settings.Devices.Pin.PinAction" xml:space="preserve">
+    <value>Pin to top</value>
+  </data>
+  <data name="Settings.Devices.Pin.PinnedMarker" xml:space="preserve">
+    <value>Pinned</value>
+  </data>
+  <data name="Settings.Devices.Pin.UnpinAction" xml:space="preserve">
+    <value>Unpin</value>
   </data>
   <data name="Settings.Devices.ProvidedBy" xml:space="preserve">
     <value>Provided by {provider}</value>
@@ -17542,6 +17614,64 @@ This portable copy does not update itself. Download the portable ZIP from the Ma
   <data name="Settings.Devices.ScreenSaver.Unavailable" xml:space="preserve">
     <value>Unavailable</value>
   </data>
+  <data name="Settings.Devices.Selection.CheckboxAriaLabel" xml:space="preserve">
+    <value>Select {name}</value>
+  </data>
+  <data name="Settings.Devices.Selection.ConfirmHeading" xml:space="preserve">
+    <value>Remove devices permanently?</value>
+  </data>
+  <data name="Settings.Devices.Selection.ConfirmMessage.One" xml:space="preserve">
+    <value>{count} device will be permanently removed, signed out, and disconnected. It can sign in again as a new device.</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.ConfirmMessage.Other" xml:space="preserve">
+    <value>{count} devices will be permanently removed, signed out, and disconnected. They can sign in again as new devices.</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.ConfirmMessageConnected.One" xml:space="preserve">
+    <value>{count} selected device is connected right now.</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.ConfirmMessageConnected.Other" xml:space="preserve">
+    <value>{count} selected devices are connected right now.</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.DeselectAll" xml:space="preserve">
+    <value>Deselect all</value>
+  </data>
+  <data name="Settings.Devices.Selection.FailedToast.One" xml:space="preserve">
+    <value>{count} device could not be removed</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.FailedToast.Other" xml:space="preserve">
+    <value>{count} devices could not be removed</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.RemoveSelected" xml:space="preserve">
+    <value>Remove selected</value>
+  </data>
+  <data name="Settings.Devices.Selection.RemovedToast.One" xml:space="preserve">
+    <value>{count} device removed</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.RemovedToast.Other" xml:space="preserve">
+    <value>{count} devices removed</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.SelectedCount.One" xml:space="preserve">
+    <value>{count} device selected</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.SelectedCount.Other" xml:space="preserve">
+    <value>{count} devices selected</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.Start" xml:space="preserve">
+    <value>Select</value>
+  </data>
+  <data name="Settings.Devices.Selection.ThisDeviceDisabledTitle" xml:space="preserve">
+    <value>This device can only be removed from its own menu</value>
+  </data>
   <data name="Settings.Devices.SettingsButton.HiddenLine" xml:space="preserve">
     <value>Settings button hidden: swipe in from the left edge</value>
   </data>
@@ -17556,6 +17686,30 @@ This portable copy does not update itself. Download the portable ZIP from the Ma
   </data>
   <data name="Settings.Devices.SignedOutMarker" xml:space="preserve">
     <value>Signed out</value>
+  </data>
+  <data name="Settings.Devices.Sort.Class" xml:space="preserve">
+    <value>Device class</value>
+  </data>
+  <data name="Settings.Devices.Sort.LastActiveNewest" xml:space="preserve">
+    <value>Recently active first</value>
+  </data>
+  <data name="Settings.Devices.Sort.LastActiveOldest" xml:space="preserve">
+    <value>Least recently active first</value>
+  </data>
+  <data name="Settings.Devices.Sort.NameAsc" xml:space="preserve">
+    <value>Name (A–Z)</value>
+  </data>
+  <data name="Settings.Devices.Sort.NameDesc" xml:space="preserve">
+    <value>Name (Z–A)</value>
+  </data>
+  <data name="Settings.Devices.Sort.OfflineFirst" xml:space="preserve">
+    <value>Offline first</value>
+  </data>
+  <data name="Settings.Devices.Sort.OnlineFirst" xml:space="preserve">
+    <value>Online first</value>
+  </data>
+  <data name="Settings.Devices.Sort.Type" xml:space="preserve">
+    <value>Device type</value>
   </data>
   <data name="Settings.Devices.StartupProfileDefault" xml:space="preserve">
     <value>Default</value>

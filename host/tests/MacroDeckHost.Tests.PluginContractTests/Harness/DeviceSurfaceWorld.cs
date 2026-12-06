@@ -271,6 +271,17 @@ internal sealed class ContractDeviceRepository : IDeviceRepository
 		return Task.FromResult(device is not null);
 	}
 
+	public Task<bool> SetPinned(Guid id, bool pinned)
+	{
+		var device = Devices.FirstOrDefault(device => device.Id == id);
+		if (device is not null)
+		{
+			device.Pinned = pinned;
+		}
+
+		return Task.FromResult(device is not null);
+	}
+
 	public Task<IReadOnlyList<(Guid Id, DateTime? SessionsRevokedAt)>> GetSessionRevocations()
 	{
 		return Task.FromResult<IReadOnlyList<(Guid Id, DateTime? SessionsRevokedAt)>>([

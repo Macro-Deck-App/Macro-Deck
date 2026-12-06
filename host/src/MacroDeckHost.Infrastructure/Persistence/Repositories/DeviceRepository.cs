@@ -73,6 +73,17 @@ public class DeviceRepository : IDeviceRepository
 		return updated > 0;
 	}
 
+	public async Task<bool> SetPinned(Guid id, bool pinned)
+	{
+		var updated = await _context.Devices
+			.Where(d => d.Id == id)
+			.ExecuteUpdateAsync(s => s.SetProperty(d => d.Pinned, pinned));
+
+		await ReloadTracked(id);
+
+		return updated > 0;
+	}
+
 	public async Task<bool> ClaimStarterProfile(Guid id)
 	{
 		var updated = await _context.Devices

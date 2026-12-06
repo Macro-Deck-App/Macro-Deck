@@ -107,7 +107,7 @@
                 <span class="detail-value">{{ variablesCount() }}<span class="icon icon-chevron-right icon-xs capability-link-chevron"></span></span>
               </button>
               @for (row of capabilityRows(); track row.kind) {
-                @if (row.page || row.settingsSection) {
+                @if (row.page || row.route) {
                   <button
                     type="button"
                     class="detail-field capability-link"

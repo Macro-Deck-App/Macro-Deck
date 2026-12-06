@@ -187,6 +187,13 @@ describe('NavigationService', () => {
     expect(service.isSidebarCollapsed()).toBeTrue();
   });
 
+  it('lists Devices in the main navigation, linking to the Devices page', () => {
+    const item = service.mainNavGroups().flat().find(entry => entry.id === 'devices');
+    expect(item?.route).toBe('/devices');
+    expect(item?.label).toBe('Devices');
+    expect(item?.icon).toBe('monitor-smartphone');
+  });
+
   it('has no standalone Logs entry - the log viewer is a Developer tab', () => {
     expect(service.bottomNavItems().map(i => i.id)).toEqual(['notifications', 'developer', 'settings']);
   });

@@ -17368,6 +17368,43 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
   <data name="Settings.Developer.ModeLabel" xml:space="preserve">
     <value>डेवलपर मोड</value>
   </data>
+  <data name="Settings.Devices.Cleanup.Action" xml:space="preserve">
+    <value>साफ़ करें</value>
+  </data>
+  <data name="Settings.Devices.Cleanup.Apply" xml:space="preserve">
+    <value>डिवाइस चुनें</value>
+  </data>
+  <data name="Settings.Devices.Cleanup.Custom" xml:space="preserve">
+    <value>कस्टम…</value>
+  </data>
+  <data name="Settings.Devices.Cleanup.CustomHeading" xml:space="preserve">
+    <value>निष्क्रिय डिवाइस चुनें</value>
+  </data>
+  <data name="Settings.Devices.Cleanup.CustomInvalid" xml:space="preserve">
+    <value>1 या उससे बड़ी पूर्ण संख्या दर्ज करें।</value>
+  </data>
+  <data name="Settings.Devices.Cleanup.CustomLabel" xml:space="preserve">
+    <value>कम से कम इतने दिन निष्क्रिय</value>
+  </data>
+  <data name="Settings.Devices.Cleanup.InactiveFor.One" xml:space="preserve">
+    <value>निष्क्रिय दिन: {count}</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Cleanup.InactiveFor.Other" xml:space="preserve">
+    <value>निष्क्रिय दिन: {count}</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Cleanup.NoResult" xml:space="preserve">
+    <value>कोई निष्क्रिय डिवाइस नहीं मिला। कनेक्टेड डिवाइस, पिन किए गए डिवाइस और यह डिवाइस कभी नहीं चुने जाते।</value>
+  </data>
+  <data name="Settings.Devices.Cleanup.Result.One" xml:space="preserve">
+    <value>चुने गए निष्क्रिय डिवाइस: {count}</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Cleanup.Result.Other" xml:space="preserve">
+    <value>चुने गए निष्क्रिय डिवाइस: {count}</value>
+    <comment>[plural][count:int]</comment>
+  </data>
   <data name="Settings.Devices.ClientTypeAdminUi" xml:space="preserve">
     <value>एडमिन UI</value>
   </data>
@@ -17400,6 +17437,29 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
   <data name="Settings.Devices.EmptyMessage" xml:space="preserve">
     <value>Macro Deck में साइन इन करने वाले डिवाइस यहाँ दिखेंगे।</value>
   </data>
+  <data name="Settings.Devices.Filter.Action" xml:space="preserve">
+    <value>फ़िल्टर</value>
+  </data>
+  <data name="Settings.Devices.Filter.EmptyHeading" xml:space="preserve">
+    <value>कोई डिवाइस फ़िल्टर से मेल नहीं खाता</value>
+  </data>
+  <data name="Settings.Devices.Filter.EmptyMessage" xml:space="preserve">
+    <value>और डिवाइस देखने के लिए फ़िल्टर बदलें या साफ़ करें।</value>
+  </data>
+  <data name="Settings.Devices.Filter.ProvidersHeading" xml:space="preserve">
+    <value>प्रदाता</value>
+  </data>
+  <data name="Settings.Devices.Filter.ShownCount.One" xml:space="preserve">
+    <value>दिखाए गए: {count} में से {shown}</value>
+    <comment>[plural][count:int][shown:int] count is the total number of devices, shown the number left by the filters.</comment>
+  </data>
+  <data name="Settings.Devices.Filter.ShownCount.Other" xml:space="preserve">
+    <value>दिखाए गए: {count} में से {shown}</value>
+    <comment>[plural][count:int][shown:int] count is the total number of devices, shown the number left by the filters.</comment>
+  </data>
+  <data name="Settings.Devices.Filter.TypesHeading" xml:space="preserve">
+    <value>प्रकार</value>
+  </data>
   <data name="Settings.Devices.LastSeenPrefix" xml:space="preserve">
     <value>आखिरी बार {time} पर देखा गया</value>
     <comment>[time:string]</comment>
@@ -17419,6 +17479,18 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
   <data name="Settings.Devices.LogoutConfirmMessage" xml:space="preserve">
     <value>{name} साइन आउट और डिस्कनेक्ट हो जाएगा। उसे फिर से साइन इन करना होगा।</value>
     <comment>[name:string]</comment>
+  </data>
+  <data name="Settings.Devices.Pin.Failed" xml:space="preserve">
+    <value>पिन नहीं बदला जा सका</value>
+  </data>
+  <data name="Settings.Devices.Pin.PinAction" xml:space="preserve">
+    <value>सबसे ऊपर पिन करें</value>
+  </data>
+  <data name="Settings.Devices.Pin.PinnedMarker" xml:space="preserve">
+    <value>पिन किया गया</value>
+  </data>
+  <data name="Settings.Devices.Pin.UnpinAction" xml:space="preserve">
+    <value>अनपिन करें</value>
   </data>
   <data name="Settings.Devices.ProvidedBy" xml:space="preserve">
     <value>{provider} द्वारा प्रदान किया गया</value>
@@ -17539,6 +17611,64 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
   <data name="Settings.Devices.ScreenSaver.Unavailable" xml:space="preserve">
     <value>उपलब्ध नहीं</value>
   </data>
+  <data name="Settings.Devices.Selection.CheckboxAriaLabel" xml:space="preserve">
+    <value>{name} चुनें</value>
+  </data>
+  <data name="Settings.Devices.Selection.ConfirmHeading" xml:space="preserve">
+    <value>डिवाइस स्थायी रूप से निकालें?</value>
+  </data>
+  <data name="Settings.Devices.Selection.ConfirmMessage.One" xml:space="preserve">
+    <value>निकाले जाने वाले डिवाइस: {count}। वे स्थायी रूप से निकाल दिए जाएंगे, साइन आउट और डिस्कनेक्ट हो जाएंगे। वे नए डिवाइस के रूप में फिर से साइन इन कर सकते हैं।</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.ConfirmMessage.Other" xml:space="preserve">
+    <value>निकाले जाने वाले डिवाइस: {count}। वे स्थायी रूप से निकाल दिए जाएंगे, साइन आउट और डिस्कनेक्ट हो जाएंगे। वे नए डिवाइस के रूप में फिर से साइन इन कर सकते हैं।</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.ConfirmMessageConnected.One" xml:space="preserve">
+    <value>चुने गए डिवाइस जो अभी कनेक्टेड हैं: {count}।</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.ConfirmMessageConnected.Other" xml:space="preserve">
+    <value>चुने गए डिवाइस जो अभी कनेक्टेड हैं: {count}।</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.DeselectAll" xml:space="preserve">
+    <value>सभी का चयन हटाएं</value>
+  </data>
+  <data name="Settings.Devices.Selection.FailedToast.One" xml:space="preserve">
+    <value>डिवाइस जिन्हें निकाला नहीं जा सका: {count}</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.FailedToast.Other" xml:space="preserve">
+    <value>डिवाइस जिन्हें निकाला नहीं जा सका: {count}</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.RemoveSelected" xml:space="preserve">
+    <value>चुने गए निकालें</value>
+  </data>
+  <data name="Settings.Devices.Selection.RemovedToast.One" xml:space="preserve">
+    <value>निकाले गए डिवाइस: {count}</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.RemovedToast.Other" xml:space="preserve">
+    <value>निकाले गए डिवाइस: {count}</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.SelectedCount.One" xml:space="preserve">
+    <value>चुने गए डिवाइस: {count}</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.SelectedCount.Other" xml:space="preserve">
+    <value>चुने गए डिवाइस: {count}</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.Start" xml:space="preserve">
+    <value>चुनें</value>
+  </data>
+  <data name="Settings.Devices.Selection.ThisDeviceDisabledTitle" xml:space="preserve">
+    <value>यह डिवाइस केवल अपने मेनू से निकाला जा सकता है</value>
+  </data>
   <data name="Settings.Devices.SettingsButton.HiddenLine" xml:space="preserve">
     <value>सेटिंग्स बटन छिपा है: बाएँ किनारे से स्वाइप करें</value>
   </data>
@@ -17553,6 +17683,30 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
   </data>
   <data name="Settings.Devices.SignedOutMarker" xml:space="preserve">
     <value>साइन आउट</value>
+  </data>
+  <data name="Settings.Devices.Sort.Class" xml:space="preserve">
+    <value>डिवाइस वर्ग</value>
+  </data>
+  <data name="Settings.Devices.Sort.LastActiveNewest" xml:space="preserve">
+    <value>हाल में सक्रिय पहले</value>
+  </data>
+  <data name="Settings.Devices.Sort.LastActiveOldest" xml:space="preserve">
+    <value>सबसे लंबे समय से निष्क्रिय पहले</value>
+  </data>
+  <data name="Settings.Devices.Sort.NameAsc" xml:space="preserve">
+    <value>नाम (A–Z)</value>
+  </data>
+  <data name="Settings.Devices.Sort.NameDesc" xml:space="preserve">
+    <value>नाम (Z–A)</value>
+  </data>
+  <data name="Settings.Devices.Sort.OfflineFirst" xml:space="preserve">
+    <value>पहले ऑफ़लाइन</value>
+  </data>
+  <data name="Settings.Devices.Sort.OnlineFirst" xml:space="preserve">
+    <value>पहले ऑनलाइन</value>
+  </data>
+  <data name="Settings.Devices.Sort.Type" xml:space="preserve">
+    <value>डिवाइस प्रकार</value>
   </data>
   <data name="Settings.Devices.StartupProfileDefault" xml:space="preserve">
     <value>डिफ़ॉल्ट</value>

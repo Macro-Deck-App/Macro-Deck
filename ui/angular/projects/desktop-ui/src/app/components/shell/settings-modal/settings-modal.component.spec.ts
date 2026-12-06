@@ -1,5 +1,6 @@
 import { provideZonelessChangeDetection, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Router } from '@angular/router';
 import { EMPTY, Subject } from 'rxjs';
 import { DeveloperSettingsChangedEvent, LogEntryLevel } from '@macro-deck/runtime';
 import { ApiService, LocalizationService } from '@shared';
@@ -620,6 +621,20 @@ describe('SettingsModalComponent', () => {
 
     expect(account().compareDocumentPosition(rail()) & Node.DOCUMENT_POSITION_FOLLOWING)
       .toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  });
+
+  it('opens the Devices page from its settings entry and closes the settings', () => {
+    const navigate = spyOn(TestBed.inject(Router), 'navigateByUrl').and.resolveTo(true);
+    service.open('network');
+    fixture.detectChanges();
+
+    const devices = Array.from(fixture.nativeElement.querySelectorAll('.settings-nav__item') as NodeListOf<HTMLButtonElement>)
+      .find(item => item.textContent?.trim() === 'Devices');
+    devices!.click();
+
+    expect(navigate).toHaveBeenCalledWith('/devices');
+    expect(service.isOpen()).toBeFalse();
+    expect(service.activeCategory()).toBe('network');
   });
 
   it('switches to the account pane and labels it, without adding it to the category rail', () => {

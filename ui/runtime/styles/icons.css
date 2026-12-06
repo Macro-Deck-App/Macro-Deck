@@ -329,6 +329,10 @@
   mask-image: url('./icons/device-desktop.svg');
   -webkit-mask-image: url('./icons/device-desktop.svg');
 }
+.icon-monitor-smartphone {
+  mask-image: url('./icons/monitor-smartphone.svg');
+  -webkit-mask-image: url('./icons/monitor-smartphone.svg');
+}
 .icon-device-laptop {
   mask-image: url('./icons/device-laptop.svg');
   -webkit-mask-image: url('./icons/device-laptop.svg');

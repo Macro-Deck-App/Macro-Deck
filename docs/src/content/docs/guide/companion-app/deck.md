@@ -139,7 +139,7 @@ and does nothing else on the computer.
 
 ## What the computer controls
 
-Macro Deck decides a few things for each device, under **Settings > Devices** on the computer:
+Macro Deck decides a few things for each device, on the **Devices** page on the computer:
 
 - **Startup profile** and **Open profile on device**: which profile the device shows.
 - **Screensaver**: after the device sits idle for a while, it shows a clock or what is playing. The first

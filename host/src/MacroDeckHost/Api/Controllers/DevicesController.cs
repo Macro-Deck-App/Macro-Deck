@@ -14,6 +14,8 @@ public record SetDeviceScreenSaverBody(bool Enabled, int IdleSeconds, string? Sc
 
 public record SetDeviceSettingsButtonBody(bool Hidden);
 
+public record SetDevicePinnedBody(bool Pinned);
+
 [ApiController]
 [Route("api/devices")]
 public class DevicesController : ControllerBase
@@ -38,6 +40,8 @@ public class DevicesController : ControllerBase
 	private readonly IUiTransportMessageHandler<SetDeviceSettingsButtonRequest, SetDeviceSettingsButtonResponse>
 		_setSettingsButton;
 
+	private readonly IUiTransportMessageHandler<SetDevicePinnedRequest, SetDevicePinnedResponse> _setPinned;
+
 	public DevicesController(
 		IUiTransportMessageHandler<GetDevicesRequest, GetDevicesResponse> getDevices,
 		IUiTransportMessageHandler<RenameDeviceRequest, RenameDeviceResponse> renameDevice,
@@ -47,7 +51,8 @@ public class DevicesController : ControllerBase
 		IUiTransportMessageHandler<OpenProfileOnDeviceRequest, OpenProfileOnDeviceResponse> openProfileOnDevice,
 		IUiTransportMessageHandler<SetDeviceScreenSaverRequest, SetDeviceScreenSaverResponse> setScreenSaver,
 		IUiTransportMessageHandler<ShowDeviceScreenSaverRequest, ShowDeviceScreenSaverResponse> showScreenSaver,
-		IUiTransportMessageHandler<SetDeviceSettingsButtonRequest, SetDeviceSettingsButtonResponse> setSettingsButton)
+		IUiTransportMessageHandler<SetDeviceSettingsButtonRequest, SetDeviceSettingsButtonResponse> setSettingsButton,
+		IUiTransportMessageHandler<SetDevicePinnedRequest, SetDevicePinnedResponse> setPinned)
 	{
 		_getDevices = getDevices;
 		_renameDevice = renameDevice;
@@ -58,6 +63,7 @@ public class DevicesController : ControllerBase
 		_setScreenSaver = setScreenSaver;
 		_showScreenSaver = showScreenSaver;
 		_setSettingsButton = setSettingsButton;
+		_setPinned = setPinned;
 	}
 
 	[HttpGet]
@@ -114,6 +120,12 @@ public class DevicesController : ControllerBase
 	{
 		return _setSettingsButton.Handle(new SetDeviceSettingsButtonRequest { Id = id, Hidden = body.Hidden }, ct)
 			.AsTask();
+	}
+
+	[HttpPatch("{id:guid}/pin")]
+	public Task<SetDevicePinnedResponse> SetPinned(Guid id, SetDevicePinnedBody body, CancellationToken ct)
+	{
+		return _setPinned.Handle(new SetDevicePinnedRequest { Id = id, Pinned = body.Pinned }, ct).AsTask();
 	}
 
 	[HttpPost("{id:guid}/open-profile")]

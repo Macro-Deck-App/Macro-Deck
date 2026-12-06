@@ -7,7 +7,6 @@ export type SettingsCategory =
   | 'language'
   | 'security'
   | 'network'
-  | 'devices'
   | 'license'
   | 'ai-clients'
   | 'extensions'

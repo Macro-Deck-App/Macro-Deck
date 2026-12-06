@@ -274,6 +274,24 @@ public class DeviceService : IDeviceService
 		return Result.Ok<DeviceEntity, DeviceError>(device);
 	}
 
+	public async Task<Result<DeviceEntity, DeviceError>> SetPinned(Guid id, bool pinned)
+	{
+		if (!await _deviceRepository.SetPinned(id, pinned))
+		{
+			return Result.Fail<DeviceEntity, DeviceError>(DeviceError.NotFound, "Device not found.");
+		}
+
+		await _mediator.Publish(new DeviceChangedNotification(id));
+
+		var device = await _deviceRepository.GetById(id);
+		if (device is null)
+		{
+			return Result.Fail<DeviceEntity, DeviceError>(DeviceError.NotFound, "Device not found.");
+		}
+
+		return Result.Ok<DeviceEntity, DeviceError>(device);
+	}
+
 	public async Task<string?> ResolveStartupProfileId(Guid deviceId)
 	{
 		var device = await _deviceRepository.GetById(deviceId);
@@ -568,6 +586,7 @@ public class DeviceService : IDeviceService
 			ScreenSaverId = entity.ScreenSaverId,
 			ScreenSaverConfiguration = entity.ScreenSaverConfiguration,
 			SettingsButtonHidden = entity.SettingsButtonHidden,
+			Pinned = entity.Pinned,
 			LastSeenAt = DateTime.SpecifyKind(online ? now : entity.LastSeenAt, DateTimeKind.Utc),
 			CreatedAt = DateTime.SpecifyKind(entity.CreatedAt, DateTimeKind.Utc),
 			ProviderId = entity.ProviderId,

@@ -3,11 +3,10 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { Device, Profile } from '@macro-deck/runtime';
 import { ApiService, AuthService, DeviceIdentityService, ProfileService, ScreenSaverService, ToastService } from '@shared';
-import { DeviceService } from '../../../../services/device.service';
-import { Integration, IntegrationService } from '../../../../services/integration.service';
-import { SettingsModalService } from '../../../../services/settings-modal.service';
-import { DevicesSettingsComponent } from './devices-settings.component';
-import { provideLocalizationTesting } from '../../../../../testing/localization-test-support';
+import { DeviceService } from '../../../services/device.service';
+import { Integration, IntegrationService } from '../../../services/integration.service';
+import { DEVICES_FILTER_KEY, DEVICES_SORT_KEY, DevicesPageComponent } from './devices-page.component';
+import { provideLocalizationTesting } from '../../../../testing/localization-test-support';
 
 function device(id: string, overrides: Partial<Device> = {}): Device {
   return {
@@ -67,15 +66,14 @@ function integration(id: string, name: string, overrides: Partial<Integration> =
 
 const CLOCK = { id: 'app.macro-deck.screensavers::clock', providerId: 'app.macro-deck.screensavers', name: { literal: 'Clock' }, hasConfiguration: true, interactive: false, isBuiltIn: true };
 
-describe('DevicesSettingsComponent', () => {
-  let fixture: ComponentFixture<DevicesSettingsComponent>;
+describe('DevicesPageComponent', () => {
+  let fixture: ComponentFixture<DevicesPageComponent>;
   let deviceServiceSpy: jasmine.SpyObj<DeviceService>;
   let authServiceSpy: jasmine.SpyObj<AuthService>;
   let devicesSignal: WritableSignal<Device[]>;
   let loadErrorSignal: WritableSignal<string | null>;
   let integrationsSignal: WritableSignal<Integration[]>;
   let integrationsLoadedSignal: WritableSignal<boolean>;
-  let settingsModalSpy: jasmine.SpyObj<SettingsModalService>;
 
   function configure(
     devices: Device[],
@@ -84,13 +82,12 @@ describe('DevicesSettingsComponent', () => {
     profiles: Profile[] = [],
   ): void {
     deviceServiceSpy = jasmine.createSpyObj<DeviceService>(
-      'DeviceService', ['load', 'rename', 'logout', 'remove', 'setStartupProfile', 'openProfile', 'setScreenSaver', 'showScreenSaver', 'setSettingsButtonHidden']);
+      'DeviceService', ['load', 'rename', 'logout', 'remove', 'setStartupProfile', 'openProfile', 'setScreenSaver', 'showScreenSaver', 'setSettingsButtonHidden', 'setPinned']);
     authServiceSpy = jasmine.createSpyObj<AuthService>('AuthService', ['logout']);
     devicesSignal = signal<Device[]>(devices);
     loadErrorSignal = signal<string | null>(null);
     integrationsSignal = signal<Integration[]>([]);
     integrationsLoadedSignal = signal(true);
-    settingsModalSpy = jasmine.createSpyObj<SettingsModalService>('SettingsModalService', ['close']);
     Object.defineProperty(deviceServiceSpy, 'devices', { value: devicesSignal });
     Object.defineProperty(deviceServiceSpy, 'isLoading', { value: signal(false) });
     Object.defineProperty(deviceServiceSpy, 'loadError', { value: loadErrorSignal });
@@ -103,9 +100,10 @@ describe('DevicesSettingsComponent', () => {
     deviceServiceSpy.setScreenSaver.and.resolveTo({ success: true });
     deviceServiceSpy.showScreenSaver.and.resolveTo({ success: true });
     deviceServiceSpy.setSettingsButtonHidden.and.resolveTo({ success: true });
+    deviceServiceSpy.setPinned.and.resolveTo({ success: true });
 
     TestBed.configureTestingModule({
-      imports: [DevicesSettingsComponent],
+      imports: [DevicesPageComponent],
       providers: [
         provideZonelessChangeDetection(),
         provideRouter([{ path: 'integrations/:integrationId', children: [] }]),
@@ -118,7 +116,6 @@ describe('DevicesSettingsComponent', () => {
             loadIntegrations: () => Promise.resolve(),
           },
         },
-        { provide: SettingsModalService, useValue: settingsModalSpy },
         { provide: DeviceService, useValue: deviceServiceSpy },
         { provide: DeviceIdentityService, useValue: { deviceId: thisDeviceId } },
         { provide: AuthService, useValue: authServiceSpy },
@@ -137,12 +134,26 @@ describe('DevicesSettingsComponent', () => {
     authServiceSpy.logout.and.resolveTo();
   }
 
-  async function create(): Promise<ComponentFixture<DevicesSettingsComponent>> {
-    const f = TestBed.createComponent(DevicesSettingsComponent);
+  async function create(): Promise<ComponentFixture<DevicesPageComponent>> {
+    const f = TestBed.createComponent(DevicesPageComponent);
     f.detectChanges();
     await f.whenStable();
     f.detectChanges();
     return f;
+  }
+
+  beforeEach(() => {
+    localStorage.removeItem(DEVICES_SORT_KEY);
+    localStorage.removeItem(DEVICES_FILTER_KEY);
+  });
+  afterEach(() => {
+    localStorage.removeItem(DEVICES_SORT_KEY);
+    localStorage.removeItem(DEVICES_FILTER_KEY);
+  });
+
+  function names(): string[] {
+    return Array.from(fixture.nativeElement.querySelectorAll('.devices-name'))
+      .map(el => (el as HTMLElement).textContent ?? '');
   }
 
   it('loads devices on init', async () => {
@@ -194,14 +205,150 @@ describe('DevicesSettingsComponent', () => {
     expect(secondary).toContain('last seen');
   });
 
-  it('marks the current device with a "This device" marker and sorts it first', async () => {
-    configure([device('d1', { name: 'Other', online: false }), device('d2', { name: 'Mine' })], 'd2');
+  it('marks the current device with a "This device" marker without moving it to the top', async () => {
+    configure([device('d1', { name: 'Other' }), device('d2', { name: 'Mine', online: false })], 'd2');
     fixture = await create();
 
-    expect(fixture.nativeElement.querySelector('.devices-this-marker')).toBeTruthy();
-    const names = Array.from(fixture.nativeElement.querySelectorAll('.devices-name'))
-      .map(el => (el as HTMLElement).textContent);
-    expect(names[0]).toBe('Mine');
+    expect(fixture.nativeElement.querySelector('.devices-row[data-device-id="d2"] .devices-this-marker')).toBeTruthy();
+    expect(names()).toEqual(['Other', 'Mine']);
+  });
+
+  describe('sorting and pinning', () => {
+    function mixedDevices(): Device[] {
+      return [
+        device('b', { name: 'Bravo', online: false, lastSeenAt: '2026-08-10T00:00:00Z' }),
+        device('a', { name: 'alpha', online: false, lastSeenAt: '2026-08-20T00:00:00Z' }),
+        device('c', { name: 'Charlie', online: true, lastSeenAt: '2026-08-01T00:00:00Z' }),
+        device('d', { name: 'Delta', online: false, lastSeenAt: 'not a date' }),
+      ];
+    }
+
+    async function sortBy(mode: string): Promise<void> {
+      fixture.componentInstance.setSortMode(mode);
+      fixture.detectChanges();
+      await fixture.whenStable();
+    }
+
+    it('lists online devices first, then the most recently seen, by default', async () => {
+      configure(mixedDevices());
+      fixture = await create();
+
+      expect(fixture.componentInstance.sortMode()).toBe('online');
+      expect(names()).toEqual(['Charlie', 'alpha', 'Bravo', 'Delta']);
+    });
+
+    it('orders by every offered option', async () => {
+      configure(mixedDevices());
+      fixture = await create();
+
+      const expected: Record<string, string[]> = {
+        offline: ['alpha', 'Bravo', 'Delta', 'Charlie'],
+        'name-asc': ['alpha', 'Bravo', 'Charlie', 'Delta'],
+        'name-desc': ['Delta', 'Charlie', 'Bravo', 'alpha'],
+        'active-newest': ['Charlie', 'alpha', 'Bravo', 'Delta'],
+        'active-oldest': ['Bravo', 'alpha', 'Charlie', 'Delta'],
+        online: ['Charlie', 'alpha', 'Bravo', 'Delta'],
+        class: ['alpha', 'Bravo', 'Charlie', 'Delta'],
+        type: ['alpha', 'Bravo', 'Charlie', 'Delta'],
+      };
+      expect(fixture.componentInstance.sortOptions().map(option => option.value).sort())
+        .toEqual(Object.keys(expected).sort());
+      for (const [mode, order] of Object.entries(expected)) {
+        await sortBy(mode);
+        expect(names()).withContext(mode).toEqual(order);
+      }
+    });
+
+    it('groups by device class and by device type, alphabetically within each group', async () => {
+      configure([
+        device('t', { name: 'Tablet B', formFactor: 'tablet', clientType: 'native' }),
+        device('d', { name: 'Desk', formFactor: 'desktop', clientType: 'admin-ui' }),
+        device('p2', { name: 'Phone B', formFactor: 'phone', clientType: 'provider', providerId: 'x' }),
+        device('p1', { name: 'Phone A', formFactor: 'phone', clientType: 'web-client' }),
+        device('u', { name: 'Unknown', formFactor: 'unknown', clientType: 'unknown' }),
+      ]);
+      fixture = await create();
+
+      await sortBy('class');
+      expect(names()).toEqual(['Phone A', 'Phone B', 'Tablet B', 'Desk', 'Unknown']);
+      await sortBy('type');
+      expect(names()).toEqual(['Tablet B', 'Phone A', 'Desk', 'Phone B', 'Unknown']);
+    });
+
+    it('remembers the chosen order for the next visit and ignores an unknown stored value', async () => {
+      configure(mixedDevices());
+      fixture = await create();
+      await sortBy('name-desc');
+      fixture.destroy();
+
+      fixture = await create();
+      expect(fixture.componentInstance.sortMode()).toBe('name-desc');
+      expect(names()[0]).toBe('Delta');
+      fixture.destroy();
+
+      localStorage.setItem(DEVICES_SORT_KEY, 'by-colour');
+      fixture = await create();
+      expect(fixture.componentInstance.sortMode()).toBe('online');
+    });
+
+    it('keeps pinned devices on top under every order, sorted among themselves', async () => {
+      configure([
+        ...mixedDevices(),
+        device('p1', { name: 'Zulu', online: false, pinned: true, lastSeenAt: '2026-07-01T00:00:00Z' }),
+        device('p2', { name: 'Yankee', online: true, pinned: true }),
+      ]);
+      fixture = await create();
+
+      for (const mode of ['online', 'offline', 'name-asc', 'name-desc', 'active-newest', 'active-oldest', 'class', 'type']) {
+        await sortBy(mode);
+        expect(names().slice(0, 2).sort()).withContext(mode).toEqual(['Yankee', 'Zulu']);
+      }
+      await sortBy('name-asc');
+      expect(names().slice(0, 2)).toEqual(['Yankee', 'Zulu']);
+      await sortBy('name-desc');
+      expect(names().slice(0, 2)).toEqual(['Zulu', 'Yankee']);
+      expect(fixture.nativeElement.querySelectorAll('.devices-pinned-marker').length).toBe(2);
+    });
+
+    it('pins and unpins a device from its menu', async () => {
+      configure([device('d1'), device('d2', { pinned: true })]);
+      fixture = await create();
+
+      for (const [id, pinned, label] of [['d1', true, 'Pin to top'], ['d2', false, 'Unpin']] as const) {
+        fixture.componentInstance.setMenuOpen(id, true);
+        fixture.detectChanges();
+        await fixture.whenStable();
+        const item = fixture.nativeElement.querySelector('.devices-menu-pin') as HTMLButtonElement;
+        expect(item.textContent).toContain(label);
+        item.click();
+        await fixture.whenStable();
+        expect(deviceServiceSpy.setPinned).toHaveBeenCalledWith(id, pinned);
+      }
+    });
+
+    it('toasts a localized failure when the pin cannot be changed', async () => {
+      configure([device('d1')]);
+      deviceServiceSpy.setPinned.and.rejectWith(new Error('offline'));
+      fixture = await create();
+      const toastSpy = spyOn(TestBed.inject(ToastService), 'show');
+
+      await fixture.componentInstance.togglePinned(fixture.componentInstance.devices()[0]);
+
+      expect(toastSpy).toHaveBeenCalledOnceWith('Could not change the pin', { variant: 'error' });
+    });
+
+    it('leaves pinned devices out of Select all, while they can still be ticked one by one', async () => {
+      configure([device('d1'), device('pinned', { pinned: true })]);
+      fixture = await create();
+      const page = fixture.componentInstance;
+
+      page.startSelecting();
+      page.selectAll();
+      expect([...page.selectedIds()]).toEqual(['d1']);
+
+      page.setSelected(page.devices().find(d => d.id === 'pinned')!, true);
+      expect([...page.selectedIds()].sort()).toEqual(['d1', 'pinned']);
+    });
   });
 
   it("prefers AuthService's live device id over DeviceIdentityService's stored id for This device", async () => {
@@ -282,6 +429,23 @@ describe('DevicesSettingsComponent', () => {
       expect(fixture.nativeElement.textContent).toContain('Provided device');
     });
 
+    it('shows a deck icon for a provided device of unknown shape, and the form factor icon otherwise', async () => {
+      configure([
+        providedDevice({ formFactor: 'unknown' }),
+        providedDevice({ id: 'd2', name: 'Provided phone', formFactor: 'phone' }),
+        device('d3', { name: 'Unknown browser', clientType: 'web-client', formFactor: 'unknown' }),
+      ]);
+      integrationsSignal.set([integration('com.example.deck', 'Example Deck Plugin')]);
+      fixture = await create();
+
+      const icons = Array.from(fixture.nativeElement.querySelectorAll('.devices-icon') as NodeListOf<HTMLElement>);
+      const iconOf = (name: string): HTMLElement => icons.find(icon =>
+        icon.closest('.devices-row')?.textContent?.includes(name))!;
+      expect(iconOf('Hardware Deck').classList).toContain('icon-grid');
+      expect(iconOf('Provided phone').classList).toContain('icon-device-phone');
+      expect(iconOf('Unknown browser').classList).toContain('icon-monitor-smartphone');
+    });
+
     it('shows the generic integration icon when the provider has none of its own', async () => {
       configure([providedDevice()]);
       integrationsSignal.set([integration('com.example.deck', 'Example Deck Plugin')]);
@@ -292,7 +456,7 @@ describe('DevicesSettingsComponent', () => {
       expect(link.querySelector('.icon-puzzle')).toBeTruthy();
     });
 
-    it('opens the integration page and closes the settings when the provider link is followed', async () => {
+    it('opens the integration page when the provider link is followed', async () => {
       configure([providedDevice()]);
       integrationsSignal.set([integration('com.example.deck', 'Example Deck Plugin')]);
       fixture = await create();
@@ -300,7 +464,6 @@ describe('DevicesSettingsComponent', () => {
       (fixture.nativeElement.querySelector('a.devices-provider-link') as HTMLAnchorElement).click();
       await fixture.whenStable();
 
-      expect(settingsModalSpy.close).toHaveBeenCalled();
       expect(TestBed.inject(Router).url).toBe('/integrations/com.example.deck');
     });
 
@@ -852,6 +1015,408 @@ describe('DevicesSettingsComponent', () => {
       await fixture.componentInstance.toggleSettingsButton(fixture.componentInstance.devices()[0]);
 
       expect(toastSpy).toHaveBeenCalledOnceWith('Could not change the settings button', { variant: 'error' });
+    });
+  });
+
+  describe('filters', () => {
+    function fleet(): Device[] {
+      return [
+        device('n', { name: 'Native deck', clientType: 'native' }),
+        device('w', { name: 'Browser deck', clientType: 'web-client' }),
+        device('a', { name: 'Admin', clientType: 'admin-ui' }),
+        device('s', { name: 'Stream Deck', clientType: 'provider', providerId: 'elgato' }),
+        device('l', { name: 'Loupedeck', clientType: 'provider', providerId: 'loupe' }),
+      ];
+    }
+
+    async function settle(): Promise<void> {
+      fixture.detectChanges();
+      await fixture.whenStable();
+      fixture.detectChanges();
+    }
+
+    function shown(): string[] {
+      return fixture.componentInstance.devices().map(d => d.id).sort();
+    }
+
+    function configureFleet(): void {
+      configure(fleet());
+      integrationsSignal.set([integration('elgato', 'Elgato'), integration('loupe', 'Loupedeck')]);
+    }
+
+    it('offers the client types and every provider that brings devices', async () => {
+      configureFleet();
+      fixture = await create();
+      fixture.componentInstance.filterMenuOpen.set(true);
+      await settle();
+
+      const options = Array.from(document.querySelectorAll('.devices-filter-option'))
+        .map(option => (option as HTMLElement).textContent?.trim());
+      expect(options).toEqual(['Companion App', 'Web Client', 'Admin UI', 'Elgato', 'Loupedeck']);
+
+      (document.querySelector('.devices-filter-option[data-token="provider:loupe"] input') as HTMLInputElement).click();
+      await settle();
+      expect(shown()).toEqual(['l']);
+      expect(fixture.nativeElement.querySelector('.devices-filter .filter-value').textContent.trim()).toBe('Loupedeck');
+    });
+
+    it('shows only the checked types and providers, any of them matching', async () => {
+      configureFleet();
+      fixture = await create();
+      const page = fixture.componentInstance;
+
+      page.toggleFilter('type:web-client');
+      expect(shown()).toEqual(['w']);
+      page.toggleFilter('provider:elgato');
+      await settle();
+
+      expect(shown()).toEqual(['s', 'w']);
+      expect(page.activeFilterCount()).toBe(2);
+      expect(fixture.nativeElement.querySelector('.devices-subtitle').textContent).toContain('2 of 5 devices');
+      expect(fixture.nativeElement.querySelector('.devices-filter .filter-value').textContent.trim()).toBe('2 selected');
+
+      (fixture.nativeElement.querySelector('.devices-filter-clear button') as HTMLButtonElement).click();
+      await settle();
+      expect(shown().length).toBe(5);
+      expect(fixture.nativeElement.querySelector('.devices-filter-clear')).toBeNull();
+    });
+
+    it('remembers the filters for the next visit', async () => {
+      configureFleet();
+      fixture = await create();
+      fixture.componentInstance.toggleFilter('provider:loupe');
+      fixture.destroy();
+
+      fixture = await create();
+      expect(shown()).toEqual(['l']);
+    });
+
+    it('ignores a remembered provider that has no devices any more, and Clear forgets it too', async () => {
+      localStorage.setItem(DEVICES_FILTER_KEY, JSON.stringify(['provider:gone']));
+      configureFleet();
+      fixture = await create();
+      const page = fixture.componentInstance;
+
+      expect(shown().length).toBe(5);
+      expect(page.activeFilterCount()).toBe(0);
+      expect(fixture.nativeElement.querySelector('.devices-subtitle').textContent).toContain('5 devices');
+      expect(fixture.nativeElement.querySelector('.devices-filter .filter-value')).toBeNull();
+      expect(fixture.nativeElement.querySelector('.devices-filter-clear')).toBeNull();
+
+      page.toggleFilter('type:native');
+      page.clearFilters();
+      expect(JSON.parse(localStorage.getItem(DEVICES_FILTER_KEY)!)).toEqual([]);
+    });
+
+    it('says when nothing matches and clears the filters from there', async () => {
+      configure([device('n', { clientType: 'native' })]);
+      fixture = await create();
+      fixture.componentInstance.toggleFilter('type:admin-ui');
+      await settle();
+
+      expect(fixture.nativeElement.querySelector('.devices-filter-empty').textContent).toContain('No device matches the filters');
+      (fixture.nativeElement.querySelector('.devices-filter-empty-clear button') as HTMLButtonElement).click();
+      await settle();
+      expect(shown()).toEqual(['n']);
+    });
+
+    it('only selects and cleans up visible devices, and drops hidden ones from the selection', async () => {
+      configureFleet();
+      fixture = await create();
+      const page = fixture.componentInstance;
+
+      page.startSelecting();
+      page.selectAll();
+      expect(page.selectedCount()).toBe(5);
+      page.toggleFilter('type:native');
+      expect([...page.selectedIds()]).toEqual(['n']);
+      page.toggleFilter('type:native');
+      expect([...page.selectedIds()]).toEqual(['n']);
+
+      page.toggleFilter('provider:elgato');
+      page.applyCleanup(1);
+      expect([...page.selectedIds()]).toEqual([]);
+      page.selectAll();
+      expect([...page.selectedIds()]).toEqual(['s']);
+    });
+  });
+
+  describe('bulk selection', () => {
+    function buttonByText(root: HTMLElement, text: string): HTMLButtonElement | undefined {
+      return Array.from(root.querySelectorAll('button'))
+        .find(button => (button as HTMLElement).textContent?.trim() === text) as HTMLButtonElement | undefined;
+    }
+
+    async function settle(): Promise<void> {
+      fixture.detectChanges();
+      await fixture.whenStable();
+      fixture.detectChanges();
+    }
+
+    it('shows a checkbox per device once Select is chosen, and none before', async () => {
+      configure([device('d1'), device('d2')]);
+      fixture = await create();
+      expect(fixture.nativeElement.querySelector('shared-checkbox')).toBeNull();
+
+      buttonByText(fixture.nativeElement, 'Select')!.click();
+      await settle();
+
+      expect(fixture.nativeElement.querySelectorAll('.devices-row shared-checkbox').length).toBe(2);
+      expect(fixture.nativeElement.querySelector('.devices-selected-count').textContent).toContain('0 devices selected');
+    });
+
+    it('selects every device except this one, counts them and deselects them again', async () => {
+      configure([device('me'), device('d1', { online: false }), device('d2')], 'me');
+      fixture = await create();
+      const page = fixture.componentInstance;
+
+      page.startSelecting();
+      page.selectAll();
+      await settle();
+
+      expect([...page.selectedIds()].sort()).toEqual(['d1', 'd2']);
+      expect(fixture.nativeElement.querySelector('.devices-selected-count').textContent).toContain('2 devices selected');
+      const ownCheckbox = fixture.nativeElement.querySelector('.devices-row[data-device-id="me"] input[type="checkbox"]') as HTMLInputElement;
+      expect(ownCheckbox.disabled).toBeTrue();
+
+      page.deselectAll();
+      await settle();
+      expect(page.selectedCount()).toBe(0);
+    });
+
+    it('toggles a single device through its checkbox', async () => {
+      configure([device('d1'), device('d2')]);
+      fixture = await create();
+      fixture.componentInstance.startSelecting();
+      await settle();
+
+      const box = fixture.nativeElement.querySelector('.devices-row[data-device-id="d2"] input[type="checkbox"]') as HTMLInputElement;
+      box.click();
+      await settle();
+
+      expect([...fixture.componentInstance.selectedIds()]).toEqual(['d2']);
+    });
+
+    it('warns in the confirmation when a selected device is connected', async () => {
+      configure([device('on', { online: true }), device('off', { online: false })]);
+      fixture = await create();
+      const page = fixture.componentInstance;
+      page.startSelecting();
+      page.selectAll();
+      await settle();
+
+      buttonByText(fixture.nativeElement, 'Remove selected')!.click();
+      await settle();
+
+      const modal = fixture.nativeElement.querySelector('shared-confirmation-modal') as HTMLElement;
+      expect(modal.textContent).toContain('2 devices will be permanently removed');
+      expect(modal.querySelector('.devices-bulk-warning')?.textContent?.trim()).toBe('1 selected device is connected right now.');
+      expect(deviceServiceSpy.remove).not.toHaveBeenCalled();
+    });
+
+    it('does not mention connected devices when none of the selected ones is online', async () => {
+      configure([device('off', { online: false })]);
+      fixture = await create();
+      fixture.componentInstance.startSelecting();
+      fixture.componentInstance.selectAll();
+      await settle();
+
+      buttonByText(fixture.nativeElement, 'Remove selected')!.click();
+      await settle();
+
+      const modal = fixture.nativeElement.querySelector('shared-confirmation-modal') as HTMLElement;
+      expect(modal.textContent).toContain('1 device will be permanently removed');
+      expect(modal.querySelector('.devices-bulk-warning')).toBeNull();
+    });
+
+    it('removes every selected device through the single-device removal and leaves selection mode', async () => {
+      configure([device('d1'), device('d2'), device('d3')]);
+      fixture = await create();
+      const page = fixture.componentInstance;
+      const toastSpy = spyOn(TestBed.inject(ToastService), 'show');
+      page.startSelecting();
+      page.setSelected(page.devices().find(d => d.id === 'd1')!, true);
+      page.setSelected(page.devices().find(d => d.id === 'd3')!, true);
+
+      await page.confirmBulkRemove();
+
+      expect(deviceServiceSpy.remove.calls.allArgs().map(([id]) => id).sort()).toEqual(['d1', 'd3']);
+      expect(toastSpy).toHaveBeenCalledOnceWith('2 devices removed');
+      expect(page.selecting()).toBeFalse();
+      expect(authServiceSpy.logout).not.toHaveBeenCalled();
+    });
+
+    it('keeps the devices that could not be removed selected and reports them', async () => {
+      configure([device('ok'), device('refused'), device('broken')]);
+      deviceServiceSpy.remove.and.callFake(async (id: string) => {
+        if (id === 'refused') {
+          return { success: false };
+        }
+        if (id === 'broken') {
+          throw new Error('offline');
+        }
+        devicesSignal.update(list => list.filter(d => d.id !== id));
+        return { success: true };
+      });
+      fixture = await create();
+      const page = fixture.componentInstance;
+      const toastSpy = spyOn(TestBed.inject(ToastService), 'show');
+      page.startSelecting();
+      page.selectAll();
+
+      await page.confirmBulkRemove();
+
+      expect(deviceServiceSpy.remove).toHaveBeenCalledTimes(3);
+      expect([...page.selectedIds()].sort()).toEqual(['broken', 'refused']);
+      expect(page.selecting()).toBeTrue();
+      expect(toastSpy).toHaveBeenCalledWith('1 device removed');
+      expect(toastSpy).toHaveBeenCalledWith('2 devices could not be removed', { variant: 'error' });
+    });
+
+    it('sends no further removals when a second removal is confirmed while one is running', async () => {
+      configure([device('d1'), device('d2')]);
+      let release!: () => void;
+      const gate = new Promise<void>(resolve => {
+        release = resolve;
+      });
+      deviceServiceSpy.remove.and.callFake(async () => {
+        await gate;
+        return { success: true };
+      });
+      fixture = await create();
+      const page = fixture.componentInstance;
+      page.startSelecting();
+      page.selectAll();
+
+      const first = page.confirmBulkRemove();
+      await page.confirmBulkRemove();
+      page.applyCleanup(7);
+      page.deselectAll();
+      release();
+      await first;
+
+      expect(deviceServiceSpy.remove.calls.allArgs().map(([id]) => id).sort()).toEqual(['d1', 'd2']);
+    });
+
+    it('disables the selection controls while removing', async () => {
+      configure([device('d1')]);
+      let release!: () => void;
+      deviceServiceSpy.remove.and.callFake(() => new Promise(resolve => {
+        release = () => resolve({ success: true });
+      }));
+      fixture = await create();
+      const page = fixture.componentInstance;
+      page.startSelecting();
+      page.selectAll();
+
+      const running = page.confirmBulkRemove();
+      await settle();
+
+      const checkbox = fixture.nativeElement.querySelector('.devices-row input[type="checkbox"]') as HTMLInputElement;
+      expect(checkbox.disabled).toBeTrue();
+      expect(fixture.nativeElement.querySelector('.devices-select-done button').disabled).toBeTrue();
+      expect(fixture.nativeElement.querySelector('shared-dropdown-menu.devices-cleanup')).toBeNull();
+      release();
+      await running;
+    });
+  });
+
+  describe('clean up', () => {
+    const NOW = new Date('2026-09-01T12:00:00Z');
+
+    beforeEach(() => {
+      jasmine.clock().install();
+      jasmine.clock().mockDate(NOW);
+    });
+
+    afterEach(() => {
+      jasmine.clock().uninstall();
+    });
+
+    function devicesOfAllAges(): Device[] {
+      return [
+        device('me', { online: false, lastSeenAt: '2026-05-01T00:00:00Z' }),
+        device('old', { online: false, lastSeenAt: '2026-07-01T00:00:00Z' }),
+        device('recent', { online: false, lastSeenAt: '2026-08-28T00:00:00Z' }),
+        device('old-but-online', { online: true, lastSeenAt: '2026-06-01T00:00:00Z' }),
+        device('unknown', { online: false, lastSeenAt: 'not a date' }),
+      ];
+    }
+
+    it('preselects only offline devices last seen before the threshold, never this device', async () => {
+      configure(devicesOfAllAges(), 'me');
+      fixture = await create();
+      const page = fixture.componentInstance;
+
+      page.applyCleanup(30);
+
+      expect(page.selecting()).toBeTrue();
+      expect([...page.selectedIds()]).toEqual(['old']);
+      expect(page.cleanupResult()).toBe(1);
+    });
+
+    it('offers 7, 14, 30, 60 and 90 days and a custom number', async () => {
+      configure(devicesOfAllAges(), 'me');
+      fixture = await create();
+      fixture.componentInstance.cleanupMenuOpen.set(true);
+      fixture.detectChanges();
+
+      const labels = Array.from(document.querySelectorAll('.devices-cleanup-preset'))
+        .map(item => (item as HTMLElement).textContent?.trim());
+      expect(labels).toEqual(['Inactive for 7 days', 'Inactive for 14 days', 'Inactive for 30 days', 'Inactive for 60 days', 'Inactive for 90 days']);
+      expect(document.querySelector('.devices-cleanup-custom')).toBeTruthy();
+    });
+
+    it('lets the user change the preselection before removing', async () => {
+      configure(devicesOfAllAges(), 'me');
+      fixture = await create();
+      const page = fixture.componentInstance;
+
+      page.applyCleanup(1);
+      page.setSelected(page.devices().find(d => d.id === 'recent')!, false);
+      page.setSelected(page.devices().find(d => d.id === 'old-but-online')!, true);
+      await page.confirmBulkRemove();
+
+      expect(deviceServiceSpy.remove.calls.allArgs().map(([id]) => id).sort()).toEqual(['old', 'old-but-online']);
+    });
+
+    it('never preselects a pinned device', async () => {
+      configure([...devicesOfAllAges(), device('kept', { online: false, pinned: true, lastSeenAt: '2026-01-01T00:00:00Z' })], 'me');
+      fixture = await create();
+      const page = fixture.componentInstance;
+
+      page.applyCleanup(30);
+
+      expect([...page.selectedIds()]).toEqual(['old']);
+    });
+
+    it('says so when no device has been inactive that long', async () => {
+      configure(devicesOfAllAges(), 'me');
+      fixture = await create();
+      const page = fixture.componentInstance;
+
+      page.applyCleanup(365);
+      fixture.detectChanges();
+
+      expect(page.selectedCount()).toBe(0);
+      expect(fixture.nativeElement.querySelector('.devices-cleanup-result').textContent).toContain('No inactive devices found');
+    });
+
+    it('applies a custom number of days and rejects anything below one', async () => {
+      configure(devicesOfAllAges(), 'me');
+      fixture = await create();
+      const page = fixture.componentInstance;
+
+      page.openCustomCleanup();
+      page.customDaysDraft.set('0');
+      expect(page.customDaysValid()).toBeFalse();
+      page.customDaysDraft.set('2.5');
+      expect(page.customDaysValid()).toBeFalse();
+      page.customDaysDraft.set('3');
+      page.commitCustomCleanup();
+
+      expect([...page.selectedIds()].sort()).toEqual(['old', 'recent']);
+      expect(deviceServiceSpy.remove).not.toHaveBeenCalled();
     });
   });
 });

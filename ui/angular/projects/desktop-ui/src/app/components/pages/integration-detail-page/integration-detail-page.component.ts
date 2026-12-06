@@ -15,12 +15,11 @@ import { ConfirmationModalComponent } from '../../overlay/confirmation-modal/con
 import { TabBarComponent } from '../../tab-bar/tab-bar.component';
 import { TabItem } from '../../tab-bar/tab-bar.model';
 import { COUNTED_CAPABILITY_KINDS } from '../../../domain/integration-capability.util';
-import { CapabilityPage, DATA_TAB_ID, SETTINGS_LINKED_CAPABILITIES, capabilityPageForKind, capabilityPagesFor } from '../../../domain/integration-capability-pages';
+import { CapabilityPage, DATA_TAB_ID, ROUTE_LINKED_CAPABILITIES, capabilityPageForKind, capabilityPagesFor } from '../../../domain/integration-capability-pages';
 import { ConfigFlowService } from '../../../services/config-flow.service';
 import { IntegrationService, Integration } from '../../../services/integration.service';
 import { PluginCompatibilityService } from '../../../services/plugin-compatibility.service';
 import { PluginInstallationService } from '../../../services/plugin-installation.service';
-import { SettingsCategory, SettingsModalService } from '../../../services/settings-modal.service';
 import { isStoreDetailUrl } from '../../../services/store-browse-state.service';
 import { VariableCatalogService } from '../../../services/variable-catalog.service';
 import { VariableBindDialogComponent } from '../../variables/variable-bind-dialog.component';
@@ -50,7 +49,7 @@ interface CapabilityOverviewRow {
   name: IpcProvidedCapability['name'];
   count: number | null;
   page: CapabilityPage | undefined;
-  settingsSection: SettingsCategory | undefined;
+  route: string | undefined;
 }
 
 type VariableTabRow =
@@ -121,7 +120,6 @@ export class IntegrationDetailPageComponent implements OnInit {
   private readonly toasts = inject(ToastService);
   protected readonly compatibilityService = inject(PluginCompatibilityService);
   private readonly installation = inject(PluginInstallationService);
-  private readonly settingsModal = inject(SettingsModalService);
   private readonly capabilityDataChanged = new Subject<void>();
 
   protected readonly integrationId = signal<string>('');
@@ -442,7 +440,7 @@ export class IntegrationDetailPageComponent implements OnInit {
         name: capability.name,
         count: this.capabilityCounts().get(capability.kind) ?? null,
         page: capabilityPageForKind(capability.kind),
-        settingsSection: SETTINGS_LINKED_CAPABILITIES[capability.kind],
+        route: ROUTE_LINKED_CAPABILITIES[capability.kind],
       })));
 
   protected readonly capabilityAvailable = computed(() => {
@@ -777,8 +775,8 @@ export class IntegrationDetailPageComponent implements OnInit {
   protected openCapability(row: CapabilityOverviewRow): void {
     if (row.page) {
       this.onTabChange(row.page.id);
-    } else if (row.settingsSection) {
-      this.settingsModal.open(row.settingsSection);
+    } else if (row.route) {
+      void this.router.navigate([row.route]);
     }
   }
 

@@ -5,7 +5,7 @@ description: Bring hardware or a custom client into Macro Deck with IDeviceProvi
 
 A device provider brings hardware or a custom client into Macro Deck: a control surface, a macro pad, an
 ESP32 panel. You discover devices and register them; Macro Deck owns everything else about them -
-persistence, global ids, naming, startup profiles and the device settings the user sees.
+persistence, global ids, naming, startup profiles and the **Devices** page the user sees.
 
 ## Quick start
 
@@ -45,7 +45,7 @@ public sealed class MacroPadIntegration(IPadWatcher watcher) : IPluginIntegratio
 }
 ```
 
-Every connected pad now shows up in Macro Deck's device settings, where the user can name it and change
+Every connected pad now shows up on Macro Deck's **Devices** page, where the user can name it and change
 its startup profile. Unplugging it takes it offline; plugging it back in is the same device.
 
 Things to know:
@@ -73,7 +73,7 @@ Things to know:
 | --- | --- |
 | `Id` | Stable provider-local id. Non-empty, unique within your provider. |
 | `Name` | Proposed name. A name the user has set wins. |
-| `Model`, `Manufacturer` | Shown in device settings. |
+| `Model`, `Manufacturer` | Shown on the **Devices** page. |
 | `LayoutReference` | The layout the device uses - see [Capabilities and layouts](#capabilities-and-layouts). |
 | `Capabilities` | `DeviceCapabilities`: `KeyCount`, `DialCount`, `DisplayCount`, `SupportsImages`, `SupportsText`, plus an `Extra` map for hardware-specific facts. |
 | `Presence` | `Online` (default), `Offline` or `Unknown` at registration. |
@@ -107,7 +107,7 @@ startup profile, so the first surface a rendering provider receives is a deck ra
 
 This happens once per device. Re-registering, a restart or a reconnect never creates another profile, and
 a device whose profile the user later changes, unassigns or deletes keeps that choice. A device the user
-deletes in device settings is new when it registers again. Devices registered before this behaviour
+deletes on the **Devices** page is new when it registers again. Devices registered before this behaviour
 existed get no starter profile. Nothing is needed from the provider for any of this.
 
 **A device without a usable profile shows the first one.** When a device has no profile assigned, or its
@@ -120,7 +120,7 @@ device get a surface without a profile.
 **Nothing you do deletes a device.** Unregistering takes it offline and stops offering it; the device stays
 so a reconnect is a reuse, not a new row. The same happens when your integration stops or your plugin's
 session drops, so you do not have to unregister everything on the way out. Deleting a device for good is
-the user's decision: in device settings, or by uninstalling your plugin with its stored data deleted, which
+the user's decision: on the **Devices** page, or by uninstalling your plugin with its stored data deleted, which
 removes every device it registered together with its profile assignment. An uninstall that keeps the data
 keeps the devices, so a reinstall that registers the same ids finds them again.
 

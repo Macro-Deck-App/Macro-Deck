@@ -45,6 +45,8 @@ public class DeviceEntity : BaseEntity
 
 	public bool SettingsButtonHidden { get; set; }
 
+	public bool Pinned { get; set; }
+
 	/// <summary>The integration or plugin id that registered this device; null for a client device.</summary>
 	public string? ProviderId { get; set; }
 

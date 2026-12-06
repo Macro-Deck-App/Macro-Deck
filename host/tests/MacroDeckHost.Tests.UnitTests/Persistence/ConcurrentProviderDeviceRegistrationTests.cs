@@ -322,6 +322,11 @@ public class ConcurrentProviderDeviceRegistrationTests
 			return _inner.SetSettingsButtonHidden(id, hidden);
 		}
 
+		public Task<bool> SetPinned(Guid id, bool pinned)
+		{
+			return _inner.SetPinned(id, pinned);
+		}
+
 		public Task<IReadOnlyList<(Guid Id, DateTime? SessionsRevokedAt)>> GetSessionRevocations()
 		{
 			return _inner.GetSessionRevocations();

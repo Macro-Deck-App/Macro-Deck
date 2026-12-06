@@ -83,7 +83,7 @@ describe('NavigationService main groups', () => {
     expect(service.mainNavGroups().map(group => group.map(entry => entry.id))).toEqual([
       ['deck'],
       ['scripts', 'automations'],
-      ['variables', 'integrations', 'library'],
+      ['variables', 'integrations', 'devices', 'library'],
       ['store'],
     ]);
   });
@@ -190,7 +190,7 @@ describe('sidebar geometry', () => {
       const fixture = render(collapsed);
       const items = itemsOf(fixture);
 
-      expect(items.length).toBe(10);
+      expect(items.length).toBe(11);
       for (const item of items) {
         expect(item.getBoundingClientRect().height)
           .withContext(`"${item.textContent?.trim()}" collapsed: ${collapsed}`)
