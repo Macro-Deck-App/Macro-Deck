@@ -17,6 +17,7 @@ import type { ActionBlock } from '@macro-deck/runtime';
 import { TooltipDirective } from '../../../overlay/tooltip/tooltip.directive';
 import { ActionFlowStore } from '../../services/action-flow.store';
 import { ActionDragService } from '../../services/action-drag.service';
+import { ActionSource, ActionSourceService } from '../../services/action-source.service';
 
 @Component({
   selector: 'shared-action-card-frame',
@@ -36,6 +37,7 @@ export class ActionCardFrameComponent {
   private readonly drag = inject(ActionDragService, { optional: true });
   private readonly host = inject(ElementRef<HTMLElement>);
   private readonly localization = inject(LocalizationService);
+  private readonly sources = inject(ActionSourceService);
 
   protected readonly enableToggleLabel = computed(() => this.localization.translateKey(
     this.block.disabled ? AppStrings.ActionBuilder.Frame.EnableAction : AppStrings.ActionBuilder.Frame.DisableAction,
@@ -84,6 +86,14 @@ export class ActionCardFrameComponent {
       { id: 'delete', label: t('macrodeck:Common.Delete'), icon: 'icon-trash', danger: true },
     ];
   });
+
+  get source(): ActionSource | null {
+    const { integrationId, actionId } = this.block;
+    const definition = integrationId
+      ? this.store.availableBlocks().find(def => def.integrationId === integrationId && def.actionId === actionId)
+      : undefined;
+    return this.sources.sourceFor(this.block, definition);
+  }
 
   get colorClass(): string {
     return `action-color-${this.block.type}`;

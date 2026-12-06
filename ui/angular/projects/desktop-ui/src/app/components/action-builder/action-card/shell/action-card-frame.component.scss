@@ -123,13 +123,34 @@ shared-action-card-frame {
   transform: rotate(90deg);
 }
 
+.action-source {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  color: var(--color-text-secondary);
+}
+
+.action-source-icon {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 0.1875rem;
+  object-fit: contain;
+}
+
+.action-card.disabled .action-source {
+  opacity: 0.45;
+}
+
 /* Unlike the hover-only buttons, the enable switch is always readable: it shows state, not an
    offer. Scaled down so it sits in the header row without crowding the title. */
 .action-enable-toggle {
   flex-shrink: 0;
   transform: scale(0.8);
-  /* Leading the row now, so the shrink is taken off the left edge rather than centred - the label
-     must not inherit the gap the scale leaves behind. */
+  /* The shrink is taken off the left edge rather than centred - the label must not inherit the gap
+     the scale leaves behind. */
   transform-origin: left center;
   margin-inline-end: -0.1875rem;
 }

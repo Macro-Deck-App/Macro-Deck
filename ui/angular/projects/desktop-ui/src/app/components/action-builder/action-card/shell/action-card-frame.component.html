@@ -18,8 +18,22 @@
     (click)="toggle()"
     (contextmenu)="onHeaderContextMenu($event)"
     (keydown)="onHeaderKeydown($event)">
+    @if (source; as source) {
+      <span
+        class="action-source"
+        role="img"
+        [attr.aria-label]="source.name"
+        [sharedTooltip]="source.name"
+        tooltipPlacement="right">
+        @if (source.iconUrl) {
+          <img class="action-source-icon" [src]="source.iconUrl" alt="">
+        } @else {
+          <span class="icon {{ source.glyph }} icon-sm action-source-glyph" aria-hidden="true"></span>
+        }
+      </span>
+    }
     <!--
-      Leads the header rather than trailing it: whether a step runs at all is the first thing to read
+      Comes before the label rather than trailing it: whether a step runs at all is the first thing to read
       about it, and putting it before the label keeps it clear of the icon buttons it would otherwise
       be mistaken for. pointerdown is stopped so a press on the switch never starts a card drag.
     -->
