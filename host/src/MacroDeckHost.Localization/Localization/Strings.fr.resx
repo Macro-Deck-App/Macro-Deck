@@ -588,6 +588,9 @@
   <data name="Automations.DiscardChangesHeading" xml:space="preserve">
     <value>Annuler les modifications</value>
   </data>
+  <data name="Automations.DiscardChangesLeaveMessage" xml:space="preserve">
+    <value>Cette automatisation contient des modifications non enregistrées. Quitter la page et les annuler ?</value>
+  </data>
   <data name="Automations.DiscardChangesMessage" xml:space="preserve">
     <value>Cette automatisation a des modifications non enregistrées. Basculer vers « {name} » et les annuler ?</value>
   </data>
@@ -17373,6 +17376,43 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
   <data name="Settings.Developer.ModeLabel" xml:space="preserve">
     <value>Mode développeur</value>
   </data>
+  <data name="Settings.Devices.Cleanup.Action" xml:space="preserve">
+    <value>Nettoyer</value>
+  </data>
+  <data name="Settings.Devices.Cleanup.Apply" xml:space="preserve">
+    <value>Sélectionner les appareils</value>
+  </data>
+  <data name="Settings.Devices.Cleanup.Custom" xml:space="preserve">
+    <value>Personnalisé…</value>
+  </data>
+  <data name="Settings.Devices.Cleanup.CustomHeading" xml:space="preserve">
+    <value>Sélectionner les appareils inactifs</value>
+  </data>
+  <data name="Settings.Devices.Cleanup.CustomInvalid" xml:space="preserve">
+    <value>Saisis un nombre entier supérieur ou égal à 1.</value>
+  </data>
+  <data name="Settings.Devices.Cleanup.CustomLabel" xml:space="preserve">
+    <value>Inactifs depuis au moins ce nombre de jours</value>
+  </data>
+  <data name="Settings.Devices.Cleanup.InactiveFor.One" xml:space="preserve">
+    <value>Inactifs depuis {count} jour</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Cleanup.InactiveFor.Other" xml:space="preserve">
+    <value>Inactifs depuis {count} jours</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Cleanup.NoResult" xml:space="preserve">
+    <value>Aucun appareil inactif trouvé. Les appareils connectés, les appareils épinglés et cet appareil ne sont jamais sélectionnés.</value>
+  </data>
+  <data name="Settings.Devices.Cleanup.Result.One" xml:space="preserve">
+    <value>{count} appareil inactif sélectionné</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Cleanup.Result.Other" xml:space="preserve">
+    <value>{count} appareils inactifs sélectionnés</value>
+    <comment>[plural][count:int]</comment>
+  </data>
   <data name="Settings.Devices.ClientTypeAdminUi" xml:space="preserve">
     <value>Interface d'administration</value>
   </data>
@@ -17405,6 +17445,29 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
   <data name="Settings.Devices.EmptyMessage" xml:space="preserve">
     <value>Les appareils qui se connectent à Macro Deck apparaissent ici.</value>
   </data>
+  <data name="Settings.Devices.Filter.Action" xml:space="preserve">
+    <value>Filtre</value>
+  </data>
+  <data name="Settings.Devices.Filter.EmptyHeading" xml:space="preserve">
+    <value>Aucun appareil ne correspond aux filtres</value>
+  </data>
+  <data name="Settings.Devices.Filter.EmptyMessage" xml:space="preserve">
+    <value>Modifie ou efface les filtres pour voir plus d’appareils.</value>
+  </data>
+  <data name="Settings.Devices.Filter.ProvidersHeading" xml:space="preserve">
+    <value>Fourni par</value>
+  </data>
+  <data name="Settings.Devices.Filter.ShownCount.One" xml:space="preserve">
+    <value>{shown} sur {count} appareil</value>
+    <comment>[plural][count:int][shown:int] count is the total number of devices, shown the number left by the filters.</comment>
+  </data>
+  <data name="Settings.Devices.Filter.ShownCount.Other" xml:space="preserve">
+    <value>{shown} sur {count} appareils</value>
+    <comment>[plural][count:int][shown:int] count is the total number of devices, shown the number left by the filters.</comment>
+  </data>
+  <data name="Settings.Devices.Filter.TypesHeading" xml:space="preserve">
+    <value>Type</value>
+  </data>
   <data name="Settings.Devices.LastSeenPrefix" xml:space="preserve">
     <value>vu pour la dernière fois {time}</value>
     <comment>[time:string]</comment>
@@ -17424,6 +17487,18 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
   <data name="Settings.Devices.LogoutConfirmMessage" xml:space="preserve">
     <value>{name} sera déconnecté et coupé. Il devra se reconnecter.</value>
     <comment>[name:string]</comment>
+  </data>
+  <data name="Settings.Devices.Pin.Failed" xml:space="preserve">
+    <value>Impossible de modifier l’épinglage</value>
+  </data>
+  <data name="Settings.Devices.Pin.PinAction" xml:space="preserve">
+    <value>Épingler en haut</value>
+  </data>
+  <data name="Settings.Devices.Pin.PinnedMarker" xml:space="preserve">
+    <value>Épinglé</value>
+  </data>
+  <data name="Settings.Devices.Pin.UnpinAction" xml:space="preserve">
+    <value>Désépingler</value>
   </data>
   <data name="Settings.Devices.ProvidedBy" xml:space="preserve">
     <value>Fourni par {provider}</value>
@@ -17544,6 +17619,64 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
   <data name="Settings.Devices.ScreenSaver.Unavailable" xml:space="preserve">
     <value>Indisponible</value>
   </data>
+  <data name="Settings.Devices.Selection.CheckboxAriaLabel" xml:space="preserve">
+    <value>Sélectionner {name}</value>
+  </data>
+  <data name="Settings.Devices.Selection.ConfirmHeading" xml:space="preserve">
+    <value>Supprimer définitivement les appareils ?</value>
+  </data>
+  <data name="Settings.Devices.Selection.ConfirmMessage.One" xml:space="preserve">
+    <value>{count} appareil sera définitivement supprimé, déconnecté et sa session sera fermée. Un nouvel appareil sera créé à sa prochaine connexion.</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.ConfirmMessage.Other" xml:space="preserve">
+    <value>{count} appareils seront définitivement supprimés, déconnectés et leurs sessions seront fermées. Un nouvel appareil sera créé à leur prochaine connexion.</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.ConfirmMessageConnected.One" xml:space="preserve">
+    <value>{count} appareil sélectionné est connecté en ce moment.</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.ConfirmMessageConnected.Other" xml:space="preserve">
+    <value>{count} appareils sélectionnés sont connectés en ce moment.</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.DeselectAll" xml:space="preserve">
+    <value>Tout désélectionner</value>
+  </data>
+  <data name="Settings.Devices.Selection.FailedToast.One" xml:space="preserve">
+    <value>Impossible de supprimer {count} appareil</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.FailedToast.Other" xml:space="preserve">
+    <value>Impossible de supprimer {count} appareils</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.RemoveSelected" xml:space="preserve">
+    <value>Supprimer la sélection</value>
+  </data>
+  <data name="Settings.Devices.Selection.RemovedToast.One" xml:space="preserve">
+    <value>{count} appareil supprimé</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.RemovedToast.Other" xml:space="preserve">
+    <value>{count} appareils supprimés</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.SelectedCount.One" xml:space="preserve">
+    <value>{count} appareil sélectionné</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.SelectedCount.Other" xml:space="preserve">
+    <value>{count} appareils sélectionnés</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.Start" xml:space="preserve">
+    <value>Sélectionner</value>
+  </data>
+  <data name="Settings.Devices.Selection.ThisDeviceDisabledTitle" xml:space="preserve">
+    <value>Cet appareil ne peut être supprimé que depuis son propre menu</value>
+  </data>
   <data name="Settings.Devices.SettingsButton.HiddenLine" xml:space="preserve">
     <value>Bouton des paramètres masqué : balaie depuis le bord gauche</value>
   </data>
@@ -17558,6 +17691,30 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
   </data>
   <data name="Settings.Devices.SignedOutMarker" xml:space="preserve">
     <value>Déconnecté</value>
+  </data>
+  <data name="Settings.Devices.Sort.Class" xml:space="preserve">
+    <value>Classe d’appareil</value>
+  </data>
+  <data name="Settings.Devices.Sort.LastActiveNewest" xml:space="preserve">
+    <value>Actifs récemment d’abord</value>
+  </data>
+  <data name="Settings.Devices.Sort.LastActiveOldest" xml:space="preserve">
+    <value>Inactifs depuis longtemps d’abord</value>
+  </data>
+  <data name="Settings.Devices.Sort.NameAsc" xml:space="preserve">
+    <value>Nom (A–Z)</value>
+  </data>
+  <data name="Settings.Devices.Sort.NameDesc" xml:space="preserve">
+    <value>Nom (Z–A)</value>
+  </data>
+  <data name="Settings.Devices.Sort.OfflineFirst" xml:space="preserve">
+    <value>Hors ligne d’abord</value>
+  </data>
+  <data name="Settings.Devices.Sort.OnlineFirst" xml:space="preserve">
+    <value>En ligne d’abord</value>
+  </data>
+  <data name="Settings.Devices.Sort.Type" xml:space="preserve">
+    <value>Type d’appareil</value>
   </data>
   <data name="Settings.Devices.StartupProfileDefault" xml:space="preserve">
     <value>Par défaut</value>
@@ -20436,6 +20593,12 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
   <data name="Variables.Manager.DeleteMessage" xml:space="preserve">
     <value>Veux-tu vraiment supprimer vars.{name} ?</value>
   </data>
+  <data name="Variables.Manager.FindReferencesAction" xml:space="preserve">
+    <value>Rechercher les références</value>
+  </data>
+  <data name="Variables.Manager.NotUsed" xml:space="preserve">
+    <value>Non utilisée</value>
+  </data>
   <data name="Variables.Manager.TypeColor" xml:space="preserve">
     <value>Couleur</value>
   </data>
@@ -20528,6 +20691,14 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
   </data>
   <data name="Variables.Manager.TypeText" xml:space="preserve">
     <value>Texte</value>
+  </data>
+  <data name="Variables.Manager.UsageCount.One" xml:space="preserve">
+    <value>{count} utilisation</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Variables.Manager.UsageCount.Other" xml:space="preserve">
+    <value>{count} utilisations</value>
+    <comment>[plural][count:int]</comment>
   </data>
   <data name="Variables.Manager.ValueUnavailable" xml:space="preserve">
     <value>Valeur actuellement indisponible (le fournisseur n'a rien renvoyé ou la valeur est périmée)</value>
@@ -20635,6 +20806,36 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
   </data>
   <data name="Variables.Picker.PickHeading" xml:space="preserve">
     <value>Choisir une variable</value>
+  </data>
+  <data name="Variables.References.Empty" xml:space="preserve">
+    <value>Cette variable n’est utilisée nulle part.</value>
+  </data>
+  <data name="Variables.References.FoldersHeading" xml:space="preserve">
+    <value>Dossiers</value>
+  </data>
+  <data name="Variables.References.LoadFailed" xml:space="preserve">
+    <value>Impossible de charger les références.</value>
+  </data>
+  <data name="Variables.References.OpenAction" xml:space="preserve">
+    <value>Ouvrir</value>
+  </data>
+  <data name="Variables.References.ProfilesHeading" xml:space="preserve">
+    <value>Profils</value>
+  </data>
+  <data name="Variables.References.TemplateVariablesHeading" xml:space="preserve">
+    <value>Variables de modèle</value>
+  </data>
+  <data name="Variables.References.Title" xml:space="preserve">
+    <value>Où {name} est utilisée</value>
+  </data>
+  <data name="Variables.References.WidgetLabel" xml:space="preserve">
+    <value>{type} « {label} »</value>
+  </data>
+  <data name="Variables.References.WidgetPlace" xml:space="preserve">
+    <value>{profile} / {folder}, colonne {column}, ligne {row}</value>
+  </data>
+  <data name="Variables.References.WidgetsHeading" xml:space="preserve">
+    <value>Widgets</value>
   </data>
   <data name="Variables.Source.Other" xml:space="preserve">
     <value>Autre</value>

@@ -1,0 +1,19 @@
+.refs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.refs-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.refs-heading {
+  min-height: 1.5rem;
+}
+
+.refs-row {
+  min-height: 52px;
+}

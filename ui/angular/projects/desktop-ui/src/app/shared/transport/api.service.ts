@@ -81,6 +81,8 @@ import {
   DeleteSecretResponse,
   DeleteVariableRequest,
   DeleteVariableResponse,
+  GetVariableReferenceCountsResponse,
+  GetVariableReferencesResponse,
   DeleteWidgetRequest,
   DeleteWidgetResponse,
   DeleteWidgetsRequest,
@@ -304,6 +306,8 @@ import {
   SetDeviceStartupProfileResponse,
   SetDeviceScreenSaverRequest,
   SetDeviceScreenSaverResponse,
+  SetDevicePinnedRequest,
+  SetDevicePinnedResponse,
   SetDeviceSettingsButtonRequest,
   SetDeviceSettingsButtonResponse,
   ShowDeviceScreenSaverResponse,
@@ -936,6 +940,11 @@ export class ApiService {
   setDeviceSettingsButton(id: string, hidden: boolean): Promise<SetDeviceSettingsButtonResponse> {
     const request: SetDeviceSettingsButtonRequest = { hidden };
     return this.http('PATCH', `/api/devices/${encodeURIComponent(id)}/settings-button`, request);
+  }
+
+  setDevicePinned(id: string, pinned: boolean): Promise<SetDevicePinnedResponse> {
+    const request: SetDevicePinnedRequest = { pinned };
+    return this.http('PATCH', `/api/devices/${encodeURIComponent(id)}/pin`, request);
   }
 
   showDeviceScreenSaver(id: string): Promise<ShowDeviceScreenSaverResponse> {
@@ -2595,6 +2604,14 @@ export class ApiService {
 
   deleteVariable(request: DeleteVariableRequest): Promise<DeleteVariableResponse> {
     return this.http('DELETE', `/api/variables/${request.id}`);
+  }
+
+  getVariableReferenceCounts(): Promise<GetVariableReferenceCountsResponse> {
+    return this.http('GET', '/api/variables/reference-counts');
+  }
+
+  getVariableReferences(id: string): Promise<GetVariableReferencesResponse> {
+    return this.http('GET', `/api/variables/${encodeURIComponent(id)}/references`);
   }
 
   setVariableValue(request: SetVariableValueRequest): Promise<SetVariableValueResponse> {

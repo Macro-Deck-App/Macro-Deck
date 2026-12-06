@@ -221,6 +221,18 @@ internal sealed class InMemoryDeviceRepository : IDeviceRepository
 		return Task.FromResult(true);
 	}
 
+	public Task<bool> SetPinned(Guid id, bool pinned)
+	{
+		var device = Devices.FirstOrDefault(d => d.Id == id);
+		if (device is null)
+		{
+			return Task.FromResult(false);
+		}
+
+		device.Pinned = pinned;
+		return Task.FromResult(true);
+	}
+
 	public Task<IReadOnlyList<(Guid Id, DateTime? SessionsRevokedAt)>> GetSessionRevocations()
 	{
 		return Task.FromResult<IReadOnlyList<(Guid Id, DateTime? SessionsRevokedAt)>>([

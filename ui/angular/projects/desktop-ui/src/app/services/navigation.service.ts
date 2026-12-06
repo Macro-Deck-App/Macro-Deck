@@ -86,6 +86,7 @@ export class NavigationService {
       [
         { id: 'variables', label: text(AppStrings.Nav.Variables), icon: 'braces-x', route: '/variables' },
         { id: 'integrations', label: text(AppStrings.Nav.Integrations), icon: 'puzzle', route: '/integrations' },
+        { id: 'devices', label: text(Strings.Settings.Devices), icon: 'monitor-smartphone', route: '/devices' },
         { id: 'library', label: text(AppStrings.Nav.Library), icon: 'layers', route: '/library' },
       ],
       [

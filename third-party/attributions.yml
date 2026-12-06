@@ -128,6 +128,7 @@ assets:
       - ui/runtime/styles/icons/mail.svg
       - ui/runtime/styles/icons/message-square.svg
       - ui/runtime/styles/icons/minus.svg
+      - ui/runtime/styles/icons/monitor-smartphone.svg
       - ui/runtime/styles/icons/moon.svg
       - ui/runtime/styles/icons/music-note.svg
       - ui/runtime/styles/icons/music-player-type.svg

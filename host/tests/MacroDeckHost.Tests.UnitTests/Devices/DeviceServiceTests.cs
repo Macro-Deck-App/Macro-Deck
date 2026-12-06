@@ -448,6 +448,49 @@ public class DeviceServiceTests
 	}
 
 	[Test]
+	public async Task SetPinned_stores_the_pin_and_announces_the_changed_device()
+	{
+		var device = await SeedDevice(false);
+
+		var result = await _service.SetPinned(device.Id, true);
+
+		var stored = await _devices.GetById(device.Id);
+		var dto = await _service.ToDto(stored!);
+		Assert.Multiple(() =>
+		{
+			Assert.That(result.Success, Is.True);
+			Assert.That(result.Data!.Pinned, Is.True);
+			Assert.That(stored!.Pinned, Is.True);
+			Assert.That(dto.Pinned, Is.True);
+			Assert.That(_mediator.Published.OfType<DeviceChangedNotification>().Select(n => n.DeviceId),
+				Does.Contain(device.Id));
+		});
+	}
+
+	[Test]
+	public async Task SetPinned_false_unpins_the_device_again()
+	{
+		var device = await SeedDevice(false);
+		await _service.SetPinned(device.Id, true);
+
+		await _service.SetPinned(device.Id, false);
+
+		Assert.That((await _devices.GetById(device.Id))!.Pinned, Is.False);
+	}
+
+	[Test]
+	public async Task SetPinned_of_a_missing_device_fails_with_not_found()
+	{
+		var result = await _service.SetPinned(Guid.NewGuid(), true);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(result.Error, Is.EqualTo(DeviceError.NotFound));
+			Assert.That(_mediator.Published.OfType<DeviceChangedNotification>(), Is.Empty);
+		});
+	}
+
+	[Test]
 	public async Task SetStartupProfile_of_a_missing_id_fails_with_not_found()
 	{
 		var result = await _service.SetStartupProfile(Guid.NewGuid(), "p1");

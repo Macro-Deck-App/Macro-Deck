@@ -63,7 +63,7 @@ follows the language set there.
 
 ## Device
 
-**Device name** is the name this phone or tablet has in Macro Deck's **Settings > Devices** and in the device
+**Device name** is the name this phone or tablet has on Macro Deck's **Devices** page and in the device
 list of automations. A computer shows the new name the next time this device signs in to it.
 
 **Open after the device starts**, on Android only, opens the app by itself once the device has started or

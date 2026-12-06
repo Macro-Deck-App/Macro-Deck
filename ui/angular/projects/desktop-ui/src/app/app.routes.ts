@@ -29,7 +29,8 @@ export const routes: Routes = [
       },
       {
         path: 'automations',
-        loadComponent: () => import('./components/pages').then(m => m.AutomationsPageComponent)
+        loadComponent: () => import('./components/pages').then(m => m.AutomationsPageComponent),
+        canDeactivate: [unsavedChangesGuard]
       },
       {
         path: 'approvals',
@@ -82,6 +83,10 @@ export const routes: Routes = [
         path: 'store/:kind/:extensionId',
         data: recreateOnParamChange(),
         loadComponent: () => import('./components/pages').then(m => m.StoreDetailPageComponent)
+      },
+      {
+        path: 'devices',
+        loadComponent: () => import('./components/pages').then(m => m.DevicesPageComponent)
       },
       {
         path: 'variables',

@@ -587,6 +587,9 @@
   <data name="Automations.DiscardChangesHeading" xml:space="preserve">
     <value>Wijzigingen weggooien</value>
   </data>
+  <data name="Automations.DiscardChangesLeaveMessage" xml:space="preserve">
+    <value>Deze automatisering heeft niet-opgeslagen wijzigingen. De pagina verlaten en ze verwerpen?</value>
+  </data>
   <data name="Automations.DiscardChangesMessage" xml:space="preserve">
     <value>Deze automatisering heeft niet-opgeslagen wijzigingen. Overschakelen naar “{name}” en ze weggooien?</value>
   </data>
@@ -17374,6 +17377,43 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
   <data name="Settings.Developer.ModeLabel" xml:space="preserve">
     <value>Ontwikkelaarsmodus</value>
   </data>
+  <data name="Settings.Devices.Cleanup.Action" xml:space="preserve">
+    <value>Opschonen</value>
+  </data>
+  <data name="Settings.Devices.Cleanup.Apply" xml:space="preserve">
+    <value>Apparaten selecteren</value>
+  </data>
+  <data name="Settings.Devices.Cleanup.Custom" xml:space="preserve">
+    <value>Aangepast…</value>
+  </data>
+  <data name="Settings.Devices.Cleanup.CustomHeading" xml:space="preserve">
+    <value>Inactieve apparaten selecteren</value>
+  </data>
+  <data name="Settings.Devices.Cleanup.CustomInvalid" xml:space="preserve">
+    <value>Voer een geheel getal van 1 of hoger in.</value>
+  </data>
+  <data name="Settings.Devices.Cleanup.CustomLabel" xml:space="preserve">
+    <value>Minstens dit aantal dagen inactief</value>
+  </data>
+  <data name="Settings.Devices.Cleanup.InactiveFor.One" xml:space="preserve">
+    <value>{count} dag inactief</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Cleanup.InactiveFor.Other" xml:space="preserve">
+    <value>{count} dagen inactief</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Cleanup.NoResult" xml:space="preserve">
+    <value>Geen inactieve apparaten gevonden. Verbonden en vastgezette apparaten en dit apparaat worden nooit geselecteerd.</value>
+  </data>
+  <data name="Settings.Devices.Cleanup.Result.One" xml:space="preserve">
+    <value>{count} inactief apparaat geselecteerd</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Cleanup.Result.Other" xml:space="preserve">
+    <value>{count} inactieve apparaten geselecteerd</value>
+    <comment>[plural][count:int]</comment>
+  </data>
   <data name="Settings.Devices.ClientTypeAdminUi" xml:space="preserve">
     <value>Beheerinterface</value>
   </data>
@@ -17406,6 +17446,29 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
   <data name="Settings.Devices.EmptyMessage" xml:space="preserve">
     <value>Apparaten die zich bij Macro Deck aanmelden, verschijnen hier.</value>
   </data>
+  <data name="Settings.Devices.Filter.Action" xml:space="preserve">
+    <value>Filter</value>
+  </data>
+  <data name="Settings.Devices.Filter.EmptyHeading" xml:space="preserve">
+    <value>Geen apparaat komt overeen met de filters</value>
+  </data>
+  <data name="Settings.Devices.Filter.EmptyMessage" xml:space="preserve">
+    <value>Wijzig of wis de filters om meer apparaten te zien.</value>
+  </data>
+  <data name="Settings.Devices.Filter.ProvidersHeading" xml:space="preserve">
+    <value>Geleverd door</value>
+  </data>
+  <data name="Settings.Devices.Filter.ShownCount.One" xml:space="preserve">
+    <value>{shown} van {count} apparaat</value>
+    <comment>[plural][count:int][shown:int] count is the total number of devices, shown the number left by the filters.</comment>
+  </data>
+  <data name="Settings.Devices.Filter.ShownCount.Other" xml:space="preserve">
+    <value>{shown} van {count} apparaten</value>
+    <comment>[plural][count:int][shown:int] count is the total number of devices, shown the number left by the filters.</comment>
+  </data>
+  <data name="Settings.Devices.Filter.TypesHeading" xml:space="preserve">
+    <value>Type</value>
+  </data>
   <data name="Settings.Devices.LastSeenPrefix" xml:space="preserve">
     <value>laatst gezien {time}</value>
     <comment>[time:string]</comment>
@@ -17425,6 +17488,18 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
   <data name="Settings.Devices.LogoutConfirmMessage" xml:space="preserve">
     <value>{name} wordt afgemeld en losgekoppeld. Het moet opnieuw aanmelden.</value>
     <comment>[name:string]</comment>
+  </data>
+  <data name="Settings.Devices.Pin.Failed" xml:space="preserve">
+    <value>Vastzetten kon niet worden gewijzigd</value>
+  </data>
+  <data name="Settings.Devices.Pin.PinAction" xml:space="preserve">
+    <value>Bovenaan vastzetten</value>
+  </data>
+  <data name="Settings.Devices.Pin.PinnedMarker" xml:space="preserve">
+    <value>Vastgezet</value>
+  </data>
+  <data name="Settings.Devices.Pin.UnpinAction" xml:space="preserve">
+    <value>Losmaken</value>
   </data>
   <data name="Settings.Devices.ProvidedBy" xml:space="preserve">
     <value>Aangeboden door {provider}</value>
@@ -17545,6 +17620,64 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
   <data name="Settings.Devices.ScreenSaver.Unavailable" xml:space="preserve">
     <value>Niet beschikbaar</value>
   </data>
+  <data name="Settings.Devices.Selection.CheckboxAriaLabel" xml:space="preserve">
+    <value>{name} selecteren</value>
+  </data>
+  <data name="Settings.Devices.Selection.ConfirmHeading" xml:space="preserve">
+    <value>Apparaten definitief verwijderen?</value>
+  </data>
+  <data name="Settings.Devices.Selection.ConfirmMessage.One" xml:space="preserve">
+    <value>{count} apparaat wordt definitief verwijderd, afgemeld en losgekoppeld. Het kan zich opnieuw aanmelden als nieuw apparaat.</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.ConfirmMessage.Other" xml:space="preserve">
+    <value>{count} apparaten worden definitief verwijderd, afgemeld en losgekoppeld. Ze kunnen zich opnieuw aanmelden als nieuw apparaat.</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.ConfirmMessageConnected.One" xml:space="preserve">
+    <value>{count} geselecteerd apparaat is nu verbonden.</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.ConfirmMessageConnected.Other" xml:space="preserve">
+    <value>{count} geselecteerde apparaten zijn nu verbonden.</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.DeselectAll" xml:space="preserve">
+    <value>Alles deselecteren</value>
+  </data>
+  <data name="Settings.Devices.Selection.FailedToast.One" xml:space="preserve">
+    <value>{count} apparaat kon niet worden verwijderd</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.FailedToast.Other" xml:space="preserve">
+    <value>{count} apparaten konden niet worden verwijderd</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.RemoveSelected" xml:space="preserve">
+    <value>Selectie verwijderen</value>
+  </data>
+  <data name="Settings.Devices.Selection.RemovedToast.One" xml:space="preserve">
+    <value>{count} apparaat verwijderd</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.RemovedToast.Other" xml:space="preserve">
+    <value>{count} apparaten verwijderd</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.SelectedCount.One" xml:space="preserve">
+    <value>{count} apparaat geselecteerd</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.SelectedCount.Other" xml:space="preserve">
+    <value>{count} apparaten geselecteerd</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.Start" xml:space="preserve">
+    <value>Selecteren</value>
+  </data>
+  <data name="Settings.Devices.Selection.ThisDeviceDisabledTitle" xml:space="preserve">
+    <value>Dit apparaat kun je alleen via zijn eigen menu verwijderen</value>
+  </data>
   <data name="Settings.Devices.SettingsButton.HiddenLine" xml:space="preserve">
     <value>Instellingenknop verborgen: veeg vanaf de linkerrand naar binnen</value>
   </data>
@@ -17559,6 +17692,30 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
   </data>
   <data name="Settings.Devices.SignedOutMarker" xml:space="preserve">
     <value>Afgemeld</value>
+  </data>
+  <data name="Settings.Devices.Sort.Class" xml:space="preserve">
+    <value>Apparaatklasse</value>
+  </data>
+  <data name="Settings.Devices.Sort.LastActiveNewest" xml:space="preserve">
+    <value>Recent actief eerst</value>
+  </data>
+  <data name="Settings.Devices.Sort.LastActiveOldest" xml:space="preserve">
+    <value>Langst inactief eerst</value>
+  </data>
+  <data name="Settings.Devices.Sort.NameAsc" xml:space="preserve">
+    <value>Naam (A–Z)</value>
+  </data>
+  <data name="Settings.Devices.Sort.NameDesc" xml:space="preserve">
+    <value>Naam (Z–A)</value>
+  </data>
+  <data name="Settings.Devices.Sort.OfflineFirst" xml:space="preserve">
+    <value>Offline eerst</value>
+  </data>
+  <data name="Settings.Devices.Sort.OnlineFirst" xml:space="preserve">
+    <value>Online eerst</value>
+  </data>
+  <data name="Settings.Devices.Sort.Type" xml:space="preserve">
+    <value>Apparaattype</value>
   </data>
   <data name="Settings.Devices.StartupProfileDefault" xml:space="preserve">
     <value>Standaard</value>
@@ -20437,6 +20594,12 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
   <data name="Variables.Manager.DeleteMessage" xml:space="preserve">
     <value>Weet je zeker dat je vars.{name} wilt verwijderen?</value>
   </data>
+  <data name="Variables.Manager.FindReferencesAction" xml:space="preserve">
+    <value>Verwijzingen zoeken</value>
+  </data>
+  <data name="Variables.Manager.NotUsed" xml:space="preserve">
+    <value>Niet gebruikt</value>
+  </data>
   <data name="Variables.Manager.TypeColor" xml:space="preserve">
     <value>Kleur</value>
   </data>
@@ -20529,6 +20692,14 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
   </data>
   <data name="Variables.Manager.TypeText" xml:space="preserve">
     <value>Tekst</value>
+  </data>
+  <data name="Variables.Manager.UsageCount.One" xml:space="preserve">
+    <value>{count} keer gebruikt</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Variables.Manager.UsageCount.Other" xml:space="preserve">
+    <value>{count} keer gebruikt</value>
+    <comment>[plural][count:int]</comment>
   </data>
   <data name="Variables.Manager.ValueUnavailable" xml:space="preserve">
     <value>Waarde is op dit moment niet beschikbaar (provider heeft niets geleverd of waarde is verouderd)</value>
@@ -20636,6 +20807,36 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
   </data>
   <data name="Variables.Picker.PickHeading" xml:space="preserve">
     <value>Kies een variabele</value>
+  </data>
+  <data name="Variables.References.Empty" xml:space="preserve">
+    <value>Deze variabele wordt nergens gebruikt.</value>
+  </data>
+  <data name="Variables.References.FoldersHeading" xml:space="preserve">
+    <value>Mappen</value>
+  </data>
+  <data name="Variables.References.LoadFailed" xml:space="preserve">
+    <value>De verwijzingen kunnen niet worden geladen.</value>
+  </data>
+  <data name="Variables.References.OpenAction" xml:space="preserve">
+    <value>Openen</value>
+  </data>
+  <data name="Variables.References.ProfilesHeading" xml:space="preserve">
+    <value>Profielen</value>
+  </data>
+  <data name="Variables.References.TemplateVariablesHeading" xml:space="preserve">
+    <value>Sjabloonvariabelen</value>
+  </data>
+  <data name="Variables.References.Title" xml:space="preserve">
+    <value>Waar {name} wordt gebruikt</value>
+  </data>
+  <data name="Variables.References.WidgetLabel" xml:space="preserve">
+    <value>{type} ‘{label}’</value>
+  </data>
+  <data name="Variables.References.WidgetPlace" xml:space="preserve">
+    <value>{profile} / {folder}, kolom {column}, rij {row}</value>
+  </data>
+  <data name="Variables.References.WidgetsHeading" xml:space="preserve">
+    <value>Widgets</value>
   </data>
   <data name="Variables.Source.Other" xml:space="preserve">
     <value>Overig</value>

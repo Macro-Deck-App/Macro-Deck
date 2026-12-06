@@ -1,5 +1,4 @@
 import { AppStrings, AppStringsKey, IpcProvidedCapability } from '@macro-deck/runtime';
-import type { SettingsCategory } from '../services/settings-modal.service';
 
 export type CapabilityPageId = 'events' | 'widgets' | 'batteries' | 'calendars' | 'email' | 'weather' | 'music';
 
@@ -24,8 +23,8 @@ export const CAPABILITY_PAGES: readonly CapabilityPage[] = [
 
 export const DATA_TAB_ID = 'data';
 
-export const SETTINGS_LINKED_CAPABILITIES: Readonly<Record<string, SettingsCategory>> = {
-  'device-provider': 'devices',
+export const ROUTE_LINKED_CAPABILITIES: Readonly<Record<string, string>> = {
+  'device-provider': '/devices',
 };
 
 export function capabilityPagesFor(capabilities: readonly IpcProvidedCapability[] | undefined): CapabilityPage[] {

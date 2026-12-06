@@ -587,6 +587,9 @@
   <data name="Automations.DiscardChangesHeading" xml:space="preserve">
     <value>تجاهل التغييرات</value>
   </data>
+  <data name="Automations.DiscardChangesLeaveMessage" xml:space="preserve">
+    <value>توجد تغييرات غير محفوظة في هذه الأتمتة. هل تريد مغادرة الصفحة وتجاهلها؟</value>
+  </data>
   <data name="Automations.DiscardChangesMessage" xml:space="preserve">
     <value>توجد تغييرات غير محفوظة في هذه الأتمتة. هل تريد الانتقال إلى “{name}” وتجاهلها؟</value>
   </data>
@@ -17374,6 +17377,43 @@
   <data name="Settings.Developer.ModeLabel" xml:space="preserve">
     <value>وضع المطوّر</value>
   </data>
+  <data name="Settings.Devices.Cleanup.Action" xml:space="preserve">
+    <value>تنظيف</value>
+  </data>
+  <data name="Settings.Devices.Cleanup.Apply" xml:space="preserve">
+    <value>تحديد الأجهزة</value>
+  </data>
+  <data name="Settings.Devices.Cleanup.Custom" xml:space="preserve">
+    <value>مخصص…</value>
+  </data>
+  <data name="Settings.Devices.Cleanup.CustomHeading" xml:space="preserve">
+    <value>تحديد الأجهزة غير النشطة</value>
+  </data>
+  <data name="Settings.Devices.Cleanup.CustomInvalid" xml:space="preserve">
+    <value>أدخل عددًا صحيحًا يساوي 1 أو أكثر.</value>
+  </data>
+  <data name="Settings.Devices.Cleanup.CustomLabel" xml:space="preserve">
+    <value>الحد الأدنى لعدد أيام عدم النشاط</value>
+  </data>
+  <data name="Settings.Devices.Cleanup.InactiveFor.One" xml:space="preserve">
+    <value>غير نشطة منذ أيام: {count}</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Cleanup.InactiveFor.Other" xml:space="preserve">
+    <value>غير نشطة منذ أيام: {count}</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Cleanup.NoResult" xml:space="preserve">
+    <value>لا توجد أجهزة غير نشطة. لا يتم تحديد الأجهزة المتصلة والمثبّتة وهذا الجهاز أبدًا.</value>
+  </data>
+  <data name="Settings.Devices.Cleanup.Result.One" xml:space="preserve">
+    <value>الأجهزة غير النشطة المحددة: {count}</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Cleanup.Result.Other" xml:space="preserve">
+    <value>الأجهزة غير النشطة المحددة: {count}</value>
+    <comment>[plural][count:int]</comment>
+  </data>
   <data name="Settings.Devices.ClientTypeAdminUi" xml:space="preserve">
     <value>واجهة الإدارة</value>
   </data>
@@ -17406,6 +17446,29 @@
   <data name="Settings.Devices.EmptyMessage" xml:space="preserve">
     <value>تظهر هنا الأجهزة التي تسجّل الدخول إلى Macro Deck.</value>
   </data>
+  <data name="Settings.Devices.Filter.Action" xml:space="preserve">
+    <value>تصفية</value>
+  </data>
+  <data name="Settings.Devices.Filter.EmptyHeading" xml:space="preserve">
+    <value>لا يوجد جهاز يطابق عوامل التصفية</value>
+  </data>
+  <data name="Settings.Devices.Filter.EmptyMessage" xml:space="preserve">
+    <value>غيّر عوامل التصفية أو امسحها لعرض المزيد من الأجهزة.</value>
+  </data>
+  <data name="Settings.Devices.Filter.ProvidersHeading" xml:space="preserve">
+    <value>مقدَّم من</value>
+  </data>
+  <data name="Settings.Devices.Filter.ShownCount.One" xml:space="preserve">
+    <value>المعروض: {shown} من {count}</value>
+    <comment>[plural][count:int][shown:int] count is the total number of devices, shown the number left by the filters.</comment>
+  </data>
+  <data name="Settings.Devices.Filter.ShownCount.Other" xml:space="preserve">
+    <value>المعروض: {shown} من {count}</value>
+    <comment>[plural][count:int][shown:int] count is the total number of devices, shown the number left by the filters.</comment>
+  </data>
+  <data name="Settings.Devices.Filter.TypesHeading" xml:space="preserve">
+    <value>النوع</value>
+  </data>
   <data name="Settings.Devices.LastSeenPrefix" xml:space="preserve">
     <value>آخر ظهور {time}</value>
     <comment>[time:string]</comment>
@@ -17425,6 +17488,18 @@
   <data name="Settings.Devices.LogoutConfirmMessage" xml:space="preserve">
     <value>سيتم تسجيل خروج {name} وقطع اتصاله. سيحتاج إلى تسجيل الدخول مرة أخرى.</value>
     <comment>[name:string]</comment>
+  </data>
+  <data name="Settings.Devices.Pin.Failed" xml:space="preserve">
+    <value>تعذر تغيير التثبيت</value>
+  </data>
+  <data name="Settings.Devices.Pin.PinAction" xml:space="preserve">
+    <value>تثبيت في الأعلى</value>
+  </data>
+  <data name="Settings.Devices.Pin.PinnedMarker" xml:space="preserve">
+    <value>مثبّت</value>
+  </data>
+  <data name="Settings.Devices.Pin.UnpinAction" xml:space="preserve">
+    <value>إلغاء التثبيت</value>
   </data>
   <data name="Settings.Devices.ProvidedBy" xml:space="preserve">
     <value>مقدَّم من {provider}</value>
@@ -17545,6 +17620,64 @@
   <data name="Settings.Devices.ScreenSaver.Unavailable" xml:space="preserve">
     <value>غير متاح</value>
   </data>
+  <data name="Settings.Devices.Selection.CheckboxAriaLabel" xml:space="preserve">
+    <value>تحديد {name}</value>
+  </data>
+  <data name="Settings.Devices.Selection.ConfirmHeading" xml:space="preserve">
+    <value>إزالة الأجهزة نهائيًا؟</value>
+  </data>
+  <data name="Settings.Devices.Selection.ConfirmMessage.One" xml:space="preserve">
+    <value>عدد الأجهزة التي ستُزال: {count}. سيتم حذفها نهائيًا وتسجيل خروجها وقطع اتصالها. يمكنها تسجيل الدخول مرة أخرى كأجهزة جديدة.</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.ConfirmMessage.Other" xml:space="preserve">
+    <value>عدد الأجهزة التي ستُزال: {count}. سيتم حذفها نهائيًا وتسجيل خروجها وقطع اتصالها. يمكنها تسجيل الدخول مرة أخرى كأجهزة جديدة.</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.ConfirmMessageConnected.One" xml:space="preserve">
+    <value>الأجهزة المحددة المتصلة الآن: {count}.</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.ConfirmMessageConnected.Other" xml:space="preserve">
+    <value>الأجهزة المحددة المتصلة الآن: {count}.</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.DeselectAll" xml:space="preserve">
+    <value>إلغاء تحديد الكل</value>
+  </data>
+  <data name="Settings.Devices.Selection.FailedToast.One" xml:space="preserve">
+    <value>الأجهزة التي تعذرت إزالتها: {count}</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.FailedToast.Other" xml:space="preserve">
+    <value>الأجهزة التي تعذرت إزالتها: {count}</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.RemoveSelected" xml:space="preserve">
+    <value>إزالة المحدد</value>
+  </data>
+  <data name="Settings.Devices.Selection.RemovedToast.One" xml:space="preserve">
+    <value>الأجهزة التي أُزيلت: {count}</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.RemovedToast.Other" xml:space="preserve">
+    <value>الأجهزة التي أُزيلت: {count}</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.SelectedCount.One" xml:space="preserve">
+    <value>الأجهزة المحددة: {count}</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.SelectedCount.Other" xml:space="preserve">
+    <value>الأجهزة المحددة: {count}</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.Start" xml:space="preserve">
+    <value>تحديد</value>
+  </data>
+  <data name="Settings.Devices.Selection.ThisDeviceDisabledTitle" xml:space="preserve">
+    <value>لا يمكن إزالة هذا الجهاز إلا من قائمته الخاصة</value>
+  </data>
   <data name="Settings.Devices.SettingsButton.HiddenLine" xml:space="preserve">
     <value>زر الإعدادات مخفي: اسحب من الحافة اليسرى</value>
   </data>
@@ -17559,6 +17692,30 @@
   </data>
   <data name="Settings.Devices.SignedOutMarker" xml:space="preserve">
     <value>تم تسجيل الخروج</value>
+  </data>
+  <data name="Settings.Devices.Sort.Class" xml:space="preserve">
+    <value>فئة الجهاز</value>
+  </data>
+  <data name="Settings.Devices.Sort.LastActiveNewest" xml:space="preserve">
+    <value>الأحدث نشاطًا أولًا</value>
+  </data>
+  <data name="Settings.Devices.Sort.LastActiveOldest" xml:space="preserve">
+    <value>الأقدم نشاطًا أولًا</value>
+  </data>
+  <data name="Settings.Devices.Sort.NameAsc" xml:space="preserve">
+    <value>الاسم (A–Z)</value>
+  </data>
+  <data name="Settings.Devices.Sort.NameDesc" xml:space="preserve">
+    <value>الاسم (Z–A)</value>
+  </data>
+  <data name="Settings.Devices.Sort.OfflineFirst" xml:space="preserve">
+    <value>غير المتصل أولًا</value>
+  </data>
+  <data name="Settings.Devices.Sort.OnlineFirst" xml:space="preserve">
+    <value>المتصل أولًا</value>
+  </data>
+  <data name="Settings.Devices.Sort.Type" xml:space="preserve">
+    <value>نوع الجهاز</value>
   </data>
   <data name="Settings.Devices.StartupProfileDefault" xml:space="preserve">
     <value>افتراضي</value>
@@ -20437,6 +20594,12 @@
   <data name="Variables.Manager.DeleteMessage" xml:space="preserve">
     <value>هل أنت متأكد من حذف vars.{name}؟</value>
   </data>
+  <data name="Variables.Manager.FindReferencesAction" xml:space="preserve">
+    <value>البحث عن المراجع</value>
+  </data>
+  <data name="Variables.Manager.NotUsed" xml:space="preserve">
+    <value>غير مستخدم</value>
+  </data>
   <data name="Variables.Manager.TypeColor" xml:space="preserve">
     <value>اللون</value>
   </data>
@@ -20529,6 +20692,14 @@
   </data>
   <data name="Variables.Manager.TypeText" xml:space="preserve">
     <value>نص</value>
+  </data>
+  <data name="Variables.Manager.UsageCount.One" xml:space="preserve">
+    <value>استخدام واحد</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Variables.Manager.UsageCount.Other" xml:space="preserve">
+    <value>عدد الاستخدامات: {count}</value>
+    <comment>[plural][count:int]</comment>
   </data>
   <data name="Variables.Manager.ValueUnavailable" xml:space="preserve">
     <value>القيمة غير متاحة حاليًا (لم يُرجع المزود شيئًا أو أن القيمة قديمة)</value>
@@ -20636,6 +20807,36 @@
   </data>
   <data name="Variables.Picker.PickHeading" xml:space="preserve">
     <value>اختر متغيرًا</value>
+  </data>
+  <data name="Variables.References.Empty" xml:space="preserve">
+    <value>لا يُستخدم هذا المتغير في أي مكان.</value>
+  </data>
+  <data name="Variables.References.FoldersHeading" xml:space="preserve">
+    <value>المجلدات</value>
+  </data>
+  <data name="Variables.References.LoadFailed" xml:space="preserve">
+    <value>تعذّر تحميل المراجع.</value>
+  </data>
+  <data name="Variables.References.OpenAction" xml:space="preserve">
+    <value>فتح</value>
+  </data>
+  <data name="Variables.References.ProfilesHeading" xml:space="preserve">
+    <value>الملفات الشخصية</value>
+  </data>
+  <data name="Variables.References.TemplateVariablesHeading" xml:space="preserve">
+    <value>متغيرات القوالب</value>
+  </data>
+  <data name="Variables.References.Title" xml:space="preserve">
+    <value>أماكن استخدام {name}</value>
+  </data>
+  <data name="Variables.References.WidgetLabel" xml:space="preserve">
+    <value>{type} “{label}”</value>
+  </data>
+  <data name="Variables.References.WidgetPlace" xml:space="preserve">
+    <value>{profile} / {folder}، العمود {column}، الصف {row}</value>
+  </data>
+  <data name="Variables.References.WidgetsHeading" xml:space="preserve">
+    <value>الأدوات</value>
   </data>
   <data name="Variables.Source.Other" xml:space="preserve">
     <value>أخرى</value>

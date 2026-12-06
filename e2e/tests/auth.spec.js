@@ -16,8 +16,7 @@ test('logging a device out in the desktop UI signs only that Web Client out', as
   expect(first.device.id).not.toBe(second.device.id);
 
   await openDesktop(page, host);
-  await page.getByRole('button', { name: 'Settings', exact: true }).click();
-  await page.getByRole('button', { name: 'Devices', exact: true }).click();
+  await page.getByRole('link', { name: 'Devices', exact: true }).click();
   const row = page.locator(`.devices-row[data-device-id="${first.device.id}"]`);
   await row.locator('.devices-dots-btn').click();
   await page.locator('.devices-menu-logout').click();

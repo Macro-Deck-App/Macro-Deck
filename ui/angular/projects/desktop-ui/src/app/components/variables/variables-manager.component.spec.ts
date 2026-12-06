@@ -3,7 +3,7 @@ import { provideZonelessChangeDetection, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { Subject } from 'rxjs';
-import { ApiService } from '@shared';
+import { ApiService, WidgetRegistryService } from '@shared';
 import type {
   DiscoverCatalogVariablesRequest,
   Variable,
@@ -72,6 +72,7 @@ describe('VariablesManagerComponent', () => {
   let setVariableSharedSpy: jasmine.Spy;
   let templatePreview: jasmine.SpyObj<TemplatePreviewService>;
   let previewTemplateVariable: jasmine.Spy;
+  let referenceCountsSpy: jasmine.Spy;
 
   const variables: Variable[] = [
     variable('1', 'user'),
@@ -91,6 +92,8 @@ describe('VariablesManagerComponent', () => {
       'unbindCatalogVariable',
       'getVariableCatalogProviders',
       'discoverCatalogVariables',
+      'getVariableReferences',
+      'getVariableReferenceCounts',
       'onNotification',
     ]);
     apiSpy.getVariables.and.resolveTo({ variables });
@@ -109,6 +112,9 @@ describe('VariablesManagerComponent', () => {
       hasMore: false,
       available: true,
     } as never);
+    apiSpy.getVariableReferences.and.resolveTo({ success: true, references: [] });
+    apiSpy.getVariableReferenceCounts.and.resolveTo({ success: true, counts: { '1': 0, '2': 3, '3': 1 } });
+    referenceCountsSpy = apiSpy.getVariableReferenceCounts;
     apiSpy.onNotification.and.callFake(() => new Subject());
     Object.defineProperty(apiSpy, 'connectionStateSignal', { value: signal('disconnected') });
     createVariableSpy = apiSpy.createVariable;
@@ -129,6 +135,7 @@ describe('VariablesManagerComponent', () => {
         provideZonelessChangeDetection(),
         { provide: ApiService, useValue: apiSpy },
         { provide: TEMPLATE_PREVIEW_SERVICE, useValue: templatePreview },
+        { provide: WidgetRegistryService, useValue: { getWidgetTypeName: (type: string) => type } },
       ],
     });
 
@@ -560,10 +567,8 @@ describe('VariablesManagerComponent', () => {
     it('renders an active menu (not the disabled read-only button) for the catalog-bound row', () => {
       const rows = Array.from(fixture.nativeElement.querySelectorAll('.vars-row')) as HTMLElement[];
       const dynamicRow = rows.find(row => row.textContent?.includes('var_d1'));
-      const nothingToOfferRow = rows.find(row => row.textContent?.includes('var_imported'));
 
       expect(dynamicRow?.querySelector('.vars-dots-btn:disabled')).toBeNull();
-      expect(nothingToOfferRow?.querySelector('.vars-dots-btn:disabled')).not.toBeNull();
     });
 
     it('asks for confirmation before unbinding, and only unbinds on confirm', async () => {
@@ -608,6 +613,136 @@ describe('VariablesManagerComponent', () => {
       expect(component.groups().find(g => g.key === 'integration:home-assistant')?.variables.map(v => v.id))
         .toEqual(['d1']);
       expect(component.groups().find(g => g.key === 'dynamic')).toBeUndefined();
+    });
+  });
+
+  describe('finding references', () => {
+    const readOnly: Variable = { ...variable('imported', 'integration', 'any-plugin'), isShareable: false };
+    const eventParameter: Variable = {
+      ...variable('ev', 'integration', 'any-plugin'),
+      origin: 'event',
+      isShareable: false,
+    };
+
+    beforeEach(async () => {
+      fixture.componentRef.setInput('variables', [variable('1', 'user'), readOnly, eventParameter]);
+      await fixture.whenStable();
+      await flushViewport();
+    });
+
+    function rowFor(name: string): HTMLElement | undefined {
+      const rows = Array.from(fixture.nativeElement.querySelectorAll('.vars-row')) as HTMLElement[];
+      return rows.find(row => row.textContent?.includes(name));
+    }
+
+    async function openMenuOf(name: string): Promise<HTMLElement[]> {
+      const row = rowFor(name)!;
+      (row.querySelector('shared-dropdown-menu .vars-dots-btn') as HTMLElement).click();
+      fixture.detectChanges();
+      await fixture.whenStable();
+      return Array.from(document.querySelectorAll('.vars-menu .vars-menu-item')) as HTMLElement[];
+    }
+
+    it('opens the references from the usage line, not from the menu', async () => {
+      fixture.componentRef.setInput('variables', variables);
+      await fixture.whenStable();
+      await flushViewport();
+
+      const line = rowFor('var_2')?.querySelector('button.vr-note') as HTMLButtonElement;
+      expect(line.textContent?.trim()).toBe('3 usages');
+      line.click();
+      fixture.detectChanges();
+      await fixture.whenStable();
+
+      expect(component.referencesCandidate()?.id).toBe('2');
+      expect((await openMenuOf('var_1')).some(item => /Find references/.test(item.textContent ?? ''))).toBeFalse();
+    });
+
+    it('lets a variable that nothing else can be done with reach its references, with the menu disabled', () => {
+      expect(rowFor('var_imported')?.querySelector('.vars-dots-btn:disabled')).not.toBeNull();
+      expect(rowFor('var_imported')?.querySelector('button.vr-note')).not.toBeNull();
+    });
+
+    it('still offers the references while the counts are missing', async () => {
+      referenceCountsSpy.and.resolveTo({ success: false, counts: {} });
+      fixture.componentRef.setInput('variables', [variable('9', 'user')]);
+      await fixture.whenStable();
+      await flushViewport();
+
+      expect(rowFor('var_9')?.querySelector('button.vr-note')?.textContent?.trim()).toBe('Find references');
+    });
+
+    it('keeps the disabled menu on an event parameter, which is never stored anywhere', () => {
+      expect(rowFor('var_ev')?.querySelector('.vars-dots-btn:disabled')).not.toBeNull();
+    });
+
+    it('shows under each row how often the variable is used', async () => {
+      fixture.componentRef.setInput('variables', variables);
+      await fixture.whenStable();
+      await flushViewport();
+
+      expect(rowFor('var_1')?.querySelector('.vr-note')?.textContent?.trim()).toBe('Not used');
+      expect(rowFor('var_2')?.querySelector('.vr-note')?.textContent?.trim()).toBe('3 usages');
+      expect(rowFor('var_3')?.querySelector('.vr-note')?.textContent?.trim()).toBe('1 usage');
+      expect(rowFor('var_4')?.querySelector('.vr-note')?.textContent?.trim()).toBe('Find references');
+    });
+
+    it('counts again when a variable is added or removed, not when a value changes', async () => {
+      const before = referenceCountsSpy.calls.count();
+
+      fixture.componentRef.setInput('variables', [{ ...variable('1', 'user'), value: 'changed' }, readOnly, eventParameter]);
+      await fixture.whenStable();
+      expect(referenceCountsSpy.calls.count()).toBe(before);
+
+      fixture.componentRef.setInput('variables', [variable('1', 'user'), readOnly]);
+      await fixture.whenStable();
+      expect(referenceCountsSpy.calls.count()).toBe(before + 1);
+    });
+
+    it('counts again when a template or a name changes, since either changes what the counts find', async () => {
+      const before = referenceCountsSpy.calls.count();
+
+      fixture.componentRef.setInput('variables', [
+        { ...variable('1', 'user'), templateSource: { template: '{{ vars.other }}' } }, readOnly, eventParameter
+      ]);
+      await fixture.whenStable();
+      expect(referenceCountsSpy.calls.count()).toBe(before + 1);
+
+      fixture.componentRef.setInput('variables', [
+        { ...variable('1', 'user'), name: 'renamed', templateSource: { template: '{{ vars.other }}' } },
+        readOnly,
+        eventParameter
+      ]);
+      await fixture.whenStable();
+      expect(referenceCountsSpy.calls.count()).toBe(before + 2);
+    });
+
+    it('gives an event parameter no usage line', () => {
+      expect(component.usageLabel(eventParameter)).toBeNull();
+    });
+
+    it('opens the references of the chosen variable and closes them again', async () => {
+      component.findReferences(readOnly);
+      fixture.detectChanges();
+      await fixture.whenStable();
+
+      expect(fixture.nativeElement.querySelector('shared-variable-references-dialog')).not.toBeNull();
+
+      component.referencesCandidate.set(null);
+      fixture.detectChanges();
+
+      expect(fixture.nativeElement.querySelector('shared-variable-references-dialog')).toBeNull();
+    });
+
+    it('tells its host when a reference is being opened, so a modal host can close', () => {
+      let opening = 0;
+      component.referenceOpening.subscribe(() => opening++);
+      component.findReferences(readOnly);
+
+      component.onReferenceOpening();
+
+      expect(opening).toBe(1);
+      expect(component.referencesCandidate()).toBeNull();
     });
   });
 
@@ -672,6 +807,7 @@ describe('VariablesManagerComponent', () => {
     it('hides creation and row actions', () => {
       expect(component.canCreate()).toBeFalse();
       expect(fixture.nativeElement.querySelector('.vars-actions')).toBeNull();
+      expect(fixture.nativeElement.querySelector('.vr-note')).toBeNull();
     });
 
     it('emits the picked variable when a row is clicked', () => {

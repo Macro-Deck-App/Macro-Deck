@@ -1,0 +1,31 @@
+<shared-modal [heading]="heading()" maxWidth="560px" [showFooter]="false" (close)="closed.emit()">
+  <div class="refs">
+    @switch (state()) {
+      @case ('loading') {
+        <shared-loading-state [message]="loadingLabel()" />
+      }
+      @case ('failed') {
+        <shared-error-banner [message]="failedLabel()" [dismissible]="false" />
+      }
+      @default {
+        @for (group of groups(); track group.kind) {
+          <section class="refs-group" [attr.data-kind]="group.kind">
+            <shared-variable-group-header class="refs-heading" [label]="group.heading" [section]="true" />
+            @for (row of group.rows; track row.key) {
+              <shared-variable-row
+                class="refs-row"
+                [primary]="row.primary"
+                [primaryMono]="false"
+                [secondary]="row.secondary"
+                [actionLabel]="row.canOpen ? openLabel() : null"
+                [interactive]="row.canOpen"
+                (activate)="open(row)" />
+            }
+          </section>
+        } @empty {
+          <shared-empty-state icon="search" [heading]="notUsedLabel()" [message]="emptyLabel()" compact />
+        }
+      }
+    }
+  </div>
+</shared-modal>

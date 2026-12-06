@@ -771,6 +771,35 @@ Some things to know:
   Macro Deck cannot see. Avoid it.
 - When you export widgets, a template variable travels as its template and renders again after import.
 
+### Find where a variable is used
+
+Before you delete a variable, check what still uses it. On the **Variables** page, the small line under
+each variable says how many places use it, or **Not used**. Click that line to see the list. The variable
+browser of the action editor shows the same line. The list shows every place that reads or writes the
+variable:
+
+- **Widgets**, with their profile, folder, column and row: labels and other text, **State mapping**,
+  colors, the variable a slider, graph or gauge follows, and the widget's actions and triggers.
+- **Folders** and **Profiles** whose background color follows the variable.
+- **Automations** and **Scripts**, in their actions, conditions and **Variable Changed**,
+  **Variable Created** and **Variable Deleted** triggers.
+- **Template variables** whose template reads it, and the accent color under **Appearance**.
+
+**Open** next to an entry takes you there: a widget opens in its editor, switching profile if needed, and
+an automation or script opens with that item selected. If the page you are on has unsaved changes,
+Macro Deck asks first.
+
+The list follows the same rules as the flows themselves (see
+[Variables of a widget, script or automation](#variables-of-a-widget-script-or-automation)):
+
+- A widget, script or automation with its own variable of the same name is listed for the global one
+  only where it still reaches it, such as an automation's **Variable Changed** trigger.
+- A widget's own variable always lists that widget, and also any other widget or automation whose
+  **Variable Changed**, **Variable Created** or **Variable Deleted** trigger watches it.
+
+A plugin's own widget that stores a variable's name in its own settings, not as `{{ vars.name }}`, cannot
+be found this way.
+
 ### Share variables with another Macro Deck
 
 With **Macro Deck Delegate**, one Macro Deck can use the variables of another one, for example to show
@@ -1027,7 +1056,7 @@ calendars and upcoming events, its **Email Inbox** with unread counts and the la
 **Weather** locations and its **Music Player**. When an integration has two or more of these, they share
 one **Data** tab with a list to switch between them. The pages update by themselves while you watch, and say
 so when the integration is turned off or still starting instead of showing an empty list. **Devices** opens
-**Settings > Devices**.
+the **Devices** page.
 
 The **Store** offers more plugins and icon packs. Everything published there is reviewed and signed
 first.
@@ -1127,7 +1156,7 @@ description and release notes. An installed plugin is uninstalled from the **Gen
 under **Integrations**, or from its Store page. Uninstalling a plugin also removes the variables it provided.
 On its **Integrations** page you can also tick **Also delete the plugin's stored data**: that deletes the
 plugin's own files and the accounts and connections set up for it, saved sign-ins included, and removes the
-devices it added from **Settings > Devices** (see [Devices](#devices)). Uninstalling from the Store keeps them,
+devices it added from the **Devices** page (see [Devices](#devices)). Uninstalling from the Store keeps them,
 so a later reinstall picks up where you left off. If one of its files is still in use, the
 plugin stays installed and a message says its data could not be deleted; close whatever uses it and try again.
 
@@ -1367,9 +1396,12 @@ restarts or you edit the OBS configuration.
 
 ## Devices
 
-Every phone, tablet or browser that connects shows up in **Settings > Devices**. Choose there which
-profile each device opens with. If you delete the profile a device is showing, the device switches to
-the profile it opens with, or to your first profile if that one is gone too.
+![The Devices page listing two pinned devices on top, Companion App and Web Client devices and a phone provided by ADB](../../../assets/guide/devices.png)
+
+Every phone, tablet or browser that connects shows up on the **Devices** page in the sidebar, which you can also
+open from **Devices** in the settings. Choose there which profile each device opens with. If you delete the
+profile a device is showing, the device switches to the profile it opens with, or to your first profile if that
+one is gone too.
 
 A device that a plugin or integration adds shows *Provided by* with that plugin's or integration's icon and
 name. Choose the name to open its page under **Integrations**, for example to check its settings when the
@@ -1381,12 +1413,12 @@ time: Macro Deck creates a profile named after the deck with exactly its keys, p
 and a button labelled **Edit me** on it, and sets it as the profile the deck opens with. Edit or replace it
 like any other profile. A deck whose plugin describes no key grid opens your first profile instead. This
 happens once per deck: if you later choose another profile, remove the assignment or delete the profile,
-reconnecting or restarting does not bring it back. Only a deck that was removed from **Settings > Devices**
+reconnecting or restarting does not bring it back. Only a deck that was removed from the **Devices** page
 and connects again counts as new and gets a new profile.
 
 A deck stays listed while its plugin is stopped or disconnected, and after you uninstall the plugin but keep
 its data, so a reinstall finds it with its name and profile. Uninstalling the plugin with **Also delete the
-plugin's stored data** ticked removes its decks from **Settings > Devices**, and with them the profile each
+plugin's stored data** ticked removes its decks from the **Devices** page, and with them the profile each
 one was set to open with; the profiles themselves stay. Installed again, the plugin brings them back as new
 decks.
 
@@ -1397,6 +1429,41 @@ reaches its settings with a swipe in from the left edge of the screen, which sli
 settings button. The swipe can start a little in from the edge, which helps where the system uses a
 swipe from the left edge for Back, such as Android gesture navigation or a Safari tab. Hiding the button
 is not a lock: anyone at the device can still swipe.
+
+### Sort, filter and pin devices
+
+The list on the **Devices** page puts connected devices first and then the ones seen most recently. Use the
+sort menu at the top to order it by name, by connection or by when a device was last active instead, each
+either way round, or group it by **Device class** (phones, tablets, computers) or **Device type** (Companion
+app, browser, configuration window, plugin device). Macro Deck remembers your choice on this computer.
+
+**Filter** narrows the list to the device types you tick, **Companion App**, **Web Client** or **Admin UI**, and to
+the decks of each plugin or integration you tick under **Provided by**. A device shows when it matches any
+ticked entry, and the count at the top says how many of your devices are shown. **Clear filters** shows them
+all again. The filters are remembered on this computer too. **Select all** and **Clean up** only tick the
+devices the filters show, so a filtered-out device is never removed by accident.
+
+Choose **Pin to top** in a device's menu to keep it at the top of the list whatever the order; pinned
+devices are sorted among themselves by the order you chose and show a pin next to their name. **Unpin** puts
+the device back in its place. Pins are saved by Macro Deck, so they are the same in every window you manage
+it from.
+
+### Remove several devices at once
+
+Old browser sessions and devices you no longer use stay listed until you remove them. To remove several at
+once, choose **Select** on the **Devices** page, tick the devices, and choose **Remove selected**. **Select
+all** ticks every device except the one you are using, which you can only remove from its own menu, and
+pinned devices, which you can still tick one by one.
+Macro Deck asks before it removes anything, and says how many of the selected devices are connected right
+now; those are disconnected and signed out. A removed device can sign in again as a new device.
+
+**Clean up** ticks the devices for you: choose how long a device must have been away, 7, 14, 30, 60 or 90
+days or a number of your own under **Custom…**, and every device last seen before then is ticked. Connected
+devices, pinned devices and the device you are using are never ticked. Check the selection, change it if you like, and
+choose **Remove selected**. Nothing is removed until you confirm, and Macro Deck never cleans up on its own.
+
+A plugin's hardware deck that has been away that long is ticked too, for example while its plugin is
+stopped. Removing it also removes which profile it opens with; untick it to keep that.
 
 A deck in a browser shows the theme and accent color set under **Settings > Appearance** in Macro Deck.
 Pick a **Theme mode** in the deck's own settings to give that browser a theme of its own: it keeps it,

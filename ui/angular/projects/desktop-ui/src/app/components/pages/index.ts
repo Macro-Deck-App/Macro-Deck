@@ -10,6 +10,7 @@ export * from './fonts-page/fonts-library-page.component';
 export * from './library-page/library-page.component';
 export * from './library-page/library-overview.component';
 export * from './variables-page/variables-page.component';
+export * from './devices-page/devices-page.component';
 export * from './developer-page/developer-page.component';
 export * from './store-page/store-page.component';
 export * from './store-detail-page/store-detail-page.component';

@@ -46,7 +46,7 @@
     }
   } @else {
     <cdk-virtual-scroll-viewport
-      [itemSize]="rowHeight"
+      [itemSize]="rowHeight()"
       minBufferPx="400"
       maxBufferPx="800"
       class="vars-list"
@@ -55,7 +55,7 @@
       <div
         class="vars-row-slot"
         *cdkVirtualFor="let row of rows(); trackBy: trackRow"
-        [style.height.px]="rowHeight">
+        [style.height.px]="rowHeight()">
         @switch (row.kind) {
           @case ('header') {
             <shared-variable-group-header [label]="row.label" [section]="true" />
@@ -157,6 +157,10 @@
                 class="vars-row"
                 [primary]="publicName(row.variable)"
                 [secondary]="displayNameOf(row.variable)"
+                [note]="usageLabel(row.variable)"
+                [noteInteractive]="canFindReferences(row.variable)"
+                [noteTitle]="findReferencesLabel()"
+                (noteActivate)="findReferences(row.variable)"
                 [type]="row.variable.type"
                 [value]="row.variable.available === false ? null : formatValue(row.variable)"
                 [unavailable]="row.variable.available === false ? unavailableTooltip(row.variable) : null">
@@ -400,6 +404,13 @@
       </shared-button-group>
     </form>
   </shared-modal>
+}
+
+@if (referencesCandidate(); as candidate) {
+  <shared-variable-references-dialog
+    [variable]="candidate"
+    (closed)="referencesCandidate.set(null)"
+    (opening)="onReferenceOpening()" />
 }
 
 @if (deleteCandidate(); as candidate) {

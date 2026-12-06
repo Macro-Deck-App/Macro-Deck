@@ -55,6 +55,36 @@ export interface DeleteVariableRequest {
 
 export interface DeleteVariableResponse extends ResultResponse {}
 
+export type VariableUsageKind =
+  | 'widget'
+  | 'folder'
+  | 'profile'
+  | 'automation'
+  | 'script'
+  | 'variable'
+  | 'appearance';
+
+export interface VariableUsage {
+  kind: VariableUsageKind;
+  id?: string | null;
+  name?: string | null;
+  widgetType?: string | null;
+  column?: number | null;
+  row?: number | null;
+  profileId?: string | null;
+  profileName?: string | null;
+  folderId?: string | null;
+  folderName?: string | null;
+}
+
+export interface GetVariableReferenceCountsResponse extends ResultResponse {
+  counts: Record<string, number>;
+}
+
+export interface GetVariableReferencesResponse extends ResultResponse {
+  references: VariableUsage[];
+}
+
 export interface SetVariableValueRequest {
   id: string;
   value?: string;

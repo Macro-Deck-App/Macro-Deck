@@ -10,6 +10,7 @@ import {
   STATE_VARIABLE_NAME,
   type UpdateVariableRequest,
   type Variable,
+  type VariableUsage,
   type VariablesChangedEvent,
   type VariableScope,
   type VariableType,
@@ -146,6 +147,16 @@ export class VariableService {
     }
     this.upsertLocal(response.variable);
     return { variable: response.variable, errorCode: null };
+  }
+
+  async referenceCounts(): Promise<Record<string, number> | null> {
+    const response = await this.ipc.getVariableReferenceCounts();
+    return response.success ? response.counts : null;
+  }
+
+  async references(id: string): Promise<VariableUsage[] | null> {
+    const response = await this.ipc.getVariableReferences(id);
+    return response.success ? response.references : null;
   }
 
   async delete(id: string): Promise<boolean> {

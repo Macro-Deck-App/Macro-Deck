@@ -77,6 +77,7 @@ using MacroDeckHost.Application.Triggers.Providers;
 using MacroDeckHost.Application.Variables;
 using MacroDeckHost.Application.Variables.Colors;
 using MacroDeckHost.Application.Variables.Files;
+using MacroDeckHost.Application.Variables.References;
 using MacroDeckHost.Application.Variables.Templates;
 using MacroDeckHost.Application.Timers;
 using MacroDeckHost.Application.Widgets;
@@ -1088,6 +1089,7 @@ public class Startup
 		services.AddSingleton<IIncludedIconPackSync, IncludedIconPackSync>();
 		services.AddSingleton<IIconPackOwnerRegistry, IconPackOwnerRegistry>();
 		services.AddSingleton<IIconUsageScanner, IconUsageScanner>();
+		services.AddSingleton<IVariableReferenceFinder, VariableReferenceFinder>();
 		services.AddSingleton<IPluginBundledIconPackDeclarations, PluginBundledIconPackDeclarations>();
 		services.AddSingleton<IPluginIconResolver, PluginIconResolver>();
 		services.AddSingleton<IPluginIconUiResources, PluginIconUiResources>();

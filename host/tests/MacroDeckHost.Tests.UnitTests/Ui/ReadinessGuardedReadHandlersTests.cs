@@ -267,6 +267,11 @@ public class ReadinessGuardedReadHandlersTests
 			throw new NotSupportedException();
 		}
 
+		public Task<Result<DeviceEntity, DeviceError>> SetPinned(Guid id, bool pinned)
+		{
+			throw new NotSupportedException();
+		}
+
 		public Task<string?> ResolveStartupProfileId(Guid deviceId)
 		{
 			throw new NotSupportedException();

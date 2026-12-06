@@ -52,6 +52,10 @@ public class DeviceEntityConfig : BaseEntityConfig<DeviceEntity>
 			.HasColumnName(ColumnPrefix + "settings_button_hidden")
 			.HasDefaultValue(false)
 			.ValueGeneratedNever();
+		builder.Property(x => x.Pinned)
+			.HasColumnName(ColumnPrefix + "pinned")
+			.HasDefaultValue(false)
+			.ValueGeneratedNever();
 		builder.Property(x => x.ProviderId).HasColumnName(ColumnPrefix + "provider_id");
 		builder.Property(x => x.ProviderDeviceId).HasColumnName(ColumnPrefix + "provider_device_id");
 		builder.Property(x => x.Model).HasColumnName(ColumnPrefix + "model");

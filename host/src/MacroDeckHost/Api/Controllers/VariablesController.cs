@@ -30,6 +30,12 @@ public class VariablesController : ControllerBase
 
 	private readonly IUiTransportMessageHandler<SetVariableSharedRequest, SetVariableSharedResponse> _setShared;
 
+	private readonly IUiTransportMessageHandler<GetVariableReferencesRequest, GetVariableReferencesResponse>
+		_getReferences;
+
+	private readonly IUiTransportMessageHandler<GetVariableReferenceCountsRequest, GetVariableReferenceCountsResponse>
+		_getReferenceCounts;
+
 	public VariablesController(
 		IUiTransportMessageHandler<GetVariablesRequest, GetVariablesResponse> getVariables,
 		IUiTransportMessageHandler<CreateVariableRequest, CreateVariableResponse> createVariable,
@@ -40,7 +46,10 @@ public class VariablesController : ControllerBase
 		IUiTransportMessageHandler<BindCatalogVariableRequest, BindCatalogVariableResponse> bindCatalogVariable,
 		IUiTransportMessageHandler<UnbindCatalogVariableRequest, UnbindCatalogVariableResponse> unbindCatalogVariable,
 		IUiTransportMessageHandler<RenameCatalogVariableRequest, RenameCatalogVariableResponse> renameCatalogVariable,
-		IUiTransportMessageHandler<SetVariableSharedRequest, SetVariableSharedResponse> setShared)
+		IUiTransportMessageHandler<SetVariableSharedRequest, SetVariableSharedResponse> setShared,
+		IUiTransportMessageHandler<GetVariableReferencesRequest, GetVariableReferencesResponse> getReferences,
+		IUiTransportMessageHandler<GetVariableReferenceCountsRequest, GetVariableReferenceCountsResponse>
+			getReferenceCounts)
 	{
 		_getVariables = getVariables;
 		_createVariable = createVariable;
@@ -52,6 +61,8 @@ public class VariablesController : ControllerBase
 		_unbindCatalogVariable = unbindCatalogVariable;
 		_renameCatalogVariable = renameCatalogVariable;
 		_setShared = setShared;
+		_getReferences = getReferences;
+		_getReferenceCounts = getReferenceCounts;
 	}
 
 	[HttpGet]
@@ -77,6 +88,18 @@ public class VariablesController : ControllerBase
 	public Task<DeleteVariableResponse> Delete(string id, CancellationToken ct)
 	{
 		return _deleteVariable.Handle(new DeleteVariableRequest { Id = id }, ct).AsTask();
+	}
+
+	[HttpGet("reference-counts")]
+	public Task<GetVariableReferenceCountsResponse> GetReferenceCounts(CancellationToken ct)
+	{
+		return _getReferenceCounts.Handle(new GetVariableReferenceCountsRequest(), ct).AsTask();
+	}
+
+	[HttpGet("{id}/references")]
+	public Task<GetVariableReferencesResponse> GetReferences(string id, CancellationToken ct)
+	{
+		return _getReferences.Handle(new GetVariableReferencesRequest { Id = id }, ct).AsTask();
 	}
 
 	[HttpPatch("{id}/value")]

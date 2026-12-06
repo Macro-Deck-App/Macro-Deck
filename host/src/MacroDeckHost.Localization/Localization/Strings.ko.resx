@@ -587,6 +587,9 @@
   <data name="Automations.DiscardChangesHeading" xml:space="preserve">
     <value>변경 사항 버리기</value>
   </data>
+  <data name="Automations.DiscardChangesLeaveMessage" xml:space="preserve">
+    <value>이 자동화에 저장되지 않은 변경 사항이 있습니다. 페이지를 나가고 변경 사항을 버리시겠습니까?</value>
+  </data>
   <data name="Automations.DiscardChangesMessage" xml:space="preserve">
     <value>이 자동화에 저장되지 않은 변경 사항이 있습니다. “{name}”(으)로 전환하고 변경 사항을 버리시겠습니까?</value>
   </data>
@@ -17374,6 +17377,43 @@ Macro Deck 웹사이트에서 다운로드한 후 설치한 AppImage, DEB 또는
   <data name="Settings.Developer.ModeLabel" xml:space="preserve">
     <value>개발자 모드</value>
   </data>
+  <data name="Settings.Devices.Cleanup.Action" xml:space="preserve">
+    <value>정리</value>
+  </data>
+  <data name="Settings.Devices.Cleanup.Apply" xml:space="preserve">
+    <value>기기 선택</value>
+  </data>
+  <data name="Settings.Devices.Cleanup.Custom" xml:space="preserve">
+    <value>사용자 지정…</value>
+  </data>
+  <data name="Settings.Devices.Cleanup.CustomHeading" xml:space="preserve">
+    <value>비활성 기기 선택</value>
+  </data>
+  <data name="Settings.Devices.Cleanup.CustomInvalid" xml:space="preserve">
+    <value>1 이상의 정수를 입력하세요.</value>
+  </data>
+  <data name="Settings.Devices.Cleanup.CustomLabel" xml:space="preserve">
+    <value>최소 비활성 일수</value>
+  </data>
+  <data name="Settings.Devices.Cleanup.InactiveFor.One" xml:space="preserve">
+    <value>{count}일 동안 비활성</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Cleanup.InactiveFor.Other" xml:space="preserve">
+    <value>{count}일 동안 비활성</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Cleanup.NoResult" xml:space="preserve">
+    <value>비활성 기기가 없습니다. 연결된 기기, 고정된 기기와 이 기기는 선택되지 않습니다.</value>
+  </data>
+  <data name="Settings.Devices.Cleanup.Result.One" xml:space="preserve">
+    <value>비활성 기기 {count}대를 선택했습니다</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Cleanup.Result.Other" xml:space="preserve">
+    <value>비활성 기기 {count}대를 선택했습니다</value>
+    <comment>[plural][count:int]</comment>
+  </data>
   <data name="Settings.Devices.ClientTypeAdminUi" xml:space="preserve">
     <value>관리 UI</value>
   </data>
@@ -17406,6 +17446,29 @@ Macro Deck 웹사이트에서 다운로드한 후 설치한 AppImage, DEB 또는
   <data name="Settings.Devices.EmptyMessage" xml:space="preserve">
     <value>Macro Deck에 로그인하는 기기가 여기에 표시됩니다.</value>
   </data>
+  <data name="Settings.Devices.Filter.Action" xml:space="preserve">
+    <value>필터</value>
+  </data>
+  <data name="Settings.Devices.Filter.EmptyHeading" xml:space="preserve">
+    <value>필터와 일치하는 기기가 없습니다</value>
+  </data>
+  <data name="Settings.Devices.Filter.EmptyMessage" xml:space="preserve">
+    <value>더 많은 기기를 보려면 필터를 변경하거나 지우세요.</value>
+  </data>
+  <data name="Settings.Devices.Filter.ProvidersHeading" xml:space="preserve">
+    <value>제공</value>
+  </data>
+  <data name="Settings.Devices.Filter.ShownCount.One" xml:space="preserve">
+    <value>기기 {count}대 중 {shown}대</value>
+    <comment>[plural][count:int][shown:int] count is the total number of devices, shown the number left by the filters.</comment>
+  </data>
+  <data name="Settings.Devices.Filter.ShownCount.Other" xml:space="preserve">
+    <value>기기 {count}대 중 {shown}대</value>
+    <comment>[plural][count:int][shown:int] count is the total number of devices, shown the number left by the filters.</comment>
+  </data>
+  <data name="Settings.Devices.Filter.TypesHeading" xml:space="preserve">
+    <value>유형</value>
+  </data>
   <data name="Settings.Devices.LastSeenPrefix" xml:space="preserve">
     <value>마지막 접속 {time}</value>
     <comment>[time:string]</comment>
@@ -17425,6 +17488,18 @@ Macro Deck 웹사이트에서 다운로드한 후 설치한 AppImage, DEB 또는
   <data name="Settings.Devices.LogoutConfirmMessage" xml:space="preserve">
     <value>{name}이(가) 로그아웃되고 연결이 끊어집니다. 다시 로그인해야 합니다.</value>
     <comment>[name:string]</comment>
+  </data>
+  <data name="Settings.Devices.Pin.Failed" xml:space="preserve">
+    <value>고정 상태를 변경하지 못했습니다</value>
+  </data>
+  <data name="Settings.Devices.Pin.PinAction" xml:space="preserve">
+    <value>맨 위에 고정</value>
+  </data>
+  <data name="Settings.Devices.Pin.PinnedMarker" xml:space="preserve">
+    <value>고정됨</value>
+  </data>
+  <data name="Settings.Devices.Pin.UnpinAction" xml:space="preserve">
+    <value>고정 해제</value>
   </data>
   <data name="Settings.Devices.ProvidedBy" xml:space="preserve">
     <value>제공: {provider}</value>
@@ -17545,6 +17620,64 @@ Macro Deck 웹사이트에서 다운로드한 후 설치한 AppImage, DEB 또는
   <data name="Settings.Devices.ScreenSaver.Unavailable" xml:space="preserve">
     <value>사용할 수 없음</value>
   </data>
+  <data name="Settings.Devices.Selection.CheckboxAriaLabel" xml:space="preserve">
+    <value>{name} 선택</value>
+  </data>
+  <data name="Settings.Devices.Selection.ConfirmHeading" xml:space="preserve">
+    <value>기기를 영구적으로 제거하시겠습니까?</value>
+  </data>
+  <data name="Settings.Devices.Selection.ConfirmMessage.One" xml:space="preserve">
+    <value>기기 {count}대가 영구적으로 제거되고 로그아웃되며 연결이 끊어집니다. 새 기기로 다시 로그인할 수 있습니다.</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.ConfirmMessage.Other" xml:space="preserve">
+    <value>기기 {count}대가 영구적으로 제거되고 로그아웃되며 연결이 끊어집니다. 새 기기로 다시 로그인할 수 있습니다.</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.ConfirmMessageConnected.One" xml:space="preserve">
+    <value>선택한 기기 중 {count}대가 현재 연결되어 있습니다.</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.ConfirmMessageConnected.Other" xml:space="preserve">
+    <value>선택한 기기 중 {count}대가 현재 연결되어 있습니다.</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.DeselectAll" xml:space="preserve">
+    <value>모두 선택 해제</value>
+  </data>
+  <data name="Settings.Devices.Selection.FailedToast.One" xml:space="preserve">
+    <value>기기 {count}대를 제거하지 못했습니다</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.FailedToast.Other" xml:space="preserve">
+    <value>기기 {count}대를 제거하지 못했습니다</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.RemoveSelected" xml:space="preserve">
+    <value>선택한 기기 제거</value>
+  </data>
+  <data name="Settings.Devices.Selection.RemovedToast.One" xml:space="preserve">
+    <value>기기 {count}대를 제거했습니다</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.RemovedToast.Other" xml:space="preserve">
+    <value>기기 {count}대를 제거했습니다</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.SelectedCount.One" xml:space="preserve">
+    <value>기기 {count}대 선택됨</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.SelectedCount.Other" xml:space="preserve">
+    <value>기기 {count}대 선택됨</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.Start" xml:space="preserve">
+    <value>선택</value>
+  </data>
+  <data name="Settings.Devices.Selection.ThisDeviceDisabledTitle" xml:space="preserve">
+    <value>이 기기는 자체 메뉴에서만 제거할 수 있습니다</value>
+  </data>
   <data name="Settings.Devices.SettingsButton.HiddenLine" xml:space="preserve">
     <value>설정 버튼 숨김: 왼쪽 가장자리에서 밀어서 표시</value>
   </data>
@@ -17559,6 +17692,30 @@ Macro Deck 웹사이트에서 다운로드한 후 설치한 AppImage, DEB 또는
   </data>
   <data name="Settings.Devices.SignedOutMarker" xml:space="preserve">
     <value>로그아웃됨</value>
+  </data>
+  <data name="Settings.Devices.Sort.Class" xml:space="preserve">
+    <value>기기 종류</value>
+  </data>
+  <data name="Settings.Devices.Sort.LastActiveNewest" xml:space="preserve">
+    <value>최근 활동 순</value>
+  </data>
+  <data name="Settings.Devices.Sort.LastActiveOldest" xml:space="preserve">
+    <value>가장 오래 비활성인 순</value>
+  </data>
+  <data name="Settings.Devices.Sort.NameAsc" xml:space="preserve">
+    <value>이름 (A–Z)</value>
+  </data>
+  <data name="Settings.Devices.Sort.NameDesc" xml:space="preserve">
+    <value>이름 (Z–A)</value>
+  </data>
+  <data name="Settings.Devices.Sort.OfflineFirst" xml:space="preserve">
+    <value>오프라인 먼저</value>
+  </data>
+  <data name="Settings.Devices.Sort.OnlineFirst" xml:space="preserve">
+    <value>온라인 먼저</value>
+  </data>
+  <data name="Settings.Devices.Sort.Type" xml:space="preserve">
+    <value>기기 유형</value>
   </data>
   <data name="Settings.Devices.StartupProfileDefault" xml:space="preserve">
     <value>기본값</value>
@@ -20437,6 +20594,12 @@ Macro Deck 웹사이트에서 다운로드한 후 설치한 AppImage, DEB 또는
   <data name="Variables.Manager.DeleteMessage" xml:space="preserve">
     <value>vars.{name}을(를) 삭제하시겠습니까?</value>
   </data>
+  <data name="Variables.Manager.FindReferencesAction" xml:space="preserve">
+    <value>참조 찾기</value>
+  </data>
+  <data name="Variables.Manager.NotUsed" xml:space="preserve">
+    <value>사용되지 않음</value>
+  </data>
   <data name="Variables.Manager.TypeColor" xml:space="preserve">
     <value>색</value>
   </data>
@@ -20529,6 +20692,14 @@ Macro Deck 웹사이트에서 다운로드한 후 설치한 AppImage, DEB 또는
   </data>
   <data name="Variables.Manager.TypeText" xml:space="preserve">
     <value>텍스트</value>
+  </data>
+  <data name="Variables.Manager.UsageCount.One" xml:space="preserve">
+    <value>{count}곳에서 사용</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Variables.Manager.UsageCount.Other" xml:space="preserve">
+    <value>{count}곳에서 사용</value>
+    <comment>[plural][count:int]</comment>
   </data>
   <data name="Variables.Manager.ValueUnavailable" xml:space="preserve">
     <value>현재 값을 사용할 수 없습니다(제공자가 값을 반환하지 않았거나 값이 오래되었습니다)</value>
@@ -20636,6 +20807,36 @@ Macro Deck 웹사이트에서 다운로드한 후 설치한 AppImage, DEB 또는
   </data>
   <data name="Variables.Picker.PickHeading" xml:space="preserve">
     <value>변수 선택</value>
+  </data>
+  <data name="Variables.References.Empty" xml:space="preserve">
+    <value>이 변수는 어디에서도 사용되지 않습니다.</value>
+  </data>
+  <data name="Variables.References.FoldersHeading" xml:space="preserve">
+    <value>폴더</value>
+  </data>
+  <data name="Variables.References.LoadFailed" xml:space="preserve">
+    <value>참조를 불러올 수 없습니다.</value>
+  </data>
+  <data name="Variables.References.OpenAction" xml:space="preserve">
+    <value>열기</value>
+  </data>
+  <data name="Variables.References.ProfilesHeading" xml:space="preserve">
+    <value>프로필</value>
+  </data>
+  <data name="Variables.References.TemplateVariablesHeading" xml:space="preserve">
+    <value>템플릿 변수</value>
+  </data>
+  <data name="Variables.References.Title" xml:space="preserve">
+    <value>{name} 사용 위치</value>
+  </data>
+  <data name="Variables.References.WidgetLabel" xml:space="preserve">
+    <value>{type} “{label}”</value>
+  </data>
+  <data name="Variables.References.WidgetPlace" xml:space="preserve">
+    <value>{profile} / {folder}, {column}열 {row}행</value>
+  </data>
+  <data name="Variables.References.WidgetsHeading" xml:space="preserve">
+    <value>위젯</value>
   </data>
   <data name="Variables.Source.Other" xml:space="preserve">
     <value>기타</value>

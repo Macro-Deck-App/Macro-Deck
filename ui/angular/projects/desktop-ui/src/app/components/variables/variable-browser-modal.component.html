@@ -70,6 +70,7 @@
         [writableOnly]="writableOnlyState()"
         [unboundExpanded]="catalogOnlyState()"
         (pick)="onPick($event)"
+        (referenceOpening)="onClose()"
         (catalogBindRequested)="onCatalogBindRequested($event)" />
     </div>
   </div>
