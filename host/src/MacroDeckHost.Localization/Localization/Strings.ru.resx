@@ -17368,6 +17368,43 @@ Macro Deck установлен из репозитория APT, поэтому 
   <data name="Settings.Developer.ModeLabel" xml:space="preserve">
     <value>Режим разработчика</value>
   </data>
+  <data name="Settings.Devices.Cleanup.Action" xml:space="preserve">
+    <value>Очистить</value>
+  </data>
+  <data name="Settings.Devices.Cleanup.Apply" xml:space="preserve">
+    <value>Выбрать устройства</value>
+  </data>
+  <data name="Settings.Devices.Cleanup.Custom" xml:space="preserve">
+    <value>Свой вариант…</value>
+  </data>
+  <data name="Settings.Devices.Cleanup.CustomHeading" xml:space="preserve">
+    <value>Выбор неактивных устройств</value>
+  </data>
+  <data name="Settings.Devices.Cleanup.CustomInvalid" xml:space="preserve">
+    <value>Введите целое число от 1.</value>
+  </data>
+  <data name="Settings.Devices.Cleanup.CustomLabel" xml:space="preserve">
+    <value>Минимальное число дней без активности</value>
+  </data>
+  <data name="Settings.Devices.Cleanup.InactiveFor.One" xml:space="preserve">
+    <value>Без активности {count} день</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Cleanup.InactiveFor.Other" xml:space="preserve">
+    <value>Без активности, дней: {count}</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Cleanup.NoResult" xml:space="preserve">
+    <value>Неактивных устройств нет. Подключённые и закреплённые устройства, а также это устройство никогда не выбираются.</value>
+  </data>
+  <data name="Settings.Devices.Cleanup.Result.One" xml:space="preserve">
+    <value>Выбрано {count} неактивное устройство</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Cleanup.Result.Other" xml:space="preserve">
+    <value>Выбрано неактивных устройств: {count}</value>
+    <comment>[plural][count:int]</comment>
+  </data>
   <data name="Settings.Devices.ClientTypeAdminUi" xml:space="preserve">
     <value>Панель администратора</value>
   </data>
@@ -17400,6 +17437,29 @@ Macro Deck установлен из репозитория APT, поэтому 
   <data name="Settings.Devices.EmptyMessage" xml:space="preserve">
     <value>Здесь появятся устройства, которые входят в Macro Deck.</value>
   </data>
+  <data name="Settings.Devices.Filter.Action" xml:space="preserve">
+    <value>Фильтр</value>
+  </data>
+  <data name="Settings.Devices.Filter.EmptyHeading" xml:space="preserve">
+    <value>Нет устройств, соответствующих фильтрам</value>
+  </data>
+  <data name="Settings.Devices.Filter.EmptyMessage" xml:space="preserve">
+    <value>Измените или сбросьте фильтры, чтобы увидеть больше устройств.</value>
+  </data>
+  <data name="Settings.Devices.Filter.ProvidersHeading" xml:space="preserve">
+    <value>Источник</value>
+  </data>
+  <data name="Settings.Devices.Filter.ShownCount.One" xml:space="preserve">
+    <value>Показано {shown} из {count}</value>
+    <comment>[plural][count:int][shown:int] count is the total number of devices, shown the number left by the filters.</comment>
+  </data>
+  <data name="Settings.Devices.Filter.ShownCount.Other" xml:space="preserve">
+    <value>Показано {shown} из {count}</value>
+    <comment>[plural][count:int][shown:int] count is the total number of devices, shown the number left by the filters.</comment>
+  </data>
+  <data name="Settings.Devices.Filter.TypesHeading" xml:space="preserve">
+    <value>Тип</value>
+  </data>
   <data name="Settings.Devices.LastSeenPrefix" xml:space="preserve">
     <value>был в сети {time}</value>
     <comment>[time:string]</comment>
@@ -17419,6 +17479,18 @@ Macro Deck установлен из репозитория APT, поэтому 
   <data name="Settings.Devices.LogoutConfirmMessage" xml:space="preserve">
     <value>Устройство {name} выйдет из учётной записи и отключится. Потребуется войти снова.</value>
     <comment>[name:string]</comment>
+  </data>
+  <data name="Settings.Devices.Pin.Failed" xml:space="preserve">
+    <value>Не удалось изменить закрепление</value>
+  </data>
+  <data name="Settings.Devices.Pin.PinAction" xml:space="preserve">
+    <value>Закрепить вверху</value>
+  </data>
+  <data name="Settings.Devices.Pin.PinnedMarker" xml:space="preserve">
+    <value>Закреплено</value>
+  </data>
+  <data name="Settings.Devices.Pin.UnpinAction" xml:space="preserve">
+    <value>Открепить</value>
   </data>
   <data name="Settings.Devices.ProvidedBy" xml:space="preserve">
     <value>Предоставлено: {provider}</value>
@@ -17539,6 +17611,64 @@ Macro Deck установлен из репозитория APT, поэтому 
   <data name="Settings.Devices.ScreenSaver.Unavailable" xml:space="preserve">
     <value>Недоступно</value>
   </data>
+  <data name="Settings.Devices.Selection.CheckboxAriaLabel" xml:space="preserve">
+    <value>Выбрать {name}</value>
+  </data>
+  <data name="Settings.Devices.Selection.ConfirmHeading" xml:space="preserve">
+    <value>Удалить устройства навсегда?</value>
+  </data>
+  <data name="Settings.Devices.Selection.ConfirmMessage.One" xml:space="preserve">
+    <value>{count} устройство будет удалено навсегда, выйдет из учётной записи и отключится. Оно сможет войти снова как новое устройство.</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.ConfirmMessage.Other" xml:space="preserve">
+    <value>Устройств к удалению: {count}. Они будут удалены навсегда, выйдут из учётной записи и отключатся. Каждое сможет войти снова как новое устройство.</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.ConfirmMessageConnected.One" xml:space="preserve">
+    <value>{count} выбранное устройство сейчас подключено.</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.ConfirmMessageConnected.Other" xml:space="preserve">
+    <value>Подключено сейчас из выбранных: {count}.</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.DeselectAll" xml:space="preserve">
+    <value>Снять выделение</value>
+  </data>
+  <data name="Settings.Devices.Selection.FailedToast.One" xml:space="preserve">
+    <value>Не удалось удалить {count} устройство</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.FailedToast.Other" xml:space="preserve">
+    <value>Не удалось удалить устройств: {count}</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.RemoveSelected" xml:space="preserve">
+    <value>Удалить выбранные</value>
+  </data>
+  <data name="Settings.Devices.Selection.RemovedToast.One" xml:space="preserve">
+    <value>Удалено {count} устройство</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.RemovedToast.Other" xml:space="preserve">
+    <value>Удалено устройств: {count}</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.SelectedCount.One" xml:space="preserve">
+    <value>Выбрано {count} устройство</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.SelectedCount.Other" xml:space="preserve">
+    <value>Выбрано устройств: {count}</value>
+    <comment>[plural][count:int]</comment>
+  </data>
+  <data name="Settings.Devices.Selection.Start" xml:space="preserve">
+    <value>Выбрать</value>
+  </data>
+  <data name="Settings.Devices.Selection.ThisDeviceDisabledTitle" xml:space="preserve">
+    <value>Это устройство можно удалить только из его собственного меню</value>
+  </data>
   <data name="Settings.Devices.SettingsButton.HiddenLine" xml:space="preserve">
     <value>Кнопка настроек скрыта: проведите пальцем от левого края</value>
   </data>
@@ -17553,6 +17683,30 @@ Macro Deck установлен из репозитория APT, поэтому 
   </data>
   <data name="Settings.Devices.SignedOutMarker" xml:space="preserve">
     <value>Выполнен выход</value>
+  </data>
+  <data name="Settings.Devices.Sort.Class" xml:space="preserve">
+    <value>Класс устройства</value>
+  </data>
+  <data name="Settings.Devices.Sort.LastActiveNewest" xml:space="preserve">
+    <value>Сначала недавно активные</value>
+  </data>
+  <data name="Settings.Devices.Sort.LastActiveOldest" xml:space="preserve">
+    <value>Сначала давно неактивные</value>
+  </data>
+  <data name="Settings.Devices.Sort.NameAsc" xml:space="preserve">
+    <value>Имя (А–Я)</value>
+  </data>
+  <data name="Settings.Devices.Sort.NameDesc" xml:space="preserve">
+    <value>Имя (Я–А)</value>
+  </data>
+  <data name="Settings.Devices.Sort.OfflineFirst" xml:space="preserve">
+    <value>Сначала не в сети</value>
+  </data>
+  <data name="Settings.Devices.Sort.OnlineFirst" xml:space="preserve">
+    <value>Сначала в сети</value>
+  </data>
+  <data name="Settings.Devices.Sort.Type" xml:space="preserve">
+    <value>Тип устройства</value>
   </data>
   <data name="Settings.Devices.StartupProfileDefault" xml:space="preserve">
     <value>По умолчанию</value>

@@ -1,18 +1,147 @@
 <div class="devices">
   <div class="devices-header">
     <div>
-      <h2 class="devices-title">{{ 'macrodeck:Settings.Devices' | translate }}</h2>
+      <h1 class="devices-title">{{ 'macrodeck:Settings.Devices' | translate }}</h1>
       <p class="devices-subtitle">
-        {{ 'macrodeck.app:Settings.Devices.DeviceCount' | translate:{ count: devices().length } }}
+        @if (activeFilterCount() > 0) {
+          {{ 'macrodeck.app:Settings.Devices.Filter.ShownCount' | translate:{ shown: devices().length, count: totalCount() } }}
+        } @else {
+          {{ 'macrodeck.app:Settings.Devices.DeviceCount' | translate:{ count: totalCount() } }}
+        }
       </p>
     </div>
+    @if (totalCount() > 0) {
+      <div class="devices-header-actions">
+        @if (activeFilterCount() > 0) {
+          <shared-button class="devices-filter-clear" variant="ghost" size="compact" (click)="clearFilters()">
+            {{ 'macrodeck.app:Integrations.Page.ClearFiltersAction' | translate }}
+          </shared-button>
+        }
+        <shared-dropdown-menu
+          class="devices-filter"
+          position="bottom-right"
+          [minWidth]="220"
+          [anchorOffset]="4"
+          [isOpen]="filterMenuOpen()"
+          (isOpenChange)="filterMenuOpen.set($event)">
+          <ng-template #triggerContent>
+            <span>{{ 'macrodeck.app:Settings.Devices.Filter.Action' | translate }}</span>
+            @if (filterLabel(); as value) {
+              <span class="filter-value">{{ value }}</span>
+            }
+          </ng-template>
+          <ng-template #menuContent>
+            <div class="devices-filter-menu">
+              <span class="devices-filter-heading">{{ 'macrodeck.app:Settings.Devices.Filter.TypesHeading' | translate }}</span>
+              @for (option of typeFilterOptions(); track option.token) {
+                <shared-checkbox
+                  class="devices-filter-option"
+                  [attr.data-token]="option.token"
+                  [label]="option.label"
+                  [ngModel]="isFilterChecked(option.token)"
+                  (ngModelChange)="toggleFilter(option.token)" />
+              }
+              @if (providerFilterOptions().length > 0) {
+                <span class="devices-filter-heading">{{ 'macrodeck.app:Settings.Devices.Filter.ProvidersHeading' | translate }}</span>
+                @for (option of providerFilterOptions(); track option.token) {
+                  <shared-checkbox
+                    class="devices-filter-option"
+                    [attr.data-token]="option.token"
+                    [label]="option.label"
+                    [ngModel]="isFilterChecked(option.token)"
+                    (ngModelChange)="toggleFilter(option.token)" />
+                }
+              }
+            </div>
+          </ng-template>
+        </shared-dropdown-menu>
+        <shared-select
+          class="devices-sort"
+          [options]="sortOptions()"
+          [ariaLabel]="'macrodeck.app:Store.Page.SortLabel' | translate"
+          [ngModel]="sortMode()"
+          (ngModelChange)="setSortMode($event)" />
+        @if (deleting()) {
+          <shared-button class="devices-cleanup-disabled" variant="secondary" [disabled]="true">
+            <span class="icon icon-sparkles icon-sm"></span>
+            <span>{{ 'macrodeck.app:Settings.Devices.Cleanup.Action' | translate }}</span>
+          </shared-button>
+        } @else {
+          <shared-dropdown-menu
+            class="devices-cleanup"
+            position="bottom-right"
+            [minWidth]="200"
+            [triggerAriaLabel]="'macrodeck.app:Settings.Devices.Cleanup.Action' | translate"
+            [isOpen]="cleanupMenuOpen()"
+            (isOpenChange)="cleanupMenuOpen.set($event)">
+            <ng-template #triggerContent>
+              <span class="icon icon-sparkles icon-sm"></span>
+              <span>{{ 'macrodeck.app:Settings.Devices.Cleanup.Action' | translate }}</span>
+            </ng-template>
+            <ng-template #menuContent>
+              <div class="devices-menu">
+                @for (days of cleanupPresets; track days) {
+                  <button type="button" class="devices-menu-item devices-cleanup-preset" [attr.data-days]="days" (click)="applyCleanup(days)">
+                    <span>{{ 'macrodeck.app:Settings.Devices.Cleanup.InactiveFor' | translate:{ count: days } }}</span>
+                  </button>
+                }
+                <button type="button" class="devices-menu-item devices-cleanup-custom" (click)="openCustomCleanup()">
+                  <span>{{ 'macrodeck.app:Settings.Devices.Cleanup.Custom' | translate }}</span>
+                </button>
+              </div>
+            </ng-template>
+          </shared-dropdown-menu>
+        }
+        @if (!selecting()) {
+          <shared-button class="devices-select-toggle" variant="secondary" (click)="startSelecting()">
+            {{ 'macrodeck.app:Settings.Devices.Selection.Start' | translate }}
+          </shared-button>
+        }
+      </div>
+    }
   </div>
+
+  @if (selecting()) {
+    <div class="devices-toolbar" role="toolbar" [attr.aria-label]="'macrodeck.app:Settings.Devices.Selection.Start' | translate">
+      <span class="devices-selected-count" aria-live="polite">
+        {{ 'macrodeck.app:Settings.Devices.Selection.SelectedCount' | translate:{ count: selectedCount() } }}
+      </span>
+      <shared-button class="devices-select-all" variant="ghost" size="compact" [disabled]="deleting()" (click)="selectAll()">
+        {{ 'macrodeck.app:Backup.Restore.SelectAll' | translate }}
+      </shared-button>
+      <shared-button class="devices-deselect-all" variant="ghost" size="compact" [disabled]="deleting() || selectedCount() === 0" (click)="deselectAll()">
+        {{ 'macrodeck.app:Settings.Devices.Selection.DeselectAll' | translate }}
+      </shared-button>
+      <span class="devices-toolbar-spacer"></span>
+      <shared-button class="devices-remove-selected" variant="danger" size="compact" [loading]="deleting()" [disabled]="deleting() || selectedCount() === 0" (click)="requestBulkRemove()">
+        {{ 'macrodeck.app:Settings.Devices.Selection.RemoveSelected' | translate }}
+      </shared-button>
+      <shared-button class="devices-select-done" variant="secondary" size="compact" [disabled]="deleting()" (click)="stopSelecting()">
+        {{ 'macrodeck:Common.Done' | translate }}
+      </shared-button>
+    </div>
+    @if (cleanupResult(); as result) {
+      <p class="devices-cleanup-result">{{ 'macrodeck.app:Settings.Devices.Cleanup.Result' | translate:{ count: result } }}</p>
+    } @else if (cleanupResult() === 0) {
+      <p class="devices-cleanup-result">{{ 'macrodeck.app:Settings.Devices.Cleanup.NoResult' | translate }}</p>
+    }
+  }
 
   @if (deviceService.loadError(); as loadError) {
     <shared-error-banner class="devices-error" [message]="loadError" [dismissible]="false" />
   }
 
-  @if (devices().length === 0) {
+  @if (devices().length === 0 && activeFilterCount() > 0) {
+    <shared-empty-state
+      class="devices-filter-empty"
+      icon="device-desktop"
+      [heading]="'macrodeck.app:Settings.Devices.Filter.EmptyHeading' | translate"
+      [message]="'macrodeck.app:Settings.Devices.Filter.EmptyMessage' | translate">
+      <shared-button class="devices-filter-empty-clear" variant="secondary" (click)="clearFilters()">
+        {{ 'macrodeck.app:Integrations.Page.ClearFiltersAction' | translate }}
+      </shared-button>
+    </shared-empty-state>
+  } @else if (devices().length === 0) {
     <shared-empty-state
       class="devices-empty"
       icon="device-desktop"
@@ -21,12 +150,28 @@
   } @else {
     <ul class="devices-list">
       @for (device of devices(); track device.id) {
-        <li class="devices-row" [attr.data-device-id]="device.id">
-          <div class="devices-row-main">
-            <span class="devices-icon icon icon-{{ formFactorIcons[device.formFactor] }} icon-lg"></span>
+        <li class="devices-row" [class.is-selected]="selecting() && isSelected(device)" [attr.data-device-id]="device.id">
+          <div class="devices-row-main" [class.is-selecting]="selecting()">
+            @if (selecting()) {
+              <shared-checkbox
+                class="devices-row-select"
+                [ngModel]="isSelected(device)"
+                (ngModelChange)="setSelected(device, $event)"
+                [disabled]="deleting() || !canSelect(device)"
+                [ariaLabel]="'macrodeck.app:Settings.Devices.Selection.CheckboxAriaLabel' | translate:{ name: device.name }"
+                [title]="canSelect(device) ? '' : ('macrodeck.app:Settings.Devices.Selection.ThisDeviceDisabledTitle' | translate)" />
+            }
+            <span class="devices-icon icon icon-{{ deviceIcon(device) }} icon-lg"></span>
 
             <div class="devices-name-col">
               <span class="devices-name-line">
+                @if (device.pinned) {
+                  <span
+                    class="devices-pinned-marker icon icon-pin icon-sm"
+                    role="img"
+                    [attr.aria-label]="'macrodeck.app:Settings.Devices.Pin.PinnedMarker' | translate"
+                    [title]="'macrodeck.app:Settings.Devices.Pin.PinnedMarker' | translate"></span>
+                }
                 <span class="devices-name">{{ device.name }}</span>
                 <span class="devices-type-badge type-{{ device.clientType }}">
                   {{ clientTypeLabelKeys[device.clientType] | translate }}
@@ -43,8 +188,7 @@
                   @case ('linked') {
                     <a
                       class="devices-provider-line devices-provider-link"
-                      [routerLink]="['/integrations', provider.id]"
-                      (click)="closeSettings()">
+                      [routerLink]="['/integrations', provider.id]">
                       @if (provider.iconUrl) {
                         <img class="devices-provider-icon" [src]="provider.iconUrl" alt="">
                       } @else {
@@ -100,6 +244,10 @@
                 </ng-template>
                 <ng-template #menuContent>
                   <div class="devices-menu">
+                    <button type="button" class="devices-menu-item devices-menu-pin" (click)="togglePinned(device)">
+                      <span class="icon icon-sm" [class.icon-pin]="!device.pinned" [class.icon-pin-off]="device.pinned"></span>
+                      <span>{{ (device.pinned ? 'macrodeck.app:Settings.Devices.Pin.UnpinAction' : 'macrodeck.app:Settings.Devices.Pin.PinAction') | translate }}</span>
+                    </button>
                     <button type="button" class="devices-menu-item" (click)="startRename(device)">
                       <span class="icon icon-pencil icon-sm"></span>
                       <span>{{ 'macrodeck.app:Settings.Devices.RenameAction' | translate }}</span>
@@ -288,4 +436,48 @@
     [danger]="true"
     (confirm)="confirmRemove()"
     (cancel)="cancelRemove()" />
+}
+
+@if (customCleanupOpen()) {
+  <shared-modal [heading]="'macrodeck.app:Settings.Devices.Cleanup.CustomHeading' | translate" size="small" [showFooter]="false" (close)="cancelCustomCleanup()">
+    <form class="device-form" (ngSubmit)="commitCustomCleanup()">
+      <label class="form-group">
+        <span class="form-label">{{ 'macrodeck.app:Settings.Devices.Cleanup.CustomLabel' | translate }}</span>
+        <shared-input
+          class="devices-input devices-cleanup-days"
+          type="number"
+          [min]="1"
+          [step]="1"
+          [invalid]="customDaysDraft().trim() !== '' && !customDaysValid()"
+          [ngModel]="customDaysDraft()"
+          (ngModelChange)="customDaysDraft.set(($event ?? '').toString())"
+          name="days"
+          required
+          [autofocus]="true" />
+      </label>
+      @if (customDaysDraft().trim() !== '' && !customDaysValid()) {
+        <p class="devices-cleanup-invalid" role="alert">{{ 'macrodeck.app:Settings.Devices.Cleanup.CustomInvalid' | translate }}</p>
+      }
+
+      <shared-button-group class="form-actions" align="end">
+        <shared-button type="button" variant="secondary" (click)="cancelCustomCleanup()">{{ 'macrodeck:Common.Cancel' | translate }}</shared-button>
+        <shared-button type="submit" variant="primary" [disabled]="!customDaysValid()">{{ 'macrodeck.app:Settings.Devices.Cleanup.Apply' | translate }}</shared-button>
+      </shared-button-group>
+    </form>
+  </shared-modal>
+}
+
+@if (bulkRemoveConfirmOpen()) {
+  <shared-confirmation-modal
+    [heading]="'macrodeck.app:Settings.Devices.Selection.ConfirmHeading' | translate"
+    [message]="bulkRemoveMessage()"
+    [confirmText]="'macrodeck.app:Settings.Devices.Selection.RemoveSelected' | translate"
+    [cancelText]="'macrodeck:Common.Cancel' | translate"
+    [danger]="true"
+    (confirm)="confirmBulkRemove()"
+    (cancel)="cancelBulkRemove()">
+    @if (bulkRemoveWarning(); as warning) {
+      <p class="devices-bulk-warning">{{ warning }}</p>
+    }
+  </shared-confirmation-modal>
 }

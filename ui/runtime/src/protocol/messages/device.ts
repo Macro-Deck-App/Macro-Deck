@@ -27,6 +27,7 @@ export interface Device {
   screenSaverId?: string;
   screenSaverConfiguration?: string;
   settingsButtonHidden?: boolean;
+  pinned?: boolean;
 
   providerId?: string;
   providerName?: LocalizedText;
@@ -72,6 +73,14 @@ export interface SetDeviceSettingsButtonRequest {
 }
 
 export interface SetDeviceSettingsButtonResponse extends ResultResponse {
+  device?: Device;
+}
+
+export interface SetDevicePinnedRequest {
+  pinned: boolean;
+}
+
+export interface SetDevicePinnedResponse extends ResultResponse {
   device?: Device;
 }
 

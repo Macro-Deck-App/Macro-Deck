@@ -23,6 +23,7 @@ public interface IDeviceRepository
 	Task Delete(Guid id);
 
 	Task<bool> SetSettingsButtonHidden(Guid id, bool hidden);
+	Task<bool> SetPinned(Guid id, bool pinned);
 
 	Task<bool> ClaimStarterProfile(Guid id);
 

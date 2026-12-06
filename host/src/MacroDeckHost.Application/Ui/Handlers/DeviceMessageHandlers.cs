@@ -144,6 +144,35 @@ public class SetDeviceSettingsButtonRequestMessageHandler
 	}
 }
 
+public class SetDevicePinnedRequestMessageHandler
+	: IUiTransportMessageHandler<SetDevicePinnedRequest, SetDevicePinnedResponse>
+{
+	private readonly IDeviceService _service;
+
+	public SetDevicePinnedRequestMessageHandler(IDeviceService service)
+	{
+		_service = service;
+	}
+
+	public async ValueTask<SetDevicePinnedResponse> Handle(
+		SetDevicePinnedRequest request,
+		CancellationToken cancellationToken)
+	{
+		var result = await _service.SetPinned(request.Id, request.Pinned);
+		if (!result.Success || result.Data is null)
+		{
+			return new SetDevicePinnedResponse
+			{
+				Success = false,
+				Error = new TransportError
+					{ Code = result.Error!.Value.ToString(), Message = result.ErrorMessage ?? string.Empty }
+			};
+		}
+
+		return new SetDevicePinnedResponse { Success = true, Device = await _service.ToDto(result.Data) };
+	}
+}
+
 public class ShowDeviceScreenSaverRequestMessageHandler
 	: IUiTransportMessageHandler<ShowDeviceScreenSaverRequest, ShowDeviceScreenSaverResponse>
 {

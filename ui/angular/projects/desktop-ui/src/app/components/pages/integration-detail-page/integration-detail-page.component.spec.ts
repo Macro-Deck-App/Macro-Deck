@@ -1508,6 +1508,19 @@ describe('IntegrationDetailPageComponent', () => {
       fixture.destroy();
     });
 
+    it('opens the Devices page from the device provider row', async () => {
+      integrations.set([integration({ providedCapabilities: provided('device-provider') })]);
+
+      const fixture = await createFixture();
+
+      const row = capabilityRow(fixture, 'device-provider');
+      expect(row.tagName).toBe('BUTTON');
+      row.click();
+
+      expect(routerSpy.navigate).toHaveBeenCalledWith(['/devices']);
+      fixture.destroy();
+    });
+
     it('adds the pages an integration provides as tabs after its capability tabs', async () => {
       integrations.set([integration({
         providedCapabilities: provided('events'),

@@ -818,6 +818,8 @@ export {
   type SetDeviceScreenSaverResponse,
   type SetDeviceSettingsButtonRequest,
   type SetDeviceSettingsButtonResponse,
+  type SetDevicePinnedRequest,
+  type SetDevicePinnedResponse,
   type ShowDeviceScreenSaverResponse,
 } from './protocol/messages/device';
 export {

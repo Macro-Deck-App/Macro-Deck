@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, ViewChild, computed, effect, inject, signal } from '@angular/core';
+import { Router } from '@angular/router';
 import { AppStrings, Strings } from '@macro-deck/runtime';
 import { ButtonComponent, ModalComponent, LocalizationService, TranslatePipe, dismissModal } from '@shared';
 import { AvatarComponent } from '../../account/avatar.component';
@@ -19,7 +20,6 @@ import { BackupsSettingsComponent } from './sections/backups-settings.component'
 import { DeveloperSettingsComponent } from './sections/developer-settings.component';
 import { ExperimentsSettingsComponent } from './sections/experiments-settings.component';
 import { ExtensionsSettingsComponent } from './sections/extensions-settings.component';
-import { DevicesSettingsComponent } from './sections/devices-settings.component';
 import { LanguageSettingsComponent } from './sections/language-settings.component';
 import { CompanionAppSettingsComponent } from './sections/companion-app-settings.component';
 import { HttpSettingsComponent } from './sections/http-settings.component';
@@ -31,7 +31,7 @@ import { StartupSettingsComponent } from './sections/startup-settings.component'
 import { UsbSettingsComponent } from './sections/usb-settings.component';
 
 interface SettingsCategoryItem extends NavItem {
-  id: SettingsCategory;
+  id: SettingsCategory | 'devices';
 }
 
 interface SettingsCategoryGroup extends NavItemGroup {
@@ -68,7 +68,7 @@ const PINNED_CATEGORY_LABEL_KEYS: Partial<Record<SettingsCategory, string>> = {
     TooltipDirective, TranslatePipe,
     AccountSettingsComponent, AppearanceSettingsComponent,
     StartupSettingsComponent, LanguageSettingsComponent,
-    SecuritySettingsComponent, NetworkSettingsComponent, DevicesSettingsComponent, AdbSettingsComponent,
+    SecuritySettingsComponent, NetworkSettingsComponent, AdbSettingsComponent,
     UsbSettingsComponent,
     CompanionAppSettingsComponent, AiClientsSettingsComponent,
     BackupsSettingsComponent, MigrationSettingsComponent,
@@ -82,6 +82,7 @@ export class SettingsModalComponent {
   protected readonly restartNotice = inject(RestartNoticeService);
   protected readonly connect = inject(ConnectAccountService);
   private readonly developerMode = inject(DeveloperModeService);
+  private readonly router = inject(Router);
 
   @ViewChild(ModalComponent) private readonly modal?: ModalComponent;
 
@@ -117,7 +118,7 @@ export class SettingsModalComponent {
         label: text(Strings.Settings.Connectivity),
         items: [
           { id: 'network', label: text(Strings.Settings.Network), icon: 'wifi' },
-          { id: 'devices', label: text(Strings.Settings.Devices), icon: 'device-desktop' },
+          { id: 'devices', label: text(Strings.Settings.Devices), icon: 'monitor-smartphone', route: '/devices' },
           { id: 'usb', label: text(AppStrings.Settings.Usb.Heading), icon: 'usb' },
           { id: 'license', label: text(AppStrings.Settings.CompanionApp.Heading), icon: 'device-tablet' },
           { id: 'ai-clients', label: text(AppStrings.Settings.Mcp.Heading), icon: 'bot' },
@@ -206,6 +207,12 @@ export class SettingsModalComponent {
   }
 
   selectCategory(id: string): void {
+    const route = this.categoryGroups().flatMap(group => group.items).find(item => item.id === id)?.route;
+    if (route) {
+      this.settingsModal.close();
+      void this.router.navigateByUrl(route);
+      return;
+    }
     this.settingsModal.setCategory(id as SettingsCategory);
   }
 

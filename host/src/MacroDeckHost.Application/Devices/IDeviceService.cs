@@ -38,6 +38,7 @@ public interface IDeviceService
 		string? configuration);
 
 	Task<Result<DeviceEntity, DeviceError>> SetSettingsButtonHidden(Guid id, bool hidden);
+	Task<Result<DeviceEntity, DeviceError>> SetPinned(Guid id, bool pinned);
 
 	Task<string?> ResolveStartupProfileId(Guid deviceId);
 

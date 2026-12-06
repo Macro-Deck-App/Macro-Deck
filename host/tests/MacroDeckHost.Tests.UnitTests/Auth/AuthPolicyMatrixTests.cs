@@ -728,6 +728,14 @@ public class AuthPolicyMatrixTests
 			$"/api/devices/{Guid.NewGuid()}/open-profile",
 			new { profileId = "p1" },
 			_clientToken);
+		var setSettingsButton = await SendJson(HttpMethod.Patch,
+			$"/api/devices/{Guid.NewGuid()}/settings-button",
+			new { hidden = true },
+			_clientToken);
+		var setPinned = await SendJson(HttpMethod.Patch,
+			$"/api/devices/{Guid.NewGuid()}/pin",
+			new { pinned = true },
+			_clientToken);
 		var duplicateProfile = await SendJson(HttpMethod.Post,
 			$"/api/profiles/{Guid.NewGuid()}/duplicate",
 			new { },
@@ -773,6 +781,8 @@ public class AuthPolicyMatrixTests
 			Assert.That(deleteFocusRule.StatusCode, Is.EqualTo(HttpStatusCode.Forbidden));
 			Assert.That(setStartupProfile.StatusCode, Is.EqualTo(HttpStatusCode.Forbidden));
 			Assert.That(openProfileOnDevice.StatusCode, Is.EqualTo(HttpStatusCode.Forbidden));
+			Assert.That(setSettingsButton.StatusCode, Is.EqualTo(HttpStatusCode.Forbidden));
+			Assert.That(setPinned.StatusCode, Is.EqualTo(HttpStatusCode.Forbidden));
 			Assert.That(logging.StatusCode, Is.EqualTo(HttpStatusCode.Forbidden));
 			Assert.That(pluginTokens.StatusCode, Is.EqualTo(HttpStatusCode.Forbidden));
 			Assert.That(pluginSessions.StatusCode, Is.EqualTo(HttpStatusCode.Forbidden));

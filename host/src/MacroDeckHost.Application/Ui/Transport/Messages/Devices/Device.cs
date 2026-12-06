@@ -35,6 +35,8 @@ public class Device
 
 	public bool SettingsButtonHidden { get; set; }
 
+	public bool Pinned { get; set; }
+
 	public DateTime LastSeenAt { get; set; }
 
 	public DateTime CreatedAt { get; set; }

@@ -302,6 +302,8 @@ import {
   SetDeviceStartupProfileResponse,
   SetDeviceScreenSaverRequest,
   SetDeviceScreenSaverResponse,
+  SetDevicePinnedRequest,
+  SetDevicePinnedResponse,
   SetDeviceSettingsButtonRequest,
   SetDeviceSettingsButtonResponse,
   ShowDeviceScreenSaverResponse,
@@ -934,6 +936,11 @@ export class ApiService {
   setDeviceSettingsButton(id: string, hidden: boolean): Promise<SetDeviceSettingsButtonResponse> {
     const request: SetDeviceSettingsButtonRequest = { hidden };
     return this.http('PATCH', `/api/devices/${encodeURIComponent(id)}/settings-button`, request);
+  }
+
+  setDevicePinned(id: string, pinned: boolean): Promise<SetDevicePinnedResponse> {
+    const request: SetDevicePinnedRequest = { pinned };
+    return this.http('PATCH', `/api/devices/${encodeURIComponent(id)}/pin`, request);
   }
 
   showDeviceScreenSaver(id: string): Promise<ShowDeviceScreenSaverResponse> {

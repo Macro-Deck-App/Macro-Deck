@@ -117,7 +117,7 @@ Macro Deck on the computer. If you forgot the password, reset it on the computer
 
 ![The sign-in sheet on iPhone, with the choice between Pairing Code and Password](../../../../assets/guide/companion/ios-sign-in.png)
 
-A device signed out in Macro Deck under **Settings > Devices** shows **Sign in again**.
+A device signed out in Macro Deck on the **Devices** page shows **Sign in again**.
 
 ## Check the identity
 
@@ -140,8 +140,8 @@ buy the license, or tap **Open web client** to use this computer's free web clie
 See [License and trial](/guide/companion-app/license/). Once your computer has a license, every device that
 connects to it gets it, and the deck opens straight away.
 
-Which profile a device opens with, and its screensaver, are set per device in Macro Deck under
-**Settings > Devices**.
+Which profile a device opens with, and its screensaver, are set per device in Macro Deck on the
+**Devices** page.
 
 ## If it does not connect
 
