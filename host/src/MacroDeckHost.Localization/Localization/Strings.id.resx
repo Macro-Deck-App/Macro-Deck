@@ -21284,7 +21284,7 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
     <value>Tidak dapat menerapkan perubahan ke semua widget</value>
   </data>
   <data name="WidgetEditor.Page.BatchSkippedToast" xml:space="preserve">
-    <value>Beberapa perubahan tidak diterapkan. Status, tindakan yang sudah ada, dan label tambahan diedit per widget, serta ikon dan teks label tidak diterapkan ke tombol dengan beberapa status.</value>
+    <value>Beberapa perubahan tidak diterapkan. Status, tindakan yang sudah ada, label tambahan, dan daftar diedit per widget, serta ikon dan teks label tidak diterapkan ke tombol dengan beberapa status.</value>
   </data>
   <data name="WidgetEditor.Page.BatchUnsavedChangesMessage" xml:space="preserve">
     <value>Perubahan belum diterapkan ke widget yang dipilih.</value>

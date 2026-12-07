@@ -21283,7 +21283,7 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
     <value>Nie udało się zastosować zmian do wszystkich widgetów</value>
   </data>
   <data name="WidgetEditor.Page.BatchSkippedToast" xml:space="preserve">
-    <value>Niektóre zmiany nie zostały zastosowane. Stany, istniejące akcje i dodatkowe etykiety edytuje się osobno dla każdego widgetu, a ikona i tekst etykiety nie są stosowane do przycisków z wieloma stanami.</value>
+    <value>Niektóre zmiany nie zostały zastosowane. Stany, istniejące akcje, dodatkowe etykiety i listy edytuje się osobno dla każdego widgetu, a ikona i tekst etykiety nie są stosowane do przycisków z wieloma stanami.</value>
   </data>
   <data name="WidgetEditor.Page.BatchUnsavedChangesMessage" xml:space="preserve">
     <value>Zmiany nie zostały jeszcze zastosowane do zaznaczonych widgetów.</value>

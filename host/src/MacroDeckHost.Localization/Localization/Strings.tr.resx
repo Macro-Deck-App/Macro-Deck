@@ -21284,7 +21284,7 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
     <value>Değişiklikler tüm widget'lara uygulanamadı</value>
   </data>
   <data name="WidgetEditor.Page.BatchSkippedToast" xml:space="preserve">
-    <value>Bazı değişiklikler uygulanmadı. Durumlar, mevcut eylemler ve ek etiketler her widget için ayrı düzenlenir; simge ve etiket metni birden fazla durumu olan düğmelere uygulanmaz.</value>
+    <value>Bazı değişiklikler uygulanmadı. Durumlar, mevcut eylemler, ek etiketler ve listeler her widget için ayrı düzenlenir; simge ve etiket metni birden fazla durumu olan düğmelere uygulanmaz.</value>
   </data>
   <data name="WidgetEditor.Page.BatchUnsavedChangesMessage" xml:space="preserve">
     <value>Değişiklikler henüz seçili widget'lara uygulanmadı.</value>

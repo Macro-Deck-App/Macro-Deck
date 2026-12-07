@@ -21281,7 +21281,7 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
     <value>Die Änderungen konnten nicht auf alle Widgets angewendet werden</value>
   </data>
   <data name="WidgetEditor.Page.BatchSkippedToast" xml:space="preserve">
-    <value>Einige Änderungen wurden nicht angewendet. Zustände, bestehende Aktionen und zusätzliche Beschriftungen werden pro Widget bearbeitet, und Symbol und Beschriftungstext werden nicht auf Buttons mit mehreren Zuständen angewendet.</value>
+    <value>Einige Änderungen wurden nicht angewendet. Zustände, bestehende Aktionen, zusätzliche Beschriftungen und Listen werden pro Widget bearbeitet, und Symbol und Beschriftungstext werden nicht auf Buttons mit mehreren Zuständen angewendet.</value>
   </data>
   <data name="WidgetEditor.Page.BatchUnsavedChangesMessage" xml:space="preserve">
     <value>Die Änderungen wurden noch nicht auf die ausgewählten Widgets angewendet.</value>

@@ -21284,7 +21284,7 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
     <value>De wijzigingen konden niet op alle widgets worden toegepast</value>
   </data>
   <data name="WidgetEditor.Page.BatchSkippedToast" xml:space="preserve">
-    <value>Sommige wijzigingen zijn niet toegepast. Statussen, bestaande acties en extra labels bewerk je per widget, en pictogram en labeltekst worden niet toegepast op knoppen met meerdere statussen.</value>
+    <value>Sommige wijzigingen zijn niet toegepast. Statussen, bestaande acties, extra labels en lijsten bewerk je per widget, en pictogram en labeltekst worden niet toegepast op knoppen met meerdere statussen.</value>
   </data>
   <data name="WidgetEditor.Page.BatchUnsavedChangesMessage" xml:space="preserve">
     <value>De wijzigingen zijn nog niet toegepast op de geselecteerde widgets.</value>

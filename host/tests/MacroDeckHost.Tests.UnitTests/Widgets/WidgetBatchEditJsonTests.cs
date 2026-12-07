@@ -288,7 +288,7 @@ public class WidgetBatchEditJsonTests
 	}
 
 	[Test]
-	public void ObjectOfAnotherWidgetType_IsReplacedAsAWhole()
+	public void ObjectThatNamesItsType_IsReplacedAsAWhole()
 	{
 		var change = Diff(WidgetTypeIds.Slider,
 			"""{"icon":{"type":"pack","reference":"pack/a"}}""",
@@ -299,6 +299,153 @@ public class WidgetBatchEditJsonTests
 
 		Assert.That(target.ToJsonString(),
 			Is.EqualTo("""{"icon":{"type":"pack","reference":"pack/b"},"color":"#00ff00"}"""));
+	}
+
+	[Test]
+	public void FieldChangedInsideANestedObject_LeavesTheOtherFieldsOfTheTarget()
+	{
+		var change = Diff(WidgetTypeIds.Slider,
+			"""{"gauge":{"min":0,"max":100,"unit":"%","scale":{"step":1,"ticks":5}}}""",
+			"""{"gauge":{"min":0,"max":200,"unit":"%","scale":{"step":1,"ticks":10}}}""");
+		var target = Parse("""{"gauge":{"min":-50,"max":50,"unit":"C","scale":{"step":5,"ticks":2}}}""");
+
+		Apply(WidgetTypeIds.Slider, target, change);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(target.ToJsonString(),
+				Is.EqualTo("""{"gauge":{"min":-50,"max":200,"unit":"C","scale":{"step":5,"ticks":10}}}"""));
+			Assert.That(change.Skipped, Is.False);
+		});
+	}
+
+	[Test]
+	public void FieldChangedInsideANestedObject_ReachesATargetThatLacksTheObject()
+	{
+		var change = Diff(WidgetTypeIds.Slider, """{"gauge":{"max":100}}""", """{"gauge":{"max":200}}""");
+		var target = Parse("""{"color":"#00ff00"}""");
+
+		Apply(WidgetTypeIds.Slider, target, change);
+
+		Assert.That(target.ToJsonString(), Is.EqualTo("""{"color":"#00ff00","gauge":{"max":200}}"""));
+	}
+
+	[TestCase("""{"gauges":[{"variable":"cpu","color":"#000000"}]}""",
+		"""{"gauges":[{"variable":"cpu","color":"#ff0000"}]}""")]
+	[TestCase("""{"gauges":[]}""", """{"gauges":[{"variable":"cpu"}]}""")]
+	[TestCase("""{"gauges":[{"variable":"cpu"}]}""", """{}""")]
+	[TestCase("""{"chart":{"thresholds":[1]}}""", """{"chart":{"thresholds":[1,2]}}""")]
+	public void ChangedList_IsNotWrittenToTheTarget_AndThatIsReported(string baseline, string edited)
+	{
+		var change = Diff(WidgetTypeIds.Slider, baseline, edited);
+		var target = Parse("""{"gauges":[{"variable":"ram","color":"#00ff00"}],"chart":{"thresholds":[9]}}""");
+
+		Apply(WidgetTypeIds.Slider, target, change);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(target.ToJsonString(),
+				Is.EqualTo("""{"gauges":[{"variable":"ram","color":"#00ff00"}],"chart":{"thresholds":[9]}}"""));
+			Assert.That(change.Skipped, Is.True);
+		});
+	}
+
+	[Test]
+	public void ChangedList_DoesNotHoldBackAFieldChangedBesideIt()
+	{
+		var change = Diff(WidgetTypeIds.Slider,
+			"""{"chart":{"max":100,"thresholds":[1]}}""",
+			"""{"chart":{"max":200,"thresholds":[1,2]}}""");
+		var target = Parse("""{"chart":{"max":50,"thresholds":[9]}}""");
+
+		Apply(WidgetTypeIds.Slider, target, change);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(target.ToJsonString(), Is.EqualTo("""{"chart":{"max":200,"thresholds":[9]}}"""));
+			Assert.That(change.Skipped, Is.True);
+		});
+	}
+
+	[Test]
+	public void DifferentValuesOnTwoStates_CannotBothReachEveryState_AndThatIsReported()
+	{
+		var change = Diff(Button,
+			"""{"stateMode":true,"states":[{"id":"a","label":"A"},{"id":"b","label":"B"}]}""",
+			"""
+			{"stateMode":true,"states":[
+			{"id":"a","label":"A","appearance":{"backgroundColor":"#ff0000"}},
+			{"id":"b","label":"B","appearance":{"backgroundColor":"#0000ff"}}]}
+			""");
+
+		Assert.That(change.Skipped, Is.True);
+	}
+
+	[Test]
+	public void TheSameValueOnTheBaseAndOnAState_IsOneChange_AndNothingIsReported()
+	{
+		var change = Diff(Button,
+			"""{"stateMode":true,"states":[{"id":"a","label":"A"}]}""",
+			"""
+			{"stateMode":true,"backgroundColor":"#ff0000",
+			"states":[{"id":"a","label":"A","appearance":{"backgroundColor":"#ff0000"}}]}
+			""");
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(change.Keys, Has.Count.EqualTo(1));
+			Assert.That(change.Skipped, Is.False);
+		});
+	}
+
+	[Test]
+	public void ADifferentValueOnTheBaseAndOnAState_IsReported()
+	{
+		var change = Diff(Button,
+			"""{"stateMode":true,"states":[{"id":"a","label":"A"}]}""",
+			"""
+			{"stateMode":true,"backgroundColor":"#ff0000",
+			"states":[{"id":"a","label":"A","appearance":{"backgroundColor":"#0000ff"}}]}
+			""");
+
+		Assert.That(change.Skipped, Is.True);
+	}
+
+	[Test]
+	public void ReorderedStates_AreNotApplied_AndThatIsReported()
+	{
+		var change = Diff(Button,
+			"""{"stateMode":true,"states":[{"id":"a","label":"A"},{"id":"b","label":"B"}]}""",
+			"""{"stateMode":true,"states":[{"id":"b","label":"B"},{"id":"a","label":"A"}]}""");
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(change.Keys, Is.Empty);
+			Assert.That(change.Skipped, Is.True);
+		});
+	}
+
+	[Test]
+	public void PickingAnotherStateToStyle_IsNotAChangeThatWasLeftOut()
+	{
+		var change = Diff(Button,
+			"""{"stateMode":true,"activeStateId":"a","states":[{"id":"a","label":"A"},{"id":"b","label":"B"}]}""",
+			"""
+			{"stateMode":true,"activeStateId":"b","states":[
+			{"id":"a","label":"A"},{"id":"b","label":"B","appearance":{"backgroundColor":"#ff0000"}}]}
+			""");
+		var target = Parse("""{"stateMode":true,"states":[{"id":"x","label":"X"},{"id":"y","label":"Y"}]}""");
+
+		var skipped = WidgetBatchEditJson.Apply(Button, target, change, out var leftOut) && leftOut;
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(change.Skipped, Is.False);
+			Assert.That(skipped, Is.False);
+			Assert.That(Text(target["states"]![0]!["appearance"]!["backgroundColor"]), Is.EqualTo("#ff0000"));
+			Assert.That(Text(target["states"]![1]!["appearance"]!["backgroundColor"]), Is.EqualTo("#ff0000"));
+			Assert.That(target.ContainsKey("activeStateId"), Is.False);
+		});
 	}
 
 	private static WidgetBatchChange Diff(string type, string baseline, string edited)

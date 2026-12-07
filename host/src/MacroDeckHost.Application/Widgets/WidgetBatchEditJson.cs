@@ -4,7 +4,7 @@ using MacroDeckHost.Domain.Widgets;
 
 namespace MacroDeckHost.Application.Widgets;
 
-public sealed record WidgetBatchKeyChange(string Key, string? SubKey, JsonNode? Value, bool FromState);
+public sealed record WidgetBatchKeyChange(string Key, IReadOnlyList<string> Path, JsonNode? Value, bool FromState);
 
 public sealed record WidgetBatchAddedBlocks(JsonObject Flow, IReadOnlyList<JsonObject> Blocks);
 
@@ -27,6 +27,8 @@ public static class WidgetBatchEditJson
 
 	private const string ExtraLabels = "extraLabels";
 
+	private const string ActiveStateId = "activeStateId";
+
 	private const string EventTrigger = "onEvent";
 
 	private static readonly string[] _buttonStructureKeys =
@@ -36,7 +38,7 @@ public static class WidgetBatchEditJson
 		"stateMapping",
 		"stateProvider",
 		"manualStateBackup",
-		"activeStateId",
+		ActiveStateId,
 		"iconProvider",
 		ExtraLabels
 	];
@@ -58,11 +60,11 @@ public static class WidgetBatchEditJson
 
 			if (isButton && _buttonStructureKeys.Contains(key))
 			{
-				skipped |= key != States;
+				skipped |= key != States && key != ActiveStateId;
 				continue;
 			}
 
-			AddKeyChanges(keys, key, baseline[key], edited[key], false);
+			skipped |= AddKeyChanges(keys, key, baseline[key], edited[key], false);
 		}
 
 		if (isButton)
@@ -144,44 +146,85 @@ public static class WidgetBatchEditJson
 		return changed | AppendBlocks(data, change);
 	}
 
-	private static void AddKeyChanges(
+	private static bool AddKeyChanges(
 		List<WidgetBatchKeyChange> changes,
 		string key,
 		JsonNode? before,
 		JsonNode? after,
 		bool fromState)
 	{
-		if (!WidgetStyleJson.ObjectKeys.Contains(key) || after is not JsonObject afterBag)
+		return AddLeafChanges(changes, key, [], before, after, fromState);
+	}
+
+	// A list has no stable identity per entry, so a changed one is left out instead of overwriting the
+	// target's own. An object naming its type is one value: mixing two kinds field by field corrupts it.
+	private static bool AddLeafChanges(
+		List<WidgetBatchKeyChange> changes,
+		string key,
+		IReadOnlyList<string> path,
+		JsonNode? before,
+		JsonNode? after,
+		bool fromState)
+	{
+		if (before is JsonArray || after is JsonArray)
 		{
-			AddIfNew(changes, new WidgetBatchKeyChange(key, null, after?.DeepClone(), fromState));
-			return;
+			return true;
+		}
+
+		if (after is not JsonObject afterBag
+			|| IsTagged(afterBag)
+			|| before is JsonObject beforeTagged && IsTagged(beforeTagged))
+		{
+			return AddIfNew(changes, new WidgetBatchKeyChange(key, path, after?.DeepClone(), fromState));
 		}
 
 		var beforeBag = before as JsonObject ?? [];
+		var leftOut = false;
 		foreach (var subKey in beforeBag.Select(pair => pair.Key).Union(afterBag.Select(pair => pair.Key)).ToList())
 		{
 			if (!JsonNode.DeepEquals(beforeBag[subKey], afterBag[subKey]))
 			{
-				AddIfNew(changes, new WidgetBatchKeyChange(key, subKey, afterBag[subKey]?.DeepClone(), fromState));
+				leftOut |= AddLeafChanges(changes,
+					key,
+					[.. path, subKey],
+					beforeBag[subKey],
+					afterBag[subKey],
+					fromState);
 			}
 		}
+
+		return leftOut;
 	}
 
-	private static void AddIfNew(List<WidgetBatchKeyChange> changes, WidgetBatchKeyChange change)
+	private static bool IsTagged(JsonObject bag)
 	{
-		var known = changes.Exists(other => other.Key == change.Key
-			&& (other.SubKey is null || change.SubKey is null || other.SubKey == change.SubKey));
-		if (!known)
+		return bag["type"] is JsonValue;
+	}
+
+	// One value per key reaches every state, so a second, different value for it cannot be applied.
+	private static bool AddIfNew(List<WidgetBatchKeyChange> changes, WidgetBatchKeyChange change)
+	{
+		var known = changes.Find(other => other.Key == change.Key && Overlaps(other.Path, change.Path));
+		if (known is null)
 		{
 			changes.Add(change);
+			return false;
 		}
+
+		return !known.Path.SequenceEqual(change.Path) || !JsonNode.DeepEquals(known.Value, change.Value);
+	}
+
+	private static bool Overlaps(IReadOnlyList<string> first, IReadOnlyList<string> second)
+	{
+		var shared = Math.Min(first.Count, second.Count);
+		return first.Take(shared).SequenceEqual(second.Take(shared));
 	}
 
 	private static bool DiffStates(List<WidgetBatchKeyChange> keys, JsonObject baseline, JsonObject edited)
 	{
 		var before = StateList(baseline);
 		var after = StateList(edited);
-		var skipped = before.Count != after.Count;
+		var skipped = !before.Select(StateId).SequenceEqual(after.Select(StateId));
 
 		foreach (var state in after)
 		{
@@ -210,7 +253,7 @@ public static class WidgetBatchEditJson
 					continue;
 				}
 
-				AddKeyChanges(keys, key, beforeLook[key], afterLook[key], true);
+				skipped |= AddKeyChanges(keys, key, beforeLook[key], afterLook[key], true);
 			}
 		}
 
@@ -391,23 +434,26 @@ public static class WidgetBatchEditJson
 
 	private static bool Write(JsonObject target, WidgetBatchKeyChange change)
 	{
-		if (change.SubKey is null)
+		var bag = target;
+		var name = change.Key;
+		foreach (var segment in change.Path)
 		{
-			return WriteValue(target, change.Key, change.Value);
-		}
-
-		if (target[change.Key] is not JsonObject bag)
-		{
-			if (change.Value is null)
+			if (bag[name] is not JsonObject inner)
 			{
-				return false;
+				if (change.Value is null)
+				{
+					return false;
+				}
+
+				inner = [];
+				bag[name] = inner;
 			}
 
-			bag = [];
-			target[change.Key] = bag;
+			bag = inner;
+			name = segment;
 		}
 
-		return WriteValue(bag, change.SubKey, change.Value);
+		return WriteValue(bag, name, change.Value);
 	}
 
 	private static bool WriteValue(JsonObject target, string key, JsonNode? value)

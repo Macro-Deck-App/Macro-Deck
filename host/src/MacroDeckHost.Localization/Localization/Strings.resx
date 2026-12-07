@@ -21289,7 +21289,7 @@ This portable copy does not update itself. Download the portable ZIP from the Ma
     <value>Could not apply the changes to all widgets</value>
   </data>
   <data name="WidgetEditor.Page.BatchSkippedToast" xml:space="preserve">
-    <value>Some changes were not applied. States, existing actions and additional labels are edited per widget, and icon and label text are not applied to buttons with several states.</value>
+    <value>Some changes were not applied. States, existing actions, additional labels and lists are edited per widget, and icon and label text are not applied to buttons with several states.</value>
   </data>
   <data name="WidgetEditor.Page.BatchUnsavedChangesMessage" xml:space="preserve">
     <value>The changes have not been applied to the selected widgets yet.</value>

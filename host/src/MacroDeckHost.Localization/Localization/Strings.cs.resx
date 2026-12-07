@@ -21283,7 +21283,7 @@ Tato přenosná kopie se neaktualizuje sama. Stáhněte přenosný ZIP z webu Ma
     <value>Změny se nepodařilo použít na všechny widgety</value>
   </data>
   <data name="WidgetEditor.Page.BatchSkippedToast" xml:space="preserve">
-    <value>Některé změny nebyly použity. Stavy, stávající akce a další popisky se upravují u každého widgetu zvlášť a ikona a text popisku se nepoužijí na tlačítka s více stavy.</value>
+    <value>Některé změny nebyly použity. Stavy, stávající akce, další popisky a seznamy se upravují u každého widgetu zvlášť a ikona a text popisku se nepoužijí na tlačítka s více stavy.</value>
   </data>
   <data name="WidgetEditor.Page.BatchUnsavedChangesMessage" xml:space="preserve">
     <value>Změny zatím nebyly na vybrané widgety použity.</value>

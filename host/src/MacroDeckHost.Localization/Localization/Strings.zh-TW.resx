@@ -21284,7 +21284,7 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
     <value>無法將變更套用到所有小工具</value>
   </data>
   <data name="WidgetEditor.Page.BatchSkippedToast" xml:space="preserve">
-    <value>部分變更未套用。狀態、現有動作和額外標籤需逐一編輯，圖示和標籤文字不會套用到具有多個狀態的按鈕。</value>
+    <value>部分變更未套用。狀態、現有動作、額外標籤和清單需逐一編輯，圖示和標籤文字不會套用到具有多個狀態的按鈕。</value>
   </data>
   <data name="WidgetEditor.Page.BatchUnsavedChangesMessage" xml:space="preserve">
     <value>變更尚未套用到選取的小工具。</value>

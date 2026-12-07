@@ -21283,7 +21283,7 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
     <value>Impossible d'appliquer les modifications à tous les widgets</value>
   </data>
   <data name="WidgetEditor.Page.BatchSkippedToast" xml:space="preserve">
-    <value>Certaines modifications n'ont pas été appliquées. Les états, les actions existantes et les libellés supplémentaires se modifient widget par widget, et l'icône et le texte du libellé ne sont pas appliqués aux boutons à plusieurs états.</value>
+    <value>Certaines modifications n'ont pas été appliquées. Les états, les actions existantes, les libellés supplémentaires et les listes se modifient widget par widget, et l'icône et le texte du libellé ne sont pas appliqués aux boutons à plusieurs états.</value>
   </data>
   <data name="WidgetEditor.Page.BatchUnsavedChangesMessage" xml:space="preserve">
     <value>Les modifications n'ont pas encore été appliquées aux widgets sélectionnés.</value>

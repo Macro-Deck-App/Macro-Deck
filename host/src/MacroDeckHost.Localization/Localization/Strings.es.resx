@@ -21283,7 +21283,7 @@ Esta copia portátil no se actualiza sola. Descarga el ZIP portátil desde el si
     <value>No se pudieron aplicar los cambios a todos los widgets</value>
   </data>
   <data name="WidgetEditor.Page.BatchSkippedToast" xml:space="preserve">
-    <value>Algunos cambios no se aplicaron. Los estados, las acciones existentes y las etiquetas adicionales se editan en cada widget, y el icono y el texto de la etiqueta no se aplican a los botones con varios estados.</value>
+    <value>Algunos cambios no se aplicaron. Los estados, las acciones existentes, las etiquetas adicionales y las listas se editan en cada widget, y el icono y el texto de la etiqueta no se aplican a los botones con varios estados.</value>
   </data>
   <data name="WidgetEditor.Page.BatchUnsavedChangesMessage" xml:space="preserve">
     <value>Los cambios aún no se han aplicado a los widgets seleccionados.</value>

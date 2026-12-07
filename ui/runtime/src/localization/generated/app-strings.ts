@@ -20595,7 +20595,7 @@ export const AppStringsDefaults: Readonly<Record<string, string>> = {
 	'macrodeck.app:WidgetEditor.Page.BatchBanner.Other': 'Editing {count} widgets. The values shown come from one of them. Only what you change is applied to all of them. States and existing actions are edited per widget.',
 	'macrodeck.app:WidgetEditor.Page.BatchButtonNotice': 'Icon and label text are not applied to buttons with several states. Additional labels are edited per button.',
 	'macrodeck.app:WidgetEditor.Page.BatchFailedToast': 'Could not apply the changes to all widgets',
-	'macrodeck.app:WidgetEditor.Page.BatchSkippedToast': 'Some changes were not applied. States, existing actions and additional labels are edited per widget, and icon and label text are not applied to buttons with several states.',
+	'macrodeck.app:WidgetEditor.Page.BatchSkippedToast': 'Some changes were not applied. States, existing actions, additional labels and lists are edited per widget, and icon and label text are not applied to buttons with several states.',
 	'macrodeck.app:WidgetEditor.Page.BatchUnsavedChangesMessage': 'The changes have not been applied to the selected widgets yet.',
 	'macrodeck.app:WidgetEditor.Page.CutMoveFailedToast': 'The moved action could not be removed from where it was cut',
 	'macrodeck.app:WidgetEditor.Page.DiscardChangesAction': 'Discard changes',

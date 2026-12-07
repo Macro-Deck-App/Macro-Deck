@@ -21284,7 +21284,7 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
     <value>すべてのウィジェットに変更を適用できませんでした</value>
   </data>
   <data name="WidgetEditor.Page.BatchSkippedToast" xml:space="preserve">
-    <value>一部の変更は適用されませんでした。状態、既存のアクション、追加ラベルはウィジェットごとに編集します。アイコンとラベルのテキストは、複数の状態を持つボタンには適用されません。</value>
+    <value>一部の変更は適用されませんでした。状態、既存のアクション、追加ラベル、リストはウィジェットごとに編集します。アイコンとラベルのテキストは、複数の状態を持つボタンには適用されません。</value>
   </data>
   <data name="WidgetEditor.Page.BatchUnsavedChangesMessage" xml:space="preserve">
     <value>変更はまだ選択したウィジェットに適用されていません。</value>

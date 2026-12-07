@@ -117,23 +117,6 @@
 
 // The extra `.editor-pane` qualifier outweighs `.editor-pane > *` above regardless of source order,
 // so this does not depend on staying declared after it.
-.editor-pane > .editor-batch-banner {
-  display: flex;
-  flex: 0 0 auto;
-  gap: var(--space-2);
-  align-items: flex-start;
-  margin: 0 0 var(--space-3);
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-sm);
-  background-color: var(--color-accent-muted);
-  color: var(--color-text-secondary);
-  font-size: var(--text-sm);
-
-  p {
-    margin: 0;
-  }
-}
-
 .editor-pane > .json-pane-error {
   flex: 0 0 auto;
   margin: 0 0 var(--space-3);
@@ -215,5 +198,22 @@
 
   p {
     max-width: 26rem;
+  }
+}
+
+.editor-pane > .editor-batch-banner {
+  display: flex;
+  flex: 0 0 auto;
+  gap: var(--space-2);
+  align-items: flex-start;
+  margin: 0 0 var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-accent-muted);
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+
+  p {
+    margin: 0;
   }
 }

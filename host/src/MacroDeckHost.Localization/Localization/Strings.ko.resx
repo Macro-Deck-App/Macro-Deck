@@ -21284,7 +21284,7 @@ Macro Deck 웹사이트에서 다운로드한 후 설치한 AppImage, DEB 또는
     <value>모든 위젯에 변경 사항을 적용하지 못했습니다</value>
   </data>
   <data name="WidgetEditor.Page.BatchSkippedToast" xml:space="preserve">
-    <value>일부 변경 사항이 적용되지 않았습니다. 상태, 기존 동작, 추가 레이블은 위젯별로 편집하며, 아이콘과 레이블 텍스트는 상태가 여러 개인 버튼에는 적용되지 않습니다.</value>
+    <value>일부 변경 사항이 적용되지 않았습니다. 상태, 기존 동작, 추가 레이블, 목록은 위젯별로 편집하며, 아이콘과 레이블 텍스트는 상태가 여러 개인 버튼에는 적용되지 않습니다.</value>
   </data>
   <data name="WidgetEditor.Page.BatchUnsavedChangesMessage" xml:space="preserve">
     <value>변경 사항이 아직 선택한 위젯에 적용되지 않았습니다.</value>
