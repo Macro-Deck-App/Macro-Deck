@@ -53,7 +53,8 @@ public sealed partial class CompanionIntegration
 	internal CompanionIntegration(Func<int>? suffixFactory)
 	{
 		_suffixFactory = suffixFactory;
-		Actions = CompanionActions.Create(new CompanionTargetResolver(RuntimeSnapshot, () => _devices),
+		Actions = CompanionActions.Create(
+			new CompanionTargetResolver(RuntimeSnapshot, () => _devices, () => _context?.Deck),
 			() => _variables,
 			() => _userVariables);
 		_batteries = new CompanionBatteryProvider(() => Volatile.Read(ref _devices),

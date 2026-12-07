@@ -24055,6 +24055,69 @@ Macro Deck 웹사이트에서 다운로드한 후 설치한 AppImage, DEB 또는
   <data name="Integrations.Companion.Errors.ScreenshotFailed" xml:space="preserve">
     <value>Companion 기기가 스크린샷을 찍을 수 없었습니다.</value>
   </data>
+  <data name="Integrations.Companion.Actions.OpenUrl.Name" xml:space="preserve">
+    <value>URL 열기</value>
+  </data>
+  <data name="Integrations.Companion.Actions.OpenUrl.Description" xml:space="preserve">
+    <value>기기의 브라우저에서 웹사이트를 엽니다.</value>
+  </data>
+  <data name="Integrations.Companion.Actions.SetClipboard.Name" xml:space="preserve">
+    <value>클립보드 텍스트 설정</value>
+  </data>
+  <data name="Integrations.Companion.Actions.SetClipboard.Description" xml:space="preserve">
+    <value>텍스트를 기기의 클립보드에 복사합니다.</value>
+  </data>
+  <data name="Integrations.Companion.Actions.SetFlashlight.Name" xml:space="preserve">
+    <value>손전등</value>
+  </data>
+  <data name="Integrations.Companion.Actions.SetFlashlight.Description" xml:space="preserve">
+    <value>기기의 손전등을 켜거나 끕니다.</value>
+  </data>
+  <data name="Integrations.Companion.Actions.StartScreensaver.Name" xml:space="preserve">
+    <value>화면 보호기 시작</value>
+  </data>
+  <data name="Integrations.Companion.Actions.StartScreensaver.Description" xml:space="preserve">
+    <value>기기에 화면 보호기를 바로 표시합니다.</value>
+  </data>
+  <data name="Integrations.Companion.Actions.StopScreensaver.Name" xml:space="preserve">
+    <value>화면 보호기 중지</value>
+  </data>
+  <data name="Integrations.Companion.Actions.StopScreensaver.Description" xml:space="preserve">
+    <value>기기의 화면 보호기를 닫습니다.</value>
+  </data>
+  <data name="Integrations.Companion.Params.Url" xml:space="preserve">
+    <value>URL</value>
+  </data>
+  <data name="Integrations.Companion.Params.ClipboardText" xml:space="preserve">
+    <value>텍스트</value>
+  </data>
+  <data name="Integrations.Companion.Params.Flashlight" xml:space="preserve">
+    <value>손전등</value>
+  </data>
+  <data name="Integrations.Companion.Options.Toggle" xml:space="preserve">
+    <value>전환</value>
+  </data>
+  <data name="Integrations.Companion.Options.On" xml:space="preserve">
+    <value>켜기</value>
+  </data>
+  <data name="Integrations.Companion.Options.Off" xml:space="preserve">
+    <value>끄기</value>
+  </data>
+  <data name="Integrations.Companion.Options.PressingDevice" xml:space="preserve">
+    <value>버튼을 누른 기기</value>
+  </data>
+  <data name="Integrations.Companion.Options.AllDevices" xml:space="preserve">
+    <value>모든 기기</value>
+  </data>
+  <data name="Integrations.Companion.Errors.NotSupportedOnDevice" xml:space="preserve">
+    <value>이 기기는 이 동작을 지원하지 않습니다.</value>
+  </data>
+  <data name="Integrations.Companion.Errors.NoPressingDevice" xml:space="preserve">
+    <value>이 동작은 연결된 기기에서 시작되지 않았습니다.</value>
+  </data>
+  <data name="Integrations.Companion.Errors.UnavailableNow" xml:space="preserve">
+    <value>기기가 지금은 이 작업을 수행할 수 없습니다.</value>
+  </data>
   <data name="Store.Reviews.Heading" xml:space="preserve">
     <value>평점 및 리뷰</value>
   </data>

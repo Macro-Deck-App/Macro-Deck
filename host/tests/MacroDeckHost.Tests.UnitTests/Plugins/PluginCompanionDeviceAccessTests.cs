@@ -6,6 +6,7 @@ using MacroDeck.Plugin.Protocol.Errors;
 using MacroDeck.Plugin.Protocol.Serialization;
 using MacroDeck.Plugin.Protocol.Versioning;
 using MacroDeck.Sdk.Companion;
+using MacroDeckHost.Application.Applications;
 using MacroDeckHost.Application.Notifications;
 using MacroDeckHost.Application.Persistence.Repositories;
 using MacroDeckHost.Application.Plugins;
@@ -17,6 +18,7 @@ using MacroDeckHost.Infrastructure.Notifications;
 using MacroDeckHost.Plugins.Capabilities.Callbacks;
 using MacroDeckHost.Tests.UnitTests.Adb;
 using MacroDeckHost.Tests.UnitTests.CompanionApp;
+using MacroDeckHost.Tests.UnitTests.Delegation;
 using MacroDeckHost.Tests.UnitTests.TestSupport;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -235,6 +237,79 @@ public class PluginCompanionDeviceAccessTests
 		});
 	}
 
+	[TestCase(CompanionDeviceCommands.OpenUrl)]
+	[TestCase(CompanionDeviceCommands.SetClipboardText)]
+	public async Task Opening_a_page_or_setting_the_clipboard_is_refused_outside_a_user_interaction(string command)
+	{
+		var world = await AllowedWorldAsync();
+		var callbacks = world.Callbacks();
+
+		var sent = await callbacks.ExecuteAsync(PluginId,
+			Gated(HostOperations.CompanionDevices.Send, command),
+			default);
+		var requested = await callbacks.ExecuteAsync(PluginId,
+			Gated(HostOperations.CompanionDevices.Request, command),
+			default);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(Read<CompanionDeviceSendResultDto>(sent)?.Sent, Is.False);
+			Assert.That(Read<CompanionDeviceRequestResultDto>(requested)?.Failure,
+				Is.EqualTo(CompanionDeviceFailures.OutsideInteraction));
+			Assert.That(world.Devices.Calls, Is.Empty);
+		});
+	}
+
+	[Test]
+	public async Task A_user_interaction_allows_one_page_or_clipboard_command_per_device_for_a_short_time()
+	{
+		var tablet = Guid.Parse("44444444-4444-4444-4444-444444444444");
+		var world = await AllowedWorldAsync();
+		world.Devices.Connect(tablet, new CompanionDeviceState());
+		var callbacks = world.Callbacks();
+
+		world.Interact();
+		var first = await SendAsync(callbacks, _phone);
+		var otherDevice = await SendAsync(callbacks, tablet);
+		var second = await SendAsync(callbacks, _phone);
+		world.Interact();
+		world.Time.Advance(TimeSpan.FromMinutes(1));
+		var afterTheWindow = await SendAsync(callbacks, _phone);
+
+		Assert.That(new[] { first, otherDevice, second, afterTheWindow },
+			Is.EqualTo(new[] { true, true, false, false }));
+	}
+
+	[Test]
+	public async Task The_flashlight_and_the_screensaver_need_no_user_interaction()
+	{
+		var world = await AllowedWorldAsync();
+		var callbacks = world.Callbacks();
+
+		var results = new[]
+		{
+			await callbacks.ExecuteAsync(PluginId,
+				Payload(HostOperations.CompanionDevices.Send,
+					new CompanionDeviceCommandArguments
+					{
+						DeviceId = _phone.ToString("D"),
+						Command = CompanionDeviceCommands.SetFlashlight,
+						Flashlight = CompanionFlashlightModes.On
+					}),
+				default),
+			await callbacks.ExecuteAsync(PluginId,
+				Payload(HostOperations.CompanionDevices.Send,
+					new CompanionDeviceCommandArguments
+					{
+						DeviceId = _phone.ToString("D"),
+						Command = CompanionDeviceCommands.StartScreensaver
+					}),
+				default)
+		};
+
+		Assert.That(results.Select(result => Read<CompanionDeviceSendResultDto>(result)?.Sent), Is.All.True);
+	}
+
 	[Test]
 	public async Task A_command_the_devices_do_not_understand_is_an_invalid_payload()
 	{
@@ -296,6 +371,35 @@ public class PluginCompanionDeviceAccessTests
 		});
 	}
 
+	private static async Task<World> AllowedWorldAsync()
+	{
+		var world = new World { InstalledPermissions = [PluginPermissions.HostCompanionDevices] };
+		await world.ConnectAsync(PluginSessionOrigin.Managed);
+		await world.Policy.SetAllowPluginsAsync(true);
+		world.Devices.Connect(_phone, new CompanionDeviceState());
+		return world;
+	}
+
+	private static async Task<bool?> SendAsync(PluginCompanionDeviceCallbacks callbacks, Guid device)
+	{
+		var result = await callbacks.ExecuteAsync(PluginId,
+			Gated(HostOperations.CompanionDevices.Send, CompanionDeviceCommands.OpenUrl, device),
+			default);
+		return Read<CompanionDeviceSendResultDto>(result)?.Sent;
+	}
+
+	private static HostInvokePayload Gated(string operation, string command, Guid? device = null)
+	{
+		return Payload(operation,
+			new CompanionDeviceCommandArguments
+			{
+				DeviceId = (device ?? _phone).ToString("D"),
+				Command = command,
+				Url = "https://example.com",
+				Text = "hello"
+			});
+	}
+
 	private static HostInvokePayload Send()
 	{
 		return Payload(HostOperations.CompanionDevices.Send,
@@ -331,6 +435,7 @@ public class PluginCompanionDeviceAccessTests
 		private readonly Lazy<PluginCompanionDeviceAccessPolicy> _policy;
 		private readonly Lazy<PluginCompanionDeviceConsentNotifier> _notifier;
 		private readonly IServiceScopeFactory _scopeFactory;
+		private CompanionCommandGrants? _commandGrants;
 
 		public World()
 		{
@@ -358,13 +463,22 @@ public class PluginCompanionDeviceAccessTests
 
 		public RecordingHostAssetSender Assets { get; } = new();
 
+		public FakeTimeProvider Time { get; } = new();
+
+		public CompanionCommandGrants CommandGrants => _commandGrants ??= new CompanionCommandGrants(Time);
+
+		public void Interact()
+		{
+			new HostBrowserGrants(Time, CommandGrants).Grant(PluginId);
+		}
+
 		public PluginCompanionDeviceAccessPolicy Policy => _policy.Value;
 
 		public PluginCompanionDeviceConsentNotifier Notifier => _notifier.Value;
 
 		public PluginCompanionDeviceCallbacks Callbacks()
 		{
-			return new PluginCompanionDeviceCallbacks(Devices, Policy, Notifier, Sessions, Assets);
+			return new PluginCompanionDeviceCallbacks(Devices, Policy, Notifier, Sessions, Assets, CommandGrants);
 		}
 
 		public async Task ConnectAsync(PluginSessionOrigin origin)

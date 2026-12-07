@@ -1,5 +1,6 @@
 using MacroDeck.Sdk.Actions;
 using MacroDeck.Sdk.Companion;
+using MacroDeck.Sdk.Decks;
 using MacroDeckHost.Integrations.Companion.Configuration;
 using MacroDeckHost.Localization;
 
@@ -8,14 +9,21 @@ namespace MacroDeckHost.Integrations.Companion.Actions;
 internal sealed class CompanionTargetResolver
 {
 	public const string ConfigurationParameter = "configuration";
+	public const string OriginTarget = "origin";
+	public const string AllTarget = "all";
 
 	private readonly Func<IReadOnlyList<CompanionRuntime>> _runtimes;
 	private readonly Func<ICompanionDeviceApi?> _devices;
+	private readonly Func<IDeckNavigator?> _deck;
 
-	public CompanionTargetResolver(Func<IReadOnlyList<CompanionRuntime>> runtimes, Func<ICompanionDeviceApi?> devices)
+	public CompanionTargetResolver(
+		Func<IReadOnlyList<CompanionRuntime>> runtimes,
+		Func<ICompanionDeviceApi?> devices,
+		Func<IDeckNavigator?> deck)
 	{
 		_runtimes = runtimes;
 		_devices = devices;
+		_deck = deck;
 	}
 
 	public static ActionParameter Parameter()
@@ -25,31 +33,66 @@ internal sealed class CompanionTargetResolver
 			required: true);
 	}
 
-	public DynamicOptionsResult ConfigurationOptions()
+	public DynamicOptionsResult ConfigurationOptions(CompanionRequirement requirement, bool allowAll)
 	{
+		var devices = _devices();
+		List<ActionParameterOption> options =
+		[
+			new()
+			{
+				Value = OriginTarget,
+				Label = AppStrings.Integrations.Companion.Options.PressingDevice()
+			}
+		];
+		if (allowAll)
+		{
+			options.Add(new ActionParameterOption
+			{
+				Value = AllTarget,
+				Label = AppStrings.Integrations.Companion.Options.AllDevices()
+			});
+		}
+
+		options.AddRange(_runtimes()
+			.Where(runtime => devices?.FindDevice(runtime.Id)?.State is not { } state || requirement.IsMetBy(state))
+			.Select(runtime => new ActionParameterOption
+			{
+				Value = runtime.Id.ToString("D"),
+				Label = runtime.Title
+			}));
 		return new DynamicOptionsResult
 		{
-			Options = _runtimes()
-				.Select(runtime => new ActionParameterOption
-				{
-					Value = runtime.Id.ToString("D"),
-					Label = runtime.Title
-				})
-				.ToList(),
+			Options = options,
 			CacheSeconds = 0
 		};
 	}
 
-	public bool TryResolveTarget(
-		IReadOnlyDictionary<string, object> parameters,
-		out Guid deviceId,
-		out ActionResult error)
+	public bool TryResolveTarget(ActionExecutionContext context, out CompanionTarget target, out ActionResult error)
 	{
-		if (!parameters.TryGetValue(ConfigurationParameter, out var raw)
-			|| raw is not string text
-			|| !Guid.TryParseExact(text, "D", out deviceId))
+		target = default;
+		error = null!;
+		if (!context.Parameters.TryGetValue(ConfigurationParameter, out var raw) || raw is not string text)
 		{
-			deviceId = Guid.Empty;
+			error = InvalidParameter();
+			return false;
+		}
+
+		switch (text)
+		{
+			case AllTarget:
+				target = new CompanionTarget([.. _runtimes().Select(runtime => runtime.Id)], true);
+				return true;
+			case OriginTarget when PressingDevice(context.OriginClientId) is { } pressing:
+				target = new CompanionTarget([pressing], false);
+				return true;
+			case OriginTarget:
+				error = ActionResult.Failed(ActionErrorCodes.Unavailable,
+					AppStrings.Integrations.Companion.Errors.NoPressingDevice());
+				return false;
+		}
+
+		if (!Guid.TryParseExact(text, "D", out var deviceId))
+		{
 			error = InvalidParameter();
 			return false;
 		}
@@ -60,7 +103,7 @@ internal sealed class CompanionTargetResolver
 			return false;
 		}
 
-		error = null!;
+		target = new CompanionTarget([deviceId], false);
 		return true;
 	}
 
@@ -74,6 +117,23 @@ internal sealed class CompanionTargetResolver
 		}
 
 		return HasConfiguration(deviceId) ? (devices, null) : (null, ConfigurationNotFound());
+	}
+
+	public ICompanionDeviceApi? Devices()
+	{
+		return _devices();
+	}
+
+	private Guid? PressingDevice(string? originClientId)
+	{
+		if (string.IsNullOrEmpty(originClientId) || _deck() is not { } deck)
+		{
+			return null;
+		}
+
+		var client = deck.GetClients()
+			.FirstOrDefault(candidate => string.Equals(candidate.ClientId, originClientId, StringComparison.Ordinal));
+		return Guid.TryParse(client?.DeviceId, out var deviceId) && HasConfiguration(deviceId) ? deviceId : null;
 	}
 
 	private bool HasConfiguration(Guid deviceId)
@@ -98,3 +158,5 @@ internal sealed class CompanionTargetResolver
 			AppStrings.Integrations.Companion.Errors.NotConnected());
 	}
 }
+
+internal readonly record struct CompanionTarget(IReadOnlyList<Guid> DeviceIds, bool IsEveryDevice);

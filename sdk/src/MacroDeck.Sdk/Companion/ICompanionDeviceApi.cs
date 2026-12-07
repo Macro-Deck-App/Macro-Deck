@@ -49,8 +49,11 @@ public interface ICompanionDeviceApi
 	Task<bool> WaitForDeviceAsync(Guid deviceId, CancellationToken cancellationToken = default);
 
 	/// <summary>
-	/// Sends a command without waiting for the device to carry it out. False when the device is not connected or
-	/// <see cref="Access" /> is not <see cref="CompanionDeviceAccess.Available" />.
+	/// Sends a command without waiting for the device to carry it out. False when the device is not connected,
+	/// <see cref="Access" /> is not <see cref="CompanionDeviceAccess.Available" />, the device does not report the
+	/// capability a command from <see cref="CompanionDeviceCommandKind.OpenUrl" /> onwards needs, or a plugin sends
+	/// <see cref="CompanionDeviceCommand.OpenUrl" /> or <see cref="CompanionDeviceCommand.SetClipboardText" />
+	/// outside a user interaction.
 	/// </summary>
 	Task<bool> SendAsync(Guid deviceId, CompanionDeviceCommand command, CancellationToken cancellationToken = default);
 

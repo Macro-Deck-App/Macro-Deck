@@ -26,6 +26,7 @@ public static class CompanionDeviceWire
 			Platform = state.Platform,
 			AppVersion = state.AppVersion,
 			FormFactor = state.FormFactor,
+			ClientType = state.ClientType,
 			Capabilities = [.. state.Capabilities.Order(StringComparer.Ordinal)],
 			RequestableCapabilities = [.. state.RequestableCapabilities.Order(StringComparer.Ordinal)],
 			ConfirmsCommands = state.ConfirmsCommands,
@@ -61,6 +62,7 @@ public static class CompanionDeviceWire
 				Platform = dto.Platform,
 				AppVersion = dto.AppVersion,
 				FormFactor = dto.FormFactor,
+				ClientType = dto.ClientType,
 				Capabilities = (dto.Capabilities ?? []).ToHashSet(StringComparer.Ordinal),
 				RequestableCapabilities = (dto.RequestableCapabilities ?? []).ToHashSet(StringComparer.Ordinal),
 				ConfirmsCommands = dto.ConfirmsCommands,
@@ -89,10 +91,39 @@ public static class CompanionDeviceWire
 				CompanionDeviceCommandKind.ScreenOn => CompanionDeviceCommands.ScreenOn,
 				CompanionDeviceCommandKind.ScreenOff => CompanionDeviceCommands.ScreenOff,
 				CompanionDeviceCommandKind.Focus => CompanionDeviceCommands.Focus,
+				CompanionDeviceCommandKind.OpenUrl => CompanionDeviceCommands.OpenUrl,
+				CompanionDeviceCommandKind.SetClipboardText => CompanionDeviceCommands.SetClipboardText,
+				CompanionDeviceCommandKind.SetFlashlight => CompanionDeviceCommands.SetFlashlight,
+				CompanionDeviceCommandKind.StartScreensaver => CompanionDeviceCommands.StartScreensaver,
+				CompanionDeviceCommandKind.StopScreensaver => CompanionDeviceCommands.StopScreensaver,
 				_ => throw new ArgumentOutOfRangeException(nameof(command), command.Kind, "Unknown command.")
 			},
 			BrightnessPercent = command.BrightnessPercent,
-			Orientation = command.Orientation
+			Orientation = command.Orientation,
+			Url = command.Url?.AbsoluteUri,
+			Text = command.Text,
+			Flashlight = command.Flashlight is { } flashlight ? ToWire(flashlight) : null
+		};
+	}
+
+	public static string ToWire(CompanionFlashlightMode mode)
+	{
+		return mode switch
+		{
+			CompanionFlashlightMode.On => CompanionFlashlightModes.On,
+			CompanionFlashlightMode.Off => CompanionFlashlightModes.Off,
+			_ => CompanionFlashlightModes.Toggle
+		};
+	}
+
+	public static CompanionFlashlightMode? ToFlashlightMode(string? mode)
+	{
+		return mode switch
+		{
+			CompanionFlashlightModes.On => CompanionFlashlightMode.On,
+			CompanionFlashlightModes.Off => CompanionFlashlightMode.Off,
+			CompanionFlashlightModes.Toggle => CompanionFlashlightMode.Toggle,
+			_ => null
 		};
 	}
 
@@ -117,6 +148,18 @@ public static class CompanionDeviceWire
 				return CompanionDeviceCommand.ScreenOff;
 			case CompanionDeviceCommands.Focus:
 				return CompanionDeviceCommand.Focus;
+			case CompanionDeviceCommands.OpenUrl when Uri.TryCreate(arguments.Url, UriKind.Absolute, out var url)
+				&& (url.Scheme == Uri.UriSchemeHttp || url.Scheme == Uri.UriSchemeHttps):
+				return CompanionDeviceCommand.OpenUrl(url);
+			case CompanionDeviceCommands.SetClipboardText
+				when arguments.Text is { Length: <= CompanionDeviceCommand.MaximumClipboardTextLength }:
+				return CompanionDeviceCommand.SetClipboardText(arguments.Text);
+			case CompanionDeviceCommands.SetFlashlight when ToFlashlightMode(arguments.Flashlight) is { } mode:
+				return CompanionDeviceCommand.SetFlashlight(mode);
+			case CompanionDeviceCommands.StartScreensaver:
+				return CompanionDeviceCommand.StartScreensaver;
+			case CompanionDeviceCommands.StopScreensaver:
+				return CompanionDeviceCommand.StopScreensaver;
 			default:
 				return null;
 		}
@@ -148,6 +191,8 @@ public static class CompanionDeviceWire
 			CompanionDeviceFailure.TimedOut => CompanionDeviceFailures.TimedOut,
 			CompanionDeviceFailure.ConsentDenied => CompanionDeviceFailures.ConsentDenied,
 			CompanionDeviceFailure.Unavailable => CompanionDeviceFailures.Unavailable,
+			CompanionDeviceFailure.NotSupported => CompanionDeviceFailures.NotSupported,
+			CompanionDeviceFailure.OutsideInteraction => CompanionDeviceFailures.OutsideInteraction,
 			_ => CompanionDeviceFailures.Failed
 		};
 	}
@@ -161,6 +206,8 @@ public static class CompanionDeviceWire
 			CompanionDeviceFailures.TimedOut => CompanionDeviceFailure.TimedOut,
 			CompanionDeviceFailures.ConsentDenied => CompanionDeviceFailure.ConsentDenied,
 			CompanionDeviceFailures.Unavailable => CompanionDeviceFailure.Unavailable,
+			CompanionDeviceFailures.NotSupported => CompanionDeviceFailure.NotSupported,
+			CompanionDeviceFailures.OutsideInteraction => CompanionDeviceFailure.OutsideInteraction,
 			_ => CompanionDeviceFailure.Failed
 		};
 	}

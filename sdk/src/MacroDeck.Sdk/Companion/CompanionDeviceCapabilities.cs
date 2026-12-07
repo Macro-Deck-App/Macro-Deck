@@ -30,4 +30,18 @@ public static class CompanionDeviceCapabilities
 
 	/// <summary>The device reports <see cref="CompanionDeviceState.MemoryUsedPercent" />.</summary>
 	public const string Memory = "memory";
+
+	/// <summary>The device can open a web page, see <see cref="CompanionDeviceCommand.OpenUrl" />.</summary>
+	public const string OpenUrl = "openUrl";
+
+	/// <summary>The device can set its clipboard, see <see cref="CompanionDeviceCommand.SetClipboardText" />.</summary>
+	public const string Clipboard = "clipboard";
+
+	/// <summary>The device has a flashlight, see <see cref="CompanionDeviceCommand.SetFlashlight" />.</summary>
+	public const string Flashlight = "flashlight";
+
+	/// <summary>
+	/// The device can show and close its screensaver, see <see cref="CompanionDeviceCommand.StartScreensaver" />.
+	/// </summary>
+	public const string Screensaver = "screensaver";
 }

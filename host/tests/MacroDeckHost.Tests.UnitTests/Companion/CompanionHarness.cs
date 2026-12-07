@@ -108,7 +108,7 @@ internal sealed class CompanionHarness
 		Context = new IntegrationContext(VariableApi,
 			UserVariables,
 			new IntegrationConfig(IntegrationId, ScopeFactory),
-			null!,
+			Deck,
 			null!,
 			null!,
 			Events,
@@ -153,6 +153,8 @@ internal sealed class CompanionHarness
 	public UserVariableWriter UserVariables { get; }
 	public CompanionDeviceRegistry DeviceRegistry { get; }
 	public IntegrationContext Context { get; }
+
+	public RecordingDeckNavigator Deck { get; } = new();
 
 	public IReadOnlyList<ConfigEntryRecord> Entries
 		=> Store.Entries.Where(entry => entry.IntegrationId == IntegrationId).ToList();

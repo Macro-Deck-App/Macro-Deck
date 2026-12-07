@@ -715,7 +715,8 @@ public sealed partial class CompanionAppService : IDisposable
 		return
 		[
 			.. _companions.ConnectedStates()
-				.Where(app => app.Value.Platform?.StartsWith("Android", StringComparison.OrdinalIgnoreCase) == true)
+				.Where(app => app.Value.ClientType != CompanionClientTypes.Browser
+					&& app.Value.Platform?.StartsWith("Android", StringComparison.OrdinalIgnoreCase) == true)
 		];
 	}
 

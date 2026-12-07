@@ -79,6 +79,9 @@ so its PNG follows over `host.asset.*` with the new host-to-plugin asset kind `c
   kind and the host creates entries for the first declaring integration, a plugin only once every built-in
   has registered; the baseline line is gone.
 - A per-plugin grant is still left open, as in ADR 0092.
+- Update 2026-12-07: a browser showing the web client reports its state as well and is a Companion device
+  with the client type `browser`, next to `app`. Opening a page and setting the clipboard on a device are
+  further gated by a user interaction, as ADR 0116 does for the computer's browser.
 
 ## Alternatives considered
 

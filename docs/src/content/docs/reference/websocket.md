@@ -771,7 +771,8 @@ empty means the plugin's manifest name. DTOs are in
    "arguments":{"deviceId":"5d0c6a8e-3b1f-4c2a-9e57-0a1b2c3d4e5f","command":"setBrightness","brightnessPercent":10}}}
 ```
 
-Commands and screenshots for the phones and tablets connected through the Companion app. Every operation
+Commands and screenshots for the phones and tablets connected through the Companion app, and for browsers
+showing the web client. Every operation
 names the device by `deviceId`, a GUID. Argument, result and state shapes are in
 [`CompanionDevicesDtos.cs`](https://github.com/Macro-Deck-App/Macro-Deck/blob/main/protocol/src/MacroDeck.Plugin.Protocol/Callbacks/CompanionDevicesDtos.cs).
 The SDK side is [Companion devices](/features/companion-devices/).
@@ -779,8 +780,8 @@ The SDK side is [Companion devices](/features/companion-devices/).
 | Operation | Arguments | Result `data` |
 | --- | --- | --- |
 | `wait` | `deviceId` | `ready`: whether a device that has just connected reported its state within a few seconds |
-| `send` | `deviceId`, `command`, `brightnessPercent`, `orientation` | `sent`: `false` when the device is not connected |
-| `request` | `deviceId`, `command`, `brightnessPercent`, `orientation` | `outcome` (`done`, `unconfirmed`, `failed`) and, when failed, `failure` |
+| `send` | `deviceId`, `command`, `brightnessPercent`, `orientation`, `url`, `text`, `flashlight` | `sent`: `false` when the device is not connected, lacks the command's capability, or the command came outside a user interaction |
+| `request` | `deviceId`, `command`, `brightnessPercent`, `orientation`, `url`, `text`, `flashlight` | `outcome` (`done`, `unconfirmed`, `failed`) and, when failed, `failure` |
 | `screenshot` | `deviceId`, `mode` (`deck` or `full`; default `deck`) | `failure`, or `contentType`, `byteLength`, `contentHash`, `transferId`; the PNG follows over `host.asset.*` |
 
 - **Access is per plugin.** An installed plugin needs `host:companion-devices` in its manifest; a
@@ -788,11 +789,21 @@ The SDK side is [Companion devices](/features/companion-devices/).
   which is off by default. A call while access is not `available` is refused with
   `COMPANION_DEVICES_NOT_ALLOWED`. See [Companion devices](/features/companion-devices/#who-decides).
 - **Commands** are `setBrightness` (with `brightnessPercent`, 0 to 100), `setOrientation` (with
-  `orientation`: `automatic`, `portrait` or `landscape`), `vibrate`, `screenOn`, `screenOff` and `focus`. An
-  unknown command, a missing or out-of-range value, an unknown `mode` or a `deviceId` that is not a GUID is
-  `INVALID_PAYLOAD`.
+  `orientation`: `automatic`, `portrait` or `landscape`), `vibrate`, `screenOn`, `screenOff`, `focus`,
+  `openUrl` (with `url`, an absolute `http` or `https` URL), `setClipboardText` (with `text`, at most 10,000
+  characters), `setFlashlight` (with `flashlight`: `on`, `off` or `toggle`), `startScreensaver` and
+  `stopScreensaver`. An unknown command, a missing or out-of-range value, an unknown `mode` or a `deviceId`
+  that is not a GUID is `INVALID_PAYLOAD`, which is also what a host that predates a command answers.
+- **The commands from `openUrl` onwards need a capability.** The host runs them only on a device whose
+  `capabilities` list `openUrl`, `clipboard`, `flashlight` or `screensaver`; otherwise `send` answers
+  `sent: false` and `request` fails with `not-supported`.
+- **`openUrl` and `setClipboardText` answer the user.** The host runs them only within a few seconds after
+  one of the plugin's actions started or the user pressed or changed one of its UI elements, once per device
+  for each such interaction. Outside of that `send` answers `sent: false` and `request` fails with
+  `outside-interaction`. See [Companion devices](/features/companion-devices/#commands-that-answer-the-user).
 - **A device's failure is a result, not an error.** `failure` is `not-connected`, `removed`, `timed-out`,
-  `consent-denied`, `unavailable` or `failed`; treat a value you do not know as `failed`. `unconfirmed`
+  `consent-denied`, `unavailable`, `not-supported`, `outside-interaction` or `failed`; treat a value you do
+  not know as `failed`. `unconfirmed`
   means the device accepted the command but did not confirm it in time.
 - **`request` and `screenshot` can wait** up to a minute for the device to accept, and then a few seconds
   for a command's confirmation or up to a minute for a screenshot. Wait longer than that before giving up on
@@ -814,13 +825,15 @@ report. Its shape is `CompanionDevicesStateDto`:
 {"type":"host.state","id":"<uuid-v7>","payload":{"api":"companion-devices","data":{"access":"available","revision":12,
  "devices":[{"deviceId":"5d0c6a8e-3b1f-4c2a-9e57-0a1b2c3d4e5f","readySequence":3,"batteryLevelPercent":80,
    "charging":false,"orientation":"landscape","screenBrightnessPercent":60,"model":"SM-X200","platform":"Android 14",
-   "appVersion":"3.0.0","formFactor":"tablet","capabilities":["screenOff","screenshotDeck"],"requestableCapabilities":["screenOn","focus"],
+   "appVersion":"3.0.0","formFactor":"tablet","clientType":"app","capabilities":["screenOff","screenshotDeck"],"requestableCapabilities":["screenOn","focus"],
    "confirmsCommands":true,"inFocus":true,"networkType":"wifi","networkMetered":false,"networkValidated":true}]}}}
 ```
 
 `access` is `available` or `not-allowed`; `devices` is empty unless it is `available`, and a device that left
 is simply absent. A value the device does not report is absent; percentages are 0 to 100 and texts at most
 64 characters. `formFactor` is `phone`, `tablet` or `desktop`, absent on a host that predates it.
+`clientType` is `app` for the Companion app and `browser` for the web client in a browser, absent on a host
+that predates it.
 `readySequence` changes exactly when a device becomes ready again after it was gone.
 `capabilities` and `requestableCapabilities` are open lists: ignore a name you do not know. `revision`
 follows the same rule as the `deck` push: apply a push only when its revision is higher than the last one

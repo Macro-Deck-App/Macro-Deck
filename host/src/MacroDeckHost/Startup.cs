@@ -678,6 +678,7 @@ public class Startup
 		services.AddSingleton<IPluginDesktopNotificationAccessPolicy, PluginDesktopNotificationAccessPolicy>();
 		services.AddSingleton<PluginDesktopNotificationCallbacks>();
 		services.AddSingleton<PluginDesktopNotificationInvokeRunner>();
+		services.AddSingleton<CompanionCommandGrants>();
 		services.AddSingleton<HostBrowserGrants>();
 		services.AddSingleton<HostBrowserService>();
 		services.AddSingleton<IPluginBrowserAccessPolicy, PluginBrowserAccessPolicy>();
