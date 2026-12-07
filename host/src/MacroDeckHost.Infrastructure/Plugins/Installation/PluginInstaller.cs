@@ -75,6 +75,7 @@ public sealed class PluginInstaller : IPluginInstaller
 	private readonly IPluginIconPackSync? _iconPackSync;
 	private readonly IPluginCompanionDeviceConsentNotifier? _companionConsent;
 	private readonly IPluginDeviceRegistry? _devices;
+	private readonly IPluginRunPolicy? _runPolicy;
 
 	public PluginInstaller(
 		IMacroDeckPaths paths,
@@ -96,8 +97,10 @@ public sealed class PluginInstaller : IPluginInstaller
 		IPluginAdbConsentNotifier? adbConsent = null,
 		IPluginIconPackSync? iconPackSync = null,
 		IPluginCompanionDeviceConsentNotifier? companionConsent = null,
-		IPluginDeviceRegistry? devices = null)
+		IPluginDeviceRegistry? devices = null,
+		IPluginRunPolicy? runPolicy = null)
 	{
+		_runPolicy = runPolicy;
 		_adbConsent = adbConsent;
 		_devices = devices;
 		_companionConsent = companionConsent;
@@ -1133,7 +1136,7 @@ public sealed class PluginInstaller : IPluginInstaller
 			// registrar only registers such plugins at startup. Without this an install held back by a
 			// blocking warning, or one with no entrypoint for this machine, would have no integration at
 			// all until the host restarts - invisible to the UI that installed it, and so unremovable.
-			if (!canStart || result.HasBlockingWarning)
+			if (!canStart || result.HasBlockingWarning || !(_runPolicy?.MayRun(manifest.Id) ?? true))
 			{
 				await _integrationRegistrar.RegisterInstalledDetachedAsync(manifest.Id, CancellationToken.None);
 			}
@@ -1229,7 +1232,8 @@ public sealed class PluginInstaller : IPluginInstaller
 			start = await hold.Start(cancellationToken);
 		}
 
-		if (await ReachesHealthy(pluginId, version, start, cancellationToken))
+		if (start.Error == PluginSupervisorError.IntegrationSwitchedOff
+			|| await ReachesHealthy(pluginId, version, start, cancellationToken))
 		{
 			return PluginInstallResult.Ok(pluginId, version, previousVersion, true, warnings);
 		}

@@ -216,7 +216,10 @@ internal sealed class AdbManagerHarness : IDisposable
 
 	public AdbManager Manager { get; }
 
-	public AdbManagerHarness(int publicPort = 8193, TestPaths? paths = null)
+	public AdbManagerHarness(
+		int publicPort = 8193,
+		TestPaths? paths = null,
+		Func<IAdbProcessRunner, UserSessionEnd, IAdbProcessRunner>? decorateRunner = null)
 	{
 		Paths = paths ?? new TestPaths();
 		ListenerState = new FakeHostListenerState { PublicPort = publicPort };
@@ -225,13 +228,14 @@ internal sealed class AdbManagerHarness : IDisposable
 		services.AddScoped<IAppPreferenceService>(_ => PreferenceService);
 		_serviceProvider = services.BuildServiceProvider();
 
+		var sessionEnd = new UserSessionEnd(() => SessionShuttingDown);
 		Manager = new AdbManager(_serviceProvider.GetRequiredService<IServiceScopeFactory>(),
-			Runner,
+			decorateRunner?.Invoke(Runner, sessionEnd) ?? Runner,
 			Paths,
 			ListenerState,
 			TimeProvider,
 			new LoggerConfiguration().CreateLogger(),
-			new UserSessionEnd(() => SessionShuttingDown));
+			sessionEnd);
 	}
 
 	public void Dispose()

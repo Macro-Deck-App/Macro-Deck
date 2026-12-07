@@ -116,6 +116,24 @@ shutdown requested  -> ShutdownAsync -> process exits
 - Capability invocations run concurrently. Protect mutable shared state as in any concurrently used ASP.NET
   Core service.
 
+### A switched-off integration stops a managed plugin
+
+When the user switches a managed plugin's integration off, the supervisor shuts the plugin down the same
+way as at [shutdown](#what-to-expect-at-shutdown) and does not start it again, including at the next start
+of Macro Deck, until the integration is switched back on. Your process then starts fresh and
+`InitializeAsync` runs as on any connect.
+
+- An integration that was never configured and that the user never switched off keeps running, because
+  its config flow is served by the process. Deleting the last configuration counts as switching off.
+- While the integration is switched off, Macro Deck starts the plugin when the user opens its config flow
+  and stops it again when the flow is closed, is completed without switching the integration on, or has
+  seen no step for 15 minutes.
+- Macro Deck keeps the names of your actions, variables and events, your icon and your localization
+  catalog from the last run and shows them while the plugin is stopped.
+- A self-registering plugin, such as one under `macrodeck-plugin run`, is not supervised and is not stopped.
+
+Do not rely on running while switched off: keep nothing in the process that has to survive a stop.
+
 ## What to expect at shutdown
 
 1. Macro Deck requests graceful shutdown over the protocol.

@@ -3054,6 +3054,9 @@ Macro Deck 웹사이트에서 다운로드한 후 설치한 AppImage, DEB 또는
   <data name="Errors.Plugins.DeveloperTokenNotRevoked" xml:space="preserve">
     <value>토큰을 제거하기 전에 철회하세요.</value>
   </data>
+  <data name="Errors.Plugins.IntegrationSwitchedOff" xml:space="preserve">
+    <value>이 플러그인의 연동이 꺼져 있어 플러그인을 시작하지 않았습니다. 시작하려면 연동을 켜세요.</value>
+  </data>
   <data name="Errors.Plugins.NoDeveloperToken" xml:space="preserve">
     <value>해당 ID의 개발자 토큰이 없습니다.</value>
   </data>

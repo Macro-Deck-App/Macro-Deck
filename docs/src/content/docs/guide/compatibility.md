@@ -53,9 +53,11 @@ shadows, animations and the history graph, and hides the forecast bars. On devic
 it, the companion app is the better choice.
 
 **Icon resolution** in the same settings decides how sharp the icons on the deck are loaded.
-**Automatic** picks 128, 256 or 512 px from how large each icon is shown and says which size it is
-using. A phone usually gets 128 px, a tablet 256 px. Choose a fixed size if icons look blurry or a
-slow network loads them too slowly. The desktop app always uses 256 px.
+**Automatic** picks the size from how large each icon is drawn on the screen, counting the screen's
+pixel density, and says which size it is using: 128, 256 or 512 px, or for a large tile the icon at
+its full size, up to 1024 px. A phone with a sharp screen usually gets 256 or 512 px. Choose a fixed
+size if a slow network loads icons too slowly; a fixed size never goes above 512 px, so large tiles
+look sharpest on **Automatic**. The desktop app picks the size the same way as **Automatic**.
 
 ### HTTPS is needed for some web client features
 

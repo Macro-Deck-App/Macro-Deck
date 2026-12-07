@@ -149,6 +149,23 @@ public class UnreadableStoreFileTests
 	}
 
 	[Test]
+	public void A_plugin_registering_keeps_an_unreadable_localization_catalog_file_intact()
+	{
+		var path = Damage(Path.Combine(_paths.ConfigDirectory, "plugin-localization-catalogs.json"));
+		using var store = new PluginLocalizationCatalogStore(_paths, _logger);
+
+		store.Save("one",
+			"en",
+			new Dictionary<string, IReadOnlyDictionary<string, string>>
+			{
+				["en"] = new Dictionary<string, string> { ["Connect"] = "Connect" }
+			});
+		store.Remove("one");
+
+		AssertUntouched(path);
+	}
+
+	[Test]
 	public void A_missing_file_is_still_created_on_the_first_save()
 	{
 		var store = new JsonStoreInstallationStore(_paths, _logger);

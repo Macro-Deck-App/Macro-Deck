@@ -64,6 +64,16 @@ internal sealed class DeviceKeyImageResourcesTests
 		_resources.Retain(resourceIds.Select(id => (id, (int?)null)));
 	}
 
+	[TestCase(96, 128)]
+	[TestCase(200, 256)]
+	[TestCase(400, 512)]
+	[TestCase(600, 1024)]
+	[TestCase(3000, 1024)]
+	public void A_key_asks_for_the_same_resolution_a_client_drawing_it_at_that_size_would(int displayPx, int expected)
+	{
+		Assert.That(DeviceKeyImageResources.SizeBucket(displayPx), Is.EqualTo(expected));
+	}
+
 	[Test]
 	public async Task An_entry_not_used_within_the_window_is_dropped_and_one_used_in_it_is_kept()
 	{

@@ -24,6 +24,7 @@
         [style.height.px]="previewReference.height"
         [style.--wq.px]="previewReference.width < previewReference.height ? previewReference.width : previewReference.height"
         [style.transform]="'scale(' + previewScale + ')'"
+        [contentScale]="previewScale"
         [tileDrawsBorder]="true">
       </shared-ui-tree-widget>
       <shared-widget-border-overlay [border]="previewBorder()" />

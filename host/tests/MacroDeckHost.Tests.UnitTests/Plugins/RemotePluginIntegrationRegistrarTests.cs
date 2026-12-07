@@ -66,6 +66,7 @@ public class RemotePluginIntegrationRegistrarTests
 	private WidgetTypeRegistry _widgetTypeRegistry = null!;
 	private ScreenSaverRegistry _screenSaverRegistry = null!;
 	private FakeVariableBindingService _variableBindings = null!;
+	private InMemoryLocalizationCatalogStore _catalogStore = null!;
 	private RemotePluginIntegrationRegistrar _registrar = null!;
 
 	[SetUp]
@@ -82,6 +83,7 @@ public class RemotePluginIntegrationRegistrarTests
 		_installationCatalog = new EmptyInstallationCatalog();
 		_manifestReader = new FakePluginManifestReader();
 		_localizationCatalogs = new LocalizationCatalogRegistry();
+		_catalogStore = new InMemoryLocalizationCatalogStore();
 		_preferences = new FakeLocalizationPreferenceService();
 		_mediator = new RecordingMediator();
 		_deviceRegistry = new FakePluginDeviceRegistry();
@@ -116,7 +118,8 @@ public class RemotePluginIntegrationRegistrarTests
 			_widgetTypeRegistry,
 			_screenSaverRegistry,
 			_time,
-			Serilog.Log.Logger);
+			Serilog.Log.Logger,
+			localizationCatalogStore: _catalogStore);
 	}
 
 	[TearDown]
@@ -1048,6 +1051,137 @@ public class RemotePluginIntegrationRegistrarTests
 	}
 
 	[Test]
+	public async Task A_plugins_localization_catalog_is_kept_for_when_it_is_not_running_until_it_is_forgotten()
+	{
+		var pluginId = "com.example.plugin";
+		await RegisterLocalizedPluginAsync(pluginId);
+		var stored = _catalogStore.Find(pluginId);
+		var template = string.Empty;
+		var hasTemplate = stored?.TryGetTemplate("en", "Connect", out template);
+
+		await _registrar.ForgetAsync(pluginId);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(hasTemplate, Is.True);
+			Assert.That(template, Is.EqualTo("Connect"));
+			Assert.That(_catalogStore.Find(pluginId), Is.Null);
+		});
+	}
+
+	[Test]
+	public async Task A_plugin_that_is_not_running_is_listed_with_the_texts_it_declared_when_it_last_ran()
+	{
+		var pluginId = "com.example.plugin";
+		var scope = LocalizationScope.ForPlugin(pluginId);
+		_installationCatalog.Plugins.Add(Installed(pluginId));
+		_catalogStore.Save(pluginId, "en", Templates("Connect now"));
+
+		await _registrar.RegisterInstalledDetachedAsync(pluginId);
+
+		var resolved = new LocalizationResolver(_localizationCatalogs)
+			.Resolve(new LocalizedString(new LocalizationKey(scope, "Connect")), "en");
+		Assert.Multiple(() =>
+		{
+			Assert.That(resolved, Is.EqualTo("Connect now"));
+			Assert.That(_mediator.Published.OfType<LocalizationCatalogChangedNotification>().Select(n => n.Scope),
+				Does.Contain(scope));
+		});
+	}
+
+	[Test]
+	public async Task A_detached_registration_leaves_an_already_registered_localization_catalog_alone()
+	{
+		var pluginId = "com.example.plugin";
+		var scope = LocalizationScope.ForPlugin(pluginId);
+		_installationCatalog.Plugins.Add(Installed(pluginId));
+		_localizationCatalogs.Register(new LocalizationCatalog(scope, "en", Templates("Live text")));
+		_catalogStore.Save(pluginId, "en", Templates("Stored text"));
+
+		await _registrar.RegisterInstalledDetachedAsync(pluginId);
+
+		var resolved = new LocalizationResolver(_localizationCatalogs)
+			.Resolve(new LocalizedString(new LocalizationKey(scope, "Connect")), "en");
+		Assert.That(resolved, Is.EqualTo("Live text"));
+	}
+
+	[Test]
+	public async Task A_state_update_that_changes_nothing_keeps_the_adapter_and_still_announces_the_state()
+	{
+		var pluginId = "com.example.plugin";
+		await RegisterRunningPluginAsync(pluginId, "1.0.0");
+		await _registrar.ApplyStateUpdateAsync(pluginId, CapabilityKinds.Actions);
+		var adapter = _integrationRegistry.Registered.Single(i => i.Id == pluginId);
+		_mediator.Published.Clear();
+
+		await _registrar.ApplyStateUpdateAsync(pluginId, CapabilityKinds.Actions);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(_integrationRegistry.Registered.Single(i => i.Id == pluginId), Is.SameAs(adapter));
+			Assert.That(_mediator.Published.OfType<IntegrationStateChangedNotification>(),
+				Is.EqualTo(new[] { new IntegrationStateChangedNotification(pluginId) }));
+		});
+	}
+
+	[Test]
+	public async Task A_state_update_that_changes_the_catalogue_replaces_the_adapter()
+	{
+		var pluginId = "com.example.plugin";
+		await RegisterRunningPluginAsync(pluginId, "1.0.0");
+		await _registrar.ApplyStateUpdateAsync(pluginId, CapabilityKinds.Actions);
+		var adapter = _integrationRegistry.Registered.Single(i => i.Id == pluginId);
+		_invoker.ActionsDescribeResult = new ActionCatalogPayload
+		{
+			Actions =
+			[
+				new ActionDescriptorDto
+				{
+					LocalId = "play",
+					Name = "Play",
+					Description = "Starts playback",
+					Parameters = []
+				}
+			]
+		};
+		_mediator.Published.Clear();
+
+		await _registrar.ApplyStateUpdateAsync(pluginId, CapabilityKinds.Actions);
+
+		var replaced = _integrationRegistry.Registered.Single(i => i.Id == pluginId);
+		Assert.Multiple(() =>
+		{
+			Assert.That(replaced, Is.Not.SameAs(adapter));
+			Assert.That(replaced.Actions.Select(action => action.Id), Is.EqualTo(new[] { "play" }));
+			Assert.That(_mediator.Published.OfType<IntegrationStateChangedNotification>(), Is.Not.Empty);
+		});
+	}
+
+	[Test]
+	public async Task The_first_state_update_after_a_reconnect_is_applied_even_with_the_payload_seen_before()
+	{
+		var pluginId = "com.example.plugin";
+		await RegisterRunningPluginAsync(pluginId, "1.0.0");
+		await _registrar.ApplyStateUpdateAsync(pluginId, CapabilityKinds.Actions);
+		await _registrar.ApplyStateUpdateAsync(pluginId, CapabilityKinds.Actions);
+
+		await _registrar.RegisterAsync(pluginId);
+		var adapterAfterReconnect = _integrationRegistry.Registered.Single(i => i.Id == pluginId);
+		await _registrar.ApplyStateUpdateAsync(pluginId, CapabilityKinds.Actions);
+
+		Assert.That(_integrationRegistry.Registered.Single(i => i.Id == pluginId),
+			Is.Not.SameAs(adapterAfterReconnect));
+	}
+
+	private static Dictionary<string, IReadOnlyDictionary<string, string>> Templates(string connect)
+	{
+		return new Dictionary<string, IReadOnlyDictionary<string, string>>(StringComparer.OrdinalIgnoreCase)
+		{
+			["en"] = new Dictionary<string, string>(StringComparer.Ordinal) { ["Connect"] = connect }
+		};
+	}
+
+	[Test]
 	public async Task Forgetting_a_plugin_removes_its_localization_scope()
 	{
 		var pluginId = "com.example.plugin";
@@ -1709,6 +1843,31 @@ public class RemotePluginIntegrationRegistrarTests
 			string expectedVersion)
 		{
 			return PluginManifestReadResult.Fail(PluginManifestError.NotFound, "Not found.");
+		}
+	}
+
+	private sealed class InMemoryLocalizationCatalogStore : IPluginLocalizationCatalogStore
+	{
+		private readonly Dictionary<string, LocalizationCatalog> _byPluginId = new(StringComparer.Ordinal);
+
+		public LocalizationCatalog? Find(string pluginId)
+		{
+			return _byPluginId.GetValueOrDefault(pluginId);
+		}
+
+		public void Save(
+			string pluginId,
+			string defaultCulture,
+			IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>> templatesByCulture)
+		{
+			_byPluginId[pluginId] = new LocalizationCatalog(LocalizationScope.ForPlugin(pluginId),
+				defaultCulture,
+				templatesByCulture);
+		}
+
+		public void Remove(string pluginId)
+		{
+			_byPluginId.Remove(pluginId);
 		}
 	}
 

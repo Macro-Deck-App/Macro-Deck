@@ -572,6 +572,12 @@ entity by name or variable name, then open an entity to see its state and attrib
 `light.office_lamp` or `light.office_lamp/brightness`, pick the integration in the variable browser and
 type it under **Enter a resource ID** instead.
 
+When Home Assistant reports a device as unavailable, for example while a thermostat has dropped off
+the network, its bound values keep the last value Home Assistant reported instead of showing `n/v`.
+The `state` of a switch, light, thermostat or other device that reports a mode shows `unavailable`
+meanwhile, so you can still tell that the device is unreachable; a sensor or number helper keeps its
+last value there too. A value you bind during the outage shows `n/v` until the device reports again.
+
 A Slider can control Home Assistant too. In the slider's **Variable** field, open **Unbound variables**
 under Home Assistant, then the entity, and pick the value to adjust:
 
@@ -814,6 +820,11 @@ against that newest event only. This also means
 that actions which change the variable their own **Variable Changed** trigger watches run once more for
 that change; add a filter such as **Changed to** to skip it. A schedule whose actions outlast its interval
 runs again right after them.
+
+Several **Variable Changed** triggers of one widget or automation that react to the same variable run in
+the order of its changes, one change after the other. A widget that turns a border on when a variable
+becomes true and off when it becomes false therefore always ends on the latest value. A trigger whose
+actions take long delays the others for that variable until it is done.
 
 Automations and widgets can react to each other: one changes `x`, the other reacts and changes `y`, and the first
 reacts again. Macro Deck stops such a chain after 32 steps and shows a notification. Chains that pass through a

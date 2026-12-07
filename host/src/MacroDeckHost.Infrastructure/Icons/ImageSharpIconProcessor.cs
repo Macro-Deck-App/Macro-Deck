@@ -15,7 +15,6 @@ namespace MacroDeckHost.Infrastructure.Icons;
 public sealed class ImageSharpIconProcessor : IIconProcessor
 {
 	private const int MaxOriginalBytes = 64 * 1024 * 1024;
-	private const int MaxMasterEdge = 1024;
 
 	private const int MaxLottieMasterEdge = 512;
 
@@ -131,12 +130,12 @@ public sealed class ImageSharpIconProcessor : IIconProcessor
 			CopyAnimationMetadata(image, decodeBytes);
 		}
 
-		if (Math.Max(image.Width, image.Height) > MaxMasterEdge)
+		if (Math.Max(image.Width, image.Height) > IconVariants.MaxMasterEdge)
 		{
 			image.Mutate(ctx => ctx.Resize(new ResizeOptions
 			{
 				Mode = ResizeMode.Max,
-				Size = new Size(MaxMasterEdge, MaxMasterEdge)
+				Size = new Size(IconVariants.MaxMasterEdge, IconVariants.MaxMasterEdge)
 			}));
 		}
 
@@ -314,7 +313,7 @@ public sealed class ImageSharpIconProcessor : IIconProcessor
 			return null;
 		}
 
-		var scale = MaxMasterEdge / Math.Max(rect.Width, rect.Height);
+		var scale = IconVariants.MaxMasterEdge / Math.Max(rect.Width, rect.Height);
 		var width = Math.Max(1, (int)MathF.Round(rect.Width * scale));
 		var height = Math.Max(1, (int)MathF.Round(rect.Height * scale));
 

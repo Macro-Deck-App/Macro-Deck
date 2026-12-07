@@ -63,6 +63,26 @@ internal sealed class PluginRuntimeControllerTests
 		});
 	}
 
+	[Test]
+	public void A_plugin_stopped_because_its_integration_is_switched_off_reports_it_on_the_wire()
+	{
+		var supervisor = new FakePluginSupervisor();
+		supervisor.SnapshotToReturn.Add(new PluginRuntimeSnapshot
+		{
+			PluginId = "com.example.plugin",
+			DisplayName = "Example",
+			Version = "1.0.0",
+			State = PluginRuntimeState.Stopped,
+			Health = PluginHealthState.Unknown,
+			Managed = true,
+			LastStopReason = PluginStopReason.IntegrationSwitchedOff
+		});
+
+		var body = new PluginRuntimeController(supervisor).GetAll().Plugins.Single();
+
+		Assert.That(body.LastStopReason, Is.EqualTo("integration_switched_off"));
+	}
+
 	[TestCase(PluginSupervisorError.NotInstalled, "not_installed")]
 	[TestCase(PluginSupervisorError.ManifestInvalid, "manifest_invalid")]
 	[TestCase(PluginSupervisorError.NoEntrypointForRuntime, "no_entrypoint")]
@@ -71,6 +91,7 @@ internal sealed class PluginRuntimeControllerTests
 	[TestCase(PluginSupervisorError.SelfRegistering, "self_registering")]
 	[TestCase(PluginSupervisorError.LaunchFailed, "launch_failed")]
 	[TestCase(PluginSupervisorError.TakenOverByDevelopmentBuild, "taken_over_by_development_build")]
+	[TestCase(PluginSupervisorError.IntegrationSwitchedOff, "integration_switched_off")]
 	public async Task Start_maps_every_supervisor_error_to_the_matching_transport_error_code(
 		PluginSupervisorError error,
 		string expectedCode)
