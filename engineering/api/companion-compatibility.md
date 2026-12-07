@@ -196,6 +196,12 @@ without a device answers `forbidden`. Unknown values are dropped and numbers and
 `null`. The first report of a connection is followed by `CompanionWakeOnLanEvent`
 `{"instanceName":"<string>","macAddresses":["..."]}`.
 
+`capabilities` is how the host learns what it may send. The names `openUrl`, `clipboard`, `flashlight` and
+`screensaver` each unlock the commands below; a Companion that does not list one is never sent that command,
+and the action answers "not supported on this device" instead. The web client reports its state with the same
+request. It is told apart by its device's client type, gets a Companion configuration like the app, and is
+never sent `CompanionWakeOnLanEvent`, `CompanionLicenseEvent` or `CompanionLicenseRevokedEvent`.
+
 ### Deck changes
 
 These pushes reach every UI socket. A widget in them is the widget of `WidgetCreatedEvent` above: the Companion
@@ -300,6 +306,13 @@ answer adds the session id and is followed by `AttachUiSession`; it is not repla
 `landscape`), `vibrate`, `screenOn`, `screenOff`, `focus`, `screenshot` (`requestId`, `screenshotMode` `deck` or
 `full`) or `cancelRequest` (`requestId`); `requestId` is optional on the others. The Companion drops an unknown
 command or one with a missing field. Replayed with `vibrate`.
+
+Added later, and sent only to a device that reports the capability in brackets: `openUrl` (`url`, an absolute
+`http` or `https` URL) [`openUrl`], `setClipboardText` (`text`, at most 10,000 characters) [`clipboard`],
+`setFlashlight` (`flashlight`: `on`, `off` or `toggle`) [`flashlight`], `startScreensaver` and `stopScreensaver`
+[`screensaver`]. `url`, `text` and `flashlight` are absent on every other command. The replay runs `open-url`
+against the recorded Companion, which reports none of these, and expects a failed action and no `openUrl`
+frame.
 
 ### License
 

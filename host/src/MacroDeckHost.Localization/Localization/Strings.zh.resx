@@ -24037,6 +24037,69 @@ Macro Deck 是通过 APT 软件源安装的，因此新版本在那里发布后�
   <data name="Integrations.Companion.Errors.ScreenshotFailed" xml:space="preserve">
     <value>Companion 设备无法截图。</value>
   </data>
+  <data name="Integrations.Companion.Actions.OpenUrl.Name" xml:space="preserve">
+    <value>打开网址</value>
+  </data>
+  <data name="Integrations.Companion.Actions.OpenUrl.Description" xml:space="preserve">
+    <value>在设备的浏览器中打开网站。</value>
+  </data>
+  <data name="Integrations.Companion.Actions.SetClipboard.Name" xml:space="preserve">
+    <value>设置剪贴板文本</value>
+  </data>
+  <data name="Integrations.Companion.Actions.SetClipboard.Description" xml:space="preserve">
+    <value>将文本复制到设备的剪贴板。</value>
+  </data>
+  <data name="Integrations.Companion.Actions.SetFlashlight.Name" xml:space="preserve">
+    <value>手电筒</value>
+  </data>
+  <data name="Integrations.Companion.Actions.SetFlashlight.Description" xml:space="preserve">
+    <value>打开或关闭设备的手电筒。</value>
+  </data>
+  <data name="Integrations.Companion.Actions.StartScreensaver.Name" xml:space="preserve">
+    <value>启动屏幕保护程序</value>
+  </data>
+  <data name="Integrations.Companion.Actions.StartScreensaver.Description" xml:space="preserve">
+    <value>立即在设备上显示屏幕保护程序。</value>
+  </data>
+  <data name="Integrations.Companion.Actions.StopScreensaver.Name" xml:space="preserve">
+    <value>停止屏幕保护程序</value>
+  </data>
+  <data name="Integrations.Companion.Actions.StopScreensaver.Description" xml:space="preserve">
+    <value>关闭设备上的屏幕保护程序。</value>
+  </data>
+  <data name="Integrations.Companion.Params.Url" xml:space="preserve">
+    <value>网址</value>
+  </data>
+  <data name="Integrations.Companion.Params.ClipboardText" xml:space="preserve">
+    <value>文本</value>
+  </data>
+  <data name="Integrations.Companion.Params.Flashlight" xml:space="preserve">
+    <value>手电筒</value>
+  </data>
+  <data name="Integrations.Companion.Options.Toggle" xml:space="preserve">
+    <value>切换</value>
+  </data>
+  <data name="Integrations.Companion.Options.On" xml:space="preserve">
+    <value>开</value>
+  </data>
+  <data name="Integrations.Companion.Options.Off" xml:space="preserve">
+    <value>关</value>
+  </data>
+  <data name="Integrations.Companion.Options.PressingDevice" xml:space="preserve">
+    <value>按下按键的设备</value>
+  </data>
+  <data name="Integrations.Companion.Options.AllDevices" xml:space="preserve">
+    <value>所有设备</value>
+  </data>
+  <data name="Integrations.Companion.Errors.NotSupportedOnDevice" xml:space="preserve">
+    <value>此设备不支持此操作。</value>
+  </data>
+  <data name="Integrations.Companion.Errors.NoPressingDevice" xml:space="preserve">
+    <value>此操作不是从已连接的设备触发的。</value>
+  </data>
+  <data name="Integrations.Companion.Errors.UnavailableNow" xml:space="preserve">
+    <value>设备目前无法执行此操作。</value>
+  </data>
   <data name="Store.Reviews.Heading" xml:space="preserve">
     <value>评分和评价</value>
   </data>

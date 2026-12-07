@@ -12,6 +12,10 @@ internal static class CompanionCapabilities
 	public const string ScreenshotDeck = CompanionDeviceCapabilities.ScreenshotDeck;
 	public const string ScreenshotFull = CompanionDeviceCapabilities.ScreenshotFull;
 	public const string Focus = CompanionDeviceCapabilities.Focus;
+	public const string OpenUrl = CompanionDeviceCapabilities.OpenUrl;
+	public const string Clipboard = CompanionDeviceCapabilities.Clipboard;
+	public const string Flashlight = CompanionDeviceCapabilities.Flashlight;
+	public const string Screensaver = CompanionDeviceCapabilities.Screensaver;
 
 	internal static (ActionResult? Error, bool Prompt, bool AwaitResult) Require(
 		ICompanionDeviceApi devices,
@@ -30,7 +34,15 @@ internal static class CompanionCapabilities
 
 		return state.RequestableCapabilities.Contains(capability)
 			? (null, true, true)
-			: (Unavailable(capability), false, false);
+			: (IsOptional(capability) || state.ClientType == CompanionClientTypes.Browser
+				? NotSupported()
+				: Unavailable(capability), false, false);
+	}
+
+	internal static ActionResult NotSupported()
+	{
+		return ActionResult.Failed(ActionErrorCodes.Unavailable,
+			AppStrings.Integrations.Companion.Errors.NotSupportedOnDevice());
 	}
 
 	internal static ActionResult Failed(CompanionDeviceFailure failure, string capability, bool prompted)
@@ -45,6 +57,7 @@ internal static class CompanionCapabilities
 			CompanionDeviceFailure.ConsentDenied => ActionResult.Failed(ActionErrorCodes.PermissionDenied,
 				AppStrings.Integrations.Companion.Errors.PermissionDeclined()),
 			CompanionDeviceFailure.Unavailable => Unavailable(capability),
+			CompanionDeviceFailure.NotSupported => NotSupported(),
 			_ => ActionResult.Failed(ActionErrorCodes.ProviderError,
 				capability is ScreenshotDeck or ScreenshotFull
 					? AppStrings.Integrations.Companion.Errors.ScreenshotFailed()
@@ -75,7 +88,13 @@ internal static class CompanionCapabilities
 			ScreenOff => AppStrings.Integrations.Companion.Errors.ScreenOffUnavailable(),
 			Focus => AppStrings.Integrations.Companion.Errors.FocusUnavailable(),
 			ScreenshotDeck => AppStrings.Integrations.Companion.Errors.DeckNotOnScreen(),
-			_ => AppStrings.Integrations.Companion.Errors.FullScreenshotUnavailable()
+			ScreenshotFull => AppStrings.Integrations.Companion.Errors.FullScreenshotUnavailable(),
+			_ => AppStrings.Integrations.Companion.Errors.UnavailableNow()
 		};
+	}
+
+	private static bool IsOptional(string capability)
+	{
+		return capability is OpenUrl or Clipboard or Flashlight or Screensaver;
 	}
 }

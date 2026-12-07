@@ -20,7 +20,7 @@ public sealed record CompanionDeviceState
 	/// <summary>The operating system and its version, for example <c>Android 14</c>.</summary>
 	public string? Platform { get; init; }
 
-	/// <summary>The version of the Companion app.</summary>
+	/// <summary>The version of the Companion app, <c>null</c> for <see cref="CompanionClientTypes.Browser" />.</summary>
 	public string? AppVersion { get; init; }
 
 	/// <summary>
@@ -28,6 +28,13 @@ public sealed record CompanionDeviceState
 	/// declared none or the host predates this property.
 	/// </summary>
 	public string? FormFactor { get; init; }
+
+	/// <summary>
+	/// One of <see cref="CompanionClientTypes" />. Macro Deck sets it from how the device signed in, never from what
+	/// the device reports. <c>null</c> only on a Macro Deck that predates this property, where every device is the
+	/// app.
+	/// </summary>
+	public string? ClientType { get; init; }
 
 	/// <summary>The capabilities the device can use right now, from <see cref="CompanionDeviceCapabilities" />.</summary>
 	public IReadOnlySet<string> Capabilities { get; init; } = new HashSet<string>(StringComparer.Ordinal);

@@ -24055,6 +24055,69 @@
   <data name="Integrations.Companion.Errors.ScreenshotFailed" xml:space="preserve">
     <value>تعذّر على جهاز Companion التقاط لقطة الشاشة.</value>
   </data>
+  <data name="Integrations.Companion.Actions.OpenUrl.Name" xml:space="preserve">
+    <value>فتح URL</value>
+  </data>
+  <data name="Integrations.Companion.Actions.OpenUrl.Description" xml:space="preserve">
+    <value>يفتح موقعًا إلكترونيًا في متصفح الجهاز.</value>
+  </data>
+  <data name="Integrations.Companion.Actions.SetClipboard.Name" xml:space="preserve">
+    <value>تعيين نص الحافظة</value>
+  </data>
+  <data name="Integrations.Companion.Actions.SetClipboard.Description" xml:space="preserve">
+    <value>ينسخ نصًا إلى حافظة الجهاز.</value>
+  </data>
+  <data name="Integrations.Companion.Actions.SetFlashlight.Name" xml:space="preserve">
+    <value>المصباح</value>
+  </data>
+  <data name="Integrations.Companion.Actions.SetFlashlight.Description" xml:space="preserve">
+    <value>يشغّل مصباح الجهاز أو يطفئه.</value>
+  </data>
+  <data name="Integrations.Companion.Actions.StartScreensaver.Name" xml:space="preserve">
+    <value>بدء شاشة التوقف</value>
+  </data>
+  <data name="Integrations.Companion.Actions.StartScreensaver.Description" xml:space="preserve">
+    <value>يعرض شاشة التوقف على الجهاز الآن.</value>
+  </data>
+  <data name="Integrations.Companion.Actions.StopScreensaver.Name" xml:space="preserve">
+    <value>إيقاف شاشة التوقف</value>
+  </data>
+  <data name="Integrations.Companion.Actions.StopScreensaver.Description" xml:space="preserve">
+    <value>يغلق شاشة التوقف على الجهاز.</value>
+  </data>
+  <data name="Integrations.Companion.Params.Url" xml:space="preserve">
+    <value>URL</value>
+  </data>
+  <data name="Integrations.Companion.Params.ClipboardText" xml:space="preserve">
+    <value>النص</value>
+  </data>
+  <data name="Integrations.Companion.Params.Flashlight" xml:space="preserve">
+    <value>المصباح</value>
+  </data>
+  <data name="Integrations.Companion.Options.Toggle" xml:space="preserve">
+    <value>تبديل</value>
+  </data>
+  <data name="Integrations.Companion.Options.On" xml:space="preserve">
+    <value>تشغيل</value>
+  </data>
+  <data name="Integrations.Companion.Options.Off" xml:space="preserve">
+    <value>إيقاف</value>
+  </data>
+  <data name="Integrations.Companion.Options.PressingDevice" xml:space="preserve">
+    <value>الجهاز الذي تم الضغط عليه</value>
+  </data>
+  <data name="Integrations.Companion.Options.AllDevices" xml:space="preserve">
+    <value>كل الأجهزة</value>
+  </data>
+  <data name="Integrations.Companion.Errors.NotSupportedOnDevice" xml:space="preserve">
+    <value>هذا الجهاز لا يدعم هذا الإجراء.</value>
+  </data>
+  <data name="Integrations.Companion.Errors.NoPressingDevice" xml:space="preserve">
+    <value>لم يبدأ هذا الإجراء من جهاز متصل.</value>
+  </data>
+  <data name="Integrations.Companion.Errors.UnavailableNow" xml:space="preserve">
+    <value>لا يمكن للجهاز تنفيذ ذلك الآن.</value>
+  </data>
   <data name="Store.Reviews.Heading" xml:space="preserve">
     <value>التقييمات والمراجعات</value>
   </data>

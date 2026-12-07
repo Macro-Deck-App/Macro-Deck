@@ -92,6 +92,9 @@ internal sealed partial class CompanionWireCompatibilityTests
 			_frameTimeout,
 			"the host sets up a reporting Companion as an integration configuration");
 		var command = await companion.UntilAsync(frame => IsMessage(frame, "CompanionCommandEvent"));
+		var openUrl = await host.RunActionAsync("app.macro-deck.companion",
+			"open-url",
+			new { configuration = connection.DeviceId, url = "https://example.com" });
 
 		var license = await companion.RequestAsync("3-license", "SyncCompanionLicense", SyncLicense);
 		var notification = await companion.RequestAsync("4-notification",
@@ -114,6 +117,9 @@ internal sealed partial class CompanionWireCompatibilityTests
 		{
 			Assert.That((string?)command["payload"]?["command"], Is.EqualTo("vibrate"), vibrate.ToJsonString());
 			Assert.That(IsNullOr(command["payload"]?["requestId"], JsonValueKind.String), Is.True);
+			Assert.That(openUrl["success"]?.GetValueKind(), Is.EqualTo(JsonValueKind.False), openUrl.ToJsonString());
+			Assert.That(companion.Received.Select(frame => (string?)frame["payload"]?["command"]),
+				Has.None.EqualTo("openUrl"));
 
 			Assert.That(Kind(license), Is.EqualTo("response"), license.ToJsonString());
 			Assert.That(license["payload"]?.GetValueKind(), Is.EqualTo(JsonValueKind.Object));

@@ -68,7 +68,10 @@ internal sealed class TakeScreenshotAction : IDynamicOptionsActionDefinition
 		DynamicOptionsContext context,
 		CancellationToken cancellationToken)
 	{
-		return Task.FromResult(_resolver.ConfigurationOptions());
+		return Task.FromResult(_resolver.ConfigurationOptions(new CompanionRequirement(
+				CompanionCapabilities.ScreenshotDeck,
+				Alternative: CompanionCapabilities.ScreenshotFull),
+			false));
 	}
 
 	private sealed class Executor : IActionExecutor
@@ -92,10 +95,17 @@ internal sealed class TakeScreenshotAction : IDynamicOptionsActionDefinition
 
 		public async Task<ActionResult> ExecuteAsync(ActionExecutionContext context)
 		{
-			if (!_resolver.TryResolveTarget(context.Parameters, out var deviceId, out var error))
+			if (!_resolver.TryResolveTarget(context, out var target, out var error))
 			{
 				return error;
 			}
+
+			if (target.IsEveryDevice)
+			{
+				return CompanionTargetResolver.InvalidParameter();
+			}
+
+			var deviceId = target.DeviceIds[0];
 
 			var mode = context.Parameters.GetValueOrDefault(ModeParameter) switch
 			{

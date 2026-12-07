@@ -24055,6 +24055,69 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
   <data name="Integrations.Companion.Errors.ScreenshotFailed" xml:space="preserve">
     <value>Het Companion-apparaat kon de screenshot niet maken.</value>
   </data>
+  <data name="Integrations.Companion.Actions.OpenUrl.Name" xml:space="preserve">
+    <value>URL openen</value>
+  </data>
+  <data name="Integrations.Companion.Actions.OpenUrl.Description" xml:space="preserve">
+    <value>Opent een website in de browser van een apparaat.</value>
+  </data>
+  <data name="Integrations.Companion.Actions.SetClipboard.Name" xml:space="preserve">
+    <value>Klembordtekst instellen</value>
+  </data>
+  <data name="Integrations.Companion.Actions.SetClipboard.Description" xml:space="preserve">
+    <value>Kopieert een tekst naar het klembord van een apparaat.</value>
+  </data>
+  <data name="Integrations.Companion.Actions.SetFlashlight.Name" xml:space="preserve">
+    <value>Zaklamp</value>
+  </data>
+  <data name="Integrations.Companion.Actions.SetFlashlight.Description" xml:space="preserve">
+    <value>Zet de zaklamp van een apparaat aan of uit.</value>
+  </data>
+  <data name="Integrations.Companion.Actions.StartScreensaver.Name" xml:space="preserve">
+    <value>Schermbeveiliging starten</value>
+  </data>
+  <data name="Integrations.Companion.Actions.StartScreensaver.Description" xml:space="preserve">
+    <value>Toont de schermbeveiliging nu op een apparaat.</value>
+  </data>
+  <data name="Integrations.Companion.Actions.StopScreensaver.Name" xml:space="preserve">
+    <value>Schermbeveiliging stoppen</value>
+  </data>
+  <data name="Integrations.Companion.Actions.StopScreensaver.Description" xml:space="preserve">
+    <value>Sluit de schermbeveiliging op een apparaat.</value>
+  </data>
+  <data name="Integrations.Companion.Params.Url" xml:space="preserve">
+    <value>URL</value>
+  </data>
+  <data name="Integrations.Companion.Params.ClipboardText" xml:space="preserve">
+    <value>Tekst</value>
+  </data>
+  <data name="Integrations.Companion.Params.Flashlight" xml:space="preserve">
+    <value>Zaklamp</value>
+  </data>
+  <data name="Integrations.Companion.Options.Toggle" xml:space="preserve">
+    <value>Omschakelen</value>
+  </data>
+  <data name="Integrations.Companion.Options.On" xml:space="preserve">
+    <value>Aan</value>
+  </data>
+  <data name="Integrations.Companion.Options.Off" xml:space="preserve">
+    <value>Uit</value>
+  </data>
+  <data name="Integrations.Companion.Options.PressingDevice" xml:space="preserve">
+    <value>Apparaat waarop is gedrukt</value>
+  </data>
+  <data name="Integrations.Companion.Options.AllDevices" xml:space="preserve">
+    <value>Alle apparaten</value>
+  </data>
+  <data name="Integrations.Companion.Errors.NotSupportedOnDevice" xml:space="preserve">
+    <value>Dit apparaat ondersteunt deze actie niet.</value>
+  </data>
+  <data name="Integrations.Companion.Errors.NoPressingDevice" xml:space="preserve">
+    <value>Deze actie is niet gestart vanaf een verbonden apparaat.</value>
+  </data>
+  <data name="Integrations.Companion.Errors.UnavailableNow" xml:space="preserve">
+    <value>Het apparaat kan dit nu niet doen.</value>
+  </data>
   <data name="Store.Reviews.Heading" xml:space="preserve">
     <value>Waarderingen en beoordelingen</value>
   </data>

@@ -24055,6 +24055,69 @@ Esta cópia portátil não se atualiza sozinha. Baixe o ZIP portátil no site do
   <data name="Integrations.Companion.Errors.ScreenshotFailed" xml:space="preserve">
     <value>O dispositivo Companion não conseguiu capturar a tela.</value>
   </data>
+  <data name="Integrations.Companion.Actions.OpenUrl.Name" xml:space="preserve">
+    <value>Abrir URL</value>
+  </data>
+  <data name="Integrations.Companion.Actions.OpenUrl.Description" xml:space="preserve">
+    <value>Abre um site no navegador de um dispositivo.</value>
+  </data>
+  <data name="Integrations.Companion.Actions.SetClipboard.Name" xml:space="preserve">
+    <value>Definir texto da área de transferência</value>
+  </data>
+  <data name="Integrations.Companion.Actions.SetClipboard.Description" xml:space="preserve">
+    <value>Copia um texto para a área de transferência de um dispositivo.</value>
+  </data>
+  <data name="Integrations.Companion.Actions.SetFlashlight.Name" xml:space="preserve">
+    <value>Lanterna</value>
+  </data>
+  <data name="Integrations.Companion.Actions.SetFlashlight.Description" xml:space="preserve">
+    <value>Liga ou desliga a lanterna de um dispositivo.</value>
+  </data>
+  <data name="Integrations.Companion.Actions.StartScreensaver.Name" xml:space="preserve">
+    <value>Iniciar protetor de tela</value>
+  </data>
+  <data name="Integrations.Companion.Actions.StartScreensaver.Description" xml:space="preserve">
+    <value>Mostra agora o protetor de tela em um dispositivo.</value>
+  </data>
+  <data name="Integrations.Companion.Actions.StopScreensaver.Name" xml:space="preserve">
+    <value>Parar protetor de tela</value>
+  </data>
+  <data name="Integrations.Companion.Actions.StopScreensaver.Description" xml:space="preserve">
+    <value>Fecha o protetor de tela em um dispositivo.</value>
+  </data>
+  <data name="Integrations.Companion.Params.Url" xml:space="preserve">
+    <value>URL</value>
+  </data>
+  <data name="Integrations.Companion.Params.ClipboardText" xml:space="preserve">
+    <value>Texto</value>
+  </data>
+  <data name="Integrations.Companion.Params.Flashlight" xml:space="preserve">
+    <value>Lanterna</value>
+  </data>
+  <data name="Integrations.Companion.Options.Toggle" xml:space="preserve">
+    <value>Alternar</value>
+  </data>
+  <data name="Integrations.Companion.Options.On" xml:space="preserve">
+    <value>Ligada</value>
+  </data>
+  <data name="Integrations.Companion.Options.Off" xml:space="preserve">
+    <value>Desligada</value>
+  </data>
+  <data name="Integrations.Companion.Options.PressingDevice" xml:space="preserve">
+    <value>Dispositivo que pressionou</value>
+  </data>
+  <data name="Integrations.Companion.Options.AllDevices" xml:space="preserve">
+    <value>Todos os dispositivos</value>
+  </data>
+  <data name="Integrations.Companion.Errors.NotSupportedOnDevice" xml:space="preserve">
+    <value>Este dispositivo não é compatível com esta ação.</value>
+  </data>
+  <data name="Integrations.Companion.Errors.NoPressingDevice" xml:space="preserve">
+    <value>Esta ação não foi iniciada em um dispositivo conectado.</value>
+  </data>
+  <data name="Integrations.Companion.Errors.UnavailableNow" xml:space="preserve">
+    <value>O dispositivo não pode fazer isso no momento.</value>
+  </data>
   <data name="Store.Reviews.Heading" xml:space="preserve">
     <value>Classificações e avaliações</value>
   </data>

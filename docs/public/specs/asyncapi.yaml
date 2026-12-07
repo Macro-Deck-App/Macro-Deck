@@ -1333,6 +1333,11 @@ components:
           description: >-
             phone, tablet or desktop, as the device declared it when it signed in. Absent when it declared none
             or the host predates it.
+        clientType:
+          type: string
+          description: >-
+            app for the Companion app, browser for the web client in a browser. Absent when the host predates
+            it. A reader treats a value it does not know as a device of an unknown kind.
         capabilities:
           type: array
           items:
@@ -1365,7 +1370,11 @@ components:
         Mirrors MacroDeck.Plugin.Protocol.Callbacks.CompanionDeviceCommandArguments, the arguments of
         companion-devices/send and companion-devices/request. Every companion-devices operation is refused
         with COMPANION_DEVICES_NOT_ALLOWED while the plugin's access is not available. send answers
-        CompanionDeviceSendResultDto, request a CompanionDeviceRequestResultDto.
+        CompanionDeviceSendResultDto, request a CompanionDeviceRequestResultDto. The host runs openUrl,
+        setClipboardText, setFlashlight, startScreensaver and stopScreensaver only on a device whose
+        capabilities list openUrl, clipboard, flashlight or screensaver. It runs openUrl and setClipboardText
+        only within a few seconds after one of the plugin's actions started or the user pressed or changed
+        one of its UI elements, once per device for each such interaction.
       required: [deviceId, command]
       properties:
         deviceId:
@@ -1373,7 +1382,18 @@ components:
           format: uuid
         command:
           type: string
-          enum: [setBrightness, setOrientation, vibrate, screenOn, screenOff, focus]
+          enum:
+            - setBrightness
+            - setOrientation
+            - vibrate
+            - screenOn
+            - screenOff
+            - focus
+            - openUrl
+            - setClipboardText
+            - setFlashlight
+            - startScreensaver
+            - stopScreensaver
         brightnessPercent:
           type: integer
           description: 0 to 100, for setBrightness.
@@ -1381,13 +1401,27 @@ components:
           type: string
           enum: [automatic, portrait, landscape]
           description: For setOrientation.
+        url:
+          type: string
+          format: uri
+          description: An absolute http or https URL, for openUrl.
+        text:
+          type: string
+          maxLength: 10000
+          description: For setClipboardText.
+        flashlight:
+          type: string
+          enum: ["on", "off", toggle]
+          description: For setFlashlight.
 
     CompanionDeviceSendResultDto:
       type: object
       properties:
         sent:
           type: boolean
-          description: False when the device is not connected.
+          description: >-
+            False when the device is not connected, when it does not report the capability the command needs,
+            or when an openUrl or setClipboardText came outside a user interaction.
 
     CompanionDeviceRequestResultDto:
       type: object
@@ -1399,8 +1433,8 @@ components:
         failure:
           type: string
           description: >-
-            When outcome is failed: not-connected, removed, timed-out, consent-denied, unavailable or
-            failed. A reader treats a value it does not know as failed.
+            When outcome is failed: not-connected, removed, timed-out, consent-denied, unavailable,
+            not-supported, outside-interaction or failed. A reader treats a value it does not know as failed.
 
     CompanionDeviceArguments:
       type: object

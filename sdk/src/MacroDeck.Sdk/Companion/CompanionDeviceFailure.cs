@@ -22,5 +22,17 @@ public enum CompanionDeviceFailure
 	Failed,
 
 	/// <summary>This plugin may not use Companion devices, see <see cref="ICompanionDeviceApi.Access" />.</summary>
-	NotAllowed
+	NotAllowed,
+
+	/// <summary>
+	/// The device does not report the capability the command needs, for example a flashlight on a tablet without
+	/// one or any newer command on an app that predates it. Macro Deck did not send the command.
+	/// </summary>
+	NotSupported,
+
+	/// <summary>
+	/// A plugin asked to open a page or set the clipboard outside a user interaction, see
+	/// <see cref="CompanionDeviceCommand.OpenUrl" />. Macro Deck did not send the command.
+	/// </summary>
+	OutsideInteraction
 }

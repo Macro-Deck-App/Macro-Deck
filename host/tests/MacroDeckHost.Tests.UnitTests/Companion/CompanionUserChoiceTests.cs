@@ -104,15 +104,4 @@ internal sealed class CompanionUserChoiceTests
 			Assert.That(harness.Entries.Select(entry => entry.Id), Is.EqualTo(new[] { device }));
 		});
 	}
-
-	[Test]
-	public async Task A_device_that_is_not_the_companion_app_gets_no_configuration()
-	{
-		var harness = new CompanionHarness();
-		var browser = harness.AddDevice("Browser", DeviceClientType.WebClient);
-
-		await harness.ReportAsync("connection-1", browser);
-
-		Assert.That(harness.Entries, Is.Empty);
-	}
 }

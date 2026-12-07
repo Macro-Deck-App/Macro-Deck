@@ -112,7 +112,14 @@ public class CompanionDeviceWireTests
 			CompanionDeviceCommand.Vibrate,
 			CompanionDeviceCommand.ScreenOn,
 			CompanionDeviceCommand.ScreenOff,
-			CompanionDeviceCommand.Focus
+			CompanionDeviceCommand.Focus,
+			CompanionDeviceCommand.OpenUrl(new Uri("https://example.com/a?b=1")),
+			CompanionDeviceCommand.SetClipboardText("line one\nline two"),
+			CompanionDeviceCommand.SetFlashlight(CompanionFlashlightMode.On),
+			CompanionDeviceCommand.SetFlashlight(CompanionFlashlightMode.Off),
+			CompanionDeviceCommand.SetFlashlight(CompanionFlashlightMode.Toggle),
+			CompanionDeviceCommand.StartScreensaver,
+			CompanionDeviceCommand.StopScreensaver
 		];
 
 		Assert.That(commands.Select(command
@@ -141,6 +148,89 @@ public class CompanionDeviceWireTests
 	}
 
 	[Test]
+	public void The_device_commands_travel_under_their_frozen_wire_names()
+	{
+		var openUrl = Arguments(CompanionDeviceCommand.OpenUrl(new Uri("https://example.com/a?b=1")));
+		var clipboard = Arguments(CompanionDeviceCommand.SetClipboardText("hello"));
+		var flashlight = Arguments(CompanionDeviceCommand.SetFlashlight(CompanionFlashlightMode.Toggle));
+		var brightness = Arguments(CompanionDeviceCommand.SetBrightness(40));
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(openUrl.GetProperty("command").GetString(), Is.EqualTo("openUrl"));
+			Assert.That(openUrl.GetProperty("url").GetString(), Is.EqualTo("https://example.com/a?b=1"));
+			Assert.That(clipboard.GetProperty("command").GetString(), Is.EqualTo("setClipboardText"));
+			Assert.That(clipboard.GetProperty("text").GetString(), Is.EqualTo("hello"));
+			Assert.That(flashlight.GetProperty("command").GetString(), Is.EqualTo("setFlashlight"));
+			Assert.That(flashlight.GetProperty("flashlight").GetString(), Is.EqualTo("toggle"));
+			Assert.That(Arguments(CompanionDeviceCommand.StartScreensaver).GetProperty("command").GetString(),
+				Is.EqualTo("startScreensaver"));
+			Assert.That(Arguments(CompanionDeviceCommand.StopScreensaver).GetProperty("command").GetString(),
+				Is.EqualTo("stopScreensaver"));
+			Assert.That(brightness.TryGetProperty("url", out _), Is.False);
+			Assert.That(brightness.TryGetProperty("text", out _), Is.False);
+			Assert.That(brightness.TryGetProperty("flashlight", out _), Is.False);
+		});
+	}
+
+	[TestCase("openUrl", null, null, null)]
+	[TestCase("openUrl", "ftp://example.com/file", null, null)]
+	[TestCase("openUrl", "/relative", null, null)]
+	[TestCase("setClipboardText", null, null, null)]
+	[TestCase("setFlashlight", null, null, null)]
+	[TestCase("setFlashlight", null, null, "strobe")]
+	public void A_device_command_with_a_missing_or_invalid_value_reads_as_none(
+		string command,
+		string? url,
+		string? text,
+		string? flashlight)
+	{
+		Assert.That(CompanionDeviceWire.ToCommand(new CompanionDeviceCommandArguments
+			{
+				DeviceId = _deviceId.ToString("D"),
+				Command = command,
+				Url = url,
+				Text = text,
+				Flashlight = flashlight
+			}),
+			Is.Null);
+	}
+
+	[Test]
+	public void Clipboard_text_over_the_limit_reads_as_none()
+	{
+		Assert.That(CompanionDeviceWire.ToCommand(new CompanionDeviceCommandArguments
+			{
+				DeviceId = _deviceId.ToString("D"),
+				Command = "setClipboardText",
+				Text = new string('a', CompanionDeviceCommand.MaximumClipboardTextLength + 1)
+			}),
+			Is.Null);
+	}
+
+	[Test]
+	public void A_device_carries_its_client_type_and_one_from_an_older_host_has_none()
+	{
+		var pushed = JsonSerializer.SerializeToElement(CompanionDeviceWire.ToDto(new CompanionDevice(_deviceId,
+				1,
+				new CompanionDeviceState { ClientType = CompanionClientTypes.Browser })),
+			PluginProtocolJson.Options);
+		var fromOlderHost = JsonSerializer.Deserialize<CompanionDeviceStateDto>(
+			$$"""{"deviceId":"{{_deviceId:D}}","readySequence":1}""",
+			PluginProtocolJson.Options)!;
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(pushed.GetProperty("clientType").GetString(), Is.EqualTo("browser"));
+			Assert.That(CompanionDeviceWire.ToDevice(JsonSerializer.Deserialize<CompanionDeviceStateDto>(pushed,
+						PluginProtocolJson.Options)!)!
+					.State.ClientType,
+				Is.EqualTo(CompanionClientTypes.Browser));
+			Assert.That(CompanionDeviceWire.ToDevice(fromOlderHost)!.State.ClientType, Is.Null);
+		});
+	}
+
+	[Test]
 	public void A_failure_or_outcome_from_a_newer_host_reads_as_failed()
 	{
 		Assert.Multiple(() =>
@@ -157,6 +247,8 @@ public class CompanionDeviceWireTests
 	[TestCase(CompanionDeviceFailure.ConsentDenied, "consent-denied")]
 	[TestCase(CompanionDeviceFailure.Unavailable, "unavailable")]
 	[TestCase(CompanionDeviceFailure.Failed, "failed")]
+	[TestCase(CompanionDeviceFailure.NotSupported, "not-supported")]
+	[TestCase(CompanionDeviceFailure.OutsideInteraction, "outside-interaction")]
 	public void Failures_keep_their_frozen_wire_values(CompanionDeviceFailure failure, string wire)
 	{
 		Assert.Multiple(() =>
@@ -181,5 +273,11 @@ public class CompanionDeviceWireTests
 				CompanionDeviceCommandResult.Unconfirmed,
 				CompanionDeviceCommandResult.Failed(CompanionDeviceFailure.ConsentDenied)
 			}));
+	}
+
+	private static JsonElement Arguments(CompanionDeviceCommand command)
+	{
+		return JsonSerializer.SerializeToElement(CompanionDeviceWire.ToArguments(_deviceId, command),
+			PluginProtocolJson.Options);
 	}
 }

@@ -805,6 +805,8 @@ export {
   type DeviceRemovedEvent,
   type DeviceSessionRevokedEvent,
   type DeviceScreenSaverChangedEvent,
+  type ReportCompanionStateRequest,
+  type CompanionCommandEvent,
   type GetDevicesResponse,
   type LogoutDeviceResponse,
   type OpenProfileOnDeviceRequest,

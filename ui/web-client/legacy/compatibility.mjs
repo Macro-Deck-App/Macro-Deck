@@ -167,6 +167,9 @@ export const JS_APIS_ALLOWED_BELOW_FLOOR = {
   'navigator.wakeLock': 'Feature-detected before use; without it the deck keeps the display awake '
     + 'with a looping silent clip where inline playback exists, and otherwise the screen sleeps on its '
     + 'own, which is a comfort the deck loses rather than a function.',
+  'navigator.clipboard': 'Feature-detected before the client reports itself as a Companion device; without it '
+    + 'the browser does not report the clipboard capability, so the host offers no clipboard action for it '
+    + 'and answers that the device does not support one.',
 };
 
 /** Constructs that predate every browser on the floor. Listed rather than assumed. */

@@ -46,6 +46,10 @@ public sealed record CompanionDeviceStateDto
 	/// <summary><c>phone</c>, <c>tablet</c> or <c>desktop</c>, as the device declared it when it signed in.</summary>
 	public string? FormFactor { get; init; }
 
+	/// <summary><c>app</c> or <c>browser</c>. Absent from a Macro Deck that predates it, where every device is the
+	/// app.</summary>
+	public string? ClientType { get; init; }
+
 	/// <summary>Capability names, see the SDK's <c>CompanionDeviceCapabilities</c>. A reader ignores names it does
 	/// not know.</summary>
 	public IReadOnlyList<string> Capabilities { get; init; } = [];
@@ -97,6 +101,16 @@ public sealed record CompanionDeviceCommandArguments
 	/// <summary><c>automatic</c>, <c>portrait</c> or <c>landscape</c>, for
 	/// <see cref="CompanionDeviceCommands.SetOrientation" />.</summary>
 	public string? Orientation { get; init; }
+
+	/// <summary>An absolute <c>http</c> or <c>https</c> URL, for <see cref="CompanionDeviceCommands.OpenUrl" />.</summary>
+	public string? Url { get; init; }
+
+	/// <summary>At most 10000 characters, for <see cref="CompanionDeviceCommands.SetClipboardText" />.</summary>
+	public string? Text { get; init; }
+
+	/// <summary>One of <see cref="CompanionFlashlightModes" />, for
+	/// <see cref="CompanionDeviceCommands.SetFlashlight" />.</summary>
+	public string? Flashlight { get; init; }
 }
 
 /// <summary>Arguments of <c>screenshot</c>.</summary>
@@ -114,7 +128,8 @@ public sealed record CompanionDeviceWaitResultDto
 	public bool Ready { get; init; }
 }
 
-/// <summary>Result of <c>send</c>: false when the device is not connected.</summary>
+/// <summary>Result of <c>send</c>: false when the device is not connected, does not report the capability the
+/// command needs, or the command needs a user interaction that is missing.</summary>
 public sealed record CompanionDeviceSendResultDto
 {
 	public bool Sent { get; init; }
@@ -162,6 +177,25 @@ public static class CompanionDeviceCommands
 	public const string ScreenOff = "screenOff";
 
 	public const string Focus = "focus";
+
+	public const string OpenUrl = "openUrl";
+
+	public const string SetClipboardText = "setClipboardText";
+
+	public const string SetFlashlight = "setFlashlight";
+
+	public const string StartScreensaver = "startScreensaver";
+
+	public const string StopScreensaver = "stopScreensaver";
+}
+
+public static class CompanionFlashlightModes
+{
+	public const string On = "on";
+
+	public const string Off = "off";
+
+	public const string Toggle = "toggle";
 }
 
 public static class CompanionScreenshotModes
@@ -192,6 +226,10 @@ public static class CompanionDeviceFailures
 	public const string ConsentDenied = "consent-denied";
 
 	public const string Unavailable = "unavailable";
+
+	public const string NotSupported = "not-supported";
+
+	public const string OutsideInteraction = "outside-interaction";
 
 	public const string Failed = "failed";
 }

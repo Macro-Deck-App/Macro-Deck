@@ -5,23 +5,64 @@ description: Turn a Companion device's screen off when Macro Deck quits or the c
 
 Every phone or tablet running the Companion app appears in Macro Deck as a device of the **Macro Deck
 Companion** integration. Automations and buttons can then act on it, and its state is available as variables.
+A browser that shows your deck through the web client appears there as well, with the few actions a browser
+can run.
 
 ## What Macro Deck can do with a device
 
-| Action | Android | iPhone, iPad |
-| --- | :---: | :---: |
-| **Set screen brightness** | ✅ | ✅ |
-| **Set orientation**: automatic, portrait or landscape | ✅ | ✅ |
-| **Vibrate** | ✅ | iPhone only |
-| **Take screenshot** of the deck, into a **Folder** on the computer | ✅ | ✅ |
-| **Take screenshot** of the full screen | ✅ | ➖ |
-| **Turn screen on** and show this Macro Deck | ✅ | ➖ |
-| **Turn screen off** | ✅ | ➖ |
-| **Bring to front**: show this Macro Deck's deck | ✅ | ➖ |
+| Action | Android | iPhone, iPad | Browser |
+| --- | :---: | :---: | :---: |
+| **Set screen brightness** | ✅ | ✅ | ➖ |
+| **Set orientation**: automatic, portrait or landscape | ✅ | ✅ | ➖ |
+| **Vibrate** | ✅ | iPhone only | ➖ |
+| **Take screenshot** of the deck, into a **Folder** on the computer | ✅ | ✅ | ➖ |
+| **Take screenshot** of the full screen | ✅ | ➖ | ➖ |
+| **Turn screen on** and show this Macro Deck | ✅ | ➖ | ➖ |
+| **Turn screen off** | ✅ | ➖ | ➖ |
+| **Bring to front**: show this Macro Deck's deck | ✅ | ➖ | ➖ |
+| **Open URL**: open a web page in the device's browser | newer app | newer app | ✅ |
+| **Set clipboard text** | newer app | newer app | over HTTPS |
+| **Flashlight**: on, off or toggle | newer app | newer app | ➖ |
+| **Start screensaver**, **Stop screensaver** | newer app | newer app | ✅ |
 
 On Android, turning the screen on and off and bringing the deck to the front need the permissions under
-**Device control** in the app settings; see [Android](/guide/companion-app/android/#device-control). Each action
-asks for the device first: choose it from the list, where it appears once it connected.
+**Device control** in the app settings; see [Android](/guide/companion-app/android/#device-control).
+
+The last four rows need a Companion app version that supports the action. The device tells Macro Deck what it
+can do, so with an older app, or on a device without a flashlight, the action fails with **This device does
+not support this action.** instead of doing nothing.
+
+In the app, **Open URL** needs the app to be open on the device's screen, and **Start screensaver** needs this
+Macro Deck's deck to be the one shown. On iPhone and iPad every action needs the app to be open, and the
+flashlight goes out when you leave the app. On Android, **Set clipboard text** and **Flashlight** also work
+while the app is in the background, as long as **Background connection** is on under **Device control** in
+the app settings.
+
+### Which device an action runs on
+
+Each action asks for a **Device**:
+
+- **Device that pressed** runs the action on the phone, tablet or browser the button was
+  pressed on. Use it for a button that should open a link or copy a text right where you are. It fails when
+  nothing was pressed on a Companion device, for example in an automation or when you press the button in
+  Macro Deck on the computer.
+- **All devices** runs it on every connected device that can do it and skips the others, including a
+  device that cannot do it right now, such as a browser whose deck tab is in the background. It fails when no
+  device ran it. **Take screenshot**
+  does not offer this.
+- **A single device** from the list, where a device appears once it connected. A device that is connected
+  but cannot run the action, such as a browser for **Vibrate**, is left out of the list.
+
+### In a browser
+
+A browser runs **Open URL**, **Set clipboard text** and the two screensaver actions, and only while its tab
+with the deck is visible. **Open URL** opens a new tab; when the browser blocks it, the deck shows the link
+for you to open instead. **Set clipboard text** needs the web client to be open over HTTPS, and Safari and
+Firefox may still refuse to set the clipboard when you did not click on the page just before. **Start
+screensaver** shows the screensaver you set up for the device on the **Devices** page. Several tabs of one
+browser count as one device.
+
+**Open URL** and **Set clipboard text** accept variables, for example `https://example.com/{{ vars.ticket }}`.
 
 The device's variables are **Battery level**, **Charging**, **Orientation**, **Screen brightness**, **Model**,
 **Platform**, **App version**, **In focus**, **Network type**, **Metered network**, **Internet access**,
@@ -84,7 +125,8 @@ do: a computer that is off cannot send **Turn screen off**.
 
 Some plugins work with the phones and tablets connected through the Companion app: they can read what the
 devices report, such as battery, model and network, send them the commands in the table above and take
-screenshots. A plugin can do this only while **Allow plugins to use Companion devices** is on under
+screenshots. A plugin can open a page or set the clipboard on a device only right after you started one of its
+actions or pressed one of its controls. A plugin can do this only while **Allow plugins to use Companion devices** is on under
 **Plugin access** in **Settings > Companion App** on the computer, and only if it says in advance that it uses
 Companion devices. The setting is off until you turn it on, and applies to every plugin that uses Companion
 devices.
@@ -117,6 +159,10 @@ and every plugin can read them, like the batteries plugins report. Turn off the 
   profile with many buttons and portrait for a music profile.
 - **Battery at a glance:** add a **Battery** widget to the deck of your phone and pick the tablet, so you see
   when the tablet on the wall needs charging.
+- **A link on the device in your hand:** a button with **Open URL** and **Device that pressed**
+  opens the page on whichever phone, tablet or browser you pressed it on.
+- **A text to paste:** **Set clipboard text** puts a text, with variables if you like, on the device's
+  clipboard, ready to paste into another app.
 - **Screenshots for sharing:** a button with **Take screenshot** saves the deck as a PNG file on the computer,
   and **Save path to variable** puts the file's path into a variable for the next action.
 - **Burn-in:** a deck that is always on shows the same picture for hours. With **Keep screen on**, also turn on

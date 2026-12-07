@@ -146,8 +146,8 @@ Macro Deck decides a few things for each device, on the **Devices** page on the 
   touch brings the deck back. **Start now** shows it right away.
 - **Log out**: signs the device out, and it shows **Sign in again**.
 
-Automations and buttons can also act on the device itself: change its brightness, rotate it, vibrate it, take a
-screenshot and, on Android, turn the screen on and off. See [Tips and automations](/guide/companion-app/tips/).
+Automations and buttons can also act on the device itself: change its brightness, rotate it, vibrate it, open a
+web page on it, set its clipboard, switch its flashlight, start its screensaver, take a screenshot and, on Android, turn the screen on and off. See [Tips and automations](/guide/companion-app/tips/).
 
 ## Live video
 

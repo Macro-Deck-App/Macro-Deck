@@ -33,7 +33,11 @@ public sealed class CompanionDeviceRegistry : ICompanionDeviceApi
 		CompanionDeviceCapabilities.Focus,
 		CompanionDeviceCapabilities.NetworkName,
 		CompanionDeviceCapabilities.Cpu,
-		CompanionDeviceCapabilities.Memory
+		CompanionDeviceCapabilities.Memory,
+		CompanionDeviceCapabilities.OpenUrl,
+		CompanionDeviceCapabilities.Clipboard,
+		CompanionDeviceCapabilities.Flashlight,
+		CompanionDeviceCapabilities.Screensaver
 	};
 
 	private static readonly HashSet<string> _requestableCapabilities = new(StringComparer.Ordinal)
@@ -61,6 +65,7 @@ public sealed class CompanionDeviceRegistry : ICompanionDeviceApi
 	private readonly Lock _connectionGate = new();
 	private readonly Dictionary<string, Guid> _connections = new(StringComparer.Ordinal);
 	private readonly HashSet<string> _unreadFormFactors = new(StringComparer.Ordinal);
+	private readonly HashSet<string> _appConnections = new(StringComparer.Ordinal);
 	private readonly ConcurrentDictionary<Guid, CompanionDevice> _states = new();
 	private long _nextReadySequence;
 	private readonly ConcurrentDictionary<Guid, SemaphoreSlim> _deviceGates = new();
@@ -135,10 +140,11 @@ public sealed class CompanionDeviceRegistry : ICompanionDeviceApi
 			resolved = _connections.ContainsKey(connectionId) && !_unreadFormFactors.Contains(connectionId);
 		}
 
-		var (read, formFactor) = resolved ? (true, null) : await ReadFormFactorAsync(deviceId);
+		var (read, formFactor, clientType) = resolved ? (true, null, null) : await ReadDeviceAsync(deviceId);
 
 		bool firstOfConnection;
 		bool ready;
+		var identifiedApp = false;
 		CompanionDevice device;
 		lock (_connectionGate)
 		{
@@ -147,19 +153,22 @@ public sealed class CompanionDeviceRegistry : ICompanionDeviceApi
 			if (resolved)
 			{
 				formFactor = previous?.State.FormFactor;
+				clientType = previous?.State.ClientType;
 			}
 			else if (read)
 			{
 				_unreadFormFactors.Remove(connectionId);
+				identifiedApp = clientType == CompanionClientTypes.App && _appConnections.Add(connectionId);
 			}
 			else
 			{
 				_unreadFormFactors.Add(connectionId);
+				clientType = previous?.State.ClientType;
 			}
 
 			device = new CompanionDevice(deviceId,
 				previous?.ReadySequence ?? ++_nextReadySequence,
-				Sanitize(report, formFactor));
+				Sanitize(report, formFactor, clientType));
 			_states[deviceId] = device;
 		}
 
@@ -169,7 +178,7 @@ public sealed class CompanionDeviceRegistry : ICompanionDeviceApi
 			Raise(DeviceReady, deviceId, device);
 		}
 
-		if (firstOfConnection)
+		if (identifiedApp)
 		{
 			// Off the dispatcher's path: reading the network adapters can block.
 			WakeOnLanSent = Task.Run(() => SendWakeOnLanAsync(connectionId));
@@ -214,7 +223,7 @@ public sealed class CompanionDeviceRegistry : ICompanionDeviceApi
 		List<string> targets;
 		lock (_connectionGate)
 		{
-			targets = [.. _connections.Keys];
+			targets = [.. _appConnections];
 		}
 
 		if (submittingConnectionId is not null && !targets.Contains(submittingConnectionId))
@@ -246,6 +255,7 @@ public sealed class CompanionDeviceRegistry : ICompanionDeviceApi
 			lock (_connectionGate)
 			{
 				_unreadFormFactors.Remove(connectionId);
+				_appConnections.Remove(connectionId);
 				if (!_connections.Remove(connectionId, out deviceId) || _connections.ContainsValue(deviceId))
 				{
 					return;
@@ -333,7 +343,9 @@ public sealed class CompanionDeviceRegistry : ICompanionDeviceApi
 		CancellationToken cancellationToken = default)
 	{
 		ArgumentNullException.ThrowIfNull(command);
-		return SendWireAsync(deviceId, ToWire(command), cancellationToken);
+		return Supports(deviceId, command)
+			? SendWireAsync(deviceId, ToWire(command), cancellationToken)
+			: Task.FromResult(false);
 	}
 
 	public async Task<CompanionDeviceCommandResult> RequestAsync(
@@ -342,6 +354,11 @@ public sealed class CompanionDeviceRegistry : ICompanionDeviceApi
 		CancellationToken cancellationToken = default)
 	{
 		ArgumentNullException.ThrowIfNull(command);
+		if (_states.ContainsKey(deviceId) && !Supports(deviceId, command))
+		{
+			return CompanionDeviceCommandResult.Failed(CompanionDeviceFailure.NotSupported);
+		}
+
 		var result = await RequestWireAsync(deviceId,
 			ToWire(command),
 			CompanionRequestKind.Command,
@@ -358,6 +375,11 @@ public sealed class CompanionDeviceRegistry : ICompanionDeviceApi
 		CompanionScreenshotMode mode,
 		CancellationToken cancellationToken = default)
 	{
+		if (_states.TryGetValue(deviceId, out var device) && device.State.ClientType == CompanionClientTypes.Browser)
+		{
+			return CompanionScreenshotResult.Failed(CompanionDeviceFailure.NotSupported);
+		}
+
 		var result = await RequestWireAsync(deviceId,
 			new CompanionCommandEvent
 			{
@@ -369,6 +391,23 @@ public sealed class CompanionDeviceRegistry : ICompanionDeviceApi
 		return result.Png is { } png
 			? CompanionScreenshotResult.Of(png)
 			: CompanionScreenshotResult.Failed(result.Failure ?? CompanionDeviceFailure.Failed);
+	}
+
+	// An app that predates a command drops it without an answer, so one is only ever sent to a device that
+	// reports the capability for it.
+	private bool Supports(Guid deviceId, CompanionDeviceCommand command)
+	{
+		var capability = command.Kind switch
+		{
+			CompanionDeviceCommandKind.OpenUrl => CompanionDeviceCapabilities.OpenUrl,
+			CompanionDeviceCommandKind.SetClipboardText => CompanionDeviceCapabilities.Clipboard,
+			CompanionDeviceCommandKind.SetFlashlight => CompanionDeviceCapabilities.Flashlight,
+			CompanionDeviceCommandKind.StartScreensaver or CompanionDeviceCommandKind.StopScreensaver
+				=> CompanionDeviceCapabilities.Screensaver,
+			_ => null
+		};
+		return capability is null
+			|| _states.TryGetValue(deviceId, out var device) && device.State.Capabilities.Contains(capability);
 	}
 
 	private const string ScreenshotCommand = "screenshot";
@@ -418,7 +457,10 @@ public sealed class CompanionDeviceRegistry : ICompanionDeviceApi
 			BrightnessPercent = command.BrightnessPercent,
 			Orientation = command.Orientation,
 			RequestId = requestId,
-			ScreenshotMode = command.ScreenshotMode
+			ScreenshotMode = command.ScreenshotMode,
+			Url = command.Url,
+			Text = command.Text,
+			Flashlight = command.Flashlight
 		};
 	}
 
@@ -434,10 +476,24 @@ public sealed class CompanionDeviceRegistry : ICompanionDeviceApi
 				CompanionDeviceCommandKind.ScreenOn => "screenOn",
 				CompanionDeviceCommandKind.ScreenOff => "screenOff",
 				CompanionDeviceCommandKind.Focus => "focus",
+				CompanionDeviceCommandKind.OpenUrl => "openUrl",
+				CompanionDeviceCommandKind.SetClipboardText => "setClipboardText",
+				CompanionDeviceCommandKind.SetFlashlight => "setFlashlight",
+				CompanionDeviceCommandKind.StartScreensaver => "startScreensaver",
+				CompanionDeviceCommandKind.StopScreensaver => "stopScreensaver",
 				_ => throw new ArgumentOutOfRangeException(nameof(command), command.Kind, "Unknown command.")
 			},
 			BrightnessPercent = command.BrightnessPercent,
-			Orientation = command.Orientation
+			Orientation = command.Orientation,
+			Url = command.Url?.AbsoluteUri,
+			Text = command.Text,
+			Flashlight = command.Flashlight switch
+			{
+				CompanionFlashlightMode.On => "on",
+				CompanionFlashlightMode.Off => "off",
+				CompanionFlashlightMode.Toggle => "toggle",
+				_ => null
+			}
 		};
 	}
 
@@ -611,6 +667,7 @@ public sealed class CompanionDeviceRegistry : ICompanionDeviceApi
 				{
 					_connections.Remove(connectionId);
 					_unreadFormFactors.Remove(connectionId);
+					_appConnections.Remove(connectionId);
 				}
 
 				wasConnected = _states.TryRemove(deviceId, out _);
@@ -655,7 +712,7 @@ public sealed class CompanionDeviceRegistry : ICompanionDeviceApi
 			await using var scope = _scopeFactory.CreateAsyncScope();
 			var device = await scope.ServiceProvider.GetRequiredService<IDeviceRepository>().GetById(deviceId);
 			if (device is null
-				|| device.ClientType != DeviceClientType.Native
+				|| device.ClientType is not (DeviceClientType.Native or DeviceClientType.WebClient)
 				|| _registry.IsExplicitlyDisabled(ownerId)
 				|| !await OwnerMayUseDevicesAsync(ownerId))
 			{
@@ -728,28 +785,35 @@ public sealed class CompanionDeviceRegistry : ICompanionDeviceApi
 		return _deviceGates.GetOrAdd(deviceId, _ => new SemaphoreSlim(1, 1));
 	}
 
-	private async Task<(bool Read, string? FormFactor)> ReadFormFactorAsync(Guid deviceId)
+	private async Task<(bool Read, string? FormFactor, string? ClientType)> ReadDeviceAsync(Guid deviceId)
 	{
 		try
 		{
 			await using var scope = _scopeFactory.CreateAsyncScope();
 			var device = await scope.ServiceProvider.GetRequiredService<IDeviceRepository>().GetById(deviceId);
-			return (true, device?.FormFactor switch
-			{
-				DeviceFormFactor.Phone => CompanionFormFactors.Phone,
-				DeviceFormFactor.Tablet => CompanionFormFactors.Tablet,
-				DeviceFormFactor.Desktop => CompanionFormFactors.Desktop,
-				_ => null
-			});
+			return (true,
+				device?.FormFactor switch
+				{
+					DeviceFormFactor.Phone => CompanionFormFactors.Phone,
+					DeviceFormFactor.Tablet => CompanionFormFactors.Tablet,
+					DeviceFormFactor.Desktop => CompanionFormFactors.Desktop,
+					_ => null
+				},
+				device?.ClientType == DeviceClientType.WebClient
+					? CompanionClientTypes.Browser
+					: CompanionClientTypes.App);
 		}
 		catch (Exception ex)
 		{
 			_logger.Warning(ex, "Could not read the form factor of Companion device {DeviceId}", deviceId);
-			return (false, null);
+			return (false, null, null);
 		}
 	}
 
-	private static CompanionDeviceState Sanitize(ReportCompanionStateRequest report, string? formFactor)
+	private static CompanionDeviceState Sanitize(
+		ReportCompanionStateRequest report,
+		string? formFactor,
+		string? clientType)
 	{
 		var capabilities = (report.Capabilities ?? [])
 			.Where(_knownCapabilities.Contains)
@@ -766,6 +830,7 @@ public sealed class CompanionDeviceRegistry : ICompanionDeviceApi
 			Platform = Text(report.Platform),
 			AppVersion = Text(report.AppVersion),
 			FormFactor = formFactor,
+			ClientType = clientType,
 			Capabilities = capabilities,
 			ConfirmsCommands = report.RequestableCapabilities is not null,
 			RequestableCapabilities = (report.RequestableCapabilities ?? [])

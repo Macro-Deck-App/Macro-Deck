@@ -111,6 +111,27 @@ export interface DeviceScreenSaverChangedEvent {
   idleSeconds: number;
 }
 
+export interface ReportCompanionStateRequest {
+  batteryLevelPercent: number | null;
+  charging: boolean;
+  orientation: string | null;
+  screenBrightnessPercent: number | null;
+  model: string | null;
+  platform: string | null;
+  appVersion: string | null;
+  capabilities: string[];
+  requestableCapabilities: string[];
+  inFocus: boolean | null;
+}
+
+export interface CompanionCommandEvent {
+  command: string;
+  requestId?: string;
+  url?: string;
+  text?: string;
+  flashlight?: string;
+}
+
 export interface DeviceLoginInfo {
   deviceId?: string;
   deviceSecret?: string;

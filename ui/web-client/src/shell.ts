@@ -173,6 +173,18 @@ export class Shell {
         this.showScreenSaver();
       }
     });
+    this.client.companionDevice.screenSaver = {
+      start: () => {
+        if (this.client.app.screen.get() !== 'deck' || this.client.hostLock.showLockScreen()) return false;
+        this.hideScreenSaver();
+        this.showScreenSaver();
+        return true;
+      },
+      stop: () => {
+        this.hideScreenSaver();
+        this.armIdleTimer();
+      },
+    };
     this.wasConnected = this.client.app.conditions.get().connected;
     this.client.app.conditions.subscribe(conditions => {
       this.onConnectedChanged(conditions.connected);

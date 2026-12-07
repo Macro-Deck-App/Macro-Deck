@@ -24055,6 +24055,69 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
   <data name="Integrations.Companion.Errors.ScreenshotFailed" xml:space="preserve">
     <value>Companion डिवाइस स्क्रीनशॉट नहीं ले सका।</value>
   </data>
+  <data name="Integrations.Companion.Actions.OpenUrl.Name" xml:space="preserve">
+    <value>URL खोलें</value>
+  </data>
+  <data name="Integrations.Companion.Actions.OpenUrl.Description" xml:space="preserve">
+    <value>डिवाइस के ब्राउज़र में वेबसाइट खोलता है।</value>
+  </data>
+  <data name="Integrations.Companion.Actions.SetClipboard.Name" xml:space="preserve">
+    <value>क्लिपबोर्ड टेक्स्ट सेट करें</value>
+  </data>
+  <data name="Integrations.Companion.Actions.SetClipboard.Description" xml:space="preserve">
+    <value>टेक्स्ट को डिवाइस के क्लिपबोर्ड पर कॉपी करता है।</value>
+  </data>
+  <data name="Integrations.Companion.Actions.SetFlashlight.Name" xml:space="preserve">
+    <value>फ़्लैशलाइट</value>
+  </data>
+  <data name="Integrations.Companion.Actions.SetFlashlight.Description" xml:space="preserve">
+    <value>डिवाइस की फ़्लैशलाइट चालू या बंद करता है।</value>
+  </data>
+  <data name="Integrations.Companion.Actions.StartScreensaver.Name" xml:space="preserve">
+    <value>स्क्रीनसेवर शुरू करें</value>
+  </data>
+  <data name="Integrations.Companion.Actions.StartScreensaver.Description" xml:space="preserve">
+    <value>डिवाइस पर स्क्रीनसेवर तुरंत दिखाता है।</value>
+  </data>
+  <data name="Integrations.Companion.Actions.StopScreensaver.Name" xml:space="preserve">
+    <value>स्क्रीनसेवर बंद करें</value>
+  </data>
+  <data name="Integrations.Companion.Actions.StopScreensaver.Description" xml:space="preserve">
+    <value>डिवाइस पर स्क्रीनसेवर बंद करता है।</value>
+  </data>
+  <data name="Integrations.Companion.Params.Url" xml:space="preserve">
+    <value>URL</value>
+  </data>
+  <data name="Integrations.Companion.Params.ClipboardText" xml:space="preserve">
+    <value>टेक्स्ट</value>
+  </data>
+  <data name="Integrations.Companion.Params.Flashlight" xml:space="preserve">
+    <value>फ़्लैशलाइट</value>
+  </data>
+  <data name="Integrations.Companion.Options.Toggle" xml:space="preserve">
+    <value>टॉगल करें</value>
+  </data>
+  <data name="Integrations.Companion.Options.On" xml:space="preserve">
+    <value>चालू</value>
+  </data>
+  <data name="Integrations.Companion.Options.Off" xml:space="preserve">
+    <value>बंद</value>
+  </data>
+  <data name="Integrations.Companion.Options.PressingDevice" xml:space="preserve">
+    <value>जिस डिवाइस पर दबाया गया</value>
+  </data>
+  <data name="Integrations.Companion.Options.AllDevices" xml:space="preserve">
+    <value>सभी डिवाइस</value>
+  </data>
+  <data name="Integrations.Companion.Errors.NotSupportedOnDevice" xml:space="preserve">
+    <value>यह डिवाइस इस कार्रवाई का समर्थन नहीं करता।</value>
+  </data>
+  <data name="Integrations.Companion.Errors.NoPressingDevice" xml:space="preserve">
+    <value>यह कार्रवाई किसी कनेक्टेड डिवाइस से शुरू नहीं की गई।</value>
+  </data>
+  <data name="Integrations.Companion.Errors.UnavailableNow" xml:space="preserve">
+    <value>डिवाइस अभी यह नहीं कर सकता।</value>
+  </data>
   <data name="Store.Reviews.Heading" xml:space="preserve">
     <value>रेटिंग और समीक्षाएं</value>
   </data>

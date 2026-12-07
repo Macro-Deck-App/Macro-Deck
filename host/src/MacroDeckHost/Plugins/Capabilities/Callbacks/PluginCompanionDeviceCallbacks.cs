@@ -5,6 +5,7 @@ using MacroDeck.Plugin.Protocol.Errors;
 using MacroDeck.Plugin.Protocol.Limits;
 using MacroDeck.Plugin.Protocol.Serialization;
 using MacroDeck.Sdk.Companion;
+using MacroDeckHost.Application.Applications;
 using MacroDeckHost.Application.Plugins;
 using MacroDeckHost.Application.Plugins.Assets;
 
@@ -15,7 +16,8 @@ public sealed class PluginCompanionDeviceCallbacks(
 	IPluginCompanionDeviceAccessPolicy accessPolicy,
 	IPluginCompanionDeviceConsentNotifier? consent = null,
 	IPluginSessionRegistry? sessions = null,
-	IPluginHostAssetSender? assets = null)
+	IPluginHostAssetSender? assets = null,
+	CompanionCommandGrants? grants = null)
 {
 	public async Task<HostCallbackResult?> AdmitAsync(
 		string pluginId,
@@ -53,15 +55,16 @@ public sealed class PluginCompanionDeviceCallbacks(
 				&& CompanionDeviceWire.ToCommand(arguments) is { } command:
 				return HostCallbackResult.Ok(new CompanionDeviceSendResultDto
 				{
-					Sent = await devices.SendAsync(id, command, cancellationToken)
+					Sent = MayRun(pluginId, id, command) && await devices.SendAsync(id, command, cancellationToken)
 				});
 
 			case HostOperations.CompanionDevices.Request
 				when Read<CompanionDeviceCommandArguments>(payload) is { } arguments
 				&& TryParse(arguments.DeviceId, out var id)
 				&& CompanionDeviceWire.ToCommand(arguments) is { } command:
-				return HostCallbackResult.Ok(
-					CompanionDeviceWire.ToDto(await devices.RequestAsync(id, command, cancellationToken)));
+				return HostCallbackResult.Ok(CompanionDeviceWire.ToDto(MayRun(pluginId, id, command)
+					? await devices.RequestAsync(id, command, cancellationToken)
+					: CompanionDeviceCommandResult.Failed(CompanionDeviceFailure.OutsideInteraction)));
 
 			case HostOperations.CompanionDevices.Screenshot
 				when Read<CompanionScreenshotArguments>(payload) is { } arguments
@@ -125,6 +128,12 @@ public sealed class PluginCompanionDeviceCallbacks(
 			ContentHash = contentHash,
 			TransferId = transferId
 		});
+	}
+
+	private bool MayRun(string pluginId, Guid deviceId, CompanionDeviceCommand command)
+	{
+		return command.Kind is not (CompanionDeviceCommandKind.OpenUrl or CompanionDeviceCommandKind.SetClipboardText)
+			|| grants is not null && grants.TryTake(pluginId, deviceId);
 	}
 
 	private async Task AskForAccessAsync(string pluginId, CancellationToken cancellationToken)

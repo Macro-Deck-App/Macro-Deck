@@ -19,9 +19,9 @@ export class LinkOpener {
 
   constructor(private readonly openWindow: OpenWindow = browserOpenWindow) {}
 
-  open(url: unknown): void {
+  open(url: unknown): boolean {
     // The host already checked the scheme; it is checked again because this is what reaches the browser.
-    if (!isOpenableWebUrl(url)) return;
+    if (!isOpenableWebUrl(url)) return false;
 
     let opened: Window | null = null;
     try {
@@ -33,7 +33,7 @@ export class LinkOpener {
     if (opened === null) {
       // A popup blocker, or iOS outside the gesture window, refuses it: a tap on a real link is a gesture.
       this.blockedStore.set({ url });
-      return;
+      return true;
     }
 
     try {
@@ -42,6 +42,7 @@ export class LinkOpener {
       // A browser that already severed the opener refuses the write.
     }
     this.blockedStore.set(null);
+    return true;
   }
 
   dismiss(): void {

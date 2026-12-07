@@ -44,6 +44,7 @@ import {
   type ThemeMode,
   type TokenResponse,
   TransportError,
+  type CompanionCommandEvent,
   type DeviceScreenSaverChangedEvent,
   type DeviceClientSettingsChangedEvent,
   type GetDeviceClientSettingsResponse,
@@ -65,6 +66,7 @@ import { AppState } from './app-state';
 import { ExecutionFeedback } from './execution-feedback';
 import { NotificationFeed } from './notification-feed';
 import { HostLock } from './host-lock';
+import { CompanionDevice } from './companion-device';
 import { LinkOpener, type OpenWindow } from './link-opener';
 import { WidgetSessions } from './widget-sessions';
 
@@ -190,6 +192,7 @@ export class Client {
   readonly http: HttpClient;
   readonly connection: UiConnection;
   readonly links: LinkOpener;
+  readonly companionDevice: CompanionDevice;
   readonly modal: WritableStore<UiModalOpenedEvent | null> = store<UiModalOpenedEvent | null>(null);
   readonly notifications = new NotificationFeed((type, payload) => this.connection.request(type, payload));
   private readonly reopenableSessionStore: WritableStore<{ sessionId: string } | null> =
@@ -291,6 +294,13 @@ export class Client {
       onUnauthorized: () => this.handleConnectionUnauthorized(),
     });
 
+    this.companionDevice = new CompanionDevice(
+      {
+        request: (type, payload) => this.connection.request(type, payload),
+        post: (path, body) => this.http.post(path, body),
+      },
+      this.links);
+
     this.widgetSessions = new WidgetSessions(this.connection, this.sessions);
     this.widgetSessions.onPressFailed(() => this.executionFeedback.report());
     this.sessions.onResyncNeeded(sessionId => this.resync(sessionId));
@@ -308,6 +318,7 @@ export class Client {
         void this.hostLock.load();
         void this.loadDeviceScreenSaver();
         void this.loadDeviceClientSettings();
+        void this.companionDevice.report();
         // Everything that changed while this client was away arrived as events nobody received, so a
         // reconnect re-reads the deck rather than trusting what is on screen. The first connect is not
         // one of those, unless `start()`'s own read never landed - a folder read that failed leaves
@@ -1311,6 +1322,9 @@ export class Client {
       case 'LocalizationCatalogChangedEvent':
         // Both mean the same thing here: what this client holds is stale, so ask for it again.
         void this.loadLocalization();
+        break;
+      case 'CompanionCommandEvent':
+        void this.companionDevice.handle(body as unknown as CompanionCommandEvent);
         break;
       case 'ShowDeviceScreenSaverEvent':
         this.screenSaverRequestStore.set(this.screenSaverRequestStore.get() + 1);
