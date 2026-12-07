@@ -51,6 +51,24 @@ internal sealed class EventDispatchTrailingRunTests
 			new EventVariableSource(scope, scope == VariableScope.Widget ? Guid.NewGuid().ToString() : null));
 	}
 
+	private static string VariableTrigger(string triggerId, string variable, string? value = null)
+	{
+		var valueFilter = value is null ? string.Empty : $$""",{"name":"value","value":"{{value}}","operator":"=="}""";
+		return $$"""
+				 {"triggerId":"{{triggerId}}","triggerType":"onEvent","event":{"providerId":"macro-deck","eventId":"variable-changed","parameters":[{"name":"variable","value":"{{variable}}","operator":"=="}{{valueFilter}}]},"children":[]}
+				 """;
+	}
+
+	private static EventOccurrence Changed(string variable, string value, EventTarget? target = null)
+	{
+		return new EventOccurrence(EventIds.Qualify(EventIds.VariableChanged),
+			new Dictionary<string, object?>(StringComparer.Ordinal) { ["variable"] = variable, ["value"] = value },
+			target,
+			null,
+			0,
+			new EventVariableSource(VariableScope.Global, null));
+	}
+
 	private static EventOccurrence Scene(string name, EventTarget? target = null, int depth = 0)
 	{
 		return new EventOccurrence(EventId,
@@ -211,6 +229,184 @@ internal sealed class EventDispatchTrailingRunTests
 		Assert.That(world.Runner.Scenes, Is.EqualTo(new[] { "A", "A" }));
 	}
 
+	[Test]
+	public async Task Triggers_of_one_widget_on_the_same_variable_run_in_the_order_of_its_changes()
+	{
+		await using var world = await World.Start();
+		world.AddWidget(VariableTrigger("on", "count", "true"), VariableTrigger("off", "count", "false"));
+
+		world.Publish(Changed("count", "true"));
+		await world.Runner.WaitForRuns(1);
+		world.Publish(Changed("count", "false"));
+		await world.Drained();
+		var startedWhileTheFirstRuns = world.Runner.Values;
+		world.Runner.Release();
+		await world.Runner.WaitForRuns(2);
+		world.Runner.Release();
+		await world.Idle();
+
+		await Assert.MultipleAsync(() =>
+		{
+			Assert.That(startedWhileTheFirstRuns, Is.EqualTo(new[] { "true" }));
+			Assert.That(world.Runner.Values, Is.EqualTo(new[] { "true", "false" }));
+			return Task.CompletedTask;
+		});
+	}
+
+	[Test]
+	public async Task The_last_change_runs_last_when_waiting_changes_were_replaced()
+	{
+		await using var world = await World.Start();
+		world.AddWidget(VariableTrigger("on", "count", "true"), VariableTrigger("off", "count", "false"));
+
+		world.Publish(Changed("count", "false"));
+		await world.Runner.WaitForRuns(1);
+		foreach (var value in new[] { "true", "false", "true", "false", "true" })
+		{
+			world.Publish(Changed("count", value));
+		}
+
+		await world.Drained();
+		await world.ReleaseUntilIdle();
+
+		Assert.That(world.Runner.Values, Is.EqualTo(new[] { "false", "true", "false", "true" }));
+	}
+
+	[Test]
+	public async Task A_long_run_of_replaced_changes_still_ends_on_the_last_one()
+	{
+		await using var world = await World.Start();
+		world.AddWidget(VariableTrigger("on", "count", "true"), VariableTrigger("off", "count", "false"));
+
+		world.Publish(Changed("count", "true"));
+		await world.Runner.WaitForRuns(1);
+		for (var batch = 0; batch < 20; batch++)
+		{
+			for (var change = 0; change < 100; change++)
+			{
+				world.Publish(Changed("count", "false"));
+				world.Publish(Changed("count", "true"));
+			}
+
+			await world.Drained();
+		}
+
+		world.Publish(Changed("count", "false"));
+		await world.Drained();
+		await world.ReleaseUntilIdle();
+		var afterTheChain = world.Runner.Values;
+		world.Publish(Changed("count", "true"));
+		await world.Runner.WaitForRuns(afterTheChain.Count + 1);
+		world.Runner.Release();
+		await world.Idle();
+
+		await Assert.MultipleAsync(() =>
+		{
+			Assert.That(afterTheChain, Is.EqualTo(new[] { "true", "false", "true", "false" }));
+			Assert.That(world.Runner.Values[^1], Is.EqualTo("true"));
+			return Task.CompletedTask;
+		});
+	}
+
+	[Test]
+	public async Task Triggers_hit_by_the_same_change_run_together_and_the_next_change_waits_for_all_of_them()
+	{
+		await using var world = await World.Start();
+		world.AddWidget(VariableTrigger("first", "count"), VariableTrigger("second", "count"));
+
+		world.Publish(Changed("count", "A"));
+		await world.Runner.WaitForRuns(2);
+		world.Publish(Changed("count", "B"));
+		await world.Drained();
+		world.Runner.Release();
+		await Task.Delay(100);
+		var startedBeforeBothEnded = world.Runner.Values;
+		world.Runner.Release();
+		await world.Runner.WaitForRuns(4);
+		world.Runner.Release();
+		world.Runner.Release();
+		await world.Idle();
+
+		await Assert.MultipleAsync(() =>
+		{
+			Assert.That(startedBeforeBothEnded, Is.EqualTo(new[] { "A", "A" }));
+			Assert.That(world.Runner.Values, Is.EqualTo(new[] { "A", "A", "B", "B" }));
+			return Task.CompletedTask;
+		});
+	}
+
+	[Test]
+	public async Task A_trigger_on_another_variable_does_not_wait()
+	{
+		await using var world = await World.Start();
+		world.AddWidget(VariableTrigger("count", "count"), VariableTrigger("other", "other"));
+
+		world.Publish(Changed("count", "1"));
+		await world.Runner.WaitForRuns(1);
+		world.Publish(Changed("other", "x"));
+		await world.Runner.WaitForRuns(2);
+		world.Runner.Release();
+		world.Runner.Release();
+		await world.Idle();
+
+		Assert.That(world.Runner.Values, Is.EqualTo(new[] { "1", "x" }));
+	}
+
+	[Test]
+	public async Task Targeted_occurrences_of_two_triggers_do_not_wait_for_each_other()
+	{
+		await using var world = await World.Start();
+		var owner = EventTriggerOwner.ForWidget(world.AddWidget(VariableTrigger("first", "count"),
+			VariableTrigger("second", "count")));
+
+		world.Publish(Changed("count", "1", new EventTarget(owner, "first")));
+		await world.Runner.WaitForRuns(1);
+		world.Publish(Changed("count", "2", new EventTarget(owner, "second")));
+		await world.Runner.WaitForRuns(2);
+		world.Runner.Release();
+		world.Runner.Release();
+		await world.Idle();
+
+		Assert.That(world.Runner.Values, Is.EqualTo(new[] { "1", "2" }));
+	}
+
+	[Test]
+	public async Task A_trigger_removed_while_its_change_waits_is_skipped_and_the_changes_behind_it_still_run()
+	{
+		await using var world = await World.Start();
+		var on = VariableTrigger("on", "count", "true");
+		var off = VariableTrigger("off", "count", "false");
+		var widget = world.AddWidget(on, off);
+
+		world.Publish(Changed("count", "true"));
+		await world.Runner.WaitForRuns(1);
+		world.Publish(Changed("count", "false"));
+		world.Publish(Changed("count", "true"));
+		world.Publish(Changed("count", "false"));
+		await world.Drained();
+		world.SetWidgetTriggers(widget, off);
+		await world.ReleaseUntilIdle();
+
+		Assert.That(world.Runner.Values, Is.EqualTo(new[] { "true", "false", "false" }));
+	}
+
+	[Test]
+	public async Task A_change_waiting_for_an_earlier_one_does_not_start_when_the_host_stops()
+	{
+		await using var world = await World.Start();
+		world.AddWidget(VariableTrigger("on", "count", "true"), VariableTrigger("off", "count", "false"));
+
+		world.Publish(Changed("count", "true"));
+		await world.Runner.WaitForRuns(1);
+		world.Publish(Changed("count", "false"));
+		await world.Drained();
+
+		await world.Stop().WaitAsync(TimeSpan.FromSeconds(10));
+		await Until(() => !world.Runner.Active);
+
+		Assert.That(world.Runner.Values, Is.EqualTo(new[] { "true" }));
+	}
+
 	private sealed class GatedRunner : IEventTriggerRunner
 	{
 		private readonly ConcurrentQueue<EventOccurrence> _runs = new();
@@ -331,6 +527,29 @@ internal sealed class EventDispatchTrailingRunTests
 			var automation = _automations.Add(flows ?? Flows());
 			_index.ReindexAutomation(automation.Id, automation.Flows, true);
 			return automation.Id;
+		}
+
+		public Guid AddWidget(params string[] triggers)
+		{
+			var widget = Guid.NewGuid();
+			SetWidgetTriggers(widget, triggers);
+			return widget;
+		}
+
+		public void SetWidgetTriggers(Guid widget, params string[] triggers)
+		{
+			_index.ReindexWidget(widget, $$"""{"flows":[{{string.Join(',', triggers)}}]}""");
+		}
+
+		public async Task ReleaseUntilIdle()
+		{
+			var quiet = 0;
+			while (quiet < 20)
+			{
+				quiet = Runner.Active ? 0 : quiet + 1;
+				Runner.Release();
+				await Task.Delay(10);
+			}
 		}
 
 		public void Remove(Guid automation)

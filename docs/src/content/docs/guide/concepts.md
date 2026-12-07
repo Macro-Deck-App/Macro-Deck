@@ -821,6 +821,11 @@ that actions which change the variable their own **Variable Changed** trigger wa
 that change; add a filter such as **Changed to** to skip it. A schedule whose actions outlast its interval
 runs again right after them.
 
+Several **Variable Changed** triggers of one widget or automation that react to the same variable run in
+the order of its changes, one change after the other. A widget that turns a border on when a variable
+becomes true and off when it becomes false therefore always ends on the latest value. A trigger whose
+actions take long delays the others for that variable until it is done.
+
 Automations and widgets can react to each other: one changes `x`, the other reacts and changes `y`, and the first
 reacts again. Macro Deck stops such a chain after 32 steps and shows a notification. Chains that pass through a
 template variable, a file variable, a widget's **On State Change** actions, a plugin or another program are not
