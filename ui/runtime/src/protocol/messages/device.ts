@@ -3,7 +3,7 @@ import { LocalizedText } from '../../localization/localized-text';
 
 export type DeviceClientType = 'web-client' | 'admin-ui' | 'native' | 'provider' | 'unknown';
 
-export type DeviceFormFactor = 'phone' | 'tablet' | 'desktop' | 'unknown';
+export type DeviceFormFactor = 'phone' | 'tablet' | 'desktop' | 'deck' | 'unknown';
 
 export interface Device {
   id: string;
@@ -35,6 +35,7 @@ export interface Device {
   model?: string;
   manufacturer?: string;
   layoutReference?: string;
+  iconVersion?: string;
 }
 
 export interface GetDevicesResponse {

@@ -78,6 +78,32 @@ Things to know:
 | `Capabilities` | `DeviceCapabilities`: `KeyCount`, `DialCount`, `DisplayCount`, `SupportsImages`, `SupportsText`, plus an `Extra` map for hardware-specific facts. |
 | `Presence` | `Online` (default), `Offline` or `Unknown` at registration. |
 | `Metadata` | Provider-defined, opaque to the host. |
+| `Kind` | Optional `DeviceKind`: `Desktop`, `Tablet`, `Phone`, `Deck` (a Stream Deck, macro pad or pedal) or `Unknown`. Macro Deck picks a matching built-in icon and groups the device with its kind when sorting the **Devices** page. |
+| `Icon` | Optional `DeviceIcon`: your own picture of the device, shown on the **Devices** page. |
+
+Set `Kind` and `Icon` as properties, so a descriptor built the old way compiles and behaves as before:
+
+```csharp
+await devices.RegisterDeviceAsync(
+	Describe(pad) with
+	{
+		Kind = DeviceKind.Deck,
+		Icon = new DeviceIcon { ContentType = DeviceIcon.Png, Data = padPng }
+	},
+	cancellationToken);
+```
+
+- **The descriptor is the full truth.** Like `Model` and `Manufacturer`, `Kind` and `Icon` are replaced on every
+`RegisterDeviceAsync` and `UpdateDeviceAsync`. A descriptor without an icon removes the icon Macro Deck holds,
+and one without a `Kind` shows the device as `Unknown`, so keep setting both on every refresh.
+- **Icon limits.** `image/png`, `image/webp` or `image/jpeg`, at most `DeviceIcon.MaxBytes` (16 KiB). Check
+`DeviceIcon.IsValid`. An icon outside that is ignored with a log entry; the rest of the descriptor still
+applies and the device shows the icon of its `Kind`. SVG is not accepted.
+- **Many devices.** The devices in one `describe` or `devices` reply may carry icons up to
+128 KiB together; icons beyond that are left out of that reply. A single
+`RegisterDeviceAsync` or `UpdateDeviceAsync` carries its own icon, so register devices individually when you
+list many with different icons.
+- **Older hosts** ignore both properties and show the generic icon; older plugins set neither and keep that.
 
 The context is safe to keep until `ShutdownAsync` returns. The contract is transport- and vendor-agnostic;
 no host-internal service crosses the plugin boundary.

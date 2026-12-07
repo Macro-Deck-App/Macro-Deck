@@ -596,7 +596,8 @@ public class DeviceService : IDeviceService
 			ProviderDeviceId = entity.ProviderDeviceId,
 			Model = entity.Model,
 			Manufacturer = entity.Manufacturer,
-			LayoutReference = entity.LayoutReference
+			LayoutReference = entity.LayoutReference,
+			IconVersion = entity.IconVersion
 		};
 	}
 
@@ -652,6 +653,7 @@ public class DeviceService : IDeviceService
 			DeviceFormFactor.Desktop => "desktop",
 			DeviceFormFactor.Tablet => "tablet",
 			DeviceFormFactor.Phone => "phone",
+			DeviceFormFactor.Deck => "deck",
 			_ => "unknown"
 		};
 	}

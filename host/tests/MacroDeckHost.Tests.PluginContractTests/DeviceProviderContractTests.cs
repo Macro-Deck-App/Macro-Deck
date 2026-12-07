@@ -3,6 +3,7 @@ using MacroDeck.Plugin.Hosting.Capabilities.DeviceProvider;
 using MacroDeck.Plugin.Protocol.Capabilities;
 using MacroDeck.Plugin.Protocol.Capabilities.DeviceProvider;
 using MacroDeck.Plugin.Protocol.Handshake;
+using MacroDeck.Plugin.Protocol.Limits;
 using MacroDeck.Plugin.Protocol.Serialization;
 using MacroDeck.Plugin.Protocol.Versioning;
 using MacroDeck.Sdk;
@@ -75,6 +76,68 @@ internal sealed class DeviceProviderContractTests : CapabilityContractFixture
 			Assert.That(device.Capabilities!.KeyCount, Is.EqualTo(32));
 			Assert.That(device.Capabilities.DialCount, Is.EqualTo(4));
 			Assert.That(device.Presence, Is.EqualTo(nameof(DevicePresence.Online)));
+		});
+	}
+
+	[Test]
+	public async Task Describe_carries_the_kind_and_icon_and_a_legacy_descriptor_carries_neither()
+	{
+		var icon = new DeviceIcon { ContentType = DeviceIcon.Png, Data = new byte[DeviceIcon.MaxBytes] };
+		var legacy = new DeviceDescriptor("SERIAL-2", "Pedal");
+		await ConnectAsync([
+				new DeviceProviderCapabilityHandler([
+						new TestDeviceProviderIntegration("Stream Deck",
+							[Deck() with { Kind = DeviceKind.Deck, Icon = icon }, legacy])
+					],
+					TestMetadata.Default)
+			],
+			[Provider()],
+			[CapabilityKinds.DeviceProvider]);
+
+		var data = await InvokeRawAsync(CapabilityKinds.DeviceProvider,
+			ProviderCapabilityId.LocalId,
+			CapabilityOperations.DeviceProvider.Describe);
+
+		var devices = data!.Value.Deserialize<DeviceProviderDescribePayload>(PluginProtocolJson.Options)!.Devices;
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(devices[0].Kind, Is.EqualTo("deck"));
+			Assert.That(devices[0].Icon!.ContentType, Is.EqualTo(DeviceIcon.Png));
+			Assert.That(devices[0].Icon!.Data, Has.Length.EqualTo(DeviceIcon.MaxBytes));
+			Assert.That(devices[1].Kind, Is.Null);
+			Assert.That(devices[1].Icon, Is.Null);
+			Assert.That(DeviceRegistry.Devices[(PluginId, "SERIAL-1")].Kind, Is.EqualTo(DeviceKind.Deck));
+			Assert.That(DeviceRegistry.Devices[(PluginId, "SERIAL-2")].Icon, Is.Null);
+		});
+	}
+
+	[Test]
+	public async Task A_describe_with_many_full_size_icons_stays_within_one_protocol_message()
+	{
+		var icon = new DeviceIcon { ContentType = DeviceIcon.Webp, Data = new byte[DeviceIcon.MaxBytes] };
+		var devices = Enumerable.Range(0, 30)
+			.Select(index => new DeviceDescriptor($"SERIAL-{index}", $"Deck {index}") { Icon = icon })
+			.ToList();
+		await ConnectAsync([
+				new DeviceProviderCapabilityHandler([new TestDeviceProviderIntegration("Stream Deck", devices)],
+					TestMetadata.Default)
+			],
+			[Provider()],
+			[CapabilityKinds.DeviceProvider]);
+
+		var data = await InvokeRawAsync(CapabilityKinds.DeviceProvider,
+			ProviderCapabilityId.LocalId,
+			CapabilityOperations.DeviceProvider.Describe);
+
+		var payload = data!.Value.Deserialize<DeviceProviderDescribePayload>(PluginProtocolJson.Options)!;
+		var iconBytes = payload.Devices.Sum(device => device.Icon?.Data.Length ?? 0);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(payload.Devices, Has.Count.EqualTo(30));
+			Assert.That(iconBytes, Is.LessThanOrEqualTo(ProtocolLimits.MaxDeviceIconBytesPerReply));
+			Assert.That(data.Value.GetRawText().Length, Is.LessThan(ProtocolLimits.MaxMessageBytes));
 		});
 	}
 

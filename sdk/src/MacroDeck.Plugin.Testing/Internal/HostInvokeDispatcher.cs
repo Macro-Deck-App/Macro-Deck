@@ -965,7 +965,11 @@ internal static class HostInvokeDispatcher
 				}
 				: null,
 			ToPresence(dto.Presence),
-			dto.Metadata);
+			dto.Metadata)
+		{
+			Kind = Enum.TryParse<DeviceKind>(dto.Kind, true, out var kind) ? kind : DeviceKind.Unknown,
+			Icon = dto.Icon is { } icon ? new DeviceIcon { ContentType = icon.ContentType, Data = icon.Data } : null
+		};
 	}
 
 	private static DevicePresence ToPresence(string? presence)

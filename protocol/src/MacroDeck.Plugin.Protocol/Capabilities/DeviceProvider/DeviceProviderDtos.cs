@@ -17,6 +17,14 @@ public sealed record DeviceCapabilitiesDto
 		= new Dictionary<string, string>(StringComparer.Ordinal);
 }
 
+/// <summary>Mirrors the SDK's <c>DeviceIcon</c>. <see cref="Data" /> is base64 on the wire.</summary>
+public sealed record DeviceIconDto
+{
+	public required string ContentType { get; init; }
+
+	public required byte[] Data { get; init; }
+}
+
 /// <summary>
 /// Mirrors the SDK's <c>DeviceDescriptor</c>. <see cref="Presence" /> is a string, not the SDK's
 /// <c>DevicePresence</c> enum - see <c>ActionParameterDto</c>'s remarks.
@@ -42,6 +50,13 @@ public sealed record DeviceDescriptorDto
 
 	public IReadOnlyDictionary<string, string> Metadata { get; init; }
 		= new Dictionary<string, string>(StringComparer.Ordinal);
+
+	/// <summary>One of the SDK's <c>DeviceKind</c> member names, lowercase. Absent from a plugin that predates
+	/// it; an unrecognised name reads as <c>unknown</c>.</summary>
+	public string? Kind { get; init; }
+
+	/// <summary>Absent from a plugin that predates it, or when the device has no icon.</summary>
+	public DeviceIconDto? Icon { get; init; }
 }
 
 /// <summary>The full result of the <c>device-provider</c> capability's <c>describe</c> operation.</summary>

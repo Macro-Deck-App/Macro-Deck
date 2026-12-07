@@ -17,6 +17,7 @@ const FORM_FACTOR_ICONS: Record<DeviceFormFactor, string> = {
   phone: 'device-phone',
   tablet: 'device-tablet',
   desktop: 'device-desktop',
+  deck: 'grid',
   unknown: 'monitor-smartphone',
 };
 
@@ -55,7 +56,7 @@ export const DEVICES_FILTER_KEY = 'md.devices.filters';
 
 const FILTER_CLIENT_TYPES: readonly DeviceClientType[] = ['native', 'web-client', 'admin-ui'];
 
-const FORM_FACTOR_ORDER: readonly DeviceFormFactor[] = ['phone', 'tablet', 'desktop', 'unknown'];
+const FORM_FACTOR_ORDER: readonly DeviceFormFactor[] = ['phone', 'tablet', 'desktop', 'deck', 'unknown'];
 
 const CLIENT_TYPE_ORDER: readonly DeviceClientType[] = ['native', 'web-client', 'admin-ui', 'provider', 'unknown'];
 
@@ -299,6 +300,10 @@ export class DevicesPageComponent implements OnInit {
       return 'grid';
     }
     return FORM_FACTOR_ICONS[device.formFactor] ?? FORM_FACTOR_ICONS.unknown;
+  }
+
+  deviceIconUrl(device: Device): string | null {
+    return device.iconVersion ? this.api.getDeviceIconUrl(device.id, device.iconVersion) : null;
   }
 
   isFilterChecked(token: string): boolean {

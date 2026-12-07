@@ -1,4 +1,5 @@
 using MacroDeck.Sdk.Batteries;
+using MacroDeck.Sdk.Devices;
 
 namespace MacroDeck.Plugin.Protocol.Limits;
 
@@ -9,6 +10,14 @@ namespace MacroDeck.Plugin.Protocol.Limits;
 public static class ProtocolLimits
 {
 	public const int MaxMessageBytes = 256 * 1024;
+
+	/// <summary>Bounds one device icon, raw.</summary>
+	public const int MaxDeviceIconBytes = DeviceIcon.MaxBytes;
+
+	/// <summary>Bounds the raw icon bytes one <c>describe</c> or <c>devices</c> reply carries across all its
+	/// devices, so the reply with base64 overhead stays below <see cref="MaxMessageBytes" />. Icons past it
+	/// are left out of that reply.</summary>
+	public const int MaxDeviceIconBytesPerReply = 128 * 1024;
 
 	// Post-base64, since JSON is the mandatory encoding for asset chunks.
 	public const int MaxAssetBytes = 8 * 1024 * 1024;

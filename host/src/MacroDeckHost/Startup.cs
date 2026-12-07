@@ -606,6 +606,7 @@ public class Startup
 		services.AddScoped<IUserRepository, UserRepository>();
 		services.AddScoped<IRefreshTokenRepository, RefreshTokenRepository>();
 		services.AddScoped<IDeviceRepository, DeviceRepository>();
+		services.AddScoped<IDeviceIconRepository, DeviceIconRepository>();
 		services.AddScoped<IDeviceService, DeviceService>();
 		// Singleton beside the scoped auth service: a one-time device credential is minted in one
 		// request and spent in the next, so it cannot live on a per-request object (issue #727).

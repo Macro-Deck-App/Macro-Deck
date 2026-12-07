@@ -2157,6 +2157,10 @@ export class ApiService {
     return version ? `${url}?v=${encodeURIComponent(version)}` : url;
   }
 
+  getDeviceIconUrl(deviceId: string, version: string): string {
+    return `${this.baseUrl}/api/devices/${encodeURIComponent(deviceId)}/icon?v=${encodeURIComponent(version)}`;
+  }
+
   getWeatherInstances(): Promise<GetWeatherInstancesResponse | null> {
     return this.invokeResult<GetWeatherInstancesResponse>('GetWeatherInstances');
   }

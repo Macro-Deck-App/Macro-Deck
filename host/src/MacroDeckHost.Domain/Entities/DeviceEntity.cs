@@ -74,5 +74,7 @@ public class DeviceEntity : BaseEntity
 	// host makes its one starter profile decision. A full-entity save never writes it back.
 	public bool StarterProfilePending { get; set; }
 
+	public string? IconVersion { get; set; }
+
 	public bool IsProviderDevice => !string.IsNullOrEmpty(ProviderId);
 }

@@ -15,7 +15,7 @@ partial class DatabaseContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261205211514_AddDevicePinned";
+    public override string LastMigrationId => "20261207113431_AddDeviceIcon";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -80,6 +80,10 @@ partial class DatabaseContextModelSnapshot : ModelSnapshot
                     .HasColumnType("INTEGER")
                     .HasDefaultValue(0)
                     .HasColumnName("d_form_factor");
+
+                b.Property<string>("IconVersion")
+                    .HasColumnType("TEXT")
+                    .HasColumnName("d_icon_version");
 
                 b.Property<DateTime>("LastSeenAt")
                     .HasColumnType("TEXT")
@@ -184,6 +188,32 @@ partial class DatabaseContextModelSnapshot : ModelSnapshot
                     .HasDatabaseName("ux_device_provider_identity");
 
                 b.ToTable("device");
+            });
+
+        modelBuilder.Entity("MacroDeckHost.Domain.Entities.DeviceIconEntity", b =>
+            {
+                b.Property<Guid>("Id")
+                    .HasColumnType("TEXT")
+                    .HasColumnName("di_id");
+
+                b.Property<string>("ContentType")
+                    .IsRequired()
+                    .HasColumnType("TEXT")
+                    .HasColumnName("di_content_type");
+
+                b.Property<DateTime>("CreatedAt")
+                    .HasColumnType("TEXT")
+                    .HasColumnName("di_created_at");
+
+                b.Property<byte[]>("Data")
+                    .IsRequired()
+                    .HasColumnType("BLOB")
+                    .HasColumnName("di_data");
+
+                b.HasKey("Id")
+                    .HasName("pk_device_icon");
+
+                b.ToTable("device_icon");
             });
 
         modelBuilder.Entity("MacroDeckHost.Domain.Entities.IntegrationConfigEntryEntity", b =>
@@ -556,6 +586,15 @@ partial class DatabaseContextModelSnapshot : ModelSnapshot
                     .HasDatabaseName("ux_app_user_username");
 
                 b.ToTable("app_user");
+            });
+
+        modelBuilder.Entity("MacroDeckHost.Domain.Entities.DeviceIconEntity", b =>
+            {
+                b.HasOne("MacroDeckHost.Domain.Entities.DeviceEntity", null)
+                    .WithOne()
+                    .HasForeignKey("MacroDeckHost.Domain.Entities.DeviceIconEntity", "Id")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
             });
 #pragma warning restore 612, 618
     }

@@ -446,6 +446,24 @@ describe('DevicesPageComponent', () => {
       expect(iconOf('Unknown browser').classList).toContain('icon-monitor-smartphone');
     });
 
+    it('shows the picture the provider gave the device instead of a built-in icon', async () => {
+      configure([
+        providedDevice({ formFactor: 'deck', iconVersion: 'abc123' }),
+        providedDevice({ id: 'd2', name: 'Plain deck', formFactor: 'deck' }),
+      ]);
+      integrationsSignal.set([integration('com.example.deck', 'Example Deck Plugin')]);
+      fixture = await create();
+
+      const rowOf = (name: string): HTMLElement => Array.from(
+        fixture.nativeElement.querySelectorAll('.devices-row') as NodeListOf<HTMLElement>,
+      ).find(row => row.textContent?.includes(name))!;
+      const image = rowOf('Hardware Deck').querySelector('img.devices-icon-image') as HTMLImageElement;
+      expect(image.getAttribute('src')).toBe(TestBed.inject(ApiService).getDeviceIconUrl('d1', 'abc123'));
+      expect(rowOf('Hardware Deck').querySelector('.devices-icon')).toBeNull();
+      expect(rowOf('Plain deck').querySelector('img.devices-icon-image')).toBeNull();
+      expect(rowOf('Plain deck').querySelector('.devices-icon')!.classList).toContain('icon-grid');
+    });
+
     it('shows the generic integration icon when the provider has none of its own', async () => {
       configure([providedDevice()]);
       integrationsSignal.set([integration('com.example.deck', 'Example Deck Plugin')]);

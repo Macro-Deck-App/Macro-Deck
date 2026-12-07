@@ -161,7 +161,11 @@
                 [ariaLabel]="'macrodeck.app:Settings.Devices.Selection.CheckboxAriaLabel' | translate:{ name: device.name }"
                 [title]="canSelect(device) ? '' : ('macrodeck.app:Settings.Devices.Selection.ThisDeviceDisabledTitle' | translate)" />
             }
-            <span class="devices-icon icon icon-{{ deviceIcon(device) }} icon-lg"></span>
+            @if (deviceIconUrl(device); as iconUrl) {
+              <img class="devices-icon-image" [src]="iconUrl" alt="">
+            } @else {
+              <span class="devices-icon icon icon-{{ deviceIcon(device) }} icon-lg"></span>
+            }
 
             <div class="devices-name-col">
               <span class="devices-name-line">
