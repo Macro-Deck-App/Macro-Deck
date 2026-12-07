@@ -19,7 +19,7 @@ import {
 } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 
-import { ActionFlow, AppStrings, GridWidget, WidgetData, fromEditorJson, toEditorJson } from '@macro-deck/runtime';
+import { ActionFlow, AppStrings, GridWidget, WidgetData, WidgetType, fromEditorJson, toEditorJson } from '@macro-deck/runtime';
 import { ButtonComponent, IWidgetEditorComponent, LocalizationService, ProfileService, SegmentedControlComponent, SegmentedOption, ToastService, TranslatePipe, WidgetRegistryService } from '@shared';
 import { CursorPositionComponent } from '../../cursor-position/cursor-position.component';
 import { DetailPageComponent } from '../../detail-page/detail-page.component';
@@ -67,6 +67,13 @@ export class WidgetEditorPageComponent implements OnInit, OnDestroy, ConfirmsNav
 
   readonly widget = signal<GridWidget | null>(null);
   private readonly widgetId = signal<string | null>(null);
+
+  private readonly batchIds = signal<string[]>([]);
+  readonly batchCount = computed(() => this.batchIds().length);
+  readonly batchMode = computed(() => this.batchCount() > 1);
+  readonly batchBanner = computed(() =>
+    this.localization.translateKey(AppStrings.WidgetEditor.Page.BatchBanner, { count: this.batchCount() }));
+  readonly batchButtonNotice = computed(() => this.widget()?.type === WidgetType.ActionButton);
 
   readonly mode = signal<'visual' | 'json'>('visual');
   readonly modeOptions = computed<SegmentedOption[]>(() => [
@@ -116,6 +123,10 @@ export class WidgetEditorPageComponent implements OnInit, OnDestroy, ConfirmsNav
   private readonly saveClosesEditor = computed(() => this.shiftHeld() && this.saveHovered());
 
   readonly saveLabel = computed(() => {
+    if (this.batchMode()) {
+      return this.localization.translateKey(AppStrings.WidgetEditor.Page.BatchApplyLabel, { count: this.batchCount() });
+    }
+
     return this.saveClosesEditor()
       ? this.localization.translateKey(AppStrings.WidgetEditor.Page.SaveAndCloseLabel)
       : this.localization.translateKey(AppStrings.WidgetEditor.Page.SaveLabel);
@@ -123,9 +134,18 @@ export class WidgetEditorPageComponent implements OnInit, OnDestroy, ConfirmsNav
 
   readonly saveVisible = computed(() => this.dirty());
 
+  readonly leaveSaveLabel = computed(() => {
+    if (!this.canSave()) return '';
+    return this.batchMode()
+      ? this.saveLabel()
+      : this.localization.translateKey(AppStrings.WidgetEditor.Page.SaveAndCloseLabel);
+  });
+
   readonly leaveMessage = computed(() =>
     this.canSave()
-      ? this.localization.translateKey(AppStrings.WidgetEditor.Page.UnsavedChangesMessage)
+      ? this.localization.translateKey(this.batchMode()
+        ? AppStrings.WidgetEditor.Page.BatchUnsavedChangesMessage
+        : AppStrings.WidgetEditor.Page.UnsavedChangesMessage)
       : this.localization.translateKey(AppStrings.WidgetEditor.Page.UnsavedChangesIncompleteMessage));
 
   private editorRef: ComponentRef<IWidgetEditorComponent> | null = null;
@@ -185,7 +205,15 @@ export class WidgetEditorPageComponent implements OnInit, OnDestroy, ConfirmsNav
     this.widgetProfileId.set(this.folderService.loadedFolderProfileId);
     this.lastLiveData = structuredClone(widget.data);
     this.widget.set({ ...widget, data: { ...widget.data } });
+    this.batchIds.set(this.readBatchIds(widget));
     this.followLiveWidget();
+  }
+
+  private readBatchIds(widget: GridWidget): string[] {
+    const requested = (this.route.snapshot.queryParamMap.get('batch') ?? '').split(',').filter(id => id.length > 0);
+    const others = [...new Set(requested)]
+      .filter(id => id !== widget.id && this.folderService.findWidget(id)?.type === widget.type);
+    return others.length > 0 ? [widget.id, ...others] : [];
   }
 
   private followLiveWidget(): void {
@@ -218,7 +246,9 @@ export class WidgetEditorPageComponent implements OnInit, OnDestroy, ConfirmsNav
   }
 
   private onLiveWidgetChanged(live: GridWidget | null): void {
-    if (!live || !this.editorRef) return;
+    // A batch edit diffs the draft against the opened state and the host applies that to each
+    // widget's own stored data, so adopting a foreign write here would lose it or fan it out.
+    if (!live || !this.editorRef || this.batchMode()) return;
     if (this.lastLiveData && deepEqual(this.lastLiveData, live.data)) return;
 
     const patch = diffWidgetData(this.lastLiveData, live.data);
@@ -333,7 +363,7 @@ export class WidgetEditorPageComponent implements OnInit, OnDestroy, ConfirmsNav
   }
 
   async onSave(event?: MouseEvent): Promise<void> {
-    const close = event?.shiftKey === true;
+    const close = event?.shiftKey === true || this.batchMode();
     const saved = await this.save();
     if (saved && close) {
       this.requestClose();
@@ -393,6 +423,7 @@ export class WidgetEditorPageComponent implements OnInit, OnDestroy, ConfirmsNav
     // never overwrite a valid widget configuration" true by construction rather than by timing.
     if (this.mode() === 'json' && !this.applyJson()) return false;
     widget = this.widget()!;
+    if (this.batchMode()) return this.applyBatch(widget);
 
     this.saving.set(true);
     const saved = await this.folderService.updateWidget(widget.id, { data: { ...widget.data } });
@@ -404,6 +435,31 @@ export class WidgetEditorPageComponent implements OnInit, OnDestroy, ConfirmsNav
     }
 
     this.markSaved();
+    await this.settleCutSource(widget);
+    return true;
+  }
+
+  private async applyBatch(widget: GridWidget): Promise<boolean> {
+    const baseline = this.editorRef?.instance.editBaseline?.() ?? this.savedData;
+    if (!baseline) return false;
+
+    this.saving.set(true);
+    const result = await this.folderService.batchEditWidgets(widget.id, this.batchIds(), baseline, widget.data);
+    this.saving.set(false);
+
+    if (!result.success) {
+      this.toasts.show(
+        result.error?.message || this.localization.translateKey(AppStrings.WidgetEditor.Page.BatchFailedToast),
+        { variant: 'error' });
+      return false;
+    }
+
+    this.markSaved();
+    if (result.skipped) {
+      this.toasts.show(this.localization.translateKey(AppStrings.WidgetEditor.Page.BatchSkippedToast), {
+        variant: 'warning',
+      });
+    }
     await this.settleCutSource(widget);
     return true;
   }

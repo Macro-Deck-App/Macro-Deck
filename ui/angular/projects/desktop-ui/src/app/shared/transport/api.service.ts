@@ -266,6 +266,8 @@ import {
   OpenWidgetUiSessionRequest,
   OpenWidgetUiSessionResponse,
   PairingCodeResponse,
+  BatchEditWidgetsRequest,
+  BatchEditWidgetsResponse,
   PasteWidgetStyleRequest,
   PasteWidgetStyleResponse,
   PluginInstallActionResponse,
@@ -1983,6 +1985,10 @@ export class ApiService {
 
   pasteWidgetStyle(request: PasteWidgetStyleRequest): Promise<PasteWidgetStyleResponse> {
     return this.http('POST', '/api/widgets/style/paste', request);
+  }
+
+  batchEditWidgets(request: BatchEditWidgetsRequest): Promise<BatchEditWidgetsResponse> {
+    return this.http('POST', '/api/widgets/batch/edit', request);
   }
 
   createWidgetFromApplication(request: CreateWidgetFromApplicationRequest): Promise<CreateWidgetResponse> {

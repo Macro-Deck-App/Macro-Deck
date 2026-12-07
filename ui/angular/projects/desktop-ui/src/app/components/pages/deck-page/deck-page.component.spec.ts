@@ -709,6 +709,17 @@ describe('DeckPageComponent copy and paste style', () => {
     };
   });
 
+  it('opens the editor on the first widget of a selection and names the others to edit with it', () => {
+    const component = createComponent();
+    const router = TestBed.inject(Router) as unknown as { navigate: jasmine.Spy };
+    selection.setMany(['w1', 'w2', 'w3'], false);
+
+    component.onWidgetsEdit(widgets);
+
+    expect(router.navigate).toHaveBeenCalledOnceWith(['/deck/widgets', 'w1'], { queryParams: { batch: 'w2,w3' } });
+    expect(selection.count()).toBe(0);
+  });
+
   for (const modifier of [{ ctrlKey: true }, { metaKey: true }]) {
     const name = 'ctrlKey' in modifier ? 'Ctrl' : 'Cmd';
 

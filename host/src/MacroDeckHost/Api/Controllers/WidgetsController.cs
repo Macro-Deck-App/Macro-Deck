@@ -49,6 +49,7 @@ public class WidgetsController : ControllerBase
 
 	private readonly IUiTransportMessageHandler<CopyWidgetStyleRequest, CopyWidgetStyleResponse> _copyWidgetStyle;
 	private readonly IUiTransportMessageHandler<PasteWidgetStyleRequest, PasteWidgetStyleResponse> _pasteWidgetStyle;
+	private readonly IUiTransportMessageHandler<BatchEditWidgetsRequest, BatchEditWidgetsResponse> _batchEditWidgets;
 
 	private readonly IWidgetPortabilityService _portability;
 
@@ -72,7 +73,8 @@ public class WidgetsController : ControllerBase
 			getWidgetTypeFavorites,
 		IUiTransportMessageHandler<SetWidgetTypeFavoriteRequest, SetWidgetTypeFavoriteResponse> setWidgetTypeFavorite,
 		IUiTransportMessageHandler<CopyWidgetStyleRequest, CopyWidgetStyleResponse> copyWidgetStyle,
-		IUiTransportMessageHandler<PasteWidgetStyleRequest, PasteWidgetStyleResponse> pasteWidgetStyle)
+		IUiTransportMessageHandler<PasteWidgetStyleRequest, PasteWidgetStyleResponse> pasteWidgetStyle,
+		IUiTransportMessageHandler<BatchEditWidgetsRequest, BatchEditWidgetsResponse> batchEditWidgets)
 	{
 		_createWidget = createWidget;
 		_createWidgetFromApplication = createWidgetFromApplication;
@@ -92,6 +94,7 @@ public class WidgetsController : ControllerBase
 		_setWidgetTypeFavorite = setWidgetTypeFavorite;
 		_copyWidgetStyle = copyWidgetStyle;
 		_pasteWidgetStyle = pasteWidgetStyle;
+		_batchEditWidgets = batchEditWidgets;
 	}
 
 	[HttpGet("schemas")]
@@ -198,6 +201,12 @@ public class WidgetsController : ControllerBase
 	public Task<PasteWidgetStyleResponse> PasteStyle(PasteWidgetStyleRequest body, CancellationToken ct)
 	{
 		return _pasteWidgetStyle.Handle(body, ct).AsTask();
+	}
+
+	[HttpPost("batch/edit")]
+	public Task<BatchEditWidgetsResponse> BatchEdit(BatchEditWidgetsRequest body, CancellationToken ct)
+	{
+		return _batchEditWidgets.Handle(body, ct).AsTask();
 	}
 
 	[HttpDelete("{id}")]

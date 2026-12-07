@@ -145,6 +145,17 @@ describe('WidgetContextMenuComponent', () => {
       expect(scopeChoices.map(c => c.id)).toEqual(['pin-profile', 'pin-subtree']);
     });
 
+    it('offers editing the whole selection first when it can be edited together', () => {
+      fixture.componentRef.setInput('mode', 'widget');
+      fixture.componentRef.setInput('selectionCount', 3);
+      fixture.componentRef.setInput('canEditSelection', true);
+      fixture.detectChanges();
+
+      const items = component.menuItems();
+      expect(items[0].id).toBe('edit');
+      expect(items[0].label).toBe('Edit 3 widgets');
+    });
+
     it('offers Unpin for a 2+ selection only when any member is pinned', () => {
       fixture.componentRef.setInput('mode', 'widget');
       fixture.componentRef.setInput('selectionCount', 2);

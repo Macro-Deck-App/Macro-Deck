@@ -70,6 +70,10 @@ public static class WidgetStyleJson
 
 	public static IReadOnlyList<string> ProviderKeys { get; } = [Border];
 
+	internal static IReadOnlyList<string> ObjectKeys => _objectKeys;
+
+	internal static IReadOnlyList<string> IconKeys => _iconKeys;
+
 	public static IReadOnlyList<string> ProviderKeysWithBackground { get; } = [BackgroundColor, Border];
 
 	public static IReadOnlyList<string>? BuiltInKeys(string type)
@@ -215,7 +219,7 @@ public static class WidgetStyleJson
 		return changed;
 	}
 
-	private static List<JsonObject> StateEntries(JsonObject data)
+	internal static List<JsonObject> StateEntries(JsonObject data)
 	{
 		var states = (data["states"] as JsonArray ?? []).OfType<JsonObject>();
 		var backup = ((data["manualStateBackup"] as JsonObject)?["states"] as JsonArray ?? []).OfType<JsonObject>();

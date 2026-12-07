@@ -84,6 +84,19 @@ class NormalizingWidgetEditorComponent implements IWidgetEditorComponent, OnInit
   }
 }
 
+@Component({ selector: 'app-baseline-widget-editor', standalone: true, changeDetection: ChangeDetectionStrategy.Eager,
+ template: '' })
+class BaselineWidgetEditorComponent implements IWidgetEditorComponent {
+  @Input({ required: true }) widget!: GridWidget;
+  @Input() unsavedChanges = false;
+  @Output() save = new EventEmitter<Partial<WidgetData>>();
+  @Output() close = new EventEmitter<void>();
+
+  editBaseline(): WidgetData {
+    return { style: 'digital' } as ClockData;
+  }
+}
+
 @Component({ selector: 'app-widget-json-editor', standalone: true, changeDetection: ChangeDetectionStrategy.Eager,
  template: '' })
 class TestWidgetJsonEditorComponent {
@@ -118,6 +131,7 @@ describe('WidgetEditorPageComponent', () => {
     selectFolder: jasmine.Spy;
     selectedFolderId: ReturnType<typeof signal<string | null>>;
     updateWidget: jasmine.Spy;
+    batchEditWidgets: jasmine.Spy;
     findWidget: (widgetId: string) => GridWidget | undefined;
   };
   let registryStub: { getEditorComponent: jasmine.Spy; getWidgetTypeName: jasmine.Spy };
@@ -125,7 +139,7 @@ describe('WidgetEditorPageComponent', () => {
   let settleCutOrigin: jasmine.Spy;
   let widgetSchemaStub: { schemaFor: jasmine.Spy };
 
-  function createFixture(widgetId = 'w1'): ComponentFixture<WidgetEditorPageComponent> {
+  function createFixture(widgetId = 'w1', batch: string | null = null): ComponentFixture<WidgetEditorPageComponent> {
     TestBed.configureTestingModule({
       providers: [
         provideZonelessChangeDetection(),
@@ -133,7 +147,10 @@ describe('WidgetEditorPageComponent', () => {
         { provide: FolderService, useValue: folderStub },
         { provide: ProfileService, useValue: { profiles: profiles } },
         { provide: WidgetRegistryService, useValue: registryStub },
-        { provide: ActivatedRoute, useValue: { snapshot: { paramMap: { get: () => widgetId } } } },
+        {
+          provide: ActivatedRoute,
+          useValue: { snapshot: { paramMap: { get: () => widgetId }, queryParamMap: { get: () => batch } } },
+        },
         { provide: Router, useValue: routerStub },
         { provide: ActionCutOriginService, useValue: { settle: settleCutOrigin } },
         { provide: WidgetSchemaService, useValue: widgetSchemaStub },
@@ -178,6 +195,7 @@ describe('WidgetEditorPageComponent', () => {
       selectFolder: jasmine.createSpy('selectFolder'),
       selectedFolderId: signal<string | null>('f1'),
       updateWidget: jasmine.createSpy('updateWidget').and.resolveTo(true),
+      batchEditWidgets: jasmine.createSpy('batchEditWidgets').and.resolveTo({ success: true }),
       findWidget: (widgetId: string) =>
         folderStub.folders().flatMap(f => f.widgets).find(w => w.id === widgetId),
     };
@@ -581,6 +599,118 @@ describe('WidgetEditorPageComponent', () => {
       await expectAsync(leaving).toBeResolvedTo(false);
     });
   });
+  describe('editing several widgets at once', () => {
+    async function createBatchFixture(batch = 'w2,w3'): Promise<ComponentFixture<WidgetEditorPageComponent>> {
+      folderStub.folders.set([folder({
+        widgets: [
+          widget(),
+          widget({ id: 'w2', x: 1, data: { showSeconds: true } as ClockData }),
+          widget({ id: 'w3', x: 2 }),
+          widget({ id: 'other-type', x: 3, type: WidgetType.ActionButton }),
+        ],
+      })]);
+      const fixture = createFixture('w1', batch);
+      fixture.detectChanges();
+      await fixture.whenStable();
+      await fixture.whenStable();
+      return fixture;
+    }
+
+    function pushToEdited(data: Partial<ClockData>): void {
+      folderStub.folders.update(folders => folders.map(f => ({
+        ...f,
+        widgets: f.widgets.map(w => w.id === 'w1' ? { ...w, data: { ...w.data, ...data } } : w),
+      })));
+    }
+
+    it('says how many widgets are edited and what is applied', async () => {
+      const fixture = await createBatchFixture();
+      fixture.detectChanges();
+
+      const banner: HTMLElement = fixture.nativeElement.querySelector('.editor-batch-banner');
+      expect(banner.textContent).toContain('Editing 3 widgets');
+      expect(fixture.componentInstance.saveLabel()).toBe('Apply to 3 widgets');
+      expect(fixture.nativeElement.querySelector('.editor-mode-switch')).toBeNull();
+    });
+
+    it('applies the opened state and the draft to every selected widget, then leaves without asking', async () => {
+      const fixture = await createBatchFixture();
+      editData(fixture);
+
+      await fixture.componentInstance.onSave(new MouseEvent('click'));
+      fixture.nativeElement.querySelector('.dp-surface').dispatchEvent(new Event('animationend'));
+      await fixture.whenStable();
+
+      expect(folderStub.batchEditWidgets)
+        .toHaveBeenCalledOnceWith('w1', ['w1', 'w2', 'w3'], {}, { showDate: true });
+      expect(folderStub.updateWidget).not.toHaveBeenCalled();
+      expect(fixture.componentInstance.hasUnsavedChanges()).toBeFalse();
+      expect(routerStub.navigate).toHaveBeenCalledWith(['/deck']);
+    });
+
+    it('stays in the editor with the draft when the changes could not be applied', async () => {
+      folderStub.batchEditWidgets.and.resolveTo({ success: false, error: { code: 'X', message: 'Refused' } });
+      const fixture = await createBatchFixture();
+      const toasts = spyOn(TestBed.inject(ToastService), 'show');
+      editData(fixture);
+
+      await fixture.componentInstance.onSave(new MouseEvent('click'));
+
+      expect(toasts).toHaveBeenCalledOnceWith('Refused', { variant: 'error' });
+      expect(fixture.componentInstance.hasUnsavedChanges()).toBeTrue();
+      expect(routerStub.navigate).not.toHaveBeenCalled();
+    });
+
+    it('tells the user when part of the edit is only possible per widget', async () => {
+      folderStub.batchEditWidgets.and.resolveTo({ success: true, skipped: true });
+      const fixture = await createBatchFixture();
+      const toasts = spyOn(TestBed.inject(ToastService), 'show');
+      editData(fixture);
+
+      await fixture.componentInstance.onSave(new MouseEvent('click'));
+
+      expect(toasts).toHaveBeenCalledOnceWith(jasmine.stringContaining('Some changes were not applied'), { variant: 'warning' });
+    });
+
+    for (const dirty of [false, true]) {
+      it(`does not take over a change made elsewhere to the shown widget while the draft is ${dirty ? 'dirty' : 'clean'}`, async () => {
+        const fixture = await createBatchFixture();
+        if (dirty) editData(fixture);
+
+        pushToEdited({ showSeconds: true });
+        await fixture.whenStable();
+        editData(fixture);
+        await fixture.componentInstance.onSave(new MouseEvent('click'));
+
+        const [, , baseline, edited] = folderStub.batchEditWidgets.calls.mostRecent().args;
+        expect(baseline).toEqual({});
+        expect((edited as ClockData).showSeconds).toBeUndefined();
+      });
+    }
+
+    it('edits a single widget as before when the others are gone or of another type', async () => {
+      const fixture = await createBatchFixture('missing,other-type,w1');
+      editData(fixture);
+
+      await fixture.componentInstance.onSave(new MouseEvent('click'));
+
+      expect(fixture.nativeElement.querySelector('.editor-batch-banner')).toBeNull();
+      expect(folderStub.updateWidget).toHaveBeenCalledTimes(1);
+      expect(folderStub.batchEditWidgets).not.toHaveBeenCalled();
+    });
+
+    it('sends the baseline the editor composed from its first tree rather than the stored data', async () => {
+      registryStub.getEditorComponent.and.resolveTo(BaselineWidgetEditorComponent);
+      const fixture = await createBatchFixture();
+      editData(fixture);
+
+      await fixture.componentInstance.onSave(new MouseEvent('click'));
+
+      const [, , baseline] = folderStub.batchEditWidgets.calls.mostRecent().args;
+      expect(baseline).toEqual({ style: 'digital' });
+    });
+  });
+
   describe('following the widget while it is open', () => {
     function push(data: Partial<ClockData>): void {
       folderStub.folders.update(folders => folders.map(f => ({

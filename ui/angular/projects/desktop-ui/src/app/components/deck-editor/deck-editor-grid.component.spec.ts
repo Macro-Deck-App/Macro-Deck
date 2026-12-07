@@ -492,6 +492,37 @@ describe('DeckEditorGridComponent', () => {
       expect(event.defaultPrevented).toBeTrue();
     });
 
+    it('offers editing a selection of one type together and hands it over top-left first', () => {
+      render(
+        [gridWidget({ id: 'b', x: 1, y: 1 }), gridWidget({ id: 'a', x: 0, y: 0 }), gridWidget({ id: 'c', x: 2, y: 0 })],
+        { selectedWidgetIds: new Set(['a', 'b']) },
+      );
+      const edited = collect<GridWidget[]>(component.widgetsEdit);
+      const single = collect(component.widgetEdit);
+
+      mouse(chrome(0), 'contextmenu', { clientX: 5, clientY: 5 });
+      fixture.detectChanges();
+
+      expect(contextMenu()!.canEditSelection()).toBeTrue();
+
+      component.onContextMenuAction('edit');
+
+      expect(edited.map(widgets => widgets.map(w => w.id))).toEqual([['a', 'b']]);
+      expect(single).toEqual([]);
+    });
+
+    it('does not offer editing a selection of different widget types together', () => {
+      render(
+        [gridWidget({ id: 'a', x: 0 }), gridWidget({ id: 'b', x: 1, type: WidgetType.Clock })],
+        { selectedWidgetIds: new Set(['a', 'b']) },
+      );
+
+      mouse(chrome(0), 'contextmenu', { clientX: 5, clientY: 5 });
+      fixture.detectChanges();
+
+      expect(contextMenu()!.canEditSelection()).toBeFalse();
+    });
+
     it('opens no editing context menu outside edit mode', () => {
       render([gridWidget()], { editMode: false });
 

@@ -135,6 +135,17 @@ export interface PasteWidgetStyleRequest {
 
 export interface PasteWidgetStyleResponse extends ResultResponse {}
 
+export interface BatchEditWidgetsRequest {
+  editedWidgetId: string;
+  widgetIds: string[];
+  baselineData: string;
+  editedData: string;
+}
+
+export interface BatchEditWidgetsResponse extends ResultResponse {
+  skipped?: boolean;
+}
+
 export interface UpdateWidgetResponse extends ResultResponse {
   widget?: IpcWidget;
 }

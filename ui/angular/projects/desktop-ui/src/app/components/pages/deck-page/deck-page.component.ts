@@ -360,6 +360,16 @@ export class DeckPageComponent {
     void this.router.navigate(['/deck/widgets', widget.id]);
   }
 
+  onWidgetsEdit(widgets: GridWidget[]): void {
+    const [first, ...others] = widgets;
+    if (!first) return;
+
+    this.selection.clear();
+    void this.router.navigate(['/deck/widgets', first.id], {
+      queryParams: others.length > 0 ? { batch: others.map(w => w.id).join(',') } : undefined,
+    });
+  }
+
   onWidgetCopy(widget: GridWidget): void {
     const folderId = this.folderService.selectedFolderId();
     if (!folderId) return;
