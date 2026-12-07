@@ -182,6 +182,14 @@ are listed in the descriptor's `capabilityKinds`:
   the optional `isShareable` (`VariableDefinition.IsShareable`), additively in major `3` and within each
   kind's capability version. An absent `role` means no role and an absent `isShareable` means `true`,
   which is what a plugin built before them sends; an older host ignores both.
+- `DeviceDescriptorDto` (the `device-provider` `describe` and `devices` replies and the `devices` host
+  API's `register` and `update`) gained the optional `kind` (`DeviceKind` as its lower-case name: `unknown`,
+  `desktop`, `tablet`, `phone`, `deck`) and `icon` (`contentType` and base64 `data`: PNG, WebP or JPEG, at
+  most 16 KiB), additively in major `3` and within capability version `1`. Absent means no kind and no icon,
+  and an unrecognised `kind` reads as `unknown`, which is what a plugin built before them sends; an older
+  host ignores both. A host drops an invalid icon and keeps the rest of the descriptor. The icons in one
+  reply total at most 128 KiB; the plugin SDK leaves out any beyond that. See
+  [Devices](/features/devices/).
 - `ActionDescriptorDto` gained the optional `riskCategory` (`IActionDefinition.RiskCategory` as its
   lower-case name: `scripts`, `programs`, `input`, `network`, `files`, `power`), additively in major `3`
   and within capability version `1`. An absent or unknown value means none, which is what a plugin built

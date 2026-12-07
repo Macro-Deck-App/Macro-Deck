@@ -30,6 +30,7 @@ public class ProviderDeviceStarterProfileTests
 {
 	private const string ProviderId = "com.example.deck";
 
+	private readonly InMemoryDeviceIconRepository _icons = new();
 	private InMemoryDeviceRepository _devices = null!;
 	private ProfileCache _cache = null!;
 	private FolderCache _folderCache = null!;
@@ -59,6 +60,7 @@ public class ProviderDeviceStarterProfileTests
 		var secrets = new FakeSecretService();
 		var services = new ServiceCollection();
 		services.AddSingleton<IDeviceRepository>(_devices);
+		services.AddSingleton<IDeviceIconRepository>(_icons);
 		services.AddSingleton<IMediator>(_mediator);
 		services.AddSingleton<IProfileCache>(_cache);
 		services.AddSingleton<IFolderCache>(_folderCache);

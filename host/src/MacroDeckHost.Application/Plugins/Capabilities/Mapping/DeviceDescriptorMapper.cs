@@ -17,7 +17,18 @@ public static class DeviceDescriptorMapper
 			dto.LayoutReference,
 			ToCapabilities(dto.Capabilities),
 			ToPresence(dto.Presence),
-			dto.Metadata);
+			dto.Metadata)
+		{
+			Kind = ToKind(dto.Kind),
+			Icon = dto.Icon is { } icon ? new DeviceIcon { ContentType = icon.ContentType, Data = icon.Data } : null
+		};
+	}
+
+	/// <summary>An unrecognised kind name is <see cref="DeviceKind.Unknown" />, never a failure, for the same
+	/// reason as <see cref="ToPresence" />.</summary>
+	public static DeviceKind ToKind(string? kind)
+	{
+		return Enum.TryParse<DeviceKind>(kind, true, out var parsed) ? parsed : DeviceKind.Unknown;
 	}
 
 	/// <summary>An unrecognised presence name is <see cref="DevicePresence.Unknown" />, never a failure -

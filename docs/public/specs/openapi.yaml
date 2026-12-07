@@ -18,6 +18,8 @@ x-macrodeck-protocol-versions:
 # Drift anchor: MacroDeck.Plugin.Protocol.Limits.ProtocolLimits (camelCase, expanded numeric values)
 x-macrodeck-limits:
   maxMessageBytes: 262144
+  maxDeviceIconBytes: 16384
+  maxDeviceIconBytesPerReply: 131072
   maxAssetBytes: 8388608
   maxAssetChunkBytes: 65536
   maxInboundQueueDepth: 256

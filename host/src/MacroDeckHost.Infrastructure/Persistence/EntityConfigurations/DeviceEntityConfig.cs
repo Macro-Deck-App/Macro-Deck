@@ -56,6 +56,7 @@ public class DeviceEntityConfig : BaseEntityConfig<DeviceEntity>
 			.HasColumnName(ColumnPrefix + "pinned")
 			.HasDefaultValue(false)
 			.ValueGeneratedNever();
+		builder.Property(x => x.IconVersion).HasColumnName(ColumnPrefix + "icon_version");
 		builder.Property(x => x.ProviderId).HasColumnName(ColumnPrefix + "provider_id");
 		builder.Property(x => x.ProviderDeviceId).HasColumnName(ColumnPrefix + "provider_device_id");
 		builder.Property(x => x.Model).HasColumnName(ColumnPrefix + "model");

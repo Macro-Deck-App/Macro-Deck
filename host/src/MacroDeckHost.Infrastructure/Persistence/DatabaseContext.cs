@@ -45,6 +45,8 @@ public class DatabaseContext : DbContext
 
 	public DbSet<DeviceEntity> Devices => Set<DeviceEntity>();
 
+	public DbSet<DeviceIconEntity> DeviceIcons => Set<DeviceIconEntity>();
+
 	public DbSet<PluginAccessTokenEntity> PluginAccessTokens => Set<PluginAccessTokenEntity>();
 
 	public DbSet<McpAccessTokenEntity> McpAccessTokens => Set<McpAccessTokenEntity>();

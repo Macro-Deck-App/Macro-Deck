@@ -402,7 +402,7 @@ To register a resource, call `register-resource` first. On `uploadRequired`, sen
 | Operation | Arguments | Meaning |
 | --- | --- | --- |
 | `register` | a `DeviceDescriptor` | Registers a device, or re-registers a known provider-local id as the same device. |
-| `update` | a `DeviceDescriptor` | Refreshes a registered device's metadata. |
+| `update` | a `DeviceDescriptor` | Refreshes a registered device's metadata, including `kind` and `icon`. |
 | `presence` | `deviceId`, `presence` | Reports whether the device is reachable. |
 | `unregister` | `deviceId` | Withdraws the device from this session; the device is retained. |
 | `interaction` | `sessionId`, `kind`, `widgetId`, `controlIndex`, `value`, `surfaceRevision`, `data` | Reports a hardware interaction; returns a `DeviceInteractionResult`. |
@@ -1111,6 +1111,7 @@ Advertised at runtime in the protocol descriptor and again in the session respon
 | Limit | Value |
 | --- | --- |
 | `maxMessageBytes` | 256 KiB |
+| `maxDeviceIconBytes` / `maxDeviceIconBytesPerReply` | 16 KiB / 128 KiB (a device icon, and the icons of one `describe` or `devices` reply together; fixed by the protocol, not advertised in the descriptor) |
 | `maxAssetBytes` | 8 MiB |
 | `maxAssetChunkBytes` | 64 KiB |
 | `maxInboundQueueDepth` / `maxOutboundQueueDepth` | 256 |

@@ -25,4 +25,19 @@ public sealed record DeviceDescriptor(
 	string? LayoutReference = null,
 	DeviceCapabilities? Capabilities = null,
 	DevicePresence Presence = DevicePresence.Online,
-	IReadOnlyDictionary<string, string>? Metadata = null);
+	IReadOnlyDictionary<string, string>? Metadata = null)
+{
+	/// <summary>
+	/// What kind of device this is. Like the other fields it is replaced on every <c>RegisterDevice</c> and
+	/// <c>UpdateDeviceAsync</c>, so a descriptor that leaves it out shows the device as
+	/// <see cref="DeviceKind.Unknown" />.
+	/// </summary>
+	public DeviceKind? Kind { get; init; }
+
+	/// <summary>
+	/// The device's own picture. Replaced on every register and update: a descriptor without an icon removes
+	/// the one Macro Deck holds, so a provider that sets an icon keeps setting it on each refresh. A hosts
+	/// older than this property ignores it.
+	/// </summary>
+	public DeviceIcon? Icon { get; init; }
+}

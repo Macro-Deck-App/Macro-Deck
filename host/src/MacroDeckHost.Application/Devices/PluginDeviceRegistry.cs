@@ -8,6 +8,7 @@ using MacroDeckHost.Domain.Entities;
 using MacroDeckHost.Domain.Enums;
 using Mediator;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 // Aliased rather than imported: MacroDeckHost.Application.Auth also declares DeviceRegistration, which
 // would collide with MacroDeck.Sdk.Devices.DeviceRegistration in this file.
 using DeviceSessionGuard = MacroDeckHost.Application.Auth.DeviceSessionGuard;
@@ -28,6 +29,7 @@ public sealed class PluginDeviceRegistry : IPluginDeviceRegistry
 	private readonly ProviderDeviceStarterProfiles _starterProfiles;
 	private readonly TimeProvider _timeProvider;
 	private readonly IIntegrationRegistry? _integrations;
+	private readonly ILogger<PluginDeviceRegistry>? _logger;
 
 	public PluginDeviceRegistry(
 		IServiceScopeFactory scopeFactory,
@@ -38,9 +40,11 @@ public sealed class PluginDeviceRegistry : IPluginDeviceRegistry
 		ProviderDeviceGates gates,
 		ProviderDeviceStarterProfiles starterProfiles,
 		TimeProvider timeProvider,
-		IIntegrationRegistry? integrations = null)
+		IIntegrationRegistry? integrations = null,
+		ILogger<PluginDeviceRegistry>? logger = null)
 	{
 		_integrations = integrations;
+		_logger = logger;
 		_scopeFactory = scopeFactory;
 		_presence = presence;
 		_connectionTracker = connectionTracker;
@@ -62,6 +66,7 @@ public sealed class PluginDeviceRegistry : IPluginDeviceRegistry
 		var localId = Require(device.Id, "The device id must not be empty.");
 		var name = DeviceService.Sanitize(device.Name)
 			?? throw new ArgumentException("The device name must not be empty.", nameof(device));
+		var validIcon = ValidIcon(device);
 
 		await using var scope = _scopeFactory.CreateAsyncScope();
 		var repository = scope.ServiceProvider.GetRequiredService<IDeviceRepository>();
@@ -93,12 +98,14 @@ public sealed class PluginDeviceRegistry : IPluginDeviceRegistry
 
 					Apply(existing, device, name, now);
 					await repository.Create(existing);
+					await StoreIcon(scope, existing.Id, validIcon);
 					_sessionGuard.Track(existing.Id, existing.SessionsRevokedAt);
 				}
 				else
 				{
 					Apply(existing, device, name, now);
 					await repository.Update(existing);
+					await StoreIcon(scope, existing.Id, validIcon);
 				}
 
 				var online = device.Presence == DevicePresence.Online && !IsDisabled(providerId);
@@ -131,6 +138,7 @@ public sealed class PluginDeviceRegistry : IPluginDeviceRegistry
 		var localId = Require(device.Id, "The device id must not be empty.");
 		var name = DeviceService.Sanitize(device.Name)
 			?? throw new ArgumentException("The device name must not be empty.", nameof(device));
+		var validIcon = ValidIcon(device);
 
 		await using var scope = _scopeFactory.CreateAsyncScope();
 		var repository = scope.ServiceProvider.GetRequiredService<IDeviceRepository>();
@@ -146,6 +154,7 @@ public sealed class PluginDeviceRegistry : IPluginDeviceRegistry
 
 				Apply(existing, device, name, _timeProvider.GetUtcNow().UtcDateTime);
 				await repository.Update(existing);
+				await StoreIcon(scope, existing.Id, validIcon);
 
 				var online = device.Presence == DevicePresence.Online && !IsDisabled(providerId);
 				var presenceChanged = _presence.Set(existing.Id, online);
@@ -290,6 +299,8 @@ public sealed class PluginDeviceRegistry : IPluginDeviceRegistry
 
 		entity.Model = device.Model;
 		entity.Manufacturer = device.Manufacturer;
+		entity.FormFactor = ToFormFactor(device.Kind);
+		entity.IconVersion = IntegrationIconVersion.Of(ValidIcon(device)?.Data);
 
 		// A miss leaves the existing snapshot untouched - that is what keeps a fixed-grid device
 		// constraining its profile while its provider is stopped (issue #384). Only a reference that
@@ -312,6 +323,51 @@ public sealed class PluginDeviceRegistry : IPluginDeviceRegistry
 		entity.Capabilities = Serialize(device);
 		entity.ClientType = DeviceClientType.Provider;
 		entity.LastSeenAt = now;
+	}
+
+	private DeviceIcon? ValidIcon(DeviceDescriptor device)
+	{
+		if (device.Icon is not { } icon)
+		{
+			return null;
+		}
+
+		if (icon.IsValid)
+		{
+			return icon;
+		}
+
+		if (_logger is not null)
+		{
+			DeviceLog.InvalidIconIgnored(_logger, device.Id, DeviceIcon.MaxBytes);
+		}
+
+		return null;
+	}
+
+	private static async Task StoreIcon(AsyncServiceScope scope, Guid deviceId, DeviceIcon? icon)
+	{
+		var icons = scope.ServiceProvider.GetRequiredService<IDeviceIconRepository>();
+		if (icon is null)
+		{
+			await icons.Remove(deviceId);
+		}
+		else
+		{
+			await icons.Save(deviceId, icon.ContentType, icon.Data);
+		}
+	}
+
+	private static DeviceFormFactor ToFormFactor(DeviceKind? kind)
+	{
+		return kind switch
+		{
+			DeviceKind.Desktop => DeviceFormFactor.Desktop,
+			DeviceKind.Tablet => DeviceFormFactor.Tablet,
+			DeviceKind.Phone => DeviceFormFactor.Phone,
+			DeviceKind.Deck => DeviceFormFactor.Deck,
+			_ => DeviceFormFactor.Unknown
+		};
 	}
 
 	// Notifications are published after the gate is released: their handlers open device sessions, and a

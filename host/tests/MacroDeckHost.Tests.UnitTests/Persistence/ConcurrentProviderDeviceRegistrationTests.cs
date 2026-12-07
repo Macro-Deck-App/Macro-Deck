@@ -183,6 +183,7 @@ public class ConcurrentProviderDeviceRegistrationTests
 		var secrets = new FakeSecretService();
 		var services = new ServiceCollection();
 		services.AddScoped(_ => new DatabaseContext(Log.Logger, _paths));
+		services.AddSingleton<IDeviceIconRepository>(new InMemoryDeviceIconRepository());
 		services.AddScoped<IDeviceRepository>(provider
 			=> new HoldingDeviceRepository(new DeviceRepository(provider.GetRequiredService<DatabaseContext>()),
 				reads));

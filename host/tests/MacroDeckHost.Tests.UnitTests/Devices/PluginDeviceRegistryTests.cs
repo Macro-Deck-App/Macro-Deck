@@ -25,6 +25,7 @@ public class PluginDeviceRegistryTests
 {
 	private const string ProviderId = "com.example.deck";
 
+	private readonly InMemoryDeviceIconRepository _icons = new();
 	private InMemoryDeviceRepository _devices = null!;
 	private InMemoryRefreshTokenRepository _tokens = null!;
 	private ManualTimeProvider _time = null!;
@@ -41,6 +42,7 @@ public class PluginDeviceRegistryTests
 	public void SetUp()
 	{
 		_devices = new InMemoryDeviceRepository();
+		_icons.Icons.Clear();
 		_tokens = new InMemoryRefreshTokenRepository();
 		_time = new ManualTimeProvider();
 		_tracker = new DeviceConnectionTracker(new RecordingEventBus(),
@@ -52,6 +54,7 @@ public class PluginDeviceRegistryTests
 
 		var services = new ServiceCollection();
 		services.AddSingleton<IDeviceRepository>(_devices);
+		services.AddSingleton<IDeviceIconRepository>(_icons);
 		_mediator = new RecordingMediator();
 		services.AddSingleton<IMediator>(_mediator);
 		services.AddScoped<IDeviceService>(_ => CreateDeviceService(_mediator));
@@ -93,6 +96,85 @@ public class PluginDeviceRegistryTests
 			new FakeIntegrationRegistry(),
 			TestScreenSaverProviders.Registry(),
 			new DeviceSessionGuard());
+	}
+
+	private static DeviceIcon Icon(int length = 100, string contentType = DeviceIcon.Png)
+	{
+		return new DeviceIcon { ContentType = contentType, Data = new byte[length] };
+	}
+
+	[Test]
+	public async Task A_descriptor_without_a_kind_or_icon_keeps_the_generic_unknown_device()
+	{
+		await _registry.RegisterAsync(ProviderId, Descriptor());
+
+		var device = (await _service.GetAll()).Single();
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(device.FormFactor, Is.EqualTo("unknown"));
+			Assert.That(device.IconVersion, Is.Null);
+			Assert.That(_icons.Icons, Is.Empty);
+		});
+	}
+
+	[Test]
+	public async Task A_deck_kind_and_icon_the_provider_registers_reach_the_device_list_and_the_icon_store()
+	{
+		var registration = await _registry.RegisterAsync(ProviderId,
+			Descriptor() with { Kind = DeviceKind.Deck, Icon = Icon() });
+
+		var device = (await _service.GetAll()).Single();
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(device.FormFactor, Is.EqualTo("deck"));
+			Assert.That(device.IconVersion, Is.Not.Null.And.Not.Empty);
+			Assert.That(_icons.Icons[Guid.Parse(registration.DeviceId)].ContentType, Is.EqualTo(DeviceIcon.Png));
+		});
+	}
+
+	[Test]
+	public async Task An_update_replaces_the_icon_and_one_without_an_icon_removes_it()
+	{
+		var registration = await _registry.RegisterAsync(ProviderId,
+			Descriptor() with { Kind = DeviceKind.Phone, Icon = Icon(10) });
+		var first = (await _service.GetAll()).Single().IconVersion;
+
+		await _registry.UpdateAsync(ProviderId, Descriptor() with { Kind = DeviceKind.Phone, Icon = Icon(20) });
+		var second = (await _service.GetAll()).Single().IconVersion;
+
+		await _registry.UpdateAsync(ProviderId, Descriptor());
+		var removed = (await _service.GetAll()).Single();
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(second, Is.Not.EqualTo(first));
+			Assert.That(removed.IconVersion, Is.Null);
+			Assert.That(removed.FormFactor, Is.EqualTo("unknown"));
+			Assert.That(_icons.Icons.ContainsKey(Guid.Parse(registration.DeviceId)), Is.False);
+		});
+	}
+
+	[TestCase(DeviceIcon.MaxBytes + 1, DeviceIcon.Png)]
+	[TestCase(0, DeviceIcon.Png)]
+	[TestCase(10, "image/svg+xml")]
+	public async Task An_icon_the_host_would_not_serve_is_ignored_and_the_rest_of_the_descriptor_stays(
+		int length,
+		string contentType)
+	{
+		await _registry.RegisterAsync(ProviderId,
+			Descriptor() with { Kind = DeviceKind.Tablet, Icon = Icon(length, contentType) });
+
+		var device = (await _service.GetAll()).Single();
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(device.IconVersion, Is.Null);
+			Assert.That(device.FormFactor, Is.EqualTo("tablet"));
+			Assert.That(device.Model, Is.EqualTo("Stream Deck XL"));
+			Assert.That(_icons.Icons, Is.Empty);
+		});
 	}
 
 	private static DeviceDescriptor Descriptor(

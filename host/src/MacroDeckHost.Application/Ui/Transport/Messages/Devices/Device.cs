@@ -54,4 +54,6 @@ public class Device
 	public string? Manufacturer { get; set; }
 
 	public string? LayoutReference { get; set; }
+
+	public string? IconVersion { get; set; }
 }

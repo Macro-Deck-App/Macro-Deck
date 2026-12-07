@@ -7,6 +7,7 @@ using MacroDeck.Plugin.Protocol.Capabilities;
 using MacroDeck.Plugin.Protocol.Capabilities.DeviceProvider;
 using MacroDeck.Plugin.Protocol.Errors;
 using MacroDeck.Plugin.Protocol.Handshake;
+using MacroDeck.Plugin.Protocol.Limits;
 using MacroDeck.Plugin.Protocol.Serialization;
 using MacroDeck.Plugin.Protocol.Versioning;
 using MacroDeck.Sdk;
@@ -203,8 +204,29 @@ internal sealed class DeviceProviderCapabilityHandler(
 		}
 	}
 
-	private IReadOnlyList<DeviceDescriptorDto> Devices()
+	private List<DeviceDescriptorDto> Devices()
 	{
-		return [.. _providers.SelectMany(provider => provider.GetDevices()).Select(DeviceDescriptorMapper.ToDto)];
+		var iconBudget = ProtocolLimits.MaxDeviceIconBytesPerReply;
+		var devices = new List<DeviceDescriptorDto>();
+
+		foreach (var device in _providers.SelectMany(provider => provider.GetDevices()))
+		{
+			var dto = DeviceDescriptorMapper.ToDto(device);
+			if (dto.Icon is { } icon)
+			{
+				if (icon.Data.Length <= iconBudget)
+				{
+					iconBudget -= icon.Data.Length;
+				}
+				else
+				{
+					dto = dto with { Icon = null };
+				}
+			}
+
+			devices.Add(dto);
+		}
+
+		return devices;
 	}
 }

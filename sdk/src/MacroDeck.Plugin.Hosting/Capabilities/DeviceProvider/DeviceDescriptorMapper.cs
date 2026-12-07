@@ -27,7 +27,11 @@ internal static class DeviceDescriptorMapper
 				}
 				: null,
 			Presence = device.Presence.ToString(),
-			Metadata = device.Metadata ?? new Dictionary<string, string>(StringComparer.Ordinal)
+			Metadata = device.Metadata ?? new Dictionary<string, string>(StringComparer.Ordinal),
+			Kind = device.Kind?.ToString().ToLowerInvariant(),
+			Icon = device.Icon is { IsValid: true } icon
+				? new DeviceIconDto { ContentType = icon.ContentType, Data = icon.Data }
+				: null
 		};
 	}
 }

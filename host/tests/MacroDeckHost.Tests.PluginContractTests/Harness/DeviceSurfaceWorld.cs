@@ -39,6 +39,7 @@ internal sealed class DeviceSurfaceWorld : IDisposable
 
 		var services = new ServiceCollection();
 		services.AddSingleton<IDeviceRepository>(Devices);
+		services.AddSingleton<IDeviceIconRepository>(new ContractDeviceIconRepository());
 		services.AddSingleton<IProfileRegistry>(Profiles);
 		services.AddSingleton<IWidgetStateService>(WidgetStates);
 		services.AddSingleton<IWidgetIconService>(new ContractWidgetIcons());
@@ -327,6 +328,28 @@ internal sealed class ContractDeviceRepository : IDeviceRepository
 	public Task DeleteMany(IReadOnlyCollection<Guid> ids)
 	{
 		Devices.RemoveAll(device => ids.Contains(device.Id));
+		return Task.CompletedTask;
+	}
+}
+
+internal sealed class ContractDeviceIconRepository : IDeviceIconRepository
+{
+	private readonly Dictionary<Guid, DeviceIconEntity> _icons = [];
+
+	public Task<DeviceIconEntity?> GetById(Guid deviceId)
+	{
+		return Task.FromResult(_icons.GetValueOrDefault(deviceId));
+	}
+
+	public Task Save(Guid deviceId, string contentType, byte[] data)
+	{
+		_icons[deviceId] = new DeviceIconEntity { Id = deviceId, ContentType = contentType, Data = data };
+		return Task.CompletedTask;
+	}
+
+	public Task Remove(Guid deviceId)
+	{
+		_icons.Remove(deviceId);
 		return Task.CompletedTask;
 	}
 }
