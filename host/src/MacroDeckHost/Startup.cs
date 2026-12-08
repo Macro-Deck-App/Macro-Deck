@@ -1116,6 +1116,7 @@ public class Startup
 			return session;
 		});
 		services.AddSingleton<IBackupOperationGate, BackupOperationGate>();
+		services.AddSingleton<IBackupTimingHistory, BackupTimingHistory>();
 		services.AddSingleton<IBackupProgressReporter, BackupProgressReporter>();
 		services.AddSingleton<IBackupOperationCancellation, BackupOperationCancellation>();
 		services.AddSingleton<IBackupSnapshotSource, BackupSnapshotSource>();

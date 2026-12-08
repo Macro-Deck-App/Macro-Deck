@@ -23,6 +23,7 @@ public sealed class BackupService : IBackupService
 	private static readonly TimeSpan _waitingTriggerTimeout = TimeSpan.FromSeconds(60);
 
 	private const double WriteWeight = 0.9;
+	private const long EntryOverheadBytes = 64 * 1024;
 
 	private readonly IBackupOperationGate _gate;
 	private readonly IBackupOperationCancellation _cancellation;
@@ -138,14 +139,19 @@ public sealed class BackupService : IBackupService
 				schemaVersion,
 				_time.GetUtcNow());
 
-			ReportWriteProgress(operationId, BackupOperationStage.Encrypting, request.Trigger, backupId, 0, dataBytes);
-			ReportWriteProgress(operationId, BackupOperationStage.Saving, request.Trigger, backupId, 0, dataBytes);
-			var written = new ByteCounter(processed => ReportWriteProgress(operationId,
-				BackupOperationStage.Saving,
-				request.Trigger,
-				backupId,
-				processed,
-				dataBytes));
+			var writeProgress = new WriteProgress(dataBytes, plan.Files.Count + 1);
+			ReportWriteProgress(operationId, BackupOperationStage.Encrypting, request.Trigger, backupId, writeProgress);
+			ReportWriteProgress(operationId, BackupOperationStage.Saving, request.Trigger, backupId, writeProgress);
+			var written = new ByteCounter(processed =>
+			{
+				writeProgress.Bytes = processed;
+				ReportWriteProgress(operationId, BackupOperationStage.Saving, request.Trigger, backupId, writeProgress);
+			});
+			var entriesWritten = new EntryCounter(processed =>
+			{
+				writeProgress.Entries = processed;
+				ReportWriteProgress(operationId, BackupOperationStage.Saving, request.Trigger, backupId, writeProgress);
+			});
 
 			var archivePath = Path.Combine(stagingDirectory, "archive" + BackupFileNames.Extension);
 			BackupContentIndex contentIndex;
@@ -153,7 +159,7 @@ public sealed class BackupService : IBackupService
 				= new FileStream(archivePath, FileMode.Create, FileAccess.Write, FileShare.None))
 			{
 				contentIndex = await _archiveWriter.Write(archiveStream,
-					new BackupArchiveWriteRequest(manifest, plan, databaseCopyPath, written),
+					new BackupArchiveWriteRequest(manifest, plan, databaseCopyPath, written, entriesWritten),
 					recoveryKey,
 					token);
 			}
@@ -523,17 +529,16 @@ public sealed class BackupService : IBackupService
 		BackupOperationStage stage,
 		BackupTrigger trigger,
 		Guid backupId,
-		long processed,
-		long dataBytes)
+		WriteProgress progress)
 	{
-		var fraction = WriteWeight * PassFraction(processed, dataBytes);
+		var fraction = WriteWeight * progress.Fraction;
 		ReportStatus(operationId,
 			stage,
 			trigger,
 			backupId,
 			ToPercent(fraction),
-			Math.Min(processed, dataBytes),
-			dataBytes,
+			Math.Min(progress.Bytes, progress.TotalBytes),
+			progress.TotalBytes,
 			fraction);
 	}
 
@@ -586,6 +591,43 @@ public sealed class BackupService : IBackupService
 			error,
 			errorMessage,
 			_time.GetUtcNow()) { ProgressFraction = fraction });
+	}
+
+	private sealed class WriteProgress
+	{
+		private readonly int _totalEntries;
+
+		public WriteProgress(long totalBytes, int totalEntries)
+		{
+			TotalBytes = totalBytes;
+			_totalEntries = totalEntries;
+		}
+
+		public long TotalBytes { get; }
+
+		public long Bytes { get; set; }
+
+		public int Entries { get; set; }
+
+		public double Fraction
+			=> PassFraction(Bytes + Entries * EntryOverheadBytes, TotalBytes + _totalEntries * EntryOverheadBytes);
+	}
+
+	private sealed class EntryCounter : IProgress<int>
+	{
+		private readonly Action<int> _advanced;
+		private int _processed;
+
+		public EntryCounter(Action<int> advanced)
+		{
+			_advanced = advanced;
+		}
+
+		public void Report(int value)
+		{
+			_processed += value;
+			_advanced(_processed);
+		}
 	}
 
 	private sealed class ByteCounter : IProgress<long>
