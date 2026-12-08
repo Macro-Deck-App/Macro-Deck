@@ -240,6 +240,11 @@ export class Client {
 
   private readonly appearance: AppearanceSink | null;
 
+  /** Used by authenticated media loaders which cannot set an Authorization header on <img>. */
+  accessTokenForResources(): string | undefined {
+    return this.accessToken;
+  }
+
   private gridDefaults: ProfileGridDefaults = {};
 
   gridFor(folder: FolderGridSettings | null | undefined): ResolvedFolderGrid {

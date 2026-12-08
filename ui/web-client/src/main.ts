@@ -21,6 +21,7 @@ import { applyDocumentLanguage } from './document-language';
 import { FontLoader } from './fonts';
 import { RenderingModeStore } from './rendering-mode';
 import { IconResolutionStore } from './icon-resolution';
+import { AuthenticatedResourceStore } from './authenticated-resource-store';
 import { MotionPreference } from './motion-preference';
 import { ServerClock } from './server-clock';
 import { Shell } from './shell';
@@ -93,6 +94,8 @@ export function start(root: HTMLElement, target: WebClientTarget = ACTIVE_TARGET
     faceId => `${hostBaseUrl()}/api/system/fonts/${encodeURIComponent(faceId)}/file`);
   const rendering = new RenderingModeStore();
   const iconResolution = new IconResolutionStore();
+  const authenticatedResources = new AuthenticatedResourceStore(
+    () => client.accessTokenForResources());
   const motion = new MotionPreference();
   const wakeLock = new WakeLock(CLIENT_TYPE, target.capabilities.wakeLock ? undefined : null);
   const pwa = setupPwa(target.capabilities.serviceWorker ? {} : { devMode: true });
@@ -101,11 +104,11 @@ export function start(root: HTMLElement, target: WebClientTarget = ACTIVE_TARGET
   const host: UiRenderHost = {
     // The host's catalogue once it has answered, and the one compiled into the package until then.
     localization: client.localization,
-    resourceUrl: (resource, hint) => uiResourceUrl(
+    resourceUrl: (resource, hint) => authenticatedResources.url(uiResourceUrl(
       hostBaseUrl(),
       resource,
       iconResolution.sizeFor(resource, hint),
-      iconAppearanceContext(appearance.resolvedTheme(), motion.reduced())),
+      iconAppearanceContext(appearance.resolvedTheme(), motion.reduced()))),
     // The host's clock, not the device's: the looping border animations are phase-locked to it, and
     // two clients an unsynchronised second apart run visibly out of step.
     now: () => clock.now(),
@@ -132,6 +135,8 @@ export function start(root: HTMLElement, target: WebClientTarget = ACTIVE_TARGET
     pwa,
     clock,
   });
+
+  authenticatedResources.onChange(() => shell.repaint());
 
   startVersionCheck({
     baseUrl: hostBaseUrl,
