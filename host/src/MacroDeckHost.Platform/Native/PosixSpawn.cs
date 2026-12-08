@@ -115,6 +115,29 @@ internal static class PosixSpawn
 		return !Directory.Exists(path) && access(path, ExecuteAccess) == 0;
 	}
 
+	public static bool Signal(int pid, int signal)
+	{
+		return kill(pid, signal) == 0;
+	}
+
+	public static string? CanonicalPath(string path)
+	{
+		var resolved = realpath(path, IntPtr.Zero);
+		if (resolved == IntPtr.Zero)
+		{
+			return null;
+		}
+
+		try
+		{
+			return Marshal.PtrToStringUTF8(resolved);
+		}
+		finally
+		{
+			free(resolved);
+		}
+	}
+
 	private static IntPtr AllocateZeroed()
 	{
 		var buffer = Marshal.AllocHGlobal(OpaqueSize);
@@ -190,6 +213,15 @@ internal static class PosixSpawn
 
 	[DllImport(LibC, SetLastError = true)]
 	private static extern int waitpid(int pid, out int status, int options);
+
+	[DllImport(LibC, SetLastError = true)]
+	private static extern int kill(int pid, int signal);
+
+	[DllImport(LibC, CharSet = CharSet.Ansi, BestFitMapping = false, ThrowOnUnmappableChar = true)]
+	private static extern IntPtr realpath([MarshalAs(UnmanagedType.LPUTF8Str)] string path, IntPtr resolved);
+
+	[DllImport(LibC)]
+	private static extern void free(IntPtr pointer);
 
 	[DllImport(LibC,
 		CharSet = CharSet.Ansi,

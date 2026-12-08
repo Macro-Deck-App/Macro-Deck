@@ -1,6 +1,5 @@
 using System.Diagnostics;
 using System.Runtime.Versioning;
-using MacroDeckHost.Platform.DesktopEntries;
 using MacroDeckHost.Platform.Processes;
 using Serilog;
 
@@ -9,35 +8,60 @@ namespace MacroDeckHost.Platform.Applications;
 [SupportedOSPlatform("linux")]
 internal sealed class LinuxApplicationService(ILogger logger) : ApplicationServiceBase(logger)
 {
-	private const int MaxDesktopEntryLines = 2048;
+	private static readonly TimeSpan _stopGrace = TimeSpan.FromSeconds(2);
+
+	private readonly LinuxLaunchedApplications _launched = new();
 
 	protected override void StartProcess(string path, string? arguments, string? workingDirectory, bool runAsAdmin)
 	{
 		// A desktop entry is a description, not a program: nothing runs it, so run what its Exec line
 		// names instead. A dropped entry is already resolved before it reaches the action (issue #395);
 		// this covers one that was browsed to or typed in.
-		if (DesktopEntryParser.IsDesktopEntry(path) && File.Exists(path))
+		ProcessStartInfo startInfo;
+		if (LinuxRunningApplications.TryReadDesktopCommand(path) is { } command)
 		{
-			var command = DesktopEntryParser.TryReadCommand(File.ReadLines(path).Take(MaxDesktopEntryLines));
-			if (command is not null)
+			startInfo = CreateCommand(command.Program,
+				LinuxRunningApplications.JoinArguments(command.Arguments, arguments));
+		}
+		else if (RequiresPathLookup(path))
+		{
+			startInfo = CreateCommand(path, arguments);
+		}
+		else
+		{
+			if (path.EndsWith(".sh", StringComparison.OrdinalIgnoreCase))
 			{
-				StartCommand(command.Program, JoinArguments(command.Arguments, arguments), workingDirectory);
-				return;
+				TryMakeExecutable(path);
 			}
+
+			startInfo = CreateCommand(path, arguments);
+			startInfo.UseShellExecute = true;
 		}
 
-		if (RequiresPathLookup(path))
+		ApplyWorkingDirectory(startInfo, workingDirectory);
+		_launched.Remember(path, arguments, DetachedProcess.Launch(startInfo));
+	}
+
+	protected override async Task<bool> TryStopAsync(
+		string path,
+		string? arguments,
+		CancellationToken cancellationToken)
+	{
+		try
 		{
-			StartCommand(path, arguments, workingDirectory);
-			return;
-		}
+			IReadOnlyList<int> running = _launched.FindRunning(path, arguments);
+			if (running.Count == 0)
+			{
+				running = await LinuxRunningApplications.FindAsync(path, arguments, cancellationToken);
+			}
 
-		if (path.EndsWith(".sh", StringComparison.OrdinalIgnoreCase))
+			return running.Count > 0 && await LinuxProcesses.StopTreesAsync(running, _stopGrace, cancellationToken);
+		}
+		catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
 		{
-			TryMakeExecutable(path);
+			Logger.Warning(exception, "Failed to stop application '{Path}'", path);
+			return false;
 		}
-
-		base.StartProcess(path, arguments, workingDirectory, false);
 	}
 
 	internal static bool RequiresPathLookup(string path)
@@ -134,7 +158,7 @@ internal sealed class LinuxApplicationService(ILogger logger) : ApplicationServi
 		return Task.CompletedTask;
 	}
 
-	private static void StartCommand(string program, string? arguments, string? workingDirectory)
+	private static ProcessStartInfo CreateCommand(string program, string? arguments)
 	{
 		var startInfo = new ProcessStartInfo(program) { UseShellExecute = false };
 		if (!string.IsNullOrEmpty(arguments))
@@ -142,18 +166,7 @@ internal sealed class LinuxApplicationService(ILogger logger) : ApplicationServi
 			startInfo.Arguments = arguments;
 		}
 
-		ApplyWorkingDirectory(startInfo, workingDirectory);
-		DetachedProcess.Start(startInfo);
-	}
-
-	private static string? JoinArguments(string? fromEntry, string? fromAction)
-	{
-		if (string.IsNullOrWhiteSpace(fromEntry))
-		{
-			return fromAction;
-		}
-
-		return string.IsNullOrWhiteSpace(fromAction) ? fromEntry : $"{fromEntry} {fromAction}";
+		return startInfo;
 	}
 
 	private void TryMakeExecutable(string path)
