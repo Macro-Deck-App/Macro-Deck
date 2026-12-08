@@ -4,7 +4,8 @@ public sealed record BackupArchiveWriteRequest(
 	BackupArchiveManifest Manifest,
 	BackupSnapshotPlan Plan,
 	string DatabaseCopyPath,
-	IProgress<long>? BytesProcessed = null);
+	IProgress<long>? BytesProcessed = null,
+	IProgress<int>? EntriesProcessed = null);
 
 public interface IBackupArchiveWriter
 {
