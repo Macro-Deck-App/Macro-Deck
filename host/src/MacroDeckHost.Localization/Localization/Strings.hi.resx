@@ -809,6 +809,9 @@
   <data name="Backup.Progress.TitleCreating" xml:space="preserve">
     <value>बैकअप बन रहा है</value>
   </data>
+  <data name="Backup.Progress.TitleExporting" xml:space="preserve">
+    <value>डाउनलोड तैयार हो रहा है</value>
+  </data>
   <data name="Backup.Progress.CheckingBackup" xml:space="preserve">
     <value>बैकअप की जाँच हो रही है</value>
   </data>
@@ -2659,6 +2662,9 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
   <data name="Errors.Backup.DesktopOnly" xml:space="preserve">
     <value>यह क्रिया केवल डेस्कटॉप ऐप से की जा सकती है</value>
   </data>
+  <data name="Errors.Backup.ExportFailed" xml:space="preserve">
+    <value>डाउनलोड तैयार नहीं किया जा सका</value>
+  </data>
   <data name="Errors.Backup.FileLocked" xml:space="preserve">
     <value>एक फ़ाइल पढ़ी नहीं जा सकी, क्योंकि कोई दूसरा प्रोग्राम उसका उपयोग कर रहा है</value>
   </data>
@@ -2745,6 +2751,9 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
   </data>
   <data name="Errors.Backup.ValidationError" xml:space="preserve">
     <value>अनुरोध अमान्य है</value>
+  </data>
+  <data name="Errors.Backup.VerifyFailed" xml:space="preserve">
+    <value>बैकअप की जाँच नहीं की जा सकी</value>
   </data>
   <data name="Errors.Clipboard.Denied" xml:space="preserve">
     <value>आपके ब्राउज़र ने क्लिपबोर्ड एक्सेस की अनुमति नहीं दी।</value>
@@ -16926,6 +16935,12 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
   <data name="Settings.Backups.Daily" xml:space="preserve">
     <value>रोज़ाना</value>
   </data>
+  <data name="Settings.Backups.Damaged" xml:space="preserve">
+    <value>क्षतिग्रस्त</value>
+  </data>
+  <data name="Settings.Backups.DamagedTitle" xml:space="preserve">
+    <value>इस बैकअप के कुछ हिस्से पढ़े नहीं जा सकते। उन्हें फिर से सहेजने के लिए नया बैकअप बनाएं।</value>
+  </data>
   <data name="Settings.Backups.DayOfMonthLabel" xml:space="preserve">
     <value>महीने का दिन</value>
   </data>
@@ -17000,6 +17015,12 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
   </data>
   <data name="Settings.Backups.NextPage" xml:space="preserve">
     <value>अगला</value>
+  </data>
+  <data name="Settings.Backups.OpenFolderButton" xml:space="preserve">
+    <value>फ़ोल्डर खोलें</value>
+  </data>
+  <data name="Settings.Backups.OpenFolderFailed" xml:space="preserve">
+    <value>बैकअप फ़ोल्डर खोला नहीं जा सका।</value>
   </data>
   <data name="Settings.Backups.PagePosition" xml:space="preserve">
     <value>पेज {current} / {total}</value>
@@ -17110,6 +17131,12 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
   <data name="Settings.Backups.ShowRecoveryKeyButton" xml:space="preserve">
     <value>रिकवरी कुंजी दिखाएं</value>
   </data>
+  <data name="Settings.Backups.Statistics.Used" xml:space="preserve">
+    <value>डिस्क पर उपयोग</value>
+  </data>
+  <data name="Settings.Backups.Statistics.ByKind" xml:space="preserve">
+    <value>प्रकार के अनुसार</value>
+  </data>
   <data name="Settings.Backups.Sunday" xml:space="preserve">
     <value>रविवार</value>
   </data>
@@ -17139,6 +17166,26 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
   </data>
   <data name="Settings.Backups.Tuesday" xml:space="preserve">
     <value>मंगलवार</value>
+  </data>
+  <data name="Settings.Backups.UnreadableDetail" xml:space="preserve">
+    <value>यह बैकअप अब पढ़ा नहीं जा सकता और इसे ठीक नहीं किया जा सकता। इसे हटाएँ और नया बैकअप बनाएँ।</value>
+  </data>
+  <data name="Settings.Backups.VerifyButton" xml:space="preserve">
+    <value>बैकअप जाँचें</value>
+  </data>
+  <data name="Settings.Backups.VerifyDamagedDetail.One" xml:space="preserve">
+    <value>{count} फ़ाइल पढ़ी नहीं जा सकती। मूल फ़ाइल मौजूद होने पर अगला बैकअप उसे फिर से सहेजेगा।</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Settings.Backups.VerifyDamagedDetail.Other" xml:space="preserve">
+    <value>न पढ़ी जा सकने वाली फ़ाइलें: {count}। मूल फ़ाइलें मौजूद होने पर अगला बैकअप उन्हें फिर से सहेजेगा।</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Settings.Backups.VerifyDamagedToast" xml:space="preserve">
+    <value>बैकअप क्षतिग्रस्त है</value>
+  </data>
+  <data name="Settings.Backups.VerifyHealthyToast" xml:space="preserve">
+    <value>बैकअप सही है</value>
   </data>
   <data name="Settings.Backups.Wednesday" xml:space="preserve">
     <value>बुधवार</value>

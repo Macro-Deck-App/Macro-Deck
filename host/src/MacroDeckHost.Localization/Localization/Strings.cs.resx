@@ -810,6 +810,9 @@
   <data name="Backup.Progress.TitleCreating" xml:space="preserve">
     <value>Vytváření zálohy</value>
   </data>
+  <data name="Backup.Progress.TitleExporting" xml:space="preserve">
+    <value>Příprava stahování</value>
+  </data>
   <data name="Backup.Progress.CheckingBackup" xml:space="preserve">
     <value>Kontrola zálohy</value>
   </data>
@@ -2660,6 +2663,9 @@ Tato přenosná kopie se neaktualizuje sama. Stáhněte přenosný ZIP z webu Ma
   <data name="Errors.Backup.DesktopOnly" xml:space="preserve">
     <value>Tato akce je povolena pouze z desktopové aplikace</value>
   </data>
+  <data name="Errors.Backup.ExportFailed" xml:space="preserve">
+    <value>Stahování se nepodařilo připravit</value>
+  </data>
   <data name="Errors.Backup.FileLocked" xml:space="preserve">
     <value>Soubor nelze přečíst, protože jej používá jiný program</value>
   </data>
@@ -2746,6 +2752,9 @@ Tato přenosná kopie se neaktualizuje sama. Stáhněte přenosný ZIP z webu Ma
   </data>
   <data name="Errors.Backup.ValidationError" xml:space="preserve">
     <value>Požadavek je neplatný</value>
+  </data>
+  <data name="Errors.Backup.VerifyFailed" xml:space="preserve">
+    <value>Zálohu se nepodařilo zkontrolovat</value>
   </data>
   <data name="Errors.Clipboard.Denied" xml:space="preserve">
     <value>Prohlížeč odepřel přístup ke schránce.</value>
@@ -16925,6 +16934,12 @@ Tato přenosná kopie se neaktualizuje sama. Stáhněte přenosný ZIP z webu Ma
   <data name="Settings.Backups.Daily" xml:space="preserve">
     <value>Denně</value>
   </data>
+  <data name="Settings.Backups.Damaged" xml:space="preserve">
+    <value>Poškozená</value>
+  </data>
+  <data name="Settings.Backups.DamagedTitle" xml:space="preserve">
+    <value>Části této zálohy nelze přečíst. Vytvořte novou zálohu, aby se uložily znovu.</value>
+  </data>
   <data name="Settings.Backups.DayOfMonthLabel" xml:space="preserve">
     <value>Den v měsíci</value>
   </data>
@@ -16999,6 +17014,12 @@ Tato přenosná kopie se neaktualizuje sama. Stáhněte přenosný ZIP z webu Ma
   </data>
   <data name="Settings.Backups.NextPage" xml:space="preserve">
     <value>Další</value>
+  </data>
+  <data name="Settings.Backups.OpenFolderButton" xml:space="preserve">
+    <value>Otevřít složku</value>
+  </data>
+  <data name="Settings.Backups.OpenFolderFailed" xml:space="preserve">
+    <value>Složku se zálohami se nepodařilo otevřít.</value>
   </data>
   <data name="Settings.Backups.PagePosition" xml:space="preserve">
     <value>Strana {current} z {total}</value>
@@ -17109,6 +17130,12 @@ Tato přenosná kopie se neaktualizuje sama. Stáhněte přenosný ZIP z webu Ma
   <data name="Settings.Backups.ShowRecoveryKeyButton" xml:space="preserve">
     <value>Zobrazit obnovovací klíč</value>
   </data>
+  <data name="Settings.Backups.Statistics.Used" xml:space="preserve">
+    <value>Využité místo</value>
+  </data>
+  <data name="Settings.Backups.Statistics.ByKind" xml:space="preserve">
+    <value>Podle typu</value>
+  </data>
   <data name="Settings.Backups.Sunday" xml:space="preserve">
     <value>Neděle</value>
   </data>
@@ -17138,6 +17165,26 @@ Tato přenosná kopie se neaktualizuje sama. Stáhněte přenosný ZIP z webu Ma
   </data>
   <data name="Settings.Backups.Tuesday" xml:space="preserve">
     <value>Úterý</value>
+  </data>
+  <data name="Settings.Backups.UnreadableDetail" xml:space="preserve">
+    <value>Tuto zálohu už nelze přečíst ani opravit. Odstraňte ji a vytvořte novou.</value>
+  </data>
+  <data name="Settings.Backups.VerifyButton" xml:space="preserve">
+    <value>Zkontrolovat zálohu</value>
+  </data>
+  <data name="Settings.Backups.VerifyDamagedDetail.One" xml:space="preserve">
+    <value>{count} soubor nelze přečíst. Příští záloha jej uloží znovu, pokud originál stále existuje.</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Settings.Backups.VerifyDamagedDetail.Other" xml:space="preserve">
+    <value>Nečitelné soubory: {count}. Příští záloha je uloží znovu, pokud originály stále existují.</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Settings.Backups.VerifyDamagedToast" xml:space="preserve">
+    <value>Záloha je poškozená</value>
+  </data>
+  <data name="Settings.Backups.VerifyHealthyToast" xml:space="preserve">
+    <value>Záloha je v pořádku</value>
   </data>
   <data name="Settings.Backups.Wednesday" xml:space="preserve">
     <value>Středa</value>

@@ -16,8 +16,9 @@ using MacroDeckHost.Infrastructure.Connect;
 using MacroDeckHost.Infrastructure.Persistence;
 using MacroDeckHost.Infrastructure.Persistence.Repositories;
 using MacroDeckHost.Infrastructure.Secrets;
-using Microsoft.Data.Sqlite;
+using MacroDeckHost.Tests.UnitTests.Backups;
 using Microsoft.AspNetCore.DataProtection;
+using Microsoft.Data.Sqlite;
 using Microsoft.Extensions.DependencyInjection;
 using Serilog;
 
@@ -130,7 +131,7 @@ public class ConnectCredentialIsolationTests
 
 		using var destination = new MemoryStream();
 		await new BackupArchiveWriter().Write(destination,
-			new BackupArchiveWriteRequest(Manifest(), source.Plan(), snapshot),
+			ArchiveRequests.FromPlan(Manifest(), source.Plan(), snapshot),
 			recoveryKey);
 
 		using var archive = new MemoryStream(destination.ToArray());

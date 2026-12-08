@@ -810,6 +810,9 @@
   <data name="Backup.Progress.TitleCreating" xml:space="preserve">
     <value>Creazione del backup</value>
   </data>
+  <data name="Backup.Progress.TitleExporting" xml:space="preserve">
+    <value>Preparazione del download</value>
+  </data>
   <data name="Backup.Progress.CheckingBackup" xml:space="preserve">
     <value>Verifica del backup</value>
   </data>
@@ -2660,6 +2663,9 @@ Questa copia portatile non si aggiorna da sola. Scarica lo ZIP portatile dal sit
   <data name="Errors.Backup.DesktopOnly" xml:space="preserve">
     <value>Questa azione è consentita solo dall'app desktop</value>
   </data>
+  <data name="Errors.Backup.ExportFailed" xml:space="preserve">
+    <value>Impossibile preparare il download</value>
+  </data>
   <data name="Errors.Backup.FileLocked" xml:space="preserve">
     <value>Impossibile leggere un file perché un altro programma lo sta usando</value>
   </data>
@@ -2746,6 +2752,9 @@ Questa copia portatile non si aggiorna da sola. Scarica lo ZIP portatile dal sit
   </data>
   <data name="Errors.Backup.ValidationError" xml:space="preserve">
     <value>La richiesta non è valida</value>
+  </data>
+  <data name="Errors.Backup.VerifyFailed" xml:space="preserve">
+    <value>Impossibile verificare il backup</value>
   </data>
   <data name="Errors.Clipboard.Denied" xml:space="preserve">
     <value>L'accesso agli appunti è stato negato dal browser.</value>
@@ -16925,6 +16934,12 @@ Questa copia portatile non si aggiorna da sola. Scarica lo ZIP portatile dal sit
   <data name="Settings.Backups.Daily" xml:space="preserve">
     <value>Giornaliero</value>
   </data>
+  <data name="Settings.Backups.Damaged" xml:space="preserve">
+    <value>Danneggiato</value>
+  </data>
+  <data name="Settings.Backups.DamagedTitle" xml:space="preserve">
+    <value>Alcune parti di questo backup non sono leggibili. Crea un nuovo backup per salvarle di nuovo.</value>
+  </data>
   <data name="Settings.Backups.DayOfMonthLabel" xml:space="preserve">
     <value>Giorno del mese</value>
   </data>
@@ -16999,6 +17014,12 @@ Questa copia portatile non si aggiorna da sola. Scarica lo ZIP portatile dal sit
   </data>
   <data name="Settings.Backups.NextPage" xml:space="preserve">
     <value>Successiva</value>
+  </data>
+  <data name="Settings.Backups.OpenFolderButton" xml:space="preserve">
+    <value>Apri cartella</value>
+  </data>
+  <data name="Settings.Backups.OpenFolderFailed" xml:space="preserve">
+    <value>Impossibile aprire la cartella dei backup.</value>
   </data>
   <data name="Settings.Backups.PagePosition" xml:space="preserve">
     <value>Pagina {current} di {total}</value>
@@ -17109,6 +17130,12 @@ Questa copia portatile non si aggiorna da sola. Scarica lo ZIP portatile dal sit
   <data name="Settings.Backups.ShowRecoveryKeyButton" xml:space="preserve">
     <value>Mostra chiave di ripristino</value>
   </data>
+  <data name="Settings.Backups.Statistics.Used" xml:space="preserve">
+    <value>Spazio occupato</value>
+  </data>
+  <data name="Settings.Backups.Statistics.ByKind" xml:space="preserve">
+    <value>Per tipo</value>
+  </data>
   <data name="Settings.Backups.Sunday" xml:space="preserve">
     <value>Domenica</value>
   </data>
@@ -17138,6 +17165,26 @@ Questa copia portatile non si aggiorna da sola. Scarica lo ZIP portatile dal sit
   </data>
   <data name="Settings.Backups.Tuesday" xml:space="preserve">
     <value>Martedì</value>
+  </data>
+  <data name="Settings.Backups.UnreadableDetail" xml:space="preserve">
+    <value>Questo backup non è più leggibile e non può essere riparato. Eliminalo e creane uno nuovo.</value>
+  </data>
+  <data name="Settings.Backups.VerifyButton" xml:space="preserve">
+    <value>Verifica backup</value>
+  </data>
+  <data name="Settings.Backups.VerifyDamagedDetail.One" xml:space="preserve">
+    <value>{count} file non è leggibile. Il prossimo backup lo salva di nuovo, se l'originale esiste ancora.</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Settings.Backups.VerifyDamagedDetail.Other" xml:space="preserve">
+    <value>{count} file non sono leggibili. Il prossimo backup li salva di nuovo, se gli originali esistono ancora.</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Settings.Backups.VerifyDamagedToast" xml:space="preserve">
+    <value>Il backup è danneggiato</value>
+  </data>
+  <data name="Settings.Backups.VerifyHealthyToast" xml:space="preserve">
+    <value>Il backup è integro</value>
   </data>
   <data name="Settings.Backups.Wednesday" xml:space="preserve">
     <value>Mercoledì</value>

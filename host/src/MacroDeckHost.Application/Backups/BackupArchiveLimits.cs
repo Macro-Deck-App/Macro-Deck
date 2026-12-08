@@ -10,13 +10,18 @@ public static class BackupArchiveLimits
 
 	public const long MaxContentIndexBytes = 64L << 20;
 
-	public const long MaxPayloadBytes = 8L << 30;
+	public const long MaxPayloadBytes = 32L << 30;
 
 	public const int MaxInnerEntries = 200_000;
 
+	// An archive also holds the manifest, the database and the content index as entries of their own.
+	public const int MaxFiles = MaxInnerEntries - 3;
+
 	public const long MaxSingleEntryBytes = 2L << 30;
 
-	public const long MaxTotalPlaintextBytes = 8L << 30;
+	public const long MaxTotalPlaintextBytes = 32L << 30;
+
+	public const long MaxArchiveFileBytes = 32L << 30;
 
 	public static bool IsSafeEntryPath(string? path)
 	{

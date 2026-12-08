@@ -5,6 +5,7 @@ using MacroDeckHost.Application.Backups;
 using MacroDeckHost.Domain.Enums;
 using MacroDeckHost.Infrastructure.Backups;
 using MacroDeckHost.Infrastructure.Backups.Restore;
+using MacroDeckHost.Tests.UnitTests.Backups;
 using MacroDeckHost.Tests.UnitTests.TestSupport;
 using Microsoft.Data.Sqlite;
 
@@ -48,39 +49,36 @@ public class BackupStagingLockTests
 		await source.CopyDatabase(copy);
 		source.ReadSchemaVersion(copy);
 
-		Assert.DoesNotThrow(() => File.OpenRead(copy).Dispose(),
-			"the archive writer opens the staged copy exactly this way");
+		Assert.DoesNotThrow(() => File.OpenRead(copy).Dispose(), "the backup opens the staged copy exactly this way");
 		Assert.DoesNotThrow(() => Directory.Delete(_staging, true));
 	}
 
 	[Test]
 	public async Task ReportsWhichFileIsLockedWhenAnotherProcessHoldsTheStagedDatabase()
 	{
-		var source = new BackupSnapshotSource(_paths);
-		var copy = Path.Combine(_staging, "database.db");
-		await source.CopyDatabase(copy);
-
-		using var intruder = new FileStream(copy, FileMode.Open, FileAccess.ReadWrite, FileShare.None);
-
-		var manifest = new BackupArchiveManifest
+		using var harness = new BackupStoreHarness();
+		FileStream? intruder = null;
+		var staged = string.Empty;
+		harness.Snapshot.DatabaseStaged = path =>
 		{
-			BackupId = Guid.NewGuid(),
-			MacroDeckVersion = "3.0.0",
-			CreatedAt = DateTimeOffset.UnixEpoch,
-			Trigger = BackupTrigger.Manual,
-			RecoveryKeyId = "test",
-			HostPlatform = "test",
-			Components = [.. BackupComponentGroups.AllIds]
+			staged = path;
+			intruder = new FileStream(path, FileMode.Open, FileAccess.ReadWrite, FileShare.None);
 		};
 
-		using var destination = new MemoryStream();
-		var locked = Assert.ThrowsAsync<BackupFileLockedException>(async () => await new BackupArchiveWriter().Write(
-			destination,
-			new BackupArchiveWriteRequest(manifest, source.Plan(), copy),
-			RandomNumberGenerator.GetBytes(32)));
+		try
+		{
+			var result = await harness.Service.Create(new CreateBackupRequest(BackupTrigger.Manual));
 
-		Assert.That(locked!.Path, Is.EqualTo(copy));
-		Assert.That(locked.Message, Does.Contain(copy));
+			Assert.Multiple(() =>
+			{
+				Assert.That(result.Error, Is.EqualTo(BackupError.FileLocked));
+				Assert.That(result.ErrorMessage, Does.Contain(staged));
+			});
+		}
+		finally
+		{
+			intruder?.Dispose();
+		}
 	}
 
 	[Test]

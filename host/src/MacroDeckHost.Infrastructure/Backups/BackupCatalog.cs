@@ -1,8 +1,10 @@
 using System.Collections.Concurrent;
+using System.Runtime.CompilerServices;
 using MacroDeckHost.Application.Backups;
 using MacroDeckHost.Application.Backups.Storage;
 using MacroDeckHost.Application.Paths;
 using MacroDeckHost.Infrastructure.Backups.Crypto;
+using MacroDeckHost.Infrastructure.Backups.Store;
 using MacroDeckHost.Infrastructure.Persistence;
 using Microsoft.Extensions.DependencyInjection;
 using ILogger = Serilog.ILogger;
@@ -52,18 +54,26 @@ public sealed class BackupCatalog : IBackupCatalog
 	private readonly IBackupArchiveReader _archiveReader;
 	private readonly IServiceScopeFactory _scopeFactory;
 	private readonly IMacroDeckPaths _paths;
+	private readonly BackupContentStore _store;
+	private readonly BackupHealthRegistry _health;
 	private readonly DurableJsonFile _importedStore;
 	private readonly ConcurrentDictionary<CacheKey, BackupDescriptor> _cache = new();
+
+	private long? _storageBytes;
 
 	public BackupCatalog(
 		IBackupStorageRegistry registry,
 		IBackupArchiveReader archiveReader,
 		IServiceScopeFactory scopeFactory,
 		IMacroDeckPaths paths,
+		BackupContentStore store,
+		BackupHealthRegistry health,
 		ILogger logger)
 	{
 		_registry = registry;
 		_archiveReader = archiveReader;
+		_store = store;
+		_health = health;
 		_scopeFactory = scopeFactory;
 		_paths = paths;
 		_importedStore = new DurableJsonFile("imported backups",
@@ -82,7 +92,7 @@ public sealed class BackupCatalog : IBackupCatalog
 		{
 			try
 			{
-				await foreach (var obj in provider.List(cancellationToken))
+				await foreach (var obj in ListBackupFiles(provider, cancellationToken))
 				{
 					cancellationToken.ThrowIfCancellationRequested();
 
@@ -101,7 +111,12 @@ public sealed class BackupCatalog : IBackupCatalog
 						_cache[key] = descriptor;
 					}
 
-					result.Add(descriptor);
+					// Health changes without the file changing, so it is read for every listing.
+					result.Add(descriptor with
+					{
+						Damaged = _health.IsDamaged(descriptor.BackupId),
+						Unreadable = _health.IsUnreadable(descriptor.BackupId)
+					});
 				}
 			}
 			catch (Exception e) when (e is IOException or UnauthorizedAccessException)
@@ -126,10 +141,55 @@ public sealed class BackupCatalog : IBackupCatalog
 		return backups.FirstOrDefault(backup => backup.BackupId == backupId);
 	}
 
+	public async Task<long> StorageBytes(CancellationToken cancellationToken = default)
+	{
+		if (_storageBytes is { } known)
+		{
+			return known;
+		}
+
+		var total = 0L;
+		foreach (var provider in _registry.Providers)
+		{
+			try
+			{
+				total += await BackupContentStore.MeasureStorage(provider, cancellationToken);
+			}
+			catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+			{
+			}
+		}
+
+		_storageBytes = total;
+
+		return total;
+	}
+
 	public Task Invalidate()
 	{
 		_cache.Clear();
+		_storageBytes = null;
 		return Task.CompletedTask;
+	}
+
+	private static async IAsyncEnumerable<BackupStorageObject> ListBackupFiles(
+		IBackupStorageProvider provider,
+		[EnumeratorCancellation] CancellationToken cancellationToken)
+	{
+		await foreach (var archive in provider.List(string.Empty, cancellationToken))
+		{
+			yield return archive;
+		}
+
+		await foreach (var storePrefix in provider.ListPrefixes(BackupFileNames.StorePrefix, cancellationToken))
+		{
+			foreach (var snapshot in await BackupContentStore.ListSnapshotFiles(provider,
+				storePrefix,
+				cancellationToken))
+			{
+				yield return snapshot;
+			}
+		}
 	}
 
 	private async Task<BackupDescriptor?> BuildDescriptor(
@@ -161,16 +221,18 @@ public sealed class BackupCatalog : IBackupCatalog
 			var decryptableLocally = localKeyId is not null
 				&& string.Equals(manifest.RecoveryKeyId, localKeyId, StringComparison.Ordinal);
 
+			var isSnapshot = BackupContentStore.IsSnapshot(obj.StorageId);
+
 			return new BackupDescriptor(manifest.BackupId,
 				obj.ProviderId,
 				obj.StorageId,
-				obj.Name,
+				isSnapshot ? Path.GetFileNameWithoutExtension(obj.Name) : obj.Name,
 				manifest.CreatedAt,
 				manifest.Trigger,
 				manifest.MacroDeckVersion,
 				manifest.FormatVersion,
 				manifest.Encryption.Version,
-				obj.SizeBytes,
+				isSnapshot ? manifest.ContentBytes ?? obj.SizeBytes : obj.SizeBytes,
 				provider.Capabilities.IsRemote,
 				decryptableLocally,
 				importedIds.Contains(manifest.BackupId),

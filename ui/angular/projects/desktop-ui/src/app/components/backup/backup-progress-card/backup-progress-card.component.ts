@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, Input, computed, inject, output, signal } from '@angular/core';
-import { AppStrings, BackupOperationStage, BackupTrigger, GetBackupStatusResponse } from '@macro-deck/runtime';
+import { AppStrings, BackupOperationStage, BackupTrigger, GetBackupStatusResponse, Strings } from '@macro-deck/runtime';
 import { ButtonComponent, LocalizationService } from '@shared';
 import { backupEta, backupPercent, isActiveBackupStage } from '../../../util/backup-progress-display';
 import { formatBytes } from '../../../util/format-bytes';
@@ -71,13 +71,27 @@ export class BackupProgressCardComponent {
   protected readonly isFailed = computed(() => this.status()?.stage === 'Failed');
   protected readonly isDone = computed(() => this.status()?.stage === 'Completed');
 
-  protected readonly title = computed(() => this.localization.translateKey(this.restoring()
-    ? AppStrings.Backup.Progress.TitleRestoring
-    : AppStrings.Backup.Progress.TitleCreating));
+  private readonly reading = computed(() => {
+    const kind = this.status()?.kind;
+    return kind === 'Export' || kind === 'Verify';
+  });
+
+  protected readonly title = computed(() => {
+    const kind = this.status()?.kind;
+    if (kind === 'Export') {
+      return this.localization.translateKey(AppStrings.Backup.Progress.TitleExporting);
+    }
+    if (kind === 'Verify') {
+      return this.localization.translateKey(AppStrings.Backup.Progress.CheckingBackup);
+    }
+    return this.localization.translateKey(this.restoring()
+      ? AppStrings.Backup.Progress.TitleRestoring
+      : AppStrings.Backup.Progress.TitleCreating);
+  });
 
   protected readonly subtitle = computed(() => {
     const op = this.status();
-    if (!op || this.restoring()) {
+    if (!op || this.restoring() || this.reading()) {
       return null;
     }
     const key = TRIGGER_LABEL_KEYS[op.trigger];
@@ -106,7 +120,7 @@ export class BackupProgressCardComponent {
 
   protected readonly stages = computed<StageRow[]>(() => {
     const op = this.status();
-    if (!op || !this.running()) {
+    if (!op || !this.running() || this.reading()) {
       return [];
     }
     if (this.restoring()) {
@@ -123,9 +137,14 @@ export class BackupProgressCardComponent {
     }));
   });
 
-  protected readonly cancelLabel = computed(() => this.localization.translateKey(this.restoring()
-    ? AppStrings.Backup.Progress.CancelRestore
-    : AppStrings.Backup.Progress.Cancel));
+  protected readonly cancelLabel = computed(() => {
+    if (this.reading()) {
+      return this.localization.translateKey(Strings.Common.Cancel);
+    }
+    return this.localization.translateKey(this.restoring()
+      ? AppStrings.Backup.Progress.CancelRestore
+      : AppStrings.Backup.Progress.Cancel);
+  });
 
   protected readonly showCancel = computed(() => this.canCancel() && this.running() && !!this.status()?.operationId);
 }

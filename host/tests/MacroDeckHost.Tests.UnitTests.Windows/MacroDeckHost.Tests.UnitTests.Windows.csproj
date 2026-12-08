@@ -28,6 +28,8 @@
     <ItemGroup>
         <Compile Include="..\MacroDeckHost.Tests.UnitTests\TestSupport\TestPaths.cs"
                  Link="TestSupport\TestPaths.cs" />
+        <Compile Include="..\MacroDeckHost.Tests.UnitTests\Backups\BackupStoreHarness.cs"
+                 Link="Backups\BackupStoreHarness.cs" />
         <Compile Include="..\MacroDeckHost.Tests.UnitTests\System\RecordingVariableApi.cs"
                  Link="System\RecordingVariableApi.cs" />
         <Compile Include="..\MacroDeckHost.Tests.UnitTests\System\FakeApplicationService.cs"

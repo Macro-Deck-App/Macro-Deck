@@ -6,6 +6,11 @@ description: Create backups, keep the recovery key safe, and restore a backup, a
 **Settings > Backups** keeps full backups of your profiles, scripts, automations, variables, icons,
 imported fonts, plugins, integrations, app settings and account. Every backup is encrypted.
 
+Every backup holds everything, but Macro Deck stores content that did not change only once. A second
+backup therefore takes about as much disk space as what changed since the last one, not the size of all
+your data again. It still reads all your data to find out what changed, so it is faster than the first
+backup, but not instant.
+
 ## Create a backup
 
 Choose **Create backup**. Under **Schedule** you can also let Macro Deck make backups on a schedule and
@@ -25,9 +30,67 @@ If Macro Deck cannot read a file while it makes a backup, for example because an
 the backup is still saved without that file and the notification center shows **Backup is incomplete**.
 Close the program that uses the file and create the backup again.
 
+## Size and disk space
+
+The list shows for each backup the size of its content, which is what you get back when you restore it.
+
+Above the list, Macro Deck shows how many backups there are, how many of each kind (made by hand, on a
+schedule, before an update, as a safety backup before a restore, or imported) and how much disk space
+all backups use together. That is less than the sum of the sizes, because backups share the content that
+did not change between them.
+
+Deleting a backup, by hand or through **Keep latest**, frees only the content no other backup still
+needs.
+
+## Download a backup
+
 Use **Download** in a backup's menu to save it as a `.macroDeckBackup` file, for example to keep a copy
 somewhere else or to move to another computer. In the Macro Deck app you choose where to save it; in a
 browser it goes to your downloads.
+
+Macro Deck first puts the backup together as one file and shows how far it is. This takes about as long
+as making a full backup and needs free disk space for the whole file. No other backup, restore or check
+can run until the file is ready. For a backup of several gigabytes, download it in the Macro Deck app: a
+browser has to hold the whole file in memory first.
+
+A downloaded file is complete on its own. It is the copy to keep somewhere else, because the backups in
+the list share their content with each other.
+
+A backup marked **Needs recovery key** asks for its recovery key before it is downloaded.
+
+## Open the backups folder
+
+**Open folder** shows the folder the backups are stored in, on the computer Macro Deck runs on. The
+button is only there in the Macro Deck app on that computer.
+
+The files in that folder belong together and are not single backups: unchanged content is stored once and
+shared by every backup in the list. Do not copy, move or delete single files there. To keep a backup
+somewhere else, download it.
+
+## Check a backup
+
+**Check backup** in a backup's menu reads the whole backup and compares it with what was stored. If
+everything is readable, Macro Deck says that the backup is intact. For a backup that was made with
+another recovery key, Macro Deck asks for that key first.
+
+If some content can no longer be read, for example after a disk error, the backup is marked **Damaged**
+in the list, together with every other backup that needs the same content. Create a new backup: Macro
+Deck stores the missing content again from your current data, and the mark disappears from every backup
+whose content is complete again. A file that no longer exists in your data, or that has changed since,
+cannot be brought back this way.
+
+A backup can also be damaged beyond repair: an imported backup file that was changed, or a backup whose
+own list of files can no longer be read. Macro Deck says that it cannot be repaired. A new backup does
+not fix it, so delete it and create a new one.
+
+## Limits
+
+- A single file can be up to 2 GB, and a backup can hold almost 200,000 files. Macro Deck refuses to start
+  a backup that would exceed this and says so.
+- A backup can be downloaded as a file if its content is up to 32 GB. A larger one stays restorable on
+  this installation.
+- A `.macroDeckBackup` file of up to 32 GB can be imported. Importing keeps a copy of the file, and
+  restoring it unpacks it once more, so plan free disk space for about twice the file's size.
 
 ## The recovery key
 
@@ -38,7 +101,9 @@ somewhere safe, separate from your backups.
 When Macro Deck shows a newly created key, the window stays open until you tick that you have stored the key
 and choose **Done**, also during the first setup.
 
-When you regenerate the recovery key, backups made before that still need the old key.
+When you regenerate the recovery key, backups made before that still need the old key. The first backup
+after that stores everything once more, because backups made with different keys share no content. The
+older backups keep their disk space until the last of them is deleted.
 
 If Macro Deck can no longer read the stored recovery key, **Recovery key** says so. Choose **Create new
 recovery key** to make a new key and save it right away. Otherwise the next backup creates one, and

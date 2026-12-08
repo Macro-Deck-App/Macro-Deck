@@ -6,5 +6,6 @@ public enum BackupOperationKind
 	Restore,
 	Import,
 	Export,
-	Delete
+	Delete,
+	Verify
 }

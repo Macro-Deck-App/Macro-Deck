@@ -1,7 +1,7 @@
 import { ResultResponse } from './common';
 import type { BackupComponentGroup } from '../../domain/backup-component-groups';
 
-export type BackupOperationKind = 'Create' | 'Restore' | 'Import' | 'Export' | 'Delete';
+export type BackupOperationKind = 'Create' | 'Restore' | 'Import' | 'Export' | 'Delete' | 'Verify';
 
 export type BackupOperationStage =
   | 'Idle'
@@ -37,6 +37,8 @@ export interface BackupSummary {
   isRemote: boolean;
   decryptableLocally: boolean;
   imported: boolean;
+  damaged: boolean;
+  unreadable: boolean;
   note?: string;
   components: BackupComponentGroup[];
 }
@@ -70,6 +72,7 @@ export interface BackupDependencyWarningDto {
 export interface GetBackupsResponse {
   backups: BackupSummary[];
   retentionKeepLatest: number;
+  storageBytes: number;
   pendingRestore?: PendingRestoreSummary;
 }
 
@@ -83,6 +86,32 @@ export interface CreateBackupResponse extends ResultResponse {
 }
 
 export interface DeleteBackupResponse extends ResultResponse {}
+
+export interface ExportBackupRequest {
+  recoveryKey?: string;
+}
+
+export interface ExportBackupResponse extends ResultResponse {
+  recoveryKeyRequired: boolean;
+}
+
+export interface DiscardBackupExportResponse {
+  success: boolean;
+}
+
+export interface OpenBackupsFolderResponse {
+  success: boolean;
+}
+
+export interface VerifyBackupRequest {
+  recoveryKey?: string;
+}
+
+export interface VerifyBackupResponse extends ResultResponse {
+  healthy: boolean;
+  damagedFiles: number;
+  unreadable: boolean;
+}
 
 export interface CancelBackupOperationResponse {
   success: boolean;

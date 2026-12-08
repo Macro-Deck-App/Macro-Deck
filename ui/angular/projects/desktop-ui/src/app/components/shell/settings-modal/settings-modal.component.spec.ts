@@ -117,7 +117,7 @@ describe('SettingsModalComponent', () => {
     api.onConnectSessionChanged.and.returnValue(EMPTY);
     api.onAdbStateChanged.and.returnValue(EMPTY);
     api.getWebClientTargets.and.resolveTo([]);
-    api.getBackups.and.resolveTo({ backups: [], retentionKeepLatest: 7 });
+    api.getBackups.and.resolveTo({ backups: [], retentionKeepLatest: 7, storageBytes: 0 });
     api.getBackupSettings.and.resolveTo({
       scheduleFrequency: 'off',
       scheduleTimeOfDay: '03:00',

@@ -6,5 +6,7 @@ public interface IBackupCatalog
 
 	Task<BackupDescriptor?> Find(Guid backupId, CancellationToken cancellationToken = default);
 
+	Task<long> StorageBytes(CancellationToken cancellationToken = default);
+
 	Task Invalidate();
 }

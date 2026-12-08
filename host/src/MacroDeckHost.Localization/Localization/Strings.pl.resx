@@ -810,6 +810,9 @@
   <data name="Backup.Progress.TitleCreating" xml:space="preserve">
     <value>Tworzenie kopii zapasowej</value>
   </data>
+  <data name="Backup.Progress.TitleExporting" xml:space="preserve">
+    <value>Przygotowywanie pobierania</value>
+  </data>
   <data name="Backup.Progress.CheckingBackup" xml:space="preserve">
     <value>Sprawdzanie kopii zapasowej</value>
   </data>
@@ -2660,6 +2663,9 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
   <data name="Errors.Backup.DesktopOnly" xml:space="preserve">
     <value>Ta czynność jest dozwolona tylko w aplikacji desktopowej</value>
   </data>
+  <data name="Errors.Backup.ExportFailed" xml:space="preserve">
+    <value>Nie można było przygotować pobierania</value>
+  </data>
   <data name="Errors.Backup.FileLocked" xml:space="preserve">
     <value>Nie można odczytać pliku, ponieważ używa go inny program</value>
   </data>
@@ -2746,6 +2752,9 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
   </data>
   <data name="Errors.Backup.ValidationError" xml:space="preserve">
     <value>Żądanie jest nieprawidłowe</value>
+  </data>
+  <data name="Errors.Backup.VerifyFailed" xml:space="preserve">
+    <value>Nie można było sprawdzić kopii zapasowej</value>
   </data>
   <data name="Errors.Clipboard.Denied" xml:space="preserve">
     <value>Przeglądarka odmówiła dostępu do schowka.</value>
@@ -16925,6 +16934,12 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
   <data name="Settings.Backups.Daily" xml:space="preserve">
     <value>Codziennie</value>
   </data>
+  <data name="Settings.Backups.Damaged" xml:space="preserve">
+    <value>Uszkodzona</value>
+  </data>
+  <data name="Settings.Backups.DamagedTitle" xml:space="preserve">
+    <value>Części tej kopii zapasowej nie można odczytać. Utwórz nową kopię zapasową, aby zapisać je ponownie.</value>
+  </data>
   <data name="Settings.Backups.DayOfMonthLabel" xml:space="preserve">
     <value>Dzień miesiąca</value>
   </data>
@@ -16999,6 +17014,12 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
   </data>
   <data name="Settings.Backups.NextPage" xml:space="preserve">
     <value>Dalej</value>
+  </data>
+  <data name="Settings.Backups.OpenFolderButton" xml:space="preserve">
+    <value>Otwórz folder</value>
+  </data>
+  <data name="Settings.Backups.OpenFolderFailed" xml:space="preserve">
+    <value>Nie można było otworzyć folderu kopii zapasowych.</value>
   </data>
   <data name="Settings.Backups.PagePosition" xml:space="preserve">
     <value>Strona {current} z {total}</value>
@@ -17109,6 +17130,12 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
   <data name="Settings.Backups.ShowRecoveryKeyButton" xml:space="preserve">
     <value>Pokaż klucz odzyskiwania</value>
   </data>
+  <data name="Settings.Backups.Statistics.Used" xml:space="preserve">
+    <value>Zajęte miejsce</value>
+  </data>
+  <data name="Settings.Backups.Statistics.ByKind" xml:space="preserve">
+    <value>Według rodzaju</value>
+  </data>
   <data name="Settings.Backups.Sunday" xml:space="preserve">
     <value>Niedziela</value>
   </data>
@@ -17138,6 +17165,26 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
   </data>
   <data name="Settings.Backups.Tuesday" xml:space="preserve">
     <value>Wtorek</value>
+  </data>
+  <data name="Settings.Backups.UnreadableDetail" xml:space="preserve">
+    <value>Tej kopii zapasowej nie można już odczytać ani naprawić. Usuń ją i utwórz nową.</value>
+  </data>
+  <data name="Settings.Backups.VerifyButton" xml:space="preserve">
+    <value>Sprawdź kopię zapasową</value>
+  </data>
+  <data name="Settings.Backups.VerifyDamagedDetail.One" xml:space="preserve">
+    <value>Nie można odczytać {count} pliku. Następna kopia zapasowa zapisze go ponownie, jeśli oryginał nadal istnieje.</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Settings.Backups.VerifyDamagedDetail.Other" xml:space="preserve">
+    <value>Pliki, których nie można odczytać: {count}. Następna kopia zapasowa zapisze je ponownie, jeśli oryginały nadal istnieją.</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Settings.Backups.VerifyDamagedToast" xml:space="preserve">
+    <value>Kopia zapasowa jest uszkodzona</value>
+  </data>
+  <data name="Settings.Backups.VerifyHealthyToast" xml:space="preserve">
+    <value>Kopia zapasowa jest nienaruszona</value>
   </data>
   <data name="Settings.Backups.Wednesday" xml:space="preserve">
     <value>Środa</value>

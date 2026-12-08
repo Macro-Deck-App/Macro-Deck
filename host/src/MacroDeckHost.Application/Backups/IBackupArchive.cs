@@ -1,9 +1,17 @@
+using MacroDeckHost.Domain.Enums;
+
 namespace MacroDeckHost.Application.Backups;
+
+public sealed record BackupArchiveSource(
+	string RelativePath,
+	BackupComponentGroup Component,
+	Func<CancellationToken, ValueTask<Stream>> Open);
 
 public sealed record BackupArchiveWriteRequest(
 	BackupArchiveManifest Manifest,
-	BackupSnapshotPlan Plan,
-	string DatabaseCopyPath,
+	IReadOnlyList<BackupArchiveSource> Files,
+	Func<CancellationToken, ValueTask<Stream>> OpenDatabase,
+	IReadOnlyList<BackupSkippedEntry> Skipped,
 	IProgress<long>? BytesProcessed = null);
 
 public interface IBackupArchiveWriter
@@ -31,6 +39,13 @@ public interface IBackupArchiveReader
 		Stream archive,
 		ReadOnlyMemory<byte> recoveryKey,
 		string destinationPath,
+		IProgress<long>? bytesProcessed = null,
+		CancellationToken cancellationToken = default);
+
+	Task DecryptPayload(
+		Stream archive,
+		ReadOnlyMemory<byte> recoveryKey,
+		Stream destination,
 		IProgress<long>? bytesProcessed = null,
 		CancellationToken cancellationToken = default);
 }

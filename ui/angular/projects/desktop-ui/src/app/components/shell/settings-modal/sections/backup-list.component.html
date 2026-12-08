@@ -53,6 +53,13 @@
             <span class="bl-size">{{ formatBytes(backup.sizeBytes) }}</span>
             <span class="bl-location">{{ backup.providerDisplayName }}</span>
 
+            @if (backup.damaged) {
+              <span class="bl-chip bl-chip-danger" [title]="(backup.unreadable ? 'macrodeck.app:Settings.Backups.UnreadableDetail' : 'macrodeck.app:Settings.Backups.DamagedTitle') | translate">
+                <span class="icon icon-alert-triangle icon-xs" aria-hidden="true"></span>
+                {{ 'macrodeck.app:Settings.Backups.Damaged' | translate }}
+              </span>
+            }
+
             @if (!backup.decryptableLocally) {
               <span class="bl-chip bl-chip-warn">
                 <span class="icon icon-lock icon-xs" aria-hidden="true"></span>
@@ -80,6 +87,10 @@
                     <button type="button" class="bl-menu-item" (click)="preview(backup)">
                       <span class="icon icon-info icon-sm"></span>
                       <span>{{ 'macrodeck.app:Settings.Backups.DetailsButton' | translate }}</span>
+                    </button>
+                    <button type="button" class="bl-menu-item" [disabled]="!canMutate()" (click)="verify(backup)">
+                      <span class="icon icon-shield-check icon-sm"></span>
+                      <span>{{ 'macrodeck.app:Settings.Backups.VerifyButton' | translate }}</span>
                     </button>
                     <button
                       type="button"

@@ -17,6 +17,17 @@
     [heading]="'macrodeck:Settings.Backups' | translate"
     [description]="'macrodeck.app:Settings.Backups.Description' | translate">
     <div settingsSectionAction class="bks-actions">
+      @if (canOpenFolder()) {
+        <shared-button
+          variant="secondary"
+          size="compact"
+          data-testid="backups-open-folder"
+          [loading]="openingFolder()"
+          (click)="openFolder()">
+          <span class="icon icon-folder icon-sm" aria-hidden="true"></span>
+          {{ 'macrodeck.app:Settings.Backups.OpenFolderButton' | translate }}
+        </shared-button>
+      }
       <shared-button
         variant="secondary"
         size="compact"
@@ -51,10 +62,14 @@
       </div>
     }
 
+    <app-backup-statistics />
+
     <app-backup-list
       (previewRequested)="onPreview($event)"
       (restoreRequested)="onRestoreRequested($event)"
-      (deleteRequested)="onDeleteRequested($event)" />
+      (deleteRequested)="onDeleteRequested($event)"
+      (downloadKeyRequested)="onDownloadKeyRequested($event)"
+      (verifyKeyRequested)="onVerifyKeyRequested($event)" />
   </shared-settings-section>
 
   <app-backup-schedule-settings />
@@ -86,6 +101,30 @@
         [submitting]="inspecting()"
         [closeOnSubmit]="false"
         (submitted)="onRecoveryKeySubmitted($event)"
+        (cancelled)="closeModal()" />
+    }
+    @case ('downloadKeyPrompt') {
+      <shared-recovery-key-prompt-modal
+        [heading]="'macrodeck.app:Backup.RecoveryKeyPrompt.Title' | translate"
+        [description]="'macrodeck.app:Backup.RecoveryKeyPrompt.Description' | translate"
+        [confirmLabel]="'macrodeck.app:Settings.Backups.DownloadButton' | translate"
+        [invalidMessage]="'macrodeck.app:Backup.RecoveryKeyPrompt.Error' | translate"
+        [invalid]="m.invalid"
+        [submitting]="inspecting()"
+        [closeOnSubmit]="false"
+        (submitted)="onDownloadKeySubmitted($event)"
+        (cancelled)="closeModal()" />
+    }
+    @case ('verifyKeyPrompt') {
+      <shared-recovery-key-prompt-modal
+        [heading]="'macrodeck.app:Backup.RecoveryKeyPrompt.Title' | translate"
+        [description]="'macrodeck.app:Backup.RecoveryKeyPrompt.Description' | translate"
+        [confirmLabel]="'macrodeck.app:Settings.Backups.VerifyButton' | translate"
+        [invalidMessage]="'macrodeck.app:Backup.RecoveryKeyPrompt.Error' | translate"
+        [invalid]="m.invalid"
+        [submitting]="inspecting()"
+        [closeOnSubmit]="false"
+        (submitted)="onVerifyKeySubmitted($event)"
         (cancelled)="closeModal()" />
     }
     @case ('restorePick') {

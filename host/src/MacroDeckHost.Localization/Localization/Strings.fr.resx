@@ -810,6 +810,9 @@
   <data name="Backup.Progress.TitleCreating" xml:space="preserve">
     <value>Création de la sauvegarde</value>
   </data>
+  <data name="Backup.Progress.TitleExporting" xml:space="preserve">
+    <value>Préparation du téléchargement</value>
+  </data>
   <data name="Backup.Progress.CheckingBackup" xml:space="preserve">
     <value>Vérification de la sauvegarde</value>
   </data>
@@ -2660,6 +2663,9 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
   <data name="Errors.Backup.DesktopOnly" xml:space="preserve">
     <value>Cette action n'est autorisée que depuis l'application de bureau</value>
   </data>
+  <data name="Errors.Backup.ExportFailed" xml:space="preserve">
+    <value>Le téléchargement n'a pas pu être préparé</value>
+  </data>
   <data name="Errors.Backup.FileLocked" xml:space="preserve">
     <value>Un fichier n'a pas pu être lu car un autre programme l'utilise</value>
   </data>
@@ -2746,6 +2752,9 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
   </data>
   <data name="Errors.Backup.ValidationError" xml:space="preserve">
     <value>La requête n'est pas valide</value>
+  </data>
+  <data name="Errors.Backup.VerifyFailed" xml:space="preserve">
+    <value>La sauvegarde n'a pas pu être vérifiée</value>
   </data>
   <data name="Errors.Clipboard.Denied" xml:space="preserve">
     <value>L'accès au presse-papiers a été refusé par ton navigateur.</value>
@@ -16925,6 +16934,12 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
   <data name="Settings.Backups.Daily" xml:space="preserve">
     <value>Quotidienne</value>
   </data>
+  <data name="Settings.Backups.Damaged" xml:space="preserve">
+    <value>Endommagée</value>
+  </data>
+  <data name="Settings.Backups.DamagedTitle" xml:space="preserve">
+    <value>Certaines parties de cette sauvegarde sont illisibles. Crée une nouvelle sauvegarde pour les enregistrer à nouveau.</value>
+  </data>
   <data name="Settings.Backups.DayOfMonthLabel" xml:space="preserve">
     <value>Jour du mois</value>
   </data>
@@ -16999,6 +17014,12 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
   </data>
   <data name="Settings.Backups.NextPage" xml:space="preserve">
     <value>Suivant</value>
+  </data>
+  <data name="Settings.Backups.OpenFolderButton" xml:space="preserve">
+    <value>Ouvrir le dossier</value>
+  </data>
+  <data name="Settings.Backups.OpenFolderFailed" xml:space="preserve">
+    <value>Le dossier des sauvegardes n'a pas pu être ouvert.</value>
   </data>
   <data name="Settings.Backups.PagePosition" xml:space="preserve">
     <value>Page {current} sur {total}</value>
@@ -17109,6 +17130,12 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
   <data name="Settings.Backups.ShowRecoveryKeyButton" xml:space="preserve">
     <value>Afficher la clé de récupération</value>
   </data>
+  <data name="Settings.Backups.Statistics.Used" xml:space="preserve">
+    <value>Espace occupé</value>
+  </data>
+  <data name="Settings.Backups.Statistics.ByKind" xml:space="preserve">
+    <value>Par type</value>
+  </data>
   <data name="Settings.Backups.Sunday" xml:space="preserve">
     <value>Dimanche</value>
   </data>
@@ -17138,6 +17165,26 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
   </data>
   <data name="Settings.Backups.Tuesday" xml:space="preserve">
     <value>Mardi</value>
+  </data>
+  <data name="Settings.Backups.UnreadableDetail" xml:space="preserve">
+    <value>Cette sauvegarde est devenue illisible et ne peut pas être réparée. Supprime-la et crées-en une nouvelle.</value>
+  </data>
+  <data name="Settings.Backups.VerifyButton" xml:space="preserve">
+    <value>Vérifier la sauvegarde</value>
+  </data>
+  <data name="Settings.Backups.VerifyDamagedDetail.One" xml:space="preserve">
+    <value>{count} fichier est illisible. La prochaine sauvegarde l'enregistre à nouveau si l'original existe encore.</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Settings.Backups.VerifyDamagedDetail.Other" xml:space="preserve">
+    <value>{count} fichiers sont illisibles. La prochaine sauvegarde les enregistre à nouveau si les originaux existent encore.</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Settings.Backups.VerifyDamagedToast" xml:space="preserve">
+    <value>La sauvegarde est endommagée</value>
+  </data>
+  <data name="Settings.Backups.VerifyHealthyToast" xml:space="preserve">
+    <value>La sauvegarde est intacte</value>
   </data>
   <data name="Settings.Backups.Wednesday" xml:space="preserve">
     <value>Mercredi</value>

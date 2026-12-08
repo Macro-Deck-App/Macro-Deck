@@ -9,7 +9,7 @@ namespace MacroDeckHost.Api.Support;
 
 public static class BackupHttp
 {
-	public const long MaxUploadBytes = 4L << 30;
+	public const long MaxUploadBytes = BackupArchiveLimits.MaxArchiveFileBytes;
 
 	public static async Task<Result<string, BackupError>> StageUpload(
 		IFormFile? file,

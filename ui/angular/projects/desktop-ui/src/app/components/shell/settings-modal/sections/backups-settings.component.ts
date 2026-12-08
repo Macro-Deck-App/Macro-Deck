@@ -7,8 +7,11 @@ import { BackupRestoreModalComponent } from '../../../backup/backup-restore-moda
 import { RecoveryKeyPromptModalComponent } from '../../../backup/recovery-key-prompt-modal/recovery-key-prompt-modal.component';
 import { ConfirmationModalComponent } from '../../../overlay/confirmation-modal/confirmation-modal.component';
 import { BackupService } from '../../../../services/backup.service';
-import { isActiveBackupStage } from '../../../../util/backup-progress-display';
+import { DataDirectoryService } from '../../../../services/data-directory.service';
+import { isActiveBackupStage, isTerminalBackupStage } from '../../../../util/backup-progress-display';
 import { BackupListComponent } from './backup-list.component';
+import { BackupStatisticsComponent } from './backup-statistics.component';
+import { reportBackupVerifyOutcome } from './backup-verify-outcome';
 import { BackupRecoveryKeySettingsComponent } from './backup-recovery-key-settings.component';
 import { BackupScheduleSettingsComponent } from './backup-schedule-settings.component';
 
@@ -17,6 +20,8 @@ type BackupsModalState =
   | { kind: 'preview'; backup: BackupSummary }
   | { kind: 'deleteConfirm'; backup: BackupSummary }
   | { kind: 'recoveryKeyPrompt'; backup: BackupSummary; invalid: boolean }
+  | { kind: 'downloadKeyPrompt'; backup: BackupSummary; invalid: boolean }
+  | { kind: 'verifyKeyPrompt'; backup: BackupSummary; invalid: boolean }
   | {
       kind: 'restorePick';
       backup: BackupSummary;
@@ -45,6 +50,7 @@ type BackupsModalState =
     BackupRestoreModalComponent,
     RecoveryKeyPromptModalComponent,
     BackupListComponent,
+    BackupStatisticsComponent,
     BackupScheduleSettingsComponent,
     BackupRecoveryKeySettingsComponent,
     TranslatePipe,
@@ -57,11 +63,14 @@ export class BackupsSettingsComponent {
   private readonly backupService = inject(BackupService);
   private readonly toastService = inject(ToastService);
   private readonly localization = inject(LocalizationService);
+  private readonly dataDirectory = inject(DataDirectoryService);
 
   readonly canMutate = this.backupService.canMutate;
   readonly creating = signal(false);
   readonly importing = signal(false);
   readonly inspecting = signal(false);
+  readonly openingFolder = signal(false);
+  protected readonly canOpenFolder = this.dataDirectory.canOpen;
   readonly modal = signal<BackupsModalState>({ kind: 'none' });
 
   protected readonly operation = this.backupService.operation;
@@ -101,6 +110,10 @@ export class BackupsSettingsComponent {
 
   private readonly clearFinishedOperation = effect(() => {
     const op = this.operation();
+    if (op && (op.kind === 'Export' || op.kind === 'Verify') && isTerminalBackupStage(op.stage)) {
+      untracked(() => this.backupService.dismissOperation());
+      return;
+    }
     if (op?.stage === 'Failed' && op.error === 'Cancelled') {
       untracked(() => {
         this.toastService.show(this.localization.translateKey(op.kind === 'Restore'
@@ -122,6 +135,7 @@ export class BackupsSettingsComponent {
 
   constructor() {
     void this.backupService.load();
+    void this.dataDirectory.refresh();
   }
 
   async createBackup(): Promise<void> {
@@ -160,6 +174,72 @@ export class BackupsSettingsComponent {
 
   onPreview(backup: BackupSummary): void {
     this.modal.set({ kind: 'preview', backup });
+  }
+
+  onDownloadKeyRequested(backup: BackupSummary): void {
+    this.modal.set({ kind: 'downloadKeyPrompt', backup, invalid: false });
+  }
+
+  async onDownloadKeySubmitted(key: string): Promise<void> {
+    const state = this.modal();
+    if (state.kind !== 'downloadKeyPrompt') {
+      return;
+    }
+    this.inspecting.set(true);
+    try {
+      const outcome = await this.backupService.downloadBackup(state.backup, key);
+      if (outcome.status === 'recoveryKeyRequired' || outcome.status === 'recoveryKeyInvalid') {
+        this.modal.set({ kind: 'downloadKeyPrompt', backup: state.backup, invalid: true });
+        return;
+      }
+      this.modal.set({ kind: 'none' });
+      if (outcome.status === 'error') {
+        this.toastService.show(outcome.message, { variant: 'error' });
+      } else if (outcome.status === 'saved' && outcome.path) {
+        this.toastService.show(
+          this.localization.translateKey(AppStrings.Settings.Backups.DownloadSaved),
+          { detail: outcome.path, variant: 'success' });
+      }
+    } finally {
+      this.inspecting.set(false);
+    }
+  }
+
+  onVerifyKeyRequested(backup: BackupSummary): void {
+    this.modal.set({ kind: 'verifyKeyPrompt', backup, invalid: false });
+  }
+
+  async openFolder(): Promise<void> {
+    if (this.openingFolder()) {
+      return;
+    }
+    this.openingFolder.set(true);
+    try {
+      if (!(await this.backupService.openFolder())) {
+        this.toastService.show(this.localization.translateKey(AppStrings.Settings.Backups.OpenFolderFailed), { variant: 'error' });
+      }
+    } finally {
+      this.openingFolder.set(false);
+    }
+  }
+
+  async onVerifyKeySubmitted(key: string): Promise<void> {
+    const state = this.modal();
+    if (state.kind !== 'verifyKeyPrompt') {
+      return;
+    }
+    this.inspecting.set(true);
+    try {
+      const outcome = await this.backupService.verifyBackup(state.backup.id, key);
+      if (outcome.status === 'recoveryKeyRequired' || outcome.status === 'recoveryKeyInvalid') {
+        this.modal.set({ kind: 'verifyKeyPrompt', backup: state.backup, invalid: true });
+        return;
+      }
+      this.modal.set({ kind: 'none' });
+      reportBackupVerifyOutcome(outcome, this.toastService, this.localization);
+    } finally {
+      this.inspecting.set(false);
+    }
   }
 
   onDeleteRequested(backup: BackupSummary): void {

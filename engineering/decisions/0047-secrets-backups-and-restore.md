@@ -77,6 +77,10 @@ unresolvable type is exactly the input to the silent failure above.
 
 ### Backups are streamed and AEAD-encrypted under the recovery key
 
+[ADR 0117](0117-backups-are-snapshots-over-a-content-store.md) revises where backups are kept: the host
+stores its own backups as snapshots over a content store, and the archive described here is the format
+a backup is downloaded and imported in.
+
 A `.macroDeckBackup` is one outer ZIP holding a plaintext `manifest.json` and an encrypted `payload.enc`.
 The manifest bytes are the associated data of the key wrap, so the manifest cannot be edited
 independently of the payload it describes — which also makes an encryption-version downgrade impossible,

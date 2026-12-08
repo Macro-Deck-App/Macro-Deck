@@ -35,6 +35,8 @@ public sealed class BackupArchiveManifest
 	public List<BackupComponentGroup> Components { get; set; } = [];
 
 	public BackupEncryptionInfo Encryption { get; set; } = new();
+
+	public long? ContentBytes { get; set; }
 }
 
 public sealed class BackupEncryptionInfo

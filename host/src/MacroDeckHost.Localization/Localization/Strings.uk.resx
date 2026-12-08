@@ -809,6 +809,9 @@
   <data name="Backup.Progress.TitleCreating" xml:space="preserve">
     <value>Створення резервної копії</value>
   </data>
+  <data name="Backup.Progress.TitleExporting" xml:space="preserve">
+    <value>Підготовка до завантаження</value>
+  </data>
   <data name="Backup.Progress.CheckingBackup" xml:space="preserve">
     <value>Перевірка резервної копії</value>
   </data>
@@ -2659,6 +2662,9 @@ Macro Deck встановлено з репозиторію APT, тож післ
   <data name="Errors.Backup.DesktopOnly" xml:space="preserve">
     <value>Ця дія дозволена лише в настільному застосунку</value>
   </data>
+  <data name="Errors.Backup.ExportFailed" xml:space="preserve">
+    <value>Не вдалося підготувати завантаження</value>
+  </data>
   <data name="Errors.Backup.FileLocked" xml:space="preserve">
     <value>Не вдалося прочитати файл, бо його використовує інша програма</value>
   </data>
@@ -2745,6 +2751,9 @@ Macro Deck встановлено з репозиторію APT, тож післ
   </data>
   <data name="Errors.Backup.ValidationError" xml:space="preserve">
     <value>Запит некоректний</value>
+  </data>
+  <data name="Errors.Backup.VerifyFailed" xml:space="preserve">
+    <value>Не вдалося перевірити резервну копію</value>
   </data>
   <data name="Errors.Clipboard.Denied" xml:space="preserve">
     <value>Браузер заборонив доступ до буфера обміну.</value>
@@ -16926,6 +16935,12 @@ Macro Deck встановлено з репозиторію APT, тож післ
   <data name="Settings.Backups.Daily" xml:space="preserve">
     <value>Щодня</value>
   </data>
+  <data name="Settings.Backups.Damaged" xml:space="preserve">
+    <value>Пошкоджена</value>
+  </data>
+  <data name="Settings.Backups.DamagedTitle" xml:space="preserve">
+    <value>Частину цієї резервної копії неможливо прочитати. Створіть нову резервну копію, щоб зберегти ці дані знову.</value>
+  </data>
   <data name="Settings.Backups.DayOfMonthLabel" xml:space="preserve">
     <value>День місяця</value>
   </data>
@@ -17000,6 +17015,12 @@ Macro Deck встановлено з репозиторію APT, тож післ
   </data>
   <data name="Settings.Backups.NextPage" xml:space="preserve">
     <value>Далі</value>
+  </data>
+  <data name="Settings.Backups.OpenFolderButton" xml:space="preserve">
+    <value>Відкрити папку</value>
+  </data>
+  <data name="Settings.Backups.OpenFolderFailed" xml:space="preserve">
+    <value>Не вдалося відкрити папку резервних копій.</value>
   </data>
   <data name="Settings.Backups.PagePosition" xml:space="preserve">
     <value>Сторінка {current} з {total}</value>
@@ -17110,6 +17131,12 @@ Macro Deck встановлено з репозиторію APT, тож післ
   <data name="Settings.Backups.ShowRecoveryKeyButton" xml:space="preserve">
     <value>Показати ключ відновлення</value>
   </data>
+  <data name="Settings.Backups.Statistics.Used" xml:space="preserve">
+    <value>Зайнято на диску</value>
+  </data>
+  <data name="Settings.Backups.Statistics.ByKind" xml:space="preserve">
+    <value>За типом</value>
+  </data>
   <data name="Settings.Backups.Sunday" xml:space="preserve">
     <value>Неділя</value>
   </data>
@@ -17139,6 +17166,26 @@ Macro Deck встановлено з репозиторію APT, тож післ
   </data>
   <data name="Settings.Backups.Tuesday" xml:space="preserve">
     <value>Вівторок</value>
+  </data>
+  <data name="Settings.Backups.UnreadableDetail" xml:space="preserve">
+    <value>Цю резервну копію більше не вдається прочитати, і виправити її неможливо. Видаліть її та створіть нову.</value>
+  </data>
+  <data name="Settings.Backups.VerifyButton" xml:space="preserve">
+    <value>Перевірити резервну копію</value>
+  </data>
+  <data name="Settings.Backups.VerifyDamagedDetail.One" xml:space="preserve">
+    <value>Не вдається прочитати {count} файл. Наступна резервна копія збереже його знову, якщо оригінал ще існує.</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Settings.Backups.VerifyDamagedDetail.Other" xml:space="preserve">
+    <value>Нечитабельних файлів: {count}. Наступна резервна копія збереже їх знову, якщо оригінали ще існують.</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Settings.Backups.VerifyDamagedToast" xml:space="preserve">
+    <value>Резервну копію пошкоджено</value>
+  </data>
+  <data name="Settings.Backups.VerifyHealthyToast" xml:space="preserve">
+    <value>Резервна копія ціла</value>
   </data>
   <data name="Settings.Backups.Wednesday" xml:space="preserve">
     <value>Середа</value>

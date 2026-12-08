@@ -809,6 +809,9 @@
   <data name="Backup.Progress.TitleCreating" xml:space="preserve">
     <value>Membuat cadangan</value>
   </data>
+  <data name="Backup.Progress.TitleExporting" xml:space="preserve">
+    <value>Menyiapkan unduhan</value>
+  </data>
   <data name="Backup.Progress.CheckingBackup" xml:space="preserve">
     <value>Memeriksa cadangan</value>
   </data>
@@ -2659,6 +2662,9 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
   <data name="Errors.Backup.DesktopOnly" xml:space="preserve">
     <value>Tindakan ini hanya diizinkan dari aplikasi desktop</value>
   </data>
+  <data name="Errors.Backup.ExportFailed" xml:space="preserve">
+    <value>Unduhan tidak dapat disiapkan</value>
+  </data>
   <data name="Errors.Backup.FileLocked" xml:space="preserve">
     <value>Sebuah berkas tidak dapat dibaca karena sedang digunakan program lain</value>
   </data>
@@ -2745,6 +2751,9 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
   </data>
   <data name="Errors.Backup.ValidationError" xml:space="preserve">
     <value>Permintaan tidak valid</value>
+  </data>
+  <data name="Errors.Backup.VerifyFailed" xml:space="preserve">
+    <value>Cadangan tidak dapat diperiksa</value>
   </data>
   <data name="Errors.Clipboard.Denied" xml:space="preserve">
     <value>Akses papan klip ditolak oleh browser Anda.</value>
@@ -16926,6 +16935,12 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
   <data name="Settings.Backups.Daily" xml:space="preserve">
     <value>Harian</value>
   </data>
+  <data name="Settings.Backups.Damaged" xml:space="preserve">
+    <value>Rusak</value>
+  </data>
+  <data name="Settings.Backups.DamagedTitle" xml:space="preserve">
+    <value>Sebagian cadangan ini tidak dapat dibaca. Buat cadangan baru untuk menyimpannya kembali.</value>
+  </data>
   <data name="Settings.Backups.DayOfMonthLabel" xml:space="preserve">
     <value>Tanggal dalam bulan</value>
   </data>
@@ -17000,6 +17015,12 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
   </data>
   <data name="Settings.Backups.NextPage" xml:space="preserve">
     <value>Berikutnya</value>
+  </data>
+  <data name="Settings.Backups.OpenFolderButton" xml:space="preserve">
+    <value>Buka folder</value>
+  </data>
+  <data name="Settings.Backups.OpenFolderFailed" xml:space="preserve">
+    <value>Folder cadangan tidak dapat dibuka.</value>
   </data>
   <data name="Settings.Backups.PagePosition" xml:space="preserve">
     <value>Halaman {current} dari {total}</value>
@@ -17110,6 +17131,12 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
   <data name="Settings.Backups.ShowRecoveryKeyButton" xml:space="preserve">
     <value>Tampilkan kunci pemulihan</value>
   </data>
+  <data name="Settings.Backups.Statistics.Used" xml:space="preserve">
+    <value>Ruang disk terpakai</value>
+  </data>
+  <data name="Settings.Backups.Statistics.ByKind" xml:space="preserve">
+    <value>Berdasarkan jenis</value>
+  </data>
   <data name="Settings.Backups.Sunday" xml:space="preserve">
     <value>Minggu</value>
   </data>
@@ -17139,6 +17166,26 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
   </data>
   <data name="Settings.Backups.Tuesday" xml:space="preserve">
     <value>Selasa</value>
+  </data>
+  <data name="Settings.Backups.UnreadableDetail" xml:space="preserve">
+    <value>Cadangan ini tidak dapat dibaca lagi dan tidak dapat diperbaiki. Hapus cadangan ini dan buat yang baru.</value>
+  </data>
+  <data name="Settings.Backups.VerifyButton" xml:space="preserve">
+    <value>Periksa cadangan</value>
+  </data>
+  <data name="Settings.Backups.VerifyDamagedDetail.One" xml:space="preserve">
+    <value>{count} file tidak dapat dibaca. Cadangan berikutnya menyimpannya kembali jika file aslinya masih ada.</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Settings.Backups.VerifyDamagedDetail.Other" xml:space="preserve">
+    <value>{count} file tidak dapat dibaca. Cadangan berikutnya menyimpannya kembali jika file aslinya masih ada.</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Settings.Backups.VerifyDamagedToast" xml:space="preserve">
+    <value>Cadangan rusak</value>
+  </data>
+  <data name="Settings.Backups.VerifyHealthyToast" xml:space="preserve">
+    <value>Cadangan utuh</value>
   </data>
   <data name="Settings.Backups.Wednesday" xml:space="preserve">
     <value>Rabu</value>

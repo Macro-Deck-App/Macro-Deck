@@ -20,6 +20,8 @@ function backup(id: string, overrides: Partial<BackupSummary> = {}): BackupSumma
     isRemote: false,
     decryptableLocally: true,
     imported: false,
+    damaged: false,
+    unreadable: false,
     components: ['Profiles'],
     ...overrides,
   };
@@ -40,7 +42,7 @@ describe('BackupListComponent', () => {
     canMutate = true,
   ): void {
     backupServiceSpy = jasmine.createSpyObj<BackupService>(
-      'BackupService', ['loadBackups', 'downloadBackup', 'commitRestore', 'cancelRestore']);
+      'BackupService', ['loadBackups', 'downloadBackup', 'verifyBackup', 'commitRestore', 'cancelRestore']);
     backupsSignal = signal(backups);
     operationSignal = signal(operation);
     pendingRestoreSignal = signal(pendingRestore);
@@ -283,6 +285,87 @@ describe('BackupListComponent', () => {
     await fixture.componentInstance.download(fixture.componentInstance.backups()[0]);
 
     expect(toastSpy.show).not.toHaveBeenCalled();
+  });
+
+  it('asks for the recovery key when a download needs one', async () => {
+    configure([backup('a', { decryptableLocally: false })]);
+    backupServiceSpy.downloadBackup.and.resolveTo({ status: 'recoveryKeyRequired' });
+    fixture = create();
+    const spy = jasmine.createSpy('downloadKeyRequested');
+    fixture.componentInstance.downloadKeyRequested.subscribe(spy);
+
+    await fixture.componentInstance.download(fixture.componentInstance.backups()[0]);
+
+    expect(spy).toHaveBeenCalledWith(fixture.componentInstance.backups()[0]);
+    expect(toastSpy.show).not.toHaveBeenCalled();
+  });
+
+  it('marks a damaged backup', () => {
+    configure([backup('a', { damaged: true }), backup('b')]);
+    fixture = create();
+
+    const rows = fixture.nativeElement.querySelectorAll('.bl-row') as NodeListOf<HTMLElement>;
+    expect(rows[0].textContent).toContain('Damaged');
+    expect(rows[1].textContent).not.toContain('Damaged');
+  });
+
+  it('reports an intact backup after checking it', async () => {
+    configure([backup('a')]);
+    backupServiceSpy.verifyBackup.and.resolveTo({ status: 'healthy' });
+    fixture = create();
+
+    await fixture.componentInstance.verify(fixture.componentInstance.backups()[0]);
+
+    expect(backupServiceSpy.verifyBackup).toHaveBeenCalledOnceWith('a');
+    expect(toastSpy.show).toHaveBeenCalledWith('The backup is intact', { variant: 'success' });
+  });
+
+  it('reports how many files of a damaged backup cannot be read', async () => {
+    configure([backup('a')]);
+    backupServiceSpy.verifyBackup.and.resolveTo({ status: 'damaged', damagedFiles: 2 });
+    fixture = create();
+
+    await fixture.componentInstance.verify(fixture.componentInstance.backups()[0]);
+
+    expect(toastSpy.show).toHaveBeenCalledWith('The backup is damaged', jasmine.objectContaining({
+      detail: jasmine.stringContaining('2 files cannot be read'), variant: 'error',
+    }));
+  });
+
+  it('tells that a backup which cannot be read at all is beyond repair', async () => {
+    configure([backup('a', { damaged: true, unreadable: true })]);
+    backupServiceSpy.verifyBackup.and.resolveTo({ status: 'unreadable' });
+    fixture = create();
+
+    await fixture.componentInstance.verify(fixture.componentInstance.backups()[0]);
+
+    const chip = fixture.nativeElement.querySelector('.bl-chip-danger') as HTMLElement;
+    expect(chip.title).toContain('cannot be repaired');
+    expect(toastSpy.show).toHaveBeenCalledWith('The backup is damaged', jasmine.objectContaining({
+      detail: jasmine.stringContaining('cannot be repaired'), variant: 'error',
+    }));
+  });
+
+  it('asks for the recovery key instead of reporting a backup of another key as failed', async () => {
+    configure([backup('a')]);
+    backupServiceSpy.verifyBackup.and.resolveTo({ status: 'recoveryKeyRequired' });
+    fixture = create();
+    const requested = jasmine.createSpy('verifyKeyRequested');
+    fixture.componentInstance.verifyKeyRequested.subscribe(requested);
+
+    await fixture.componentInstance.verify(fixture.componentInstance.backups()[0]);
+
+    expect(requested).toHaveBeenCalledOnceWith(fixture.componentInstance.backups()[0]);
+    expect(toastSpy.show).not.toHaveBeenCalled();
+  });
+
+  it('checks nothing while another backup operation is running', async () => {
+    configure([backup('a')], null, null, false);
+    fixture = create();
+
+    await fixture.componentInstance.verify(fixture.componentInstance.backups()[0]);
+
+    expect(backupServiceSpy.verifyBackup).not.toHaveBeenCalled();
   });
 
   it('emits deleteRequested without calling the API itself', () => {

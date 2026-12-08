@@ -269,7 +269,7 @@ public class BackupArchiveRoundTripTests
 
 		using var destination = new MemoryStream();
 		await new BackupArchiveWriter().Write(destination,
-			new BackupArchiveWriteRequest(manifest, plan, databaseCopy),
+			ArchiveRequests.FromPlan(manifest, plan, databaseCopy),
 			_recoveryKey);
 
 		return destination.ToArray();

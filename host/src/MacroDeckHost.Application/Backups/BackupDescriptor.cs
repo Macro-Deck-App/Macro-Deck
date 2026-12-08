@@ -17,7 +17,12 @@ public sealed record BackupDescriptor(
 	bool DecryptableLocally,
 	bool Imported,
 	string? Note,
-	IReadOnlyList<BackupComponentGroup> Components);
+	IReadOnlyList<BackupComponentGroup> Components)
+{
+	public bool Damaged { get; init; }
+
+	public bool Unreadable { get; init; }
+}
 
 public sealed record BackupInspection(
 	BackupDescriptor Backup,

@@ -56,6 +56,20 @@ public sealed class BackupArchiveReader : IBackupArchiveReader
 		IProgress<long>? bytesProcessed = null,
 		CancellationToken cancellationToken = default)
 	{
+		await using var destination = new FileStream(destinationPath,
+			FileMode.Create,
+			FileAccess.Write,
+			FileShare.None);
+		await DecryptPayload(archive, recoveryKey, destination, bytesProcessed, cancellationToken);
+	}
+
+	public async Task DecryptPayload(
+		Stream archive,
+		ReadOnlyMemory<byte> recoveryKey,
+		Stream destination,
+		IProgress<long>? bytesProcessed = null,
+		CancellationToken cancellationToken = default)
+	{
 		using var outer = new ZipArchive(archive, ZipArchiveMode.Read, true);
 
 		var manifestEntry = outer.GetEntry(BackupFileNames.ManifestEntry)
@@ -84,11 +98,6 @@ public sealed class BackupArchiveReader : IBackupArchiveReader
 				recoveryKey.Span,
 				manifestBytes,
 				true);
-			await using var destination = new FileStream(destinationPath,
-				FileMode.Create,
-				FileAccess.Write,
-				FileShare.None);
-
 			var chunk = new byte[81_920];
 			var total = 0L;
 

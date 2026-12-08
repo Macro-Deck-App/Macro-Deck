@@ -64,6 +64,7 @@ import {
   CreateWidgetsResponse,
   DeleteAutomationResponse,
   DeleteBackupResponse,
+  DiscardBackupExportResponse,
   DeleteConfigEntryResponse,
   DeleteFolderFocusRuleResponse,
   DeleteFolderRequest,
@@ -102,6 +103,8 @@ import {
   ExecuteActionButtonTriggerResponse,
   ExecuteActionRequest,
   ExecuteActionResponse,
+  ExportBackupRequest,
+  ExportBackupResponse,
   ExportFolderRequest,
   ExportProfileRequest,
   ExportWidgetsRequest,
@@ -413,6 +416,9 @@ import {
   UpdateWidgetResponse,
   UpdateWidgetStateRequest,
   UpdateWidgetStateResponse,
+  OpenBackupsFolderResponse,
+  VerifyBackupRequest,
+  VerifyBackupResponse,
   WebClientTargetDto,
   WebClientTargetProvisioningResultDto,
   WebSocketTransport,
@@ -2751,6 +2757,22 @@ export class ApiService {
     const fileName = parseContentDispositionFileName(response.headers.get('Content-Disposition')) ??
       'backup.macroDeckBackup';
     return { blob: await response.blob(), fileName };
+  }
+
+  prepareBackupExport(backupId: string, request: ExportBackupRequest = {}): Promise<ExportBackupResponse> {
+    return this.http('POST', `/api/backups/${encodeURIComponent(backupId)}/export`, request);
+  }
+
+  discardBackupExport(backupId: string): Promise<DiscardBackupExportResponse> {
+    return this.http('DELETE', `/api/backups/${encodeURIComponent(backupId)}/export`);
+  }
+
+  openBackupsFolder(): Promise<OpenBackupsFolderResponse> {
+    return this.http('POST', '/api/backups/folder/open', {});
+  }
+
+  verifyBackup(backupId: string, request: VerifyBackupRequest = {}): Promise<VerifyBackupResponse> {
+    return this.http('POST', `/api/backups/${encodeURIComponent(backupId)}/verify`, request);
   }
 
   inspectBackup(backupId: string, recoveryKey?: string): Promise<InspectBackupResponse> {

@@ -27,6 +27,7 @@ describe('BackupService', () => {
   beforeEach(() => {
     apiSpy = jasmine.createSpyObj<ApiService>('ApiService', [
       'getBackups', 'createBackup', 'deleteBackup', 'downloadBackup',
+      'prepareBackupExport', 'discardBackupExport', 'verifyBackup',
       'getBackupSettings', 'updateBackupSettings',
       'getBackupRecoveryKeyState', 'createBackupRecoveryKey', 'acknowledgeBackupRecoveryKey', 'revealBackupRecoveryKey',
       'getBackupStatus', 'inspectBackup',
@@ -34,6 +35,8 @@ describe('BackupService', () => {
       'onNotification',
     ]);
     apiSpy.onNotification.and.returnValue(EMPTY);
+    apiSpy.prepareBackupExport.and.resolveTo({ success: true, recoveryKeyRequired: false });
+    apiSpy.discardBackupExport.and.resolveTo({ success: true });
 
     TestBed.configureTestingModule({
       providers: [
@@ -59,6 +62,8 @@ describe('BackupService', () => {
       isRemote: false,
       decryptableLocally: true,
       imported: false,
+      damaged: false,
+      unreadable: false,
       components: ['Profiles'],
     } as never;
   }
@@ -102,6 +107,7 @@ describe('BackupService', () => {
           summary('newest', '2026-08-17T00:00:00Z'),
         ],
         retentionKeepLatest: 7,
+        storageBytes: 0,
       } as never);
 
       await service.loadBackups();
@@ -152,6 +158,7 @@ describe('BackupService', () => {
       apiSpy.getBackups.and.resolveTo({
         backups: [],
         retentionKeepLatest: 7,
+        storageBytes: 0,
         pendingRestore: {
           restoreId: 'r1',
           backupId: 'b1',
@@ -222,6 +229,39 @@ describe('BackupService', () => {
 
       expect(outcome).toEqual({ status: 'canceled' });
       expect(apiSpy.downloadBackup).not.toHaveBeenCalled();
+      expect(apiSpy.discardBackupExport).withContext('the prepared file is dropped').toHaveBeenCalledOnceWith('b1');
+    });
+
+    it('prepares the file before anything is saved and stops when that fails', async () => {
+      withShell({ saved: true, canceled: false, path: '/Users/me/b1.macroDeckBackup', error: null });
+      apiSpy.prepareBackupExport.and.resolveTo({
+        success: false, recoveryKeyRequired: false, error: { code: 'IntegrityFailure', message: 'Damaged' },
+      });
+
+      const outcome = await service.downloadBackup(summary('b1', '2026-08-17T03:00:00Z') as never);
+
+      expect(outcome).toEqual({ status: 'error', message: 'Damaged' });
+      expect(saveBackup).not.toHaveBeenCalled();
+      expect(service.downloading().size).toBe(0);
+    });
+
+    it('asks for the recovery key of a backup this installation cannot read', async () => {
+      apiSpy.prepareBackupExport.and.resolveTo({
+        success: false, recoveryKeyRequired: true, error: { code: 'RecoveryKeyRequired', message: 'Key' },
+      });
+
+      const outcome = await service.downloadBackup(summary('b1', '2026-08-17T03:00:00Z') as never);
+
+      expect(outcome).toEqual({ status: 'recoveryKeyRequired' });
+      expect(apiSpy.downloadBackup).not.toHaveBeenCalled();
+    });
+
+    it('passes a typed recovery key on', async () => {
+      withShell({ saved: true, canceled: false, path: '/Users/me/b1.macroDeckBackup', error: null });
+
+      await service.downloadBackup(summary('b1', '2026-08-17T03:00:00Z') as never, 'KEY');
+
+      expect(apiSpy.prepareBackupExport).toHaveBeenCalledOnceWith('b1', { recoveryKey: 'KEY' });
     });
 
     it('reports a failed save in the user\'s language rather than the app\'s diagnostic text', async () => {
@@ -253,6 +293,72 @@ describe('BackupService', () => {
       expect(apiSpy.downloadBackup).toHaveBeenCalledOnceWith('b1');
       expect(outcome).toEqual({ status: 'saved' });
     });
+  });
+});
+
+describe('BackupService checking a backup', () => {
+  let apiSpy: jasmine.SpyObj<ApiService>;
+  let service: BackupService;
+
+  beforeEach(() => {
+    apiSpy = jasmine.createSpyObj<ApiService>('ApiService', ['getBackups', 'verifyBackup', 'onNotification']);
+    apiSpy.onNotification.and.returnValue(EMPTY);
+    apiSpy.getBackups.and.resolveTo({ backups: [], retentionKeepLatest: 7, storageBytes: 4096 });
+    TestBed.configureTestingModule({
+      providers: [provideZonelessChangeDetection(), BackupService, { provide: ApiService, useValue: apiSpy }],
+    });
+    service = TestBed.inject(BackupService);
+  });
+
+  it('reports damage with the number of unreadable files and reloads the list', async () => {
+    apiSpy.verifyBackup.and.resolveTo({ success: true, healthy: false, damagedFiles: 3, unreadable: false });
+
+    const outcome = await service.verifyBackup('b1');
+
+    expect(outcome).toEqual({ status: 'damaged', damagedFiles: 3 });
+    expect(apiSpy.getBackups).toHaveBeenCalled();
+    expect(service.storageBytes()).toBe(4096);
+  });
+
+  it('reports an intact backup', async () => {
+    apiSpy.verifyBackup.and.resolveTo({ success: true, healthy: true, damagedFiles: 0, unreadable: false });
+
+    expect(await service.verifyBackup('b1')).toEqual({ status: 'healthy' });
+  });
+
+  it('tells a backup that cannot be read at all from one with damaged files', async () => {
+    apiSpy.verifyBackup.and.resolveTo({ success: true, healthy: false, damagedFiles: 0, unreadable: true });
+
+    expect(await service.verifyBackup('b1')).toEqual({ status: 'unreadable' });
+  });
+
+  it('passes the recovery key on and reports when one is needed or wrong', async () => {
+    apiSpy.verifyBackup.and.resolveTo({
+      success: false, healthy: false, damagedFiles: 0, unreadable: false, error: { code: 'RecoveryKeyRequired', message: 'no' },
+    });
+    const required = await service.verifyBackup('b1');
+    apiSpy.verifyBackup.and.resolveTo({
+      success: false, healthy: false, damagedFiles: 0, unreadable: false, error: { code: 'RecoveryKeyInvalid', message: 'no' },
+    });
+    const invalid = await service.verifyBackup('b1', 'KEY');
+
+    expect(required).toEqual({ status: 'recoveryKeyRequired' });
+    expect(invalid).toEqual({ status: 'recoveryKeyInvalid' });
+    expect(apiSpy.verifyBackup.calls.mostRecent().args).toEqual(['b1', { recoveryKey: 'KEY' }]);
+  });
+
+  it('tells a cancelled check from a failed one', async () => {
+    apiSpy.verifyBackup.and.resolveTo({
+      success: false, healthy: false, damagedFiles: 0, unreadable: false, error: { code: 'Cancelled', message: 'Cancelled' },
+    });
+    const cancelled = await service.verifyBackup('b1');
+    apiSpy.verifyBackup.and.resolveTo({
+      success: false, healthy: false, damagedFiles: 0, unreadable: false, error: { code: 'StorageFailure', message: 'Disk gone' },
+    });
+    const failed = await service.verifyBackup('b1');
+
+    expect(cancelled).toEqual({ status: 'cancelled' });
+    expect(failed).toEqual({ status: 'error', message: 'Disk gone' });
   });
 });
 
