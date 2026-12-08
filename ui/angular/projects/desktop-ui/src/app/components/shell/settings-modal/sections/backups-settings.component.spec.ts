@@ -22,6 +22,8 @@ function backup(id: string, overrides: Partial<BackupSummary> = {}): BackupSumma
     isRemote: false,
     decryptableLocally: true,
     imported: false,
+    damaged: false,
+    unreadable: false,
     components: ['Profiles'],
     ...overrides,
   };
@@ -35,9 +37,11 @@ describe('BackupsSettingsComponent', () => {
   beforeEach(() => jasmine.clock().install());
   afterEach(() => jasmine.clock().uninstall());
 
-  async function create(): Promise<ComponentFixture<BackupsSettingsComponent>> {
+  async function create(localConnection = true): Promise<ComponentFixture<BackupsSettingsComponent>> {
     api = jasmine.createSpyObj<ApiService>('ApiService', [
       'getBackups', 'createBackup', 'deleteBackup', 'downloadBackup',
+      'prepareBackupExport', 'discardBackupExport', 'verifyBackup',
+      'getDataDirectory', 'openBackupsFolder',
       'getBackupSettings', 'updateBackupSettings',
       'getBackupRecoveryKeyState', 'createBackupRecoveryKey', 'acknowledgeBackupRecoveryKey', 'revealBackupRecoveryKey',
       'getBackupStatus', 'inspectBackup', 'importBackup', 'prepareRestore', 'commitRestore', 'cancelRestore',
@@ -45,7 +49,9 @@ describe('BackupsSettingsComponent', () => {
       'onNotification',
     ]);
     api.onNotification.and.returnValue(EMPTY);
-    api.getBackups.and.resolveTo({ backups: [backup('a'), backup('b')], retentionKeepLatest: 7 });
+    api.getDataDirectory.and.resolveTo({ path: '/data', canOpen: localConnection });
+    api.openBackupsFolder.and.resolveTo({ success: true });
+    api.getBackups.and.resolveTo({ backups: [backup('a'), backup('b')], retentionKeepLatest: 7, storageBytes: 2048 });
     api.getBackupSettings.and.resolveTo({
       scheduleFrequency: 'off',
       scheduleTimeOfDay: '03:00',
@@ -246,6 +252,118 @@ describe('BackupsSettingsComponent', () => {
       expect(modal).toBeTruthy();
       expect(modal.textContent).toContain('The disk is full');
       expect(TestBed.inject(BackupService).operation()).not.toBeNull();
+    });
+  });
+
+  describe('reading a backup', () => {
+    async function pushStatus(kind: 'Export' | 'Verify', stage: string, error?: string): Promise<void> {
+      TestBed.inject(BackupService).operation.set({
+        operationId: 'op2',
+        kind,
+        stage: stage as never,
+        trigger: 'Manual',
+        updatedAt: '2026-08-17T03:00:00Z',
+        error,
+      });
+      await settle();
+    }
+
+    it('shows a check while it runs and leaves its result to whoever asked', async () => {
+      fixture = await create();
+
+      await pushStatus('Verify', 'Validating');
+      const running = fixture.nativeElement.querySelector('shared-modal')?.textContent as string;
+      await pushStatus('Verify', 'Completed');
+
+      expect(running).toContain('Checking the backup');
+      expect(fixture.nativeElement.querySelector('shared-modal')).toBeNull();
+      expect(toastSpy.show).not.toHaveBeenCalled();
+    });
+
+    it('does not announce a prepared download as a finished backup', async () => {
+      fixture = await create();
+
+      await pushStatus('Export', 'Saving');
+      const running = fixture.nativeElement.querySelector('shared-modal')?.textContent as string;
+      await pushStatus('Export', 'Completed');
+
+      expect(running).toContain('Preparing download');
+      expect(fixture.nativeElement.querySelector('shared-modal')).toBeNull();
+      expect(toastSpy.show).not.toHaveBeenCalled();
+    });
+
+    it('asks for the recovery key of an older backup, keeps asking after a wrong one, then downloads', async () => {
+      fixture = await create();
+      api.getBackups.and.resolveTo({
+        backups: [backup('old', { decryptableLocally: false })], retentionKeepLatest: 7, storageBytes: 2048,
+      });
+      await TestBed.inject(BackupService).loadBackups();
+      api.prepareBackupExport.and.callFake(async (_id, request) => request?.recoveryKey === 'RIGHT'
+        ? { success: true, recoveryKeyRequired: false }
+        : {
+            success: false,
+            recoveryKeyRequired: !request?.recoveryKey,
+            error: { code: request?.recoveryKey ? 'RecoveryKeyInvalid' : 'RecoveryKeyRequired', message: 'no' },
+          });
+      api.downloadBackup.and.resolveTo({ blob: new Blob(['x']), fileName: 'old.macroDeckBackup' });
+      spyOn(HTMLAnchorElement.prototype, 'click');
+      await settle();
+
+      const list = fixture.debugElement.query(By.css('app-backup-list')).componentInstance;
+      await list.download(list.backups()[0]);
+      await settle();
+      expect(recoveryKeyPrompt()).withContext('asks for the key').not.toBeNull();
+
+      const input = recoveryKeyPrompt()!.querySelector('input') as HTMLInputElement;
+      input.value = 'WRONG';
+      input.dispatchEvent(new Event('input'));
+      fixture.detectChanges();
+      await fixture.componentInstance.onDownloadKeySubmitted('WRONG');
+      await settle();
+      expect(recoveryKeyPrompt()).withContext('keeps asking').not.toBeNull();
+      expect(api.downloadBackup).not.toHaveBeenCalled();
+
+      await fixture.componentInstance.onDownloadKeySubmitted('RIGHT');
+      await settle();
+
+      expect(api.prepareBackupExport.calls.mostRecent().args).toEqual(['old', { recoveryKey: 'RIGHT' }]);
+      expect(api.downloadBackup).toHaveBeenCalledOnceWith('old');
+      expect(recoveryKeyPrompt()).toBeNull();
+    });
+
+    it('asks for the recovery key of an older backup before checking it, and keeps asking after a wrong one', async () => {
+      fixture = await create();
+      api.getBackups.and.resolveTo({
+        backups: [backup('old', { decryptableLocally: false })], retentionKeepLatest: 7, storageBytes: 2048,
+      });
+      await TestBed.inject(BackupService).loadBackups();
+      api.verifyBackup.and.callFake(async (_id, request) => request?.recoveryKey === 'RIGHT'
+        ? { success: true, healthy: true, damagedFiles: 0, unreadable: false }
+        : {
+            success: false,
+            healthy: false,
+            damagedFiles: 0,
+            unreadable: false,
+            error: { code: request?.recoveryKey ? 'RecoveryKeyInvalid' : 'RecoveryKeyRequired', message: 'no' },
+          });
+      await settle();
+
+      const list = fixture.debugElement.query(By.css('app-backup-list')).componentInstance;
+      await list.verify(list.backups()[0]);
+      await settle();
+      expect(recoveryKeyPrompt()).withContext('asks for the key').not.toBeNull();
+      expect(toastSpy.show).not.toHaveBeenCalled();
+
+      await fixture.componentInstance.onVerifyKeySubmitted('WRONG');
+      await settle();
+      expect(recoveryKeyPrompt()).withContext('keeps asking').not.toBeNull();
+
+      await fixture.componentInstance.onVerifyKeySubmitted('RIGHT');
+      await settle();
+
+      expect(api.verifyBackup.calls.mostRecent().args).toEqual(['old', { recoveryKey: 'RIGHT' }]);
+      expect(recoveryKeyPrompt()).toBeNull();
+      expect(toastSpy.show).toHaveBeenCalledWith('The backup is intact', { variant: 'success' });
     });
   });
 
@@ -498,6 +616,42 @@ describe('BackupsSettingsComponent', () => {
 
       expect(toastSpy.show).toHaveBeenCalledWith(
         'The backup could not be imported', jasmine.objectContaining({ variant: 'error' }));
+    });
+  });
+
+  describe('opening the backups folder', () => {
+    function openFolderButton(): HTMLButtonElement | null {
+      return fixture.nativeElement.querySelector('[data-testid="backups-open-folder"] button');
+    }
+
+    it('opens the folder on the computer Macro Deck runs on', async () => {
+      fixture = await create();
+      await settle();
+
+      openFolderButton()!.click();
+      await settle();
+
+      expect(api.openBackupsFolder).toHaveBeenCalledTimes(1);
+      expect(toastSpy.show).not.toHaveBeenCalled();
+    });
+
+    it('says so when the folder could not be opened', async () => {
+      fixture = await create();
+      await settle();
+      api.openBackupsFolder.and.resolveTo({ success: false });
+
+      openFolderButton()!.click();
+      await settle();
+
+      expect(toastSpy.show).toHaveBeenCalledWith(
+        'The backups folder could not be opened.', jasmine.objectContaining({ variant: 'error' }));
+    });
+
+    it('is not offered to a connection from another computer', async () => {
+      fixture = await create(false);
+      await settle();
+
+      expect(openFolderButton()).toBeNull();
     });
   });
 });

@@ -37,3 +37,45 @@ public sealed class CancelBackupOperationResponse
 {
 	public bool Success { get; set; }
 }
+
+public sealed class ExportBackupRequest
+{
+	public string? RecoveryKey { get; set; }
+}
+
+public sealed class ExportBackupResponse
+{
+	public bool Success { get; set; }
+
+	public TransportError? Error { get; set; }
+
+	public bool RecoveryKeyRequired { get; set; }
+}
+
+public sealed class DiscardBackupExportResponse
+{
+	public bool Success { get; set; }
+}
+
+public sealed class OpenBackupsFolderResponse
+{
+	public bool Success { get; set; }
+}
+
+public sealed class VerifyBackupRequest
+{
+	public string? RecoveryKey { get; set; }
+}
+
+public sealed class VerifyBackupResponse
+{
+	public bool Success { get; set; }
+
+	public TransportError? Error { get; set; }
+
+	public bool Healthy { get; set; }
+
+	public int DamagedFiles { get; set; }
+
+	public bool Unreadable { get; set; }
+}

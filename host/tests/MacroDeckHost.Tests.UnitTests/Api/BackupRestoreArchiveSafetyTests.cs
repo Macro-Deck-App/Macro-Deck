@@ -150,7 +150,8 @@ public class BackupRestoreArchiveSafetyTests
 			"TooLarge",
 			_ =>
 			[
-				.. Enumerable.Range(0, 5)
+				.. Enumerable.Range(0,
+						(int)(BackupArchiveLimits.MaxTotalPlaintextBytes / BackupArchiveLimits.MaxSingleEntryBytes) + 1)
 					.Select(index => Entry($"data/icons/md04/part-{index}.bin", BackupComponentGroup.Icons) with
 					{
 						DeclaredSize = BackupArchiveLimits.MaxSingleEntryBytes

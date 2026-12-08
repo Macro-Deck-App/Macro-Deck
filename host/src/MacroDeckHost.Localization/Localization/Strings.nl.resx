@@ -809,6 +809,9 @@
   <data name="Backup.Progress.TitleCreating" xml:space="preserve">
     <value>Back-up maken</value>
   </data>
+  <data name="Backup.Progress.TitleExporting" xml:space="preserve">
+    <value>Download voorbereiden</value>
+  </data>
   <data name="Backup.Progress.CheckingBackup" xml:space="preserve">
     <value>Back-up controleren</value>
   </data>
@@ -2659,6 +2662,9 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
   <data name="Errors.Backup.DesktopOnly" xml:space="preserve">
     <value>Deze actie is alleen toegestaan vanuit de desktopapp</value>
   </data>
+  <data name="Errors.Backup.ExportFailed" xml:space="preserve">
+    <value>De download kon niet worden voorbereid</value>
+  </data>
   <data name="Errors.Backup.FileLocked" xml:space="preserve">
     <value>Een bestand kon niet worden gelezen omdat een ander programma het gebruikt</value>
   </data>
@@ -2745,6 +2751,9 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
   </data>
   <data name="Errors.Backup.ValidationError" xml:space="preserve">
     <value>Het verzoek is ongeldig</value>
+  </data>
+  <data name="Errors.Backup.VerifyFailed" xml:space="preserve">
+    <value>De back-up kon niet worden gecontroleerd</value>
   </data>
   <data name="Errors.Clipboard.Denied" xml:space="preserve">
     <value>Je browser heeft toegang tot het klembord geweigerd.</value>
@@ -16926,6 +16935,12 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
   <data name="Settings.Backups.Daily" xml:space="preserve">
     <value>Dagelijks</value>
   </data>
+  <data name="Settings.Backups.Damaged" xml:space="preserve">
+    <value>Beschadigd</value>
+  </data>
+  <data name="Settings.Backups.DamagedTitle" xml:space="preserve">
+    <value>Delen van deze back-up kunnen niet worden gelezen. Maak een nieuwe back-up om ze opnieuw op te slaan.</value>
+  </data>
   <data name="Settings.Backups.DayOfMonthLabel" xml:space="preserve">
     <value>Dag van de maand</value>
   </data>
@@ -17000,6 +17015,12 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
   </data>
   <data name="Settings.Backups.NextPage" xml:space="preserve">
     <value>Volgende</value>
+  </data>
+  <data name="Settings.Backups.OpenFolderButton" xml:space="preserve">
+    <value>Map openen</value>
+  </data>
+  <data name="Settings.Backups.OpenFolderFailed" xml:space="preserve">
+    <value>De back-upmap kon niet worden geopend.</value>
   </data>
   <data name="Settings.Backups.PagePosition" xml:space="preserve">
     <value>Pagina {current} van {total}</value>
@@ -17110,6 +17131,12 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
   <data name="Settings.Backups.ShowRecoveryKeyButton" xml:space="preserve">
     <value>Herstelsleutel tonen</value>
   </data>
+  <data name="Settings.Backups.Statistics.Used" xml:space="preserve">
+    <value>Gebruikte schijfruimte</value>
+  </data>
+  <data name="Settings.Backups.Statistics.ByKind" xml:space="preserve">
+    <value>Per soort</value>
+  </data>
   <data name="Settings.Backups.Sunday" xml:space="preserve">
     <value>Zondag</value>
   </data>
@@ -17139,6 +17166,26 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
   </data>
   <data name="Settings.Backups.Tuesday" xml:space="preserve">
     <value>Dinsdag</value>
+  </data>
+  <data name="Settings.Backups.UnreadableDetail" xml:space="preserve">
+    <value>Deze back-up kan niet meer worden gelezen en niet worden hersteld. Verwijder deze en maak een nieuwe.</value>
+  </data>
+  <data name="Settings.Backups.VerifyButton" xml:space="preserve">
+    <value>Back-up controleren</value>
+  </data>
+  <data name="Settings.Backups.VerifyDamagedDetail.One" xml:space="preserve">
+    <value>{count} bestand kan niet worden gelezen. De volgende back-up slaat het opnieuw op als het origineel nog bestaat.</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Settings.Backups.VerifyDamagedDetail.Other" xml:space="preserve">
+    <value>{count} bestanden kunnen niet worden gelezen. De volgende back-up slaat ze opnieuw op als de originelen nog bestaan.</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Settings.Backups.VerifyDamagedToast" xml:space="preserve">
+    <value>De back-up is beschadigd</value>
+  </data>
+  <data name="Settings.Backups.VerifyHealthyToast" xml:space="preserve">
+    <value>De back-up is intact</value>
   </data>
   <data name="Settings.Backups.Wednesday" xml:space="preserve">
     <value>Woensdag</value>

@@ -1,4 +1,5 @@
 using MacroDeckHost.Api.Support;
+using MacroDeckHost.Application.Applications;
 using MacroDeckHost.Application.Paths;
 using MacroDeckHost.Application.Ui.Handlers;
 using MacroDeckHost.Application.Ui.Transport;
@@ -56,6 +57,7 @@ public class BackupsController : ControllerBase
 	private readonly AppBackups.IBackupService _backupService;
 	private readonly AppBackupsStorage.IBackupStorageRegistry _storageRegistry;
 	private readonly IMacroDeckPaths _paths;
+	private readonly IFolderRevealService _folderReveal;
 	private readonly ILogger _logger;
 
 	public BackupsController(
@@ -82,6 +84,7 @@ public class BackupsController : ControllerBase
 		AppBackups.IBackupService backupService,
 		AppBackupsStorage.IBackupStorageRegistry storageRegistry,
 		IMacroDeckPaths paths,
+		IFolderRevealService folderReveal,
 		ILogger logger)
 	{
 		_getBackups = getBackups;
@@ -104,6 +107,7 @@ public class BackupsController : ControllerBase
 		_backupService = backupService;
 		_storageRegistry = storageRegistry;
 		_paths = paths;
+		_folderReveal = folderReveal;
 		_logger = logger.ForContext<BackupsController>();
 	}
 
@@ -187,6 +191,89 @@ public class BackupsController : ControllerBase
 
 		var handle = result.Data!;
 		return File(handle.Content, "application/octet-stream", handle.FileName);
+	}
+
+	[HttpPost("{backupId:guid}/export")]
+	public async Task<IActionResult> PrepareExport(Guid backupId, ExportBackupRequest body, CancellationToken ct)
+	{
+		if (!LoopbackConnection.IsTrusted(HttpContext))
+		{
+			return NotFound();
+		}
+
+		var result = await _backupService.PrepareExport(backupId, body.RecoveryKey, ct);
+		if (!result.Success)
+		{
+			_logger.Warning("Preparing the download of backup {BackupId} failed with {Error}: {Detail}",
+				backupId,
+				result.Error,
+				result.ErrorMessage);
+		}
+
+		return Ok(new ExportBackupResponse
+		{
+			Success = result.Success,
+			Error = result.Success ? null : BackupHttp.ToTransportError(result.Error!.Value, null),
+			RecoveryKeyRequired = result.Error == BackupError.RecoveryKeyRequired
+		});
+	}
+
+	[HttpDelete("{backupId:guid}/export")]
+	public async Task<IActionResult> DiscardExport(Guid backupId, CancellationToken ct)
+	{
+		if (!LoopbackConnection.IsTrusted(HttpContext))
+		{
+			return NotFound();
+		}
+
+		var result = await _backupService.DiscardExport(backupId, ct);
+
+		return Ok(new DiscardBackupExportResponse { Success = result.Success });
+	}
+
+	[HttpPost("{backupId:guid}/verify")]
+	public async Task<IActionResult> Verify(Guid backupId, VerifyBackupRequest body, CancellationToken ct)
+	{
+		if (!LoopbackConnection.IsTrusted(HttpContext))
+		{
+			return NotFound();
+		}
+
+		var result = await _backupService.Verify(backupId, body.RecoveryKey, ct);
+		if (!result.Success)
+		{
+			_logger.Warning("Checking backup {BackupId} failed with {Error}: {Detail}",
+				backupId,
+				result.Error,
+				result.ErrorMessage);
+
+			return Ok(new VerifyBackupResponse
+			{
+				Success = false,
+				Error = BackupHttp.ToTransportError(result.Error!.Value, null)
+			});
+		}
+
+		return Ok(new VerifyBackupResponse
+		{
+			Success = true,
+			Healthy = result.Data!.Healthy,
+			DamagedFiles = result.Data.DamagedFiles,
+			Unreadable = result.Data.Unreadable
+		});
+	}
+
+	[HttpPost("folder/open")]
+	public IActionResult OpenFolder()
+	{
+		if (!LoopbackConnection.IsTrusted(HttpContext))
+		{
+			return NotFound();
+		}
+
+		var result = _folderReveal.Reveal(_paths.BackupsDirectory);
+
+		return Ok(new OpenBackupsFolderResponse { Success = result.Success });
 	}
 
 	[HttpPost("{backupId:guid}/inspect")]

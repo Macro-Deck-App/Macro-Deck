@@ -23,10 +23,10 @@ public sealed record BackupTransferProgress(long BytesTransferred, long? TotalBy
 /// Content is supplied as a callback rather than a stream so a provider can invoke it again for a retry
 /// or a resumed upload, and <see cref="BackupStorageWriteRequest.ExpectedLength"/> is required because an
 /// object store needs the length up front. Together they force the caller to hand over a finished,
-/// already encrypted container: a provider never sees anything but ciphertext.
+/// already encrypted object: a provider never sees anything but ciphertext.
 /// </summary>
 public sealed record BackupStorageWriteRequest(
-	string SuggestedName,
+	string StorageId,
 	long ExpectedLength,
 	Func<Stream, CancellationToken, Task> WriteContent,
 	string? StagedFilePath = null,
@@ -42,10 +42,14 @@ public interface IBackupStorageProvider
 
 	ValueTask<BackupStorageAvailability> GetAvailability(CancellationToken cancellationToken = default);
 
-	IAsyncEnumerable<BackupStorageObject> List(CancellationToken cancellationToken = default);
+	IAsyncEnumerable<BackupStorageObject> List(string prefix, CancellationToken cancellationToken = default);
+
+	IAsyncEnumerable<string> ListPrefixes(string prefix, CancellationToken cancellationToken = default);
 
 	Task<Result<Stream, BackupError>> OpenRead(string storageId, CancellationToken cancellationToken = default);
 
+	// Replaces an object that exists. The object only becomes visible to List and OpenRead
+	// once it is complete.
 	Task<Result<BackupStorageObject, BackupError>> Write(
 		BackupStorageWriteRequest request,
 		CancellationToken cancellationToken = default);

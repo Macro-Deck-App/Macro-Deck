@@ -809,6 +809,9 @@
   <data name="Backup.Progress.TitleCreating" xml:space="preserve">
     <value>Sicherung wird erstellt</value>
   </data>
+  <data name="Backup.Progress.TitleExporting" xml:space="preserve">
+    <value>Download wird vorbereitet</value>
+  </data>
   <data name="Backup.Progress.CheckingBackup" xml:space="preserve">
     <value>Sicherung wird geprüft</value>
   </data>
@@ -2659,6 +2662,9 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
   <data name="Errors.Backup.DesktopOnly" xml:space="preserve">
     <value>Diese Aktion ist nur über die Desktop-App zulässig</value>
   </data>
+  <data name="Errors.Backup.ExportFailed" xml:space="preserve">
+    <value>Der Download konnte nicht vorbereitet werden</value>
+  </data>
   <data name="Errors.Backup.FileLocked" xml:space="preserve">
     <value>Eine Datei konnte nicht gelesen werden, weil ein anderes Programm sie verwendet</value>
   </data>
@@ -2745,6 +2751,9 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
   </data>
   <data name="Errors.Backup.ValidationError" xml:space="preserve">
     <value>Die Anfrage ist ungültig</value>
+  </data>
+  <data name="Errors.Backup.VerifyFailed" xml:space="preserve">
+    <value>Die Sicherung konnte nicht geprüft werden</value>
   </data>
   <data name="Errors.Clipboard.Denied" xml:space="preserve">
     <value>Der Zugriff auf die Zwischenablage wurde von deinem Browser verweigert.</value>
@@ -16923,6 +16932,12 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
   <data name="Settings.Backups.Daily" xml:space="preserve">
     <value>Täglich</value>
   </data>
+  <data name="Settings.Backups.Damaged" xml:space="preserve">
+    <value>Beschädigt</value>
+  </data>
+  <data name="Settings.Backups.DamagedTitle" xml:space="preserve">
+    <value>Teile dieser Sicherung können nicht gelesen werden. Erstelle eine neue Sicherung, um sie erneut zu speichern.</value>
+  </data>
   <data name="Settings.Backups.DayOfMonthLabel" xml:space="preserve">
     <value>Tag des Monats</value>
   </data>
@@ -16997,6 +17012,12 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
   </data>
   <data name="Settings.Backups.NextPage" xml:space="preserve">
     <value>Weiter</value>
+  </data>
+  <data name="Settings.Backups.OpenFolderButton" xml:space="preserve">
+    <value>Ordner öffnen</value>
+  </data>
+  <data name="Settings.Backups.OpenFolderFailed" xml:space="preserve">
+    <value>Der Sicherungsordner konnte nicht geöffnet werden.</value>
   </data>
   <data name="Settings.Backups.PagePosition" xml:space="preserve">
     <value>Seite {current} von {total}</value>
@@ -17107,6 +17128,12 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
   <data name="Settings.Backups.ShowRecoveryKeyButton" xml:space="preserve">
     <value>Wiederherstellungsschlüssel anzeigen</value>
   </data>
+  <data name="Settings.Backups.Statistics.Used" xml:space="preserve">
+    <value>Belegter Speicher</value>
+  </data>
+  <data name="Settings.Backups.Statistics.ByKind" xml:space="preserve">
+    <value>Nach Art</value>
+  </data>
   <data name="Settings.Backups.Sunday" xml:space="preserve">
     <value>Sonntag</value>
   </data>
@@ -17136,6 +17163,26 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
   </data>
   <data name="Settings.Backups.Tuesday" xml:space="preserve">
     <value>Dienstag</value>
+  </data>
+  <data name="Settings.Backups.UnreadableDetail" xml:space="preserve">
+    <value>Diese Sicherung kann nicht mehr gelesen und nicht repariert werden. Lösche sie und erstelle eine neue.</value>
+  </data>
+  <data name="Settings.Backups.VerifyButton" xml:space="preserve">
+    <value>Sicherung prüfen</value>
+  </data>
+  <data name="Settings.Backups.VerifyDamagedDetail.One" xml:space="preserve">
+    <value>{count} Datei kann nicht gelesen werden. Die nächste Sicherung speichert sie erneut, sofern das Original noch vorhanden ist.</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Settings.Backups.VerifyDamagedDetail.Other" xml:space="preserve">
+    <value>{count} Dateien können nicht gelesen werden. Die nächste Sicherung speichert sie erneut, sofern die Originale noch vorhanden sind.</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Settings.Backups.VerifyDamagedToast" xml:space="preserve">
+    <value>Die Sicherung ist beschädigt</value>
+  </data>
+  <data name="Settings.Backups.VerifyHealthyToast" xml:space="preserve">
+    <value>Die Sicherung ist unversehrt</value>
   </data>
   <data name="Settings.Backups.Wednesday" xml:space="preserve">
     <value>Mittwoch</value>

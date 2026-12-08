@@ -26,6 +26,8 @@ public static class BackupDtoMapper
 			IsRemote = descriptor.IsRemote,
 			DecryptableLocally = descriptor.DecryptableLocally,
 			Imported = descriptor.Imported,
+			Damaged = descriptor.Damaged,
+			Unreadable = descriptor.Unreadable,
 			Note = descriptor.Note,
 			Components = ToNames(descriptor.Components)
 		};

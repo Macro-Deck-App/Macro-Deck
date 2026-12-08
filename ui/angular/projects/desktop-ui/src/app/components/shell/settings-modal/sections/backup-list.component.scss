@@ -149,6 +149,12 @@
   font-weight: var(--font-semibold);
 }
 
+.bl-chip-danger {
+  background-color: var(--color-danger-muted);
+  color: var(--color-danger);
+  font-weight: var(--font-semibold);
+}
+
 .bl-version,
 .bl-size,
 .bl-location {

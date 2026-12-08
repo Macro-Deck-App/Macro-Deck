@@ -1,0 +1,26 @@
+@if (count() > 0) {
+  <div class="bst" data-testid="backup-statistics">
+    <dl class="bst-figures">
+      <div class="bst-figure" data-testid="backup-statistics-count">
+        <dt>{{ 'macrodeck:Settings.Backups' | translate }}</dt>
+        <dd>{{ count() }}</dd>
+      </div>
+      <div class="bst-figure" data-testid="backup-statistics-used">
+        <dt>{{ 'macrodeck.app:Settings.Backups.Statistics.Used' | translate }}</dt>
+        <dd>{{ usedLabel() }}</dd>
+      </div>
+    </dl>
+
+    <div class="bst-group">
+      <span class="bst-label">{{ 'macrodeck.app:Settings.Backups.Statistics.ByKind' | translate }}</span>
+      <ul class="bst-kinds">
+        @for (kind of kinds(); track kind.kind) {
+          <li class="bst-kind" [attr.data-kind]="kind.kind">
+            {{ kind.label }}
+            <span class="bst-kind-count">{{ kind.count }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+}

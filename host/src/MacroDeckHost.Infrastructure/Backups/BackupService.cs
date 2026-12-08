@@ -9,6 +9,7 @@ using MacroDeckHost.Application.Services;
 using MacroDeckHost.Domain.Common;
 using MacroDeckHost.Domain.Enums;
 using MacroDeckHost.Infrastructure.Backups.Crypto;
+using MacroDeckHost.Infrastructure.Backups.Store;
 using MacroDeckHost.Infrastructure.Persistence;
 using Mediator;
 using Microsoft.Extensions.DependencyInjection;
@@ -16,13 +17,11 @@ using ILogger = Serilog.ILogger;
 
 namespace MacroDeckHost.Infrastructure.Backups;
 
-public sealed class BackupService : IBackupService
+public sealed partial class BackupService : IBackupService
 {
 	internal const string StagingDirectoryName = "staging";
 
 	private static readonly TimeSpan _waitingTriggerTimeout = TimeSpan.FromSeconds(60);
-
-	private const double WriteWeight = 0.9;
 
 	private readonly IBackupOperationGate _gate;
 	private readonly IBackupOperationCancellation _cancellation;
@@ -33,6 +32,9 @@ public sealed class BackupService : IBackupService
 	private readonly IBackupStorageRegistry _storageRegistry;
 	private readonly IBackupCatalog _catalog;
 	private readonly IBackupRetentionService _retention;
+	private readonly BackupContentStore _store;
+	private readonly BackupContentSources _sources;
+	private readonly BackupHealthRegistry _health;
 	private readonly IMacroDeckPaths _paths;
 	private readonly IServiceScopeFactory _scopeFactory;
 	private readonly TimeProvider _time;
@@ -49,6 +51,9 @@ public sealed class BackupService : IBackupService
 		IBackupStorageRegistry storageRegistry,
 		IBackupCatalog catalog,
 		IBackupRetentionService retention,
+		BackupContentStore store,
+		BackupContentSources sources,
+		BackupHealthRegistry health,
 		IMacroDeckPaths paths,
 		IServiceScopeFactory scopeFactory,
 		TimeProvider time,
@@ -63,6 +68,9 @@ public sealed class BackupService : IBackupService
 		_storageRegistry = storageRegistry;
 		_catalog = catalog;
 		_retention = retention;
+		_store = store;
+		_sources = sources;
+		_health = health;
 		_paths = paths;
 		_scopeFactory = scopeFactory;
 		_time = time;
@@ -71,6 +79,9 @@ public sealed class BackupService : IBackupService
 			PersistenceJsonOptions.Default,
 			_logger);
 	}
+
+	internal Func<string, long> AvailableFreeSpace { get; set; } = path =>
+		new DriveInfo(Path.GetPathRoot(Path.GetFullPath(path)) ?? path).AvailableFreeSpace;
 
 	public async Task<Result<BackupDescriptor, BackupError>> Create(
 		CreateBackupRequest request,
@@ -111,11 +122,18 @@ public sealed class BackupService : IBackupService
 			}
 
 			Directory.CreateDirectory(stagingDirectory);
+			var provider = _storageRegistry.Primary;
 			var plan = _snapshotSource.Plan();
+			if (plan.Files.Count > BackupArchiveLimits.MaxFiles)
+			{
+				return Fail(operationId,
+					request.Trigger,
+					backupId,
+					BackupError.TooLarge,
+					"The data folder holds more files than a backup can.");
+			}
 
-			var drive = new DriveInfo(Path.GetPathRoot(Path.GetFullPath(stagingDirectory)) ?? stagingDirectory);
-			var required = (long)(plan.TotalBytes * 1.2);
-			if (drive.AvailableFreeSpace < required)
+			if (AvailableFreeSpace(stagingDirectory) < (long)(FileLength(_paths.DatabasePath) * 1.2))
 			{
 				return Fail(operationId,
 					request.Trigger,
@@ -129,88 +147,64 @@ public sealed class BackupService : IBackupService
 			var databaseCopyPath = Path.Combine(stagingDirectory, "database.db");
 			await _snapshotSource.CopyDatabase(databaseCopyPath, token);
 			var schemaVersion = _snapshotSource.ReadSchemaVersion(databaseCopyPath);
-			var dataBytes = plan.TotalBytes + new FileInfo(databaseCopyPath).Length;
+			var work = new BackupWorkProgress(plan.TotalBytes + FileLength(databaseCopyPath));
+			var run = new CreateRun(operationId, request.Trigger, backupId, stagingDirectory, work);
 
+			using var store = await _store.OpenActive(provider, recoveryKey, token);
+			var contents = await _store.ReadContents(store, token);
+			var stored = new StoredContent(contents.Recorded, await BackupContentStore.ListObjects(store, token));
+
+			var items = await Scan(run, plan, databaseCopyPath, store, stored, token);
+			var skipped = plan.Skipped.ToList();
+			work.CompleteScan();
+
+			if (IndexIsTooLarge(items))
+			{
+				return Fail(operationId,
+					request.Trigger,
+					backupId,
+					BackupError.TooLarge,
+					"The data folder holds more files than a backup can.");
+			}
+
+			if (AvailableFreeSpace(stagingDirectory) < (long)(work.NewBytes * 1.2))
+			{
+				return Fail(operationId,
+					request.Trigger,
+					backupId,
+					BackupError.InsufficientDiskSpace,
+					"Not enough free space is available to store the backup.");
+			}
+
+			var written = await WriteNewContent(run, items, store, stored, token);
+			await ValidateNewContent(run, written, store, token);
+
+			var contentIndex = BuildIndex(items, skipped, schemaVersion);
 			var manifest = BuildManifest(backupId,
 				request,
 				installationId,
 				recoveryKey,
 				schemaVersion,
 				_time.GetUtcNow());
+			manifest.ContentBytes = contentIndex.Entries.Sum(entry => entry.Size) + (contentIndex.Database?.Size ?? 0);
 
-			ReportWriteProgress(operationId, BackupOperationStage.Encrypting, request.Trigger, backupId, 0, dataBytes);
-			ReportWriteProgress(operationId, BackupOperationStage.Saving, request.Trigger, backupId, 0, dataBytes);
-			var written = new ByteCounter(processed => ReportWriteProgress(operationId,
-				BackupOperationStage.Saving,
-				request.Trigger,
-				backupId,
-				processed,
-				dataBytes));
-
-			var archivePath = Path.Combine(stagingDirectory, "archive" + BackupFileNames.Extension);
-			BackupContentIndex contentIndex;
-			await using (var archiveStream
-				= new FileStream(archivePath, FileMode.Create, FileAccess.Write, FileShare.None))
-			{
-				contentIndex = await _archiveWriter.Write(archiveStream,
-					new BackupArchiveWriteRequest(manifest, plan, databaseCopyPath, written),
-					recoveryKey,
-					token);
-			}
-
-			var archiveLength = new FileInfo(archivePath).Length;
-			ReportValidationProgress(operationId, request.Trigger, backupId, 0, archiveLength);
-			var validated = new ByteCounter(processed => ReportValidationProgress(operationId,
-				request.Trigger,
-				backupId,
-				processed,
-				archiveLength));
-
-			var validationPath = Path.Combine(stagingDirectory, "validation.tmp");
-
-			// Read the freshly written container back through the same decrypt path a restore or export
-			// would use, so a corrupt or truncated archive is caught here instead of being handed to a
-			// storage provider that could keep it around indefinitely.
-			await using (var validateStream
-				= new FileStream(archivePath, FileMode.Open, FileAccess.Read, FileShare.Read))
-			{
-				await _archiveReader.DecryptPayload(validateStream,
-					recoveryKey,
-					validationPath,
-					validated,
-					token);
-			}
-
-			TryDeleteFile(validationPath);
-
-			var provider = _storageRegistry.Primary;
-			var suggestedName = $"{manifest.CreatedAt:yyyyMMddTHHmmssZ}-{backupId:N}";
-
-			var writeResult = await provider.Write(new BackupStorageWriteRequest(suggestedName,
-					archiveLength,
-					async (destination, ct) =>
-					{
-						await using var source = File.OpenRead(archivePath);
-						await source.CopyToAsync(destination, ct);
-					},
-					archivePath),
-				token);
-
-			if (!writeResult.Success)
-			{
-				return Fail(operationId, request.Trigger, backupId, writeResult.Error!.Value, writeResult.ErrorMessage);
-			}
+			// The snapshot file is what makes the backup exist. Everything it names is stored and read
+			// back by now, so a run that stops before this line leaves only content nothing refers to.
+			var snapshot
+				= await BackupContentStore.WriteSnapshot(store, manifest, contentIndex, stagingDirectory, token);
+			_health.Healed(written.Keys);
+			await _catalog.Invalidate();
 
 			var descriptor = new BackupDescriptor(manifest.BackupId,
 				provider.ProviderId,
-				writeResult.Data!.StorageId,
-				writeResult.Data.Name,
+				snapshot.StorageId,
+				Path.GetFileNameWithoutExtension(snapshot.Name),
 				manifest.CreatedAt,
 				manifest.Trigger,
 				manifest.MacroDeckVersion,
 				manifest.FormatVersion,
 				manifest.Encryption.Version,
-				writeResult.Data.SizeBytes,
+				manifest.ContentBytes.Value,
 				provider.Capabilities.IsRemote,
 				true,
 				false,
@@ -222,8 +216,8 @@ public sealed class BackupService : IBackupService
 				request.Trigger,
 				backupId,
 				100,
-				dataBytes,
-				dataBytes,
+				work.TotalBytes,
+				work.TotalBytes,
 				1);
 
 			// The backup is stored and reported Completed: a cancel arriving now must not turn it into a failure.
@@ -234,6 +228,8 @@ public sealed class BackupService : IBackupService
 			}
 
 			await _retention.Apply(CancellationToken.None);
+			await CleanupStores(provider, recoveryKey);
+			await PublishListChanged("retention", CancellationToken.None);
 
 			return Result.Ok<BackupDescriptor, BackupError>(descriptor);
 		}
@@ -254,6 +250,10 @@ public sealed class BackupService : IBackupService
 		catch (BackupCryptoException e)
 		{
 			return Fail(operationId, request.Trigger, backupId, MapCryptoError(e.Result), e.Message);
+		}
+		catch (BackupStoreException e)
+		{
+			return Fail(operationId, request.Trigger, backupId, e.Error, e.Message);
 		}
 		catch (IOException e) when (e is BackupFileLockedException || BackupFileLockedException.IsLockViolation(e))
 		{
@@ -329,16 +329,20 @@ public sealed class BackupService : IBackupService
 			{
 				components = effectiveKey is null
 					? DeclaredComponents(manifest)
-					: await ReadComponentsFromPayload(stream, effectiveKey, manifest, cancellationToken);
+					: await ReadComponents(source, provider, stream, effectiveKey, manifest, cancellationToken);
 			}
 			catch (BackupCryptoException e)
 			{
 				return Result.Fail<BackupInspection, BackupError>(MapCryptoError(e.Result), e.Message);
 			}
+			catch (BackupStoreException e)
+			{
+				return Result.Fail<BackupInspection, BackupError>(e.Error, e.Message);
+			}
 
 			var name = source.FilePath is not null
 				? Path.GetFileName(source.FilePath)
-				: source.StorageId ?? string.Empty;
+				: DisplayName(source.StorageId ?? string.Empty);
 			var descriptor = new BackupDescriptor(manifest.BackupId,
 				source.ProviderId ?? string.Empty,
 				source.StorageId ?? name,
@@ -348,7 +352,7 @@ public sealed class BackupService : IBackupService
 				manifest.MacroDeckVersion,
 				manifest.FormatVersion,
 				manifest.Encryption.Version,
-				stream.Length,
+				manifest.ContentBytes ?? stream.Length,
 				provider?.Capabilities.IsRemote ?? false,
 				!recoveryKeyRequired,
 				false,
@@ -393,9 +397,10 @@ public sealed class BackupService : IBackupService
 
 			var provider = _storageRegistry.Primary;
 			var length = stream.Length;
-			var suggestedName = $"imported-{manifest.CreatedAt:yyyyMMddTHHmmssZ}-{manifest.BackupId:N}";
+			var storageId
+				= $"imported-{manifest.CreatedAt:yyyyMMddTHHmmssZ}-{manifest.BackupId:N}{BackupFileNames.Extension}";
 
-			var writeResult = await provider.Write(new BackupStorageWriteRequest(suggestedName,
+			var writeResult = await provider.Write(new BackupStorageWriteRequest(storageId,
 					length,
 					async (destination, ct) =>
 					{
@@ -410,6 +415,7 @@ public sealed class BackupService : IBackupService
 			}
 
 			MarkImported(manifest.BackupId);
+			await _catalog.Invalidate();
 
 			var localKeyId = await LocalRecoveryKey.ResolveId(_scopeFactory, cancellationToken);
 			var descriptor = new BackupDescriptor(manifest.BackupId,
@@ -434,37 +440,6 @@ public sealed class BackupService : IBackupService
 		}
 	}
 
-	public async Task<Result<BackupExportHandle, BackupError>> OpenExport(
-		Guid backupId,
-		CancellationToken cancellationToken = default)
-	{
-		var descriptor = await _catalog.Find(backupId, cancellationToken);
-		if (descriptor is null)
-		{
-			return Result.Fail<BackupExportHandle, BackupError>(BackupError.NotFound, "The backup was not found.");
-		}
-
-		var provider = _storageRegistry.Find(descriptor.ProviderId);
-		if (provider is null)
-		{
-			return Result.Fail<BackupExportHandle, BackupError>(BackupError.ProviderUnavailable,
-				"The storage provider is not available.");
-		}
-
-		var opened = await provider.OpenRead(descriptor.StorageId, cancellationToken);
-		if (!opened.Success)
-		{
-			return Result.Fail<BackupExportHandle, BackupError>(opened.Error!.Value, opened.ErrorMessage);
-		}
-
-		var fileName = descriptor.Name.EndsWith(BackupFileNames.Extension, StringComparison.OrdinalIgnoreCase)
-			? descriptor.Name
-			: descriptor.Name + BackupFileNames.Extension;
-
-		var handle = new BackupExportHandle(opened.Data!, fileName, descriptor.SizeBytes);
-		return Result.Ok<BackupExportHandle, BackupError>(handle);
-	}
-
 	public async Task<Result<BackupError>> Delete(Guid backupId, CancellationToken cancellationToken = default)
 	{
 		var descriptor = await _catalog.Find(backupId, cancellationToken);
@@ -485,9 +460,56 @@ public sealed class BackupService : IBackupService
 			return deleteResult;
 		}
 
+		_health.Clear(backupId);
+		DeletePreparedExport(backupId);
+
+		if (BackupContentStore.IsSnapshot(descriptor.StorageId))
+		{
+			await TryCleanupStores(provider);
+		}
+
+		await _catalog.Invalidate();
 		await PublishListChanged("deleted", cancellationToken);
 
 		return Result.Ok<BackupError>();
+	}
+
+	public Task<long> GetStorageBytes(CancellationToken cancellationToken = default)
+	{
+		return _catalog.StorageBytes(cancellationToken);
+	}
+
+	private async Task TryCleanupStores(IBackupStorageProvider provider)
+	{
+		var leaseResult = _gate.TryAcquire(BackupOperationKind.Delete, BackupTrigger.Manual);
+		if (!leaseResult.Success)
+		{
+			return;
+		}
+
+		using var lease = leaseResult.Data!;
+		var (_, key) = await LocalRecoveryKey.Resolve(_scopeFactory, CancellationToken.None);
+		await CleanupStores(provider, key);
+	}
+
+	private async Task CleanupStores(IBackupStorageProvider provider, byte[]? recoveryKey)
+	{
+		// A staged restore was prepared against the backups as they are, so nothing is removed under it.
+		if (_gate.RestorePending)
+		{
+			return;
+		}
+
+		try
+		{
+			await _store.Cleanup(provider, recoveryKey, CancellationToken.None);
+		}
+		catch (Exception e) when (e is IOException or UnauthorizedAccessException or BackupStoreException)
+		{
+			_logger.Warning(e, "The backup stores were not cleaned up");
+		}
+
+		await _catalog.Invalidate();
 	}
 
 	private async Task<Result<IBackupOperationLease, BackupError>> AcquireCreateLease(
@@ -518,44 +540,21 @@ public sealed class BackupService : IBackupService
 		return Result.Fail<BackupDescriptor, BackupError>(error, errorMessage);
 	}
 
-	private void ReportWriteProgress(
-		Guid operationId,
+	private void ReportProgress(
+		CreateRun run,
 		BackupOperationStage stage,
-		BackupTrigger trigger,
-		Guid backupId,
+		double fraction,
 		long processed,
-		long dataBytes)
+		long total)
 	{
-		var fraction = WriteWeight * PassFraction(processed, dataBytes);
-		ReportStatus(operationId,
+		ReportStatus(run.OperationId,
 			stage,
-			trigger,
-			backupId,
+			run.Trigger,
+			run.BackupId,
 			ToPercent(fraction),
-			Math.Min(processed, dataBytes),
-			dataBytes,
+			Math.Min(processed, total),
+			total,
 			fraction);
-	}
-
-	private void ReportValidationProgress(
-		Guid operationId,
-		BackupTrigger trigger,
-		Guid backupId,
-		long processed,
-		long archiveLength)
-	{
-		var fraction = WriteWeight + (1 - WriteWeight) * PassFraction(processed, archiveLength);
-		ReportStatus(operationId,
-			BackupOperationStage.Validating,
-			trigger,
-			backupId,
-			ToPercent(fraction),
-			fraction: fraction);
-	}
-
-	private static double PassFraction(long processed, long total)
-	{
-		return total > 0 ? Math.Clamp((double)processed / total, 0, 1) : 0;
 	}
 
 	private static int ToPercent(double fraction)
@@ -573,10 +572,11 @@ public sealed class BackupService : IBackupService
 		long? totalBytes = null,
 		double? fraction = null,
 		BackupError? error = null,
-		string? errorMessage = null)
+		string? errorMessage = null,
+		BackupOperationKind kind = BackupOperationKind.Create)
 	{
 		_progress.Report(new BackupOperationStatus(operationId,
-			BackupOperationKind.Create,
+			kind,
 			stage,
 			trigger,
 			percentComplete,
@@ -602,6 +602,21 @@ public sealed class BackupService : IBackupService
 		{
 			_processed += value;
 			_advanced(_processed);
+		}
+	}
+
+	private sealed class ByteStep : IProgress<long>
+	{
+		private readonly Action<long> _advanced;
+
+		public ByteStep(Action<long> advanced)
+		{
+			_advanced = advanced;
+		}
+
+		public void Report(long value)
+		{
+			_advanced(value);
 		}
 	}
 
@@ -649,10 +664,63 @@ public sealed class BackupService : IBackupService
 			"A backup source must specify a file path or a provider and storage id.");
 	}
 
-	private async Task<IReadOnlyList<BackupComponentGroupInfo>> ReadComponentsFromPayload(
+	private async Task<IReadOnlyList<BackupComponentGroupInfo>> ReadComponents(
+		BackupSourceRef source,
+		IBackupStorageProvider? provider,
 		Stream archive,
 		byte[] key,
 		BackupArchiveManifest manifest,
+		CancellationToken cancellationToken)
+	{
+		var index = provider is not null
+			&& source.StorageId is { } storageId
+			&& BackupContentStore.IsSnapshot(storageId)
+				? await ReadSnapshotIndex(provider, storageId, key, cancellationToken)
+				: await ReadArchiveIndex(archive, key, cancellationToken);
+		if (index is null)
+		{
+			return DeclaredComponents(manifest);
+		}
+
+		var byId = index.Components.ToDictionary(component => component.Id);
+
+		return
+		[
+			.. manifest.Components.Select(id => byId.TryGetValue(id, out var component)
+				? new BackupComponentGroupInfo(id,
+					component.EntryCount,
+					component.ByteSize,
+					BackupComponentGroups.Definition(id).Requires)
+				: new BackupComponentGroupInfo(id, 0, 0, BackupComponentGroups.Definition(id).Requires))
+		];
+	}
+
+	private async Task<BackupContentIndex> ReadSnapshotIndex(
+		IBackupStorageProvider provider,
+		string storageId,
+		byte[] key,
+		CancellationToken cancellationToken)
+	{
+		var storeId = BackupContentStore.StoreIdOf(storageId);
+		var location = storeId is null
+			? null
+			: await BackupContentStore.Find(provider, storeId.Value, cancellationToken);
+		if (location?.Document is null)
+		{
+			throw new BackupStoreException(BackupError.IntegrityFailure,
+				"The store this backup belongs to cannot be read.");
+		}
+
+		using var store = BackupContentStore.Open(location, key)
+			?? throw new BackupStoreException(BackupError.RecoveryKeyInvalid,
+				"The backup could not be opened with this recovery key.");
+
+		return await _store.ReadIndex(store, storageId, cancellationToken);
+	}
+
+	private async Task<BackupContentIndex?> ReadArchiveIndex(
+		Stream archive,
+		byte[] key,
 		CancellationToken cancellationToken)
 	{
 		Directory.CreateDirectory(_paths.RestoreStagingDirectory);
@@ -665,23 +733,8 @@ public sealed class BackupService : IBackupService
 			using var payload = new FileStream(tempPath, FileMode.Open, FileAccess.Read, FileShare.Read);
 			using var zip = new ZipArchive(payload, ZipArchiveMode.Read);
 			var read = await BackupContentIndexReader.Read(zip, cancellationToken);
-			if (!read.Success)
-			{
-				return DeclaredComponents(manifest);
-			}
 
-			var index = read.Data!;
-			var byId = index.Components.ToDictionary(component => component.Id);
-
-			return
-			[
-				.. manifest.Components.Select(id => byId.TryGetValue(id, out var component)
-					? new BackupComponentGroupInfo(id,
-						component.EntryCount,
-						component.ByteSize,
-						BackupComponentGroups.Definition(id).Requires)
-					: new BackupComponentGroupInfo(id, 0, 0, BackupComponentGroups.Definition(id).Requires))
-			];
+			return read.Success ? read.Data : null;
 		}
 		finally
 		{
@@ -772,6 +825,22 @@ public sealed class BackupService : IBackupService
 			BackupDecryptResult.TooLarge => BackupError.TooLarge,
 			_ => BackupError.InvalidArchive
 		};
+	}
+
+	private static string DisplayName(string storageId)
+	{
+		var name = storageId[(storageId.LastIndexOf('/') + 1)..];
+
+		return name.EndsWith(BackupFileNames.SnapshotExtension, StringComparison.OrdinalIgnoreCase)
+			? name[..^BackupFileNames.SnapshotExtension.Length]
+			: name;
+	}
+
+	private static long FileLength(string path)
+	{
+		var info = new FileInfo(path);
+
+		return info.Exists ? info.Length : 0;
 	}
 
 	private static void TryDeleteFile(string path)

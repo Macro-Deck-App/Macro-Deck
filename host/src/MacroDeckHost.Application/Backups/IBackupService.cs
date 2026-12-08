@@ -15,6 +15,8 @@ public sealed record BackupExportHandle(Stream Content, string FileName, long Le
 	}
 }
 
+public sealed record BackupVerification(Guid BackupId, bool Healthy, int DamagedFiles, bool Unreadable);
+
 public interface IBackupService
 {
 	Task<Result<BackupDescriptor, BackupError>> Create(
@@ -32,9 +34,23 @@ public interface IBackupService
 		BackupSourceRef source,
 		CancellationToken cancellationToken = default);
 
+	Task<Result<BackupError>> PrepareExport(
+		Guid backupId,
+		string? recoveryKey,
+		CancellationToken cancellationToken = default);
+
 	Task<Result<BackupExportHandle, BackupError>> OpenExport(
 		Guid backupId,
 		CancellationToken cancellationToken = default);
+
+	Task<Result<BackupError>> DiscardExport(Guid backupId, CancellationToken cancellationToken = default);
+
+	Task<Result<BackupVerification, BackupError>> Verify(
+		Guid backupId,
+		string? recoveryKey,
+		CancellationToken cancellationToken = default);
+
+	Task<long> GetStorageBytes(CancellationToken cancellationToken = default);
 
 	Task<Result<BackupError>> Delete(Guid backupId, CancellationToken cancellationToken = default);
 }

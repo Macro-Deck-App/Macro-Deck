@@ -809,6 +809,9 @@
   <data name="Backup.Progress.TitleCreating" xml:space="preserve">
     <value>バックアップを作成中</value>
   </data>
+  <data name="Backup.Progress.TitleExporting" xml:space="preserve">
+    <value>ダウンロードを準備中</value>
+  </data>
   <data name="Backup.Progress.CheckingBackup" xml:space="preserve">
     <value>バックアップを確認しています</value>
   </data>
@@ -2659,6 +2662,9 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
   <data name="Errors.Backup.DesktopOnly" xml:space="preserve">
     <value>この操作はデスクトップアプリからのみ許可されています</value>
   </data>
+  <data name="Errors.Backup.ExportFailed" xml:space="preserve">
+    <value>ダウンロードを準備できませんでした</value>
+  </data>
   <data name="Errors.Backup.FileLocked" xml:space="preserve">
     <value>別のプログラムが使用中のため、ファイルを読み取れませんでした</value>
   </data>
@@ -2745,6 +2751,9 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
   </data>
   <data name="Errors.Backup.ValidationError" xml:space="preserve">
     <value>リクエストが正しくありません</value>
+  </data>
+  <data name="Errors.Backup.VerifyFailed" xml:space="preserve">
+    <value>バックアップを検証できませんでした</value>
   </data>
   <data name="Errors.Clipboard.Denied" xml:space="preserve">
     <value>ブラウザーによってクリップボードへのアクセスが拒否されました。</value>
@@ -16926,6 +16935,12 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
   <data name="Settings.Backups.Daily" xml:space="preserve">
     <value>毎日</value>
   </data>
+  <data name="Settings.Backups.Damaged" xml:space="preserve">
+    <value>破損</value>
+  </data>
+  <data name="Settings.Backups.DamagedTitle" xml:space="preserve">
+    <value>このバックアップの一部を読み取れません。新しいバックアップを作成すると、もう一度保存されます。</value>
+  </data>
   <data name="Settings.Backups.DayOfMonthLabel" xml:space="preserve">
     <value>日付</value>
   </data>
@@ -17000,6 +17015,12 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
   </data>
   <data name="Settings.Backups.NextPage" xml:space="preserve">
     <value>次へ</value>
+  </data>
+  <data name="Settings.Backups.OpenFolderButton" xml:space="preserve">
+    <value>フォルダーを開く</value>
+  </data>
+  <data name="Settings.Backups.OpenFolderFailed" xml:space="preserve">
+    <value>バックアップフォルダーを開けませんでした。</value>
   </data>
   <data name="Settings.Backups.PagePosition" xml:space="preserve">
     <value>{total} ページ中 {current} ページ目</value>
@@ -17110,6 +17131,12 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
   <data name="Settings.Backups.ShowRecoveryKeyButton" xml:space="preserve">
     <value>回復キーを表示</value>
   </data>
+  <data name="Settings.Backups.Statistics.Used" xml:space="preserve">
+    <value>ディスク使用量</value>
+  </data>
+  <data name="Settings.Backups.Statistics.ByKind" xml:space="preserve">
+    <value>種類別</value>
+  </data>
   <data name="Settings.Backups.Sunday" xml:space="preserve">
     <value>日曜日</value>
   </data>
@@ -17139,6 +17166,26 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
   </data>
   <data name="Settings.Backups.Tuesday" xml:space="preserve">
     <value>火曜日</value>
+  </data>
+  <data name="Settings.Backups.UnreadableDetail" xml:space="preserve">
+    <value>このバックアップは読み取れなくなっており、修復できません。削除して新しいバックアップを作成してください。</value>
+  </data>
+  <data name="Settings.Backups.VerifyButton" xml:space="preserve">
+    <value>バックアップを検証</value>
+  </data>
+  <data name="Settings.Backups.VerifyDamagedDetail.One" xml:space="preserve">
+    <value>{count} 個のファイルを読み取れません。元のファイルが残っていれば、次回のバックアップでもう一度保存されます。</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Settings.Backups.VerifyDamagedDetail.Other" xml:space="preserve">
+    <value>{count} 個のファイルを読み取れません。元のファイルが残っていれば、次回のバックアップでもう一度保存されます。</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Settings.Backups.VerifyDamagedToast" xml:space="preserve">
+    <value>バックアップが破損しています</value>
+  </data>
+  <data name="Settings.Backups.VerifyHealthyToast" xml:space="preserve">
+    <value>バックアップに問題はありません</value>
   </data>
   <data name="Settings.Backups.Wednesday" xml:space="preserve">
     <value>水曜日</value>

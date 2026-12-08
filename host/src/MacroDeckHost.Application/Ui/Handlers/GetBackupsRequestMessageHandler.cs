@@ -40,6 +40,7 @@ public sealed class GetBackupsRequestMessageHandler : IUiTransportMessageHandler
 		{
 			Backups = [.. backups.Select(ToSummary)],
 			RetentionKeepLatest = settings.RetentionKeepLatest,
+			StorageBytes = await _backupService.GetStorageBytes(cancellationToken),
 			PendingRestore = pending is null
 				? null
 				: new PendingRestoreSummary

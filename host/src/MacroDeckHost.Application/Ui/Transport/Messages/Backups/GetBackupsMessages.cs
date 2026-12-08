@@ -8,5 +8,7 @@ public sealed class GetBackupsResponse
 
 	public int RetentionKeepLatest { get; set; }
 
+	public long StorageBytes { get; set; }
+
 	public PendingRestoreSummary? PendingRestore { get; set; }
 }

@@ -22,6 +22,10 @@ public sealed class BackupContentEntry
 	public string Sha256 { get; set; } = string.Empty;
 
 	public BackupComponentGroup Component { get; set; }
+
+	public string? ContentId { get; set; }
+
+	public long? StoredLength { get; set; }
 }
 
 public sealed class BackupComponentEntry
@@ -44,6 +48,10 @@ public sealed class BackupDatabaseInfo
 	public string Sha256 { get; set; } = string.Empty;
 
 	public string SchemaVersion { get; set; } = string.Empty;
+
+	public string? ContentId { get; set; }
+
+	public long? StoredLength { get; set; }
 }
 
 public sealed class BackupSkippedEntry

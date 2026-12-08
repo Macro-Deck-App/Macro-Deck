@@ -2,12 +2,15 @@ using System.Collections.Concurrent;
 using System.Net;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
+using System.Security.Cryptography;
 using System.Text.Json;
+using MacroDeckHost.Application.Applications;
 using MacroDeckHost.Application.Backups;
 using MacroDeckHost.Application.Configuration;
 using MacroDeckHost.Application.Notifications;
 using MacroDeckHost.Application.Paths;
 using MacroDeckHost.Application.Services;
+using MacroDeckHost.Domain.Common;
 using MacroDeckHost.Domain.Enums;
 using MacroDeckHost.Infrastructure.Backups;
 using MacroDeckHost.Infrastructure.Persistence;
@@ -32,6 +35,7 @@ public class BackupEndpointsTests
 	private string _dataDir = null!;
 	private string? _previousDataDir;
 	private RecordingProgressReporter _progress = null!;
+	private RecordingFolderReveal _folderReveal = null!;
 
 	[OneTimeSetUp]
 	public async Task OneTimeSetUp()
@@ -58,12 +62,17 @@ public class BackupEndpointsTests
 					services.AddSingleton<RecordingProgressReporter>();
 					services.AddSingleton<IBackupProgressReporter>(provider
 						=> provider.GetRequiredService<RecordingProgressReporter>());
+					services.RemoveAll<IFolderRevealService>();
+					services.AddSingleton<RecordingFolderReveal>();
+					services.AddSingleton<IFolderRevealService>(provider
+						=> provider.GetRequiredService<RecordingFolderReveal>());
 				});
 			})
 			.StartAsync();
 
 		_client = _host.GetTestClient();
 		_progress = _host.Services.GetRequiredService<RecordingProgressReporter>();
+		_folderReveal = _host.Services.GetRequiredService<RecordingFolderReveal>();
 
 		var setup = await Send(HttpMethod.Post,
 			"/api/auth/setup",
@@ -122,11 +131,13 @@ public class BackupEndpointsTests
 	[Test]
 	public async Task Creating_a_backup_reports_real_progress_that_only_moves_forward()
 	{
+		SeedNewContent();
 		var created = await CreateBackup("progress");
 		var backupId = created.GetProperty("backup").GetProperty("id").GetGuid();
 
 		var reports = _progress.Reports.Where(status => status.BackupId == backupId).ToList();
 		var percents = reports.Select(status => status.PercentComplete).OfType<int>().ToList();
+		var reading = reports.Where(status => status.Stage == BackupOperationStage.CreatingSnapshot).ToList();
 		var saving = reports.Where(status => status.Stage == BackupOperationStage.Saving).ToList();
 		var validating = reports.Where(status => status.Stage == BackupOperationStage.Validating).ToList();
 		var completed = reports.Last();
@@ -137,10 +148,17 @@ public class BackupEndpointsTests
 			Assert.That(percents.Take(percents.Count - 1), Is.All.LessThan(100), "100 % only once the backup is done");
 			Assert.That(completed.Stage, Is.EqualTo(BackupOperationStage.Completed));
 			Assert.That(completed.PercentComplete, Is.EqualTo(100));
-			Assert.That(saving.Max(status => status.BytesProcessed), Is.EqualTo(saving[0].TotalBytes));
+			Assert.That(reading.Max(status => status.BytesProcessed),
+				Is.EqualTo(completed.TotalBytes),
+				"every byte of the data is read");
 			Assert.That(saving.Count, Is.GreaterThan(1), "the write pass reports while it runs");
+			Assert.That(saving.Max(status => status.BytesProcessed),
+				Is.EqualTo(saving[^1].TotalBytes),
+				"everything that is new is written");
+			Assert.That(saving[^1].TotalBytes,
+				Is.LessThanOrEqualTo(completed.TotalBytes ?? 0),
+				"only new content is written");
 			Assert.That(validating.Select(status => status.PercentComplete), Is.All.Not.Null);
-			Assert.That(completed.TotalBytes, Is.EqualTo(saving[0].TotalBytes));
 		});
 	}
 
@@ -414,6 +432,141 @@ public class BackupEndpointsTests
 		};
 	}
 
+	private void SeedNewContent()
+	{
+		var path = Path.Combine(_dataDir, "data", "scripts", Guid.NewGuid().ToString("N") + ".json");
+		Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+		File.WriteAllBytes(path, RandomNumberGenerator.GetBytes(256 * 1024));
+	}
+
+	[Test]
+	public async Task A_download_is_prepared_first_and_the_list_reports_what_the_backups_use_on_disk()
+	{
+		SeedNewContent();
+		var backupId = await CreateBackupId("prepared download");
+
+		var listed = await ReadJson(await Send(HttpMethod.Get, "/api/backups"));
+		var prepared = await ReadJson(await Send(HttpMethod.Post, $"/api/backups/{backupId}/export", new { }));
+		var download = await Send(HttpMethod.Get, $"/api/backups/{backupId}/download");
+		var archive = await download.Content.ReadAsByteArrayAsync();
+		var preparedAgain = await ReadJson(await Send(HttpMethod.Post, $"/api/backups/{backupId}/export", new { }));
+		var discarded = await ReadJson(await Send(HttpMethod.Delete, $"/api/backups/{backupId}/export"));
+		var verified = await ReadJson(await Send(HttpMethod.Post, $"/api/backups/{backupId}/verify", new { }));
+		var entry = listed.GetProperty("backups")
+			.EnumerateArray()
+			.Single(backup => backup.GetProperty("id").GetString() == backupId);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(listed.GetProperty("storageBytes").GetInt64(), Is.GreaterThan(256 * 1024));
+			Assert.That(entry.GetProperty("damaged").GetBoolean(), Is.False);
+			Assert.That(prepared.GetProperty("success").GetBoolean(), Is.True, prepared.ToString());
+			Assert.That(download.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+			Assert.That(archive, Has.Length.GreaterThan(256 * 1024));
+			Assert.That(preparedAgain.GetProperty("success").GetBoolean(), Is.True, preparedAgain.ToString());
+			Assert.That(discarded.GetProperty("success").GetBoolean(), Is.True);
+			Assert.That(verified.GetProperty("success").GetBoolean(), Is.True, verified.ToString());
+			Assert.That(verified.GetProperty("healthy").GetBoolean(), Is.True);
+		});
+	}
+
+	[Test]
+	public async Task A_backup_with_missing_content_is_reported_as_damaged()
+	{
+		var before = ObjectFiles();
+		SeedNewContent();
+		var backupId = await CreateBackupId("damaged");
+		var added = ObjectFiles().Except(before).OrderByDescending(path => new FileInfo(path).Length).First();
+		File.Delete(added);
+
+		var verified = await ReadJson(await Send(HttpMethod.Post, $"/api/backups/{backupId}/verify", new { }));
+		var listed = await ReadJson(await Send(HttpMethod.Get, "/api/backups"));
+		var prepared = await ReadJson(await Send(HttpMethod.Post, $"/api/backups/{backupId}/export", new { }));
+		await Send(HttpMethod.Delete, $"/api/backups/{backupId}");
+		var entry = listed.GetProperty("backups")
+			.EnumerateArray()
+			.Single(backup => backup.GetProperty("id").GetString() == backupId);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(verified.GetProperty("success").GetBoolean(), Is.True, verified.ToString());
+			Assert.That(verified.GetProperty("healthy").GetBoolean(), Is.False);
+			Assert.That(verified.GetProperty("damagedFiles").GetInt32(), Is.EqualTo(1));
+			Assert.That(verified.GetProperty("unreadable").GetBoolean(), Is.False);
+			Assert.That(entry.GetProperty("unreadable").GetBoolean(), Is.False);
+			Assert.That(entry.GetProperty("damaged").GetBoolean(), Is.True);
+			Assert.That(prepared.GetProperty("success").GetBoolean(), Is.False);
+			Assert.That(prepared.GetProperty("recoveryKeyRequired").GetBoolean(), Is.False);
+			Assert.That(prepared.GetProperty("error").GetProperty("code").GetString(),
+				Is.EqualTo("IntegrityFailure"),
+				"damage, not a wrong key");
+		});
+	}
+
+	[Test]
+	public async Task The_public_listener_cannot_prepare_or_drop_a_download_or_check_a_backup()
+	{
+		var backupId = await CreateBackupId("public export");
+
+		var prepare = await SendPublic(HttpMethod.Post, $"/api/backups/{backupId}/export", new { });
+		var discard = await SendPublic(HttpMethod.Delete, $"/api/backups/{backupId}/export");
+		var verify = await SendPublic(HttpMethod.Post, $"/api/backups/{backupId}/verify", new { });
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(prepare.StatusCode, Is.EqualTo(HttpStatusCode.NotFound));
+			Assert.That(discard.StatusCode, Is.EqualTo(HttpStatusCode.NotFound));
+			Assert.That(verify.StatusCode, Is.EqualTo(HttpStatusCode.NotFound));
+		});
+	}
+
+	[Test]
+	public async Task Opening_the_backups_folder_shows_the_folder_the_backups_are_stored_in()
+	{
+		_folderReveal.Reset(true);
+
+		var opened = await ReadJson(await Send(HttpMethod.Post, "/api/backups/folder/open", new { }));
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(opened.GetProperty("success").GetBoolean(), Is.True);
+			Assert.That(_folderReveal.Paths, Is.EqualTo(new[] { new MacroDeckPaths().BackupsDirectory }));
+		});
+	}
+
+	[Test]
+	public async Task A_backups_folder_that_cannot_be_opened_is_reported_as_a_failure()
+	{
+		_folderReveal.Reset(false);
+
+		var opened = await ReadJson(await Send(HttpMethod.Post, "/api/backups/folder/open", new { }));
+
+		Assert.That(opened.GetProperty("success").GetBoolean(), Is.False);
+	}
+
+	[Test]
+	public async Task The_public_listener_cannot_open_the_backups_folder()
+	{
+		_folderReveal.Reset(true);
+
+		var response = await SendPublic(HttpMethod.Post, "/api/backups/folder/open", new { });
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.NotFound));
+			Assert.That(_folderReveal.Paths, Is.Empty);
+		});
+	}
+
+	private List<string> ObjectFiles()
+	{
+		return
+		[
+			.. Directory.EnumerateDirectories(_dataDir, "objects", SearchOption.AllDirectories)
+				.SelectMany(Directory.EnumerateFiles)
+		];
+	}
+
 	private async Task<string?> CreateBackupId(string note)
 	{
 		var created = await CreateBackup(note);
@@ -634,6 +787,28 @@ public class BackupEndpointsTests
 				});
 				next(app);
 			};
+		}
+	}
+
+	private sealed class RecordingFolderReveal : IFolderRevealService
+	{
+		private bool _succeeds = true;
+
+		public List<string> Paths { get; } = [];
+
+		public void Reset(bool succeeds)
+		{
+			_succeeds = succeeds;
+			Paths.Clear();
+		}
+
+		public Result<FolderRevealError> Reveal(string path)
+		{
+			Paths.Add(path);
+
+			return _succeeds
+				? Result.Ok<FolderRevealError>()
+				: Result.Fail<FolderRevealError>(FolderRevealError.OpenFailed, "refused");
 		}
 	}
 

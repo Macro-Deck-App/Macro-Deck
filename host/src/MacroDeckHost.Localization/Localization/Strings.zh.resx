@@ -809,6 +809,9 @@
   <data name="Backup.Progress.TitleCreating" xml:space="preserve">
     <value>正在创建备份</value>
   </data>
+  <data name="Backup.Progress.TitleExporting" xml:space="preserve">
+    <value>正在准备下载</value>
+  </data>
   <data name="Backup.Progress.CheckingBackup" xml:space="preserve">
     <value>正在检查备份</value>
   </data>
@@ -2659,6 +2662,9 @@ Macro Deck 是通过 APT 软件源安装的，因此新版本在那里发布后�
   <data name="Errors.Backup.DesktopOnly" xml:space="preserve">
     <value>只允许在桌面应用中执行此操作</value>
   </data>
+  <data name="Errors.Backup.ExportFailed" xml:space="preserve">
+    <value>无法准备下载</value>
+  </data>
   <data name="Errors.Backup.FileLocked" xml:space="preserve">
     <value>无法读取某个文件，因为它正被另一个程序使用</value>
   </data>
@@ -2745,6 +2751,9 @@ Macro Deck 是通过 APT 软件源安装的，因此新版本在那里发布后�
   </data>
   <data name="Errors.Backup.ValidationError" xml:space="preserve">
     <value>请求无效</value>
+  </data>
+  <data name="Errors.Backup.VerifyFailed" xml:space="preserve">
+    <value>无法检查备份</value>
   </data>
   <data name="Errors.Clipboard.Denied" xml:space="preserve">
     <value>你的浏览器拒绝了剪贴板访问。</value>
@@ -16926,6 +16935,12 @@ Macro Deck 是通过 APT 软件源安装的，因此新版本在那里发布后�
   <data name="Settings.Backups.Daily" xml:space="preserve">
     <value>每天</value>
   </data>
+  <data name="Settings.Backups.Damaged" xml:space="preserve">
+    <value>已损坏</value>
+  </data>
+  <data name="Settings.Backups.DamagedTitle" xml:space="preserve">
+    <value>此备份的部分内容无法读取。创建新备份即可重新保存这些内容。</value>
+  </data>
   <data name="Settings.Backups.DayOfMonthLabel" xml:space="preserve">
     <value>每月的日期</value>
   </data>
@@ -17000,6 +17015,12 @@ Macro Deck 是通过 APT 软件源安装的，因此新版本在那里发布后�
   </data>
   <data name="Settings.Backups.NextPage" xml:space="preserve">
     <value>下一页</value>
+  </data>
+  <data name="Settings.Backups.OpenFolderButton" xml:space="preserve">
+    <value>打开文件夹</value>
+  </data>
+  <data name="Settings.Backups.OpenFolderFailed" xml:space="preserve">
+    <value>无法打开备份文件夹。</value>
   </data>
   <data name="Settings.Backups.PagePosition" xml:space="preserve">
     <value>第 {current} 页，共 {total} 页</value>
@@ -17110,6 +17131,12 @@ Macro Deck 是通过 APT 软件源安装的，因此新版本在那里发布后�
   <data name="Settings.Backups.ShowRecoveryKeyButton" xml:space="preserve">
     <value>显示恢复密钥</value>
   </data>
+  <data name="Settings.Backups.Statistics.Used" xml:space="preserve">
+    <value>已用磁盘空间</value>
+  </data>
+  <data name="Settings.Backups.Statistics.ByKind" xml:space="preserve">
+    <value>按类型</value>
+  </data>
   <data name="Settings.Backups.Sunday" xml:space="preserve">
     <value>星期日</value>
   </data>
@@ -17139,6 +17166,26 @@ Macro Deck 是通过 APT 软件源安装的，因此新版本在那里发布后�
   </data>
   <data name="Settings.Backups.Tuesday" xml:space="preserve">
     <value>星期二</value>
+  </data>
+  <data name="Settings.Backups.UnreadableDetail" xml:space="preserve">
+    <value>此备份已无法读取，也无法修复。请将其删除并创建新备份。</value>
+  </data>
+  <data name="Settings.Backups.VerifyButton" xml:space="preserve">
+    <value>检查备份</value>
+  </data>
+  <data name="Settings.Backups.VerifyDamagedDetail.One" xml:space="preserve">
+    <value>有 {count} 个文件无法读取。如果原始文件仍然存在，下次备份会重新保存。</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Settings.Backups.VerifyDamagedDetail.Other" xml:space="preserve">
+    <value>有 {count} 个文件无法读取。如果原始文件仍然存在，下次备份会重新保存。</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Settings.Backups.VerifyDamagedToast" xml:space="preserve">
+    <value>备份已损坏</value>
+  </data>
+  <data name="Settings.Backups.VerifyHealthyToast" xml:space="preserve">
+    <value>备份完好</value>
   </data>
   <data name="Settings.Backups.Wednesday" xml:space="preserve">
     <value>星期三</value>

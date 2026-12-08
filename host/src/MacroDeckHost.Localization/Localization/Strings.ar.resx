@@ -809,6 +809,9 @@
   <data name="Backup.Progress.TitleCreating" xml:space="preserve">
     <value>جارٍ إنشاء نسخة احتياطية</value>
   </data>
+  <data name="Backup.Progress.TitleExporting" xml:space="preserve">
+    <value>جارٍ تحضير التنزيل</value>
+  </data>
   <data name="Backup.Progress.CheckingBackup" xml:space="preserve">
     <value>جارٍ التحقق من النسخة الاحتياطية</value>
   </data>
@@ -2659,6 +2662,9 @@
   <data name="Errors.Backup.DesktopOnly" xml:space="preserve">
     <value>هذا الإجراء مسموح به من تطبيق سطح المكتب فقط</value>
   </data>
+  <data name="Errors.Backup.ExportFailed" xml:space="preserve">
+    <value>تعذّر تحضير التنزيل</value>
+  </data>
   <data name="Errors.Backup.FileLocked" xml:space="preserve">
     <value>تعذّرت قراءة أحد الملفات لأن برنامجًا آخر يستخدمه</value>
   </data>
@@ -2745,6 +2751,9 @@
   </data>
   <data name="Errors.Backup.ValidationError" xml:space="preserve">
     <value>الطلب غير صالح</value>
+  </data>
+  <data name="Errors.Backup.VerifyFailed" xml:space="preserve">
+    <value>تعذّر التحقق من النسخة الاحتياطية</value>
   </data>
   <data name="Errors.Clipboard.Denied" xml:space="preserve">
     <value>رفض المتصفح الوصول إلى الحافظة.</value>
@@ -16926,6 +16935,12 @@
   <data name="Settings.Backups.Daily" xml:space="preserve">
     <value>يومياً</value>
   </data>
+  <data name="Settings.Backups.Damaged" xml:space="preserve">
+    <value>تالفة</value>
+  </data>
+  <data name="Settings.Backups.DamagedTitle" xml:space="preserve">
+    <value>تتعذّر قراءة أجزاء من هذه النسخة الاحتياطية. أنشئ نسخة احتياطية جديدة لحفظها من جديد.</value>
+  </data>
   <data name="Settings.Backups.DayOfMonthLabel" xml:space="preserve">
     <value>يوم الشهر</value>
   </data>
@@ -17000,6 +17015,12 @@
   </data>
   <data name="Settings.Backups.NextPage" xml:space="preserve">
     <value>التالي</value>
+  </data>
+  <data name="Settings.Backups.OpenFolderButton" xml:space="preserve">
+    <value>فتح المجلد</value>
+  </data>
+  <data name="Settings.Backups.OpenFolderFailed" xml:space="preserve">
+    <value>تعذر فتح مجلد النسخ الاحتياطية.</value>
   </data>
   <data name="Settings.Backups.PagePosition" xml:space="preserve">
     <value>الصفحة {current} من {total}</value>
@@ -17110,6 +17131,12 @@
   <data name="Settings.Backups.ShowRecoveryKeyButton" xml:space="preserve">
     <value>إظهار مفتاح الاستعادة</value>
   </data>
+  <data name="Settings.Backups.Statistics.Used" xml:space="preserve">
+    <value>المساحة المستخدمة على القرص</value>
+  </data>
+  <data name="Settings.Backups.Statistics.ByKind" xml:space="preserve">
+    <value>حسب النوع</value>
+  </data>
   <data name="Settings.Backups.Sunday" xml:space="preserve">
     <value>الأحد</value>
   </data>
@@ -17139,6 +17166,26 @@
   </data>
   <data name="Settings.Backups.Tuesday" xml:space="preserve">
     <value>الثلاثاء</value>
+  </data>
+  <data name="Settings.Backups.UnreadableDetail" xml:space="preserve">
+    <value>لم يعد من الممكن قراءة هذه النسخة الاحتياطية ولا يمكن إصلاحها. احذفها وأنشئ نسخة جديدة.</value>
+  </data>
+  <data name="Settings.Backups.VerifyButton" xml:space="preserve">
+    <value>التحقق من النسخة الاحتياطية</value>
+  </data>
+  <data name="Settings.Backups.VerifyDamagedDetail.One" xml:space="preserve">
+    <value>تتعذّر قراءة ملف واحد ({count}). ستحفظه النسخة الاحتياطية التالية من جديد إذا كان الأصل ما زال موجودًا.</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Settings.Backups.VerifyDamagedDetail.Other" xml:space="preserve">
+    <value>الملفات التي تتعذّر قراءتها: {count}. ستحفظها النسخة الاحتياطية التالية من جديد إذا كانت الأصول ما زالت موجودة.</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Settings.Backups.VerifyDamagedToast" xml:space="preserve">
+    <value>النسخة الاحتياطية تالفة</value>
+  </data>
+  <data name="Settings.Backups.VerifyHealthyToast" xml:space="preserve">
+    <value>النسخة الاحتياطية سليمة</value>
   </data>
   <data name="Settings.Backups.Wednesday" xml:space="preserve">
     <value>الأربعاء</value>

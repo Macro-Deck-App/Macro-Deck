@@ -692,5 +692,31 @@ internal sealed class StoreUpdateAutomationTests
 		{
 			throw new NotSupportedException();
 		}
+
+		public Task<Result<BackupError>> PrepareExport(
+			Guid backupId,
+			string? recoveryKey,
+			CancellationToken cancellationToken = default)
+		{
+			throw new NotSupportedException();
+		}
+
+		public Task<Result<BackupError>> DiscardExport(Guid backupId, CancellationToken cancellationToken = default)
+		{
+			throw new NotSupportedException();
+		}
+
+		public Task<Result<BackupVerification, BackupError>> Verify(
+			Guid backupId,
+			string? recoveryKey,
+			CancellationToken cancellationToken = default)
+		{
+			throw new NotSupportedException();
+		}
+
+		public Task<long> GetStorageBytes(CancellationToken cancellationToken = default)
+		{
+			throw new NotSupportedException();
+		}
 	}
 }

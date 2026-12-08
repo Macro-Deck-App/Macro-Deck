@@ -26,6 +26,10 @@ public sealed class BackupSummary
 
 	public bool Imported { get; set; }
 
+	public bool Damaged { get; set; }
+
+	public bool Unreadable { get; set; }
+
 	public string? Note { get; set; }
 
 	public List<string> Components { get; set; } = [];

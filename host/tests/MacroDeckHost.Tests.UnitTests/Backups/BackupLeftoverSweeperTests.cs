@@ -82,7 +82,7 @@ public class BackupLeftoverSweeperTests
 	public void A_cancelled_backup_write_leaves_no_partial_file()
 	{
 		var provider = new LocalBackupStorageProvider(_paths);
-		var request = new BackupStorageWriteRequest("nightly",
+		var request = new BackupStorageWriteRequest("nightly" + BackupFileNames.Extension,
 			10,
 			async (stream, token) =>
 			{
@@ -93,6 +93,32 @@ public class BackupLeftoverSweeperTests
 		Assert.ThrowsAsync<OperationCanceledException>(() => provider.Write(request));
 		Assert.That(Directory.EnumerateFiles(_paths.BackupsDirectory, "*" + BackupFileNames.IncompleteExtension),
 			Is.Empty);
+	}
+
+	[Test]
+	public async Task A_failed_write_into_a_store_leaves_nothing_a_listing_of_that_store_would_show()
+	{
+		var provider = new LocalBackupStorageProvider(_paths);
+		var request = new BackupStorageWriteRequest("store/0123/objects/abc",
+			10,
+			async (stream, token) =>
+			{
+				await stream.WriteAsync(new byte[4], token);
+				throw new IOException("disk full");
+			});
+
+		var written = await provider.Write(request);
+		var listed = new List<string>();
+		await foreach (var obj in provider.List("store/0123/objects/"))
+		{
+			listed.Add(obj.StorageId);
+		}
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(written.Success, Is.False);
+			Assert.That(listed, Is.Empty);
+		});
 	}
 
 	[Test]

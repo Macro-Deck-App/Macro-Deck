@@ -25,6 +25,17 @@ export type BackupRecoveryKeyCreateOutcome =
 export type BackupDownloadOutcome =
   | { status: 'saved'; path?: string }
   | { status: 'canceled' }
+  | { status: 'recoveryKeyRequired' }
+  | { status: 'recoveryKeyInvalid' }
+  | { status: 'error'; message: string };
+
+export type BackupVerifyOutcome =
+  | { status: 'healthy' }
+  | { status: 'damaged'; damagedFiles: number }
+  | { status: 'unreadable' }
+  | { status: 'recoveryKeyRequired' }
+  | { status: 'recoveryKeyInvalid' }
+  | { status: 'cancelled' }
   | { status: 'error'; message: string };
 
 export type BackupImportOutcome = { ok: true; backup: BackupSummary } | { ok: false; error: string };
@@ -67,6 +78,7 @@ export class BackupService {
   readonly isLoading = signal(false);
   readonly loadError = signal<string | null>(null);
   readonly retentionCount = signal(0);
+  readonly storageBytes = signal(0);
   readonly pendingRestore = signal<PendingRestoreSummary | null>(null);
   readonly operation = signal<GetBackupStatusResponse | null>(null);
   readonly settings = signal<GetBackupSettingsResponse | null>(null);
@@ -110,6 +122,7 @@ export class BackupService {
       const response = await this.api.getBackups();
       this.backups.set(sortNewestFirst(response.backups));
       this.retentionCount.set(response.retentionKeepLatest);
+      this.storageBytes.set(response.storageBytes ?? 0);
       this.pendingRestore.set(response.pendingRestore ?? null);
     } catch (error) {
       console.error('Failed to load backups:', error);
@@ -185,12 +198,23 @@ export class BackupService {
     }
   }
 
-  async downloadBackup(backup: BackupSummary): Promise<BackupDownloadOutcome> {
+  async downloadBackup(backup: BackupSummary, recoveryKey?: string): Promise<BackupDownloadOutcome> {
     if (this.downloading().has(backup.id)) {
       return { status: 'canceled' };
     }
     this.setDownloading(backup.id, true);
     try {
+      const prepared = await this.api.prepareBackupExport(backup.id, { recoveryKey });
+      if (!prepared.success) {
+        if (prepared.error?.code === CANCELLED_ERROR) {
+          return { status: 'canceled' };
+        }
+        return mapRecoveryKeyError(prepared.error?.code) ?? {
+          status: 'error',
+          message: this.hostMessage(prepared.error?.message, AppStrings.Errors.Backup.ExportFailed),
+        };
+      }
+
       const shell = shellBridge();
       if (shell?.saveBackup) {
         const result = await shell.saveBackup({ backupId: backup.id, fileName: backup.name });
@@ -198,10 +222,12 @@ export class BackupService {
           return { status: 'saved', path: result.path ?? undefined };
         }
         if (result.canceled) {
+          await this.discardExport(backup.id);
           return { status: 'canceled' };
         }
         if (!result.unavailable) {
           console.error('Failed to save the backup:', result.error);
+          await this.discardExport(backup.id);
           return { status: 'error', message: this.localization.translateKey(AppStrings.Errors.FileSave.WriteFailed) };
         }
       }
@@ -213,6 +239,44 @@ export class BackupService {
       return { status: 'error', message: errorMessage(error, this.localization.translateKey(AppStrings.Errors.Backup.OperationFailed)) };
     } finally {
       this.setDownloading(backup.id, false);
+    }
+  }
+
+  private async discardExport(backupId: string): Promise<void> {
+    try {
+      await this.api.discardBackupExport(backupId);
+    } catch (error) {
+      console.error('Failed to drop the prepared backup download:', error);
+    }
+  }
+
+  async verifyBackup(backupId: string, recoveryKey?: string): Promise<BackupVerifyOutcome> {
+    try {
+      const response = await this.api.verifyBackup(backupId, { recoveryKey });
+      if (!response.success) {
+        if (response.error?.code === CANCELLED_ERROR) {
+          return { status: 'cancelled' };
+        }
+        return mapRecoveryKeyError(response.error?.code) ?? {
+          status: 'error',
+          message: this.hostMessage(response.error?.message, AppStrings.Errors.Backup.VerifyFailed),
+        };
+      }
+      await this.loadBackups();
+      if (response.healthy) {
+        return { status: 'healthy' };
+      }
+      return response.unreadable ? { status: 'unreadable' } : { status: 'damaged', damagedFiles: response.damagedFiles };
+    } catch (error) {
+      return { status: 'error', message: errorMessage(error, this.localization.translateKey(AppStrings.Errors.Backup.OperationFailed)) };
+    }
+  }
+
+  async openFolder(): Promise<boolean> {
+    try {
+      return (await this.api.openBackupsFolder()).success;
+    } catch {
+      return false;
     }
   }
 

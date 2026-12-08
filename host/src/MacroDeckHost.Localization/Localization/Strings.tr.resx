@@ -809,6 +809,9 @@
   <data name="Backup.Progress.TitleCreating" xml:space="preserve">
     <value>Yedek oluşturuluyor</value>
   </data>
+  <data name="Backup.Progress.TitleExporting" xml:space="preserve">
+    <value>İndirme hazırlanıyor</value>
+  </data>
   <data name="Backup.Progress.CheckingBackup" xml:space="preserve">
     <value>Yedek denetleniyor</value>
   </data>
@@ -2659,6 +2662,9 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
   <data name="Errors.Backup.DesktopOnly" xml:space="preserve">
     <value>Bu işleme yalnızca masaüstü uygulamasından izin verilir</value>
   </data>
+  <data name="Errors.Backup.ExportFailed" xml:space="preserve">
+    <value>İndirme hazırlanamadı</value>
+  </data>
   <data name="Errors.Backup.FileLocked" xml:space="preserve">
     <value>Bir dosya okunamadı çünkü başka bir program kullanıyor</value>
   </data>
@@ -2745,6 +2751,9 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
   </data>
   <data name="Errors.Backup.ValidationError" xml:space="preserve">
     <value>İstek geçersiz</value>
+  </data>
+  <data name="Errors.Backup.VerifyFailed" xml:space="preserve">
+    <value>Yedek denetlenemedi</value>
   </data>
   <data name="Errors.Clipboard.Denied" xml:space="preserve">
     <value>Tarayıcınız pano erişimini reddetti.</value>
@@ -16926,6 +16935,12 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
   <data name="Settings.Backups.Daily" xml:space="preserve">
     <value>Günlük</value>
   </data>
+  <data name="Settings.Backups.Damaged" xml:space="preserve">
+    <value>Hasarlı</value>
+  </data>
+  <data name="Settings.Backups.DamagedTitle" xml:space="preserve">
+    <value>Bu yedeğin bazı bölümleri okunamıyor. Bunları yeniden kaydetmek için yeni bir yedek oluşturun.</value>
+  </data>
   <data name="Settings.Backups.DayOfMonthLabel" xml:space="preserve">
     <value>Ayın günü</value>
   </data>
@@ -17000,6 +17015,12 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
   </data>
   <data name="Settings.Backups.NextPage" xml:space="preserve">
     <value>İleri</value>
+  </data>
+  <data name="Settings.Backups.OpenFolderButton" xml:space="preserve">
+    <value>Klasörü aç</value>
+  </data>
+  <data name="Settings.Backups.OpenFolderFailed" xml:space="preserve">
+    <value>Yedekleme klasörü açılamadı.</value>
   </data>
   <data name="Settings.Backups.PagePosition" xml:space="preserve">
     <value>Sayfa {current} / {total}</value>
@@ -17110,6 +17131,12 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
   <data name="Settings.Backups.ShowRecoveryKeyButton" xml:space="preserve">
     <value>Kurtarma anahtarını göster</value>
   </data>
+  <data name="Settings.Backups.Statistics.Used" xml:space="preserve">
+    <value>Kullanılan disk alanı</value>
+  </data>
+  <data name="Settings.Backups.Statistics.ByKind" xml:space="preserve">
+    <value>Türe göre</value>
+  </data>
   <data name="Settings.Backups.Sunday" xml:space="preserve">
     <value>Pazar</value>
   </data>
@@ -17139,6 +17166,26 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
   </data>
   <data name="Settings.Backups.Tuesday" xml:space="preserve">
     <value>Salı</value>
+  </data>
+  <data name="Settings.Backups.UnreadableDetail" xml:space="preserve">
+    <value>Bu yedek artık okunamıyor ve onarılamıyor. Silin ve yeni bir yedek oluşturun.</value>
+  </data>
+  <data name="Settings.Backups.VerifyButton" xml:space="preserve">
+    <value>Yedeği denetle</value>
+  </data>
+  <data name="Settings.Backups.VerifyDamagedDetail.One" xml:space="preserve">
+    <value>{count} dosya okunamıyor. Asıl dosya hâlâ duruyorsa sonraki yedek onu yeniden kaydeder.</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Settings.Backups.VerifyDamagedDetail.Other" xml:space="preserve">
+    <value>{count} dosya okunamıyor. Asıl dosyalar hâlâ duruyorsa sonraki yedek bunları yeniden kaydeder.</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Settings.Backups.VerifyDamagedToast" xml:space="preserve">
+    <value>Yedek hasarlı</value>
+  </data>
+  <data name="Settings.Backups.VerifyHealthyToast" xml:space="preserve">
+    <value>Yedek sağlam</value>
   </data>
   <data name="Settings.Backups.Wednesday" xml:space="preserve">
     <value>Çarşamba</value>

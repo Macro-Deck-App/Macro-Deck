@@ -18,7 +18,7 @@ public sealed class BackupArchiveWriter : IBackupArchiveWriter
 		CancellationToken cancellationToken = default)
 	{
 		var manifestBytes = JsonSerializer.SerializeToUtf8Bytes(request.Manifest, _json);
-		var index = new BackupContentIndex { Skipped = [.. request.Plan.Skipped] };
+		var index = new BackupContentIndex { Skipped = [.. request.Skipped] };
 
 		using var outer = new ZipArchive(destination, ZipArchiveMode.Create, true);
 
@@ -44,7 +44,7 @@ public sealed class BackupArchiveWriter : IBackupArchiveWriter
 
 			index.Database = await WriteDatabase(inner, request, cancellationToken);
 
-			foreach (var file in request.Plan.Files)
+			foreach (var file in request.Files)
 			{
 				cancellationToken.ThrowIfCancellationRequested();
 
@@ -91,24 +91,14 @@ public sealed class BackupArchiveWriter : IBackupArchiveWriter
 	{
 		var entry = inner.CreateEntry(BackupFileNames.DatabaseEntry, CompressionLevel.Fastest);
 
-		FileStream opened;
-		try
-		{
-			opened = File.OpenRead(request.DatabaseCopyPath);
-		}
-		catch (IOException e) when (BackupFileLockedException.IsLockViolation(e))
-		{
-			throw new BackupFileLockedException(request.DatabaseCopyPath, e);
-		}
-
-		await using var source = opened;
+		await using var source = await request.OpenDatabase(cancellationToken);
 		await using var target = entry.Open();
 
-		var digest = await CopyWithDigest(source, target, request.BytesProcessed, cancellationToken);
+		var (digest, size) = await CopyWithDigest(source, target, request.BytesProcessed, cancellationToken);
 
 		return new BackupDatabaseInfo
 		{
-			Size = source.Length,
+			Size = size,
 			Sha256 = digest,
 			SchemaVersion = request.Manifest.DatabaseSchemaVersion
 		};
@@ -116,14 +106,14 @@ public sealed class BackupArchiveWriter : IBackupArchiveWriter
 
 	private static async Task<BackupContentEntry?> WriteFile(
 		ZipArchive inner,
-		BackupSnapshotFile file,
+		BackupArchiveSource file,
 		IProgress<long>? progress,
 		CancellationToken cancellationToken)
 	{
-		FileStream source;
+		Stream source;
 		try
 		{
-			source = File.OpenRead(file.AbsolutePath);
+			source = await file.Open(cancellationToken);
 		}
 		catch (IOException)
 		{
@@ -139,12 +129,12 @@ public sealed class BackupArchiveWriter : IBackupArchiveWriter
 			var entry = inner.CreateEntry(BackupFileNames.FilesPrefix + file.RelativePath,
 				BackupEntryCompression.For(file.RelativePath));
 			await using var target = entry.Open();
-			var digest = await CopyWithDigest(source, target, progress, cancellationToken);
+			var (digest, size) = await CopyWithDigest(source, target, progress, cancellationToken);
 
 			return new BackupContentEntry
 			{
 				Path = file.RelativePath,
-				Size = source.Length,
+				Size = size,
 				Sha256 = digest,
 				Component = file.Component
 			};
@@ -162,7 +152,7 @@ public sealed class BackupArchiveWriter : IBackupArchiveWriter
 		await stream.WriteAsync(content, cancellationToken);
 	}
 
-	private static async Task<string> CopyWithDigest(
+	private static async Task<(string Digest, long Size)> CopyWithDigest(
 		Stream source,
 		Stream destination,
 		IProgress<long>? progress,
@@ -170,6 +160,7 @@ public sealed class BackupArchiveWriter : IBackupArchiveWriter
 	{
 		using var hash = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
 		var buffer = new byte[81_920];
+		var size = 0L;
 
 		while (true)
 		{
@@ -179,11 +170,12 @@ public sealed class BackupArchiveWriter : IBackupArchiveWriter
 				break;
 			}
 
+			size += read;
 			hash.AppendData(buffer, 0, read);
 			await destination.WriteAsync(buffer.AsMemory(0, read), cancellationToken);
 			progress?.Report(read);
 		}
 
-		return Convert.ToHexStringLower(hash.GetHashAndReset());
+		return (Convert.ToHexStringLower(hash.GetHashAndReset()), size);
 	}
 }

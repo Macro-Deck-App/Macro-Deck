@@ -1,13 +1,12 @@
-using System.IO.Compression;
 using System.Security.Cryptography;
 using MacroDeckHost.Application.Backups;
-using MacroDeckHost.Application.Backups.Storage;
 using MacroDeckHost.Application.Events;
 using MacroDeckHost.Application.Lifecycle;
 using MacroDeckHost.Application.Paths;
 using MacroDeckHost.Domain.Common;
 using MacroDeckHost.Domain.Enums;
 using MacroDeckHost.Infrastructure.Backups.Crypto;
+using MacroDeckHost.Infrastructure.Backups.Store;
 using System.Collections.Concurrent;
 using MacroDeckHost.Application.Security.KeyRing;
 using MacroDeckHost.Infrastructure.Security.KeyRing.Escrow;
@@ -21,14 +20,13 @@ namespace MacroDeckHost.Infrastructure.Backups.Restore;
 public sealed class RestoreService : IRestoreService
 {
 	private static readonly TimeSpan _leaseTimeout = TimeSpan.FromSeconds(60);
-	private const int SupportedEncryptionVersion = 1;
+	private const double DecryptShare = 0.5;
 
 	private readonly IBackupOperationGate _gate;
 	private readonly IBackupOperationCancellation _cancellation;
 	private readonly IBackupProgressReporter _progress;
 	private readonly IBackupCatalog _catalog;
-	private readonly IBackupStorageRegistry _storageRegistry;
-	private readonly IBackupArchiveReader _archiveReader;
+	private readonly BackupContentSources _sources;
 	private readonly IBackupService _backupService;
 	private readonly IApplicationRestartService _restart;
 	private readonly IMacroDeckPaths _paths;
@@ -51,8 +49,7 @@ public sealed class RestoreService : IRestoreService
 		IBackupOperationCancellation cancellation,
 		IBackupProgressReporter progress,
 		IBackupCatalog catalog,
-		IBackupStorageRegistry storageRegistry,
-		IBackupArchiveReader archiveReader,
+		BackupContentSources sources,
 		IBackupService backupService,
 		IApplicationRestartService restart,
 		IMacroDeckPaths paths,
@@ -67,8 +64,7 @@ public sealed class RestoreService : IRestoreService
 		_cancellation = cancellation;
 		_progress = progress;
 		_catalog = catalog;
-		_storageRegistry = storageRegistry;
-		_archiveReader = archiveReader;
+		_sources = sources;
 		_backupService = backupService;
 		_restart = restart;
 		_paths = paths;
@@ -147,87 +143,64 @@ public sealed class RestoreService : IRestoreService
 				return Fail(operationId, request.BackupId, BackupError.NotFound, "The backup was not found.");
 			}
 
-			var provider = _storageRegistry.Find(descriptor.ProviderId);
-			if (provider is null)
-			{
-				return Fail(operationId,
-					request.BackupId,
-					BackupError.ProviderUnavailable,
-					"The storage provider is not available.");
-			}
-
-			var opened = await provider.OpenRead(descriptor.StorageId, token);
-			if (!opened.Success)
-			{
-				return Fail(operationId, request.BackupId, opened.Error!.Value, opened.ErrorMessage);
-			}
-
-			await using var archive = opened.Data!;
-
-			var manifest = _archiveReader.ReadManifest(archive);
-			if (manifest is null)
-			{
-				return Fail(operationId, request.BackupId, BackupError.InvalidArchive, null);
-			}
-
-			if (manifest.FormatVersion > BackupArchiveManifest.CurrentFormatVersion)
-			{
-				return Fail(operationId, request.BackupId, BackupError.UnsupportedVersion, null);
-			}
-
-			if (manifest.Encryption.Version != SupportedEncryptionVersion)
-			{
-				return Fail(operationId, request.BackupId, BackupError.UnsupportedEncryption, null);
-			}
-
-			var keyResult = await ResolveRecoveryKey(manifest, request.RecoveryKey, token);
-			if (!keyResult.Success)
-			{
-				return Fail(operationId, request.BackupId, keyResult.Error!.Value, keyResult.ErrorMessage);
-			}
-
 			stagingDirectory = Path.Combine(_paths.RestoreStagingDirectory, restoreId.ToString("N"));
 			var applyDirectory = Path.Combine(stagingDirectory, "apply");
 			Directory.CreateDirectory(applyDirectory);
 
 			ReportStatus(operationId, BackupOperationStage.Validating, request.BackupId);
 
-			var payloadPath = Path.Combine(stagingDirectory, "payload.zip");
-			await _archiveReader.DecryptPayload(archive,
-				keyResult.Data!,
-				payloadPath,
-				cancellationToken: token);
+			var decryptShare = BackupContentStore.IsSnapshot(descriptor.StorageId) ? 0 : DecryptShare;
+			var decrypted = 0L;
+			var opened = await _sources.Open(descriptor,
+				request.RecoveryKey,
+				stagingDirectory,
+				new Progress(read =>
+				{
+					decrypted += read;
+					ReportProgress(operationId,
+						request.BackupId,
+						decryptShare * Share(decrypted, descriptor.SizeBytes),
+						decrypted,
+						descriptor.SizeBytes);
+				}),
+				token);
+			if (!opened.Success)
+			{
+				return opened.Error is BackupError.InvalidArchive or BackupError.TooLarge
+					? Refuse(operationId, request.BackupId, opened.Error.Value, opened.ErrorMessage)
+					: Fail(operationId, request.BackupId, opened.Error!.Value, opened.ErrorMessage);
+			}
 
 			var selection = BackupComponentSelection.Expand(request.Components,
 				BackupComponentGroups.AllIds.Except(request.Components).ToList());
 			var effective = selection.Effective.ToHashSet();
 
 			List<PendingRestoreFile> files;
-			List<string> tables;
+			List<string> tables =
+			[
+				.. selection.Effective
+					.SelectMany(group => BackupComponentGroups.Definition(group).Tables)
+					.Distinct()
+			];
 			string? databasePath;
 
-			using (var payloadZip = ZipFile.OpenRead(payloadPath))
+			await using (var source = opened.Data!)
 			{
-				var indexResult = await BackupContentIndexReader.Read(payloadZip, token);
-				if (!indexResult.Success)
-				{
-					return Refuse(operationId, request.BackupId, indexResult.Error!.Value, indexResult.ErrorMessage);
-				}
+				var selected = source.Index.Entries.Where(entry => effective.Contains(entry.Component)).ToList();
+				var total = selected.Sum(source.LengthOf) + (tables.Count > 0 ? source.DatabaseLength : 0);
+				var extracted = 0L;
 
-				var contentIndex = indexResult.Data!;
-				var entriesResult = CheckEntries(payloadZip, contentIndex, applyDirectory);
-				if (!entriesResult.Success)
+				void Extracted(long read)
 				{
-					return Refuse(operationId,
+					extracted += read;
+					ReportProgress(operationId,
 						request.BackupId,
-						entriesResult.Error!.Value,
-						entriesResult.ErrorMessage);
+						decryptShare + (1 - decryptShare) * Share(extracted, total),
+						extracted,
+						total);
 				}
 
-				var filesResult = await ExtractFiles(payloadZip,
-					contentIndex.Entries.Where(entry => effective.Contains(entry.Component)),
-					applyDirectory,
-					token);
+				var filesResult = await ExtractFiles(source, selected, applyDirectory, Extracted, token);
 				if (!filesResult.Success)
 				{
 					return filesResult.Error == BackupError.TooLarge
@@ -236,20 +209,11 @@ public sealed class RestoreService : IRestoreService
 				}
 
 				files = filesResult.Data!;
-				StashArchiveKek(restoreId, applyDirectory, keyResult.Data!);
-				tables =
-				[
-					.. selection.Effective
-						.SelectMany(group => BackupComponentGroups.Definition(group).Tables)
-						.Distinct()
-				];
+				StashArchiveKek(restoreId, applyDirectory, source.RecoveryKey);
 
 				if (tables.Count > 0)
 				{
-					var databaseResult = await ExtractDatabase(payloadZip,
-						contentIndex,
-						stagingDirectory,
-						token);
+					var databaseResult = await ExtractDatabase(source, stagingDirectory, Extracted, token);
 					if (!databaseResult.Success)
 					{
 						return databaseResult.Error == BackupError.TooLarge
@@ -360,6 +324,10 @@ public sealed class RestoreService : IRestoreService
 		catch (BackupCryptoException e)
 		{
 			return Fail(operationId, request.BackupId, MapCryptoError(e.Result), e.Message);
+		}
+		catch (BackupStoreException e)
+		{
+			return Fail(operationId, request.BackupId, e.Error, e.Message);
 		}
 		catch (InvalidDataException e)
 		{
@@ -485,9 +453,10 @@ public sealed class RestoreService : IRestoreService
 	}
 
 	private static async Task<Result<List<PendingRestoreFile>, BackupError>> ExtractFiles(
-		ZipArchive payloadZip,
-		IEnumerable<BackupContentEntry> entries,
+		IBackupContentSource source,
+		IReadOnlyList<BackupContentEntry> entries,
 		string applyDirectory,
+		Action<long> extracted,
 		CancellationToken cancellationToken)
 	{
 		var files = new List<PendingRestoreFile>();
@@ -495,13 +464,6 @@ public sealed class RestoreService : IRestoreService
 		foreach (var entry in entries)
 		{
 			cancellationToken.ThrowIfCancellationRequested();
-
-			var zipEntry = payloadZip.GetEntry(BackupFileNames.FilesPrefix + entry.Path);
-			if (zipEntry is null)
-			{
-				return Result.Fail<List<PendingRestoreFile>, BackupError>(BackupError.IntegrityFailure,
-					$"The staged file '{entry.Path}' is missing from the archive.");
-			}
 
 			var targetPath = BackupArchiveLimits.ResolveInside(applyDirectory, entry.Path);
 			if (targetPath is null)
@@ -512,23 +474,21 @@ public sealed class RestoreService : IRestoreService
 
 			Directory.CreateDirectory(Path.GetDirectoryName(targetPath)!);
 
-			bool withinLimit;
-			await using (var source = zipEntry.Open())
+			string? digest;
+			await using (var content = await source.OpenEntry(entry, cancellationToken))
 			await using (var target = new FileStream(targetPath, FileMode.Create, FileAccess.Write, FileShare.None))
 			{
-				withinLimit = await BackupContentIndexReader.CopyBounded(source,
-					target,
-					zipEntry.Length,
-					cancellationToken);
+				digest = await CopyBounded(content, target, source.LengthOf(entry), extracted, cancellationToken);
 			}
 
-			if (!withinLimit)
+			if (digest is null)
 			{
 				return Result.Fail<List<PendingRestoreFile>, BackupError>(BackupError.TooLarge,
 					$"The archive entry '{entry.Path}' expands beyond its recorded size.");
 			}
 
-			if (!string.Equals(Sha256(targetPath), entry.Sha256, StringComparison.OrdinalIgnoreCase))
+			if (!source.VerifiesContentOnRead
+				&& !string.Equals(digest, entry.Sha256, StringComparison.OrdinalIgnoreCase))
 			{
 				return Result.Fail<List<PendingRestoreFile>, BackupError>(BackupError.IntegrityFailure,
 					$"The staged file '{entry.Path}' does not match its recorded checksum.");
@@ -537,7 +497,7 @@ public sealed class RestoreService : IRestoreService
 			files.Add(new PendingRestoreFile
 			{
 				RelativePath = entry.Path,
-				Sha256 = entry.Sha256,
+				Sha256 = digest,
 				Component = entry.Component
 			});
 		}
@@ -545,80 +505,30 @@ public sealed class RestoreService : IRestoreService
 		return Result.Ok<List<PendingRestoreFile>, BackupError>(files);
 	}
 
-	private static Result<BackupError> CheckEntries(
-		ZipArchive payloadZip,
-		BackupContentIndex contentIndex,
-		string applyDirectory)
-	{
-		if (payloadZip.Entries.Count > BackupArchiveLimits.MaxInnerEntries
-			|| contentIndex.Entries.Count > BackupArchiveLimits.MaxInnerEntries)
-		{
-			return Result.Fail(BackupError.TooLarge, "The archive holds more entries than a backup can.");
-		}
-
-		if (payloadZip.GetEntry(BackupFileNames.DatabaseEntry) is { Length: > BackupArchiveLimits.MaxSingleEntryBytes })
-		{
-			return Result.Fail(BackupError.TooLarge, "The archive database is too large.");
-		}
-
-		var seen = new HashSet<string>(StringComparer.Ordinal);
-		var total = 0L;
-
-		foreach (var entry in contentIndex.Entries)
-		{
-			if (!BackupArchiveLimits.IsRestorableEntry(entry.Path, entry.Component)
-				|| BackupArchiveLimits.ResolveInside(applyDirectory, entry.Path) is null
-				|| !seen.Add(entry.Path))
-			{
-				return Result.Fail(BackupError.InvalidArchive,
-					$"The archive entry '{entry.Path}' tagged {entry.Component} cannot be restored safely.");
-			}
-
-			var size = Math.Max(entry.Size, payloadZip.GetEntry(BackupFileNames.FilesPrefix + entry.Path)?.Length ?? 0);
-			total += size;
-			if (size > BackupArchiveLimits.MaxSingleEntryBytes || total > BackupArchiveLimits.MaxTotalPlaintextBytes)
-			{
-				return Result.Fail(BackupError.TooLarge, $"The archive entry '{entry.Path}' is too large to restore.");
-			}
-		}
-
-		return Result.Ok<BackupError>();
-	}
-
 	private static async Task<Result<string, BackupError>> ExtractDatabase(
-		ZipArchive payloadZip,
-		BackupContentIndex contentIndex,
+		IBackupContentSource source,
 		string stagingDirectory,
+		Action<long> extracted,
 		CancellationToken cancellationToken)
 	{
-		var databaseEntry = payloadZip.GetEntry(BackupFileNames.DatabaseEntry);
-		if (databaseEntry is null)
-		{
-			return Result.Fail<string, BackupError>(BackupError.IntegrityFailure,
-				"The archive is missing its database.");
-		}
-
 		var databasePath = Path.Combine(stagingDirectory, "database.db");
 
-		bool withinLimit;
-		await using (var source = databaseEntry.Open())
+		string? digest;
+		await using (var content = await source.OpenDatabase(cancellationToken))
 		await using (var target = new FileStream(databasePath, FileMode.Create, FileAccess.Write, FileShare.None))
 		{
-			withinLimit = await BackupContentIndexReader.CopyBounded(source,
-				target,
-				databaseEntry.Length,
-				cancellationToken);
+			digest = await CopyBounded(content, target, source.DatabaseLength, extracted, cancellationToken);
 		}
 
-		if (!withinLimit)
+		if (digest is null)
 		{
 			return Result.Fail<string, BackupError>(BackupError.TooLarge,
 				"The archive database expands beyond its recorded size.");
 		}
 
-		var expectedHash = contentIndex.Database?.Sha256;
+		var expectedHash = source.Index.Database?.Sha256;
 		if (!string.IsNullOrEmpty(expectedHash)
-			&& !string.Equals(Sha256(databasePath), expectedHash, StringComparison.OrdinalIgnoreCase))
+			&& !string.Equals(digest, expectedHash, StringComparison.OrdinalIgnoreCase))
 		{
 			return Result.Fail<string, BackupError>(BackupError.IntegrityFailure,
 				"The staged database does not match its recorded checksum.");
@@ -627,36 +537,40 @@ public sealed class RestoreService : IRestoreService
 		return Result.Ok<string, BackupError>(databasePath);
 	}
 
-	private async Task<Result<byte[], BackupError>> ResolveRecoveryKey(
-		BackupArchiveManifest manifest,
-		string? providedKey,
+	private static async Task<string?> CopyBounded(
+		Stream source,
+		Stream destination,
+		long limit,
+		Action<long> copied,
 		CancellationToken cancellationToken)
 	{
-		await using var scope = _scopeFactory.CreateAsyncScope();
-		var recoveryKeyService = scope.ServiceProvider.GetRequiredService<IBackupRecoveryKeyService>();
+		using var hash = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
+		var buffer = new byte[81_920];
+		var total = 0L;
 
-		var resolved = await recoveryKeyService.Resolve(cancellationToken);
-		var localKey = resolved.Success ? resolved.Data : null;
-		var localKeyId = localKey is not null ? BackupKeyDerivation.DeriveKeyId(localKey) : null;
-
-		if (localKeyId is not null && string.Equals(manifest.RecoveryKeyId, localKeyId, StringComparison.Ordinal))
+		while (true)
 		{
-			return Result.Ok<byte[], BackupError>(localKey!);
-		}
+			var read = await source.ReadAsync(buffer, cancellationToken);
+			if (read == 0)
+			{
+				return Convert.ToHexStringLower(hash.GetHashAndReset());
+			}
 
-		if (string.IsNullOrWhiteSpace(providedKey))
-		{
-			return Result.Fail<byte[], BackupError>(BackupError.RecoveryKeyRequired,
-				"A recovery key is required to restore this backup.");
-		}
+			total += read;
+			if (total > limit)
+			{
+				return null;
+			}
 
-		if (!recoveryKeyService.TryParseExportedKey(providedKey, out var parsedKey))
-		{
-			return Result.Fail<byte[], BackupError>(BackupError.RecoveryKeyInvalid,
-				"The recovery key could not be parsed.");
+			hash.AppendData(buffer, 0, read);
+			await destination.WriteAsync(buffer.AsMemory(0, read), cancellationToken);
+			copied(read);
 		}
+	}
 
-		return Result.Ok<byte[], BackupError>(parsedKey);
+	private static double Share(long processed, long total)
+	{
+		return total > 0 ? Math.Clamp((double)processed / total, 0, 1) : 0;
 	}
 
 	private async Task PublishPendingChanged(PendingRestoreInfo? pending, CancellationToken cancellationToken)
@@ -710,6 +624,36 @@ public sealed class RestoreService : IRestoreService
 			_time.GetUtcNow()));
 	}
 
+	private void ReportProgress(Guid operationId, Guid? backupId, double fraction, long processed, long total)
+	{
+		_progress.Report(new BackupOperationStatus(operationId,
+			BackupOperationKind.Restore,
+			BackupOperationStage.Validating,
+			BackupTrigger.BeforeRestore,
+			Math.Min(99, (int)Math.Floor(fraction * 100)),
+			Math.Min(processed, total),
+			total,
+			backupId,
+			null,
+			null,
+			_time.GetUtcNow()) { ProgressFraction = fraction });
+	}
+
+	private sealed class Progress : IProgress<long>
+	{
+		private readonly Action<long> _advanced;
+
+		public Progress(Action<long> advanced)
+		{
+			_advanced = advanced;
+		}
+
+		public void Report(long value)
+		{
+			_advanced(value);
+		}
+	}
+
 	private Result<PreparedRestore, BackupError> Fail(
 		Guid operationId,
 		Guid? backupId,
@@ -742,13 +686,6 @@ public sealed class RestoreService : IRestoreService
 			BackupDecryptResult.TooLarge => BackupError.TooLarge,
 			_ => BackupError.InvalidArchive
 		};
-	}
-
-	private static string Sha256(string path)
-	{
-		using var stream = File.OpenRead(path);
-
-		return Convert.ToHexStringLower(SHA256.HashData(stream));
 	}
 
 	private static void TryDeleteDirectory(string path)

@@ -810,6 +810,9 @@
   <data name="Backup.Progress.TitleCreating" xml:space="preserve">
     <value>Creando copia de seguridad</value>
   </data>
+  <data name="Backup.Progress.TitleExporting" xml:space="preserve">
+    <value>Preparando la descarga</value>
+  </data>
   <data name="Backup.Progress.CheckingBackup" xml:space="preserve">
     <value>Comprobando la copia de seguridad</value>
   </data>
@@ -2660,6 +2663,9 @@ Esta copia portátil no se actualiza sola. Descarga el ZIP portátil desde el si
   <data name="Errors.Backup.DesktopOnly" xml:space="preserve">
     <value>Esta acción solo se permite desde la aplicación de escritorio</value>
   </data>
+  <data name="Errors.Backup.ExportFailed" xml:space="preserve">
+    <value>No se pudo preparar la descarga</value>
+  </data>
   <data name="Errors.Backup.FileLocked" xml:space="preserve">
     <value>No se pudo leer un archivo porque otro programa lo está usando</value>
   </data>
@@ -2746,6 +2752,9 @@ Esta copia portátil no se actualiza sola. Descarga el ZIP portátil desde el si
   </data>
   <data name="Errors.Backup.ValidationError" xml:space="preserve">
     <value>La solicitud no es válida</value>
+  </data>
+  <data name="Errors.Backup.VerifyFailed" xml:space="preserve">
+    <value>No se pudo comprobar la copia de seguridad</value>
   </data>
   <data name="Errors.Clipboard.Denied" xml:space="preserve">
     <value>Tu navegador denegó el acceso al portapapeles.</value>
@@ -16925,6 +16934,12 @@ Esta copia portátil no se actualiza sola. Descarga el ZIP portátil desde el si
   <data name="Settings.Backups.Daily" xml:space="preserve">
     <value>Diaria</value>
   </data>
+  <data name="Settings.Backups.Damaged" xml:space="preserve">
+    <value>Dañada</value>
+  </data>
+  <data name="Settings.Backups.DamagedTitle" xml:space="preserve">
+    <value>Algunas partes de esta copia de seguridad no se pueden leer. Crea una nueva copia de seguridad para guardarlas de nuevo.</value>
+  </data>
   <data name="Settings.Backups.DayOfMonthLabel" xml:space="preserve">
     <value>Día del mes</value>
   </data>
@@ -16999,6 +17014,12 @@ Esta copia portátil no se actualiza sola. Descarga el ZIP portátil desde el si
   </data>
   <data name="Settings.Backups.NextPage" xml:space="preserve">
     <value>Siguiente</value>
+  </data>
+  <data name="Settings.Backups.OpenFolderButton" xml:space="preserve">
+    <value>Abrir carpeta</value>
+  </data>
+  <data name="Settings.Backups.OpenFolderFailed" xml:space="preserve">
+    <value>No se pudo abrir la carpeta de copias de seguridad.</value>
   </data>
   <data name="Settings.Backups.PagePosition" xml:space="preserve">
     <value>Página {current} de {total}</value>
@@ -17109,6 +17130,12 @@ Esta copia portátil no se actualiza sola. Descarga el ZIP portátil desde el si
   <data name="Settings.Backups.ShowRecoveryKeyButton" xml:space="preserve">
     <value>Mostrar clave de recuperación</value>
   </data>
+  <data name="Settings.Backups.Statistics.Used" xml:space="preserve">
+    <value>Espacio ocupado</value>
+  </data>
+  <data name="Settings.Backups.Statistics.ByKind" xml:space="preserve">
+    <value>Por tipo</value>
+  </data>
   <data name="Settings.Backups.Sunday" xml:space="preserve">
     <value>Domingo</value>
   </data>
@@ -17138,6 +17165,26 @@ Esta copia portátil no se actualiza sola. Descarga el ZIP portátil desde el si
   </data>
   <data name="Settings.Backups.Tuesday" xml:space="preserve">
     <value>Martes</value>
+  </data>
+  <data name="Settings.Backups.UnreadableDetail" xml:space="preserve">
+    <value>Esta copia de seguridad ya no se puede leer ni reparar. Elimínala y crea una nueva.</value>
+  </data>
+  <data name="Settings.Backups.VerifyButton" xml:space="preserve">
+    <value>Comprobar copia de seguridad</value>
+  </data>
+  <data name="Settings.Backups.VerifyDamagedDetail.One" xml:space="preserve">
+    <value>{count} archivo no se puede leer. La próxima copia de seguridad lo guarda de nuevo si el original sigue existiendo.</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Settings.Backups.VerifyDamagedDetail.Other" xml:space="preserve">
+    <value>{count} archivos no se pueden leer. La próxima copia de seguridad los guarda de nuevo si los originales siguen existiendo.</value>
+    <comment>[plural]</comment>
+  </data>
+  <data name="Settings.Backups.VerifyDamagedToast" xml:space="preserve">
+    <value>La copia de seguridad está dañada</value>
+  </data>
+  <data name="Settings.Backups.VerifyHealthyToast" xml:space="preserve">
+    <value>La copia de seguridad está intacta</value>
   </data>
   <data name="Settings.Backups.Wednesday" xml:space="preserve">
     <value>Miércoles</value>

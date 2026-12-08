@@ -7,6 +7,7 @@ import { DropdownMenuComponent } from '../../../overlay/dropdown-menu/dropdown-m
 import { BackupService } from '../../../../services/backup.service';
 import { formatBytes } from '../../../../util/format-bytes';
 import { formatRelativeTime } from '../relative-time.util';
+import { reportBackupVerifyOutcome } from './backup-verify-outcome';
 
 const TRIGGER_LABEL_KEYS: Record<BackupTrigger, string> = {
   Manual: AppStrings.Settings.Backups.TriggerManual,
@@ -74,6 +75,8 @@ export class BackupListComponent {
   @Output() previewRequested = new EventEmitter<BackupSummary>();
   @Output() restoreRequested = new EventEmitter<BackupSummary>();
   @Output() deleteRequested = new EventEmitter<BackupSummary>();
+  @Output() downloadKeyRequested = new EventEmitter<BackupSummary>();
+  @Output() verifyKeyRequested = new EventEmitter<BackupSummary>();
 
   setMenuOpen(backupId: string, isOpen: boolean): void {
     this.openMenuId.set(isOpen ? backupId : null);
@@ -86,7 +89,9 @@ export class BackupListComponent {
   async download(backup: BackupSummary): Promise<void> {
     this.openMenuId.set(null);
     const result = await this.backupService.downloadBackup(backup);
-    if (result.status === 'error') {
+    if (result.status === 'recoveryKeyRequired' || result.status === 'recoveryKeyInvalid') {
+      this.downloadKeyRequested.emit(backup);
+    } else if (result.status === 'error') {
       this.toastService.show(result.message, { variant: 'error' });
     } else if (result.status === 'saved' && result.path) {
       this.toastService.show(
@@ -97,6 +102,19 @@ export class BackupListComponent {
 
   isDownloading(backup: BackupSummary): boolean {
     return this.backupService.downloading().has(backup.id);
+  }
+
+  async verify(backup: BackupSummary): Promise<void> {
+    if (!this.canMutate()) {
+      return;
+    }
+    this.openMenuId.set(null);
+    const result = await this.backupService.verifyBackup(backup.id);
+    if (result.status === 'recoveryKeyRequired' || result.status === 'recoveryKeyInvalid') {
+      this.verifyKeyRequested.emit(backup);
+    } else {
+      reportBackupVerifyOutcome(result, this.toastService, this.localization);
+    }
   }
 
   preview(backup: BackupSummary): void {

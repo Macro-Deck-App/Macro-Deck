@@ -1,6 +1,7 @@
 ﻿using MacroDeckHost.Application.ThirdParty;
 using MacroDeckHost.Infrastructure.ThirdParty;
 using MacroDeckHost.Infrastructure.Backups.Storage;
+using MacroDeckHost.Infrastructure.Backups.Store;
 using MacroDeckHost.Infrastructure.Backups.Retention;
 using MacroDeckHost.Infrastructure.Backups.Restore;
 using MacroDeckHost.Infrastructure.Backups;
@@ -1129,6 +1130,9 @@ public class Startup
 		services.AddSingleton<IBackupArchiveReader, BackupArchiveReader>();
 		services.AddSingleton<IBackupStorageProvider, LocalBackupStorageProvider>();
 		services.AddSingleton<IBackupStorageRegistry, BackupStorageRegistry>();
+		services.AddSingleton<BackupHealthRegistry>();
+		services.AddSingleton<BackupContentStore>();
+		services.AddSingleton<BackupContentSources>();
 		services.AddSingleton<IBackupCatalog, BackupCatalog>();
 		services.AddSingleton<IBackupRetentionPolicy, KeepLatestBackupRetentionPolicy>();
 		services.AddSingleton<IBackupRetentionService, BackupRetentionService>();

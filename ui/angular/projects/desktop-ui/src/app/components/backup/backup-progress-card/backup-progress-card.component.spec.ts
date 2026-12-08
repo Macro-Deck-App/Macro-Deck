@@ -91,6 +91,20 @@ describe('BackupProgressCardComponent', () => {
     expect(element.querySelector('.bpc-error')?.textContent).toContain('Disk full');
   });
 
+  it('names a check and a download for what they are, without the steps of a backup', async () => {
+    const checking = await render(status({ kind: 'Verify', stage: 'Validating', percentComplete: 30 }));
+    const checkingText = checking.textContent as string;
+    const steps = checking.querySelectorAll('.bpc-stage').length;
+    TestBed.resetTestingModule();
+    const exporting = await render(status({ kind: 'Export', stage: 'Saving', percentComplete: 30 }));
+
+    expect(checkingText).toContain('Checking the backup');
+    expect(checkingText).toContain('30%');
+    expect(checkingText).not.toContain('Creating backup');
+    expect(steps).toBe(0);
+    expect(exporting.textContent).toContain('Preparing download');
+  });
+
   it('offers cancel while the backup runs and reports the click', async () => {
     const element = await render(status({ percentComplete: 20 }));
     fixture.componentRef.setInput('cancellable', true);
