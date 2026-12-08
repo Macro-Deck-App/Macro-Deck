@@ -133,7 +133,7 @@ internal sealed class GitHubAccount : IAsyncDisposable
 					due = _due.GetValueOrDefault(demand, DateTimeOffset.MinValue);
 				}
 
-				if (_time.GetUtcNow() >= due)
+				if (_hub.Result(EntryId, demand) is null || _time.GetUtcNow() >= due)
 				{
 					await PollDemandAsync(demand, stopping.Token);
 				}
