@@ -79,6 +79,18 @@ internal sealed class GitHubProjectWidgetTests
 	}
 
 	[Test]
+	public async Task A_status_count_keeps_its_whole_figure_when_the_row_is_narrow()
+	{
+		_hub.Replace([Connected()]);
+		await using var session = await OpenAsync(new { account = WorkId, number = 1 });
+
+		Publish(Item(1, "Design", "Todo"));
+		var groups = CalendarTree.Get(Root(session), "tall");
+
+		Assert.That(CountNode(groups, "Todo").Properties.ContainsKey(UiComponentProperties.MinSize), Is.True);
+	}
+
+	[Test]
 	public async Task A_project_larger_than_what_was_read_shows_its_counts_and_progress_as_lower_bounds()
 	{
 		_hub.Replace([Connected()]);
@@ -180,10 +192,15 @@ internal sealed class GitHubProjectWidgetTests
 
 	private static string? Count(UiNode groups, string status)
 	{
+		return CalendarTree.Text(CountNode(groups, status));
+	}
+
+	private static UiNode CountNode(UiNode groups, string status)
+	{
 		var row = CalendarTree.Flatten(groups)
 			.Single(node => node.Children.Any(child => CalendarTree.Text(child) == status)
 				&& node.Children.Any(child => child.Id.EndsWith(".count", StringComparison.Ordinal)));
-		return CalendarTree.Text(CalendarTree.Get(row, "count"));
+		return CalendarTree.Get(row, "count");
 	}
 
 	private static GitHubProjectItem Item(long number, string title, string? status)

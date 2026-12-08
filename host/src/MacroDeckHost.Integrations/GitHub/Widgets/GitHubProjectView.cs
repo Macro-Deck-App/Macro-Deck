@@ -167,6 +167,7 @@ internal static class GitHubProjectView
 						Text = UiText.From(() => GitHubWidgetStyle.AtLeast(Find()?.Count ?? 0,
 							GitHubProjectOptions.Partial(Project))),
 						Size = GitHubWidgetStyle.SmallText,
+						MinSize = GitHubWidgetStyle.SmallText,
 						Weight = UiComponentTextWeights.SemiBold,
 						Role = UiComponentTextRoles.Secondary,
 						MaxLines = 1
