@@ -5,6 +5,7 @@ using MacroDeck.Ui.Config;
 using MacroDeck.Ui.Model.Nodes;
 using MacroDeck.Ui.Model.Surfaces;
 using MacroDeck.Ui.Testing;
+using MacroDeckHost.Application.Rendering;
 using MacroDeckHost.Application.Variables;
 using MacroDeckHost.Application.Widgets;
 using MacroDeckHost.Domain.Common;
@@ -54,6 +55,8 @@ public class SliderWidgetConfigTests
 		host.ById("label").Change("Master");
 		host.ById("showLabel").Change(false);
 		host.ById("showValue").Change(false);
+		host.ById("textSize").Change(30);
+		host.ById("fontFamily").Change("Acme");
 		host.ById("orientation").Change("vertical");
 		host.ById("interaction").Change("relative");
 		host.ById("color").Change("#444444");
@@ -439,8 +442,9 @@ public class SliderWidgetConfigTests
 			new SliderWidgetSessionTests.RecordingTriggerService(),
 			new StubFolderCache(),
 			new SliderWidgetSessionTests.NullUiTransport(),
-			new MacroDeckHost.Application.Rendering.WidgetRenderSignals(),
-			new Devices.Surfaces.StubIconPackCache());
+			new WidgetRenderSignals(),
+			new Devices.Surfaces.StubIconPackCache(),
+			new TestFontCatalog());
 	}
 
 	[Test]
@@ -509,7 +513,8 @@ public class SliderWidgetConfigTests
 	{
 		return UiTestHost.Render(SliderWidgetConfigView.Build(JsonSerializer.SerializeToElement(data),
 			variables,
-			new Devices.Surfaces.StubIconPackCache()));
+			new Devices.Surfaces.StubIconPackCache(),
+			new TestFontCatalog(_interRegular, _interBold, _acmeRegular)));
 	}
 
 	private static UiSurface ConfigSurface(string widgetType, string widgetData)
@@ -529,6 +534,123 @@ public class SliderWidgetConfigTests
 		};
 	}
 
+	private static readonly FontFaceInfo _interRegular =
+		new("inter-400", "Inter", 400, 5, "upright", "Regular", true);
+
+	private static readonly FontFaceInfo _interBold =
+		new("inter-700", "Inter", 700, 5, "upright", "Bold", true);
+
+	private static readonly FontFaceInfo _acmeRegular =
+		new("acme-400", "Acme", 400, 5, "upright", "Regular", true);
+
+	[Test]
+	public void Picking_a_font_family_stores_that_familys_first_face_and_offers_its_styles()
+	{
+		var host = Render(new { fontFaceId = "inter-700" }, Registry());
+
+		host.ById("fontFamily").Change("Acme");
+		var acmeStyles = StyleOptions(host);
+		host.ById("fontFamily").Change("Inter");
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(host.ById("fontFamily").Flag(UiConfigProperties.Transient), Is.True);
+			Assert.That(acmeStyles, Is.EquivalentTo(new[] { "acme-400" }));
+			Assert.That(host.ById("fontFaceId").Text(UiConfigProperties.Value), Is.EqualTo("inter-400"));
+			Assert.That(StyleOptions(host), Is.EquivalentTo(new[] { "inter-400", "inter-700" }));
+		});
+	}
+
+	[Test]
+	public void Resetting_typography_returns_to_the_inherited_font_and_the_default_size()
+	{
+		var host = Render(new { fontFaceId = "acme-400", textSize = 30 }, Registry());
+
+		var modifiedBefore = Section(host, "typography").Flag(UiConfigProperties.Modified);
+		Section(host, "typography").Raise(UiConfigEvents.Reset);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(modifiedBefore, Is.True);
+			Assert.That(host.ById("fontFaceId").Text(UiConfigProperties.Value), Is.Empty);
+			Assert.That(host.ById("textSize").Number(UiConfigProperties.Value),
+				Is.EqualTo(SliderWidgetData.DefaultTextSizePercent));
+			Assert.That(Section(host, "typography").Flag(UiConfigProperties.Modified), Is.False);
+		});
+	}
+
+	[Test]
+	public void The_appearance_is_grouped_into_tabs_with_the_label_split_into_sections()
+	{
+		var host = Render(new { label = "Volume" }, Registry());
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(Container(host, "orientation", "-tab"), Is.EqualTo("display-tab"));
+			Assert.That(Container(host, "color", "-tab"), Is.EqualTo("display-tab"));
+			Assert.That(Container(host, "label", "-tab"), Is.EqualTo("label-tab"));
+			Assert.That(Container(host, "textSize", "-tab"), Is.EqualTo("label-tab"));
+			Assert.That(Container(host, "backgroundColor", "-tab"), Is.EqualTo("background-tab"));
+			Assert.That(Container(host, "icon", "-tab"), Is.EqualTo("background-tab"));
+			Assert.That(Container(host, "border", "-tab"), Is.EqualTo("border-tab"));
+			Assert.That(Container(host, "showValue", ".text"), Is.EqualTo("text"));
+			Assert.That(Container(host, "textSize", ".typography"), Is.EqualTo("typography"));
+			Assert.That(Container(host, "labelColor", ".look"), Is.EqualTo("look"));
+		});
+	}
+
+	private static string Container(UiTestHost host, string childId, string containerSuffix)
+	{
+		var container = Nodes(host.Root)
+			.Single(node => node.Id.EndsWith(containerSuffix, StringComparison.Ordinal)
+				&& DescendantIds(node).Contains(childId));
+
+		return container.Id[(container.Id.LastIndexOf('.') + 1)..];
+	}
+
+	private static IEnumerable<UiTestNode> Nodes(UiTestNode node)
+	{
+		return node.Children.SelectMany(Nodes).Prepend(node);
+	}
+
+	private static UiTestNode Section(UiTestHost host, string key)
+	{
+		return host.ById(DescendantIds(host.Root).Single(id => id.EndsWith($".{key}", StringComparison.Ordinal)));
+	}
+
+	private static List<string> DescendantIds(UiTestNode node)
+	{
+		var ids = new List<string> { node.Id };
+
+		foreach (var child in node.Children)
+		{
+			ids.AddRange(DescendantIds(child));
+		}
+
+		return ids;
+	}
+
+	private static List<string?> StyleOptions(UiTestHost host)
+	{
+		return host.ById("fontFaceId").Property(UiConfigProperties.Options)!.Value.EnumerateArray()
+			.Select(option => option.GetProperty("value").GetString())
+			.ToList();
+	}
+
+	[Test]
+	public void The_text_size_field_shows_the_stored_size_or_the_default()
+	{
+		var stored = Render(new { textSize = 30 }, Registry());
+		var unset = Render(new { }, Registry());
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(stored.ById("textSize").Number(UiConfigProperties.Value), Is.EqualTo(30));
+			Assert.That(unset.ById("textSize").Number(UiConfigProperties.Value),
+				Is.EqualTo(SliderWidgetData.DefaultTextSizePercent));
+		});
+	}
+
 	private static JsonElement Compose(UiTestHost host)
 	{
 		var border = new Dictionary<string, object?>
@@ -542,6 +664,8 @@ public class SliderWidgetConfigTests
 			["label"] = host.ById("label").Text(UiConfigProperties.Value),
 			["showLabel"] = host.ById("showLabel").Flag(UiConfigProperties.Value),
 			["showValue"] = host.ById("showValue").Flag(UiConfigProperties.Value),
+			["textSize"] = host.ById("textSize").Number(UiConfigProperties.Value),
+			["fontFaceId"] = host.ById("fontFaceId").Text(UiConfigProperties.Value),
 			["orientation"] = host.ById("orientation").Text(UiConfigProperties.Value),
 			["interaction"] = host.ById("interaction").Text(UiConfigProperties.Value),
 			["color"] = host.ById("color").Text(UiConfigProperties.Value),

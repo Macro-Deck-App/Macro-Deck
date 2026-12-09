@@ -143,7 +143,8 @@ internal sealed class IconAppearancePinTests
 		var host = UiTestHost.Render(SliderWidgetConfigView.Build(
 			JsonSerializer.SerializeToElement(new { label = "Volume", icon = Icon(_lamp, "colorScheme=dark") }),
 			new VariableRegistry(),
-			_harness.Cache));
+			_harness.Cache,
+			new TestFontCatalog()));
 
 		host.ById("label").Change("Master");
 		var afterLabel = StoredIcon(host);

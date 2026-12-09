@@ -59,6 +59,14 @@
       "type": "boolean",
       "description": "Show the numeric value."
     },
+    "fontFaceId": {
+      "type": ["string", "null"],
+      "description": "Font face of the label and value text, as a font catalog face id. Absent, null or empty uses the inherited font."
+    },
+    "textSize": {
+      "type": ["number", "null"],
+      "description": "Size of the label and value text, in percent of the widget's shorter side; the label is drawn at eleven twelfths of it. Absent or null means 12. Values outside 1 to 100 are clamped."
+    },
     "border": {
       "$ref": "#/$defs/widgetBorder",
       "description": "Outline drawn along the widget edge."

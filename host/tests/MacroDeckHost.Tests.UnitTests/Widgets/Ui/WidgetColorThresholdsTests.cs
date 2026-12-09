@@ -115,7 +115,8 @@ public class WidgetColorThresholdsTests
 	{
 		return UiTestHost.Render(SliderWidgetConfigView.Build(JsonSerializer.SerializeToElement(data),
 			variables ?? new VariableRegistry(),
-			new Devices.Surfaces.StubIconPackCache()));
+			new Devices.Surfaces.StubIconPackCache(),
+			new TestFontCatalog()));
 	}
 
 	[Test]

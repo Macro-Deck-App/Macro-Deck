@@ -35,6 +35,7 @@ public sealed class SliderWidgetUiProvider : IBuiltInWidgetUiProvider
 	private readonly IUiTransport _uiTransport;
 	private readonly IWidgetRenderSignals _renderSignals;
 	private readonly IIconPackCache _iconPackCache;
+	private readonly IFontCatalog _fonts;
 	private readonly VirtualWidgetPress? _virtualPress;
 	private readonly ILocalizationResolver? _localization;
 
@@ -51,6 +52,7 @@ public sealed class SliderWidgetUiProvider : IBuiltInWidgetUiProvider
 		IUiTransport uiTransport,
 		IWidgetRenderSignals renderSignals,
 		IIconPackCache iconPackCache,
+		IFontCatalog fonts,
 		VirtualWidgetPress? virtualPress = null,
 		ILocalizationResolver? localization = null)
 	{
@@ -58,6 +60,7 @@ public sealed class SliderWidgetUiProvider : IBuiltInWidgetUiProvider
 		_localization = localization;
 		_renderSignals = renderSignals;
 		_iconPackCache = iconPackCache;
+		_fonts = fonts;
 		_triggerService = triggerService;
 		_folderCache = folderCache;
 		_uiTransport = uiTransport;
@@ -118,6 +121,7 @@ public sealed class SliderWidgetUiProvider : IBuiltInWidgetUiProvider
 				SliderWidgetConfigView.Build(configData,
 					_variables,
 					_iconPackCache,
+					_fonts,
 					configWidgetId,
 					await ResolverAsync().ConfigureAwait(false)));
 

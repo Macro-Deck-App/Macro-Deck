@@ -175,8 +175,9 @@ internal static class SliderWidgetView
 			{
 				Key = "label",
 				Text = labelBinding is null ? UiText.Of(label) : labelBinding.Text,
-				Size = 0.11,
-				MinSize = 0.075,
+				Size = 0.11 * TextScale(config),
+				MinSize = 0.075 * TextScale(config),
+				FontFace = FontFaceValue(config),
 				Weight = UiComponentTextWeights.Medium,
 				Role = UiComponentTextRoles.Secondary,
 				Color = ColorValue(config.LabelColor)
@@ -193,6 +194,16 @@ internal static class SliderWidgetView
 		};
 	}
 
+	private static double TextScale(SliderWidgetData config)
+	{
+		return config.TextSizePercent / SliderWidgetData.DefaultTextSizePercent;
+	}
+
+	private static UiValue<string> FontFaceValue(SliderWidgetData config)
+	{
+		return config.FontFace is { } face ? UiValue.Of(face) : UiValue.None<string>();
+	}
+
 	private static UiTextRun ValueText(
 		SliderWidgetData config,
 		UiState<SliderWidgetReadout> state,
@@ -203,8 +214,9 @@ internal static class SliderWidgetView
 		{
 			Key = key,
 			Text = UiText.Optional(() => ValueDisplayText(config, state.Value)),
-			Size = 0.12,
-			MinSize = 0.08,
+			Size = 0.12 * TextScale(config),
+			MinSize = 0.08 * TextScale(config),
+			FontFace = FontFaceValue(config),
 			Weight = UiComponentTextWeights.SemiBold,
 			Role = UiComponentTextRoles.Primary,
 			Align = align,

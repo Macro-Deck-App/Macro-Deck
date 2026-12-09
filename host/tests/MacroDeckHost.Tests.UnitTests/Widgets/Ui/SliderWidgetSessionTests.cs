@@ -883,6 +883,8 @@ public class SliderWidgetSessionTests
 		var themed = slider.Host.ById("slider.track").HasProperty("levelColor");
 
 		var rangeChange = signals.RaiseDataChanged(SavedSlider(widgetId, slider.Config with { Max = 50 }));
+		var textSizeChange =
+			signals.RaiseDataChanged(SavedSlider(widgetId, slider.Config with { TextSizePercent = 24 }));
 
 		Assert.Multiple(() =>
 		{
@@ -892,6 +894,7 @@ public class SliderWidgetSessionTests
 			Assert.That(reset, Is.True);
 			Assert.That(themed, Is.False, "a reset goes back to the reader's theme accent");
 			Assert.That(rangeChange, Is.False, "anything but the colour still rebuilds the session");
+			Assert.That(textSizeChange, Is.False, "a new text size is drawn by the rebuilt session");
 		});
 
 		await slider.DisposeAsync();
@@ -910,7 +913,8 @@ public class SliderWidgetSessionTests
 				min = config.Min,
 				max = config.Max,
 				step = config.Step,
-				color = config.Color
+				color = config.Color,
+				textSize = config.TextSizePercent
 			})
 		};
 	}
@@ -946,6 +950,7 @@ public class SliderWidgetSessionTests
 			new NullUiTransport(),
 			new RecordingRenderSignals(),
 			new Devices.Surfaces.StubIconPackCache(),
+			new TestFontCatalog(),
 			virtualPress);
 	}
 

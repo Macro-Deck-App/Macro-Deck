@@ -10,6 +10,12 @@ namespace MacroDeckHost.Widgets.Slider;
 
 public sealed record SliderWidgetData
 {
+	public const double DefaultTextSizePercent = 12;
+
+	public const double MinTextSizePercent = 1;
+
+	public const double MaxTextSizePercent = 100;
+
 	public string? Label { get; init; }
 
 	public bool IsVertical { get; init; }
@@ -31,6 +37,10 @@ public sealed record SliderWidgetData
 	public bool ShowLabel { get; init; } = true;
 
 	public bool ShowValue { get; init; }
+
+	public double TextSizePercent { get; init; } = DefaultTextSizePercent;
+
+	public string? FontFace { get; init; }
 
 	/// <summary>Name of the variable the slider displays and writes, or <c>null</c> when it is unbound. A
 	/// pure function of the stored key - never of whether that variable happens to exist right now -
@@ -79,6 +89,10 @@ public sealed record SliderWidgetData
 			IconColor = WidgetColor.Normalize(ReadString(data, "iconColor")),
 			ShowLabel = ReadBool(data, "showLabel") ?? true,
 			ShowValue = ReadBool(data, "showValue") ?? false,
+			TextSizePercent = Math.Clamp(ReadDouble(data, "textSize") ?? DefaultTextSizePercent,
+				MinTextSizePercent,
+				MaxTextSizePercent),
+			FontFace = Trimmed(ReadString(data, "fontFaceId")),
 			ValueVariable = Trimmed(ReadString(data, "valueVariable")),
 			Min = ReadDouble(data, "min") ?? 0,
 			Max = ReadDouble(data, "max") ?? 100,
