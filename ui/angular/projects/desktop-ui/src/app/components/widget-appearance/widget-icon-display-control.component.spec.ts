@@ -84,6 +84,18 @@ async function typeKeys(
   return shown;
 }
 
+async function enter(
+  fixture: ComponentFixture<WidgetIconDisplayControlComponent>,
+  box: HTMLInputElement,
+  value: string,
+): Promise<void> {
+  await settle(fixture);
+  box.focus();
+  box.value = value;
+  box.dispatchEvent(new Event('input'));
+  await settle(fixture);
+}
+
 async function leave(fixture: ComponentFixture<WidgetIconDisplayControlComponent>, box: HTMLInputElement): Promise<void> {
   box.dispatchEvent(new Event('blur'));
   await settle(fixture);
@@ -211,6 +223,51 @@ describe('WidgetIconDisplayControlComponent editor mode', () => {
     expect(changes[changes.length - 1]).toEqual({ zoom: 115 });
   });
 
+  it('keeps a position and zoom typed with one decimal', async () => {
+    const { fixture, changes } = createFixture({ display: { zoom: 100, offsetX: 0 } });
+
+    await enter(fixture, numberBox(fixture, 'Position X (%)'), '12.5');
+    await enter(fixture, numberBox(fixture, 'Position Y (%)'), '-7.3');
+    await enter(fixture, numberBox(fixture, 'Zoom (%)'), '150.5');
+
+    expect(changes[changes.length - 1]).toEqual({ zoom: 150.5, offsetX: 12.5, offsetY: -7.3 });
+  });
+
+  it('steps position and zoom by a tenth', () => {
+    const { fixture } = createFixture();
+
+    for (const label of ['Zoom (%)', 'Position X (%)', 'Position Y (%)']) {
+      expect(numberBox(fixture, label).step).withContext(label).toBe('0.1');
+    }
+  });
+
+  it('rounds a finer position to one decimal, the same way in both directions', async () => {
+    const { fixture, changes } = createFixture({ display: { offsetX: 0, offsetY: 0 } });
+    const right = numberBox(fixture, 'Position X (%)');
+    const up = numberBox(fixture, 'Position Y (%)');
+
+    await enter(fixture, right, '12.55');
+    await leave(fixture, right);
+    await enter(fixture, up, '-12.55');
+    await leave(fixture, up);
+
+    expect(changes[changes.length - 1]).toEqual({ offsetX: 12.6, offsetY: -12.6 });
+  });
+
+  it('keeps opacity in whole percent', () => {
+    const { fixture, changes } = createFixture();
+    fixture.componentInstance['onNumberChange']('opacity', 40.5);
+
+    expect(changes).toEqual([{ opacity: 41 }]);
+  });
+
+  it('drags to a tenth of a percent', () => {
+    const { fixture, changes } = createFixture({ display: { offsetX: 0, offsetY: 0 } });
+    drag(fixture, 67, 1);
+
+    expect(changes).toEqual([{ offsetX: 33.5, offsetY: 1 }]);
+  });
+
   it('translates a drag into both offsets at once, as a share of the frame', () => {
     const { fixture, changes } = createFixture({ display: { offsetX: 0, offsetY: 0 } });
     drag(fixture, 40, -10);
@@ -307,6 +364,14 @@ describe('WidgetIconDisplayControlComponent action mode', () => {
 
     expect(box.value).toBe('');
     expect(changes).toEqual([{ zoom: undefined }]);
+  });
+
+  it('writes a decimal typed into a position box at once', async () => {
+    const { fixture, changes } = createFixture({ actionMode: true });
+
+    await enter(fixture, numberBox(fixture, 'Position X (%)'), '12.5');
+
+    expect(changes).toEqual([{ offsetX: 12.5 }]);
   });
 
   it('shows no preview, since the target widget\'s icon is unknowable while authoring', () => {

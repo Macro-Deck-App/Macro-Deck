@@ -251,6 +251,8 @@ export class WidgetIconDisplayControlComponent implements OnChanges, OnDestroy {
     const bounds = field === 'zoom'
       ? this.limits.zoom
       : field === 'opacity' ? this.limits.opacity : this.limits.offset;
-    return Math.round(Math.min(bounds.max, Math.max(bounds.min, value)));
+    const scale = field === 'opacity' ? 1 : 10;
+    const clamped = Math.min(bounds.max, Math.max(bounds.min, value));
+    return (Math.sign(clamped) * Math.round(Math.abs(clamped) * scale)) / scale || 0;
   }
 }
