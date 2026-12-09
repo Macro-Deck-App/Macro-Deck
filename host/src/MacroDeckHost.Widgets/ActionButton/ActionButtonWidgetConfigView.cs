@@ -49,58 +49,7 @@ internal static class ActionButtonWidgetConfigView
 			: new JsonObject();
 		var model = ActionButtonStateModel.Read(root);
 
-		// ---- font catalog helpers - back the transient family selector (issue #837) ----------------------
-		//
-		// Family is not a stored key - only fontFaceId is - so offering it as its own control needs a
-		// transient input (UiInput.Transient): it renders and raises change like any other input, but the
-		// client's draft composer skips it entirely, and its own write here only ever resolves a real
-		// fontFaceId. The session runs in-process beside the catalogue, so deriving the family from a face
-		// id, and the faces a family actually ships, are both plain reads.
-
-		var fontFamilies = fonts.GetFaces()
-			.Select(face => face.Family)
-			.Distinct(StringComparer.Ordinal)
-			.OrderBy(family => family, StringComparer.OrdinalIgnoreCase)
-			.ToList();
-
-		var previewFaces = fonts.GetFaces()
-			.Where(face => face.RemoteRenderable)
-			.GroupBy(face => face.Family, StringComparer.Ordinal)
-			.ToDictionary(group => group.Key,
-				group => group
-					.OrderBy(face => face.Slant == FontFaceIdentity.UprightSlant ? 0 : 1)
-					.ThenBy(face => Math.Abs(face.Weight - FontFaceIdentity.RegularWeight))
-					.ThenBy(face => Math.Abs(face.Width - FontFaceIdentity.NormalWidth))
-					.First()
-					.FaceId,
-				StringComparer.Ordinal);
-
-		UiOption FamilyOption(string family)
-		{
-			return previewFaces.TryGetValue(family, out var previewFaceId)
-				? UiOption.Of(family, family) with
-				{
-					Metadata = new Dictionary<string, string> { ["fontFaceId"] = previewFaceId }
-				}
-				: UiOption.Of(family, family);
-		}
-
-		string FamilyOf(string faceId)
-		{
-			return string.IsNullOrEmpty(faceId)
-				? string.Empty
-				: fonts.GetFaces()
-					.FirstOrDefault(face => string.Equals(face.FaceId, faceId, StringComparison.Ordinal))
-					?.Family
-				?? string.Empty;
-		}
-
-		List<FontFaceInfo> FacesForFamily(string family)
-		{
-			return string.IsNullOrEmpty(family)
-				? []
-				: fonts.GetFaces().Where(face => string.Equals(face.Family, family, StringComparison.Ordinal)).ToList();
-		}
+		var typography = new WidgetTypographyFields(fonts);
 
 		// ---- Persisted cells - every one of these is a real widget-data key -----------------------------
 
@@ -840,75 +789,13 @@ internal static class ActionButtonWidgetConfigView
 					Events = [UiEventHandler.On(UiConfigEvents.Reset, () => sections.Reset(_typographyKeys))],
 					Children =
 					[
-						// Font, full width on its own line, then Style and Size sharing the next line about
-						// 2:1 (issue #837) - exactly the original appearance form's linked Font/Style
-						// selects plus its Size field, none of which this profile's vocabulary names as one
-						// control. Family is not itself a stored key - only fontFaceId is - so it needs a
-						// transient input (UiInput.Transient): it renders and raises change like every other
-						// control, but the client's draft composer skips it entirely, and picking a family
-						// here only ever resolves a real fontFaceId (that family's first face), mirroring
-						// WidgetFontFaceControlComponent's own onFamilyChange. Style then offers only the
-						// faces the selected family actually ships, recomputed reactively from fontFaceId
-						// since family is derived from it rather than stored beside it.
-						new UiChoiceInput
-						{
-							Key = "fontFamily",
-							Transient = true,
-							Label = AppStrings.Widgets.Appearance.Font.FontLabel(),
-							// A face missing from the catalogue reports its raw id, so the Inherited option
-							// still differs from it and choosing it actually clears the override.
-							Binding = Bind.Custom(() =>
-								{
-									var faceId = currentFontFaceId();
-									var family = FamilyOf(faceId);
-
-									return family.Length == 0 ? faceId : family;
-								},
-								family =>
-								{
-									var faces = FacesForFamily(family);
-									setFontFaceId(faces.Count > 0 ? faces[0].FaceId : string.Empty);
-								}),
-							Options = UiValue.From(() => (IReadOnlyList<UiOption>)
-							[
-								new UiOption
-								{
-									Value = string.Empty, Label = AppStrings.Forms.InheritableSetting.Inherited()
-								},
-								.. fontFamilies.Select(FamilyOption)
-							])
-						},
-						new UiConfigStack
-						{
-							Key = "label-appearance-row",
-							Direction = "horizontal",
-							Wrap = false,
-							Children =
-							[
-								new UiChoiceInput
-								{
-									Key = "fontFaceId",
-									Label = AppStrings.Widgets.Appearance.Font.StyleLabel(),
-									Binding = fontFaceIdBinding,
-									Disabled = UiValue.From(() =>
-										FacesForFamily(FamilyOf(currentFontFaceId())).Count == 0),
-									Options = UiValue.From(() =>
-										(IReadOnlyList<UiOption>)FacesForFamily(FamilyOf(currentFontFaceId()))
-											.Select(face => UiOption.Of(face.FaceId, face.StyleName))
-											.ToList()),
-									RowWeight = 2
-								},
-								new UiNumberInput
-								{
-									Key = "fontSize",
-									Label = AppStrings.Widgets.Appearance.Font.SizeLabel(),
-									Binding = fontSizeBinding,
-									Min = 1,
-									Max = 100,
-									RowWeight = 1
-								}
-							]
-						}
+						.. typography.Build(fontFaceIdBinding,
+							currentFontFaceId,
+							setFontFaceId,
+							"fontSize",
+							fontSizeBinding,
+							1,
+							100)
 					]
 				},
 				new UiConfigSection

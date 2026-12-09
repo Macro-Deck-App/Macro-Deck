@@ -296,6 +296,76 @@ public class SliderWidgetViewTests
 		Assert.That(config.IconColor, Is.EqualTo("#ef4444"));
 	}
 
+	[Test]
+	public void Without_a_text_size_the_label_and_value_keep_their_default_size()
+	{
+		var host = Render(new { label = "Vol", showLabel = true, showValue = true });
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(Basis(host.ById("slider.header.lead.label"), "size"), Is.EqualTo(0.11).Within(1e-9));
+			Assert.That(Basis(host.ById("slider.header.lead.label"), "minSize"), Is.EqualTo(0.075).Within(1e-9));
+			Assert.That(Basis(host.ById("slider.header.value"), "size"), Is.EqualTo(0.12).Within(1e-9));
+			Assert.That(Basis(host.ById("slider.header.value"), "minSize"), Is.EqualTo(0.08).Within(1e-9));
+		});
+	}
+
+	[TestCase("horizontal", "slider.header.value")]
+	[TestCase("vertical", "slider.value")]
+	public void A_text_size_scales_the_label_and_value_together(string orientation, string valueId)
+	{
+		var host = Render(new { orientation, label = "Vol", showLabel = true, showValue = true, textSize = 24 });
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(Basis(host.ById("slider.header.lead.label"), "size"), Is.EqualTo(0.22).Within(1e-9));
+			Assert.That(Basis(host.ById(valueId), "size"), Is.EqualTo(0.24).Within(1e-9));
+			Assert.That(Basis(host.ById(valueId), "minSize"), Is.EqualTo(0.16).Within(1e-9));
+		});
+	}
+
+	[TestCase("horizontal", "slider.header.value")]
+	[TestCase("vertical", "slider.value")]
+	public void A_font_face_draws_the_label_and_value_in_it(string orientation, string valueId)
+	{
+		var styled = Render(new
+			{ orientation, label = "Vol", showLabel = true, showValue = true, fontFaceId = "acme-400" });
+		var inherited = Render(new { orientation, label = "Vol", showLabel = true, showValue = true });
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(styled.ById("slider.header.lead.label").Text("fontFace"), Is.EqualTo("acme-400"));
+			Assert.That(styled.ById(valueId).Text("fontFace"), Is.EqualTo("acme-400"));
+			Assert.That(inherited.ById("slider.header.lead.label").HasProperty("fontFace"), Is.False);
+			Assert.That(inherited.ById(valueId).HasProperty("fontFace"), Is.False);
+		});
+	}
+
+	[TestCase(0, 1)]
+	[TestCase(-5, 1)]
+	[TestCase(500, 100)]
+	public void A_text_size_outside_the_editor_range_is_clamped(double stored, double expected)
+	{
+		var config = SliderWidgetData.Parse(JsonSerializer.SerializeToElement(new { textSize = stored }));
+
+		Assert.That(config.TextSizePercent, Is.EqualTo(expected));
+	}
+
+	[Test]
+	public void A_text_size_that_is_not_a_number_falls_back_to_the_default()
+	{
+		var config = SliderWidgetData.Parse(JsonSerializer.SerializeToElement(new { textSize = "huge" }));
+
+		Assert.That(config.TextSizePercent, Is.EqualTo(SliderWidgetData.DefaultTextSizePercent));
+	}
+
+	private static double Basis(UiTestNode node, string property)
+	{
+		var value = node.Property(property)!.Value;
+
+		return value.ValueKind == JsonValueKind.Number ? value.GetDouble() : value.GetProperty("basis").GetDouble();
+	}
+
 	private static readonly UiResource _icon = new() { ResourceId = "icon-1" };
 
 	private static object Action()

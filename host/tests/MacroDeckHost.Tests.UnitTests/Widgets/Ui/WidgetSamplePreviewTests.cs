@@ -149,7 +149,8 @@ public class WidgetSamplePreviewTests
 			new StubFolderCache(),
 			new SliderWidgetSessionTests.NullUiTransport(),
 			new MacroDeckHost.Application.Rendering.WidgetRenderSignals(),
-			new Devices.Surfaces.StubIconPackCache());
+			new Devices.Surfaces.StubIconPackCache(),
+			new TestFontCatalog());
 
 		var sample = await Tree(provider, true);
 

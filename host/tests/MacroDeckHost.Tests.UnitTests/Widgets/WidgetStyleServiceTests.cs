@@ -230,8 +230,32 @@ public class WidgetStyleServiceTests
 			Assert.That(result["label"]!.GetValue<string>(), Is.EqualTo("Volume"));
 			Assert.That(result["valueVariable"]!.GetValue<string>(), Is.EqualTo("volume"));
 			Assert.That(result["thresholdsEnabled"]!.GetValue<bool>(), Is.True);
+			Assert.That(result["fontFaceId"]!.GetValue<string>(), Is.EqualTo("font-a"));
 			Assert.That(result.ContainsKey("fontSize"), Is.False);
+			Assert.That(result.ContainsKey("textSize"), Is.False);
 			Assert.That(result.ContainsKey("iconDisplay"), Is.False);
+		});
+	}
+
+	[Test]
+	public async Task SliderToSlider_CarriesTheTypography()
+	{
+		var source = Widget(1,
+			WidgetTypeIds.Slider,
+			"""{"label":"Volume","labelColor":"#fefefe","fontFaceId":"acme-400","textSize":24}""");
+		var target = Widget(2, WidgetTypeIds.Slider, """{"label":"Mic","valueVariable":"mic"}""");
+		var fixture = new Fixture(source, target);
+
+		var outcome = await fixture.Service.PasteAsync(fixture.Service.Copy(source.Id), [target.Id]);
+
+		var result = Data(target);
+		Assert.Multiple(() =>
+		{
+			Assert.That(outcome, Is.EqualTo(WidgetStylePasteOutcome.Applied));
+			Assert.That(result["textSize"]!.GetValue<double>(), Is.EqualTo(24));
+			Assert.That(result["fontFaceId"]!.GetValue<string>(), Is.EqualTo("acme-400"));
+			Assert.That(result["labelColor"]!.GetValue<string>(), Is.EqualTo("#fefefe"));
+			Assert.That(result["label"]!.GetValue<string>(), Is.EqualTo("Mic"));
 		});
 	}
 

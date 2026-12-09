@@ -60,7 +60,7 @@ public static class WidgetStyleJson
 			IconColor,
 			IconDisplay
 		],
-		[WidgetTypeIds.Slider] = ["color", "labelColor", BackgroundColor, IconColor, Border],
+		[WidgetTypeIds.Slider] = ["color", "labelColor", "fontFaceId", "textSize", BackgroundColor, IconColor, Border],
 		[WidgetTypeIds.HistoryGraph] = _accentKeys,
 		[WidgetTypeIds.Countdown] = _accentKeys,
 		[WidgetTypeIds.Stopwatch] = _accentKeys,

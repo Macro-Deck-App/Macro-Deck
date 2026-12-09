@@ -9,6 +9,7 @@ using MacroDeckHost.Domain.Entities;
 using MacroDeckHost.Domain.Enums;
 using MacroDeckHost.Domain.Widgets;
 using MacroDeckHost.Tests.UnitTests.Devices.Surfaces;
+using MacroDeckHost.Tests.UnitTests.TestSupport;
 using MacroDeckHost.Widgets.Slider;
 
 namespace MacroDeckHost.Tests.UnitTests.Widgets.Ui;
@@ -133,6 +134,7 @@ public class SliderWidgetSetupTests
 		return UiTestHost.Render(SliderWidgetConfigView.Build(JsonSerializer.SerializeToElement(data),
 			Registry(),
 			new StubIconPackCache(),
+			new TestFontCatalog(),
 			null,
 			Resolve));
 	}

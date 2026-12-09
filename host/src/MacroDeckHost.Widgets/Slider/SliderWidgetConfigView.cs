@@ -6,6 +6,7 @@ using MacroDeck.Ui.Config.Options;
 using MacroDeck.Ui.Dsl;
 using MacroDeck.Ui.Runtime;
 using MacroDeckHost.Application.Caching;
+using MacroDeckHost.Application.Rendering;
 using MacroDeckHost.Application.Variables;
 using MacroDeckHost.Domain.Common;
 using MacroDeckHost.Domain.Entities;
@@ -24,16 +25,21 @@ internal static class SliderWidgetConfigView
 		JsonElement data,
 		VariableRegistry variables,
 		IIconPackCache icons,
+		IFontCatalog fonts,
 		Guid? widgetId = null,
 		Func<LocalizedText, string?>? resolve = null)
 	{
 		ArgumentNullException.ThrowIfNull(variables);
+		ArgumentNullException.ThrowIfNull(fonts);
 
 		var titles = new SliderTitleSuggestion(variables, widgetId, resolve);
 
 		var label = new UiState<string>(WidgetConfigJson.ReadString(data, "label") ?? string.Empty);
 		var showLabel = new UiState<bool>(WidgetConfigJson.ReadBool(data, "showLabel") ?? true);
 		var showValue = new UiState<bool>(WidgetConfigJson.ReadBool(data, "showValue") ?? false);
+		var textSize = new UiState<double>(WidgetConfigJson.ReadDouble(data, "textSize")
+			?? SliderWidgetData.DefaultTextSizePercent);
+		var fontFaceId = new UiState<string>(WidgetConfigJson.ReadString(data, "fontFaceId") ?? string.Empty);
 		var icon = new UiState<WidgetIconReference?>(ReadIcon(data));
 		var iconColor = new UiState<string>(WidgetConfigJson.ReadString(data, "iconColor") ?? string.Empty);
 		var orientation = new UiState<string>(WidgetConfigJson.ReadString(data, "orientation") ?? "horizontal");
@@ -161,105 +167,193 @@ internal static class SliderWidgetConfigView
 					{
 						Key = "appearance-heading", Text = AppStrings.Widgets.Editor.Appearance()
 					},
-					new UiStringInput
+					new UiTabs
 					{
-						Key = "label",
-						Label = AppStrings.Widgets.Editor.Label(),
-						Binding = Bind.Custom(() => label.Value, value => titles.Typed(value, label))
-					},
-					new UiBooleanInput
-					{
-						Key = "showLabel", Label = AppStrings.Widgets.Slider.ShowLabel(), Binding = Bind.To(showLabel)
-					},
-					new UiBooleanInput
-					{
-						Key = "showValue", Label = AppStrings.Widgets.Slider.ShowValue(), Binding = Bind.To(showValue)
-					},
-					WidgetIconField.Build("icon",
-						AppStrings.Widgets.Editor.Icon(),
-						() => icon.Value,
-						value => icon.Value = value,
-						icons),
-					new UiWhen
-					{
-						Key = "icon-color-when",
-						Condition = () => icon.Value is not null,
-						Content = () => new UiColorInput
-						{
-							Key = "iconColor",
-							AllowVariables = true,
-							Label = AppStrings.Widgets.Editor.IconColor(),
-							Binding = Bind.To(iconColor),
-							SupportsReset = true,
-							DefaultValue = string.Empty
-						}
-					},
-					new UiChoiceInput
-					{
-						Key = "orientation",
-						Label = AppStrings.Widgets.Slider.Orientation(),
-						Binding = Bind.To(orientation),
-						Options = UiValue.Of<IReadOnlyList<UiOption>>([
-							UiOption.Of("horizontal", AppStrings.Widgets.Slider.Horizontal()),
-							UiOption.Of("vertical", AppStrings.Widgets.Slider.Vertical())
-						])
-					},
-					new UiChoiceInput
-					{
-						Key = "interaction",
-						Label = AppStrings.Widgets.Slider.InteractionMode(),
-						Description = AppStrings.Widgets.Slider.InteractionModeDescription(),
-						Binding = Bind.To(interaction),
-						Options = UiValue.Of<IReadOnlyList<UiOption>>([
-							UiOption.Of("absolute", AppStrings.Widgets.Slider.InteractionAbsolute()),
-							UiOption.Of("relative", AppStrings.Widgets.Slider.InteractionRelative())
-						])
-					},
-					// All three reset to unset rather than to a literal hex (issue #896): each one's real
-					// default is a theme colour the view substitutes for a blank value, so clearing keeps
-					// the slider following the theme instead of pinning today's accent into the widget.
-					new UiColorInput
-					{
-						Key = "color",
-						AllowVariables = true,
-						Label = AppStrings.Widgets.Slider.SliderColor(),
-						Binding = Bind.To(color),
-						SupportsReset = true,
-						DefaultValue = string.Empty
-					},
-					new UiBooleanInput
-					{
-						Key = WidgetThresholds.EnabledKey,
-						Label = AppStrings.Widgets.Editor.ColorThresholds(),
-						Description = AppStrings.Widgets.Slider.ColorThresholdsDescription(),
-						Binding = Bind.To(thresholdsEnabled)
-					},
-					new UiThresholdsInput
-					{
-						Key = WidgetThresholds.ValueKey,
-						AllowVariables = true,
-						Label = AppStrings.Widgets.Editor.ColorThresholds(),
-						HideLabel = true,
-						Binding = Bind.To(thresholds),
-						Min = UiValue.From(() => Range().Min),
-						Max = UiValue.From(() => Range().Max),
-						Unit = UiText.Optional(() => Unit(Picked(variables, widgetId, valueVariable.Value))),
-						DefaultValue = UiValue.From(() => WidgetThresholds.Defaults(Range().Min, Range().Max)),
-						SupportsReset = true,
-						VisibleWhen = new UiVisibleWhen
-							{ ParameterName = WidgetThresholds.EnabledKey, Values = ["true"] }
-					},
-					new UiColorInput
-					{
-						Key = "labelColor", Label = AppStrings.Widgets.Editor.LabelColor(),
-						AllowVariables = true,
-						Binding = Bind.To(labelColor),
-						SupportsReset = true,
-						DefaultValue = string.Empty
-					},
-					WidgetConfigFragments.Background(backgroundColor),
-					new UiHeading { Key = "border-heading", Text = AppStrings.Widgets.Editor.Border() },
-					WidgetConfigFragments.Border(borderStyle, borderColor, false)
+						Key = "appearance",
+						Children =
+						[
+							new UiTab
+							{
+								Key = "display-tab",
+								Label = AppStrings.Widgets.Editor.Display(),
+								Children =
+								[
+									new UiChoiceInput
+									{
+										Key = "orientation",
+										Label = AppStrings.Widgets.Slider.Orientation(),
+										Binding = Bind.To(orientation),
+										Options = UiValue.Of<IReadOnlyList<UiOption>>([
+											UiOption.Of("horizontal", AppStrings.Widgets.Slider.Horizontal()),
+											UiOption.Of("vertical", AppStrings.Widgets.Slider.Vertical())
+										])
+									},
+									new UiChoiceInput
+									{
+										Key = "interaction",
+										Label = AppStrings.Widgets.Slider.InteractionMode(),
+										Description = AppStrings.Widgets.Slider.InteractionModeDescription(),
+										Binding = Bind.To(interaction),
+										Options = UiValue.Of<IReadOnlyList<UiOption>>([
+											UiOption.Of("absolute", AppStrings.Widgets.Slider.InteractionAbsolute()),
+											UiOption.Of("relative", AppStrings.Widgets.Slider.InteractionRelative())
+										])
+									},
+									// Colours reset to unset, not a literal hex: a blank value follows the theme,
+									// so clearing never pins today's accent into the widget.
+									new UiColorInput
+									{
+										Key = "color",
+										AllowVariables = true,
+										Label = AppStrings.Widgets.Slider.SliderColor(),
+										Binding = Bind.To(color),
+										SupportsReset = true,
+										DefaultValue = string.Empty
+									},
+									new UiBooleanInput
+									{
+										Key = WidgetThresholds.EnabledKey,
+										Label = AppStrings.Widgets.Editor.ColorThresholds(),
+										Description = AppStrings.Widgets.Slider.ColorThresholdsDescription(),
+										Binding = Bind.To(thresholdsEnabled)
+									},
+									new UiThresholdsInput
+									{
+										Key = WidgetThresholds.ValueKey,
+										AllowVariables = true,
+										Label = AppStrings.Widgets.Editor.ColorThresholds(),
+										HideLabel = true,
+										Binding = Bind.To(thresholds),
+										Min = UiValue.From(() => Range().Min),
+										Max = UiValue.From(() => Range().Max),
+										Unit = UiText.Optional(()
+											=> Unit(Picked(variables, widgetId, valueVariable.Value))),
+										DefaultValue = UiValue.From(()
+											=> WidgetThresholds.Defaults(Range().Min, Range().Max)),
+										SupportsReset = true,
+										VisibleWhen = new UiVisibleWhen
+											{ ParameterName = WidgetThresholds.EnabledKey, Values = ["true"] }
+									}
+								]
+							},
+							new UiTab
+							{
+								Key = "label-tab",
+								Label = AppStrings.Widgets.Editor.Label(),
+								Children =
+								[
+									new UiConfigSection
+									{
+										Key = "text",
+										Label = AppStrings.Widgets.Editor.LabelSectionText(),
+										MemoryKey = "slider.label.text",
+										Children =
+										[
+											new UiStringInput
+											{
+												Key = "label",
+												Label = AppStrings.Widgets.Editor.Label(),
+												Binding = Bind.Custom(() => label.Value,
+													value => titles.Typed(value, label))
+											},
+											new UiBooleanInput
+											{
+												Key = "showLabel", Label = AppStrings.Widgets.Slider.ShowLabel(),
+												Binding = Bind.To(showLabel)
+											},
+											new UiBooleanInput
+											{
+												Key = "showValue", Label = AppStrings.Widgets.Slider.ShowValue(),
+												Binding = Bind.To(showValue)
+											}
+										]
+									},
+									new UiConfigSection
+									{
+										Key = "typography",
+										Label = AppStrings.Widgets.Editor.LabelSectionTypography(),
+										MemoryKey = "slider.label.typography",
+										Modified = UiValue.From(()
+											=> fontFaceId.Value.Length > 0
+											|| textSize.Value != SliderWidgetData.DefaultTextSizePercent),
+										Events =
+										[
+											UiEventHandler.On(UiConfigEvents.Reset,
+												() =>
+												{
+													fontFaceId.Value = string.Empty;
+													textSize.Value = SliderWidgetData.DefaultTextSizePercent;
+												})
+										],
+										Children = new WidgetTypographyFields(fonts).Build(Bind.To(fontFaceId),
+											() => fontFaceId.Value,
+											value => fontFaceId.Value = value,
+											"textSize",
+											Bind.To(textSize),
+											SliderWidgetData.MinTextSizePercent,
+											SliderWidgetData.MaxTextSizePercent)
+									},
+									new UiConfigSection
+									{
+										Key = "look",
+										Label = AppStrings.Widgets.Editor.Appearance(),
+										MemoryKey = "slider.label.appearance",
+										Modified = UiValue.From(() => labelColor.Value.Length > 0),
+										Events =
+										[
+											UiEventHandler.On(UiConfigEvents.Reset,
+												() => labelColor.Value = string.Empty)
+										],
+										Children =
+										[
+											new UiColorInput
+											{
+												Key = "labelColor", Label = AppStrings.Widgets.Editor.LabelColor(),
+												AllowVariables = true,
+												Binding = Bind.To(labelColor),
+												SupportsReset = true,
+												DefaultValue = string.Empty
+											}
+										]
+									}
+								]
+							},
+							new UiTab
+							{
+								Key = "background-tab",
+								Label = AppStrings.Widgets.Editor.BackgroundTab(),
+								Children =
+								[
+									WidgetConfigFragments.Background(backgroundColor),
+									WidgetIconField.Build("icon",
+										AppStrings.Widgets.Editor.Icon(),
+										() => icon.Value,
+										value => icon.Value = value,
+										icons),
+									new UiWhen
+									{
+										Key = "icon-color-when",
+										Condition = () => icon.Value is not null,
+										Content = () => new UiColorInput
+										{
+											Key = "iconColor",
+											AllowVariables = true,
+											Label = AppStrings.Widgets.Editor.IconColor(),
+											Binding = Bind.To(iconColor),
+											SupportsReset = true,
+											DefaultValue = string.Empty
+										}
+									}
+								]
+							},
+							new UiTab
+							{
+								Key = "border-tab",
+								Label = AppStrings.Widgets.Editor.Border(),
+								Children = [WidgetConfigFragments.Border(borderStyle, borderColor, false)]
+							}
+						]
+					}
 				]
 			},
 			Editor = new UiWidgetEditor
