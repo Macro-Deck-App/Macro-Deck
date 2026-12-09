@@ -1,3 +1,4 @@
+using System.Globalization;
 using MacroDeck.Ui.Components;
 using MacroDeck.Ui.Dsl;
 using MacroDeck.Ui.Model.Resources;
@@ -13,21 +14,57 @@ internal sealed record JiraWidgetCommands(Func<Uri?, UiEventOutcome> Open)
 	public static readonly JiraWidgetCommands None = new(_ => UiEventOutcome.Accepted);
 }
 
+internal sealed record JiraWidgetLayout(
+	string Key,
+	double Header,
+	double Title,
+	double Row,
+	double Text,
+	double KeyText,
+	int Rows,
+	bool Stacked,
+	int SummaryLines,
+	bool ShowAssignee,
+	int MessageLines);
+
 internal static class JiraWidgetView
 {
 	public const string Root = "jira";
 
 	private const string ProgressColor = "#579dff";
 	private const string ProgressDoneColor = "#4bce97";
+	private const double SectionGap = 0.02;
+	private const double RowGap = 0.015;
+	private const double KeyCharWidth = 0.62;
+	private const double HeaderCountSize = 1.15;
+	private const double HeaderDigitWidth = 0.7;
+	private const double PageButtonWidth = 3.2;
+	private const double RowTextOfCross = 0.6;
 
-	private static readonly UiLength _titleText = UiLength.Capped(0.12, 14);
-	private static readonly UiLength _text = UiLength.Capped(0.095, 11.5);
-	private static readonly UiLength _smallText = UiLength.Capped(0.08, 9.5);
-	private static readonly UiLength _countText = UiLength.Capped(0.3, 36);
-	private static readonly UiLength _logo = UiLength.Capped(0.16, 19);
-	private static readonly UiLength _icon = UiLength.Capped(0.12, 14);
-	private static readonly UiLength _dot = UiLength.Capped(0.06, 7);
-	private static readonly UiLength _gap = UiLength.Capped(0.035, 4);
+	public static readonly JiraWidgetLayout Compact = new("compact", 0.22, 0.13, 0, 0.13, 0.09, 0, false, 3, false, 1);
+
+	public static readonly JiraWidgetLayout Wide = new("wide", 0.22, 0.13, 0.25, 0.13, 0.1, 2, false, 2, true, 1);
+
+	public static readonly JiraWidgetLayout Tall = new("tall", 0.22, 0.13, 0.32, 0.12, 0.09, 4, true, 12, true, 3);
+
+	public static readonly JiraWidgetLayout Large = new("large", 0.13, 0.075, 0.17, 0.085, 0.07, 4, false, 7, true, 3);
+
+	private static readonly (double MaxAspect, int Rows, int SummaryLines)[] _largeHeights =
+	[
+		(0.405, 12, 23),
+		(0.52, 9, 17),
+		(0.62, 7, 13),
+		(0.7, 6, 11),
+		(0.85, 5, 9)
+	];
+
+	private static readonly (double MinHeight, int Rows, int SummaryLines)[] _tallHeights =
+	[
+		(4.5, 13, 33),
+		(3.5, 10, 26),
+		(2.5, 7, 19),
+		(1.5, 4, 12)
+	];
 
 	public static UiElement Build(
 		UiState<JiraViewState> state,
@@ -42,79 +79,252 @@ internal static class JiraWidgetView
 		ArgumentNullException.ThrowIfNull(icons);
 		ArgumentNullException.ThrowIfNull(commands);
 
-		var builder = new Builder(state, options, icons, commands);
+		var builder = new Builder(state,
+			options,
+			icons,
+			commands,
+			UiWidgetSafeArea.For(cornerRadius),
+			backgroundColor is { } background ? UiValue.Of(background) : UiValue.None<string>());
 
-		return new UiStack
+		return new UiResponsive
 		{
 			Key = Root,
-			Direction = UiComponentDirections.Vertical,
-			Padding = UiWidgetSafeArea.For(cornerRadius),
-			Background = backgroundColor is { } background ? UiValue.Of(background) : UiValue.None<string>(),
-			Gap = _gap,
-			Children =
+			Default = builder.Layout(Compact),
+			Variants =
 			[
-				builder.Header(),
-				new UiWhen
+				.. _largeHeights.Select(height => new UiResponsiveVariant
 				{
-					Key = "unavailableGate",
-					Condition = () => !state.Value.Available,
-					Content = builder.Unavailable
-				},
-				new UiWhen
+					MinWidth = 1.5,
+					MinHeight = 1.5,
+					MaxAspect = height.MaxAspect,
+					Content = builder.Layout(Large with
+					{
+						Key = Taller(Large, height.Rows), Rows = height.Rows, SummaryLines = height.SummaryLines
+					})
+				}),
+				new UiResponsiveVariant { MinWidth = 1.5, MinHeight = 1.5, Content = builder.Layout(Large) },
+				.. _tallHeights.Select(height => new UiResponsiveVariant
 				{
-					Key = "availableGate",
-					Condition = () => state.Value.Available,
-					Content = builder.Body
-				}
+					MinHeight = height.MinHeight,
+					Content = builder.Layout(Tall with
+					{
+						Key = Taller(Tall, height.Rows), Rows = height.Rows, SummaryLines = height.SummaryLines
+					})
+				}),
+				new UiResponsiveVariant { MinWidth = 1.5, Content = builder.Layout(Wide) }
 			]
 		};
+	}
+
+	private static string Taller(JiraWidgetLayout layout, int rows)
+	{
+		return rows == layout.Rows ? layout.Key : layout.Key + rows.ToString(CultureInfo.InvariantCulture);
 	}
 
 	private sealed class Builder(
 		UiState<JiraViewState> state,
 		JiraWidgetOptions options,
 		UiState<JiraIconResources> icons,
-		JiraWidgetCommands commands)
+		JiraWidgetCommands commands,
+		UiSize padding,
+		UiValue<string> background)
 	{
-		public UiStack Header()
+		private readonly UiState<int> _page = new(0);
+
+		public UiStack Layout(JiraWidgetLayout layout)
+		{
+			return new UiStack
+			{
+				Key = layout.Key,
+				Direction = UiComponentDirections.Vertical,
+				Padding = padding,
+				Background = background,
+				Gap = UiSize.FromBasis(SectionGap),
+				Children =
+				[
+					Header(layout),
+					new UiWhen
+					{
+						Key = "unavailableGate",
+						Condition = () => !state.Value.Available,
+						Content = () => Unavailable(layout)
+					},
+					new UiWhen
+					{
+						Key = "availableGate",
+						Condition = () => state.Value.Available,
+						Content = () => Body(layout)
+					}
+				]
+			};
+		}
+
+		private UiStack Header(JiraWidgetLayout layout)
 		{
 			return new UiStack
 			{
 				Key = "header",
 				Direction = UiComponentDirections.Horizontal,
 				Align = UiComponentAlignments.Center,
-				Gap = _gap,
-				Events = [UiEventHandler.On(UiComponentEvents.Press, _ => commands.Open(state.Value.HeaderUrl))],
+				MainSize = UiSize.FromBasis(layout.Header),
+				Gap = UiSize.FromBasis(layout.Title * 0.35),
 				Children =
 				[
 					new UiWhen
 					{
 						Key = "logoGate",
-						Condition = () => icons.Value.Logo is not null,
+						Condition = () => icons.Value.Logo is not null && !(layout.Stacked && ShowsHeaderCount(layout)),
 						Content = () => new UiImage
 						{
 							Key = "logo",
 							Source = UiValue.Optional(() => Image(icons.Value.Logo)),
-							Size = _logo,
-							MainSize = _logo
+							Size = UiSize.FromBasis(layout.Title * 1.2),
+							MainSize = UiSize.FromBasis(layout.Title * 1.2)
 						}
 					},
-					new UiTextRun
+					new UiRepeat<int>
 					{
-						Key = "title",
-						Text = UiText.Optional(() => state.Value.Title),
-						Size = _titleText,
-						MinSize = _text,
-						Weight = UiComponentTextWeights.SemiBold,
-						Role = UiComponentTextRoles.Primary,
-						Fill = true,
-						MaxLines = 1
+						Key = "count",
+						Items = UiValue.From<IReadOnlyList<int>>(()
+							=> ShowsHeaderCount(layout) ? [HeaderCount().Length] : []),
+						KeySelector = length => length.ToString(CultureInfo.InvariantCulture),
+						Template = (length, _) => new UiTextRun
+						{
+							Key = "count",
+							Text = UiText.From(() => HeaderCount()),
+							Digits = UiValue.Of((double)length),
+							Size = UiSize.FromBasis(layout.Title * HeaderCountSize),
+							MainSize = UiSize.FromBasis(layout.Title * HeaderCountSize * HeaderDigitWidth * length),
+							Weight = UiComponentTextWeights.Bold,
+							Role = UiComponentTextRoles.Primary,
+							MaxLines = 1
+						}
+					},
+					new UiWhen
+					{
+						Key = "titleGate",
+						Condition = () => !(layout.Stacked && ShowsPages(layout)),
+						Content = () => Title(layout)
+					},
+					new UiWhen
+					{
+						Key = "spacerGate",
+						Condition = () => layout.Stacked && ShowsPages(layout),
+						Content = () => new UiStack { Key = "spacer", Fill = true }
+					},
+					new UiWhen
+					{
+						Key = "pageGate",
+						Condition = () => ShowsPages(layout),
+						Content = () => PageButton(layout)
+					},
+					new UiWhen
+					{
+						Key = "pageHoldGate",
+						Condition = () => IsList(layout) && state.Value.Available && !ShowsPages(layout),
+						Content = () => new UiButton
+						{
+							Key = "pageHold",
+							MainSize = UiSize.FromBasis(0),
+							Background = "transparent",
+							Events = [UiEventHandler.On(UiComponentEvents.Press, () => _page.Set(NextPage(layout)))]
+						}
 					}
 				]
 			};
 		}
 
-		public UiStack Unavailable()
+		private UiTextRun Title(JiraWidgetLayout layout)
+		{
+			return new UiTextRun
+			{
+				Key = "title",
+				Text = UiText.Optional(() => state.Value.Title),
+				Size = UiSize.FromBasis(layout.Title),
+				MinSize = UiSize.FromBasis(layout.Title * 0.8),
+				Weight = UiComponentTextWeights.SemiBold,
+				Role = UiComponentTextRoles.Primary,
+				Fill = true,
+				MaxLines = 1
+			};
+		}
+
+		private UiButton PageButton(JiraWidgetLayout layout)
+		{
+			return new UiButton
+			{
+				Key = "page",
+				MainSize = UiSize.FromBasis(layout.KeyText * PageButtonWidth),
+				Background = "transparent",
+				Direction = UiComponentDirections.Horizontal,
+				Justify = UiComponentJustify.End,
+				Align = UiComponentAlignments.Center,
+				Events = [UiEventHandler.On(UiComponentEvents.Press, () => _page.Set(NextPage(layout)))],
+				Children =
+				[
+					new UiTextRun
+					{
+						Key = "pageLabel",
+						Text = UiText.From(() => string.Create(CultureInfo.InvariantCulture,
+							$"{CurrentPage(layout) + 1}/{PageCount(layout)}")),
+						Digits = UiValue.Of(3d),
+						Size = UiSize.FromBasis(layout.KeyText),
+						Role = UiComponentTextRoles.Muted,
+						MaxLines = 1
+					},
+					new UiIcon
+					{
+						Key = "pageIcon",
+						Icon = UiIcons.ChevronRight,
+						Size = UiSize.FromBasis(layout.KeyText),
+						MainSize = UiSize.FromBasis(layout.KeyText),
+						Role = UiComponentTextRoles.Muted
+					}
+				]
+			};
+		}
+
+		private Uri? IssueUrl(string issueKey)
+		{
+			return state.Value.Site is { } site ? JiraUrls.Issue(site, issueKey) : null;
+		}
+
+		private bool IsList(JiraWidgetLayout layout)
+		{
+			return layout.Rows > 0 && options.View is not (JiraWidgetType.IssueView or JiraWidgetType.SprintView);
+		}
+
+		private bool ShowsPages(JiraWidgetLayout layout)
+		{
+			return IsList(layout) && state.Value.Available && PageCount(layout) > 1;
+		}
+
+		private int PageCount(JiraWidgetLayout layout)
+		{
+			return Math.Max(1, (state.Value.Rows.Count + layout.Rows - 1) / layout.Rows);
+		}
+
+		private int CurrentPage(JiraWidgetLayout layout)
+		{
+			return Math.Min(_page.Value, PageCount(layout) - 1);
+		}
+
+		private int NextPage(JiraWidgetLayout layout)
+		{
+			return (CurrentPage(layout) + 1) % PageCount(layout);
+		}
+
+		private bool ShowsHeaderCount(JiraWidgetLayout layout)
+		{
+			return IsList(layout) && state.Value is { Available: true, Count: not null };
+		}
+
+		private string HeaderCount()
+		{
+			return state.Value.Count ?? string.Empty;
+		}
+
+		private UiStack Unavailable(JiraWidgetLayout layout)
 		{
 			return new UiStack
 			{
@@ -123,74 +333,59 @@ internal static class JiraWidgetView
 				Justify = UiComponentJustify.Center,
 				Align = UiComponentAlignments.Center,
 				Fill = true,
-				Gap = _gap,
+				Gap = UiSize.FromBasis(RowGap),
 				Children =
 				[
 					new UiIcon
 					{
 						Key = "icon",
 						Icon = UiValue.From(() => state.Value.Connecting ? UiIcons.Refresh : UiIcons.AlertTriangle),
-						Size = _icon,
-						MainSize = _icon,
+						Size = UiSize.FromBasis(layout.Text),
+						MainSize = UiSize.FromBasis(layout.Text),
 						Role = UiComponentTextRoles.Muted
 					},
 					new UiTextRun
 					{
 						Key = "message",
 						Text = UiText.Optional(() => state.Value.Message),
-						Size = _text,
-						MinSize = _smallText,
+						Size = UiSize.FromBasis(layout.Text),
+						MinSize = UiSize.FromBasis(layout.KeyText),
 						Role = UiComponentTextRoles.Secondary,
 						Align = UiComponentAlignments.Center,
-						MaxLines = 3
+						MaxLines = layout.MessageLines,
+						Wrap = layout.MessageLines > 1
 					}
 				]
 			};
 		}
 
-		public UiElement Body()
+		private UiStack Body(JiraWidgetLayout layout)
 		{
 			return options.View switch
 			{
-				JiraWidgetType.IssueView => Issue(),
-				JiraWidgetType.SprintView => Sprint(),
-				_ => List()
+				JiraWidgetType.IssueView => Issue(layout),
+				JiraWidgetType.SprintView => Sprint(layout),
+				_ => layout.Rows == 0 ? Count() : Rows(layout)
 			};
 		}
 
-		private UiResponsive List()
-		{
-			return new UiResponsive
-			{
-				Key = "list",
-				Fill = true,
-				Default = Count("small"),
-				Variants =
-				[
-					new UiResponsiveVariant { MinWidth = 1.5, MinHeight = 2.5, Content = Rows("large", 8) },
-					new UiResponsiveVariant { MinHeight = 1.5, Content = Rows("tall", 4) },
-					new UiResponsiveVariant { MinWidth = 1.5, Content = Rows("wide", 2) }
-				]
-			};
-		}
-
-		private UiStack Count(string key)
+		private UiStack Count()
 		{
 			return new UiStack
 			{
-				Key = key,
+				Key = "count",
 				Direction = UiComponentDirections.Vertical,
 				Justify = UiComponentJustify.Center,
 				Align = UiComponentAlignments.Center,
-				Events = [UiEventHandler.On(UiComponentEvents.Press, _ => commands.Open(state.Value.HeaderUrl))],
+				Fill = true,
 				Children =
 				[
 					new UiTextRun
 					{
 						Key = "count",
 						Text = UiText.From(() => state.Value.Count),
-						Size = _countText,
-						MinSize = _titleText,
+						Size = UiSize.FromBasis(0.3),
+						MinSize = UiSize.FromBasis(0.13),
 						Weight = UiComponentTextWeights.Bold,
 						Role = UiComponentTextRoles.Primary,
 						Align = UiComponentAlignments.Center,
@@ -200,13 +395,14 @@ internal static class JiraWidgetView
 			};
 		}
 
-		private UiStack Rows(string key, int maximum)
+		private UiStack Rows(JiraWidgetLayout layout)
 		{
 			return new UiStack
 			{
-				Key = key,
+				Key = "rows",
 				Direction = UiComponentDirections.Vertical,
-				Gap = _gap,
+				Fill = true,
+				Gap = UiSize.FromBasis(RowGap),
 				Children =
 				[
 					new UiWhen
@@ -217,73 +413,73 @@ internal static class JiraWidgetView
 						{
 							Key = "empty",
 							Text = Strings.NoIssues(),
-							Size = _text,
+							Size = UiSize.FromBasis(layout.Text),
 							Role = UiComponentTextRoles.Muted,
-							MaxLines = 2
+							MaxLines = 2,
+							Wrap = true
 						}
 					},
 					new UiRepeat<JiraRow>
 					{
 						Key = "items",
-						Items = UiValue.From<IReadOnlyList<JiraRow>>(() => [.. state.Value.Rows.Take(maximum)]),
+						Items = UiValue.From<IReadOnlyList<JiraRow>>(()
+							=> [.. state.Value.Rows.Skip(CurrentPage(layout) * layout.Rows).Take(layout.Rows)]),
 						KeySelector = row => row.Key,
-						Template = (row, _) => Row(row.Key)
+						Template = (row, _) => Row(layout, row.Key)
 					}
 				]
 			};
 		}
 
-		private UiStack Row(string issueKey)
+		private UiStack Row(JiraWidgetLayout layout, string issueKey)
 		{
+			var key = new UiTextRun
+			{
+				Key = "key",
+				Text = issueKey,
+				Size = UiSize.FromBasis(layout.KeyText, RowTextOfCross),
+				Weight = UiComponentTextWeights.Medium,
+				Role = UiComponentTextRoles.Muted,
+				MaxLines = 1
+			};
+			if (!layout.Stacked)
+			{
+				key = key with { MainSize = UiSize.FromBasis(layout.KeyText * KeyCharWidth * issueKey.Length) };
+			}
+
+			var summary = new UiTextRun
+			{
+				Key = "summary",
+				Text = UiText.Optional(() => Find(issueKey)?.Summary ?? default),
+				Size = UiSize.FromBasis(layout.Text, RowTextOfCross),
+				MinSize = UiSize.FromBasis(layout.Text * 0.8),
+				Role = UiComponentTextRoles.Primary,
+				MaxLines = 1
+			};
+			var text = new UiStack
+			{
+				Key = "text",
+				Direction = UiComponentDirections.Vertical,
+				Justify = UiComponentJustify.Center,
+				Fill = true,
+				Children = layout.Stacked ? [key, summary] : [summary]
+			};
+
 			return new UiStack
 			{
 				Key = issueKey,
 				Direction = UiComponentDirections.Horizontal,
 				Align = UiComponentAlignments.Center,
-				Gap = _gap,
+				MainSize = UiSize.FromBasis(layout.Row),
+				Gap = UiSize.FromBasis(layout.Text * 0.45),
 				Events = [UiEventHandler.On(UiComponentEvents.Press, _ => commands.Open(IssueUrl(issueKey)))],
-				Children =
-				[
-					Dot(() => Find(issueKey)?.Color),
-					new UiTextRun
-					{
-						Key = "key",
-						Text = issueKey,
-						Size = _smallText,
-						Weight = UiComponentTextWeights.Medium,
-						Role = UiComponentTextRoles.Muted,
-						MaxLines = 1
-					},
-					new UiTextRun
-					{
-						Key = "summary",
-						Text = UiText.Optional(() => Find(issueKey)?.Summary ?? default),
-						Size = _text,
-						MinSize = _smallText,
-						Role = UiComponentTextRoles.Primary,
-						Fill = true,
-						MaxLines = 1
-					}
-				]
+				Children = layout.Stacked
+					? [Dot(layout, () => Find(issueKey)?.Color), text]
+					: [Dot(layout, () => Find(issueKey)?.Color), key, text]
 			};
 		}
 
-		private UiResponsive Issue()
-		{
-			return new UiResponsive
-			{
-				Key = "issue",
-				Fill = true,
-				Default = IssueBody("small", 2, false),
-				Variants =
-				[
-					new UiResponsiveVariant { MinHeight = 1.5, Content = IssueBody("tall", 5, true) },
-					new UiResponsiveVariant { MinWidth = 1.5, Content = IssueBody("wide", 2, true) }
-				]
-			};
-		}
-
-		private UiStack IssueBody(string key, int summaryLines, bool showAssignee)
+		private UiStack Issue(JiraWidgetLayout layout)
 		{
 			var children = new List<UiElement>
 			{
@@ -292,16 +488,16 @@ internal static class JiraWidgetView
 					Key = "status",
 					Direction = UiComponentDirections.Horizontal,
 					Align = UiComponentAlignments.Center,
-					Gap = _gap,
+					Gap = UiSize.FromBasis(layout.Text * 0.45),
 					Children =
 					[
-						Dot(() => state.Value.Issue?.Color),
+						Dot(layout, () => state.Value.Issue?.Color),
 						new UiTextRun
 						{
 							Key = "statusText",
 							Text = UiText.Optional(() => state.Value.Issue?.Status ?? default),
-							Size = _text,
-							MinSize = _smallText,
+							Size = UiSize.FromBasis(layout.Text),
+							MinSize = UiSize.FromBasis(layout.KeyText),
 							Weight = UiComponentTextWeights.Medium,
 							Color = UiValue.From(()
 								=> state.Value.Issue?.Color ?? JiraViewStateResolver.CategoryColor(null)),
@@ -313,21 +509,21 @@ internal static class JiraWidgetView
 				{
 					Key = "summary",
 					Text = UiText.Optional(() => state.Value.Issue?.Summary ?? default),
-					Size = _text,
-					MinSize = _smallText,
+					Size = UiSize.FromBasis(layout.Text),
+					MinSize = UiSize.FromBasis(layout.Text * 0.8),
 					Role = UiComponentTextRoles.Primary,
-					MaxLines = summaryLines,
-					Wrap = true
+					MaxLines = layout.SummaryLines,
+					Wrap = layout.SummaryLines > 1
 				}
 			};
 
-			if (showAssignee)
+			if (layout.ShowAssignee)
 			{
 				children.Add(new UiTextRun
 				{
 					Key = "assignee",
 					Text = UiText.Optional(() => state.Value.Issue?.Assignee ?? default),
-					Size = _smallText,
+					Size = UiSize.FromBasis(layout.KeyText),
 					Role = UiComponentTextRoles.Muted,
 					MaxLines = 1
 				});
@@ -335,24 +531,23 @@ internal static class JiraWidgetView
 
 			return new UiStack
 			{
-				Key = key,
+				Key = "issue",
 				Direction = UiComponentDirections.Vertical,
-				Gap = _gap,
-				Events = [UiEventHandler.On(UiComponentEvents.Press, _ => commands.Open(state.Value.HeaderUrl))],
+				Fill = true,
+				Gap = UiSize.FromBasis(RowGap),
 				Children = children
 			};
 		}
 
-		private UiStack Sprint()
+		private UiStack Sprint(JiraWidgetLayout layout)
 		{
 			return new UiStack
 			{
 				Key = "sprint",
 				Direction = UiComponentDirections.Vertical,
 				Justify = UiComponentJustify.Center,
-				Gap = _gap,
+				Gap = UiSize.FromBasis(RowGap),
 				Fill = true,
-				Events = [UiEventHandler.On(UiComponentEvents.Press, _ => commands.Open(state.Value.HeaderUrl))],
 				Children =
 				[
 					new UiWhen
@@ -363,9 +558,10 @@ internal static class JiraWidgetView
 						{
 							Key = "noSprint",
 							Text = UiText.Optional(() => state.Value.Message),
-							Size = _text,
+							Size = UiSize.FromBasis(layout.Text),
 							Role = UiComponentTextRoles.Muted,
-							MaxLines = 2
+							MaxLines = 2,
+							Wrap = true
 						}
 					},
 					new UiWhen
@@ -376,15 +572,15 @@ internal static class JiraWidgetView
 						{
 							Key = "progress",
 							Direction = UiComponentDirections.Vertical,
-							Gap = _gap,
+							Gap = UiSize.FromBasis(RowGap),
 							Children =
 							[
 								new UiTextRun
 								{
 									Key = "done",
 									Text = UiText.Optional(() => state.Value.ProgressText),
-									Size = _text,
-									MinSize = _smallText,
+									Size = UiSize.FromBasis(layout.Text),
+									MinSize = UiSize.FromBasis(layout.KeyText),
 									Weight = UiComponentTextWeights.Medium,
 									Role = UiComponentTextRoles.Primary,
 									MaxLines = 1
@@ -404,7 +600,7 @@ internal static class JiraWidgetView
 								{
 									Key = "remaining",
 									Text = UiText.Optional(() => state.Value.Remaining),
-									Size = _smallText,
+									Size = UiSize.FromBasis(layout.KeyText),
 									Role = UiComponentTextRoles.Muted,
 									MaxLines = 1
 								}
@@ -415,12 +611,14 @@ internal static class JiraWidgetView
 			};
 		}
 
-		private static UiModifier Dot(Func<string?> color)
+		private static UiModifier Dot(JiraWidgetLayout layout, Func<string?> color)
 		{
+			var size = UiLength.OfBasis(layout.Text * 0.5);
 			return new UiModifier
 			{
 				Key = "dot",
-				Frame = new UiFrame { Width = _dot, Height = _dot },
+				MainSize = size,
+				Frame = new UiFrame { Width = size, Height = size },
 				Child = new UiShape
 				{
 					Key = "shape",
@@ -433,11 +631,6 @@ internal static class JiraWidgetView
 		private JiraRow? Find(string issueKey)
 		{
 			return state.Value.Rows.FirstOrDefault(row => string.Equals(row.Key, issueKey, StringComparison.Ordinal));
-		}
-
-		private Uri? IssueUrl(string issueKey)
-		{
-			return state.Value.Site is { } site ? JiraUrls.Issue(site, issueKey) : null;
 		}
 	}
 

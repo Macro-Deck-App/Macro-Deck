@@ -2,7 +2,6 @@ using System.Globalization;
 using MacroDeck.Localization;
 using MacroDeckHost.Integrations.Jira.Configuration;
 using MacroDeckHost.Integrations.Jira.Connections;
-using MacroDeckHost.Integrations.Jira.Protocol;
 using MacroDeckHost.Integrations.Jira.State;
 using MacroDeckHost.Integrations.Jira.Variables;
 using Errors = MacroDeckHost.Localization.AppStrings.Integrations.Jira.Errors;
@@ -45,8 +44,6 @@ internal sealed record JiraViewState
 
 	public Uri? Site { get; init; }
 
-	public Uri? HeaderUrl { get; init; }
-
 	public bool Equals(JiraViewState? other)
 	{
 		return other is not null
@@ -60,8 +57,7 @@ internal sealed record JiraViewState
 			&& Progress.Equals(other.Progress)
 			&& ProgressText.Equals(other.ProgressText)
 			&& Remaining.Equals(other.Remaining)
-			&& Site == other.Site
-			&& HeaderUrl == other.HeaderUrl;
+			&& Site == other.Site;
 	}
 
 	public override int GetHashCode()
@@ -132,8 +128,7 @@ internal static class JiraViewStateResolver
 			};
 		}
 
-		var site = snapshot.Site;
-		var state = new JiraViewState { Title = title, Available = true, Site = site };
+		var state = new JiraViewState { Title = title, Available = true, Site = snapshot.Site };
 		if (target.Demand.Kind == JiraDemandKind.Board
 			&& snapshot.Boards.FirstOrDefault(board => JiraWatchSettings.BoardValue(board.Id) == target.Demand.Value)
 				?.Sprint is { } configured)
@@ -154,19 +149,15 @@ internal static class JiraViewStateResolver
 		switch (target.Demand.Kind)
 		{
 			case JiraDemandKind.Issue when result.Issue is { } issue:
-				return state with { Issue = Row(issue), HeaderUrl = JiraUrls.Issue(site, issue.Key) };
+				return state with { Issue = Row(issue) };
 			case JiraDemandKind.Board when result.Sprint is { } sprint:
 				return Sprint(state, options, sprint, now, zone);
 			case JiraDemandKind.Assigned:
 			case JiraDemandKind.Query:
-				var jql = target.Demand.Kind == JiraDemandKind.Assigned
-					? JiraInstance.AssignedListJql
-					: target.Demand.Value;
 				return state with
 				{
 					Count = result.Count?.ToString("N0", CultureInfo.CurrentCulture),
-					Rows = [.. result.Issues.Select(Row)],
-					HeaderUrl = JiraUrls.Search(site, jql)
+					Rows = [.. result.Issues.Select(Row)]
 				};
 			default:
 				return new JiraViewState
@@ -204,10 +195,9 @@ internal static class JiraViewStateResolver
 			};
 		}
 
-		var board = JiraUrls.Board(state.Site!, sprint.BoardId);
 		if (sprint.Sprint is not { } active)
 		{
-			return state with { Message = Strings.NoActiveSprint(), HeaderUrl = board };
+			return state with { Message = Strings.NoActiveSprint() };
 		}
 
 		var total = sprint.Total ?? 0;
@@ -218,8 +208,7 @@ internal static class JiraViewStateResolver
 			Progress = total <= 0 ? 0 : Math.Clamp((double)done / total, 0, 1),
 			ProgressText = Strings.SprintProgress(done.ToString("N0", CultureInfo.CurrentCulture),
 				total.ToString("N0", CultureInfo.CurrentCulture)),
-			Remaining = Remaining(active.EndDate, now, zone),
-			HeaderUrl = board
+			Remaining = Remaining(active.EndDate, now, zone)
 		};
 	}
 
