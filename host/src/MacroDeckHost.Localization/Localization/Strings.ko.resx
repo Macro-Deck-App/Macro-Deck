@@ -21042,6 +21042,9 @@ Macro Deck 웹사이트에서 다운로드한 후 설치한 AppImage, DEB 또는
   <data name="Widgets.Appearance.Font.StyleLabel" xml:space="preserve">
     <value>스타일</value>
   </data>
+  <data name="Widgets.Appearance.Font.TypeToFindMore" xml:space="preserve">
+    <value>입력하여 더 많은 글꼴을 찾으세요.</value>
+  </data>
   <data name="Widgets.Appearance.Font.Unchanged" xml:space="preserve">
     <value>변경 없음</value>
   </data>

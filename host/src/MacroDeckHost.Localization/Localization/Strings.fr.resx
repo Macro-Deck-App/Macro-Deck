@@ -21041,6 +21041,9 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
   <data name="Widgets.Appearance.Font.StyleLabel" xml:space="preserve">
     <value>Style</value>
   </data>
+  <data name="Widgets.Appearance.Font.TypeToFindMore" xml:space="preserve">
+    <value>Tape pour trouver d'autres polices.</value>
+  </data>
   <data name="Widgets.Appearance.Font.Unchanged" xml:space="preserve">
     <value>Inchangé</value>
   </data>

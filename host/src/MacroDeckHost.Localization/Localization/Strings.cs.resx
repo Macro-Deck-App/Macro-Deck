@@ -21041,6 +21041,9 @@ Tato přenosná kopie se neaktualizuje sama. Stáhněte přenosný ZIP z webu Ma
   <data name="Widgets.Appearance.Font.StyleLabel" xml:space="preserve">
     <value>Styl</value>
   </data>
+  <data name="Widgets.Appearance.Font.TypeToFindMore" xml:space="preserve">
+    <value>Zadáním názvu najdete další písma.</value>
+  </data>
   <data name="Widgets.Appearance.Font.Unchanged" xml:space="preserve">
     <value>Beze změny</value>
   </data>

@@ -256,6 +256,9 @@ appearance actions to reach them.
 - The font field lists the host's fonts from the `macrodeck.fonts` option source. The desktop editor
   resolves that source for your tree; it is the only host source it resolves for a provider's tree. The
   list includes fonts the user imported and can change while the host runs, so do not cache it.
+- The source answers with at most 2000 faces. A filter matches a font family by part of its name, or one
+  face by its exact id, so the editor searches the rest as the user types and still finds a saved face that
+  is not on the first page. Older Macro Deck releases list every face in one answer.
 - A choice whose options carry a `fontFaceId` entry in `Metadata` is drawn by the desktop editor as a
   searchable list that shows each option in that face, loaded once the row scrolls into view. It is a
   rendering hint only: the stored value is still the option's `Value`, and a client that does not know the

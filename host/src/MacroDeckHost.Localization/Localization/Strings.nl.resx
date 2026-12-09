@@ -21042,6 +21042,9 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
   <data name="Widgets.Appearance.Font.StyleLabel" xml:space="preserve">
     <value>Stijl</value>
   </data>
+  <data name="Widgets.Appearance.Font.TypeToFindMore" xml:space="preserve">
+    <value>Typ om meer lettertypen te vinden.</value>
+  </data>
   <data name="Widgets.Appearance.Font.Unchanged" xml:space="preserve">
     <value>Ongewijzigd</value>
   </data>

@@ -9765,6 +9765,7 @@ export const AppStrings = {
 				PositionTop: 'macrodeck.app:Widgets.Appearance.Font.PositionTop',
 				SizeLabel: 'macrodeck.app:Widgets.Appearance.Font.SizeLabel',
 				StyleLabel: 'macrodeck.app:Widgets.Appearance.Font.StyleLabel',
+				TypeToFindMore: 'macrodeck.app:Widgets.Appearance.Font.TypeToFindMore',
 				Unchanged: 'macrodeck.app:Widgets.Appearance.Font.Unchanged',
 			},
 			Icon: {
@@ -18539,6 +18540,7 @@ export const AppStringsDefaults: Readonly<Record<string, string>> = {
 	'macrodeck.app:Widgets.Appearance.Font.PositionTop': 'Top',
 	'macrodeck.app:Widgets.Appearance.Font.SizeLabel': 'Size (%)',
 	'macrodeck.app:Widgets.Appearance.Font.StyleLabel': 'Style',
+	'macrodeck.app:Widgets.Appearance.Font.TypeToFindMore': 'Type to find more fonts.',
 	'macrodeck.app:Widgets.Appearance.Font.Unchanged': 'Unchanged',
 	'macrodeck.app:Widgets.Appearance.Icon.Appearance': 'Icon appearance',
 	'macrodeck.app:Widgets.Appearance.Icon.AppearanceAutomatic': 'Automatic',

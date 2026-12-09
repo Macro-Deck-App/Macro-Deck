@@ -21042,6 +21042,9 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
   <data name="Widgets.Appearance.Font.StyleLabel" xml:space="preserve">
     <value>樣式</value>
   </data>
+  <data name="Widgets.Appearance.Font.TypeToFindMore" xml:space="preserve">
+    <value>輸入以尋找更多字型。</value>
+  </data>
   <data name="Widgets.Appearance.Font.Unchanged" xml:space="preserve">
     <value>不變更</value>
   </data>

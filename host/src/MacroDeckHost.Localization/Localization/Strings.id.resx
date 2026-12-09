@@ -21042,6 +21042,9 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
   <data name="Widgets.Appearance.Font.StyleLabel" xml:space="preserve">
     <value>Gaya</value>
   </data>
+  <data name="Widgets.Appearance.Font.TypeToFindMore" xml:space="preserve">
+    <value>Ketik untuk menemukan font lainnya.</value>
+  </data>
   <data name="Widgets.Appearance.Font.Unchanged" xml:space="preserve">
     <value>Tidak diubah</value>
   </data>
