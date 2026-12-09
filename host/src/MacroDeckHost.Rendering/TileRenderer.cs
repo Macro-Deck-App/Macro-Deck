@@ -97,24 +97,12 @@ public sealed class TileRenderer
 		var client = LayoutUnit.SnapSizeToPixel(box.Width - border.Horizontal - box.ScrollbarRight, clientLeft);
 		var scroll = LayoutUnit.SnapSizeToPixel(box.ScrollableWidth, clientLeft);
 		var natural = pipeline.NaturalWidth(text, null);
-		var unclamped = UnclampedHeight(pipeline, text);
+		var unclamped = pipeline.UnclampedHeight(text);
 		return new TextLayout(text.TextContent(),
 			natural,
 			box.Width.Value,
 			scroll > client,
 			unclamped > box.Height.Value + 0.5,
 			style.FontSize);
-	}
-
-	private static double UnclampedHeight(TilePipeline pipeline, Element text)
-	{
-		var style = text.Computed;
-		var padding = LayoutEngine.Padding(style, null);
-		var border = LayoutEngine.Border(style);
-		var content = (text.Box.Width - padding.Horizontal - border.Horizontal).ClampNegativeToZero();
-		var lines = InlineLayout.HasInlineContent(text) ? pipeline.Engine.Inline.BuildLines(text, content).Count : 0;
-		var (ascent, descent) = pipeline.Engine.LineMetrics(text);
-		var height = (ascent + descent) * lines + padding.Vertical + border.Vertical;
-		return height.Value;
 	}
 }
