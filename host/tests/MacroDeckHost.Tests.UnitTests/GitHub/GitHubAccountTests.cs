@@ -21,6 +21,7 @@ internal sealed class GitHubAccountTests
 	private GitHubHttpHandler _http = null!;
 	private bool _failing;
 	private bool _revoked;
+	private IDisposable? _closeDuringFetch;
 	private List<GitHubAccount> _accounts = null!;
 
 	[SetUp]
@@ -30,21 +31,30 @@ internal sealed class GitHubAccountTests
 		_hub = new GitHubHub();
 		_failing = false;
 		_revoked = false;
+		_closeDuringFetch = null;
 		_accounts = [];
 		_http = new GitHubHttpHandler
 		{
-			Respond = request => request.Path switch
+			Respond = request =>
 			{
-				_ when _revoked => GitHubHttpHandler.Json(HttpStatusCode.Unauthorized, "{}"),
-				"/user" => GitHubHttpHandler.Json(HttpStatusCode.OK, GitHubTestClients.ViewerJson),
-				"/notifications" when _failing => GitHubHttpHandler.Json(HttpStatusCode.BadGateway, "{}"),
-				"/notifications" when request.IfNoneMatch == "\"n1\"" => GitHubHttpHandler.Json(
-					HttpStatusCode.NotModified,
-					string.Empty),
-				"/notifications" => GitHubHttpHandler.Json(HttpStatusCode.OK,
-					Notification(request),
-					("ETag", "\"n1\"")),
-				_ => GitHubHttpHandler.Json(HttpStatusCode.NotFound, "{}")
+				if (request.Path == "/notifications")
+				{
+					Interlocked.Exchange(ref _closeDuringFetch, null)?.Dispose();
+				}
+
+				return request.Path switch
+				{
+					_ when _revoked => GitHubHttpHandler.Json(HttpStatusCode.Unauthorized, "{}"),
+					"/user" => GitHubHttpHandler.Json(HttpStatusCode.OK, GitHubTestClients.ViewerJson),
+					"/notifications" when _failing => GitHubHttpHandler.Json(HttpStatusCode.BadGateway, "{}"),
+					"/notifications" when request.IfNoneMatch == "\"n1\"" => GitHubHttpHandler.Json(
+						HttpStatusCode.NotModified,
+						string.Empty),
+					"/notifications" => GitHubHttpHandler.Json(HttpStatusCode.OK,
+						Notification(request),
+						("ETag", "\"n1\"")),
+					_ => GitHubHttpHandler.Json(HttpStatusCode.NotFound, "{}")
+				};
 			}
 		};
 	}
@@ -57,6 +67,7 @@ internal sealed class GitHubAccountTests
 			await account.DisposeAsync();
 		}
 
+		_closeDuringFetch?.Dispose();
 		_http.Dispose();
 	}
 
@@ -67,6 +78,62 @@ internal sealed class GitHubAccountTests
 		using var first = _hub.Subscribe(WorkId, _notifications);
 		using var second = _hub.Subscribe(WorkId, _notifications);
 
+		await work.PollAsync(CancellationToken.None);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(_http.To("/notifications"), Has.Count.EqualTo(1));
+			Assert.That(_hub.Result(WorkId, _notifications)?.As<GitHubNotifications>()?.Items, Has.Count.EqualTo(1));
+		});
+	}
+
+	[Test]
+	public async Task A_widget_that_subscribes_again_gets_its_data_at_the_next_poll_not_after_the_interval()
+	{
+		var work = Account(WorkId, "work-token");
+		var before = _hub.Subscribe(WorkId, _notifications);
+		await work.PollAsync(CancellationToken.None);
+		before.Dispose();
+
+		using var after = _hub.Subscribe(WorkId, _notifications);
+		_time.Advance(TimeSpan.FromSeconds(5));
+		await work.PollAsync(CancellationToken.None);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(_http.To("/notifications"), Has.Count.EqualTo(2));
+			Assert.That(_hub.Result(WorkId, _notifications)?.As<GitHubNotifications>()?.Items, Has.Count.EqualTo(1));
+		});
+	}
+
+	[Test]
+	public async Task A_widget_closed_while_its_data_is_being_fetched_gets_it_when_it_subscribes_again()
+	{
+		var work = Account(WorkId, "work-token");
+		_closeDuringFetch = _hub.Subscribe(WorkId, _notifications);
+		await work.PollAsync(CancellationToken.None);
+
+		using var after = _hub.Subscribe(WorkId, _notifications);
+		_time.Advance(TimeSpan.FromSeconds(5));
+		await work.PollAsync(CancellationToken.None);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(_http.To("/notifications"), Has.Count.EqualTo(2));
+			Assert.That(_hub.Result(WorkId, _notifications)?.As<GitHubNotifications>()?.Items, Has.Count.EqualTo(1));
+		});
+	}
+
+	[Test]
+	public async Task A_widget_closing_while_another_still_shows_the_demand_does_not_refetch_early()
+	{
+		var work = Account(WorkId, "work-token");
+		var closing = _hub.Subscribe(WorkId, _notifications);
+		using var staying = _hub.Subscribe(WorkId, _notifications);
+		await work.PollAsync(CancellationToken.None);
+		closing.Dispose();
+
+		_time.Advance(TimeSpan.FromSeconds(5));
 		await work.PollAsync(CancellationToken.None);
 
 		Assert.Multiple(() =>
