@@ -26,6 +26,8 @@ internal static class GitHubSecurityAlertsView
 
 	private static readonly string[] _counted = [Options.Critical, Options.High, Options.Medium, Options.Low];
 
+	private static readonly UiLength _narrowLabelFloor = UiLength.Capped(0.07, 8.4);
+
 	public static UiElement Body(GitHubWidgetViewContext context, Options options)
 	{
 		ArgumentNullException.ThrowIfNull(context);
@@ -37,7 +39,8 @@ internal static class GitHubSecurityAlertsView
 			() => GitHubWidgetParts.Tiered("alerts",
 				() => view.Counter("small"),
 				new GitHubTier("large", 1.5, 2.5, () => view.Combined("large", 6, true)),
-				new GitHubTier("tall", null, 1.5, () => view.Combined("tall", 3, false)),
+				new GitHubTier("tall", 1.5, 1.5, () => view.Combined("tall", 3, false)),
+				new GitHubTier("narrow", null, 1.5, () => view.Combined("narrow", 3, false, true)),
 				new GitHubTier("wide", 1.5, null, () => view.Combined("wide", 1, true))));
 	}
 
@@ -165,7 +168,7 @@ internal static class GitHubSecurityAlertsView
 				OpenSecurity);
 		}
 
-		public UiStack Combined(string key, int maximum, bool times)
+		public UiStack Combined(string key, int maximum, bool times, bool narrow = false)
 		{
 			return new UiStack
 			{
@@ -175,7 +178,7 @@ internal static class GitHubSecurityAlertsView
 				Fill = true,
 				Children =
 				[
-					Counts("counts"),
+					Counts("counts", narrow),
 					GitHubWidgetLines.List("lines",
 						() => Lines(context.State.Value, options),
 						maximum,
@@ -186,7 +189,33 @@ internal static class GitHubSecurityAlertsView
 			};
 		}
 
-		private UiStack Counts(string key)
+		private UiStack Counts(string key, bool narrow)
+		{
+			var shown = _counted.Where(options.Shows).ToList();
+			UiEventHandler[] press = [UiEventHandler.On(UiComponentEvents.Press, _ => OpenSecurity())];
+			if (!narrow || shown.Count <= 2)
+			{
+				return Row(key, shown, narrow) with { Events = press };
+			}
+
+			return new UiStack
+			{
+				Key = key,
+				Direction = UiComponentDirections.Vertical,
+				Gap = GitHubWidgetStyle.Gap,
+				Events = press,
+				Children =
+				[
+					Row("top", shown[..2], true),
+					Row("bottom", shown[2..], true) with
+					{
+						Justify = shown.Count == 3 ? UiComponentJustify.Center : UiComponentJustify.SpaceBetween
+					}
+				]
+			};
+		}
+
+		private UiStack Row(string key, List<string> severities, bool narrow)
 		{
 			return new UiStack
 			{
@@ -194,12 +223,11 @@ internal static class GitHubSecurityAlertsView
 				Direction = UiComponentDirections.Horizontal,
 				Justify = UiComponentJustify.SpaceBetween,
 				Gap = GitHubWidgetStyle.Gap,
-				Events = [UiEventHandler.On(UiComponentEvents.Press, _ => OpenSecurity())],
-				Children = [.. _counted.Where(options.Shows).Select(Count)]
+				Children = [.. severities.Select(severity => Count(severity, narrow))]
 			};
 		}
 
-		private UiStack Count(string severity)
+		private UiStack Count(string severity, bool narrow)
 		{
 			return new UiStack
 			{
@@ -225,6 +253,7 @@ internal static class GitHubSecurityAlertsView
 						Key = "label",
 						Text = SeverityName(severity),
 						Size = GitHubWidgetStyle.SmallText,
+						MinSize = narrow ? _narrowLabelFloor : UiSize.None(),
 						Role = UiComponentTextRoles.Muted,
 						Align = UiComponentAlignments.Center,
 						MaxLines = 1
