@@ -140,6 +140,11 @@ internal static class GitHubProjectView
 						StringComparison.Ordinal));
 			}
 
+			string Count()
+			{
+				return GitHubWidgetStyle.AtLeast(Find()?.Count ?? 0, GitHubProjectOptions.Partial(Project));
+			}
+
 			return new UiStack
 			{
 				Key = key,
@@ -164,12 +169,13 @@ internal static class GitHubProjectView
 					new UiTextRun
 					{
 						Key = "count",
-						Text = UiText.From(() => GitHubWidgetStyle.AtLeast(Find()?.Count ?? 0,
-							GitHubProjectOptions.Partial(Project))),
+						Text = UiText.From(() => Count()),
 						Size = GitHubWidgetStyle.SmallText,
 						Weight = UiComponentTextWeights.SemiBold,
 						Role = UiComponentTextRoles.Secondary,
-						MaxLines = 1
+						Align = UiComponentAlignments.End,
+						MaxLines = 1,
+						Digits = UiValue.From(() => GitHubWidgetStyle.Reserve(Count()))
 					}
 				]
 			};

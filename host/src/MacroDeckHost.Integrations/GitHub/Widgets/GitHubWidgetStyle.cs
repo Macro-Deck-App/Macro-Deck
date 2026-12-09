@@ -53,6 +53,12 @@ internal static class GitHubWidgetStyle
 		return capped ? Compact(value) + "+" : Compact(value);
 	}
 
+	// The layout does not measure text along a row, so a figure beside a filling text reserves its own digits.
+	public static double Reserve(string? figure)
+	{
+		return figure is { Length: > 0 } ? figure.Length + 0.5 : 0;
+	}
+
 	public static string Compact(long value)
 	{
 		var magnitude = Math.Abs(value);

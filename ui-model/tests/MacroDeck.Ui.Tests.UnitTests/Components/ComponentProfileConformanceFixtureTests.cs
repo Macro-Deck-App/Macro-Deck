@@ -59,6 +59,7 @@ public class ComponentProfileConformanceFixtureTests
 		yield return "conformance-video-stream-tree.json";
 		yield return "conformance-text-fit-tree.json";
 		yield return "conformance-todo-header-tree.json";
+		yield return "conformance-github-rows-tree.json";
 		yield return "conformance-segmented-vertical-tree.json";
 		yield return "conformance-action-button-labels-preset-tree.json";
 		yield return "conformance-action-button-labels-preset-boxed-tree.json";
@@ -641,6 +642,41 @@ public class ComponentProfileConformanceFixtureTests
 				Is.False,
 				"giving the count a mainSize is the fix, and the fixture pins the header before it");
 			Assert.That(nodes["todo.header.count"].Properties["text"].GetString(), Is.EqualTo("128"));
+		});
+	}
+
+	[Test]
+	public void No_github_row_cuts_off_the_number_or_count_beside_its_filling_text()
+	{
+		using var measured = JsonDocument.Parse(File.ReadAllText(Path.Combine(FixtureDirectory(),
+			"conformance-github-rows-measured.json")));
+		var figures = new List<string>();
+		var cut = new List<string>();
+
+		foreach (var scene in measured.RootElement.GetProperty("cases").EnumerateArray())
+		{
+			var tile = scene.GetProperty("tile");
+			foreach (var node in scene.GetProperty("nodes")
+				.EnumerateObject()
+				.Where(node => node.Name.EndsWith(".leading", StringComparison.Ordinal)
+					|| node.Name.EndsWith(".count", StringComparison.Ordinal)))
+			{
+				foreach (var text in node.Value.GetProperty("texts").EnumerateArray())
+				{
+					figures.Add(node.Name);
+					if (text.GetProperty("truncated").GetProperty("x").GetBoolean())
+					{
+						cut.Add($"{node.Name} \"{text.GetProperty("text").GetString()}\" at "
+							+ $"{tile.GetProperty("width")}x{tile.GetProperty("height")}");
+					}
+				}
+			}
+		}
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(figures, Does.Contain("rows.issue.leading").And.Contain("rows.project.count"));
+			Assert.That(cut, Is.Empty, "a figure beside a fill text has to reserve its own room");
 		});
 	}
 

@@ -1,4 +1,5 @@
 using MacroDeck.Sdk.Ui;
+using MacroDeck.Ui.Components;
 using MacroDeck.Ui.Model.Nodes;
 using MacroDeckHost.Application.Ui.Resources;
 using MacroDeckHost.Integrations.GitHub;
@@ -95,6 +96,103 @@ internal sealed class GitHubSecurityAlertsWidgetTests
 			Assert.That(CalendarTree.Texts(large).Where(order.Contains), Is.EqualTo(order));
 			Assert.That(CalendarTree.Texts(large), Does.Contain("Dependabot · octocat/hello-world"));
 		});
+	}
+
+	[TestCase(1, 2)]
+	[TestCase(1, 3)]
+	public async Task A_one_cell_wide_tile_shows_four_counts_as_two_rows_of_two(int columns, int rows)
+	{
+		await using var session = await OpenAsync(new { account = WorkId, repositories = Repository });
+		Publish(GitHubDemandKind.DependabotAlerts,
+			Alert(1, "dependabot", "critical", "Prototype pollution"),
+			Alert(2, "dependabot", "medium", "Regular expression denial of service"));
+		Publish(GitHubDemandKind.CodeScanningAlerts);
+		Publish(GitHubDemandKind.SecretScanningAlerts);
+		var counts = CalendarTree.Get(Drawn(Root(session), columns, rows), "counts");
+		string[][] expected = [["1", "Critical", "0", "High"], ["1", "Medium", "0", "Low"]];
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(Rows(counts), Is.EqualTo(expected));
+			Assert.That(Justify(counts.Children[1]), Is.EqualTo(UiComponentJustify.SpaceBetween));
+			Assert.That(CalendarTree.IsPressable(counts), Is.True);
+			Assert.That(Labels(counts).Select(MayShrink), Is.All.True);
+		});
+	}
+
+	[Test]
+	public async Task A_one_cell_wide_tile_centres_the_third_count_under_the_first_two()
+	{
+		await using var session = await OpenAsync(new
+		{
+			account = WorkId,
+			repositories = Repository,
+			types = "dependabot",
+			severities = new[] { "critical", "high", "low" }
+		});
+		Publish(GitHubDemandKind.DependabotAlerts, Alert(1, "dependabot", "low", "Minor issue"));
+		var counts = CalendarTree.Get(Drawn(Root(session), 1, 2), "counts");
+		string[][] expected = [["0", "Critical", "0", "High"], ["1", "Low"]];
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(Rows(counts), Is.EqualTo(expected));
+			Assert.That(Justify(counts.Children[1]), Is.EqualTo(UiComponentJustify.Center));
+		});
+	}
+
+	[TestCase("critical", "high")]
+	[TestCase("critical")]
+	public async Task A_one_cell_wide_tile_keeps_one_or_two_counts_in_one_row(params string[] severities)
+	{
+		await using var session = await OpenAsync(new
+		{
+			account = WorkId, repositories = Repository, types = "dependabot", severities
+		});
+		Publish(GitHubDemandKind.DependabotAlerts, Alert(1, "dependabot", "critical", "Prototype pollution"));
+		var counts = CalendarTree.Get(Drawn(Root(session), 1, 2), "counts");
+		string[] both = ["1", "Critical", "0", "High"];
+		string[][] expected = [both[..(severities.Length * 2)]];
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(Rows(counts), Is.EqualTo(expected));
+			Assert.That(Justify(counts), Is.EqualTo(UiComponentJustify.SpaceBetween));
+		});
+	}
+
+	[TestCase(2, 1)]
+	[TestCase(2, 2)]
+	[TestCase(2, 3)]
+	[TestCase(3, 2)]
+	public async Task Tiles_two_or_more_cells_wide_keep_all_four_counts_in_one_row(int columns, int rows)
+	{
+		await using var session = await OpenAsync(new
+		{
+			account = WorkId, repositories = Repository, types = "dependabot"
+		});
+		Publish(GitHubDemandKind.DependabotAlerts, Alert(1, "dependabot", "critical", "Prototype pollution"));
+		var counts = CalendarTree.Get(Drawn(Root(session), columns, rows), "counts");
+		string[][] expected = [["1", "Critical", "0", "High", "0", "Medium", "0", "Low"]];
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(Rows(counts), Is.EqualTo(expected));
+			Assert.That(Labels(counts).Select(MayShrink), Is.All.False);
+		});
+	}
+
+	[Test]
+	public async Task A_single_count_in_a_wide_tile_stays_where_it_was()
+	{
+		await using var session = await OpenAsync(new
+		{
+			account = WorkId, repositories = Repository, types = "dependabot", severities = new[] { "critical" }
+		});
+		Publish(GitHubDemandKind.DependabotAlerts, Alert(1, "dependabot", "critical", "Prototype pollution"));
+
+		Assert.That(Justify(CalendarTree.Get(Drawn(Root(session), 2, 2), "counts")),
+			Is.EqualTo(UiComponentJustify.SpaceBetween));
 	}
 
 	[Test]
@@ -236,6 +334,43 @@ internal sealed class GitHubSecurityAlertsWidgetTests
 	private void Publish(GitHubDemandKind kind, params GitHubSecurityAlert[] alerts)
 	{
 		_hub.Publish(WorkId, Demand(kind), new GitHubDemandResult { Data = GitHubList.From(alerts) });
+	}
+
+	private static UiNode Drawn(UiNode root, int columns, int rows)
+	{
+		var tiers = CalendarTree.Get(root, "alerts");
+		var index = UiResponsiveSelection.SelectChild(tiers.Properties[UiComponentProperties.Variants],
+			tiers.Children.Count,
+			columns - 0.2,
+			rows - 0.4);
+
+		return tiers.Children[index];
+	}
+
+	private static string[][] Rows(UiNode counts)
+	{
+		var single = counts.Children.All(child
+			=> child.Children.Any(part => part.Id.EndsWith(".value", StringComparison.Ordinal)));
+		return single
+			? [[.. CalendarTree.Texts(counts)]]
+			: [.. counts.Children.Select(row => CalendarTree.Texts(row).ToArray())];
+	}
+
+	private static IEnumerable<UiNode> Labels(UiNode counts)
+	{
+		return CalendarTree.Flatten(counts).Where(node => node.Id.EndsWith(".label", StringComparison.Ordinal));
+	}
+
+	private static bool MayShrink(UiNode label)
+	{
+		return label.Properties.ContainsKey(UiComponentProperties.MinSize);
+	}
+
+	private static string? Justify(UiNode node)
+	{
+		return node.Properties.TryGetValue(UiComponentProperties.Justify, out var justify)
+			? justify.GetString()
+			: null;
 	}
 
 	private static UiNode Root(IUiSession session)
