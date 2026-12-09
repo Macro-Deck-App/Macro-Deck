@@ -21042,6 +21042,9 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
   <data name="Widgets.Appearance.Font.StyleLabel" xml:space="preserve">
     <value>Stil</value>
   </data>
+  <data name="Widgets.Appearance.Font.TypeToFindMore" xml:space="preserve">
+    <value>Daha fazla yazı tipi bulmak için yazın.</value>
+  </data>
   <data name="Widgets.Appearance.Font.Unchanged" xml:space="preserve">
     <value>Değişmedi</value>
   </data>

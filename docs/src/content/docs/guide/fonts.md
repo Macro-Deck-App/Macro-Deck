@@ -14,7 +14,8 @@ import it under **Library > Fonts**.
 
 Each imported font is listed with a sample in its own typeface. It then appears in the font pickers
 alongside the installed fonts, for example in a button's label settings, where you can type to search the
-list and every font is shown in its own typeface. It is drawn on every connected
+list and every font is shown in its own typeface. On a computer with thousands of fonts the list shows the
+first ones, and typing part of a name finds the others. It is drawn on every connected
 device: the Macro Deck app, the web client and the Companion app. Hardware decks whose keys Macro Deck
 draws as pictures, such as Stream Deck devices that use key images, draw labels in the app font from
 **Settings > Appearance** instead. Other hardware decks added by plugins draw labels in the plugin's own

@@ -21041,6 +21041,9 @@ Questa copia portatile non si aggiorna da sola. Scarica lo ZIP portatile dal sit
   <data name="Widgets.Appearance.Font.StyleLabel" xml:space="preserve">
     <value>Stile</value>
   </data>
+  <data name="Widgets.Appearance.Font.TypeToFindMore" xml:space="preserve">
+    <value>Digita per trovare altri caratteri.</value>
+  </data>
   <data name="Widgets.Appearance.Font.Unchanged" xml:space="preserve">
     <value>Invariato</value>
   </data>

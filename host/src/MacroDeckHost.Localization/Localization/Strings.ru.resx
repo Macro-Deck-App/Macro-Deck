@@ -21042,6 +21042,9 @@ Macro Deck установлен из репозитория APT, поэтому 
   <data name="Widgets.Appearance.Font.StyleLabel" xml:space="preserve">
     <value>Стиль</value>
   </data>
+  <data name="Widgets.Appearance.Font.TypeToFindMore" xml:space="preserve">
+    <value>Введите название, чтобы найти другие шрифты.</value>
+  </data>
   <data name="Widgets.Appearance.Font.Unchanged" xml:space="preserve">
     <value>Без изменений</value>
   </data>
