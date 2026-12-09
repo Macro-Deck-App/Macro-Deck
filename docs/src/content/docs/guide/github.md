@@ -161,10 +161,11 @@ and the branch, for example `octocat/hello-world:ci.yml@main`. Pressing a workfl
 
 ### GitHub notifications
 
-Counts and lists your unread notifications. Pressing a notification opens it and marks it as read; **Mark all
-as read** marks every shown notification as read. **Repository** limits it to one repository and **Reasons** to
-notifications for those reasons, for example **Review requested** or **Mention**. It needs a classic token or
-**Sign in with GitHub**.
+Counts and lists your unread notifications. Pressing a notification opens it and marks it as read; **Mark all as
+read** marks every shown notification as read. It sits beside the number of unread notifications or, when that is
+too narrow, below it; when even that does not fit, as in most tiles one cell wide, it is a check mark. **Repository**
+limits it to one repository and **Reasons** to notifications for those reasons, for example **Review requested** or
+**Mention**. It needs a classic token or **Sign in with GitHub**.
 
 ### GitHub repository
 

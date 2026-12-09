@@ -1,5 +1,7 @@
 using System.Net;
 using MacroDeck.Sdk.Ui;
+using MacroDeck.Ui.Components;
+using MacroDeck.Ui.Model.Nodes;
 using MacroDeckHost.Integrations.GitHub.State;
 using MacroDeckHost.Integrations.GitHub.Widgets;
 using MacroDeckHost.Tests.UnitTests.Calendar;
@@ -147,6 +149,50 @@ internal sealed class GitHubNotificationsWidgetTests
 
 		Assert.That(_bench.Http.Requests.Select(request => request.Path),
 			Is.EquivalentTo(new[] { "/notifications/threads/1", "/notifications/threads/2" }));
+	}
+
+	[TestCase("large")]
+	[TestCase("tall")]
+	public async Task Mark_all_as_read_is_named_in_every_header_layout(string tier)
+	{
+		await using var session = await OpenAsync();
+		_bench.Publish(_bench.Demand(), Notifications(Thread("1", "First", "mention")));
+
+		var header = CalendarTree.Get(CalendarTree.Get(GitHubWidgetBench.Root(session), tier), "top");
+		var beside = CalendarTree.Get(CalendarTree.Get(header, "beside"), "markAll");
+		var below = CalendarTree.Get(CalendarTree.Get(header, "below"), "markAll");
+		var compact = CalendarTree.Get(CalendarTree.Get(header, "compact"), "markAll");
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(CalendarTree.Texts(beside), Is.EqualTo(new[] { "Mark all as read" }));
+			Assert.That(CalendarTree.Texts(below), Is.EqualTo(new[] { "Mark all as read" }));
+			Assert.That(CalendarTree.Texts(compact), Is.Empty);
+			Assert.That(AccessibilityLabel(compact), Is.EqualTo("Mark all as read"));
+		});
+	}
+
+	[Test]
+	public async Task The_compact_mark_all_marks_every_shown_thread()
+	{
+		await using var session = await OpenAsync();
+		_bench.Publish(_bench.Demand(),
+			Notifications(Thread("1", "First", "mention"), Thread("2", "Second", "comment")));
+
+		var tall = CalendarTree.Get(GitHubWidgetBench.Root(session), "tall");
+		CalendarTree.Press(session, CalendarTree.Get(CalendarTree.Get(tall, "compact"), "markAll"));
+		await CalendarTree.WaitForAsync(() => !_bench.Refreshes.IsEmpty, "the threads were not marked read");
+
+		Assert.That(_bench.Http.Requests.Select(request => request.Path),
+			Is.EquivalentTo(new[] { "/notifications/threads/1", "/notifications/threads/2" }));
+	}
+
+	private static string? AccessibilityLabel(UiNode node)
+	{
+		return node.Properties.TryGetValue(UiComponentProperties.Modifiers, out var modifiers)
+			&& modifiers.TryGetProperty(UiComponentModifiers.AccessibilityLabel, out var label)
+				? CalendarTree.Resolve(CalendarTree.Read(label))
+				: null;
 	}
 
 	private static GitHubNotifications Notifications(params GitHubNotification[] items)

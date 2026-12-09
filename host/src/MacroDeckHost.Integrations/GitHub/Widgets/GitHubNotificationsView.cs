@@ -77,27 +77,7 @@ internal static class GitHubNotificationsView
 				Fill = true,
 				Children =
 				[
-					new UiStack
-					{
-						Key = "top",
-						Direction = UiComponentDirections.Horizontal,
-						Align = UiComponentAlignments.Center,
-						Gap = GitHubWidgetStyle.Gap,
-						Children =
-						[
-							new UiTextRun
-							{
-								Key = "summary",
-								Text = UiText.Optional(() => Strings.Summary(Shown.Count)),
-								Size = GitHubWidgetStyle.Text,
-								Weight = UiComponentTextWeights.SemiBold,
-								Color = UiValue.From(() => options.Accent),
-								Fill = true,
-								MaxLines = 1
-							},
-							MarkAll("markAll")
-						]
-					},
+					Top("top"),
 					Rows("rows", maximum)
 				]
 			};
@@ -116,39 +96,126 @@ internal static class GitHubNotificationsView
 			};
 		}
 
-		private UiWhen MarkAll(string key)
+		private UiFirstFit Top(string key)
+		{
+			return new UiFirstFit
+			{
+				Key = key,
+				MainSize = GitHubWidgetStyle.TwoLineHeader,
+				Children =
+				[
+					new UiStack
+					{
+						Key = "beside",
+						Direction = UiComponentDirections.Horizontal,
+						Align = UiComponentAlignments.Center,
+						Justify = UiComponentJustify.SpaceBetween,
+						Gap = GitHubWidgetStyle.Gap,
+						Children = [Summary(false), MarkAll(true)]
+					},
+					new UiStack
+					{
+						Key = "below",
+						Direction = UiComponentDirections.Vertical,
+						Justify = UiComponentJustify.Center,
+						Gap = GitHubWidgetStyle.Gap,
+						Children =
+						[
+							Summary(false),
+							new UiStack
+							{
+								Key = "markAllRow",
+								Direction = UiComponentDirections.Horizontal,
+								Children = [MarkAll(true)]
+							}
+						]
+					},
+					new UiStack
+					{
+						Key = "compact",
+						Direction = UiComponentDirections.Horizontal,
+						Align = UiComponentAlignments.Center,
+						Gap = GitHubWidgetStyle.Gap,
+						Children = [Summary(true), MarkAll(false)]
+					}
+				]
+			};
+		}
+
+		private UiTextRun Summary(bool fill)
+		{
+			return new UiTextRun
+			{
+				Key = "summary",
+				Text = UiText.Optional(() => Strings.Summary(Shown.Count)),
+				Size = GitHubWidgetStyle.Text,
+				Weight = UiComponentTextWeights.SemiBold,
+				Color = UiValue.From(() => options.Accent),
+				Fill = fill,
+				MaxLines = 1
+			};
+		}
+
+		private UiWhen MarkAll(bool labelled)
 		{
 			return new UiWhen
 			{
-				Key = key + "Gate",
+				Key = "markAllGate",
 				Condition = () => Shown.Count > 0,
-				Content = () => new UiStack
+				Content = () => labelled ? LabelledMarkAll() : CompactMarkAll()
+			};
+		}
+
+		private UiStack LabelledMarkAll()
+		{
+			return new UiStack
+			{
+				Key = "markAll",
+				Direction = UiComponentDirections.Horizontal,
+				Align = UiComponentAlignments.Center,
+				Gap = GitHubWidgetStyle.CellGap,
+				Events = [UiEventHandler.On(UiComponentEvents.Press, _ => MarkAllRead())],
+				Children =
+				[
+					CheckIcon(),
+					new UiTextRun
+					{
+						Key = "label",
+						Text = ShellStrings.MarkAllRead(),
+						Size = GitHubWidgetStyle.SmallText,
+						Role = UiComponentTextRoles.Secondary,
+						MaxLines = 1
+					}
+				]
+			};
+		}
+
+		private UiModifier CompactMarkAll()
+		{
+			return new UiModifier
+			{
+				Key = "markAllName",
+				AccessibilityLabel = ShellStrings.MarkAllRead(),
+				Child = new UiStack
 				{
-					Key = key,
+					Key = "markAll",
 					Direction = UiComponentDirections.Horizontal,
 					Align = UiComponentAlignments.Center,
-					Gap = GitHubWidgetStyle.CellGap,
 					Events = [UiEventHandler.On(UiComponentEvents.Press, _ => MarkAllRead())],
-					Children =
-					[
-						new UiIcon
-						{
-							Key = "icon",
-							Icon = UiIcons.Check,
-							Size = GitHubWidgetStyle.Icon,
-							MainSize = GitHubWidgetStyle.Icon,
-							Role = UiComponentTextRoles.Secondary
-						},
-						new UiTextRun
-						{
-							Key = "label",
-							Text = ShellStrings.MarkAllRead(),
-							Size = GitHubWidgetStyle.SmallText,
-							Role = UiComponentTextRoles.Secondary,
-							MaxLines = 1
-						}
-					]
+					Children = [CheckIcon()]
 				}
+			};
+		}
+
+		private static UiIcon CheckIcon()
+		{
+			return new UiIcon
+			{
+				Key = "icon",
+				Icon = UiIcons.Check,
+				Size = GitHubWidgetStyle.Icon,
+				MainSize = GitHubWidgetStyle.Icon,
+				Role = UiComponentTextRoles.Secondary
 			};
 		}
 

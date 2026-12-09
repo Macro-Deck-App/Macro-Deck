@@ -43,6 +43,8 @@ internal static class GitHubWidgetStyle
 
 	public static readonly UiLength CellGap = UiLength.Capped(0.012, 2);
 
+	public static readonly UiLength TwoLineHeader = UiLength.Capped(0.25, 29.5);
+
 	// The layout does not measure text along a row, so a trailing time keeps a width that fits its longest translation.
 	public static readonly UiLength TimeColumn = UiLength.Capped(0.8, 96);
 

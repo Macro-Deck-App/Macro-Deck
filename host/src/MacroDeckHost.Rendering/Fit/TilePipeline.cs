@@ -19,6 +19,12 @@ internal sealed class TilePipeline
 
 	private const double NudgeFactor = 0.995;
 
+	private const double FitTolerance = 0.5;
+
+	private const double TextWidthTolerance = 0.01;
+
+	private const double DescenderEm = 0.4;
+
 	private readonly StyleResolver _styles;
 
 	private readonly LayoutEngine _layout;
@@ -109,6 +115,7 @@ internal sealed class TilePipeline
 	{
 		RelayoutLists();
 		SettleFits();
+		ChooseFirstFits();
 		ScrollAnchoredLists();
 		RoundContentSizedButtons();
 	}
@@ -260,6 +267,112 @@ internal sealed class TilePipeline
 
 		fit.Element.SetStyle("font-size", NodeScope.Px(size));
 		return size;
+	}
+
+	// ui-first-fit.component.ts choose and content-fit.ts contentFits: only visibility moves, so no relayout.
+	private void ChooseFirstFits()
+	{
+		if (Host.FirstFits.Count == 0)
+		{
+			return;
+		}
+
+		foreach (var firstFit in Host.FirstFits)
+		{
+			var candidates = firstFit.Children.Where(child => child.NodeId is not null).ToList();
+			var chosen = candidates.Count - 1;
+			for (var index = 0; index < candidates.Count - 1; index++)
+			{
+				if (ContentFits(candidates[index]))
+				{
+					chosen = index;
+					break;
+				}
+			}
+
+			for (var index = 0; index < candidates.Count; index++)
+			{
+				candidates[index].SetAttribute("data-first-fit-hidden", index == chosen ? null : "");
+			}
+		}
+
+		_styles.ResolveTree(Document);
+	}
+
+	private bool ContentFits(Element candidate)
+	{
+		var texts = new[] { candidate }.Concat(candidate.Descendants())
+			.Where(element => !element.IsText && element.Classes.Contains("widget-text"))
+			.ToList();
+		var slack = texts.Select(text => text.Computed.FontSize * DescenderEm).DefaultIfEmpty(0).Max();
+		var (right, bottom) = OverflowExtent(candidate);
+		if (right > candidate.Box.Width.Value + FitTolerance
+			|| bottom > candidate.Box.Height.Value + FitTolerance + slack)
+		{
+			return false;
+		}
+
+		return texts.All(TextFits);
+	}
+
+	// The browser's scrollWidth and scrollHeight: descendants count unless a clipping ancestor holds them.
+	private static (double Right, double Bottom) OverflowExtent(Element candidate)
+	{
+		var right = 0d;
+		var bottom = 0d;
+		var pending = new Stack<Element>(candidate.Children);
+		while (pending.Count > 0)
+		{
+			var element = pending.Pop();
+			if (element.IsText || !element.Box.Displayed)
+			{
+				continue;
+			}
+
+			var rect = Geometry.BoundingRect(element, candidate);
+			right = Math.Max(right, rect.X + rect.Width);
+			bottom = Math.Max(bottom, rect.Y + rect.Height);
+			if (!element.Computed.ClipsOverflow)
+			{
+				foreach (var child in element.Children)
+				{
+					pending.Push(child);
+				}
+			}
+		}
+
+		return (right, bottom);
+	}
+
+	private bool TextFits(Element text)
+	{
+		if (UnclampedHeight(text) > text.Box.Height.Value + FitTolerance)
+		{
+			return false;
+		}
+
+		if (text.Computed.WhiteSpace != "nowrap")
+		{
+			return true;
+		}
+
+		var style = text.Computed;
+		var natural = _layout.Inline.MaxContent(text)
+			+ LayoutEngine.Padding(style, null).Horizontal
+			+ LayoutEngine.Border(style).Horizontal;
+		return natural.Value <= text.Box.Width.Value + TextWidthTolerance;
+	}
+
+	public double UnclampedHeight(Element text)
+	{
+		var style = text.Computed;
+		var padding = LayoutEngine.Padding(style, null);
+		var border = LayoutEngine.Border(style);
+		var content = (text.Box.Width - padding.Horizontal - border.Horizontal).ClampNegativeToZero();
+		var lines = InlineLayout.HasInlineContent(text) ? _layout.Inline.BuildLines(text, content).Count : 0;
+		var (ascent, descent) = _layout.LineMetrics(text);
+		var height = (ascent + descent) * lines + padding.Vertical + border.Vertical;
+		return height.Value;
 	}
 
 	public double NaturalWidth(Element element, double? fontSize)
