@@ -46,6 +46,7 @@ lays out from it:
 | `conformance-text-fit-tree.json` | the wire form of the text a browser has to squeeze, cut off or clamp - see below; it has no layout table, only a measured file |
 | `conformance-todo-header-tree.json` | the Todo List header before its fix: a count with no `mainSize` beside a `fill` title, where the browser shrinks the count and "128" is cut off |
 | `conformance-clock-widget-tree.json` | the default Clock widget exactly as the host builds it - a fitted time with seconds and a date in the widget's own padding; it has no layout table, only a measured file |
+| `conformance-github-rows-tree.json` | GitHub widget rows exactly as the host builds them - an issue row with its number, the status indicator row, the security counters and a Project status row with the widest count, "500+" - so a number or count beside a `fill` text is never cut off; it has no layout table, only a measured file |
 | `conformance-action-button-labels-<case>-tree.json` | thirteen Action Buttons with freely placed or several labels exactly as the host sent them - see below; they have no layout table, only measured files |
 | `measured-scenes.json` | which trees are measured, at which tiles and bases, with which face |
 | `<scene>-measured.json` | what headless Chrome **lays out** from each tree: every node's box, and each text's natural width, given width and whether it is cut off - generated, never hand-edited |

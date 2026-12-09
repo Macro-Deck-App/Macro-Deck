@@ -1,0 +1,1310 @@
+{
+  "tree": "conformance-github-rows-tree.json",
+  "font": {
+    "file": "docs/public/fonts/Anta-Regular.ttf",
+    "sha256": "41f90e2186aa835a104001e994471164fac015738bdf3f45b608b3154e0e8016"
+  },
+  "timeZone": "UTC",
+  "chrome": "HeadlessChrome/156.0.8078.4",
+  "cases": [
+    {
+      "tile": {
+        "width": 252,
+        "height": 252
+      },
+      "basis": 120,
+      "nodes": {
+        "rows": {
+          "type": "ui.stack",
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 252,
+            "height": 252
+          }
+        },
+        "rows.issue": {
+          "type": "ui.stack",
+          "box": {
+            "x": 12,
+            "y": 12,
+            "width": 228,
+            "height": 20.39
+          }
+        },
+        "rows.issue.dot": {
+          "type": "ui.modifier",
+          "box": {
+            "x": 12,
+            "y": 18.69,
+            "width": 5.91,
+            "height": 7
+          }
+        },
+        "rows.issue.dot.shape": {
+          "type": "ui.shape",
+          "box": {
+            "x": 12,
+            "y": 18.69,
+            "width": 5.91,
+            "height": 7
+          }
+        },
+        "rows.issue.leading": {
+          "type": "ui.text",
+          "box": {
+            "x": 21.91,
+            "y": 15.55,
+            "width": 34.25,
+            "height": 13.28
+          },
+          "texts": [
+            {
+              "text": "#1347",
+              "naturalWidth": 27.73,
+              "givenWidth": 34.25,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        },
+        "rows.issue.content": {
+          "type": "ui.stack",
+          "box": {
+            "x": 60.16,
+            "y": 12,
+            "width": 179.84,
+            "height": 20.39
+          }
+        },
+        "rows.issue.content.title": {
+          "type": "ui.text",
+          "box": {
+            "x": 60.16,
+            "y": 9.83,
+            "width": 179.84,
+            "height": 15.23
+          },
+          "texts": [
+            {
+              "text": "Crash when the config file is empty",
+              "naturalWidth": 179.73,
+              "givenWidth": 179.84,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        },
+        "rows.issue.content.detail": {
+          "type": "ui.text",
+          "box": {
+            "x": 60.16,
+            "y": 21,
+            "width": 179.84,
+            "height": 13.28
+          },
+          "texts": [
+            {
+              "text": "octocat/hello-world",
+              "naturalWidth": 89.52,
+              "givenWidth": 179.84,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        },
+        "rows.status": {
+          "type": "ui.stack",
+          "box": {
+            "x": 12,
+            "y": 38.98,
+            "width": 228,
+            "height": 11.41
+          }
+        },
+        "rows.status.dot": {
+          "type": "ui.modifier",
+          "box": {
+            "x": 12,
+            "y": 41.19,
+            "width": 7,
+            "height": 7
+          }
+        },
+        "rows.status.dot.shape": {
+          "type": "ui.shape",
+          "box": {
+            "x": 12,
+            "y": 41.19,
+            "width": 7,
+            "height": 7
+          }
+        },
+        "rows.status.indicator": {
+          "type": "ui.text",
+          "box": {
+            "x": 23,
+            "y": 36.72,
+            "width": 111.72,
+            "height": 15.94
+          },
+          "texts": [
+            {
+              "text": "Minor service outage",
+              "naturalWidth": 111.72,
+              "givenWidth": 111.72,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        },
+        "rows.counts": {
+          "type": "ui.stack",
+          "box": {
+            "x": 12,
+            "y": 56.98,
+            "width": 228,
+            "height": 23.5
+          }
+        },
+        "rows.counts.critical": {
+          "type": "ui.stack",
+          "box": {
+            "x": 12,
+            "y": 56.98,
+            "width": 30.75,
+            "height": 23.5
+          }
+        },
+        "rows.counts.critical.value": {
+          "type": "ui.text",
+          "box": {
+            "x": 25.09,
+            "y": 54.19,
+            "width": 4.56,
+            "height": 19.59
+          },
+          "texts": [
+            {
+              "text": "1",
+              "naturalWidth": 4.56,
+              "givenWidth": 4.56,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        },
+        "rows.counts.critical.label": {
+          "type": "ui.text",
+          "box": {
+            "x": 12,
+            "y": 69.09,
+            "width": 30.75,
+            "height": 13.28
+          },
+          "texts": [
+            {
+              "text": "Critical",
+              "naturalWidth": 30.75,
+              "givenWidth": 30.75,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        },
+        "rows.counts.high": {
+          "type": "ui.stack",
+          "box": {
+            "x": 84.58,
+            "y": 56.98,
+            "width": 19.67,
+            "height": 23.5
+          }
+        },
+        "rows.counts.high.value": {
+          "type": "ui.text",
+          "box": {
+            "x": 92.13,
+            "y": 54.19,
+            "width": 4.56,
+            "height": 19.59
+          },
+          "texts": [
+            {
+              "text": "1",
+              "naturalWidth": 4.56,
+              "givenWidth": 4.56,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        },
+        "rows.counts.high.label": {
+          "type": "ui.text",
+          "box": {
+            "x": 84.58,
+            "y": 69.09,
+            "width": 19.67,
+            "height": 13.28
+          },
+          "texts": [
+            {
+              "text": "High",
+              "naturalWidth": 19.67,
+              "givenWidth": 19.67,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        },
+        "rows.counts.medium": {
+          "type": "ui.stack",
+          "box": {
+            "x": 146.06,
+            "y": 56.98,
+            "width": 33.88,
+            "height": 23.5
+          }
+        },
+        "rows.counts.medium.value": {
+          "type": "ui.text",
+          "box": {
+            "x": 160.72,
+            "y": 54.19,
+            "width": 4.56,
+            "height": 19.59
+          },
+          "texts": [
+            {
+              "text": "1",
+              "naturalWidth": 4.56,
+              "givenWidth": 4.56,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        },
+        "rows.counts.medium.label": {
+          "type": "ui.text",
+          "box": {
+            "x": 146.06,
+            "y": 69.09,
+            "width": 33.88,
+            "height": 13.28
+          },
+          "texts": [
+            {
+              "text": "Medium",
+              "naturalWidth": 33.88,
+              "givenWidth": 33.88,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        },
+        "rows.counts.low": {
+          "type": "ui.stack",
+          "box": {
+            "x": 221.77,
+            "y": 56.98,
+            "width": 18.23,
+            "height": 23.5
+          }
+        },
+        "rows.counts.low.value": {
+          "type": "ui.text",
+          "box": {
+            "x": 226.28,
+            "y": 54.19,
+            "width": 9.19,
+            "height": 19.59
+          },
+          "texts": [
+            {
+              "text": "0",
+              "naturalWidth": 9.19,
+              "givenWidth": 9.19,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        },
+        "rows.counts.low.label": {
+          "type": "ui.text",
+          "box": {
+            "x": 221.77,
+            "y": 69.09,
+            "width": 18.23,
+            "height": 13.28
+          },
+          "texts": [
+            {
+              "text": "Low",
+              "naturalWidth": 18.23,
+              "givenWidth": 18.23,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        },
+        "rows.project": {
+          "type": "ui.stack",
+          "box": {
+            "x": 12,
+            "y": 87.08,
+            "width": 228,
+            "height": 9.5
+          }
+        },
+        "rows.project.dot": {
+          "type": "ui.modifier",
+          "box": {
+            "x": 12,
+            "y": 88.33,
+            "width": 6.11,
+            "height": 7
+          }
+        },
+        "rows.project.dot.shape": {
+          "type": "ui.shape",
+          "box": {
+            "x": 12,
+            "y": 88.33,
+            "width": 6.11,
+            "height": 7
+          }
+        },
+        "rows.project.name": {
+          "type": "ui.text",
+          "box": {
+            "x": 22.11,
+            "y": 85.19,
+            "width": 185.86,
+            "height": 13.28
+          },
+          "texts": [
+            {
+              "text": "Todo",
+              "naturalWidth": 21.56,
+              "givenWidth": 185.86,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        },
+        "rows.project.count": {
+          "type": "ui.text",
+          "box": {
+            "x": 211.97,
+            "y": 85.19,
+            "width": 28.03,
+            "height": 13.28
+          },
+          "texts": [
+            {
+              "text": "500+",
+              "naturalWidth": 24.53,
+              "givenWidth": 28.03,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tile": {
+        "width": 120,
+        "height": 252
+      },
+      "basis": 120,
+      "nodes": {
+        "rows": {
+          "type": "ui.stack",
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 120,
+            "height": 252
+          }
+        },
+        "rows.issue": {
+          "type": "ui.stack",
+          "box": {
+            "x": 12,
+            "y": 12,
+            "width": 96,
+            "height": 19
+          }
+        },
+        "rows.issue.dot": {
+          "type": "ui.modifier",
+          "box": {
+            "x": 12,
+            "y": 18,
+            "width": 4.28,
+            "height": 7
+          }
+        },
+        "rows.issue.dot.shape": {
+          "type": "ui.shape",
+          "box": {
+            "x": 12,
+            "y": 18,
+            "width": 4.28,
+            "height": 7
+          }
+        },
+        "rows.issue.leading": {
+          "type": "ui.text",
+          "box": {
+            "x": 20.28,
+            "y": 14.86,
+            "width": 34.25,
+            "height": 13.28
+          },
+          "texts": [
+            {
+              "text": "#1347",
+              "naturalWidth": 27.73,
+              "givenWidth": 34.25,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        },
+        "rows.issue.content": {
+          "type": "ui.stack",
+          "box": {
+            "x": 58.53,
+            "y": 12,
+            "width": 49.47,
+            "height": 19
+          }
+        },
+        "rows.issue.content.title": {
+          "type": "ui.text",
+          "box": {
+            "x": 58.53,
+            "y": 10.11,
+            "width": 49.47,
+            "height": 13.28
+          },
+          "texts": [
+            {
+              "text": "Crash when the config file is empty",
+              "naturalWidth": 156.8,
+              "givenWidth": 49.47,
+              "truncated": {
+                "x": true,
+                "y": false
+              }
+            }
+          ]
+        },
+        "rows.issue.content.detail": {
+          "type": "ui.text",
+          "box": {
+            "x": 58.53,
+            "y": 19.61,
+            "width": 49.47,
+            "height": 13.28
+          },
+          "texts": [
+            {
+              "text": "octocat/hello-world",
+              "naturalWidth": 89.52,
+              "givenWidth": 49.47,
+              "truncated": {
+                "x": true,
+                "y": false
+              }
+            }
+          ]
+        },
+        "rows.status": {
+          "type": "ui.stack",
+          "box": {
+            "x": 12,
+            "y": 37.59,
+            "width": 96,
+            "height": 9.5
+          }
+        },
+        "rows.status.dot": {
+          "type": "ui.modifier",
+          "box": {
+            "x": 12,
+            "y": 38.84,
+            "width": 6.44,
+            "height": 7
+          }
+        },
+        "rows.status.dot.shape": {
+          "type": "ui.shape",
+          "box": {
+            "x": 12,
+            "y": 38.84,
+            "width": 6.44,
+            "height": 7
+          }
+        },
+        "rows.status.indicator": {
+          "type": "ui.text",
+          "box": {
+            "x": 22.44,
+            "y": 35.7,
+            "width": 85.56,
+            "height": 13.28
+          },
+          "texts": [
+            {
+              "text": "Minor service outage",
+              "naturalWidth": 93.09,
+              "givenWidth": 85.56,
+              "truncated": {
+                "x": true,
+                "y": false
+              }
+            }
+          ]
+        },
+        "rows.counts": {
+          "type": "ui.stack",
+          "box": {
+            "x": 12,
+            "y": 53.69,
+            "width": 96,
+            "height": 23.5
+          }
+        },
+        "rows.counts.critical": {
+          "type": "ui.stack",
+          "box": {
+            "x": 12,
+            "y": 53.69,
+            "width": 25.19,
+            "height": 23.5
+          }
+        },
+        "rows.counts.critical.value": {
+          "type": "ui.text",
+          "box": {
+            "x": 22.31,
+            "y": 50.89,
+            "width": 4.56,
+            "height": 19.59
+          },
+          "texts": [
+            {
+              "text": "1",
+              "naturalWidth": 4.56,
+              "givenWidth": 4.56,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        },
+        "rows.counts.critical.label": {
+          "type": "ui.text",
+          "box": {
+            "x": 12,
+            "y": 65.8,
+            "width": 25.19,
+            "height": 13.28
+          },
+          "texts": [
+            {
+              "text": "Critical",
+              "naturalWidth": 30.75,
+              "givenWidth": 25.19,
+              "truncated": {
+                "x": true,
+                "y": false
+              }
+            }
+          ]
+        },
+        "rows.counts.high": {
+          "type": "ui.stack",
+          "box": {
+            "x": 41.19,
+            "y": 53.69,
+            "width": 16.13,
+            "height": 23.5
+          }
+        },
+        "rows.counts.high.value": {
+          "type": "ui.text",
+          "box": {
+            "x": 46.97,
+            "y": 50.89,
+            "width": 4.56,
+            "height": 19.59
+          },
+          "texts": [
+            {
+              "text": "1",
+              "naturalWidth": 4.56,
+              "givenWidth": 4.56,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        },
+        "rows.counts.high.label": {
+          "type": "ui.text",
+          "box": {
+            "x": 41.19,
+            "y": 65.8,
+            "width": 16.13,
+            "height": 13.28
+          },
+          "texts": [
+            {
+              "text": "High",
+              "naturalWidth": 19.67,
+              "givenWidth": 16.13,
+              "truncated": {
+                "x": true,
+                "y": false
+              }
+            }
+          ]
+        },
+        "rows.counts.medium": {
+          "type": "ui.stack",
+          "box": {
+            "x": 61.31,
+            "y": 53.69,
+            "width": 27.75,
+            "height": 23.5
+          }
+        },
+        "rows.counts.medium.value": {
+          "type": "ui.text",
+          "box": {
+            "x": 72.91,
+            "y": 50.89,
+            "width": 4.56,
+            "height": 19.59
+          },
+          "texts": [
+            {
+              "text": "1",
+              "naturalWidth": 4.56,
+              "givenWidth": 4.56,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        },
+        "rows.counts.medium.label": {
+          "type": "ui.text",
+          "box": {
+            "x": 61.31,
+            "y": 65.8,
+            "width": 27.75,
+            "height": 13.28
+          },
+          "texts": [
+            {
+              "text": "Medium",
+              "naturalWidth": 33.88,
+              "givenWidth": 27.75,
+              "truncated": {
+                "x": true,
+                "y": false
+              }
+            }
+          ]
+        },
+        "rows.counts.low": {
+          "type": "ui.stack",
+          "box": {
+            "x": 93.06,
+            "y": 53.69,
+            "width": 14.94,
+            "height": 23.5
+          }
+        },
+        "rows.counts.low.value": {
+          "type": "ui.text",
+          "box": {
+            "x": 95.94,
+            "y": 50.89,
+            "width": 9.19,
+            "height": 19.59
+          },
+          "texts": [
+            {
+              "text": "0",
+              "naturalWidth": 9.19,
+              "givenWidth": 9.19,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        },
+        "rows.counts.low.label": {
+          "type": "ui.text",
+          "box": {
+            "x": 93.06,
+            "y": 65.8,
+            "width": 14.94,
+            "height": 13.28
+          },
+          "texts": [
+            {
+              "text": "Low",
+              "naturalWidth": 18.23,
+              "givenWidth": 14.94,
+              "truncated": {
+                "x": true,
+                "y": false
+              }
+            }
+          ]
+        },
+        "rows.project": {
+          "type": "ui.stack",
+          "box": {
+            "x": 12,
+            "y": 83.78,
+            "width": 96,
+            "height": 9.5
+          }
+        },
+        "rows.project.dot": {
+          "type": "ui.modifier",
+          "box": {
+            "x": 12,
+            "y": 85.03,
+            "width": 4.77,
+            "height": 7
+          }
+        },
+        "rows.project.dot.shape": {
+          "type": "ui.shape",
+          "box": {
+            "x": 12,
+            "y": 85.03,
+            "width": 4.77,
+            "height": 7
+          }
+        },
+        "rows.project.name": {
+          "type": "ui.text",
+          "box": {
+            "x": 20.77,
+            "y": 81.89,
+            "width": 55.2,
+            "height": 13.28
+          },
+          "texts": [
+            {
+              "text": "Todo",
+              "naturalWidth": 21.56,
+              "givenWidth": 55.2,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        },
+        "rows.project.count": {
+          "type": "ui.text",
+          "box": {
+            "x": 79.97,
+            "y": 81.89,
+            "width": 28.03,
+            "height": 13.28
+          },
+          "texts": [
+            {
+              "text": "500+",
+              "naturalWidth": 24.53,
+              "givenWidth": 28.03,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tile": {
+        "width": 120,
+        "height": 120
+      },
+      "basis": 120,
+      "nodes": {
+        "rows": {
+          "type": "ui.stack",
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 120,
+            "height": 120
+          }
+        },
+        "rows.issue": {
+          "type": "ui.stack",
+          "box": {
+            "x": 12,
+            "y": 12,
+            "width": 96,
+            "height": 19
+          }
+        },
+        "rows.issue.dot": {
+          "type": "ui.modifier",
+          "box": {
+            "x": 12,
+            "y": 18,
+            "width": 4.28,
+            "height": 7
+          }
+        },
+        "rows.issue.dot.shape": {
+          "type": "ui.shape",
+          "box": {
+            "x": 12,
+            "y": 18,
+            "width": 4.28,
+            "height": 7
+          }
+        },
+        "rows.issue.leading": {
+          "type": "ui.text",
+          "box": {
+            "x": 20.28,
+            "y": 14.86,
+            "width": 34.25,
+            "height": 13.28
+          },
+          "texts": [
+            {
+              "text": "#1347",
+              "naturalWidth": 27.73,
+              "givenWidth": 34.25,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        },
+        "rows.issue.content": {
+          "type": "ui.stack",
+          "box": {
+            "x": 58.53,
+            "y": 12,
+            "width": 49.47,
+            "height": 19
+          }
+        },
+        "rows.issue.content.title": {
+          "type": "ui.text",
+          "box": {
+            "x": 58.53,
+            "y": 10.11,
+            "width": 49.47,
+            "height": 13.28
+          },
+          "texts": [
+            {
+              "text": "Crash when the config file is empty",
+              "naturalWidth": 156.8,
+              "givenWidth": 49.47,
+              "truncated": {
+                "x": true,
+                "y": false
+              }
+            }
+          ]
+        },
+        "rows.issue.content.detail": {
+          "type": "ui.text",
+          "box": {
+            "x": 58.53,
+            "y": 19.61,
+            "width": 49.47,
+            "height": 13.28
+          },
+          "texts": [
+            {
+              "text": "octocat/hello-world",
+              "naturalWidth": 89.52,
+              "givenWidth": 49.47,
+              "truncated": {
+                "x": true,
+                "y": false
+              }
+            }
+          ]
+        },
+        "rows.status": {
+          "type": "ui.stack",
+          "box": {
+            "x": 12,
+            "y": 37.59,
+            "width": 96,
+            "height": 9.5
+          }
+        },
+        "rows.status.dot": {
+          "type": "ui.modifier",
+          "box": {
+            "x": 12,
+            "y": 38.84,
+            "width": 6.44,
+            "height": 7
+          }
+        },
+        "rows.status.dot.shape": {
+          "type": "ui.shape",
+          "box": {
+            "x": 12,
+            "y": 38.84,
+            "width": 6.44,
+            "height": 7
+          }
+        },
+        "rows.status.indicator": {
+          "type": "ui.text",
+          "box": {
+            "x": 22.44,
+            "y": 35.7,
+            "width": 85.56,
+            "height": 13.28
+          },
+          "texts": [
+            {
+              "text": "Minor service outage",
+              "naturalWidth": 93.09,
+              "givenWidth": 85.56,
+              "truncated": {
+                "x": true,
+                "y": false
+              }
+            }
+          ]
+        },
+        "rows.counts": {
+          "type": "ui.stack",
+          "box": {
+            "x": 12,
+            "y": 53.69,
+            "width": 96,
+            "height": 23.5
+          }
+        },
+        "rows.counts.critical": {
+          "type": "ui.stack",
+          "box": {
+            "x": 12,
+            "y": 53.69,
+            "width": 25.19,
+            "height": 23.5
+          }
+        },
+        "rows.counts.critical.value": {
+          "type": "ui.text",
+          "box": {
+            "x": 22.31,
+            "y": 50.89,
+            "width": 4.56,
+            "height": 19.59
+          },
+          "texts": [
+            {
+              "text": "1",
+              "naturalWidth": 4.56,
+              "givenWidth": 4.56,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        },
+        "rows.counts.critical.label": {
+          "type": "ui.text",
+          "box": {
+            "x": 12,
+            "y": 65.8,
+            "width": 25.19,
+            "height": 13.28
+          },
+          "texts": [
+            {
+              "text": "Critical",
+              "naturalWidth": 30.75,
+              "givenWidth": 25.19,
+              "truncated": {
+                "x": true,
+                "y": false
+              }
+            }
+          ]
+        },
+        "rows.counts.high": {
+          "type": "ui.stack",
+          "box": {
+            "x": 41.19,
+            "y": 53.69,
+            "width": 16.13,
+            "height": 23.5
+          }
+        },
+        "rows.counts.high.value": {
+          "type": "ui.text",
+          "box": {
+            "x": 46.97,
+            "y": 50.89,
+            "width": 4.56,
+            "height": 19.59
+          },
+          "texts": [
+            {
+              "text": "1",
+              "naturalWidth": 4.56,
+              "givenWidth": 4.56,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        },
+        "rows.counts.high.label": {
+          "type": "ui.text",
+          "box": {
+            "x": 41.19,
+            "y": 65.8,
+            "width": 16.13,
+            "height": 13.28
+          },
+          "texts": [
+            {
+              "text": "High",
+              "naturalWidth": 19.67,
+              "givenWidth": 16.13,
+              "truncated": {
+                "x": true,
+                "y": false
+              }
+            }
+          ]
+        },
+        "rows.counts.medium": {
+          "type": "ui.stack",
+          "box": {
+            "x": 61.31,
+            "y": 53.69,
+            "width": 27.75,
+            "height": 23.5
+          }
+        },
+        "rows.counts.medium.value": {
+          "type": "ui.text",
+          "box": {
+            "x": 72.91,
+            "y": 50.89,
+            "width": 4.56,
+            "height": 19.59
+          },
+          "texts": [
+            {
+              "text": "1",
+              "naturalWidth": 4.56,
+              "givenWidth": 4.56,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        },
+        "rows.counts.medium.label": {
+          "type": "ui.text",
+          "box": {
+            "x": 61.31,
+            "y": 65.8,
+            "width": 27.75,
+            "height": 13.28
+          },
+          "texts": [
+            {
+              "text": "Medium",
+              "naturalWidth": 33.88,
+              "givenWidth": 27.75,
+              "truncated": {
+                "x": true,
+                "y": false
+              }
+            }
+          ]
+        },
+        "rows.counts.low": {
+          "type": "ui.stack",
+          "box": {
+            "x": 93.06,
+            "y": 53.69,
+            "width": 14.94,
+            "height": 23.5
+          }
+        },
+        "rows.counts.low.value": {
+          "type": "ui.text",
+          "box": {
+            "x": 95.94,
+            "y": 50.89,
+            "width": 9.19,
+            "height": 19.59
+          },
+          "texts": [
+            {
+              "text": "0",
+              "naturalWidth": 9.19,
+              "givenWidth": 9.19,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        },
+        "rows.counts.low.label": {
+          "type": "ui.text",
+          "box": {
+            "x": 93.06,
+            "y": 65.8,
+            "width": 14.94,
+            "height": 13.28
+          },
+          "texts": [
+            {
+              "text": "Low",
+              "naturalWidth": 18.23,
+              "givenWidth": 14.94,
+              "truncated": {
+                "x": true,
+                "y": false
+              }
+            }
+          ]
+        },
+        "rows.project": {
+          "type": "ui.stack",
+          "box": {
+            "x": 12,
+            "y": 83.78,
+            "width": 96,
+            "height": 9.5
+          }
+        },
+        "rows.project.dot": {
+          "type": "ui.modifier",
+          "box": {
+            "x": 12,
+            "y": 85.03,
+            "width": 4.77,
+            "height": 7
+          }
+        },
+        "rows.project.dot.shape": {
+          "type": "ui.shape",
+          "box": {
+            "x": 12,
+            "y": 85.03,
+            "width": 4.77,
+            "height": 7
+          }
+        },
+        "rows.project.name": {
+          "type": "ui.text",
+          "box": {
+            "x": 20.77,
+            "y": 81.89,
+            "width": 55.2,
+            "height": 13.28
+          },
+          "texts": [
+            {
+              "text": "Todo",
+              "naturalWidth": 21.56,
+              "givenWidth": 55.2,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        },
+        "rows.project.count": {
+          "type": "ui.text",
+          "box": {
+            "x": 79.97,
+            "y": 81.89,
+            "width": 28.03,
+            "height": 13.28
+          },
+          "texts": [
+            {
+              "text": "500+",
+              "naturalWidth": 24.53,
+              "givenWidth": 28.03,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -194,7 +194,8 @@ internal static class GitHubWidgetParts
 					Size = GitHubWidgetStyle.SmallText,
 					Weight = UiComponentTextWeights.Medium,
 					Role = UiComponentTextRoles.Muted,
-					MaxLines = 1
+					MaxLines = 1,
+					Digits = UiValue.From(() => GitHubWidgetStyle.Reserve(Find()?.Leading))
 				},
 				new UiStack
 				{
