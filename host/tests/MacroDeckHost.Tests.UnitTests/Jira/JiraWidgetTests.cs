@@ -6,6 +6,7 @@ using MacroDeck.Sdk.Ui;
 using MacroDeck.Ui.Components;
 using MacroDeck.Ui.Model.Events;
 using MacroDeck.Ui.Model.Nodes;
+using MacroDeckHost.Application.Devices.Surfaces;
 using MacroDeckHost.Application.Ui.Resources;
 using MacroDeckHost.Integrations.Jira;
 using MacroDeckHost.Integrations.Jira.Connections;
@@ -19,6 +20,8 @@ namespace MacroDeckHost.Tests.UnitTests.Jira;
 [TestFixture]
 internal sealed class JiraWidgetTests
 {
+	private static readonly double[] _tileGaps = [0, 0.1];
+
 	private const string WorkId = "6a4c0d2e-0000-0000-0000-000000000011";
 	private const string HomeId = "6a4c0d2e-0000-0000-0000-000000000012";
 
@@ -265,6 +268,159 @@ internal sealed class JiraWidgetTests
 		Assert.That(CalendarTree.Resolve(origin.Failures.Single()), Does.Contain("Unlock"));
 	}
 
+	[TestCase("large")]
+	[TestCase("tall")]
+	public async Task A_list_longer_than_its_tile_pages_through_its_issues(string layout)
+	{
+		var issues = Enumerable.Range(1, 10).Select(n => Issue($"PROJ-{n}", $"Issue {n}", "new")).ToArray();
+		_hub.Replace([Connected(WorkId, "Work", Result(JiraDemand.Assigned, issues.Length, issues))]);
+
+		await using var session = await OpenAsync(new { instance = WorkId });
+		var pages = new List<(string? Label, string[] Keys)> { Page(session, layout, issues) };
+		for (var press = 0; press < 3; press++)
+		{
+			CalendarTree.Press(session, CalendarTree.Get(Shape(session, layout), "page"));
+			pages.Add(Page(session, layout, issues));
+		}
+
+		Assert.That(pages,
+			Is.EqualTo(new (string?, string[])[]
+			{
+				("1/3", ["PROJ-1", "PROJ-2", "PROJ-3", "PROJ-4"]),
+				("2/3", ["PROJ-5", "PROJ-6", "PROJ-7", "PROJ-8"]),
+				("3/3", ["PROJ-9", "PROJ-10"]),
+				("1/3", ["PROJ-1", "PROJ-2", "PROJ-3", "PROJ-4"])
+			}));
+	}
+
+	[TestCase("large")]
+	[TestCase("tall")]
+	public async Task A_list_that_fits_its_tile_offers_no_paging(string layout)
+	{
+		var issues = Enumerable.Range(1, 4).Select(n => Issue($"PROJ-{n}", $"Issue {n}", "new")).ToArray();
+		_hub.Replace([Connected(WorkId, "Work", Result(JiraDemand.Assigned, issues.Length, issues))]);
+
+		await using var session = await OpenAsync(new { instance = WorkId });
+
+		Assert.That(CalendarTree.Find(Shape(session, layout), "page"), Is.Null);
+	}
+
+	[TestCase(2, 1, 2)]
+	[TestCase(1, 2, 4)]
+	[TestCase(1, 3, 7)]
+	[TestCase(1, 4, 10)]
+	[TestCase(1, 5, 13)]
+	[TestCase(2, 2, 4)]
+	[TestCase(3, 3, 4)]
+	[TestCase(2, 3, 6)]
+	[TestCase(3, 4, 5)]
+	[TestCase(3, 5, 7)]
+	[TestCase(2, 4, 9)]
+	[TestCase(2, 5, 12)]
+	public async Task Each_tile_shape_lists_as_many_issues_as_fill_it(int columns, int rows, int listed)
+	{
+		var issues = Enumerable.Range(1, JiraInstance.ListSize)
+			.Select(n => Issue($"PROJ-{n}", $"Issue {n}", "new"))
+			.ToArray();
+		_hub.Replace([Connected(WorkId, "Work", Result(JiraDemand.Assigned, issues.Length, issues))]);
+		var keys = issues.Select(issue => issue.Key).ToHashSet(StringComparer.Ordinal);
+
+		await using var session = await OpenAsync(new { instance = WorkId });
+		var root = session.BuildTree().Root;
+
+		Assert.Multiple(() =>
+		{
+			foreach (var gap in _tileGaps)
+			{
+				var shown = Drawn(root, Cells(columns, gap), Cells(rows, gap));
+				Assert.That(CalendarTree.Flatten(shown)
+						.Count(node => keys.Contains(node.Id[(node.Id.LastIndexOf('.') + 1)..])),
+					Is.EqualTo(listed),
+					$"gap {gap}");
+			}
+		});
+	}
+
+	[TestCase(2, 1, 2)]
+	[TestCase(2, 2, 3)]
+	[TestCase(1, 3, 5)]
+	public async Task A_deck_key_press_on_a_list_that_fits_opens_nothing(int columns, int rows, int count)
+	{
+		var issues = Enumerable.Range(1, count).Select(n => Issue($"PROJ-{n}", $"Issue {n}", "new")).ToArray();
+		_hub.Replace([Connected(WorkId, "Work", Result(JiraDemand.Assigned, count, issues))]);
+
+		await using var session = await OpenAsync(new { instance = WorkId });
+		var tree = JsonSerializer.SerializeToElement(session.BuildTree(), JsonSerializerOptions.Web);
+		var claimant = UiActivationClaim.Of(tree, Cells(columns, 0.1), Cells(rows, 0.1)).Claimant;
+		Assert.That(claimant, Is.Not.Null);
+		session.Dispatch(new UiEvent
+			{ NodeId = claimant!.Value.GetProperty("id").GetString()!, Name = UiComponentEvents.Press });
+
+		Assert.That(_browser.Opened, Is.Empty);
+	}
+
+	[TestCase(10, false)]
+	[TestCase(4, true)]
+	public async Task A_one_cell_wide_list_trades_its_title_for_the_page_button_while_it_pages(
+		int count,
+		bool titled)
+	{
+		var issues = Enumerable.Range(1, count).Select(n => Issue($"PROJ-{n}", $"Issue {n}", "new")).ToArray();
+		_hub.Replace([Connected(WorkId, "Work", Result(JiraDemand.Assigned, count, issues))]);
+
+		await using var session = await OpenAsync(new { instance = WorkId });
+		var header = CalendarTree.Get(Shape(session, "tall"), "header");
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(CalendarTree.Find(header, "title"), titled ? Is.Not.Null : Is.Null);
+			Assert.That(CalendarTree.Find(header, "page"), titled ? Is.Null : Is.Not.Null);
+		});
+	}
+
+	[TestCase(2, 1)]
+	[TestCase(2, 2)]
+	[TestCase(1, 3)]
+	public async Task A_deck_key_press_on_a_list_with_more_pages_turns_the_page(int columns, int rows)
+	{
+		var issues = Enumerable.Range(1, JiraInstance.ListSize)
+			.Select(n => Issue($"PROJ-{n}", $"Issue {n}", "new"))
+			.ToArray();
+		_hub.Replace([Connected(WorkId, "Work", Result(JiraDemand.Assigned, issues.Length, issues))]);
+
+		await using var session = await OpenAsync(new { instance = WorkId });
+		var tree = JsonSerializer.SerializeToElement(session.BuildTree(), JsonSerializerOptions.Web);
+		var claim = UiActivationClaim.Of(tree, Cells(columns, 0.1), Cells(rows, 0.1));
+
+		Assert.That(claim.Claimant?.GetProperty("id").GetString(), Does.EndWith(".page"));
+	}
+
+	[TestCase("wide")]
+	[TestCase("tall")]
+	[TestCase("large")]
+	public async Task A_list_names_how_many_issues_match_in_its_header(string layout)
+	{
+		var issues = Enumerable.Range(1, 12).Select(n => Issue($"PROJ-{n}", $"Issue {n}", "new")).ToArray();
+		_hub.Replace([Connected(WorkId, "Work", Result(JiraDemand.Assigned, 37, issues))]);
+
+		await using var session = await OpenAsync(new { instance = WorkId });
+		var header = CalendarTree.Get(CalendarTree.Get(session.BuildTree().Root, layout), "header");
+
+		Assert.That(HeaderTexts(header), Does.Contain("37"));
+	}
+
+	[Test]
+	public async Task A_one_cell_list_shows_its_count_once()
+	{
+		var issues = Enumerable.Range(1, 3).Select(n => Issue($"PROJ-{n}", $"Issue {n}", "new")).ToArray();
+		_hub.Replace([Connected(WorkId, "Work", Result(JiraDemand.Assigned, 37, issues))]);
+
+		await using var session = await OpenAsync(new { instance = WorkId });
+		var compact = CalendarTree.Get(session.BuildTree().Root, "compact");
+
+		Assert.That(CalendarTree.Flatten(compact).Count(node => CalendarTree.Text(node) == "37"), Is.EqualTo(1));
+	}
+
 	[Test]
 	public async Task The_widget_configuration_offers_the_sites_and_their_saved_searches()
 	{
@@ -285,6 +441,43 @@ internal sealed class JiraWidgetTests
 			Assert.That(json, Does.Contain(WorkId));
 			Assert.That(json, Does.Contain("Open bugs"));
 		});
+	}
+
+	private static double Cells(int count, double gap)
+	{
+		return count + (count - 1) * gap;
+	}
+
+	private static UiNode Drawn(UiNode responsive, double widthCells, double heightCells)
+	{
+		var index = UiResponsiveSelection.SelectChild(responsive.Properties[UiComponentProperties.Variants],
+			responsive.Children.Count,
+			widthCells,
+			heightCells);
+
+		return responsive.Children[index];
+	}
+
+	private static UiNode Shape(IUiSession session, string layout)
+	{
+		return CalendarTree.Get(session.BuildTree().Root, layout);
+	}
+
+	private static (string? Label, string[] Keys) Page(IUiSession session, string layout, JiraIssue[] issues)
+	{
+		var shape = Shape(session, layout);
+		var keys = issues.Select(issue => issue.Key).ToHashSet(StringComparer.Ordinal);
+		var shown = CalendarTree.Flatten(CalendarTree.Get(shape, "rows"))
+			.Select(node => node.Id[(node.Id.LastIndexOf('.') + 1)..])
+			.Where(keys.Contains)
+			.ToArray();
+
+		return (CalendarTree.Text(CalendarTree.Get(shape, "pageLabel")), shown);
+	}
+
+	private static List<string?> HeaderTexts(UiNode header)
+	{
+		return CalendarTree.Flatten(header).Select(node => CalendarTree.Text(node)).ToList();
 	}
 
 	private static JiraSnapshot Connected(

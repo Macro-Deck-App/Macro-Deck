@@ -14,7 +14,7 @@ internal sealed class JiraInstance : IAsyncDisposable
 
 	public const string AssignedListJql = AssignedJql + " ORDER BY updated DESC";
 
-	public const int ListSize = 12;
+	public const int ListSize = 50;
 
 	public static readonly TimeSpan FailureInterval = TimeSpan.FromSeconds(60);
 

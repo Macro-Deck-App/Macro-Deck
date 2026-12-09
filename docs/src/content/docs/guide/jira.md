@@ -75,11 +75,21 @@ Add the **Jira Cloud** widget to a folder and choose in its settings:
   - **Single issue**: the status, summary and assignee of one issue.
 
 Each issue shows a dot in the colour of its status category: grey for to do, blue for in progress and green
-for done. Pressing an issue opens it in the browser on the Macro Deck computer; pressing the title or the
-number opens the whole search, sprint board or issue.
+for done.
 
-A widget one cell in size shows the number; a wider widget shows two issues and a taller one up to four or
-eight.
+The list fills the widget, and its text grows with the widget. A widget one cell in size shows the number and
+a two-cell wide widget two issues. A widget one cell wide shows four issues when it is two cells tall, seven at
+three, ten at four and thirteen at five or more. A widget two cells or more in both directions shows four
+issues when it is about square and more the taller it is: six on a 2x3 widget, nine on 2x4 and twelve on 2x5.
+Every widget that lists issues shows how many issues match in its header.
+
+When more issues match than the list has room for, the header shows the page you are on, for example 1/3;
+on a widget one cell wide it takes the place of the title. Tap it, or press its key on a deck, to show the
+next issues; after the last page it starts again at the first. The pages cover the first 50 matching issues.
+
+Tap an issue in the list to open it in the browser on the Macro Deck computer. The widget runs no actions of
+its own: to open the search or the sprint board in the browser, put the [Open in browser](#actions) action on
+a key of its own.
 
 When the site cannot be reached or rejects the token, the widget says so and shows no issues, so it never
 shows old values as if they were current. It updates again by itself once the site is back.
