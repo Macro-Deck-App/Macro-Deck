@@ -23096,6 +23096,9 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
   <data name="Widgets.Slider.CustomStepDescription" xml:space="preserve">
     <value>Melekat pada langkah Anda sendiri, bukan langkah yang disediakan variabel.</value>
   </data>
+  <data name="Widgets.Slider.DefaultState" xml:space="preserve">
+    <value>Bawaan</value>
+  </data>
   <data name="Widgets.Slider.DefaultVariableDescription" xml:space="preserve">
     <value>Tanpa variabel, penggeser menggunakan variabel widget sendiri slider_value.</value>
   </data>
@@ -23143,6 +23146,18 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
   </data>
   <data name="Widgets.Slider.SliderColor" xml:space="preserve">
     <value>Warna penggeser</value>
+  </data>
+  <data name="Widgets.Slider.StateColor" xml:space="preserve">
+    <value>Warna</value>
+  </data>
+  <data name="Widgets.Slider.StateColors" xml:space="preserve">
+    <value>Warna menurut status</value>
+  </data>
+  <data name="Widgets.Slider.StateColorsDescription" xml:space="preserve">
+    <value>Memberi penggeser status dengan warnanya sendiri. Pemetaan status memilih salah satunya berdasarkan kondisi, misalnya merah saat dibisukan. Status yang dipilih lebih diutamakan daripada warna penggeser dan ambang warna.</value>
+  </data>
+  <data name="Widgets.Slider.StateNumber" xml:space="preserve">
+    <value>Status {number}</value>
   </data>
   <data name="Widgets.Slider.Step" xml:space="preserve">
     <value>Langkah</value>

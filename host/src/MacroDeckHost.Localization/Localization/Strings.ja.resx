@@ -23096,6 +23096,9 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
   <data name="Widgets.Slider.CustomStepDescription" xml:space="preserve">
     <value>変数が提供する刻み幅の代わりに、独自の刻み幅に合わせます。</value>
   </data>
+  <data name="Widgets.Slider.DefaultState" xml:space="preserve">
+    <value>既定</value>
+  </data>
   <data name="Widgets.Slider.DefaultVariableDescription" xml:space="preserve">
     <value>変数を指定しない場合、スライダーはウィジェット独自の変数 slider_value を使用します。</value>
   </data>
@@ -23143,6 +23146,18 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
   </data>
   <data name="Widgets.Slider.SliderColor" xml:space="preserve">
     <value>スライダーの色</value>
+  </data>
+  <data name="Widgets.Slider.StateColor" xml:space="preserve">
+    <value>色</value>
+  </data>
+  <data name="Widgets.Slider.StateColors" xml:space="preserve">
+    <value>状態による色</value>
+  </data>
+  <data name="Widgets.Slider.StateColorsDescription" xml:space="preserve">
+    <value>スライダーにそれぞれの色を持つ状態を追加します。状態のマッピングが条件に応じてその中から 1 つを選びます。例えばミュート中は赤にします。選ばれた状態はスライダーの色と色のしきい値より優先されます。</value>
+  </data>
+  <data name="Widgets.Slider.StateNumber" xml:space="preserve">
+    <value>状態 {number}</value>
   </data>
   <data name="Widgets.Slider.Step" xml:space="preserve">
     <value>刻み幅</value>

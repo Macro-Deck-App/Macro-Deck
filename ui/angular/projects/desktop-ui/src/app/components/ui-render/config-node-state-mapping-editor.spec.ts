@@ -4,6 +4,8 @@ import { EMPTY, Observable } from 'rxjs';
 import { UiNode } from '@macro-deck/runtime';
 import { ApiService, ConnectionState, VariableService } from '@shared';
 import { SelectComponent } from '../forms/select/select.component';
+import { StateMappingModalComponent } from '../widgets/state-mapping/state-mapping-modal.component';
+import { UiRenderContext } from './ui-render-context';
 import { el, renderTree, tick } from './ui-render-test-support';
 
 function fakeApi(): jasmine.SpyObj<ApiService> {
@@ -170,4 +172,42 @@ describe('shared-ui-node state-mapping-editor', () => {
     expect(change).withContext('saving an unmodified mapping still commits it').not.toBeUndefined();
     expect((change?.data as { fallbackStateId: string } | undefined)?.fallbackStateId).toBe('off');
   });
+
+  it('names a state by its localized label, not by its id', async () => {
+    const rendered = await render(mappingNode({
+      value: { rules: [], fallbackStateId: 'default' },
+      states: [
+        { value: 'default', label: { $localized: { scope: 'macrodeck', key: 'Common.None' } } },
+        { value: 'muted', label: 'Muted' },
+      ],
+    }));
+
+    el(rendered).querySelector<HTMLButtonElement>('.state-mapping-row')!.click();
+    await tick(rendered);
+
+    const [fallbackSelect] = rendered.fixture.debugElement
+      .queryAll(By.directive(SelectComponent))
+      .map(debugEl => debugEl.componentInstance as SelectComponent);
+
+    expect(fallbackSelect?.options.map(o => o.label)).toEqual(['None', 'Muted']);
+  });
+
+  for (const [widgetType, offersButtonState] of [['ActionButton', true], ['Slider', false], [undefined, true]] as const) {
+    it(`offers the button state variables in conditions only for an action button (${widgetType ?? 'unset'})`, async () => {
+      const rendered = await renderTree(mappingNode(), null, [{ provide: ApiService, useValue: fakeApi() }]);
+      rendered.fixture.componentRef.setInput('scopeRefId', 'widget-1');
+      rendered.fixture.debugElement.injector.get(UiRenderContext).setScopeWidgetType(widgetType);
+      await tick(rendered);
+
+      el(rendered).querySelector<HTMLButtonElement>('.state-mapping-row')!.click();
+      await tick(rendered);
+
+      const modal = rendered.fixture.debugElement.query(By.directive(StateMappingModalComponent))
+        .componentInstance as StateMappingModalComponent;
+      const names = modal.variables.map(variable => variable.name);
+
+      expect(names.includes('state')).toBe(offersButtonState);
+      expect(names.includes('state_label')).toBe(offersButtonState);
+    });
+  }
 });

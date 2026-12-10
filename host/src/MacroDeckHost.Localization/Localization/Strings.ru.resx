@@ -23096,6 +23096,9 @@ Macro Deck установлен из репозитория APT, поэтому 
   <data name="Widgets.Slider.CustomStepDescription" xml:space="preserve">
     <value>Привязывать значение к своему шагу, а не к тому, который задаёт переменная.</value>
   </data>
+  <data name="Widgets.Slider.DefaultState" xml:space="preserve">
+    <value>По умолчанию</value>
+  </data>
   <data name="Widgets.Slider.DefaultVariableDescription" xml:space="preserve">
     <value>Без переменной ползунок использует собственную переменную виджета slider_value.</value>
   </data>
@@ -23143,6 +23146,18 @@ Macro Deck установлен из репозитория APT, поэтому 
   </data>
   <data name="Widgets.Slider.SliderColor" xml:space="preserve">
     <value>Цвет ползунка</value>
+  </data>
+  <data name="Widgets.Slider.StateColor" xml:space="preserve">
+    <value>Цвет</value>
+  </data>
+  <data name="Widgets.Slider.StateColors" xml:space="preserve">
+    <value>Цвет по состоянию</value>
+  </data>
+  <data name="Widgets.Slider.StateColorsDescription" xml:space="preserve">
+    <value>Добавляет ползунку состояния с собственными цветами. Сопоставление состояний выбирает одно из них по условиям, например красный при отключённом звуке. Выбранное состояние имеет приоритет над цветом ползунка и порогами цвета.</value>
+  </data>
+  <data name="Widgets.Slider.StateNumber" xml:space="preserve">
+    <value>Состояние {number}</value>
   </data>
   <data name="Widgets.Slider.Step" xml:space="preserve">
     <value>Шаг</value>

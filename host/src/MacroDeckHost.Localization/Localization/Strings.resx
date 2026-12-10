@@ -23103,6 +23103,9 @@ This portable copy does not update itself. Download the portable ZIP from the Ma
   <data name="Widgets.Slider.CustomStepDescription" xml:space="preserve">
     <value>Snap to your own step instead of the one the variable provides.</value>
   </data>
+  <data name="Widgets.Slider.DefaultState" xml:space="preserve">
+    <value>Default</value>
+  </data>
   <data name="Widgets.Slider.DefaultVariableDescription" xml:space="preserve">
     <value>Without a variable, the slider uses its own widget variable slider_value.</value>
   </data>
@@ -23150,6 +23153,18 @@ This portable copy does not update itself. Download the portable ZIP from the Ma
   </data>
   <data name="Widgets.Slider.SliderColor" xml:space="preserve">
     <value>Slider color</value>
+  </data>
+  <data name="Widgets.Slider.StateColor" xml:space="preserve">
+    <value>Color</value>
+  </data>
+  <data name="Widgets.Slider.StateColors" xml:space="preserve">
+    <value>Color by state</value>
+  </data>
+  <data name="Widgets.Slider.StateColorsDescription" xml:space="preserve">
+    <value>Gives the slider states with their own colors. The state mapping picks one from conditions, for example red while muted. A picked state takes priority over the slider color and the color thresholds.</value>
+  </data>
+  <data name="Widgets.Slider.StateNumber" xml:space="preserve">
+    <value>State {number}</value>
   </data>
   <data name="Widgets.Slider.Step" xml:space="preserve">
     <value>Step</value>

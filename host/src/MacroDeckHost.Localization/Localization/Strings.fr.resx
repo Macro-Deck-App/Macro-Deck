@@ -23076,6 +23076,9 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
   <data name="Widgets.Slider.CustomStepDescription" xml:space="preserve">
     <value>Utilise ton propre pas au lieu de celui fourni par la variable.</value>
   </data>
+  <data name="Widgets.Slider.DefaultState" xml:space="preserve">
+    <value>Par défaut</value>
+  </data>
   <data name="Widgets.Slider.DefaultVariableDescription" xml:space="preserve">
     <value>Sans variable, le curseur utilise sa propre variable de widget slider_value.</value>
   </data>
@@ -23123,6 +23126,18 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
   </data>
   <data name="Widgets.Slider.SliderColor" xml:space="preserve">
     <value>Couleur du curseur</value>
+  </data>
+  <data name="Widgets.Slider.StateColor" xml:space="preserve">
+    <value>Couleur</value>
+  </data>
+  <data name="Widgets.Slider.StateColors" xml:space="preserve">
+    <value>Couleur selon l'état</value>
+  </data>
+  <data name="Widgets.Slider.StateColorsDescription" xml:space="preserve">
+    <value>Donne au curseur des états avec leurs propres couleurs. La correspondance des états en choisit un selon des conditions, par exemple rouge pendant que le son est coupé. Un état choisi a la priorité sur la couleur du curseur et les seuils de couleur.</value>
+  </data>
+  <data name="Widgets.Slider.StateNumber" xml:space="preserve">
+    <value>État {number}</value>
   </data>
   <data name="Widgets.Slider.Step" xml:space="preserve">
     <value>Pas</value>
