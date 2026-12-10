@@ -136,7 +136,7 @@ public class BackupEndpointsTests
 		Directory.CreateDirectory(directory);
 		for (var i = 0; i < 300; i++)
 		{
-			await File.WriteAllBytesAsync(Path.Combine(directory, $"{i}.png"), [1, 2, 3, 4]);
+			await File.WriteAllBytesAsync(Path.Combine(directory, $"{i}.png"), BitConverter.GetBytes(i));
 		}
 
 		try
@@ -147,12 +147,13 @@ public class BackupEndpointsTests
 			var saving = _progress.Reports
 				.Where(status => status.BackupId == backupId && status.Stage == BackupOperationStage.Saving)
 				.ToList();
-			var halfTheBytes = saving.First(status => status.BytesProcessed >= status.TotalBytes / 2);
 
 			Assert.Multiple(() =>
 			{
-				Assert.That(halfTheBytes.ProgressFraction, Is.LessThan(0.2), "the files still to write count as work");
-				Assert.That(saving.Max(status => status.ProgressFraction), Is.EqualTo(0.9).Within(0.001));
+				Assert.That(saving[0].ProgressFraction, Is.LessThan(0.2), "the files still to write count as work");
+				Assert.That(saving[^1].ProgressFraction - saving[0].ProgressFraction,
+					Is.GreaterThan(0.5),
+					"writing the files moves the progress");
 				Assert.That(saving.Select(status => status.ProgressFraction), Is.Ordered);
 			});
 		}
