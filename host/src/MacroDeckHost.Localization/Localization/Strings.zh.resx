@@ -21998,6 +21998,21 @@ Macro Deck 是通过 APT 软件源安装的，因此新版本在那里发布后�
   <data name="Widgets.Editor.Appearance" xml:space="preserve">
     <value>外观</value>
   </data>
+  <data name="Widgets.Editor.AppearanceMigrationApply" xml:space="preserve">
+    <value>应用外观</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationCurrentAppearance" xml:space="preserve">
+    <value>按钮当前外观</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationHeading" xml:space="preserve">
+    <value>保留外观？</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationMessage" xml:space="preserve">
+    <value>此按钮已有自定义外观。可为每个提供的状态使用操作提供的外观，或为其指定一个已有外观。仅复制外观。</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationUseProvided" xml:space="preserve">
+    <value>使用提供的外观</value>
+  </data>
   <data name="Widgets.Editor.AppearanceSection" xml:space="preserve">
     <value>外观部分</value>
   </data>

@@ -21997,6 +21997,21 @@ Tato přenosná kopie se neaktualizuje sama. Stáhněte přenosný ZIP z webu Ma
   <data name="Widgets.Editor.Appearance" xml:space="preserve">
     <value>Vzhled</value>
   </data>
+  <data name="Widgets.Editor.AppearanceMigrationApply" xml:space="preserve">
+    <value>Použít vzhled</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationCurrentAppearance" xml:space="preserve">
+    <value>Aktuální vzhled tlačítka</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationHeading" xml:space="preserve">
+    <value>Zachovat vzhled?</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationMessage" xml:space="preserve">
+    <value>Toto tlačítko už má vlastní vzhled. U každého poskytnutého stavu použijte vzhled poskytnutý akcí, nebo mu přiřaďte jeden z dosavadních vzhledů. Kopíruje se pouze vzhled.</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationUseProvided" xml:space="preserve">
+    <value>Použít poskytnutý vzhled</value>
+  </data>
   <data name="Widgets.Editor.AppearanceSection" xml:space="preserve">
     <value>Sekce vzhledu</value>
   </data>

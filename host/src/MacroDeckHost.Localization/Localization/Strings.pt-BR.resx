@@ -22016,6 +22016,21 @@ Esta cópia portátil não se atualiza sozinha. Baixe o ZIP portátil no site do
   <data name="Widgets.Editor.Appearance" xml:space="preserve">
     <value>Aparência</value>
   </data>
+  <data name="Widgets.Editor.AppearanceMigrationApply" xml:space="preserve">
+    <value>Aplicar aparência</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationCurrentAppearance" xml:space="preserve">
+    <value>Aparência atual do botão</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationHeading" xml:space="preserve">
+    <value>Manter a aparência?</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationMessage" xml:space="preserve">
+    <value>Este botão já tem uma aparência própria. Para cada estado fornecido, use a aparência fornecida pela ação ou atribua uma das aparências existentes. Somente a aparência é copiada.</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationUseProvided" xml:space="preserve">
+    <value>Usar a aparência fornecida</value>
+  </data>
   <data name="Widgets.Editor.AppearanceSection" xml:space="preserve">
     <value>Seção de aparência</value>
   </data>

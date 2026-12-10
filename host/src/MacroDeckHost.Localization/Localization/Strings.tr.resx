@@ -22016,6 +22016,21 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
   <data name="Widgets.Editor.Appearance" xml:space="preserve">
     <value>Görünüm</value>
   </data>
+  <data name="Widgets.Editor.AppearanceMigrationApply" xml:space="preserve">
+    <value>Görünümü uygula</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationCurrentAppearance" xml:space="preserve">
+    <value>Düğmenin geçerli görünümü</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationHeading" xml:space="preserve">
+    <value>Görünüm korunsun mu?</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationMessage" xml:space="preserve">
+    <value>Bu düğmenin zaten kendi görünümü var. Sağlanan her durum için eylemin sağladığı görünümü kullanın veya mevcut görünümlerden birini atayın. Yalnızca görünüm kopyalanır.</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationUseProvided" xml:space="preserve">
+    <value>Sağlanan görünümü kullan</value>
+  </data>
   <data name="Widgets.Editor.AppearanceSection" xml:space="preserve">
     <value>Görünüm bölümü</value>
   </data>

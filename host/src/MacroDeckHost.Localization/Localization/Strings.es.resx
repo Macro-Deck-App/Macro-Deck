@@ -21997,6 +21997,21 @@ Esta copia portátil no se actualiza sola. Descarga el ZIP portátil desde el si
   <data name="Widgets.Editor.Appearance" xml:space="preserve">
     <value>Apariencia</value>
   </data>
+  <data name="Widgets.Editor.AppearanceMigrationApply" xml:space="preserve">
+    <value>Aplicar apariencia</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationCurrentAppearance" xml:space="preserve">
+    <value>Apariencia actual del botón</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationHeading" xml:space="preserve">
+    <value>¿Conservar la apariencia?</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationMessage" xml:space="preserve">
+    <value>Este botón ya tiene su propia apariencia. Para cada estado proporcionado, usa la apariencia que proporciona la acción o asígnale una de las tuyas. Solo se copia la apariencia.</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationUseProvided" xml:space="preserve">
+    <value>Usar la apariencia proporcionada</value>
+  </data>
   <data name="Widgets.Editor.AppearanceSection" xml:space="preserve">
     <value>Sección de apariencia</value>
   </data>

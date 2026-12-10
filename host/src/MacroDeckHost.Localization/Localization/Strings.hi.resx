@@ -22016,6 +22016,21 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
   <data name="Widgets.Editor.Appearance" xml:space="preserve">
     <value>दिखावट</value>
   </data>
+  <data name="Widgets.Editor.AppearanceMigrationApply" xml:space="preserve">
+    <value>रूप लागू करें</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationCurrentAppearance" xml:space="preserve">
+    <value>बटन का वर्तमान रूप</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationHeading" xml:space="preserve">
+    <value>रूप बनाए रखें?</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationMessage" xml:space="preserve">
+    <value>इस बटन का पहले से अपना रूप है। हर दी गई स्थिति के लिए क्रिया द्वारा दिया गया रूप उपयोग करें या उसे मौजूदा रूपों में से कोई एक दें। केवल रूप कॉपी किया जाता है।</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationUseProvided" xml:space="preserve">
+    <value>दिया गया रूप उपयोग करें</value>
+  </data>
   <data name="Widgets.Editor.AppearanceSection" xml:space="preserve">
     <value>दिखावट अनुभाग</value>
   </data>
