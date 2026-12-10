@@ -32,7 +32,7 @@ env:
   NODE_VERSION: 22
   # Exact, equal to global.json: a floating 10.0.x outruns the release metadata the bundled
   # runtime is resolved from (ci/scripts/resolve-dotnet-runtime.mjs).
-  DOTNET_VERSION: 11.0.100
+  DOTNET_VERSION: 11.0.101
   # The packages ship with the released product, so they are built with the release identity.
   BUILD_CHANNEL: Production
 
