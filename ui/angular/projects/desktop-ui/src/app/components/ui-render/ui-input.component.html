@@ -193,6 +193,7 @@
             [options]="comboboxOptions()"
             [clearable]="hasEmptyOption()"
             (valueChange)="onChange($event)"
+            (filterChange)="onComboboxFilter($event)"
             (opened)="onOpen()" />
         } @else if (allowsCustomValue()) {
           <shared-combobox
@@ -210,6 +211,7 @@
             [pickOnly]="true"
             [disabled]="disabled()"
             (valueChange)="onChange($event)"
+            (filterChange)="onComboboxFilter($event)"
             (opened)="onOpen()" />
         } @else {
           <shared-select
@@ -231,16 +233,17 @@
               [loading]="loading()"
               (valueChange)="onChange($event)"
               (opened)="onOpen()" />
-          } @else if (searchable()) {
+          } @else if (searchable() || hostOptionsSourceId()) {
             <shared-combobox
               [value]="stringValue()"
-              [placeholder]="placeholder()"
+              [placeholder]="comboboxPlaceholder()"
               [options]="comboboxOptions()"
               [loading]="loading()"
               [clearable]="hasEmptyOption()"
               [pickOnly]="true"
               [disabled]="disabled()"
               (valueChange)="onChange($event)"
+              (filterChange)="onComboboxFilter($event)"
               (opened)="onOpen()" />
           } @else {
             <shared-select

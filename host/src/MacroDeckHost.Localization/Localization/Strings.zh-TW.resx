@@ -3066,6 +3066,9 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
   <data name="Errors.Plugins.DeveloperTokenNotRevoked" xml:space="preserve">
     <value>移除權杖前，請先撤銷。</value>
   </data>
+  <data name="Errors.Plugins.IntegrationSwitchedOff" xml:space="preserve">
+    <value>此外掛的整合已關閉，因此未啟動外掛。請開啟整合以啟動外掛。</value>
+  </data>
   <data name="Errors.Plugins.NoDeveloperToken" xml:space="preserve">
     <value>不存在具有該 ID 的開發人員權杖。</value>
   </data>
@@ -21482,6 +21485,9 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
   </data>
   <data name="Widgets.Appearance.Font.StyleLabel" xml:space="preserve">
     <value>樣式</value>
+  </data>
+  <data name="Widgets.Appearance.Font.TypeToFindMore" xml:space="preserve">
+    <value>輸入以尋找更多字型。</value>
   </data>
   <data name="Widgets.Appearance.Font.Unchanged" xml:space="preserve">
     <value>不變更</value>

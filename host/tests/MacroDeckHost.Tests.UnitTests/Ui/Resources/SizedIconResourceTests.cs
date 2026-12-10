@@ -39,7 +39,8 @@ internal sealed class SizedIconResourceTests
 
 	[TestCase("128", 128)]
 	[TestCase("512", 512)]
-	[TestCase("700", 512)]
+	[TestCase("700", 1024)]
+	[TestCase("2048", 1024)]
 	[TestCase("100", 128)]
 	public async Task A_plugin_icon_is_served_at_the_requested_resolution(string size, int expectedEdge)
 	{
@@ -114,6 +115,20 @@ internal sealed class SizedIconResourceTests
 		var result = await again.Get(handle.ResourceId, handle.ContentHash, "512");
 
 		Assert.That(result, Is.InstanceOf<StatusCodeResult>().With.Property("StatusCode").EqualTo(304));
+	}
+
+	[Test]
+	public async Task A_tall_icon_on_a_tile_larger_than_512_pixels_keeps_its_full_resolution()
+	{
+		var pack = await _host.Icons.CreatePack();
+		var icon = await _host.Icons.AddReadyIcon(pack.Id, "doorcam", await Png(341, 1024));
+		var handle = (await _pluginIcons.GetHandleAsync(icon.Id, CancellationToken.None)).Handle!;
+
+		var served = await Controller().Get(handle.ResourceId, handle.ContentHash, "700") as FileContentResult;
+
+		Assert.That(served, Is.Not.Null);
+		var info = Image.Identify(served!.FileContents);
+		Assert.That((info.Width, info.Height), Is.EqualTo((341, 1024)));
 	}
 
 	[Test]
@@ -295,9 +310,14 @@ internal sealed class SizedIconResourceTests
 		return Math.Max(info.Width, info.Height);
 	}
 
-	private static async Task<byte[]> Png(int edge)
+	private static Task<byte[]> Png(int edge)
 	{
-		using var image = new Image<Rgba32>(edge, edge, new Rgba32(200, 40, 40, 255));
+		return Png(edge, edge);
+	}
+
+	private static async Task<byte[]> Png(int width, int height)
+	{
+		using var image = new Image<Rgba32>(width, height, new Rgba32(200, 40, 40, 255));
 		using var buffer = new MemoryStream();
 		await image.SaveAsPngAsync(buffer);
 		return buffer.ToArray();

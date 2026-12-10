@@ -79,7 +79,8 @@ public static class BackupComponentGroups
 			[
 				Dir("plugins"),
 				File("config/plugin-runtime.json"),
-				File("config/plugin-capability-snapshots.json")
+				File("config/plugin-capability-snapshots.json"),
+				File("config/plugin-localization-catalogs.json")
 			],
 			["plugin_registration", "plugin_access_token", "plugin_trust_record"]),
 		new(BackupComponentGroup.Scripts, [BackupComponentGroup.Integrations], [Dir("data/scripts")], []),

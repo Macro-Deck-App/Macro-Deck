@@ -12,7 +12,8 @@ public sealed record BackupArchiveWriteRequest(
 	IReadOnlyList<BackupArchiveSource> Files,
 	Func<CancellationToken, ValueTask<Stream>> OpenDatabase,
 	IReadOnlyList<BackupSkippedEntry> Skipped,
-	IProgress<long>? BytesProcessed = null);
+	IProgress<long>? BytesProcessed = null,
+	IProgress<int>? EntriesProcessed = null);
 
 public interface IBackupArchiveWriter
 {

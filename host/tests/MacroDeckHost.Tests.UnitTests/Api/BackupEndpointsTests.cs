@@ -14,6 +14,7 @@ using MacroDeckHost.Domain.Common;
 using MacroDeckHost.Domain.Enums;
 using MacroDeckHost.Infrastructure.Backups;
 using MacroDeckHost.Infrastructure.Persistence;
+using MacroDeckHost.Tests.UnitTests.Backups;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.TestHost;
@@ -126,6 +127,40 @@ public class BackupEndpointsTests
 			Assert.That(deleted.GetProperty("success").GetBoolean(), Is.True);
 			Assert.That(Ids(afterDelete), Does.Not.Contain(backupId));
 		});
+	}
+
+	[Test]
+	public async Task Many_small_files_move_the_progress_although_they_hold_almost_no_bytes()
+	{
+		var directory = Path.Combine(_dataDir, "data", "icons", "tiny");
+		Directory.CreateDirectory(directory);
+		for (var i = 0; i < 300; i++)
+		{
+			await File.WriteAllBytesAsync(Path.Combine(directory, $"{i}.png"), BitConverter.GetBytes(i));
+		}
+
+		try
+		{
+			var created = await CreateBackup("tiny files");
+			var backupId = created.GetProperty("backup").GetProperty("id").GetGuid();
+
+			var saving = _progress.Reports
+				.Where(status => status.BackupId == backupId && status.Stage == BackupOperationStage.Saving)
+				.ToList();
+
+			Assert.Multiple(() =>
+			{
+				Assert.That(saving[0].ProgressFraction, Is.LessThan(0.2), "the files still to write count as work");
+				Assert.That(saving[^1].ProgressFraction - saving[0].ProgressFraction,
+					Is.GreaterThan(0.5),
+					"writing the files moves the progress");
+				Assert.That(saving.Select(status => status.ProgressFraction), Is.Ordered);
+			});
+		}
+		finally
+		{
+			Directory.Delete(directory, true);
+		}
 	}
 
 	[Test]
@@ -819,7 +854,9 @@ public class BackupEndpointsTests
 
 		public RecordingProgressReporter(IServiceScopeFactory scopeFactory)
 		{
-			_inner = new BackupProgressReporter(scopeFactory, TimeProvider.System);
+			_inner = new BackupProgressReporter(scopeFactory,
+				TimeProvider.System,
+				new InMemoryBackupTimingHistory());
 		}
 
 		public IReadOnlyList<BackupOperationStatus> Reports => [.. _reports];

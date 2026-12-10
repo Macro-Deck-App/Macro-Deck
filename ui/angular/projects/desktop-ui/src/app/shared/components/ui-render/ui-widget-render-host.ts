@@ -4,8 +4,11 @@ import {
   DEFAULT_UI_COMPONENT_REGISTRY,
   UiNode,
   UiRenderHost,
+  UiResource,
   containsTickingNode,
   hasIconAppearances,
+  iconSizeBucket,
+  isIconUiResource,
   uiResourceUrl,
 } from '@macro-deck/runtime';
 
@@ -39,14 +42,28 @@ export class UiWidgetRenderHostFactory {
 
   readonly localizationVersion: Signal<number> = this.localization.catalogVersion;
 
-  bind(bus: UiNodeEventBus, ownsRootWidgetBorder: () => boolean = () => false): UiRenderHost {
+  bind(
+    bus: UiNodeEventBus,
+    ownsRootWidgetBorder: () => boolean = () => false,
+    contentScale: () => number = () => 1,
+  ): UiRenderHost {
+    const requestedSizes = new Map<string, number>();
+    const sizeFor = (resource: UiResource | undefined, displayPx: number | undefined): number | undefined => {
+      if (!resource || !isIconUiResource(resource) || displayPx === undefined || !(displayPx > 0)) return undefined;
+      const drawnPx = displayPx * contentScale() * (window.devicePixelRatio || 1);
+      // Never smaller than before: a resize across a bucket boundary would otherwise refetch and flap.
+      const size = Math.max(requestedSizes.get(resource.resourceId) ?? 0, iconSizeBucket(drawnPx));
+      requestedSizes.set(resource.resourceId, size);
+      return size;
+    };
+
     return {
       localization: this.localization,
-      resourceUrl: resource => {
+      resourceUrl: (resource, hint) => {
         const base = this.baseUrl();
         if (base === null) return null;
         const context = hasIconAppearances(resource) ? this.iconAppearance.current() : undefined;
-        return uiResourceUrl(base, resource, undefined, context);
+        return uiResourceUrl(base, resource, sizeFor(resource, hint?.displayPx), context);
       },
       now: () => this.serverClock.now(),
       culture: () => this.localization.culture(),
