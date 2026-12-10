@@ -11,6 +11,7 @@ import { ActionFlowStore } from '../../services/action-flow.store';
 import { WidgetTargetPickerComponent } from '../../../forms/widget-target-picker/widget-target-picker.component';
 import { KeyboardComboEditorComponent } from '../../../forms/keyboard-combo-editor/keyboard-combo-editor.component';
 import { VariablePickerComponent } from '../../../variable-picker/variable-picker.component';
+import { ParamInputComponent } from '../../../forms/param-input/param-input.component';
 import { ParamRowComponent } from './param-row.component';
 
 function fakeApiService(): ApiService {
@@ -1552,6 +1553,14 @@ describe('ParamRowComponent event filter operator', () => {
     expect(component.filterOperatorLabel).toBe('greater than');
   });
 
+  it('keeps a translated label for a text operator the narrowed parameter no longer offers', () => {
+    component.param = {
+      name: 'elapsedSeconds', type: 'number', label: 'Elapsed seconds', value: 0, operator: 'startsWith',
+    };
+
+    expect(component.filterOperatorLabel).toBe('starts with');
+  });
+
   it('writes the picked operator through the store', () => {
     component.param = { name: 'elapsedSeconds', type: 'number', label: 'Elapsed seconds', value: 0 };
 
@@ -1609,6 +1618,7 @@ describe('ParamRowComponent event filter operator rendering', () => {
     store.pickerVariables.and.returnValue([]);
     (store as unknown as Record<string, unknown>)['variables'] = () => [];
     (store as unknown as Record<string, unknown>)['previewScope'] = () => 'global';
+    (store as unknown as Record<string, unknown>)['previewScopeRefId'] = () => undefined;
 
     TestBed.configureTestingModule({
       imports: [ParamRowComponent],
@@ -1667,6 +1677,40 @@ describe('ParamRowComponent event filter operator rendering', () => {
     options[3].click();
 
     expect(store.updateEventParamOperator).toHaveBeenCalledWith('trigger-1', 'value', '<');
+  });
+
+  it('offers contains and starts with for a text filter', () => {
+    const host = render({ name: 'value', type: 'string', label: 'Changed to', value: '' });
+    host.querySelector<HTMLButtonElement>('.param-operator-btn')!.click();
+    fixture.detectChanges();
+
+    const options = Array.from(host.querySelectorAll<HTMLButtonElement>('.param-operator-option'));
+    expect(options.map(o => o.textContent?.trim())).toEqual([
+      'is', 'is not', 'contains', 'starts with', 'is empty', 'is not empty', 'is available', 'is not available',
+    ]);
+  });
+
+  it('lets a picked list value be typed in part under contains and writes the typed text', () => {
+    const host = render({
+      name: 'value', type: 'dynamic-choice', label: 'Changed to', value: '', operator: 'contains', options: [],
+      textFilterOperators: true,
+    });
+
+    const input = fixture.debugElement.query(By.directive(ParamInputComponent));
+    expect(input).not.toBeNull();
+    expect(host.querySelector('shared-select, shared-combobox')).toBeNull();
+
+    (input.componentInstance as ParamInputComponent).valueChange.emit('Music');
+
+    const [blockId, name, value] = store.updateEventParam.calls.mostRecent().args;
+    expect([blockId, name, value as unknown as string]).toEqual(['trigger-1', 'value', 'Music']);
+  });
+
+  it('shows the list picker again for a list value under is', () => {
+    const host = render({ name: 'value', type: 'dynamic-choice', label: 'Changed to', value: '', options: [] });
+
+    expect(fixture.debugElement.query(By.directive(ParamInputComponent))).toBeNull();
+    expect(host.querySelector('shared-select, shared-combobox')).not.toBeNull();
   });
 });
 

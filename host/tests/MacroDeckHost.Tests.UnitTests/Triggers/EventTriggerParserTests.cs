@@ -53,7 +53,7 @@ public class EventTriggerParserTests
 	}
 
 	[TestCase("~=")]
-	[TestCase("contains")]
+	[TestCase("endsWith")]
 	public void An_operator_outside_the_vocabulary_normalises_to_equality(string op)
 	{
 		Assert.That(Configured("Live", op).Operator, Is.EqualTo("=="));
@@ -65,6 +65,8 @@ public class EventTriggerParserTests
 	[TestCase("<")]
 	[TestCase(">=")]
 	[TestCase("<=")]
+	[TestCase("contains")]
+	[TestCase("startsWith")]
 	public void Every_supported_operator_round_trips(string op)
 	{
 		Assert.That(Configured("Live", op).Operator, Is.EqualTo(op));

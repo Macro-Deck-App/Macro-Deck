@@ -46,6 +46,7 @@ internal static class ActionParameterMapper
 			AllowAlpha = parameter.AllowAlpha ? true : null,
 			Searchable = parameter.Searchable ? true : null,
 			LiteralOnly = parameter.LiteralOnly,
+			TextFilterOperators = parameter.TextFilterOperators,
 			ValidationRegex = parameter.ValidationRegex,
 			MaxLength = parameter.MaxLength,
 			Min = parameter.Min,

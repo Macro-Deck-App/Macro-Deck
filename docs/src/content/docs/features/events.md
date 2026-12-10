@@ -128,6 +128,18 @@ available.
   carries. So declare an enumerable payload value the same way as its matching filter (a `DynamicChoice`
   here): the user picks a track name instead of pasting an id.
 
+On a `String` or `Autocomplete` filter the user can also pick *contains* or *starts with* and type part
+of the value; the host matches it against the text the occurrence carries, case-sensitive.
+`TextFilterOperators` on the configuration parameter changes that:
+
+| Value | Effect |
+| --- | --- |
+| `null` (default) | Offered on `String` and `Autocomplete`, not on `DynamicChoice`, whose value is often an id the user never sees. |
+| `true` | Also offered on a `DynamicChoice` whose value is the text its option shows, such as a scene name. The user then types instead of picking. |
+| `false` | Never offered. Use it when you read the filter from [your bindings](#reading-what-is-bound) to decide what to watch, such as a pattern to compile, because a partial value would never produce an occurrence. |
+
+A Macro Deck release that predates the setting ignores it.
+
 ## Publishing values
 
 ```csharp
@@ -286,10 +298,13 @@ see only your own events, never which widget or automation holds the trigger.
 | `Parameters` | The configuration parameters the user set, by name. A parameter left empty is absent. |
 | `EventBindingValue.Value` | The value as the editor stored it: a scalar, an object for a `KeyboardCombo`, or a variable reference such as `{"$var":"scene"}`, which stays unresolved here. `null` for the state operators. |
 | `EventBindingValue.ResolvedValue` | What a `$var` reference in `Value` currently holds, seen from the trigger's widget or automation, in the shape the host compares (a Numeric variable as its stored text). `null` for a literal, a template or an `$event` reference, for a variable that does not exist or has no value, and on a Macro Deck that predates it. |
-| `EventBindingValue.Operator` | `==`, `!=`, `>`, `<`, `>=`, `<=`, or one of `isEmpty`, `isNotEmpty`, `isAvailable`, `isNotAvailable`. |
+| `EventBindingValue.Operator` | `==`, `!=`, `>`, `<`, `>=`, `<=`, one of `isEmpty`, `isNotEmpty`, `isAvailable`, `isNotAvailable`, or one of the text operators `contains` and `startsWith`, for which `Value` is only part of the text to match (case-sensitive). |
 
 A trigger can also carry a filter the host evaluates on its own, so a value in `GetBindings()` does not
-guarantee the trigger fires for it.
+guarantee the trigger fires for it. Check `Operator` before you act on `Value`: `!=`, `contains` or
+`startsWith` with `"Music"` asks for anything but exactly the scene `Music`. The SDK declares the host API
+feature `event-bindings.text-operators`; a session that does not declare it never receives a parameter with
+`contains` or `startsWith`, so that parameter reads as unconstrained.
 
 A user can bind a parameter to a variable or a script input instead of picking a value. Read
 `ResolvedValue ?? Value` to get the value to act on in either case:
@@ -297,7 +312,8 @@ A user can bind a parameter to a variable or a script input instead of picking a
 ```csharp
 var scenes = _events.GetBindings()
 	.Select(binding => binding.Parameters.GetValueOrDefault("scene"))
-	.Select(value => value?.ResolvedValue ?? value?.Value)
+	.Where(value => value is { Operator: "==" })
+	.Select(value => value!.ResolvedValue ?? value.Value)
 	.Where(value => value is { ValueKind: JsonValueKind.String })
 	.Select(value => value!.Value.GetString()!)
 	.ToList();

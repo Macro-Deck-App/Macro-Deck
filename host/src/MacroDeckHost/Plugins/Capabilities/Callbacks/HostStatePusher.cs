@@ -415,6 +415,13 @@ public sealed class HostStatePusher(
 				bindings = WithoutResolvedValues(bindings);
 			}
 
+			// An older SDK reads a parameter's value without its operator, so a partial value it cannot
+			// interpret is left out and reads as unconstrained.
+			if (!sessionRegistry.HasHostApiFeature(pluginId, HostApiFeatures.EventBindingTextOperators))
+			{
+				bindings = WithoutTextOperators(bindings);
+			}
+
 			var json = JsonSerializer.Serialize(bindings, PluginProtocolJson.Options);
 			if (!onRegistration
 				&& _eventBindingsPushed.TryGetValue(pluginId, out var previous)
@@ -443,6 +450,19 @@ public sealed class HostStatePusher(
 				Parameters = binding.Parameters.ToDictionary(pair => pair.Key,
 					pair => pair.Value with { ResolvedValue = null },
 					StringComparer.Ordinal)
+			})
+		];
+	}
+
+	private static IReadOnlyList<EventBindingDto> WithoutTextOperators(IReadOnlyList<EventBindingDto> bindings)
+	{
+		return
+		[
+			.. bindings.Select(binding => binding with
+			{
+				Parameters = binding.Parameters
+					.Where(pair => !EventFilterOperators.IsTextOperator(pair.Value.Operator))
+					.ToDictionary(pair => pair.Key, pair => pair.Value, StringComparer.Ordinal)
 			})
 		];
 	}

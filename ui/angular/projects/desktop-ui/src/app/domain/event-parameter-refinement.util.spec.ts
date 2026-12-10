@@ -244,6 +244,7 @@ describe('supportsFilterOperator', () => {
 
 describe('filterOperatorsFor', () => {
   const STATE_OPS: ComparisonOperator[] = ['isEmpty', 'isNotEmpty', 'isAvailable', 'isNotAvailable'];
+  const EXACT_OPS: ComparisonOperator[] = ['==', '!=', ...STATE_OPS];
 
   it('offers ordering comparisons only for a number parameter, alongside equality and the state operators', () => {
     const param: ActionBlockParameter = { name: 'value', type: 'number', label: 'Changed to', value: 0 };
@@ -252,12 +253,60 @@ describe('filterOperatorsFor', () => {
     expect(filterOperatorsFor(variableChanged, param)).toEqual(expected);
   });
 
-  it('drops ordering comparisons for a non-number parameter, keeping equality and the state operators', () => {
-    const param: ActionBlockParameter = { name: 'value', type: 'string', label: 'Changed to', value: '' };
+  it('drops ordering comparisons for a choice parameter, keeping equality and the state operators', () => {
+    const param: ActionBlockParameter = { name: 'value', type: 'choice', label: 'Changed to', value: '' };
     const expected: ComparisonOperator[] = ['==', '!=', ...STATE_OPS];
 
     expect(filterOperatorsFor(variableChanged, param)).toEqual(expected);
   });
+
+  for (const type of ['string', 'autocomplete'] as const) {
+    it(`offers contains and starts with for a ${type} parameter`, () => {
+      const param: ActionBlockParameter = { name: 'value', type, label: 'Changed to', value: '' };
+      const expected: ComparisonOperator[] = ['==', '!=', ...STATE_OPS, 'contains', 'startsWith'];
+
+      expect(filterOperatorsFor(variableChanged, param)).toEqual(expected);
+    });
+  }
+
+  it('offers no text operators for a list whose value may be an id the user never sees', () => {
+    const param: ActionBlockParameter = { name: 'value', type: 'dynamic-choice', label: 'Folder', value: '' };
+
+    expect(filterOperatorsFor(variableChanged, param)).toEqual(EXACT_OPS);
+  });
+
+  it('offers them for a list whose provider says its value is the shown text', () => {
+    const param: ActionBlockParameter = {
+      name: 'value', type: 'dynamic-choice', label: 'Scene', value: '', textFilterOperators: true,
+    };
+
+    expect(filterOperatorsFor(variableChanged, param)).toEqual([...EXACT_OPS, 'contains', 'startsWith'] as ComparisonOperator[]);
+  });
+
+  it('withholds them from a text parameter the provider matches exactly', () => {
+    const param: ActionBlockParameter = {
+      name: 'value', type: 'string', label: 'Changed to', value: '', textFilterOperators: false,
+    };
+
+    expect(filterOperatorsFor(variableChanged, param)).toEqual(EXACT_OPS);
+  });
+
+  it('withholds them once a numeric or boolean variable narrows the text filter', () => {
+    const variables = [variable('spotify_is_connected', 'boolean'), variable('system_cpu_usage_percent', 'numeric')];
+    const numeric = refineEventConfigurationParameters(variableChanged, parameters('system_cpu_usage_percent'), variables);
+    const boolean = refineEventConfigurationParameters(variableChanged, parameters('spotify_is_connected'), variables);
+
+    expect(filterOperatorsFor(variableChanged, numeric[1])).not.toContain('contains');
+    expect(filterOperatorsFor(variableChanged, boolean[1])).not.toContain('startsWith');
+  });
+
+  for (const type of ['widget-target', 'hotkey', 'keyboard-combo'] as const) {
+    it(`offers no text operators for a ${type} parameter`, () => {
+      const param: ActionBlockParameter = { name: 'value', type, label: 'Changed to', value: '' };
+
+      expect(filterOperatorsFor(variableChanged, param)).not.toContain('contains');
+    });
+  }
 
   it('offers nothing for a parameter that does not qualify as a filter at all', () => {
     const definition: EventDefinition = {

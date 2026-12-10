@@ -449,6 +449,14 @@ What did **not** need a major:
   `resolvedValue` and a push when only a bound variable's value changed; every other session keeps today's
   payload and push timing, because an older SDK raises `BindingsChanged` on every push. `Value` still
   carries the reference unresolved. See [Reading what is bound](/features/events/#reading-what-is-bound).
+- Text operators on trigger filters added `contains` and `startsWith` to `EventBindingValue.Operator`, the
+  host API feature `event-bindings.text-operators`, and an optional `textFilterOperators` field on
+  `ActionParameterDto` (`ActionParameter.TextFilterOperators`), all within major `3`. The SDK declares the
+  feature automatically. A session that does not declare it never receives a parameter that carries a
+  text operator, so an older plugin reads it as unconstrained instead of as an exact value. An older host
+  ignores `textFilterOperators` and reads a stored text operator as `==`, so a trigger saved with
+  *contains* `Music` fires only for exactly `Music` there. See
+  [Configuration parameters vs payload parameters](/features/events/#configuration-parameters-vs-payload-parameters).
 - Colour variables are also a one-way step for the host's own data, which no plugin contract covers: once
   a user variable of type `Color` exists, the persisted user-variables file cannot be read by a Macro Deck
   release from before `Color`, which then starts without any user variables. Downgrading the host is

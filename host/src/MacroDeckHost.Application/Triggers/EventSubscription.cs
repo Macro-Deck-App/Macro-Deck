@@ -11,12 +11,18 @@ public static class EventFilterOperators
 		return candidate switch
 		{
 			"==" or "!=" or ">" or "<" or ">=" or "<=" => candidate,
+			"contains" or "startsWith" => candidate,
 
 			// The state vocabulary, kept as its own arm: these ask about the payload value's own state and
 			// carry no configured value of their own.
 			"isEmpty" or "isNotEmpty" or "isAvailable" or "isNotAvailable" => candidate,
 			_ => Default
 		};
+	}
+
+	public static bool IsTextOperator(string? candidate)
+	{
+		return candidate is "contains" or "startsWith";
 	}
 }
 

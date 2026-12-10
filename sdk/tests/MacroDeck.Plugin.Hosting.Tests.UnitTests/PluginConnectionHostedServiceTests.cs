@@ -70,4 +70,13 @@ public class PluginConnectionHostedServiceTests
 		Assert.That(request.HostApiFeatures,
 			Does.Contain(Protocol.Callbacks.HostApiFeatures.EventBindingResolvedValue));
 	}
+
+	[Test]
+	public void The_built_session_request_announces_that_it_reads_text_operators()
+	{
+		var request = PluginConnectionHostedService.BuildSessionRequest([], _metadata, null);
+
+		Assert.That(request.HostApiFeatures,
+			Does.Contain(Protocol.Callbacks.HostApiFeatures.EventBindingTextOperators));
+	}
 }

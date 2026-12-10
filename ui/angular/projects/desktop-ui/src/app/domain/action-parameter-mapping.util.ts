@@ -18,6 +18,7 @@ export function mapActionParameterDef(
     multiline: p.multiline,
     supportsReset: p.supportsReset,
     literalOnly: p.literalOnly,
+    textFilterOperators: p.textFilterOperators,
     validationRegex: p.validationRegex,
     maxLength: p.maxLength,
     min: p.min,

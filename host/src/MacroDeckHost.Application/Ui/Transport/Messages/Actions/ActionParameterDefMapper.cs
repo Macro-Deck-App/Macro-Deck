@@ -25,6 +25,7 @@ public static class ActionParameterDefMapper
 			AllowAlpha = param.AllowAlpha ? true : null,
 			Searchable = param.Searchable ? true : null,
 			LiteralOnly = param.LiteralOnly,
+			TextFilterOperators = param.TextFilterOperators,
 			ValidationRegex = param.ValidationRegex,
 			MaxLength = param.MaxLength,
 			Min = param.Min,

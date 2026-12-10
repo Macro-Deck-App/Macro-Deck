@@ -49,6 +49,7 @@ export interface ActionParameterDef {
   multiline?: boolean;
   supportsReset?: boolean;
   literalOnly?: boolean;
+  textFilterOperators?: boolean;
   validationRegex?: string;
   maxLength?: number;
   min?: number | null;

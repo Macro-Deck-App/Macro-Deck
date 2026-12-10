@@ -152,9 +152,15 @@ internal static class ObsEventDefinitions
 			ConfigurationParameters =
 			[
 				ConfigurationParameter(),
-				ActionParameter.DynamicChoice("sceneName",
-					AppStrings.Integrations.Obs.Params.Scene(),
-					AppStrings.Integrations.Obs.Events.SceneConfigDescription())
+				new ActionParameter
+				{
+					Name = "sceneName",
+					Type = ActionParameterType.DynamicChoice,
+					DynamicOptions = true,
+					Label = AppStrings.Integrations.Obs.Params.Scene(),
+					Description = AppStrings.Integrations.Obs.Events.SceneConfigDescription(),
+					TextFilterOperators = true
+				}
 			],
 			PayloadParameters =
 			[

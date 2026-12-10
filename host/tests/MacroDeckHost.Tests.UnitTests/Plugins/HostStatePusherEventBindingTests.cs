@@ -143,6 +143,39 @@ public class HostStatePusherEventBindingTests
 		});
 	}
 
+	[Test]
+	public async Task A_plugin_that_did_not_opt_in_never_sees_a_text_operator_parameter()
+	{
+		_tracker.Current = [TextOperatorBinding()];
+
+		await _tracker.Deliver(PluginId, _tracker.Current);
+
+		var parameters = EventBindingPushes()[^1].Single().Parameters;
+		Assert.Multiple(() =>
+		{
+			Assert.That(parameters.ContainsKey("scene"), Is.False);
+			Assert.That(parameters["collection"].Value!.Value.GetString(), Is.EqualTo("Main"));
+		});
+	}
+
+	[Test]
+	public async Task A_plugin_that_opted_in_gets_the_text_operator_and_its_value()
+	{
+		const string obs = "com.obs";
+		var connection = new FakePluginConnection();
+		await Connect("session-2", obs, connection, [HostApiFeatures.EventBindingTextOperators]);
+
+		_tracker.Current = [TextOperatorBinding()];
+		await _tracker.Deliver(obs, _tracker.Current);
+
+		var scene = EventBindingPushes(connection)[^1].Single().Parameters["scene"];
+		Assert.Multiple(() =>
+		{
+			Assert.That(scene.Operator, Is.EqualTo("contains"));
+			Assert.That(scene.Value!.Value.GetString(), Is.EqualTo("Music"));
+		});
+	}
+
 	private List<List<EventBindingDto>> EventBindingPushes()
 	{
 		return EventBindingPushes(_connection);
@@ -175,6 +208,19 @@ public class HostStatePusherEventBindingTests
 					Value = JsonSerializer.SerializeToElement(new Dictionary<string, string> { ["$var"] = "scene" }),
 					ResolvedValue = JsonSerializer.SerializeToElement(resolved)
 				}
+			}
+		};
+	}
+
+	private static EventBindingDto TextOperatorBinding()
+	{
+		return new EventBindingDto
+		{
+			EventId = "scene-changed",
+			Parameters = new Dictionary<string, EventBindingValueDto>(StringComparer.Ordinal)
+			{
+				["scene"] = new() { Value = JsonSerializer.SerializeToElement("Music"), Operator = "contains" },
+				["collection"] = new() { Value = JsonSerializer.SerializeToElement("Main"), Operator = "==" }
 			}
 		};
 	}

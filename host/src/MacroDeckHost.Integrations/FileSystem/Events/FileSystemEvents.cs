@@ -111,7 +111,8 @@ internal static class FileSystemEventDefinitions
 			Description = AppStrings.Integrations.FileSystem.Parameters.FilterDescription(),
 			DefaultValue = NameFilter.MatchAll,
 			Required = true,
-			LiteralOnly = true
+			LiteralOnly = true,
+			TextFilterOperators = false
 		};
 	}
 

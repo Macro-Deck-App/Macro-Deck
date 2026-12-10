@@ -56,7 +56,8 @@ internal static class ClipboardEventDefinitions
 					Label = Strings.TextMatched.PatternLabel(),
 					Description = Strings.TextMatched.PatternDescription(),
 					Required = true,
-					LiteralOnly = true
+					LiteralOnly = true,
+					TextFilterOperators = false
 				}
 			],
 			PayloadParameters =

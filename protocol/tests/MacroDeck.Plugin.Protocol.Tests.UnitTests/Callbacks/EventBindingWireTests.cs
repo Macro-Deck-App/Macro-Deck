@@ -86,4 +86,31 @@ public class EventBindingWireTests
 			Assert.That(HostApiFeatures.All, Does.Contain(HostApiFeatures.EventBindingResolvedValue));
 		});
 	}
+
+	[Test]
+	public void A_text_operator_reaches_the_sdk_binding_unchanged()
+	{
+		const string json
+			= """{"eventId":"scene-changed","parameters":{"scene":{"value":"Music","operator":"contains"}}}""";
+
+		var (value, comparison) = JsonSerializer.Deserialize<EventBindingDto>(json, PluginProtocolJson.Options)!
+			.ToBinding()
+			.Parameters["scene"];
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(value!.Value.GetString(), Is.EqualTo("Music"));
+			Assert.That(comparison, Is.EqualTo("contains"));
+		});
+	}
+
+	[Test]
+	public void The_text_operators_feature_keeps_its_wire_name()
+	{
+		Assert.Multiple(() =>
+		{
+			Assert.That(HostApiFeatures.EventBindingTextOperators, Is.EqualTo("event-bindings.text-operators"));
+			Assert.That(HostApiFeatures.All, Does.Contain(HostApiFeatures.EventBindingTextOperators));
+		});
+	}
 }

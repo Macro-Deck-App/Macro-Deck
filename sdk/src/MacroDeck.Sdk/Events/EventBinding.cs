@@ -28,8 +28,10 @@ public sealed class EventBinding
 /// which carry no value.
 /// </param>
 /// <param name="Operator">
-/// <c>==</c>, <c>!=</c>, <c>&gt;</c>, <c>&lt;</c>, <c>&gt;=</c>, <c>&lt;=</c>, or one of the state
-/// operators <c>isEmpty</c>, <c>isNotEmpty</c>, <c>isAvailable</c>, <c>isNotAvailable</c>.
+/// <c>==</c>, <c>!=</c>, <c>&gt;</c>, <c>&lt;</c>, <c>&gt;=</c>, <c>&lt;=</c>, one of the state
+/// operators <c>isEmpty</c>, <c>isNotEmpty</c>, <c>isAvailable</c>, <c>isNotAvailable</c>, or one of the
+/// text operators <c>contains</c> and <c>startsWith</c>, for which <see cref="Value" /> is only part of the
+/// text to match (case-sensitive). Check it before acting on <see cref="Value" />.
 /// </param>
 public sealed record EventBindingValue(JsonElement? Value, string Operator)
 {

@@ -853,6 +853,15 @@ that actions which change the variable their own **Variable Changed** trigger wa
 that change; add a filter such as **Changed to** to skip it. A schedule whose actions outlast its interval
 runs again right after them.
 
+The word next to a filter's name says how it compares, *is* by default. Click it to pick another, such as
+*is not*, *is empty* or, for text and names, *contains* and *starts with*: **Changed to** *starts with*
+`Visual Studio` then runs for every window title that begins that way. Like conditions, *contains* and
+*starts with* look at the saved text and match upper and lower case exactly. A filter you fill from a list,
+such as a folder or a device, keeps to exact comparisons, because the list saves an internal id rather than
+the name you see. The OBS scene is an exception: with *contains* or *starts with* you type the part of the
+scene name to look for. A few filters that decide what Macro Deck watches, such as the clipboard pattern or a
+folder's file filter, only offer exact comparisons too.
+
 Automations and widgets can react to each other: one changes `x`, the other reacts and changes `y`, and the first
 reacts again. Macro Deck stops such a chain after 32 steps and shows a notification. Chains that pass through a
 template variable, a file variable, a widget's **On State Change** actions, a plugin or another program are not

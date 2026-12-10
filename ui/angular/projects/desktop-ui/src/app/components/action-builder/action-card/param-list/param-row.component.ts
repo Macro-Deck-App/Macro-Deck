@@ -16,7 +16,7 @@ import { ActionBlock, ActionBlockParameter, AppStrings, ComparisonOperator, cont
 import { ButtonComponent, CheckboxComponent, InputComponent, LocalizationService, OverlayPanelComponent, ToggleSwitchComponent, TranslatePipe } from '@shared';
 import type { SecretKind, Variable, VariableType } from '@macro-deck/runtime';
 import { normalizeHttpsUrl } from '../../../../domain/url-input.util';
-import { USER_VARIABLES_OPTIONS_SOURCE_ID, filterOperatorsFor, supportsFilterOperator } from '../../../../domain/event-parameter-refinement.util';
+import { USER_VARIABLES_OPTIONS_SOURCE_ID, filterOperatorsFor, isTextFilterOperator, supportsFilterOperator } from '../../../../domain/event-parameter-refinement.util';
 import { comparisonOperatorOptions } from '../../default-action-defs';
 import { ActionFlowStore } from '../../services/action-flow.store';
 import { ActionOptionsService } from '../../../../services/action-options.service';
@@ -136,6 +136,7 @@ export class ParamRowComponent implements OnInit, OnChanges {
     // resolve the name from is unreachable (issue #142).
     if (this.isDynamic
       && (this.param.type === 'dynamic-choice' || this.param.type === 'autocomplete')
+      && !this.isTextFilterOperator
       && this.stringValue
       && (this.param.required || !this.param.valueLabel)) {
       this.loadDynamicOptions();
@@ -462,8 +463,13 @@ export class ParamRowComponent implements OnInit, OnChanges {
     return this.showsFilterOperator && isStateOperator(this.param.operator);
   }
 
+  get isTextFilterOperator(): boolean {
+    return this.showsFilterOperator && isTextFilterOperator(this.param.operator);
+  }
+
   get filterOperatorLabel(): string {
-    return this.filterOperators.find(o => o.value === this.filterOperator)?.label ?? this.filterOperator;
+    return comparisonOperatorOptions(key => this.localization.translateKey(key))
+      .find(o => o.value === this.filterOperator)?.label ?? this.filterOperator;
   }
 
   toggleFilterOperatorPopover(event: Event): void {
