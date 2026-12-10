@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, output, signal } from '@angular/core';
 
+import { WidgetType } from '@macro-deck/runtime';
 import type { ButtonStateDefinition, ButtonStateMapping, UiNodeOption } from '@macro-deck/runtime';
 import { TranslatePipe, VariableService } from '@shared';
 import { UiRenderContext } from '../../ui-render/ui-render-context';
@@ -93,10 +94,12 @@ export class NodeStateMappingEditorComponent {
 
   protected readonly scopeRefId = computed(() => this.context.scopeRefId);
 
-  // The condition builder needs the widget's own visible variables, exactly like the action editor's
-  // condition rows do - a state mapping only ever exists in state mode, so that half of
-  // `visibleForActionButtonEditor`'s two-mode split is always the one that applies here.
-  protected readonly variables = computed(() => this.variableService.visibleForActionButtonEditor(this.scopeRefId(), true));
+  protected readonly variables = computed(() => {
+    const widgetType = this.context.scopeWidgetType;
+    return this.variableService.visibleForActionButtonEditor(
+      this.scopeRefId(),
+      widgetType === undefined || widgetType === WidgetType.ActionButton);
+  });
 
   protected readonly states = computed<ButtonStateDefinition[]>(() =>
     this.stateOptions().map(option => ({ id: option.value, label: option.label ?? option.value })));

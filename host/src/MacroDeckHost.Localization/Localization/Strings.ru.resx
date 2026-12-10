@@ -3066,6 +3066,9 @@ Macro Deck установлен из репозитория APT, поэтому 
   <data name="Errors.Plugins.DeveloperTokenNotRevoked" xml:space="preserve">
     <value>Сначала отзовите токен, потом удалите его.</value>
   </data>
+  <data name="Errors.Plugins.IntegrationSwitchedOff" xml:space="preserve">
+    <value>Интеграция этого плагина выключена, поэтому плагин не был запущен. Включите интеграцию, чтобы запустить его.</value>
+  </data>
   <data name="Errors.Plugins.NoDeveloperToken" xml:space="preserve">
     <value>Токена разработчика с таким ID не существует.</value>
   </data>
@@ -21483,6 +21486,9 @@ Macro Deck установлен из репозитория APT, поэтому 
   <data name="Widgets.Appearance.Font.StyleLabel" xml:space="preserve">
     <value>Стиль</value>
   </data>
+  <data name="Widgets.Appearance.Font.TypeToFindMore" xml:space="preserve">
+    <value>Введите название, чтобы найти другие шрифты.</value>
+  </data>
   <data name="Widgets.Appearance.Font.Unchanged" xml:space="preserve">
     <value>Без изменений</value>
   </data>
@@ -23111,6 +23117,9 @@ Macro Deck установлен из репозитория APT, поэтому 
   <data name="Widgets.Slider.CustomStepDescription" xml:space="preserve">
     <value>Привязывать значение к своему шагу, а не к тому, который задаёт переменная.</value>
   </data>
+  <data name="Widgets.Slider.DefaultState" xml:space="preserve">
+    <value>По умолчанию</value>
+  </data>
   <data name="Widgets.Slider.DefaultVariableDescription" xml:space="preserve">
     <value>Без переменной ползунок использует собственную переменную виджета slider_value.</value>
   </data>
@@ -23158,6 +23167,18 @@ Macro Deck установлен из репозитория APT, поэтому 
   </data>
   <data name="Widgets.Slider.SliderColor" xml:space="preserve">
     <value>Цвет ползунка</value>
+  </data>
+  <data name="Widgets.Slider.StateColor" xml:space="preserve">
+    <value>Цвет</value>
+  </data>
+  <data name="Widgets.Slider.StateColors" xml:space="preserve">
+    <value>Цвет по состоянию</value>
+  </data>
+  <data name="Widgets.Slider.StateColorsDescription" xml:space="preserve">
+    <value>Добавляет ползунку состояния с собственными цветами. Сопоставление состояний выбирает одно из них по условиям, например красный при отключённом звуке. Выбранное состояние имеет приоритет над цветом ползунка и порогами цвета.</value>
+  </data>
+  <data name="Widgets.Slider.StateNumber" xml:space="preserve">
+    <value>Состояние {number}</value>
   </data>
   <data name="Widgets.Slider.Step" xml:space="preserve">
     <value>Шаг</value>

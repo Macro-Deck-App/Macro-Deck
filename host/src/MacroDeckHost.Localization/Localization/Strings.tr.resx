@@ -3066,6 +3066,9 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
   <data name="Errors.Plugins.DeveloperTokenNotRevoked" xml:space="preserve">
     <value>Kaldırmadan önce belirteci iptal edin.</value>
   </data>
+  <data name="Errors.Plugins.IntegrationSwitchedOff" xml:space="preserve">
+    <value>Bu eklentinin entegrasyonu kapalı, bu nedenle eklenti başlatılmadı. Başlatmak için entegrasyonu açın.</value>
+  </data>
   <data name="Errors.Plugins.NoDeveloperToken" xml:space="preserve">
     <value>Bu kimliğe sahip bir Geliştirici belirteci yok.</value>
   </data>
@@ -21483,6 +21486,9 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
   <data name="Widgets.Appearance.Font.StyleLabel" xml:space="preserve">
     <value>Stil</value>
   </data>
+  <data name="Widgets.Appearance.Font.TypeToFindMore" xml:space="preserve">
+    <value>Daha fazla yazı tipi bulmak için yazın.</value>
+  </data>
   <data name="Widgets.Appearance.Font.Unchanged" xml:space="preserve">
     <value>Değişmedi</value>
   </data>
@@ -23111,6 +23117,9 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
   <data name="Widgets.Slider.CustomStepDescription" xml:space="preserve">
     <value>Değişkenin sağladığı adım yerine kendi adımınıza hizalanır.</value>
   </data>
+  <data name="Widgets.Slider.DefaultState" xml:space="preserve">
+    <value>Varsayılan</value>
+  </data>
   <data name="Widgets.Slider.DefaultVariableDescription" xml:space="preserve">
     <value>Değişken olmadan kaydırıcı kendi widget değişkeni slider_value'yu kullanır.</value>
   </data>
@@ -23158,6 +23167,18 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
   </data>
   <data name="Widgets.Slider.SliderColor" xml:space="preserve">
     <value>Kaydırıcı rengi</value>
+  </data>
+  <data name="Widgets.Slider.StateColor" xml:space="preserve">
+    <value>Renk</value>
+  </data>
+  <data name="Widgets.Slider.StateColors" xml:space="preserve">
+    <value>Duruma göre renk</value>
+  </data>
+  <data name="Widgets.Slider.StateColorsDescription" xml:space="preserve">
+    <value>Kaydırıcıya kendi renkleri olan durumlar ekler. Durum eşlemesi koşullara göre bunlardan birini seçer, örneğin sessizdeyken kırmızı. Seçilen durum, kaydırıcı renginden ve renk eşiklerinden önceliklidir.</value>
+  </data>
+  <data name="Widgets.Slider.StateNumber" xml:space="preserve">
+    <value>Durum {number}</value>
   </data>
   <data name="Widgets.Slider.Step" xml:space="preserve">
     <value>Adım</value>

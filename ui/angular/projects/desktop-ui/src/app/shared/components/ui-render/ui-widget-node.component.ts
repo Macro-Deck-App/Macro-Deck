@@ -32,7 +32,10 @@ export class UiWidgetNodeComponent {
   private readonly treeContext = inject(UiWidgetTreeContext);
   private readonly ticks = inject(UiWidgetTickBridge);
   private readonly hosts = inject(UiWidgetRenderHostFactory);
-  private readonly host = this.hosts.bind(inject(UiNodeEventBus), this.treeContext.tileDrawsRootBorder);
+  private readonly host = this.hosts.bind(
+    inject(UiNodeEventBus),
+    this.treeContext.tileDrawsRootBorder,
+    this.treeContext.contentScale);
 
   private handle: UiNodeRenderHandle | null = null;
   private timerAttached = false;

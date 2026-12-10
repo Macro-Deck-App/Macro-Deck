@@ -43,7 +43,8 @@ public sealed class DeviceKeyImageResources : IDeviceKeyImageResourceLookup
 			null => null,
 			<= 128 => 128,
 			<= 256 => 256,
-			_ => 512
+			<= 512 => 512,
+			_ => IconVariants.MaxMasterEdge
 		};
 	}
 

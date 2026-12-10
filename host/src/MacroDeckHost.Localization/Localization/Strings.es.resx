@@ -3067,6 +3067,9 @@ Esta copia portátil no se actualiza sola. Descarga el ZIP portátil desde el si
   <data name="Errors.Plugins.DeveloperTokenNotRevoked" xml:space="preserve">
     <value>Revoca el token antes de quitarlo.</value>
   </data>
+  <data name="Errors.Plugins.IntegrationSwitchedOff" xml:space="preserve">
+    <value>La integración de este complemento está desactivada, por lo que el complemento no se ha iniciado. Activa la integración para iniciarlo.</value>
+  </data>
   <data name="Errors.Plugins.NoDeveloperToken" xml:space="preserve">
     <value>No existe ningún token de desarrollador con ese id.</value>
   </data>
@@ -21482,6 +21485,9 @@ Esta copia portátil no se actualiza sola. Descarga el ZIP portátil desde el si
   <data name="Widgets.Appearance.Font.StyleLabel" xml:space="preserve">
     <value>Estilo</value>
   </data>
+  <data name="Widgets.Appearance.Font.TypeToFindMore" xml:space="preserve">
+    <value>Escribe para encontrar más fuentes.</value>
+  </data>
   <data name="Widgets.Appearance.Font.Unchanged" xml:space="preserve">
     <value>Sin cambios</value>
   </data>
@@ -23091,6 +23097,9 @@ Esta copia portátil no se actualiza sola. Descarga el ZIP portátil desde el si
   <data name="Widgets.Slider.CustomStepDescription" xml:space="preserve">
     <value>Usa tu propio paso en lugar del que indica la variable.</value>
   </data>
+  <data name="Widgets.Slider.DefaultState" xml:space="preserve">
+    <value>Predeterminado</value>
+  </data>
   <data name="Widgets.Slider.DefaultVariableDescription" xml:space="preserve">
     <value>Sin variable, el control deslizante usa su propia variable de widget slider_value.</value>
   </data>
@@ -23138,6 +23147,18 @@ Esta copia portátil no se actualiza sola. Descarga el ZIP portátil desde el si
   </data>
   <data name="Widgets.Slider.SliderColor" xml:space="preserve">
     <value>Color del control deslizante</value>
+  </data>
+  <data name="Widgets.Slider.StateColor" xml:space="preserve">
+    <value>Color</value>
+  </data>
+  <data name="Widgets.Slider.StateColors" xml:space="preserve">
+    <value>Color según el estado</value>
+  </data>
+  <data name="Widgets.Slider.StateColorsDescription" xml:space="preserve">
+    <value>Da al control deslizante estados con sus propios colores. La asignación de estados elige uno según condiciones, por ejemplo rojo mientras está silenciado. Un estado elegido tiene prioridad sobre el color del control deslizante y los umbrales de color.</value>
+  </data>
+  <data name="Widgets.Slider.StateNumber" xml:space="preserve">
+    <value>Estado {number}</value>
   </data>
   <data name="Widgets.Slider.Step" xml:space="preserve">
     <value>Paso</value>

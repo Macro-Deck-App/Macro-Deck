@@ -176,6 +176,16 @@ public sealed class SliderWidgetUiProvider : IBuiltInWidgetUiProvider
 			? WidgetCaptionTemplate.Create(config.Label, _variables, _variableNotifier, scopeWidgetId?.ToString())
 			: null;
 
+		var stateRenderer = new VariableTemplateRenderer(_variables, _timeProvider);
+		var stateBinding = config.StateColors is { } stateColors
+			? new SliderStateBinding(stateColors,
+				new UiState<SliderStateColor?>(null),
+				stateRenderer,
+				new ActionConditionEvaluator(stateRenderer),
+				_variableNotifier,
+				scopeWidgetId)
+			: null;
+
 		try
 		{
 			var virtualWidgetId = _virtualPress?.VirtualWidgetIdOf(request.Surface);
@@ -191,7 +201,8 @@ public sealed class SliderWidgetUiProvider : IBuiltInWidgetUiProvider
 					: (originClientId, ct) => _virtualPress!.RouteAsync(virtualWidgetId,
 						WidgetTriggerTypes.DoublePress,
 						originClientId,
-						ct));
+						ct),
+				stateBinding);
 
 			var accent = new UiState<string?>(config.Color);
 			var element = SliderWidgetView.Build(
@@ -201,7 +212,8 @@ public sealed class SliderWidgetUiProvider : IBuiltInWidgetUiProvider
 				session.BuildEvents(),
 				WidgetSafeArea.RadiusOf(request.Surface),
 				label,
-				accent);
+				accent,
+				stateBinding?.State);
 			var view = new UiView(request.Surface, element);
 
 			session.Attach(view);

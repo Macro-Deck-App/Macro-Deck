@@ -3067,6 +3067,9 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
   <data name="Errors.Plugins.DeveloperTokenNotRevoked" xml:space="preserve">
     <value>Przed usunięciem należy odwołać token.</value>
   </data>
+  <data name="Errors.Plugins.IntegrationSwitchedOff" xml:space="preserve">
+    <value>Integracja tej wtyczki jest wyłączona, więc wtyczka nie została uruchomiona. Włącz integrację, aby ją uruchomić.</value>
+  </data>
   <data name="Errors.Plugins.NoDeveloperToken" xml:space="preserve">
     <value>Nie istnieje token dewelopera o tym identyfikatorze.</value>
   </data>
@@ -21482,6 +21485,9 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
   <data name="Widgets.Appearance.Font.StyleLabel" xml:space="preserve">
     <value>Styl</value>
   </data>
+  <data name="Widgets.Appearance.Font.TypeToFindMore" xml:space="preserve">
+    <value>Wpisz nazwę, aby znaleźć więcej czcionek.</value>
+  </data>
   <data name="Widgets.Appearance.Font.Unchanged" xml:space="preserve">
     <value>Bez zmian</value>
   </data>
@@ -23091,6 +23097,9 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
   <data name="Widgets.Slider.CustomStepDescription" xml:space="preserve">
     <value>Używany jest własny krok zamiast kroku określonego przez zmienną.</value>
   </data>
+  <data name="Widgets.Slider.DefaultState" xml:space="preserve">
+    <value>Domyślny</value>
+  </data>
   <data name="Widgets.Slider.DefaultVariableDescription" xml:space="preserve">
     <value>Bez zmiennej używana jest własna zmienna widżetu slider_value.</value>
   </data>
@@ -23138,6 +23147,18 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
   </data>
   <data name="Widgets.Slider.SliderColor" xml:space="preserve">
     <value>Kolor suwaka</value>
+  </data>
+  <data name="Widgets.Slider.StateColor" xml:space="preserve">
+    <value>Kolor</value>
+  </data>
+  <data name="Widgets.Slider.StateColors" xml:space="preserve">
+    <value>Kolor według stanu</value>
+  </data>
+  <data name="Widgets.Slider.StateColorsDescription" xml:space="preserve">
+    <value>Dodaje do suwaka stany z własnymi kolorami. Mapowanie stanów wybiera jeden z nich według warunków, na przykład czerwony przy wyciszeniu. Wybrany stan ma pierwszeństwo przed kolorem suwaka i progami kolorów.</value>
+  </data>
+  <data name="Widgets.Slider.StateNumber" xml:space="preserve">
+    <value>Stan {number}</value>
   </data>
   <data name="Widgets.Slider.Step" xml:space="preserve">
     <value>Krok</value>

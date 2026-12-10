@@ -3066,6 +3066,9 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
   <data name="Errors.Plugins.DeveloperTokenNotRevoked" xml:space="preserve">
     <value>Trek het token in voordat je het verwijdert.</value>
   </data>
+  <data name="Errors.Plugins.IntegrationSwitchedOff" xml:space="preserve">
+    <value>De integratie van deze plug-in is uitgeschakeld, daarom is de plug-in niet gestart. Schakel de integratie in om de plug-in te starten.</value>
+  </data>
   <data name="Errors.Plugins.NoDeveloperToken" xml:space="preserve">
     <value>Er bestaat geen ontwikkelaarstoken met die id.</value>
   </data>
@@ -21483,6 +21486,9 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
   <data name="Widgets.Appearance.Font.StyleLabel" xml:space="preserve">
     <value>Stijl</value>
   </data>
+  <data name="Widgets.Appearance.Font.TypeToFindMore" xml:space="preserve">
+    <value>Typ om meer lettertypen te vinden.</value>
+  </data>
   <data name="Widgets.Appearance.Font.Unchanged" xml:space="preserve">
     <value>Ongewijzigd</value>
   </data>
@@ -23111,6 +23117,9 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
   <data name="Widgets.Slider.CustomStepDescription" xml:space="preserve">
     <value>Laat op je eigen stap vastklikken in plaats van de stap die de variabele aanlevert.</value>
   </data>
+  <data name="Widgets.Slider.DefaultState" xml:space="preserve">
+    <value>Standaard</value>
+  </data>
   <data name="Widgets.Slider.DefaultVariableDescription" xml:space="preserve">
     <value>Zonder variabele gebruikt de schuifregelaar zijn eigen widgetvariabele slider_value.</value>
   </data>
@@ -23158,6 +23167,18 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
   </data>
   <data name="Widgets.Slider.SliderColor" xml:space="preserve">
     <value>Kleur schuifregelaar</value>
+  </data>
+  <data name="Widgets.Slider.StateColor" xml:space="preserve">
+    <value>Kleur</value>
+  </data>
+  <data name="Widgets.Slider.StateColors" xml:space="preserve">
+    <value>Kleur per status</value>
+  </data>
+  <data name="Widgets.Slider.StateColorsDescription" xml:space="preserve">
+    <value>Geeft de schuifregelaar statussen met eigen kleuren. De statuskoppeling kiest er een op basis van voorwaarden, bijvoorbeeld rood zolang het geluid gedempt is. Een gekozen status gaat voor de kleur van de schuifregelaar en de kleurdrempels.</value>
+  </data>
+  <data name="Widgets.Slider.StateNumber" xml:space="preserve">
+    <value>Status {number}</value>
   </data>
   <data name="Widgets.Slider.Step" xml:space="preserve">
     <value>Stap</value>

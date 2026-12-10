@@ -56,7 +56,7 @@ The tiles in a folder:
 | Widget | Example |
 | --- | --- |
 | Action Button | **Scenes**, **Go live**, **BRB** |
-| Slider | Mic volume. Turn on **Color thresholds** to color it by the range its value is in |
+| Slider | Mic volume. Turn on **Color thresholds** to color it by the range its value is in, or **Color by state** to turn it red while the mic is muted |
 | Clock | The current time and date |
 | History Graph | CPU load over the last minutes, green under 50 % and red above 90 % with **Color thresholds** |
 | Gauges | CPU, RAM and GPU load side by side as rings with an icon, like a battery overview. **Color thresholds** color each ring by its value instead of a single warning |
@@ -77,6 +77,16 @@ When you add a Slider, Macro Deck asks which variable it should show and change,
 the slider after it; you can change the title in the same dialog. **Skip** adds the slider without a variable
 and without a title, and it then uses its own widget variable `slider_value` until you pick one in the widget
 editor. Picking a variable there also names a slider that has no title yet.
+
+**Color by state** gives a slider its own states, the way an Action Button has
+[states](#button-states). Select **Add state**, name it, for example **Muted**, and pick its **Color**; with an
+icon, a state can also set the **Icon color**. Then open **State mapping**, the same dialog the Action Button
+uses: each rule picks a state when its condition holds, for example **Muted** when `mic_muted` equals `true`.
+The first rule that holds wins, and **Fallback** applies when none does. **Default**, the last entry in
+both lists and the fallback of a new mapping, keeps the slider's own look. The **Color** of the picked state takes priority over the **Slider
+color**, the color thresholds and **Set Accent Color**, and its **Icon color** over the icon's own color. A
+state that leaves one of them empty keeps that part as it is. Deleting a state also removes the rules that
+pick it.
 
 On a hardware deck, each short press on a Slider moves it one step up, and holding the key moves it one step
 down again. At the top and at the bottom the Slider stops. A fine step moves in bigger jumps there, such as
@@ -583,6 +593,12 @@ entity by name or variable name, then open an entity to see its state and attrib
 `light.office_lamp` or `light.office_lamp/brightness`, pick the integration in the variable browser and
 type it under **Enter a resource ID** instead.
 
+When Home Assistant reports a device as unavailable, for example while a thermostat has dropped off
+the network, its bound values keep the last value Home Assistant reported instead of showing `n/v`.
+The `state` of a switch, light, thermostat or other device that reports a mode shows `unavailable`
+meanwhile, so you can still tell that the device is unreachable; a sensor or number helper keeps its
+last value there too. A value you bind during the outage shows `n/v` until the device reports again.
+
 A Slider can control Home Assistant too. In the slider's **Variable** field, open **Unbound variables**
 under Home Assistant, then the entity, and pick the value to adjust:
 
@@ -854,6 +870,11 @@ against that newest event only. This also means
 that actions which change the variable their own **Variable Changed** trigger watches run once more for
 that change; add a filter such as **Changed to** to skip it. A schedule whose actions outlast its interval
 runs again right after them.
+
+Several **Variable Changed** triggers of one widget or automation that react to the same variable run in
+the order of its changes, one change after the other. A widget that turns a border on when a variable
+becomes true and off when it becomes false therefore always ends on the latest value. A trigger whose
+actions take long delays the others for that variable until it is done.
 
 Automations and widgets can react to each other: one changes `x`, the other reacts and changes `y`, and the first
 reacts again. Macro Deck stops such a chain after 32 steps and shows a notification. Chains that pass through a

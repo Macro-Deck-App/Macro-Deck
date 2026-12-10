@@ -89,6 +89,13 @@ self-registering mode is explicit, never inferred from a missing field or connec
 enabled/start state is persisted as configuration; health, failure state, ports and credentials remain
 transient.
 
+The desired start state is not the only gate. A managed plugin whose integration the user explicitly
+switched off is stopped and not launched while that choice is stored, without touching its desired start
+state, so switching the integration on brings it back. An open config flow lifts the gate until it is
+closed, completed or idle for 15 minutes, because the flow is served by the process. An integration that
+merely requires configuration, with no stored choice, is not gated. The supervisor asks one run policy
+for this at every launch and on every reconcile tick, next to the development-takeover check.
+
 ### A managed plugin does not outlive its host
 
 Graceful shutdown only runs when the host is asked to stop and given time to finish. A host that is

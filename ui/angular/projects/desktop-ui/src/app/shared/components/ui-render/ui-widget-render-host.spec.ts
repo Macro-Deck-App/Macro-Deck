@@ -52,6 +52,50 @@ describe('UiWidgetRenderHostFactory resource urls', () => {
     theme.set('light');
     expect(host.resourceUrl(icon)).toBe('http://host/api/ui/resources/app.macro-deck.widget-icon.icon-pack.1?v=h');
   });
+
+  describe('icon size', () => {
+    const icon: UiResource = { resourceId: 'app.macro-deck.widget-icon.icon-pack.1', contentHash: 'h' };
+
+    function sizeIn(url: string | null): number | null {
+      const match = /[?&]size=(\d+)/.exec(url ?? '');
+      return match ? Number(match[1]) : null;
+    }
+
+    function bindScaled(scale: () => number): UiRenderHost {
+      return TestBed.inject(UiWidgetRenderHostFactory).bind(new UiNodeEventBus(), () => false, scale);
+    }
+
+    it('asks for an icon at least as large as the tile draws it on screen', () => {
+      spyOnProperty(window, 'devicePixelRatio').and.returnValue(2);
+
+      const tall = bindScaled(() => 2.5).resourceUrl(icon, { displayPx: 380 });
+      const small = bindScaled(() => 1).resourceUrl(icon, { displayPx: 100 });
+
+      expect(sizeIn(tall)).toBe(1024);
+      expect(sizeIn(small)).toBeGreaterThanOrEqual(200);
+      expect(sizeIn(small)).toBeLessThan(512);
+    });
+
+    it('keeps the larger icon when the tile shrinks again', () => {
+      spyOnProperty(window, 'devicePixelRatio').and.returnValue(1);
+      const scale = signal(2.5);
+      const scaled = bindScaled(scale);
+
+      const large = sizeIn(scaled.resourceUrl(icon, { displayPx: 380 }));
+      scale.set(0.5);
+      const afterShrink = sizeIn(scaled.resourceUrl(icon, { displayPx: 380 }));
+
+      expect(large).toBeGreaterThanOrEqual(950);
+      expect(afterShrink).toBe(large);
+    });
+
+    it('sends no size for a resource that is not an icon, or without a painted size', () => {
+      const artwork: UiResource = { resourceId: 'app.macro-deck.music-player.artwork', contentHash: 'h' };
+
+      expect(sizeIn(host.resourceUrl(artwork, { displayPx: 400 }))).toBeNull();
+      expect(sizeIn(host.resourceUrl(icon))).toBeNull();
+    });
+  });
 });
 
 describe('UiWidgetRenderHostFactory time format', () => {

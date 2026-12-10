@@ -147,7 +147,7 @@ public sealed partial class BackupService : IBackupService
 			var databaseCopyPath = Path.Combine(stagingDirectory, "database.db");
 			await _snapshotSource.CopyDatabase(databaseCopyPath, token);
 			var schemaVersion = _snapshotSource.ReadSchemaVersion(databaseCopyPath);
-			var work = new BackupWorkProgress(plan.TotalBytes + FileLength(databaseCopyPath));
+			var work = new BackupWorkProgress(plan.TotalBytes + FileLength(databaseCopyPath), plan.Files.Count + 1);
 			var run = new CreateRun(operationId, request.Trigger, backupId, stagingDirectory, work);
 
 			using var store = await _store.OpenActive(provider, recoveryKey, token);

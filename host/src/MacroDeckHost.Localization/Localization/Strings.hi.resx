@@ -3066,6 +3066,9 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
   <data name="Errors.Plugins.DeveloperTokenNotRevoked" xml:space="preserve">
     <value>हटाने से पहले टोकन रद्द करें।</value>
   </data>
+  <data name="Errors.Plugins.IntegrationSwitchedOff" xml:space="preserve">
+    <value>इस प्लगइन का एकीकरण बंद है, इसलिए प्लगइन शुरू नहीं किया गया। इसे शुरू करने के लिए एकीकरण चालू करें।</value>
+  </data>
   <data name="Errors.Plugins.NoDeveloperToken" xml:space="preserve">
     <value>उस ID वाला कोई डेवलपर टोकन मौजूद नहीं है।</value>
   </data>
@@ -21483,6 +21486,9 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
   <data name="Widgets.Appearance.Font.StyleLabel" xml:space="preserve">
     <value>शैली</value>
   </data>
+  <data name="Widgets.Appearance.Font.TypeToFindMore" xml:space="preserve">
+    <value>और फ़ॉन्ट खोजने के लिए टाइप करें।</value>
+  </data>
   <data name="Widgets.Appearance.Font.Unchanged" xml:space="preserve">
     <value>अपरिवर्तित</value>
   </data>
@@ -23111,6 +23117,9 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
   <data name="Widgets.Slider.CustomStepDescription" xml:space="preserve">
     <value>वेरिएबल द्वारा दिए गए स्टेप के बजाय अपने स्टेप पर रुकें।</value>
   </data>
+  <data name="Widgets.Slider.DefaultState" xml:space="preserve">
+    <value>डिफ़ॉल्ट</value>
+  </data>
   <data name="Widgets.Slider.DefaultVariableDescription" xml:space="preserve">
     <value>वेरिएबल के बिना, स्लाइडर अपना विजेट वेरिएबल slider_value उपयोग करता है।</value>
   </data>
@@ -23158,6 +23167,18 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
   </data>
   <data name="Widgets.Slider.SliderColor" xml:space="preserve">
     <value>स्लाइडर रंग</value>
+  </data>
+  <data name="Widgets.Slider.StateColor" xml:space="preserve">
+    <value>रंग</value>
+  </data>
+  <data name="Widgets.Slider.StateColors" xml:space="preserve">
+    <value>स्थिति के अनुसार रंग</value>
+  </data>
+  <data name="Widgets.Slider.StateColorsDescription" xml:space="preserve">
+    <value>स्लाइडर को अपने रंगों वाली स्थितियाँ देता है। स्थिति मैपिंग शर्तों के अनुसार उनमें से एक चुनती है, जैसे म्यूट होने पर लाल। चुनी गई स्थिति स्लाइडर रंग और रंग सीमाओं से पहले लागू होती है।</value>
+  </data>
+  <data name="Widgets.Slider.StateNumber" xml:space="preserve">
+    <value>स्थिति {number}</value>
   </data>
   <data name="Widgets.Slider.Step" xml:space="preserve">
     <value>स्टेप</value>

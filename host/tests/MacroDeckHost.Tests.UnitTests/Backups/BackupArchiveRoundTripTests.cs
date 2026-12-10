@@ -70,6 +70,16 @@ public class BackupArchiveRoundTripTests
 	}
 
 	[Test]
+	public async Task ReportsEveryWrittenEntrySoProgressCanCountFiles()
+	{
+		var reported = new EntryCount();
+
+		await WriteArchive(reported);
+
+		Assert.That(reported.Total, Is.EqualTo(new BackupSnapshotSource(_paths).Plan().Files.Count + 1));
+	}
+
+	[Test]
 	public async Task AssignsEveryArchivedFileToTheGroupThatOwnsIt()
 	{
 		var index = await WriteAndReadContentIndex();
@@ -249,7 +259,7 @@ public class BackupArchiveRoundTripTests
 		return JsonSerializer.Deserialize<BackupContentIndex>(stream, PublicJson())!;
 	}
 
-	private async Task<byte[]> WriteArchive()
+	private async Task<byte[]> WriteArchive(IProgress<int>? entriesProcessed = null)
 	{
 		var source = new BackupSnapshotSource(_paths);
 		var plan = source.Plan();
@@ -269,7 +279,7 @@ public class BackupArchiveRoundTripTests
 
 		using var destination = new MemoryStream();
 		await new BackupArchiveWriter().Write(destination,
-			ArchiveRequests.FromPlan(manifest, plan, databaseCopy),
+			ArchiveRequests.FromPlan(manifest, plan, databaseCopy) with { EntriesProcessed = entriesProcessed },
 			_recoveryKey);
 
 		return destination.ToArray();
@@ -303,5 +313,15 @@ public class BackupArchiveRoundTripTests
 	private static JsonSerializerOptions PublicJson()
 	{
 		return new JsonSerializerOptions(JsonSerializerDefaults.Web) { Converters = { new JsonStringEnumConverter() } };
+	}
+
+	private sealed class EntryCount : IProgress<int>
+	{
+		public int Total { get; private set; }
+
+		public void Report(int value)
+		{
+			Total += value;
+		}
 	}
 }

@@ -644,6 +644,7 @@ public class Startup
 		});
 		services.AddSingleton<ILocalizationResolver, LocalizationResolver>();
 		services.AddSingleton<IRemotePluginSnapshotStore, RemotePluginSnapshotStore>();
+		services.AddSingleton<IPluginLocalizationCatalogStore, PluginLocalizationCatalogStore>();
 		services.AddSingleton<IRemotePluginConnectionState, PluginSessionConnectionState>();
 		services.AddSingleton<RemotePluginSnapshotRefresher>();
 		services.AddSingleton<IRemotePluginIntegrationRegistrar, RemotePluginIntegrationRegistrar>();
@@ -759,6 +760,9 @@ public class Startup
 		services.AddSingleton<IDotnetMuxerLocator, DotnetMuxerLocator>();
 		services.AddSingleton<IThirdPartyNotices, ThirdPartyNoticesFile>();
 		services.TryAddSingleton(_ => UserSessionEndFactory.Create());
+		services.AddSingleton<PluginSetupHolds>();
+		services.AddSingleton<IPluginRunPolicy, PluginRunPolicy>();
+		services.AddSingleton<IPluginSetupGate, PluginSetupGate>();
 		services.AddSingleton<IPluginSupervisor, PluginSupervisor>();
 		services.AddHostedService<PluginSupervisorBackgroundService>();
 
@@ -1123,6 +1127,7 @@ public class Startup
 			return session;
 		});
 		services.AddSingleton<IBackupOperationGate, BackupOperationGate>();
+		services.AddSingleton<IBackupTimingHistory, BackupTimingHistory>();
 		services.AddSingleton<IBackupProgressReporter, BackupProgressReporter>();
 		services.AddSingleton<IBackupOperationCancellation, BackupOperationCancellation>();
 		services.AddSingleton<IBackupSnapshotSource, BackupSnapshotSource>();

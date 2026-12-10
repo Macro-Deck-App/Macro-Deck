@@ -70,6 +70,8 @@ public sealed record SliderWidgetData
 
 	public UiThresholds? Thresholds { get; init; }
 
+	public SliderStateColors? StateColors { get; init; }
+
 	public static SliderWidgetData Parse(JsonElement data)
 	{
 		if (data.ValueKind != JsonValueKind.Object)
@@ -101,7 +103,8 @@ public sealed record SliderWidgetData
 			HasDoublePressFlow
 				= WidgetFlowsJson.HasRunnableFlow(WidgetConfigJson.ReadFlows(data), WidgetTriggerTypes.DoublePress),
 			ThresholdsEnabled = WidgetThresholds.ReadEnabled(data),
-			Thresholds = WidgetThresholds.ReadStored(data)
+			Thresholds = WidgetThresholds.ReadStored(data),
+			StateColors = SliderStateColors.Read(data)
 		};
 	}
 

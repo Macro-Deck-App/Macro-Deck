@@ -228,7 +228,8 @@ to store a new random number in a variable each time the action runs. A template
   Drag a handle on the bar to move a limit, click the bar to add a limit there, and select a range to recolor
   or remove it. **Reset to defaults** brings back the standard ranges.
 - **Set Accent Color** recolors a widget that has an accent color, such as a slider or history graph. On those
-  two it only shows while their color thresholds are off. Put it inside an
+  two it only shows while their color thresholds are off, and on a slider also not while
+  [**Color by state**](/guide/concepts/#widgets) picks a state with a **Color**. Put it inside an
   **If / Else** on a value for a rule thresholds cannot express. **Reset** returns to your theme color.
 - **Control any OBS output:** **Start Output**, **Stop Output** and **Toggle Output** work on every output OBS
   lists by name, including the ones OBS plugins add, such as a multi-RTMP stream or a second recording.
