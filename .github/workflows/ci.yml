@@ -22,7 +22,7 @@ env:
   NODE_VERSION: '^22.22.3'
   # Exact, equal to global.json: a floating 10.0.x outruns the release metadata the bundled
   # runtime is resolved from (ci/scripts/resolve-dotnet-runtime.mjs).
-  DOTNET_VERSION: 11.0.100
+  DOTNET_VERSION: 11.0.101
   RUST_TOOLCHAIN: '1.99.1'
   # CI validates the installed product configuration. Local IDE builds keep
   # the Development default in Directory.Build.props and ui/bootstrapper/build.rs.
