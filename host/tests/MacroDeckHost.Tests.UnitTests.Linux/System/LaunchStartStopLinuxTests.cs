@@ -170,6 +170,7 @@ public class LaunchStartStopLinuxTests
 
 		await _service.LaunchAsync(launcher, null, null, LaunchMode.Start, false);
 		var first = await WaitForStarted(1);
+		await WaitForFile(Path.Combine(_root, "running"));
 		await _service.LaunchAsync(launcher, null, null, LaunchMode.Start, false);
 		var both = await WaitForStarted(2);
 		await AssertStopped([.. both.Except(first)]);
@@ -361,6 +362,16 @@ public class LaunchStartStopLinuxTests
 		var started = Started();
 		Assert.That(started, Has.Count.EqualTo(count), "the application was not started");
 		return started;
+	}
+
+	private static async Task WaitForFile(string file)
+	{
+		for (var attempt = 0; attempt < 100 && !File.Exists(file); attempt++)
+		{
+			await Task.Delay(50);
+		}
+
+		Assert.That(File.Exists(file), Is.True, $"{file} was never written");
 	}
 
 	private static async Task<int> ReadPid(string file)
