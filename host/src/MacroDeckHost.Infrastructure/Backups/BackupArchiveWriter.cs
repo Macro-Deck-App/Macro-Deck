@@ -43,12 +43,14 @@ public sealed class BackupArchiveWriter : IBackupArchiveWriter
 			await WriteEntry(inner, BackupFileNames.ManifestEntry, manifestBytes, cancellationToken);
 
 			index.Database = await WriteDatabase(inner, request, cancellationToken);
+			request.EntriesProcessed?.Report(1);
 
 			foreach (var file in request.Files)
 			{
 				cancellationToken.ThrowIfCancellationRequested();
 
 				var entry = await WriteFile(inner, file, request.BytesProcessed, cancellationToken);
+				request.EntriesProcessed?.Report(1);
 				if (entry is null)
 				{
 					index.Skipped.Add(new BackupSkippedEntry { Path = file.RelativePath, Reason = "unreadable" });

@@ -258,7 +258,15 @@ export class ConfigFlowService {
       });
   }
 
+  private abandonUnfinishedFlow(): void {
+    const flowId = this.flowId();
+    const integrationId = this.integrationId();
+    if (!flowId || !integrationId || this.done()) return;
+    void this.api.abandonConfigFlow(integrationId, flowId).catch(() => undefined);
+  }
+
   reset(): void {
+    this.abandonUnfinishedFlow();
     this.closeSession();
     this.integrationId.set(null);
     this.flowId.set(null);

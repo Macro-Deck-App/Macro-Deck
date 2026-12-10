@@ -3066,6 +3066,9 @@ This portable copy does not update itself. Download the portable ZIP from the Ma
   <data name="Errors.Plugins.DeveloperTokenNotRevoked" xml:space="preserve">
     <value>Revoke the token before removing it.</value>
   </data>
+  <data name="Errors.Plugins.IntegrationSwitchedOff" xml:space="preserve">
+    <value>This plugin's integration is switched off, so the plugin was not started. Switch the integration on to start it.</value>
+  </data>
   <data name="Errors.Plugins.NoDeveloperToken" xml:space="preserve">
     <value>No Developer token with that id exists.</value>
   </data>
@@ -21487,6 +21490,9 @@ This portable copy does not update itself. Download the portable ZIP from the Ma
   </data>
   <data name="Widgets.Appearance.Font.StyleLabel" xml:space="preserve">
     <value>Style</value>
+  </data>
+  <data name="Widgets.Appearance.Font.TypeToFindMore" xml:space="preserve">
+    <value>Type to find more fonts.</value>
   </data>
   <data name="Widgets.Appearance.Font.Unchanged" xml:space="preserve">
     <value>Unchanged</value>

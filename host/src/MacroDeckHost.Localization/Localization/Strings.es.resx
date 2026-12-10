@@ -3067,6 +3067,9 @@ Esta copia portátil no se actualiza sola. Descarga el ZIP portátil desde el si
   <data name="Errors.Plugins.DeveloperTokenNotRevoked" xml:space="preserve">
     <value>Revoca el token antes de quitarlo.</value>
   </data>
+  <data name="Errors.Plugins.IntegrationSwitchedOff" xml:space="preserve">
+    <value>La integración de este complemento está desactivada, por lo que el complemento no se ha iniciado. Activa la integración para iniciarlo.</value>
+  </data>
   <data name="Errors.Plugins.NoDeveloperToken" xml:space="preserve">
     <value>No existe ningún token de desarrollador con ese id.</value>
   </data>
@@ -21481,6 +21484,9 @@ Esta copia portátil no se actualiza sola. Descarga el ZIP portátil desde el si
   </data>
   <data name="Widgets.Appearance.Font.StyleLabel" xml:space="preserve">
     <value>Estilo</value>
+  </data>
+  <data name="Widgets.Appearance.Font.TypeToFindMore" xml:space="preserve">
+    <value>Escribe para encontrar más fuentes.</value>
   </data>
   <data name="Widgets.Appearance.Font.Unchanged" xml:space="preserve">
     <value>Sin cambios</value>

@@ -128,7 +128,7 @@ internal sealed class HomeAssistantVariableCatalog
 		}
 
 		var state = _catalog().Entity(parsed.EntityId);
-		return ValueTask.FromResult(state is null
+		return ValueTask.FromResult(state is null || !Reports(state, child)
 			? VariableReading.Unavailable
 			: ReadingOf(state, child));
 	}
@@ -201,6 +201,11 @@ internal sealed class HomeAssistantVariableCatalog
 
 			entityIds.Add(parsed.EntityId);
 			var state = catalog.Entity(parsed.EntityId);
+			if (state is not null && !Reports(state, child))
+			{
+				continue;
+			}
+
 			values.Add(state is null
 				? VariableValue.Unavailable(id)
 				: VariableValue.Of(id, ReadingOf(state, child)));
@@ -249,7 +254,7 @@ internal sealed class HomeAssistantVariableCatalog
 		void Consider(string child)
 		{
 			var resourceId = containerId + "/" + child;
-			if (considered.Add(child) && subscribed.Contains(resourceId))
+			if (considered.Add(child) && subscribed.Contains(resourceId) && Reports(state, child))
 			{
 				values.Add(VariableValue.Of(resourceId, ReadingOf(state, child)));
 			}
@@ -309,6 +314,11 @@ internal sealed class HomeAssistantVariableCatalog
 			}
 
 			var state = catalog.Entity(parsed.EntityId);
+			if (state is not null && !Reports(state, child))
+			{
+				continue;
+			}
+
 			values.Add(state is null
 				? VariableValue.Unavailable(id)
 				: VariableValue.Of(id, ReadingOf(state, child)));
@@ -488,6 +498,20 @@ internal sealed class HomeAssistantVariableCatalog
 			SemanticKind = control.SemanticKind,
 			Write = new VariableWriteCapability { CommitOnRelease = true }
 		};
+	}
+
+	// Home Assistant strips the attributes of an unavailable entity, so its readings are left out and the
+	// host keeps the last value. Only a status state, never a sensor or helper value, reports the outage.
+	private static bool Reports(HomeAssistantEntityState state, string child)
+	{
+		if (!string.Equals(state.State, "unavailable", StringComparison.Ordinal))
+		{
+			return true;
+		}
+
+		return child == StateChild
+			&& HomeAssistantControls.Find(state.EntityId, child) is null
+			&& !string.Equals(state.Domain, "sensor", StringComparison.Ordinal);
 	}
 
 	private static VariableReading ReadingOf(HomeAssistantEntityState state, string child)

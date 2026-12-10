@@ -11,6 +11,13 @@ export class UiWidgetTreeContext {
     if (Number.isFinite(basis) && basis > 0) this.basisSignal.set(basis);
   }
 
+  private readonly contentScaleSignal = signal(1);
+  readonly contentScale = this.contentScaleSignal.asReadonly();
+
+  setContentScale(scale: number): void {
+    this.contentScaleSignal.set(Number.isFinite(scale) && scale > 0 ? scale : 1);
+  }
+
   private tileBorder = false;
 
   /** See {@link UiRenderHost.ownsRootWidgetBorder}: set by a surface that draws the root button's

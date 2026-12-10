@@ -11,6 +11,9 @@ describe('icon-prefetch.util', () => {
       expect(iconSizeBucket(129)).toBe(256);
       expect(iconSizeBucket(256)).toBe(256);
       expect(iconSizeBucket(257)).toBe(512);
+      expect(iconSizeBucket(512)).toBe(512);
+      expect(iconSizeBucket(513)).toBe(1024);
+      expect(iconSizeBucket(4000)).toBe(1024);
     });
   });
 

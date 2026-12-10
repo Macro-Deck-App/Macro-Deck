@@ -260,6 +260,10 @@ new UiChoiceInput
 - **Typing filters the options by label**, and the value is still one of the options: typed text alone is
   never stored, and the field shows the picked option's label, not its value.
 - `UiDynamicChoiceInput` takes the same `Searchable`, and searches the options it resolved.
+- For a list too long to send whole, declare a handler for `UiConfigEvents.Filter` on the choice: the
+  desktop editor then sends the typed text with it, debounced by `FilterDebounceMilliseconds`, and you
+  answer with the matching options. `UiConfigEvents.Open` tells you the list was opened again with an empty
+  search. Older Macro Deck releases do not send the typed text and keep filtering the options they have.
 - On a choice that is also `Segmented`, `Cards` or `AllowsCustomValue`, `Searchable` has no effect. A
   choice that allows a custom value is already a field that filters as the user types.
 - A Macro Deck release from before `Searchable` ignores the property and draws the plain select.

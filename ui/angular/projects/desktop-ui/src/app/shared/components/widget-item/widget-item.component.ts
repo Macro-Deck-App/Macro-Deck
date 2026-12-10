@@ -183,6 +183,7 @@ export class WidgetItemComponent implements OnChanges, OnDestroy {
     this.componentRef.setInput('width', this.contentWidth);
     this.componentRef.setInput('height', this.contentHeight);
     this.componentRef.setInput('disabled', this.isLayoutMode);
+    this.componentRef.setInput('contentScale', this.contentScale);
     // A plain assignment rather than `setInput`: only a tree-rendering widget declares this, and it
     // is read once when that tree opens its session, before the first change detection runs here.
     this.componentRef.instance.tileDrawsBorder = true;

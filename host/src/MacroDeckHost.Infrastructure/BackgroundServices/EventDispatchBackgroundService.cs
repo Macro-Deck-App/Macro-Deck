@@ -1,6 +1,7 @@
 using MacroDeckHost.Application.Integrations;
 using MacroDeckHost.Application.Services;
 using MacroDeckHost.Application.Triggers;
+using MacroDeckHost.Application.Triggers.Providers;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using ILogger = Serilog.ILogger;
@@ -9,6 +10,8 @@ namespace MacroDeckHost.Infrastructure.BackgroundServices;
 
 public sealed class EventDispatchBackgroundService : HostReadyBackgroundService
 {
+	private static readonly string _variableChanged = EventIds.Qualify(EventIds.VariableChanged);
+
 	private readonly IEventBus _bus;
 	private readonly IEventSubscriptionIndex _index;
 	private readonly IVariableEventAudience _variableAudience;
@@ -18,7 +21,8 @@ public sealed class EventDispatchBackgroundService : HostReadyBackgroundService
 	private readonly ILogger _logger;
 
 	private readonly Lock _gate = new();
-	private readonly Dictionary<EventTarget, EventOccurrence?> _running = [];
+	private readonly Dictionary<EventTarget, Entry?> _running = [];
+	private readonly Dictionary<Lane, LaneTail> _lanes = [];
 
 	public EventDispatchBackgroundService(
 		IHostApplicationLifetime lifetime,
@@ -62,8 +66,7 @@ public sealed class EventDispatchBackgroundService : HostReadyBackgroundService
 
 			// Everything held during startup was queued before the first drain, so it has been matched by now.
 			_readiness.MarkStartupEventsDispatched();
-		}
-		while (await reader.WaitToReadAsync(stoppingToken));
+		} while (await reader.WaitToReadAsync(stoppingToken));
 	}
 
 	private IReadOnlyList<EventSubscription> Resolve(EventOccurrence occurrence)
@@ -86,61 +89,99 @@ public sealed class EventDispatchBackgroundService : HostReadyBackgroundService
 		}
 
 		var target = subscription.Target;
+		Entry entry;
 		lock (_gate)
 		{
-			if (_running.TryGetValue(target, out var pending))
+			entry = Enter(subscription.Owner, occurrence);
+			if (_running.TryGetValue(target, out var waiting))
 			{
-				Hold(subscription, occurrence, pending);
+				Hold(subscription, entry, waiting);
 				return;
 			}
 
 			_running[target] = null;
 		}
 
-		_ = Task.Run(() => RunUntilNothingIsPending(subscription, occurrence, stoppingToken), stoppingToken);
+		_ = Task.Run(() => RunUntilNothingIsPending(subscription, entry, stoppingToken), stoppingToken);
 	}
 
-	private void Hold(EventSubscription subscription, EventOccurrence occurrence, EventOccurrence? pending)
+	private Entry Enter(EventTriggerOwner owner, EventOccurrence occurrence)
 	{
-		if (pending is not null)
+		if (LaneOf(owner, occurrence) is not { } lane)
+		{
+			return new Entry(occurrence, Task.CompletedTask, null, null);
+		}
+
+		if (!_lanes.TryGetValue(lane, out var tail) || !ReferenceEquals(tail.Occurrence, occurrence))
+		{
+			tail = new LaneTail(occurrence, tail is null ? Task.CompletedTask : Task.WhenAll(tail.Signals));
+			_lanes[lane] = tail;
+		}
+
+		var signal = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+		tail.Signals.Add(signal.Task);
+		return new Entry(occurrence, tail.Predecessor, signal, lane);
+	}
+
+	private static Lane? LaneOf(EventTriggerOwner owner, EventOccurrence occurrence)
+	{
+		return occurrence.Target is null
+			&& occurrence.Variable is { } source
+			&& occurrence.EventId == _variableChanged
+			&& occurrence.Parameters.TryGetValue("variable", out var value)
+			&& value is string name
+				? new Lane(owner, source, name)
+				: null;
+	}
+
+	private void Hold(EventSubscription subscription, Entry entry, Entry? waiting)
+	{
+		if (waiting is not null)
 		{
 			_logger.Information("Replacing a waiting occurrence of {EventId} for event trigger {TriggerId} on {Owner}",
-				occurrence.EventId,
+				entry.Occurrence.EventId,
 				subscription.TriggerId,
 				subscription.Owner);
 
 			// The deepest depth is kept, or an unrelated occurrence would reset a chain that is running away.
-			occurrence = occurrence with
+			entry = entry with
 			{
-				CascadeDepth = Math.Max(occurrence.CascadeDepth, pending.CascadeDepth)
+				Occurrence = entry.Occurrence with
+				{
+					CascadeDepth = Math.Max(entry.Occurrence.CascadeDepth, waiting.Occurrence.CascadeDepth)
+				}
 			};
+			Skip(waiting);
 		}
 
-		_running[subscription.Target] = occurrence;
+		_running[subscription.Target] = entry;
 	}
 
 	private async Task RunUntilNothingIsPending(
 		EventSubscription subscription,
-		EventOccurrence occurrence,
+		Entry entry,
 		CancellationToken stoppingToken)
 	{
 		var target = subscription.Target;
 		var current = subscription;
-		var next = occurrence;
+		var next = entry;
 
 		while (next is not null)
 		{
-			if (current is not null)
-			{
-				await RunOnce(current, next, stoppingToken);
-			}
+			await RunInOrder(current, next, stoppingToken);
 
 			lock (_gate)
 			{
-				next = stoppingToken.IsCancellationRequested ? null : _running[target];
+				next = _running[target];
 				if (next is null)
 				{
 					_running.Remove(target);
+				}
+				else if (stoppingToken.IsCancellationRequested)
+				{
+					_running.Remove(target);
+					Skip(next);
+					next = null;
 				}
 				else
 				{
@@ -149,6 +190,61 @@ public sealed class EventDispatchBackgroundService : HostReadyBackgroundService
 			}
 
 			current = next is null ? null : _index.Find(target);
+		}
+	}
+
+	private async Task RunInOrder(EventSubscription? subscription, Entry entry, CancellationToken stoppingToken)
+	{
+		if (subscription is null)
+		{
+			Skip(entry);
+			return;
+		}
+
+		try
+		{
+			await entry.Predecessor.WaitAsync(stoppingToken);
+			await RunOnce(subscription, entry.Occurrence, stoppingToken);
+		}
+		catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
+		{
+		}
+		finally
+		{
+			Complete(entry);
+		}
+	}
+
+	// An entry that never runs completes off the gate and only after its predecessors, or the runs
+	// behind it would overtake them or continue on the dispatching thread.
+	private void Skip(Entry entry)
+	{
+		if (entry.Signal is null)
+		{
+			return;
+		}
+
+		_ = entry.Predecessor.ContinueWith(_ => Complete(entry),
+			CancellationToken.None,
+			TaskContinuationOptions.None,
+			TaskScheduler.Default);
+	}
+
+	private void Complete(Entry entry)
+	{
+		if (entry.Signal is null || entry.Lane is not { } lane)
+		{
+			return;
+		}
+
+		entry.Signal.TrySetResult();
+
+		lock (_gate)
+		{
+			if (_lanes.TryGetValue(lane, out var tail) && tail.Signals.TrueForAll(signal => signal.IsCompleted))
+			{
+				_lanes.Remove(lane);
+			}
 		}
 	}
 
@@ -174,5 +270,24 @@ public sealed class EventDispatchBackgroundService : HostReadyBackgroundService
 				subscription.Owner,
 				occurrence.EventId);
 		}
+	}
+
+	private readonly record struct Lane(EventTriggerOwner Owner, EventVariableSource Source, string Variable);
+
+	private sealed record Entry(EventOccurrence Occurrence, Task Predecessor, TaskCompletionSource? Signal, Lane? Lane);
+
+	private sealed class LaneTail
+	{
+		public LaneTail(EventOccurrence occurrence, Task predecessor)
+		{
+			Occurrence = occurrence;
+			Predecessor = predecessor;
+		}
+
+		public EventOccurrence Occurrence { get; }
+
+		public Task Predecessor { get; }
+
+		public List<Task> Signals { get; } = [];
 	}
 }
