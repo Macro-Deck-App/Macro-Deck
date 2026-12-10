@@ -33,6 +33,8 @@ public class ActionParameterDef
 
 	public bool LiteralOnly { get; set; }
 
+	public bool? TextFilterOperators { get; set; }
+
 	public string? ValidationRegex { get; set; }
 
 	public int? MaxLength { get; set; }

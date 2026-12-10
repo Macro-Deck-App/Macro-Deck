@@ -140,6 +140,7 @@ export interface ActionBlockParameter {
   multiline?: boolean;
   supportsReset?: boolean;
   literalOnly?: boolean;
+  textFilterOperators?: boolean;
   validationRegex?: string;
   maxLength?: number;
   options?: { label: string; value: ParameterValue }[];

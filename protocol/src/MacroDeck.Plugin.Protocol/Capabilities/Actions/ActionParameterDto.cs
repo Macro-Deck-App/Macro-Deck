@@ -65,6 +65,11 @@ public sealed record ActionParameterDto
 
 	public bool LiteralOnly { get; init; }
 
+	/// <summary>Whether the trigger editor offers <c>contains</c> and <c>startsWith</c> for this event
+	/// parameter. Optional and additive: absent leaves it to the parameter type, and a host that predates it
+	/// ignores it.</summary>
+	public bool? TextFilterOperators { get; init; }
+
 	public string? ValidationRegex { get; init; }
 
 	public int? MaxLength { get; init; }

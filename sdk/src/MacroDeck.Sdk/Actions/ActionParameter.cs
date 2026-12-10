@@ -45,6 +45,17 @@ public sealed class ActionParameter
 	/// <summary>The value is authored literally; no variable binding is offered.</summary>
 	public bool LiteralOnly { get; init; }
 
+	/// <summary>
+	/// On an event configuration parameter: whether the trigger editor offers the text comparisons
+	/// <c>contains</c> and <c>startsWith</c> for it. <c>null</c>, the default, offers them on a <c>String</c>
+	/// or <c>Autocomplete</c> parameter and not on a <c>DynamicChoice</c>, whose value is often an id the user
+	/// never sees. Set <c>true</c> on a <c>DynamicChoice</c> whose value is the text its option shows, such as a
+	/// scene name. Set <c>false</c> when the provider reads the bound value from its event bindings as an exact
+	/// demand, such as a pattern to compile or a filter to watch, so a partial value would never produce an
+	/// occurrence. A Macro Deck release that predates this setting ignores it.
+	/// </summary>
+	public bool? TextFilterOperators { get; init; }
+
 	public string? ValidationRegex { get; init; }
 
 	public int? MaxLength { get; init; }

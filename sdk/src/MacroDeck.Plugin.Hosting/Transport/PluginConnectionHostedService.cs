@@ -53,7 +53,8 @@ internal sealed class PluginConnectionHostedService(
 	private static readonly IReadOnlyList<string> _implementedHostApiFeatures =
 	[
 		Protocol.Callbacks.HostApiFeatures.ScriptInputColor,
-		Protocol.Callbacks.HostApiFeatures.EventBindingResolvedValue
+		Protocol.Callbacks.HostApiFeatures.EventBindingResolvedValue,
+		Protocol.Callbacks.HostApiFeatures.EventBindingTextOperators
 	];
 
 	private readonly ILogger _logger = logger.ForContext<PluginConnectionHostedService>();

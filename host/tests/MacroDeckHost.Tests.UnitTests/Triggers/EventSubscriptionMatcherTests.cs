@@ -946,4 +946,40 @@ public class EventSubscriptionMatcherTests
 				Is.False);
 		});
 	}
+
+	[TestCase("contains", "Music", "Music Scene", true)]
+	[TestCase("contains", "Music", "Late Night Music", true)]
+	[TestCase("contains", "Music", "Gameplay", false)]
+	[TestCase("contains", "music", "Music Scene", false)]
+	[TestCase("startsWith", "Som", "Something - App", true)]
+	[TestCase("startsWith", "Som", "The Something", false)]
+	[TestCase("startsWith", "som", "Something - App", false)]
+	public void A_text_operator_filter_matches_part_of_the_delivered_text(
+		string op,
+		string configured,
+		string delivered,
+		bool expected)
+	{
+		var subscription = Subscription(configured, op: op);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(Matcher().Matches(subscription, _sceneChanged, Context(Payload(delivered))),
+				Is.EqualTo(expected));
+			Assert.That(EventSubscriptionMatcher.QuickReject(subscription, Occurrence(delivered)),
+				Is.EqualTo(!expected));
+		});
+	}
+
+	[Test]
+	public void A_text_operator_filter_matches_digits_as_text()
+	{
+		var subscription = NumericSubscription(JsonElement.Parse("\"12\""), "startsWith");
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(Matcher().Matches(subscription, _valueChanged, Context(NumericPayload(123))), Is.True);
+			Assert.That(Matcher().Matches(subscription, _valueChanged, Context(NumericPayload(312))), Is.False);
+		});
+	}
 }

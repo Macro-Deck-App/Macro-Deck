@@ -108,10 +108,6 @@ export function comparisonOperatorOptions(t: Translator): ReadonlyArray<{ label:
   ];
 }
 
-export function eventFilterOperatorOptions(t: Translator): ReadonlyArray<{ label: string; value: ComparisonOperator }> {
-  return comparisonOperatorOptions(t).filter(o => o.value !== 'contains' && o.value !== 'startsWith');
-}
-
 export function defaultActionDefs(t: Translator): ActionBlockDefinition[] {
   const A = AppStrings.ActionBuilder.Defaults;
   return [

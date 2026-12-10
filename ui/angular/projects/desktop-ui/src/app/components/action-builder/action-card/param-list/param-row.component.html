@@ -171,36 +171,50 @@
           }
         }
         @case ('dynamic-choice') {
-          @if (param.searchable) {
-            <shared-combobox
+          @if (isTextFilterOperator) {
+            <shared-param-input
               [ariaLabel]="param.label"
               [value]="stringValue"
-              [displayLabel]="autocompleteDisplayLabel"
-              [placeholder]="emptyOptionLabel"
-              [options]="dynamicChoiceOptions"
-              [loading]="dynLoading()"
-              [clearable]="!param.required"
-              [pickOnly]="true"
-              (valueChange)="onOptionChange($event)"
-              (opened)="loadDynamicOptions()" />
+              [placeholder]="param.placeholder ?? ''"
+              [variables]="store.pickerVariables()"
+              [scope]="store.previewScope()"
+              [scopeRefId]="store.previewScopeRefId()"
+              [showLiquid]="allowReferences"
+              [allowReferences]="allowReferences"
+              (valueChange)="onChange($event)">
+            </shared-param-input>
           } @else {
-            <shared-select
-              [ariaLabel]="param.label"
-              [options]="dynamicChoiceOptions"
-              [placeholder]="emptyOptionLabel"
-              [clearable]="!param.required"
-              [ngModel]="primitive"
-              (ngModelChange)="onOptionChange($event)"
-              (opened)="loadDynamicOptions()" />
+            @if (param.searchable) {
+              <shared-combobox
+                [ariaLabel]="param.label"
+                [value]="stringValue"
+                [displayLabel]="autocompleteDisplayLabel"
+                [placeholder]="emptyOptionLabel"
+                [options]="dynamicChoiceOptions"
+                [loading]="dynLoading()"
+                [clearable]="!param.required"
+                [pickOnly]="true"
+                (valueChange)="onOptionChange($event)"
+                (opened)="loadDynamicOptions()" />
+            } @else {
+              <shared-select
+                [ariaLabel]="param.label"
+                [options]="dynamicChoiceOptions"
+                [placeholder]="emptyOptionLabel"
+                [clearable]="!param.required"
+                [ngModel]="primitive"
+                (ngModelChange)="onOptionChange($event)"
+                (opened)="loadDynamicOptions()" />
+            }
+            <shared-button
+              variant="ghost"
+              size="icon"
+              [ariaLabel]="'macrodeck.app:ActionBuilder.Param.ReloadOptions' | translate"
+              [disabled]="dynLoading()"
+              (click)="reloadDynamicOptions()">
+              <span class="icon icon-refresh icon-sm" aria-hidden="true"></span>
+            </shared-button>
           }
-          <shared-button
-            variant="ghost"
-            size="icon"
-            [ariaLabel]="'macrodeck.app:ActionBuilder.Param.ReloadOptions' | translate"
-            [disabled]="dynLoading()"
-            (click)="reloadDynamicOptions()">
-            <span class="icon icon-refresh icon-sm" aria-hidden="true"></span>
-          </shared-button>
           @if (createsUserVariable) {
             <shared-button
               variant="ghost"

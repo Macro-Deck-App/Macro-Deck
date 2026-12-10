@@ -18,6 +18,13 @@ public static class HostApiFeatures
 	/// <c>BindingsChanged</c> on every push.</summary>
 	public const string EventBindingResolvedValue = "event-bindings.resolved-value";
 
+	/// <summary>The plugin reads the text operators <c>contains</c> and <c>startsWith</c> on
+	/// <see cref="HostApis.EventBindings" /> parameters. Without it the host omits a parameter that carries
+	/// one, so an older plugin that acts on the value alone never mistakes a partial value for an exact
+	/// one.</summary>
+	public const string EventBindingTextOperators = "event-bindings.text-operators";
+
 	/// <summary>Every feature this protocol version defines.</summary>
-	public static readonly IReadOnlyList<string> All = [ScriptInputColor, EventBindingResolvedValue];
+	public static readonly IReadOnlyList<string> All =
+		[ScriptInputColor, EventBindingResolvedValue, EventBindingTextOperators];
 }

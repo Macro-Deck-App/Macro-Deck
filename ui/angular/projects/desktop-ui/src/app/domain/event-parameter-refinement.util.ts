@@ -4,6 +4,8 @@ import type { Variable } from '@macro-deck/runtime';
 const ORDERING_OPERATORS: ReadonlyArray<ComparisonOperator> = ['>', '<', '>=', '<='];
 const UNIVERSAL_OPERATORS: ReadonlyArray<ComparisonOperator> =
   ['==', '!=', 'isEmpty', 'isNotEmpty', 'isAvailable', 'isNotAvailable'];
+const TEXT_OPERATORS: ReadonlyArray<ComparisonOperator> = ['contains', 'startsWith'];
+const TEXT_OPERATOR_TYPES: ReadonlySet<ActionBlockParameter['type']> = new Set(['string', 'autocomplete']);
 
 export const VARIABLES_OPTIONS_SOURCE_ID = 'macrodeck.variables';
 export const EVENT_VARIABLES_OPTIONS_SOURCE_ID = 'macrodeck.event-variables';
@@ -57,7 +59,17 @@ export function filterOperatorsFor(
   param: ActionBlockParameter,
 ): ReadonlyArray<ComparisonOperator> {
   if (!supportsFilterOperator(definition, param)) return [];
-  return param.type === 'number'
-    ? [...UNIVERSAL_OPERATORS, ...ORDERING_OPERATORS]
-    : UNIVERSAL_OPERATORS;
+  if (param.type === 'number') return [...UNIVERSAL_OPERATORS, ...ORDERING_OPERATORS];
+  if (offersTextOperators(param)) return [...UNIVERSAL_OPERATORS, ...TEXT_OPERATORS];
+  return UNIVERSAL_OPERATORS;
+}
+
+function offersTextOperators(param: ActionBlockParameter): boolean {
+  if (param.textFilterOperators === false) return false;
+  if (TEXT_OPERATOR_TYPES.has(param.type)) return true;
+  return param.type === 'dynamic-choice' && param.textFilterOperators === true;
+}
+
+export function isTextFilterOperator(op: ComparisonOperator | undefined): boolean {
+  return op !== undefined && TEXT_OPERATORS.includes(op);
 }
