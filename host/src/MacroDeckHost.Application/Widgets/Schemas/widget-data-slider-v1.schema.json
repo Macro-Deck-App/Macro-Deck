@@ -30,6 +30,41 @@
       "$ref": "#/$defs/colorThresholds",
       "description": "The color thresholds used while 'thresholdsEnabled' is true. Absent or null uses the default green, yellow, orange and red bands at 0, 50, 75 and 90 percent of the slider range."
     },
+    "stateColorsEnabled": {
+      "type": ["boolean", "null"],
+      "description": "Whether the slider recolours itself from 'stateColors' as 'stateColorMapping' picks them. Absent, null or false keeps today's colours."
+    },
+    "stateColors": {
+      "type": ["array", "null"],
+      "description": "Named appearance states 'stateColorMapping' can pick, while 'stateColorsEnabled' is true. A picked state's color takes priority over 'thresholds', 'color' and a Set Accent Color action, and its iconColor over 'iconColor'. A state without a colour leaves that part as it would be without the state.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "description": "Stable state id, named by 'stateColorMapping'. The id 'default' is reserved." },
+          "name": { "type": ["string", "null"], "description": "The state's name, shown in the mapping editor." },
+          "color": { "type": ["string", "null"], "description": "Track colour while this state is picked, as #rrggbb or a Color variable reference." },
+          "iconColor": { "type": ["string", "null"], "description": "Icon colour while this state is picked, as #rrggbb or a Color variable reference." }
+        }
+      }
+    },
+    "stateColorMapping": {
+      "type": ["object", "null"],
+      "description": "Picks one of 'stateColors' from conditions, like an action button's stateMapping. Rules are checked in order and the first whose condition holds wins; a rule naming a state that does not exist is skipped. With no match, 'fallbackStateId' applies. The state id 'default' means the slider's own colours.",
+      "properties": {
+        "rules": {
+          "type": ["array", "null"],
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string", "description": "Stable rule id, used by the editor." },
+              "stateId": { "type": "string", "description": "The state this rule picks, or 'default' for the slider's own colours." },
+              "when": { "type": "object", "description": "The condition, in the same form as an action button stateMapping rule's when." }
+            }
+          }
+        },
+        "fallbackStateId": { "type": ["string", "null"], "description": "The state used when no rule matches. Absent, empty, 'default' or an unknown id keeps the slider's own colours." }
+      }
+    },
     "labelColor": {
       "type": ["string", "null"],
       "description": "Color of the label and value text. Defaults to white on the colored body when absent or null."

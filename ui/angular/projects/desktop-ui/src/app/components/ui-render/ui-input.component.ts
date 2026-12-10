@@ -3,7 +3,7 @@ import { FormsModule } from '@angular/forms';
 
 import { AppStrings, UiConfigEvents, readThresholds, UiConfigPrimitives, UiConfigProperties, UiNode, UiNodeOption, resolveLocalizedText, WidgetIconDisplay, WidgetIconRef, emitsEvent, iconPackRef, iconPackReferenceOf, isIconPackRef, nodeBoolean, nodeNumber, nodeOptions, nodeRaw, nodeResource, nodeString, nodeStringArray, nodeText, readWidgetIconRef } from '@macro-deck/runtime';
 import { ButtonComponent, IconImageService, InputComponent, LocalizationService, SegmentedControlComponent, SegmentedOption, ToggleSwitchComponent, TranslatePipe, VariableService } from '@shared';
-import type { ActionFlow, HotkeyValue, KeyboardComboValue, KeyboardSequenceValue, Variable, VariableType } from '@macro-deck/runtime';
+import type { ActionFlow, HotkeyValue, KeyboardComboValue, KeyboardSequenceValue, LocalizedText, Variable, VariableType } from '@macro-deck/runtime';
 import { normalizeHttpsUrl } from '../../domain/url-input.util';
 import { SelectComponent, SelectOption } from '../forms/select/select.component';
 import { ComboboxComponent, ComboboxOption } from '../forms/combobox/combobox.component';
@@ -402,7 +402,7 @@ export class UiInputComponent {
       .filter((item): item is Record<string, unknown> => isPlainRecord(item) && typeof item['value'] === 'string')
       .map(item => ({
         value: item['value'] as string,
-        label: typeof item['label'] === 'string' ? item['label'] : undefined,
+        label: resolveLocalizedText(item['label'] as LocalizedText | undefined, this.localization) || undefined,
       }));
   });
 

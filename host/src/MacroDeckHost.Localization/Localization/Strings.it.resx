@@ -23082,6 +23082,9 @@ Questa copia portatile non si aggiorna da sola. Scarica lo ZIP portatile dal sit
   <data name="Widgets.Slider.CustomStepDescription" xml:space="preserve">
     <value>Usa il tuo passo invece di quello fornito dalla variabile.</value>
   </data>
+  <data name="Widgets.Slider.DefaultState" xml:space="preserve">
+    <value>Predefinito</value>
+  </data>
   <data name="Widgets.Slider.DefaultVariableDescription" xml:space="preserve">
     <value>Senza variabile, lo slider usa la propria variabile del widget slider_value.</value>
   </data>
@@ -23129,6 +23132,18 @@ Questa copia portatile non si aggiorna da sola. Scarica lo ZIP portatile dal sit
   </data>
   <data name="Widgets.Slider.SliderColor" xml:space="preserve">
     <value>Colore slider</value>
+  </data>
+  <data name="Widgets.Slider.StateColor" xml:space="preserve">
+    <value>Colore</value>
+  </data>
+  <data name="Widgets.Slider.StateColors" xml:space="preserve">
+    <value>Colore in base allo stato</value>
+  </data>
+  <data name="Widgets.Slider.StateColorsDescription" xml:space="preserve">
+    <value>Assegna allo slider stati con colori propri. La mappatura degli stati ne sceglie uno in base a condizioni, ad esempio rosso quando l'audio è disattivato. Uno stato scelto ha la precedenza sul colore dello slider e sulle soglie di colore.</value>
+  </data>
+  <data name="Widgets.Slider.StateNumber" xml:space="preserve">
+    <value>Stato {number}</value>
   </data>
   <data name="Widgets.Slider.Step" xml:space="preserve">
     <value>Passo</value>

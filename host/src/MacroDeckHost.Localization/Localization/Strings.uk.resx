@@ -23102,6 +23102,9 @@ Macro Deck встановлено з репозиторію APT, тож післ
   <data name="Widgets.Slider.CustomStepDescription" xml:space="preserve">
     <value>Прив'язувати до власного кроку замість того, що задає змінна.</value>
   </data>
+  <data name="Widgets.Slider.DefaultState" xml:space="preserve">
+    <value>За замовчуванням</value>
+  </data>
   <data name="Widgets.Slider.DefaultVariableDescription" xml:space="preserve">
     <value>Без змінної повзунок використовує власну змінну віджета slider_value.</value>
   </data>
@@ -23149,6 +23152,18 @@ Macro Deck встановлено з репозиторію APT, тож післ
   </data>
   <data name="Widgets.Slider.SliderColor" xml:space="preserve">
     <value>Колір повзунка</value>
+  </data>
+  <data name="Widgets.Slider.StateColor" xml:space="preserve">
+    <value>Колір</value>
+  </data>
+  <data name="Widgets.Slider.StateColors" xml:space="preserve">
+    <value>Колір за станом</value>
+  </data>
+  <data name="Widgets.Slider.StateColorsDescription" xml:space="preserve">
+    <value>Додає повзунку стани з власними кольорами. Відповідність станів вибирає один із них за умовами, наприклад червоний, коли звук вимкнено. Вибраний стан має пріоритет над кольором повзунка та порогами кольору.</value>
+  </data>
+  <data name="Widgets.Slider.StateNumber" xml:space="preserve">
+    <value>Стан {number}</value>
   </data>
   <data name="Widgets.Slider.Step" xml:space="preserve">
     <value>Крок</value>

@@ -255,6 +255,7 @@ export class WidgetConfigurationEditorComponent implements IWidgetEditorComponen
   ngOnInit(): void {
     this.previewData.set({ ...this.widget.data });
     this.context.setScopeRefId(this.widget.id);
+    this.context.setScopeWidgetType(this.widget.type);
     void this.openSession();
   }
 

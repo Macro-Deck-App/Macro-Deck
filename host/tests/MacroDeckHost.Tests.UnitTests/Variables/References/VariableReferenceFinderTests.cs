@@ -180,6 +180,20 @@ internal sealed class VariableReferenceFinderTests
 	}
 
 	[Test]
+	public void A_slider_colouring_itself_by_a_condition_on_the_variable_is_a_reference()
+	{
+		var target = Global("muted");
+		var slider = AddWidget("""
+							   {"stateColorsEnabled":true,"stateColors":[{"id":"m","color":"#ff0000"}],
+							    "stateColorMapping":{"rules":[{"id":"r","stateId":"m","when":{"kind":"compare",
+							    "left":{"$var":"muted"},"operator":"==","right":true}}],"fallbackStateId":"default"}}
+							   """,
+			WidgetTypeIds.Slider);
+
+		Assert.That(_finder.Find(target, null).Select(site => site.Id), Is.EquivalentTo(new Guid?[] { slider.Id }));
+	}
+
+	[Test]
 	public void Colour_references_on_a_folder_a_profile_and_the_accent_are_found()
 	{
 		var target = Global("hue");

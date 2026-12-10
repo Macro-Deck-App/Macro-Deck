@@ -23102,6 +23102,9 @@ Macro Deck 웹사이트에서 다운로드한 후 설치한 AppImage, DEB 또는
   <data name="Widgets.Slider.CustomStepDescription" xml:space="preserve">
     <value>변수가 제공하는 단계 대신 직접 정한 단계에 맞춥니다.</value>
   </data>
+  <data name="Widgets.Slider.DefaultState" xml:space="preserve">
+    <value>기본값</value>
+  </data>
   <data name="Widgets.Slider.DefaultVariableDescription" xml:space="preserve">
     <value>변수가 없으면 슬라이더는 자체 위젯 변수 slider_value를 사용합니다.</value>
   </data>
@@ -23149,6 +23152,18 @@ Macro Deck 웹사이트에서 다운로드한 후 설치한 AppImage, DEB 또는
   </data>
   <data name="Widgets.Slider.SliderColor" xml:space="preserve">
     <value>슬라이더 색</value>
+  </data>
+  <data name="Widgets.Slider.StateColor" xml:space="preserve">
+    <value>색</value>
+  </data>
+  <data name="Widgets.Slider.StateColors" xml:space="preserve">
+    <value>상태별 색</value>
+  </data>
+  <data name="Widgets.Slider.StateColorsDescription" xml:space="preserve">
+    <value>슬라이더에 각자의 색을 가진 상태를 추가합니다. 상태 매핑이 조건에 따라 그중 하나를 선택합니다. 예를 들어 음소거 중에는 빨간색으로 표시합니다. 선택된 상태가 슬라이더 색과 색 임계값보다 우선합니다.</value>
+  </data>
+  <data name="Widgets.Slider.StateNumber" xml:space="preserve">
+    <value>상태 {number}</value>
   </data>
   <data name="Widgets.Slider.Step" xml:space="preserve">
     <value>단계</value>

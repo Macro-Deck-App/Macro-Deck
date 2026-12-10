@@ -233,7 +233,8 @@ internal static class SliderWidgetConfigView
 										SupportsReset = true,
 										VisibleWhen = new UiVisibleWhen
 											{ ParameterName = WidgetThresholds.EnabledKey, Values = ["true"] }
-									}
+									},
+									.. SliderStateColorsField.Build(data, () => icon.Value is not null)
 								]
 							},
 							new UiTab

@@ -23082,6 +23082,9 @@ Tato přenosná kopie se neaktualizuje sama. Stáhněte přenosný ZIP z webu Ma
   <data name="Widgets.Slider.CustomStepDescription" xml:space="preserve">
     <value>Použije se vlastní krok místo kroku, který určuje proměnná.</value>
   </data>
+  <data name="Widgets.Slider.DefaultState" xml:space="preserve">
+    <value>Výchozí</value>
+  </data>
   <data name="Widgets.Slider.DefaultVariableDescription" xml:space="preserve">
     <value>Bez proměnné se použije vlastní proměnná widgetu slider_value.</value>
   </data>
@@ -23129,6 +23132,18 @@ Tato přenosná kopie se neaktualizuje sama. Stáhněte přenosný ZIP z webu Ma
   </data>
   <data name="Widgets.Slider.SliderColor" xml:space="preserve">
     <value>Barva posuvníku</value>
+  </data>
+  <data name="Widgets.Slider.StateColor" xml:space="preserve">
+    <value>Barva</value>
+  </data>
+  <data name="Widgets.Slider.StateColors" xml:space="preserve">
+    <value>Barva podle stavu</value>
+  </data>
+  <data name="Widgets.Slider.StateColorsDescription" xml:space="preserve">
+    <value>Přidá posuvníku stavy s vlastními barvami. Mapování stavů z nich vybírá podle podmínek, například červenou při ztlumení. Vybraný stav má přednost před barvou posuvníku a barevnými prahy.</value>
+  </data>
+  <data name="Widgets.Slider.StateNumber" xml:space="preserve">
+    <value>Stav {number}</value>
   </data>
   <data name="Widgets.Slider.Step" xml:space="preserve">
     <value>Krok</value>

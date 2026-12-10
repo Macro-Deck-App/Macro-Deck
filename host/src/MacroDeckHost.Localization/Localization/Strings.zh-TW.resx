@@ -23102,6 +23102,9 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
   <data name="Widgets.Slider.CustomStepDescription" xml:space="preserve">
     <value>以自訂步進值對齊，而非使用變數提供的步進值。</value>
   </data>
+  <data name="Widgets.Slider.DefaultState" xml:space="preserve">
+    <value>預設</value>
+  </data>
   <data name="Widgets.Slider.DefaultVariableDescription" xml:space="preserve">
     <value>未設定變數時，滑桿會使用其小工具專用的變數 slider_value。</value>
   </data>
@@ -23149,6 +23152,18 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
   </data>
   <data name="Widgets.Slider.SliderColor" xml:space="preserve">
     <value>滑桿顏色</value>
+  </data>
+  <data name="Widgets.Slider.StateColor" xml:space="preserve">
+    <value>顏色</value>
+  </data>
+  <data name="Widgets.Slider.StateColors" xml:space="preserve">
+    <value>依狀態著色</value>
+  </data>
+  <data name="Widgets.Slider.StateColorsDescription" xml:space="preserve">
+    <value>為滑桿提供具有各自顏色的狀態。狀態對應會依條件選擇其中一個，例如靜音時顯示紅色。選取的狀態優先於滑桿顏色和顏色門檻。</value>
+  </data>
+  <data name="Widgets.Slider.StateNumber" xml:space="preserve">
+    <value>狀態 {number}</value>
   </data>
   <data name="Widgets.Slider.Step" xml:space="preserve">
     <value>步進</value>

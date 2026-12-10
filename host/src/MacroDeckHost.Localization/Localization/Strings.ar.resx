@@ -23102,6 +23102,9 @@
   <data name="Widgets.Slider.CustomStepDescription" xml:space="preserve">
     <value>الالتصاق بخطوة خاصة بك بدلاً من الخطوة التي يوفّرها المتغير.</value>
   </data>
+  <data name="Widgets.Slider.DefaultState" xml:space="preserve">
+    <value>الافتراضي</value>
+  </data>
   <data name="Widgets.Slider.DefaultVariableDescription" xml:space="preserve">
     <value>بدون متغير، يستخدم شريط التمرير متغير الأداة الخاص به slider_value.</value>
   </data>
@@ -23149,6 +23152,18 @@
   </data>
   <data name="Widgets.Slider.SliderColor" xml:space="preserve">
     <value>لون شريط التمرير</value>
+  </data>
+  <data name="Widgets.Slider.StateColor" xml:space="preserve">
+    <value>اللون</value>
+  </data>
+  <data name="Widgets.Slider.StateColors" xml:space="preserve">
+    <value>اللون حسب الحالة</value>
+  </data>
+  <data name="Widgets.Slider.StateColorsDescription" xml:space="preserve">
+    <value>يمنح شريط التمرير حالات بألوانها الخاصة. يختار ربط الحالات إحداها وفق شروط، مثل الأحمر أثناء كتم الصوت. للحالة المختارة أولوية على لون شريط التمرير وحدود الألوان.</value>
+  </data>
+  <data name="Widgets.Slider.StateNumber" xml:space="preserve">
+    <value>الحالة {number}</value>
   </data>
   <data name="Widgets.Slider.Step" xml:space="preserve">
     <value>الخطوة</value>

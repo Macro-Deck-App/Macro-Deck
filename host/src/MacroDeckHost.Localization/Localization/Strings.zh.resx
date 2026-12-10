@@ -23084,6 +23084,9 @@ Macro Deck 是通过 APT 软件源安装的，因此新版本在那里发布后�
   <data name="Widgets.Slider.CustomStepDescription" xml:space="preserve">
     <value>对齐到你自己的步长，而不是变量提供的步长。</value>
   </data>
+  <data name="Widgets.Slider.DefaultState" xml:space="preserve">
+    <value>默认</value>
+  </data>
   <data name="Widgets.Slider.DefaultVariableDescription" xml:space="preserve">
     <value>没有变量时，滑块使用它自己的组件变量 slider_value。</value>
   </data>
@@ -23131,6 +23134,18 @@ Macro Deck 是通过 APT 软件源安装的，因此新版本在那里发布后�
   </data>
   <data name="Widgets.Slider.SliderColor" xml:space="preserve">
     <value>滑块颜色</value>
+  </data>
+  <data name="Widgets.Slider.StateColor" xml:space="preserve">
+    <value>颜色</value>
+  </data>
+  <data name="Widgets.Slider.StateColors" xml:space="preserve">
+    <value>按状态着色</value>
+  </data>
+  <data name="Widgets.Slider.StateColorsDescription" xml:space="preserve">
+    <value>为滑块提供带有各自颜色的状态。状态映射会根据条件选择其中一个，例如静音时显示红色。选中的状态优先于滑块颜色和颜色阈值。</value>
+  </data>
+  <data name="Widgets.Slider.StateNumber" xml:space="preserve">
+    <value>状态 {number}</value>
   </data>
   <data name="Widgets.Slider.Step" xml:space="preserve">
     <value>步长</value>

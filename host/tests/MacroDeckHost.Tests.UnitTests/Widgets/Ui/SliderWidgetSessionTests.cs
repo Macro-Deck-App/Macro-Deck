@@ -919,7 +919,7 @@ public class SliderWidgetSessionTests
 		};
 	}
 
-	private static SliderWidgetUiProvider ProviderWith(
+	internal static SliderWidgetUiProvider ProviderWith(
 		VariableRegistry registry,
 		VariableChangeNotifier? notifier = null,
 		VirtualWidgetPress? virtualPress = null)

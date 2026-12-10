@@ -23102,6 +23102,9 @@ Esta cópia portátil não se atualiza sozinha. Baixe o ZIP portátil no site do
   <data name="Widgets.Slider.CustomStepDescription" xml:space="preserve">
     <value>Ajusta ao seu próprio passo em vez do fornecido pela variável.</value>
   </data>
+  <data name="Widgets.Slider.DefaultState" xml:space="preserve">
+    <value>Padrão</value>
+  </data>
   <data name="Widgets.Slider.DefaultVariableDescription" xml:space="preserve">
     <value>Sem variável, o controle usa a variável própria do widget, slider_value.</value>
   </data>
@@ -23149,6 +23152,18 @@ Esta cópia portátil não se atualiza sozinha. Baixe o ZIP portátil no site do
   </data>
   <data name="Widgets.Slider.SliderColor" xml:space="preserve">
     <value>Cor do controle</value>
+  </data>
+  <data name="Widgets.Slider.StateColor" xml:space="preserve">
+    <value>Cor</value>
+  </data>
+  <data name="Widgets.Slider.StateColors" xml:space="preserve">
+    <value>Cor por estado</value>
+  </data>
+  <data name="Widgets.Slider.StateColorsDescription" xml:space="preserve">
+    <value>Dá ao controle estados com cores próprias. O mapeamento de estado escolhe um deles conforme condições, por exemplo vermelho enquanto estiver mudo. Um estado escolhido tem prioridade sobre a cor do controle e os limites de cor.</value>
+  </data>
+  <data name="Widgets.Slider.StateNumber" xml:space="preserve">
+    <value>Estado {number}</value>
   </data>
   <data name="Widgets.Slider.Step" xml:space="preserve">
     <value>Passo</value>
