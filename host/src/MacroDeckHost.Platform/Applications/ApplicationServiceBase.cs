@@ -11,7 +11,7 @@ internal abstract partial class ApplicationServiceBase(ILogger logger) : IApplic
 
 	public virtual bool IsSupported => true;
 
-	public Task LaunchAsync(
+	public async Task LaunchAsync(
 		string path,
 		string? arguments,
 		string? workingDirectory,
@@ -21,14 +21,18 @@ internal abstract partial class ApplicationServiceBase(ILogger logger) : IApplic
 	{
 		if (string.IsNullOrWhiteSpace(path))
 		{
-			return Task.CompletedTask;
+			return;
+		}
+
+		if (mode == LaunchMode.StartStop && await TryStopAsync(path, arguments, cancellationToken))
+		{
+			return;
 		}
 
 		if (mode != LaunchMode.Start && ProcessMatcher.IsRunning(path))
 		{
-			return mode == LaunchMode.StartStop
-				? StopMatchingAsync(path)
-				: FocusAsync(path, cancellationToken);
+			await (mode == LaunchMode.StartStop ? StopMatchingAsync(path) : FocusAsync(path, cancellationToken));
+			return;
 		}
 
 		try
@@ -39,8 +43,6 @@ internal abstract partial class ApplicationServiceBase(ILogger logger) : IApplic
 		{
 			Logger.Warning(exception, "Failed to launch application '{Path}'", path);
 		}
-
-		return Task.CompletedTask;
 	}
 
 	public void OpenFile(string path)
@@ -172,6 +174,11 @@ internal abstract partial class ApplicationServiceBase(ILogger logger) : IApplic
 	}
 
 	protected abstract Task FocusAsync(string path, CancellationToken cancellationToken);
+
+	protected virtual Task<bool> TryStopAsync(string path, string? arguments, CancellationToken cancellationToken)
+	{
+		return Task.FromResult(false);
+	}
 
 	protected virtual void StopProcess(Process process)
 	{

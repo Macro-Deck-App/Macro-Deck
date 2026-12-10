@@ -102,6 +102,26 @@ internal static class ActionButtonWidgetConfigView
 				: fonts.GetFaces().Where(face => string.Equals(face.Family, family, StringComparison.Ordinal)).ToList();
 		}
 
+		// Options travel inside the tree and each filter result in one patch, both with fixed byte limits, so
+		// the list is a bounded page and the filter event reaches the remaining families.
+		IReadOnlyList<UiOption> FontFamilyOptions(string filter, string selectedFamily)
+		{
+			var families = fontFamilies
+				.Where(family => filter.Length == 0 || family.Contains(filter, StringComparison.OrdinalIgnoreCase))
+				.Take(MaxFontFamilyOptions)
+				.ToList();
+			if (selectedFamily.Length > 0 && !families.Contains(selectedFamily, StringComparer.Ordinal))
+			{
+				families.Add(selectedFamily);
+			}
+
+			return
+			[
+				new UiOption { Value = string.Empty, Label = AppStrings.Forms.InheritableSetting.Inherited() },
+				.. families.Select(FamilyOption)
+			];
+		}
+
 		// ---- Persisted cells - every one of these is a real widget-data key -----------------------------
 
 		var stateMode = new UiState<bool>(model.StateMode);
@@ -810,6 +830,8 @@ internal static class ActionButtonWidgetConfigView
 			Func<string> currentLabelBoxBorderColor,
 			LabelSections sections)
 		{
+			var fontFamilyFilter = new UiState<string>(string.Empty);
+
 			return
 			[
 				new UiConfigSection
@@ -855,6 +877,11 @@ internal static class ActionButtonWidgetConfigView
 							Key = "fontFamily",
 							Transient = true,
 							Label = AppStrings.Widgets.Appearance.Font.FontLabel(),
+							Description = fontFamilies.Count > MaxFontFamilyOptions
+								? AppStrings.Widgets.Appearance.Font.TypeToFindMore()
+								: default,
+							Searchable = true,
+							FilterDebounceMilliseconds = FontFamilyFilterDebounceMilliseconds,
 							// A face missing from the catalogue reports its raw id, so the Inherited option
 							// still differs from it and choosing it actually clears the override.
 							Binding = Bind.Custom(() =>
@@ -869,14 +896,16 @@ internal static class ActionButtonWidgetConfigView
 									var faces = FacesForFamily(family);
 									setFontFaceId(faces.Count > 0 ? faces[0].FaceId : string.Empty);
 								}),
-							Options = UiValue.From(() => (IReadOnlyList<UiOption>)
+							Options = UiValue.From(() =>
+								FontFamilyOptions(fontFamilyFilter.Value, FamilyOf(currentFontFaceId()))),
+							Events =
 							[
-								new UiOption
-								{
-									Value = string.Empty, Label = AppStrings.Forms.InheritableSetting.Inherited()
-								},
-								.. fontFamilies.Select(FamilyOption)
-							])
+								UiEventHandler.On(UiConfigEvents.Filter,
+									data => fontFamilyFilter.Value = data.TryGetString(out var text)
+										? text.Trim()
+										: string.Empty),
+								UiEventHandler.On(UiConfigEvents.Open, () => fontFamilyFilter.Value = string.Empty)
+							]
 						},
 						new UiConfigStack
 						{
@@ -2894,6 +2923,10 @@ internal static class ActionButtonWidgetConfigView
 	private sealed record LabelSections(
 		Func<IReadOnlyList<string>, bool> IsModified,
 		Action<IReadOnlyList<string>> Reset);
+
+	private const int MaxFontFamilyOptions = 150;
+
+	private const int FontFamilyFilterDebounceMilliseconds = 150;
 
 	private static readonly string[] _typographyKeys = ["fontFaceId", "fontSize"];
 

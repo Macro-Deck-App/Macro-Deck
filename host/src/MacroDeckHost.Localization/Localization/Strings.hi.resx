@@ -21042,6 +21042,9 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
   <data name="Widgets.Appearance.Font.StyleLabel" xml:space="preserve">
     <value>शैली</value>
   </data>
+  <data name="Widgets.Appearance.Font.TypeToFindMore" xml:space="preserve">
+    <value>और फ़ॉन्ट खोजने के लिए टाइप करें।</value>
+  </data>
   <data name="Widgets.Appearance.Font.Unchanged" xml:space="preserve">
     <value>अपरिवर्तित</value>
   </data>

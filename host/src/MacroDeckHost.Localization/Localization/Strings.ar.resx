@@ -21042,6 +21042,9 @@
   <data name="Widgets.Appearance.Font.StyleLabel" xml:space="preserve">
     <value>النمط</value>
   </data>
+  <data name="Widgets.Appearance.Font.TypeToFindMore" xml:space="preserve">
+    <value>اكتب للعثور على مزيد من الخطوط.</value>
+  </data>
   <data name="Widgets.Appearance.Font.Unchanged" xml:space="preserve">
     <value>بدون تغيير</value>
   </data>

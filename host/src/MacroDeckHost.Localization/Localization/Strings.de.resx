@@ -21039,6 +21039,9 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
   <data name="Widgets.Appearance.Font.StyleLabel" xml:space="preserve">
     <value>Stil</value>
   </data>
+  <data name="Widgets.Appearance.Font.TypeToFindMore" xml:space="preserve">
+    <value>Tippe, um weitere Schriftarten zu finden.</value>
+  </data>
   <data name="Widgets.Appearance.Font.Unchanged" xml:space="preserve">
     <value>Unverändert</value>
   </data>

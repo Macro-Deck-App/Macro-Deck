@@ -21042,6 +21042,9 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
   <data name="Widgets.Appearance.Font.StyleLabel" xml:space="preserve">
     <value>スタイル</value>
   </data>
+  <data name="Widgets.Appearance.Font.TypeToFindMore" xml:space="preserve">
+    <value>入力すると、ほかのフォントを検索できます。</value>
+  </data>
   <data name="Widgets.Appearance.Font.Unchanged" xml:space="preserve">
     <value>変更しない</value>
   </data>

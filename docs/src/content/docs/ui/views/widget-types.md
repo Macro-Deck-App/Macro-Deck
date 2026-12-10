@@ -455,7 +455,7 @@ Color) accept a widget of your type and write the value to the stored data, unde
 | `backgroundColor` | `BackgroundColor` | `#rrggbb` or `#rrggbbaa`, or `transparent` |
 | `label` | `Label` | The text as entered |
 | `labelColor` | `LabelColor` | `#rrggbb` or `#rrggbbaa` |
-| `fontFaceId` | `Font` | A face id from the host's font catalogue (the `macrodeck.fonts` option source) |
+| `fontFaceId` | `Font` | A face id from the host's font catalogue (the `macrodeck.fonts` option source, which answers at most 2000 faces and is searched by filter, see [the font field](/ui/views/widget-configuration/)) |
 | `fontSize` | `Font` | Size as a whole-number percentage |
 | `textAlign` | `Font` | `left`, `center` or `right` |
 | `labelPosition` | `Font` | `top`, `center` or `bottom` |
