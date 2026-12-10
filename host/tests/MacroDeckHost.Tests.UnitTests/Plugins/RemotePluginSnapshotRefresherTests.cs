@@ -278,6 +278,92 @@ public class RemotePluginSnapshotRefresherTests
 	}
 
 	[Test]
+	public async Task A_kind_refresh_answering_what_was_applied_last_is_unchanged_and_saves_nothing()
+	{
+		var invoker = new RecordingInvoker { Result = Instances("a1") };
+		var store = new InMemorySnapshotStore();
+		var refresher = new RemotePluginSnapshotRefresher(invoker, store);
+
+		var first = await refresher.RefreshKindAsync(PluginId, CapabilityKinds.MusicPlayer, CancellationToken.None);
+		var savesAfterFirst = store.SaveCount;
+		var second = await refresher.RefreshKindAsync(PluginId, CapabilityKinds.MusicPlayer, CancellationToken.None);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(first.Unchanged, Is.False);
+			Assert.That(savesAfterFirst, Is.EqualTo(1));
+			Assert.That(second.AllSucceeded, Is.True);
+			Assert.That(second.Unchanged, Is.True);
+			Assert.That(second.Snapshot.MusicPlayerInstances.Select(i => i.Id), Is.EqualTo(new[] { "a1" }));
+			Assert.That(store.SaveCount, Is.EqualTo(1));
+		});
+	}
+
+	[Test]
+	public async Task A_kind_refresh_answering_something_new_is_applied_and_saved()
+	{
+		var invoker = new RecordingInvoker { Result = Instances("a1") };
+		var store = new InMemorySnapshotStore();
+		var refresher = new RemotePluginSnapshotRefresher(invoker, store);
+		await refresher.RefreshKindAsync(PluginId, CapabilityKinds.MusicPlayer, CancellationToken.None);
+
+		invoker.Result = Instances("a1", "a2");
+		var changed = await refresher.RefreshKindAsync(PluginId, CapabilityKinds.MusicPlayer, CancellationToken.None);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(changed.Unchanged, Is.False);
+			Assert.That(store.GetSnapshot(PluginId).MusicPlayerInstances.Select(i => i.Id),
+				Is.EqualTo(new[] { "a1", "a2" }));
+			Assert.That(store.SaveCount, Is.EqualTo(2));
+		});
+	}
+
+	[Test]
+	public async Task An_unchanged_answer_for_one_plugin_says_nothing_about_another()
+	{
+		var invoker = new RecordingInvoker { Result = Instances("a1") };
+		var refresher = new RemotePluginSnapshotRefresher(invoker, new InMemorySnapshotStore());
+		await refresher.RefreshKindAsync(PluginId, CapabilityKinds.MusicPlayer, CancellationToken.None);
+
+		var other = await refresher.RefreshKindAsync("com.example.other",
+			CapabilityKinds.MusicPlayer,
+			CancellationToken.None);
+
+		Assert.That(other.Unchanged, Is.False);
+	}
+
+	[Test]
+	public async Task After_a_full_refresh_the_answer_applied_before_it_counts_as_new_again()
+	{
+		var invoker = new RecordingInvoker { Result = Instances("a1") };
+		var store = new InMemorySnapshotStore();
+		var refresher = new RemotePluginSnapshotRefresher(invoker, store);
+		await refresher.RefreshKindAsync(PluginId, CapabilityKinds.MusicPlayer, CancellationToken.None);
+
+		invoker.Result = new MusicPlayerDescribePayload { ProviderName = "Spotify", Instances = [] };
+		await refresher.RefreshAsync(PluginId, [CapabilityKinds.MusicPlayer], CancellationToken.None);
+		invoker.Result = Instances("a1");
+		var afterReconnect
+			= await refresher.RefreshKindAsync(PluginId, CapabilityKinds.MusicPlayer, CancellationToken.None);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(afterReconnect.Unchanged, Is.False);
+			Assert.That(store.GetSnapshot(PluginId).MusicPlayerInstances.Select(i => i.Id),
+				Is.EqualTo(new[] { "a1" }));
+		});
+	}
+
+	private static MusicPlayerInstancesResult Instances(params string[] ids)
+	{
+		return new MusicPlayerInstancesResult
+		{
+			Instances = [.. ids.Select(id => new MusicPlayerInstanceDto { Id = id, DisplayName = id })]
+		};
+	}
+
+	[Test]
 	public async Task RefreshAsync_still_uses_describe_at_the_wildcard_local_id_for_music_player()
 	{
 		var invoker = new RecordingInvoker
@@ -445,8 +531,11 @@ public class RemotePluginSnapshotRefresherTests
 			return _byPluginId.ContainsKey(pluginId);
 		}
 
+		public int SaveCount { get; private set; }
+
 		public Task SaveAsync(RemotePluginCapabilitySnapshot snapshot, CancellationToken cancellationToken = default)
 		{
+			SaveCount++;
 			_byPluginId[snapshot.PluginId] = snapshot;
 			return Task.CompletedTask;
 		}

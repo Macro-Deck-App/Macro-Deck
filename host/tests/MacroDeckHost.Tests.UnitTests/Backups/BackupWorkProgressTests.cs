@@ -79,6 +79,38 @@ public class BackupWorkProgressTests
 	}
 
 	[Test]
+	public void Many_small_new_files_after_one_large_unchanged_file_still_move_the_bar()
+	{
+		const int smallFiles = 2000;
+		const long small = 4;
+		var work = new BackupWorkProgress(100 * File + smallFiles * small, smallFiles + 1);
+		work.Scan(100 * File);
+		var afterLargeFile = work.ScanFile();
+		for (var index = 0; index < smallFiles; index++)
+		{
+			work.Scan(small);
+			work.AddNew(small);
+			work.ScanFile();
+		}
+
+		var afterScan = work.CompleteScan();
+		var steps = new List<double>();
+		for (var index = 0; index < smallFiles; index++)
+		{
+			work.Write(small);
+			steps.Add(work.CompleteFile());
+		}
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(afterLargeFile, Is.LessThan(0.5), "two thousand files are still to be read");
+			Assert.That(afterScan, Is.LessThan(0.5), "two thousand files are still to be stored");
+			Assert.That(steps, Is.Ordered);
+			Assert.That(steps[^1] - afterScan, Is.GreaterThan(0.5), "storing the small files moves the bar");
+		});
+	}
+
+	[Test]
 	public void A_backup_with_one_small_new_file_is_almost_done_when_the_scan_ends()
 	{
 		var work = new BackupWorkProgress(1000 * File);

@@ -1921,6 +1921,13 @@ export class ApiService {
     return this.http('POST', `/api/integrations/${encodeURIComponent(integrationId)}/config-flow/submit`, request);
   }
 
+  abandonConfigFlow(integrationId: string, flowId: string): Promise<void> {
+    return this.http(
+      'POST',
+      `/api/integrations/${encodeURIComponent(integrationId)}/config-flow/${encodeURIComponent(flowId)}/abandon`,
+    );
+  }
+
   getConfigEntries(integrationId: string): Promise<GetConfigEntriesResponse> {
     return this.http('GET', `/api/integrations/${encodeURIComponent(integrationId)}/config-entries`);
   }

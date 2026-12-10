@@ -25,7 +25,8 @@ internal static class SliderWidgetView
 		IReadOnlyList<UiEventHandler> sliderEvents,
 		int cornerRadius = WidgetSafeArea.DefaultCornerRadius,
 		WidgetCaptionTemplate? label = null,
-		UiState<string?>? accentColor = null)
+		UiState<string?>? accentColor = null,
+		UiState<SliderStateColor?>? stateColor = null)
 	{
 		ArgumentNullException.ThrowIfNull(config);
 		ArgumentNullException.ThrowIfNull(state);
@@ -33,8 +34,8 @@ internal static class SliderWidgetView
 
 		var accent = accentColor ?? new UiState<string?>(config.Color);
 		var children = config.IsVertical
-			? BuildVerticalChildren(config, state, icon, sliderEvents, label, accent)
-			: BuildHorizontalChildren(config, state, icon, sliderEvents, label, accent);
+			? BuildVerticalChildren(config, state, icon, sliderEvents, label, accent, stateColor)
+			: BuildHorizontalChildren(config, state, icon, sliderEvents, label, accent, stateColor);
 
 		return new UiStack
 		{
@@ -78,7 +79,8 @@ internal static class SliderWidgetView
 		UiResource? icon,
 		IReadOnlyList<UiEventHandler> sliderEvents,
 		WidgetCaptionTemplate? label,
-		UiState<string?> accent)
+		UiState<string?> accent,
+		UiState<SliderStateColor?>? stateColor)
 	{
 		var hasLead = HasLead(config, icon);
 		var hasValue = config.ShowValue;
@@ -90,7 +92,7 @@ internal static class SliderWidgetView
 
 			if (hasLead)
 			{
-				headerChildren.Add(Lead(config, icon, label));
+				headerChildren.Add(Lead(config, icon, label, stateColor));
 			}
 
 			if (hasValue)
@@ -112,7 +114,7 @@ internal static class SliderWidgetView
 			});
 		}
 
-		children.Add(Track(config, state, sliderEvents, accent, false));
+		children.Add(Track(config, state, sliderEvents, accent, stateColor, false));
 
 		return children;
 	}
@@ -123,7 +125,8 @@ internal static class SliderWidgetView
 		UiResource? icon,
 		IReadOnlyList<UiEventHandler> sliderEvents,
 		WidgetCaptionTemplate? label,
-		UiState<string?> accent)
+		UiState<string?> accent,
+		UiState<SliderStateColor?>? stateColor)
 	{
 		var children = new List<UiElement>();
 
@@ -135,11 +138,11 @@ internal static class SliderWidgetView
 				Direction = UiComponentDirections.Horizontal,
 				Align = UiComponentAlignments.Center,
 				Justify = UiComponentJustify.Center,
-				Children = [Lead(config, icon, label)]
+				Children = [Lead(config, icon, label, stateColor)]
 			});
 		}
 
-		children.Add(Track(config, state, sliderEvents, accent, true));
+		children.Add(Track(config, state, sliderEvents, accent, stateColor, true));
 
 		if (config.ShowValue)
 		{
@@ -154,7 +157,11 @@ internal static class SliderWidgetView
 		return icon is not null || config.ShowLabel && config.Label is not null;
 	}
 
-	private static UiStack Lead(SliderWidgetData config, UiResource? icon, WidgetCaptionTemplate? labelBinding)
+	private static UiStack Lead(
+		SliderWidgetData config,
+		UiResource? icon,
+		WidgetCaptionTemplate? labelBinding,
+		UiState<SliderStateColor?>? stateColor)
 	{
 		var children = new List<UiElement>();
 
@@ -165,7 +172,9 @@ internal static class SliderWidgetView
 				Key = "icon",
 				Size = 0.16,
 				Source = UiValue.Of(resolvedIcon),
-				Tint = ColorValue(config.IconColor)
+				Tint = stateColor is null
+					? ColorValue(config.IconColor)
+					: UiValue.Optional(() => ColorValue(stateColor.Value?.IconColor ?? config.IconColor))
 			});
 		}
 
@@ -249,13 +258,15 @@ internal static class SliderWidgetView
 		UiState<SliderWidgetReadout> state,
 		IReadOnlyList<UiEventHandler> sliderEvents,
 		UiState<string?> accent,
+		UiState<SliderStateColor?>? stateColor,
 		bool isVertical)
 	{
 		// Thin enough that the thumb reads as a knob sitting on a track: the thumb is 1.5x the thickness
 		// across, so a heavier track would swallow it.
 		var thickness = isVertical ? UiSize.FromBasis(0.11, 0.35) : UiSize.FromBasis(0.09, 0.4);
 		var level = LevelValue(config, state);
-		var fallbackColor = UiValue.From(() => TrackColor(config, state.Value, accent.Value) ?? DefaultAccent);
+		var fallbackColor = UiValue.From(()
+			=> TrackColor(config, state.Value, accent.Value, stateColor?.Value) ?? DefaultAccent);
 
 		return new UiSlider
 		{
@@ -267,7 +278,8 @@ internal static class SliderWidgetView
 				: UiValue.None<string>(),
 			Level = level,
 			Step = StepValue(config, state),
-			LevelColor = UiValue.Optional(() => ColorValue(TrackColor(config, state.Value, accent.Value))),
+			LevelColor = UiValue.Optional(()
+				=> ColorValue(TrackColor(config, state.Value, accent.Value, stateColor?.Value))),
 			Thickness = thickness,
 			Events = sliderEvents,
 			Fallback = new UiRangeBar
@@ -282,8 +294,17 @@ internal static class SliderWidgetView
 		};
 	}
 
-	internal static string? TrackColor(SliderWidgetData config, SliderWidgetReadout readout, string? accent)
+	internal static string? TrackColor(
+		SliderWidgetData config,
+		SliderWidgetReadout readout,
+		string? accent,
+		SliderStateColor? stateColor = null)
 	{
+		if (stateColor?.Color is { } color)
+		{
+			return color;
+		}
+
 		if (!config.ThresholdsEnabled)
 		{
 			return accent;

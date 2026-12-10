@@ -17,6 +17,7 @@ using MacroDeckHost.Application.Variables;
 using MacroDeckHost.Application.Widgets;
 using MacroDeckHost.Domain.Common;
 using MacroDeckHost.Domain.Entities;
+using MacroDeckHost.Domain.Enums;
 using MacroDeckHost.Widgets.MusicPlayer;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -56,6 +57,14 @@ internal sealed record SliderVariableBinding(
 	Guid? WidgetId = null,
 	bool IsDefault = false,
 	bool CustomStep = false);
+
+internal sealed record SliderStateBinding(
+	SliderStateColors Colors,
+	UiState<SliderStateColor?> State,
+	IVariableTemplateRenderer Renderer,
+	IActionConditionEvaluator Evaluator,
+	IVariableChangeNotifier Notifier,
+	Guid? WidgetId);
 
 internal sealed record SliderDoublePressBinding(
 	Guid WidgetId,
@@ -98,6 +107,7 @@ internal sealed class SliderWidgetSession : IUiSession, IOriginAwareUiSession
 	private readonly TimeProvider _timeProvider;
 	private readonly SliderVariableBinding? _variable;
 	private readonly SliderDoublePressBinding? _doublePress;
+	private readonly SliderStateBinding? _stateBinding;
 	private readonly Func<string?, CancellationToken, Task>? _routeDoublePress;
 	private readonly WidgetCaptionTemplate? _label;
 	private readonly bool _interactive;
@@ -111,6 +121,7 @@ internal sealed class SliderWidgetSession : IUiSession, IOriginAwareUiSession
 	// thread. Taken before the view's own serialization everywhere, so the two are always acquired in that
 	// order.
 	private readonly Lock _viewSync = new();
+	private readonly Lock _stateSync = new();
 
 	private readonly Lock _pushSync = new();
 	private double _pendingPushValue;
@@ -149,7 +160,8 @@ internal sealed class SliderWidgetSession : IUiSession, IOriginAwareUiSession
 		SliderVariableBinding? variable,
 		SliderDoublePressBinding? doublePress = null,
 		WidgetCaptionTemplate? label = null,
-		Func<string?, CancellationToken, Task>? routeDoublePress = null)
+		Func<string?, CancellationToken, Task>? routeDoublePress = null,
+		SliderStateBinding? stateBinding = null)
 	{
 		ArgumentNullException.ThrowIfNull(state);
 		ArgumentNullException.ThrowIfNull(lockState);
@@ -161,6 +173,7 @@ internal sealed class SliderWidgetSession : IUiSession, IOriginAwareUiSession
 		_variable = variable;
 		_doublePress = doublePress;
 		_routeDoublePress = routeDoublePress;
+		_stateBinding = stateBinding;
 		_label = label;
 		_interactive = isWidgetSurface && variable is not null;
 	}
@@ -217,6 +230,12 @@ internal sealed class SliderWidgetSession : IUiSession, IOriginAwareUiSession
 			// (idempotent, _viewSync-guarded) resolve.
 			_variable.Notifier.Changed += OnVariableChanged;
 			RefreshFromVariable();
+		}
+
+		if (_stateBinding is not null)
+		{
+			_stateBinding.Notifier.Changed += OnStateVariableChanged;
+			RefreshStateColor();
 		}
 	}
 
@@ -290,6 +309,11 @@ internal sealed class SliderWidgetSession : IUiSession, IOriginAwareUiSession
 		if (_variable is not null)
 		{
 			_variable.Notifier.Changed -= OnVariableChanged;
+		}
+
+		if (_stateBinding is not null)
+		{
+			_stateBinding.Notifier.Changed -= OnStateVariableChanged;
 		}
 
 		_label?.Dispose();
@@ -636,6 +660,38 @@ internal sealed class SliderWidgetSession : IUiSession, IOriginAwareUiSession
 		if (string.Equals(args.Name, _variable!.Name, StringComparison.Ordinal))
 		{
 			RefreshFromVariable();
+		}
+	}
+
+	private void OnStateVariableChanged(object? sender, VariableChangedEventArgs args)
+	{
+		if (_stateBinding!.Colors.VariableNames.Contains(args.Name))
+		{
+			RefreshStateColor();
+		}
+	}
+
+	private void RefreshStateColor()
+	{
+		var binding = _stateBinding!;
+
+		// Evaluates outside _viewSync but serialized, so two changes racing in apply in evaluation order.
+		lock (_stateSync)
+		{
+			var context = (binding.WidgetId is { } widgetId
+					? binding.Renderer.CreateContextAsync(VariableScope.Widget, widgetId.ToString())
+					: binding.Renderer.CreateContextAsync(VariableScope.Global, null))
+				.GetAwaiter()
+				.GetResult();
+			var resolved = binding.Colors.Resolve(when => binding.Evaluator.EvaluateExpression(when, context));
+
+			lock (_viewSync)
+			{
+				using (_view!.Batch())
+				{
+					binding.State.Value = resolved;
+				}
+			}
 		}
 	}
 

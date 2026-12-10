@@ -32,6 +32,7 @@ export class UiRenderContext {
   private readonly externalValuesSignal = signal<Record<string, unknown> | null>(null);
   private readonly disabledSignal = signal(false);
   private readonly scopeRefIdSignal = signal<string | undefined>(undefined);
+  private readonly scopeWidgetTypeSignal = signal<string | undefined>(undefined);
   private readonly unsavedChangesSignal = signal(false);
   private contentUploader: UiContentUploader | null = null;
   private readonly contentFlushers = new Set<() => void>();
@@ -81,6 +82,14 @@ export class UiRenderContext {
 
   get scopeRefId(): string | undefined {
     return this.scopeRefIdSignal();
+  }
+
+  setScopeWidgetType(widgetType: string | undefined): void {
+    this.scopeWidgetTypeSignal.set(widgetType);
+  }
+
+  get scopeWidgetType(): string | undefined {
+    return this.scopeWidgetTypeSignal();
   }
 
   setUnsavedChanges(unsavedChanges: boolean): void {

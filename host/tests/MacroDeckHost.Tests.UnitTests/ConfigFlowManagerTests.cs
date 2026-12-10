@@ -2,6 +2,7 @@ using System.Text.Json;
 using MacroDeckHost.Application.Configuration;
 using MacroDeckHost.Application.Integrations;
 using MacroDeckHost.Application.Integrations.ConfigFlow;
+using MacroDeckHost.Application.Plugins.Runtime;
 using MacroDeckHost.Application.Secrets;
 using MacroDeckHost.Application.Secrets.Approvals;
 using MacroDeckHost.Application.Ui.Sessions;
@@ -587,6 +588,215 @@ public class ConfigFlowManagerTests
 		await _manager.AbandonAsync(Guid.NewGuid(), CancellationToken.None);
 	}
 
+	[Test]
+	public async Task A_started_flow_keeps_the_plugin_held_until_it_is_abandoned()
+	{
+		var gate = new RecordingPluginSetupGate();
+		var manager = CreateManagerWithSetupGate(gate, new ConfigFlowIntegration());
+
+		var start = await manager.StartAsync("cf", CancellationToken.None);
+		var releasedWhileOpen = gate.Released.Count;
+		await manager.AbandonAsync(start.FlowId, CancellationToken.None);
+		await manager.AbandonAsync(start.FlowId, CancellationToken.None);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(gate.Held.Select(hold => hold.IntegrationId), Is.EqualTo(new[] { "cf" }));
+			Assert.That(releasedWhileOpen, Is.Zero, "an open flow still needs the plugin's process");
+			Assert.That(gate.Released, Is.EqualTo(gate.Held));
+		});
+	}
+
+	[Test]
+	public async Task A_start_that_opens_no_flow_gives_the_plugin_hold_back()
+	{
+		var gate = new RecordingPluginSetupGate();
+		var manager = CreateManagerWithSetupGate(gate, new FakeIntegration { Id = "plain" });
+
+		var outcome = await manager.StartAsync("plain", CancellationToken.None);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(outcome.FlowId, Is.EqualTo(Guid.Empty));
+			Assert.That(gate.Held.Select(hold => hold.IntegrationId), Is.EqualTo(new[] { "plain" }));
+			Assert.That(gate.Released, Is.EqualTo(gate.Held));
+		});
+	}
+
+	[Test]
+	public async Task A_flow_of_an_integration_that_took_no_plugin_hold_renews_and_releases_none()
+	{
+		var gate = new RecordingPluginSetupGate { Holds = false };
+		var manager = CreateManagerWithSetupGate(gate, new ConfigFlowIntegration());
+
+		var start = await manager.StartAsync("cf", CancellationToken.None);
+		await manager.SubmitAsync(start.FlowId,
+			"connection",
+			Values(("apiKey", JsonValue("super-secret-key"))),
+			CancellationToken.None);
+		await manager.AbandonAsync(start.FlowId, CancellationToken.None);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(gate.Renewed, Is.Empty);
+			Assert.That(gate.Released, Is.Empty);
+		});
+	}
+
+	[Test]
+	public async Task Every_submitted_step_renews_the_plugin_hold_of_its_flow()
+	{
+		var gate = new RecordingPluginSetupGate();
+		var manager = CreateManagerWithSetupGate(gate, new ConfigFlowIntegration());
+
+		var start = await manager.StartAsync("cf", CancellationToken.None);
+		var renewedByStarting = gate.Renewed.Count;
+		await manager.SubmitAsync(start.FlowId,
+			"connection",
+			Values(("apiKey", JsonValue("nope"))),
+			CancellationToken.None);
+		await manager.SubmitAsync(start.FlowId,
+			"connection",
+			Values(("apiKey", JsonValue("super-secret-key"))),
+			CancellationToken.None);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(renewedByStarting, Is.Zero);
+			Assert.That(gate.Renewed, Is.EqualTo(new[] { gate.Held.Single(), gate.Held.Single() }));
+			Assert.That(gate.Released, Is.Empty);
+		});
+	}
+
+	[Test]
+	public async Task A_completed_flow_releases_the_plugin_hold_only_once_the_integration_is_switched_on()
+	{
+		var gate = new RecordingPluginSetupGate();
+		var registry = new FakeIntegrationRegistry();
+		var manager = CreateManagerWithSetupGate(gate, new ConfigFlowIntegration(), registry);
+		registry.SetEnabled("cf", false);
+		gate.OnRelease = () => registry.IsEnabled("cf");
+
+		var start = await manager.StartAsync("cf", CancellationToken.None);
+		await manager.SubmitAsync(start.FlowId,
+			"connection",
+			Values(("apiKey", JsonValue("super-secret-key"))),
+			CancellationToken.None);
+		var releasedBeforeCompletion = gate.Released.Count;
+		var done = await manager.SubmitAsync(start.FlowId,
+			"workspace",
+			Values(("name", JsonValue("Prod"))),
+			CancellationToken.None);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(done.Kind, Is.EqualTo(ConfigFlowResultKind.Complete));
+			Assert.That(releasedBeforeCompletion, Is.Zero);
+			Assert.That(gate.Released, Is.EqualTo(gate.Held));
+			Assert.That(gate.EnabledAtRelease,
+				Is.EqualTo(new[] { true }),
+				"a hold dropped while the integration is still off stops the plugin the flow just set up");
+		});
+	}
+
+	[Test]
+	public async Task A_completion_cancelled_after_the_flow_was_closed_still_releases_the_plugin_hold()
+	{
+		var gate = new RecordingPluginSetupGate();
+		var manager = CreateManagerWithSetupGate(gate, new ConfigFlowIntegration());
+		using var request = new CancellationTokenSource();
+		_lifecycle.OnReinitialize = request.Cancel;
+
+		var start = await manager.StartAsync("cf", CancellationToken.None);
+		await manager.SubmitAsync(start.FlowId,
+			"connection",
+			Values(("apiKey", JsonValue("super-secret-key"))),
+			CancellationToken.None);
+
+		Assert.That(async () => await manager.SubmitAsync(start.FlowId,
+				"workspace",
+				Values(("name", JsonValue("Prod"))),
+				request.Token),
+			Throws.InstanceOf<OperationCanceledException>());
+		Assert.Multiple(() =>
+		{
+			Assert.That(manager.TryGetActiveFlow(start.FlowId, out _), Is.False, "precondition: the flow is gone");
+			Assert.That(gate.Released, Is.EqualTo(gate.Held));
+		});
+	}
+
+	private ConfigFlowManager CreateManagerWithSetupGate(
+		IPluginSetupGate gate,
+		IIntegration integration,
+		FakeIntegrationRegistry? registry = null)
+	{
+		registry ??= new FakeIntegrationRegistry();
+		registry.Add(integration);
+
+		var services = new ServiceCollection();
+		services.AddSingleton<ISecretService>(_secretService);
+		services.AddSingleton<IIntegrationConfigStore>(_store);
+		services.AddSingleton(TestLocalization.Resolver);
+		services.AddSingleton(TestLocalization.Preferences);
+		var scopeFactory = services.BuildServiceProvider().GetRequiredService<IServiceScopeFactory>();
+
+		var uiSessionBroker = new RecordingUiSessionBroker();
+		return new ConfigFlowManager(registry,
+			scopeFactory,
+			_lifecycle,
+			_oauth,
+			_listenerState,
+			new EmptyRemotePluginSnapshotStore(),
+			new ConfigFlowUiProviderRegistry(() => uiSessionBroker, _logger),
+			new UiSessionRegistry(TimeProvider.System),
+			uiSessionBroker,
+			_logger,
+			null,
+			null,
+			gate);
+	}
+
+	private sealed class RecordingPluginSetupGate : IPluginSetupGate
+	{
+		public bool Holds { get; init; } = true;
+
+		public Func<bool>? OnRelease { get; set; }
+
+		public List<(string IntegrationId, Guid HoldId)> Held { get; } = [];
+
+		public List<(string IntegrationId, Guid HoldId)> Renewed { get; } = [];
+
+		public List<(string IntegrationId, Guid HoldId)> Released { get; } = [];
+
+		public List<bool> EnabledAtRelease { get; } = [];
+
+		public Task<Guid?> HoldAsync(string integrationId, CancellationToken cancellationToken)
+		{
+			if (!Holds)
+			{
+				return Task.FromResult<Guid?>(null);
+			}
+
+			var holdId = Guid.NewGuid();
+			Held.Add((integrationId, holdId));
+			return Task.FromResult<Guid?>(holdId);
+		}
+
+		public void Renew(string integrationId, Guid holdId)
+		{
+			Renewed.Add((integrationId, holdId));
+		}
+
+		public void Release(string integrationId, Guid holdId)
+		{
+			Released.Add((integrationId, holdId));
+			if (OnRelease is { } enabled)
+			{
+				EnabledAtRelease.Add(enabled());
+			}
+		}
+	}
+
 	private Guid SeedExistingEntry()
 	{
 		var id = Guid.NewGuid();
@@ -1119,9 +1329,13 @@ public class ConfigFlowManagerTests
 
 		public Action? OnShutdown { get; set; }
 
+		public Action? OnReinitialize { get; set; }
+
 		public Task ReinitializeAsync(string integrationId, CancellationToken cancellationToken = default)
 		{
 			Reinitialized.Add(integrationId);
+			OnReinitialize?.Invoke();
+			cancellationToken.ThrowIfCancellationRequested();
 			return Task.CompletedTask;
 		}
 

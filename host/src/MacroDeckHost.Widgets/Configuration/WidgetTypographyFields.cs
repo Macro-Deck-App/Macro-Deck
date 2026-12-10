@@ -1,6 +1,7 @@
 using MacroDeck.Ui.Config;
 using MacroDeck.Ui.Config.Options;
 using MacroDeck.Ui.Dsl;
+using MacroDeck.Ui.Runtime;
 using MacroDeckHost.Application.Rendering;
 using MacroDeckHost.Localization;
 
@@ -8,6 +9,10 @@ namespace MacroDeckHost.Widgets.Configuration;
 
 internal sealed class WidgetTypographyFields
 {
+	private const int MaxFamilyOptions = 150;
+
+	private const int FamilyFilterDebounceMilliseconds = 150;
+
 	private readonly IFontCatalog _fonts;
 	private readonly List<string> _families;
 	private readonly Dictionary<string, string> _previewFaces;
@@ -44,6 +49,8 @@ internal sealed class WidgetTypographyFields
 		double minSize,
 		double maxSize)
 	{
+		var familyFilter = new UiState<string>(string.Empty);
+
 		return
 		[
 			// Family is not a stored key, only fontFaceId is: the transient input is skipped by the draft
@@ -53,6 +60,11 @@ internal sealed class WidgetTypographyFields
 				Key = "fontFamily",
 				Transient = true,
 				Label = AppStrings.Widgets.Appearance.Font.FontLabel(),
+				Description = _families.Count > MaxFamilyOptions
+					? AppStrings.Widgets.Appearance.Font.TypeToFindMore()
+					: default,
+				Searchable = true,
+				FilterDebounceMilliseconds = FamilyFilterDebounceMilliseconds,
 				// A face missing from the catalogue reports its raw id, so choosing Inherited still clears it.
 				Binding = Bind.Custom(() =>
 					{
@@ -66,11 +78,13 @@ internal sealed class WidgetTypographyFields
 						var faces = FacesForFamily(family);
 						setFontFaceId(faces.Count > 0 ? faces[0].FaceId : string.Empty);
 					}),
-				Options = UiValue.From(() => (IReadOnlyList<UiOption>)
+				Options = UiValue.From(() => FamilyOptions(familyFilter.Value, FamilyOf(currentFontFaceId()))),
+				Events =
 				[
-					new UiOption { Value = string.Empty, Label = AppStrings.Forms.InheritableSetting.Inherited() },
-					.. _families.Select(FamilyOption)
-				])
+					UiEventHandler.On(UiConfigEvents.Filter,
+						data => familyFilter.Value = data.TryGetString(out var text) ? text.Trim() : string.Empty),
+					UiEventHandler.On(UiConfigEvents.Open, () => familyFilter.Value = string.Empty)
+				]
 			},
 			new UiConfigStack
 			{
@@ -102,6 +116,26 @@ internal sealed class WidgetTypographyFields
 					}
 				]
 			}
+		];
+	}
+
+	// Options travel inside the tree and each filter result in one patch, both with fixed byte limits, so
+	// the list is a bounded page and the filter event reaches the remaining families.
+	private IReadOnlyList<UiOption> FamilyOptions(string filter, string selectedFamily)
+	{
+		var families = _families
+			.Where(family => filter.Length == 0 || family.Contains(filter, StringComparison.OrdinalIgnoreCase))
+			.Take(MaxFamilyOptions)
+			.ToList();
+		if (selectedFamily.Length > 0 && !families.Contains(selectedFamily, StringComparer.Ordinal))
+		{
+			families.Add(selectedFamily);
+		}
+
+		return
+		[
+			new UiOption { Value = string.Empty, Label = AppStrings.Forms.InheritableSetting.Inherited() },
+			.. families.Select(FamilyOption)
 		];
 	}
 

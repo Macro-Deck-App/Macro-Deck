@@ -32,6 +32,7 @@ class TestWidgetComponent implements IWidgetComponent {
   @Input() height = 0;
   @Input() disabled = false;
   @Input() widgetId?: string;
+  @Input() contentScale = 1;
   @Output() pressedChange = new EventEmitter<boolean>();
   @Output() trigger = new EventEmitter<ActionButtonTriggerType>();
   @Output() valueChange = new EventEmitter<Partial<WidgetData>>();
@@ -117,6 +118,17 @@ describe('WidgetItemComponent', () => {
     expect(content.style.width).toBe(`${cellSize / 0.5}px`);
     expect(content.style.height).toBe(`${cellSize / 0.5}px`);
     fixture.destroy();
+  });
+
+  it('tells the hosted widget its on-screen scale, again after the cells grow', () => {
+    const fixture = createFixture(gridWidget({ h: 3 }), WIDGET_REFERENCE_CELL_SIZE);
+    expect(hostedWidget(fixture).contentScale).toBeCloseTo(1, 6);
+
+    fixture.componentRef.setInput('cellWidth', WIDGET_REFERENCE_CELL_SIZE * 2);
+    fixture.componentRef.setInput('cellHeight', WIDGET_REFERENCE_CELL_SIZE * 2);
+    fixture.detectChanges();
+
+    expect(hostedWidget(fixture).contentScale).toBeCloseTo(2, 6);
   });
 
   it('lays out multi-cell content at the reference size so the scaled box matches the real box', () => {

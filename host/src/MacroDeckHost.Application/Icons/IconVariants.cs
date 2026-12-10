@@ -7,6 +7,8 @@ public static class IconVariants
 {
 	public const string Master = "master";
 
+	public const int MaxMasterEdge = 1024;
+
 	public static readonly int[] TargetSizes = [128, 256, 512];
 
 	public static string Derived(int size, string masterContentHash)

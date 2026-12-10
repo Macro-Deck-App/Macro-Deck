@@ -24,7 +24,9 @@ public enum PluginSupervisorError
 
 	HostShuttingDown,
 
-	HostNotReady
+	HostNotReady,
+
+	IntegrationSwitchedOff
 }
 
 public sealed record PluginSupervisorResult(bool Success, PluginSupervisorError? Error = null, string? Message = null)

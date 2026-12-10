@@ -3066,6 +3066,9 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
   <data name="Errors.Plugins.DeveloperTokenNotRevoked" xml:space="preserve">
     <value>Widerrufe das Token, bevor du es entfernst.</value>
   </data>
+  <data name="Errors.Plugins.IntegrationSwitchedOff" xml:space="preserve">
+    <value>Die Integration dieses Plugins ist ausgeschaltet, daher wurde das Plugin nicht gestartet. Schalte die Integration ein, um es zu starten.</value>
+  </data>
   <data name="Errors.Plugins.NoDeveloperToken" xml:space="preserve">
     <value>Es existiert kein Entwickler-Token mit dieser ID.</value>
   </data>
@@ -21480,6 +21483,9 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
   <data name="Widgets.Appearance.Font.StyleLabel" xml:space="preserve">
     <value>Stil</value>
   </data>
+  <data name="Widgets.Appearance.Font.TypeToFindMore" xml:space="preserve">
+    <value>Tippe, um weitere Schriftarten zu finden.</value>
+  </data>
   <data name="Widgets.Appearance.Font.Unchanged" xml:space="preserve">
     <value>Unverändert</value>
   </data>
@@ -23089,6 +23095,9 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
   <data name="Widgets.Slider.CustomStepDescription" xml:space="preserve">
     <value>Verwendet deine eigene Schrittweite statt der von der Variable vorgegebenen.</value>
   </data>
+  <data name="Widgets.Slider.DefaultState" xml:space="preserve">
+    <value>Standard</value>
+  </data>
   <data name="Widgets.Slider.DefaultVariableDescription" xml:space="preserve">
     <value>Ohne Variable nutzt der Schieberegler seine eigene Widget-Variable slider_value.</value>
   </data>
@@ -23136,6 +23145,18 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
   </data>
   <data name="Widgets.Slider.SliderColor" xml:space="preserve">
     <value>Schieberfarbe</value>
+  </data>
+  <data name="Widgets.Slider.StateColor" xml:space="preserve">
+    <value>Farbe</value>
+  </data>
+  <data name="Widgets.Slider.StateColors" xml:space="preserve">
+    <value>Farbe nach Status</value>
+  </data>
+  <data name="Widgets.Slider.StateColorsDescription" xml:space="preserve">
+    <value>Gibt dem Schieberegler Status mit eigenen Farben. Die Statuszuordnung wählt einen davon nach Bedingungen aus, zum Beispiel rot, solange der Ton stummgeschaltet ist. Ein gewählter Status hat Vorrang vor der Schieberfarbe und den Farbschwellen.</value>
+  </data>
+  <data name="Widgets.Slider.StateNumber" xml:space="preserve">
+    <value>Status {number}</value>
   </data>
   <data name="Widgets.Slider.Step" xml:space="preserve">
     <value>Schrittweite</value>

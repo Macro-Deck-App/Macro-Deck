@@ -1,3 +1,4 @@
+using MacroDeckHost.Application.Integrations.ConfigFlow;
 using MacroDeckHost.Application.Ui.Transport;
 using MacroDeckHost.Application.Ui.Transport.Messages.ConfigFlow;
 using MacroDeckHost.Application.Ui.Transport.Messages.Integrations;
@@ -40,6 +41,8 @@ public class IntegrationsController : ControllerBase
 		IUiTransportMessageHandler<GetIntegrationEmailInboxesRequest, GetIntegrationEmailInboxesResponse>
 		_getEmailInboxes;
 
+	private readonly IConfigFlowManager _configFlows;
+
 	public IntegrationsController(
 		IUiTransportMessageHandler<GetIntegrationsRequest, GetIntegrationsResponse> getIntegrations,
 		IUiTransportMessageHandler<SetIntegrationEnabledRequest, SetIntegrationEnabledResponse> setIntegrationEnabled,
@@ -55,8 +58,10 @@ public class IntegrationsController : ControllerBase
 		IUiTransportMessageHandler<GetIntegrationBatteriesRequest, GetIntegrationBatteriesResponse> getBatteries,
 		IUiTransportMessageHandler<GetIntegrationCalendarsRequest, GetIntegrationCalendarsResponse> getCalendars,
 		IUiTransportMessageHandler<GetIntegrationEmailInboxesRequest, GetIntegrationEmailInboxesResponse>
-			getEmailInboxes)
+			getEmailInboxes,
+		IConfigFlowManager configFlows)
 	{
+		_configFlows = configFlows;
 		_getIntegrations = getIntegrations;
 		_setIntegrationEnabled = setIntegrationEnabled;
 		_startConfigFlow = startConfigFlow;
@@ -120,6 +125,18 @@ public class IntegrationsController : ControllerBase
 		CancellationToken ct)
 	{
 		return _submitConfigFlowStep.Handle(body, ct).AsTask();
+	}
+
+	[HttpPost("{id}/config-flow/{flowId:guid}/abandon")]
+	public async Task<IActionResult> AbandonConfigFlow(string id, Guid flowId, CancellationToken ct)
+	{
+		if (_configFlows.TryGetActiveFlow(flowId, out var flow)
+			&& string.Equals(flow?.IntegrationId, id, StringComparison.Ordinal))
+		{
+			await _configFlows.AbandonAsync(flowId, ct);
+		}
+
+		return NoContent();
 	}
 
 	[HttpGet("{id}/config-entries")]

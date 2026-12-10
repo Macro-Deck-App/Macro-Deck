@@ -65,6 +65,7 @@ public sealed class RemotePluginIntegrationRegistrar : IRemotePluginIntegrationR
 	private readonly INotificationManager? _notificationManager;
 	private readonly IServiceScopeFactory _serviceScopeFactory;
 	private readonly ILocalizationCatalogRegistry _localizationCatalogs;
+	private readonly IPluginLocalizationCatalogStore? _localizationCatalogStore;
 	private readonly IPluginDeviceRegistry _deviceRegistry;
 	private readonly ILayoutRegistry _layoutRegistry;
 	private readonly IFolderViewRegistry _folderViewRegistry;
@@ -110,8 +111,10 @@ public sealed class RemotePluginIntegrationRegistrar : IRemotePluginIntegrationR
 		VideoStreamProviderRegistry? videoStreamProviders = null,
 		IVideoStreamSessionBroker? videoStreamSessions = null,
 		INotificationManager? notificationManager = null,
-		IBatteryRegistry? batteries = null)
+		IBatteryRegistry? batteries = null,
+		IPluginLocalizationCatalogStore? localizationCatalogStore = null)
 	{
+		_localizationCatalogStore = localizationCatalogStore;
 		_notificationManager = notificationManager;
 		_batteries = batteries;
 		_videoStreamProviders = videoStreamProviders;
@@ -267,7 +270,15 @@ public sealed class RemotePluginIntegrationRegistrar : IRemotePluginIntegrationR
 			return;
 		}
 
-		await ApplyRefreshedSnapshotAsync(pluginId, snapshot, cancellationToken).ConfigureAwait(false);
+		// The plugin still asked for a refresh, so consumers hear about it even with nothing to replace.
+		if (result.Unchanged)
+		{
+			await PublishStateChangedAsync(pluginId, cancellationToken).ConfigureAwait(false);
+		}
+		else
+		{
+			await ApplyRefreshedSnapshotAsync(pluginId, snapshot, cancellationToken).ConfigureAwait(false);
+		}
 
 		if (string.Equals(kind, CapabilityKinds.VirtualProfiles, StringComparison.Ordinal))
 		{
@@ -589,6 +600,8 @@ public sealed class RemotePluginIntegrationRegistrar : IRemotePluginIntegrationR
 	{
 		await UnregisterForGoodAsync(pluginId, cancellationToken).ConfigureAwait(false);
 		await RemoveVariablesAsync(pluginId, cancellationToken).ConfigureAwait(false);
+
+		_localizationCatalogStore?.Remove(pluginId);
 
 		var scope = LocalizationScope.ForPlugin(pluginId);
 		if (_localizationCatalogs.Unregister(scope))
@@ -975,6 +988,7 @@ public sealed class RemotePluginIntegrationRegistrar : IRemotePluginIntegrationR
 				.ToList();
 
 			_localizationCatalogs.Register(new LocalizationCatalog(scope, describe.DefaultCulture, templatesByCulture));
+			_localizationCatalogStore?.Save(pluginId, describe.DefaultCulture, templatesByCulture);
 
 			await PublishLocalizationCatalogChangedAsync(scope, cancellationToken).ConfigureAwait(false);
 		}
@@ -1312,8 +1326,22 @@ public sealed class RemotePluginIntegrationRegistrar : IRemotePluginIntegrationR
 			return false;
 		}
 
+		await RegisterStoredLocalizationCatalogAsync(installed.PluginId).ConfigureAwait(false);
 		await PublishCatalogChangedAsync(installed.PluginId, CancellationToken.None).ConfigureAwait(false);
 		return true;
+	}
+
+	private async Task RegisterStoredLocalizationCatalogAsync(string pluginId)
+	{
+		var scope = LocalizationScope.ForPlugin(pluginId);
+		if (_localizationCatalogs.Find(scope) is not null
+			|| _localizationCatalogStore?.Find(pluginId) is not { } stored)
+		{
+			return;
+		}
+
+		_localizationCatalogs.Register(stored);
+		await PublishLocalizationCatalogChangedAsync(scope, CancellationToken.None).ConfigureAwait(false);
 	}
 
 	public void Dispose()

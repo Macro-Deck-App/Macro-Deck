@@ -1,9 +1,9 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, Injector, computed, effect, forwardRef, inject, input, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, Injector, computed, effect, forwardRef, inject, input, signal, untracked, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 import { AppStrings, UiConfigEvents, readThresholds, UiConfigPrimitives, UiConfigProperties, UiNode, UiNodeOption, resolveLocalizedText, WidgetIconDisplay, WidgetIconRef, emitsEvent, iconPackRef, iconPackReferenceOf, isIconPackRef, nodeBoolean, nodeNumber, nodeOptions, nodeRaw, nodeResource, nodeString, nodeStringArray, nodeText, readWidgetIconRef } from '@macro-deck/runtime';
 import { ButtonComponent, IconImageService, InputComponent, LocalizationService, SegmentedControlComponent, SegmentedOption, ToggleSwitchComponent, TranslatePipe, VariableService } from '@shared';
-import type { ActionFlow, HotkeyValue, KeyboardComboValue, KeyboardSequenceValue, Variable, VariableType } from '@macro-deck/runtime';
+import type { ActionFlow, HotkeyValue, KeyboardComboValue, KeyboardSequenceValue, LocalizedText, Variable, VariableType } from '@macro-deck/runtime';
 import { normalizeHttpsUrl } from '../../domain/url-input.util';
 import { SelectComponent, SelectOption } from '../forms/select/select.component';
 import { ComboboxComponent, ComboboxOption } from '../forms/combobox/combobox.component';
@@ -40,6 +40,9 @@ const Properties = UiConfigProperties;
 // Option sources a provider's tree may name for the host to fill. Only these ids: resolving any other host
 // source would hand a plugin's tree lists it was never documented to reach.
 const HOST_RESOLVED_OPTION_SOURCES: readonly string[] = ['macrodeck.fonts'];
+const HOST_OPTIONS_FILTER_DEBOUNCE_MS = 150;
+// Mirrors MaxOptions of the host's FontsOptionsSource: a full first page means more fonts exist.
+const HOST_FONTS_PAGE_SIZE = 2000;
 
 @Component({
   selector: 'shared-ui-input',
@@ -114,6 +117,9 @@ export class UiInputComponent {
   protected readonly visibleLabel = computed(() => (this.hideLabel() ? null : this.label()));
   protected readonly description = computed(() => nodeText(this.node(), Properties.Description, this.localization));
   protected readonly placeholder = computed(() => nodeText(this.node(), Properties.Placeholder, this.localization) ?? '');
+  private readonly hostOptionsCapped = signal(false);
+  protected readonly comboboxPlaceholder = computed(() => this.placeholder()
+    || (this.hostOptionsCapped() ? this.localization.translateKey(AppStrings.Widgets.Appearance.Font.TypeToFindMore) : ''));
   protected readonly required = computed(() => nodeBoolean(this.node(), Properties.Required) === true);
   protected readonly maxLength = computed(() => nodeNumber(this.node(), Properties.MaxLength) ?? null);
   protected readonly min = computed(() => nodeNumber(this.node(), Properties.Min) ?? null);
@@ -232,6 +238,7 @@ export class UiInputComponent {
   });
 
   protected readonly canReload = computed(() => emitsEvent(this.node(), UiConfigEvents.Reload));
+  private readonly emitsFilter = computed(() => emitsEvent(this.node(), UiConfigEvents.Filter));
   protected readonly canAdd = computed(() => emitsEvent(this.node(), UiConfigEvents.Add));
   protected readonly canRemove = computed(() => emitsEvent(this.node(), UiConfigEvents.Remove));
 
@@ -395,7 +402,7 @@ export class UiInputComponent {
       .filter((item): item is Record<string, unknown> => isPlainRecord(item) && typeof item['value'] === 'string')
       .map(item => ({
         value: item['value'] as string,
-        label: typeof item['label'] === 'string' ? item['label'] : undefined,
+        label: resolveLocalizedText(item['label'] as LocalizedText | undefined, this.localization) || undefined,
       }));
   });
 
@@ -433,12 +440,18 @@ export class UiInputComponent {
   );
 
   private filterTimer: ReturnType<typeof setTimeout> | undefined;
+  private hostFilterTimer: ReturnType<typeof setTimeout> | undefined;
+  private hostOptionsRequest = 0;
+  private hostOptionsFilter = '';
 
   constructor() {
-    inject(DestroyRef).onDestroy(() => clearTimeout(this.filterTimer));
+    inject(DestroyRef).onDestroy(() => {
+      clearTimeout(this.filterTimer);
+      clearTimeout(this.hostFilterTimer);
+    });
     effect(() => {
       const sourceId = this.hostOptionsSourceId();
-      if (sourceId) void this.loadHostOptions(sourceId);
+      if (sourceId) untracked(() => void this.loadHostOptions(sourceId, ''));
     });
     effect(onCleanup => {
       if (!this.contentResource()) return;
@@ -469,25 +482,56 @@ export class UiInputComponent {
     this.onChange(normalizeHttpsUrl(this.stringValue()));
   }
 
-  private async loadHostOptions(optionsSourceId: string): Promise<void> {
+  // Each typed filter is its own request and the socket does not order the answers, so only the
+  // latest request may set the list.
+  private async loadHostOptions(optionsSourceId: string, filter: string): Promise<void> {
+    const request = ++this.hostOptionsRequest;
+    this.hostOptionsFilter = filter;
     try {
-      const response = await this.injector.get(ActionOptionsService).getOptions({
-        integrationId: '',
-        actionId: '',
-        optionsSourceId,
-        parameterName: this.node().id,
-      });
-      this.hostOptions.set((response.options ?? []).map(option => ({
-        value: option.value,
-        label: resolveLocalizedText(option.label, this.localization) || option.value,
-      })));
+      const options = await this.fetchHostOptions(optionsSourceId, filter);
+      if (!filter && request === this.hostOptionsRequest) this.hostOptionsCapped.set(options.length >= HOST_FONTS_PAGE_SIZE);
+      const value = this.stringValue();
+      if (value && !options.some(option => option.value === value)) {
+        const current = (await this.fetchHostOptions(optionsSourceId, value)).find(option => option.value === value);
+        if (current) options.push(current);
+      }
+      if (request === this.hostOptionsRequest) this.hostOptions.set(options);
     } catch {
-      this.hostOptions.set([]);
+      if (request === this.hostOptionsRequest) this.hostOptions.set([]);
     }
   }
 
+  private async fetchHostOptions(optionsSourceId: string, filter: string): Promise<UiNodeOption[]> {
+    const response = await this.injector.get(ActionOptionsService).getOptions({
+      integrationId: '',
+      actionId: '',
+      optionsSourceId,
+      parameterName: this.node().id,
+      ...(filter ? { filter } : {}),
+    });
+    return (response.options ?? []).map(option => ({
+      value: option.value,
+      label: resolveLocalizedText(option.label, this.localization) || option.value,
+      metadata: { fontFaceId: option.value },
+    }));
+  }
+
   protected onOpen(): void {
+    clearTimeout(this.hostFilterTimer);
+    clearTimeout(this.filterTimer);
+    const sourceId = this.hostOptionsSourceId();
+    if (sourceId && this.hostOptionsFilter) void this.loadHostOptions(sourceId, '');
     this.context.emit(this.node(), UiConfigEvents.Open);
+  }
+
+  protected onComboboxFilter(text: string): void {
+    const sourceId = this.hostOptionsSourceId();
+    if (sourceId) {
+      clearTimeout(this.hostFilterTimer);
+      this.hostFilterTimer = setTimeout(() => void this.loadHostOptions(sourceId, text.trim()), HOST_OPTIONS_FILTER_DEBOUNCE_MS);
+      return;
+    }
+    if (this.emitsFilter()) this.onFilter(text);
   }
 
   protected onFilter(text: string): void {
