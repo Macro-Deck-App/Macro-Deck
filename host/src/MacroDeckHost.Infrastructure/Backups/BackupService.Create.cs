@@ -70,6 +70,12 @@ public sealed partial class BackupService
 			{
 				run.Work.AddNew(item.Size);
 			}
+
+			ReportProgress(run,
+				BackupOperationStage.CreatingSnapshot,
+				run.Work.ScanFile(),
+				run.Work.Scanned,
+				run.Work.TotalBytes);
 		}
 
 		return items;

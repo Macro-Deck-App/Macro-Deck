@@ -72,6 +72,8 @@ export class UiTreeWidgetComponent implements OnInit, OnChanges, OnDestroy {
    */
   @Input() tileDrawsBorder = false;
 
+  @Input() contentScale = 1;
+
   @Output() trigger = new EventEmitter<ActionButtonTriggerType>();
   @Output() pressedChange = new EventEmitter<boolean>();
 
@@ -119,6 +121,10 @@ export class UiTreeWidgetComponent implements OnInit, OnChanges, OnDestroy {
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['tileDrawsBorder']) {
       this.treeContext.setTileDrawsRootBorder(this.tileDrawsBorder);
+    }
+
+    if (changes['contentScale']) {
+      this.treeContext.setContentScale(this.contentScale);
     }
 
     if (changes['width'] || changes['height']) {

@@ -3066,6 +3066,9 @@ Macro Deck 是通过 APT 软件源安装的，因此新版本在那里发布后�
   <data name="Errors.Plugins.DeveloperTokenNotRevoked" xml:space="preserve">
     <value>请先撤销该令牌，再将其移除。</value>
   </data>
+  <data name="Errors.Plugins.IntegrationSwitchedOff" xml:space="preserve">
+    <value>此插件的集成已关闭，因此未启动插件。请开启集成以启动插件。</value>
+  </data>
   <data name="Errors.Plugins.NoDeveloperToken" xml:space="preserve">
     <value>不存在使用该 ID 的开发者令牌。</value>
   </data>
@@ -21482,6 +21485,9 @@ Macro Deck 是通过 APT 软件源安装的，因此新版本在那里发布后�
   </data>
   <data name="Widgets.Appearance.Font.StyleLabel" xml:space="preserve">
     <value>样式</value>
+  </data>
+  <data name="Widgets.Appearance.Font.TypeToFindMore" xml:space="preserve">
+    <value>输入以查找更多字体。</value>
   </data>
   <data name="Widgets.Appearance.Font.Unchanged" xml:space="preserve">
     <value>不变</value>

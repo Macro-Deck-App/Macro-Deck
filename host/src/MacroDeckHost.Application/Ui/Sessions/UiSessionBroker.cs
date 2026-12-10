@@ -873,14 +873,18 @@ public sealed class UiSessionBroker : IUiSessionBroker, IUiEventOriginTracker, I
 					surface.Kind,
 					outcome.RejectionCode ?? UiSessionErrorCodes.ProviderRejected);
 
-				context.Ready.TrySetResult(UiSessionOpenTicket.Rejected(
+				var declined = UiSessionOpenTicket.Rejected(
 					outcome.RejectionCode ?? UiSessionErrorCodes.ProviderRejected,
-					"The provider declined to serve that surface."));
+					"The provider declined to serve that surface.");
 
+				// Ready continues on another thread, so the session is invalidated before Ready completes:
+				// whoever awaited it must never find the declined session still attachable.
+				context.Declined = declined;
 				_registry.TryInvalidate(sessionId,
 					UiSessionErrorCodes.ProviderRejected,
 					"The provider declined to serve that surface.",
 					false);
+				context.Ready.TrySetResult(declined);
 				return;
 			}
 
@@ -1096,8 +1100,9 @@ public sealed class UiSessionBroker : IUiSessionBroker, IUiEventOriginTracker, I
 			}
 		});
 
-		context.Ready.TrySetResult(UiSessionOpenTicket.Rejected(e.Code ?? UiSessionErrorCodes.SessionClosed,
-			e.Message ?? "The session ended."));
+		context.Ready.TrySetResult(context.Declined
+			?? UiSessionOpenTicket.Rejected(e.Code ?? UiSessionErrorCodes.SessionClosed,
+				e.Message ?? "The session ended."));
 		context.FirstTree.TrySetResult(null);
 		NotifyHostObservers(context, observer => observer.OnEnded(e.Reason, e.Code, e.Retryable));
 
@@ -1179,6 +1184,8 @@ public sealed class UiSessionBroker : IUiSessionBroker, IUiEventOriginTracker, I
 			new(TaskCreationOptions.RunContinuationsAsynchronously);
 
 		public List<IUiHostObserver> HostObservers { get; } = [];
+
+		public UiSessionOpenTicket? Declined { get; set; }
 	}
 
 	private sealed class HostObservation : IUiHostObservation

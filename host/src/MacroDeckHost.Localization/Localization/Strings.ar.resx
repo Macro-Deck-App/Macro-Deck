@@ -3066,6 +3066,9 @@
   <data name="Errors.Plugins.DeveloperTokenNotRevoked" xml:space="preserve">
     <value>ألغِ الرمز المميز قبل إزالته.</value>
   </data>
+  <data name="Errors.Plugins.IntegrationSwitchedOff" xml:space="preserve">
+    <value>تكامل هذا المكوّن الإضافي متوقف، لذلك لم يتم تشغيل المكوّن الإضافي. شغّل التكامل لتشغيله.</value>
+  </data>
   <data name="Errors.Plugins.NoDeveloperToken" xml:space="preserve">
     <value>لا يوجد رمز مطوّر بهذا المعرّف.</value>
   </data>
@@ -21482,6 +21485,9 @@
   </data>
   <data name="Widgets.Appearance.Font.StyleLabel" xml:space="preserve">
     <value>النمط</value>
+  </data>
+  <data name="Widgets.Appearance.Font.TypeToFindMore" xml:space="preserve">
+    <value>اكتب للعثور على مزيد من الخطوط.</value>
   </data>
   <data name="Widgets.Appearance.Font.Unchanged" xml:space="preserve">
     <value>بدون تغيير</value>
