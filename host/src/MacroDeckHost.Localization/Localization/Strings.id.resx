@@ -22022,6 +22022,21 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
   <data name="Widgets.Editor.Appearance" xml:space="preserve">
     <value>Tampilan</value>
   </data>
+  <data name="Widgets.Editor.AppearanceMigrationApply" xml:space="preserve">
+    <value>Terapkan tampilan</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationCurrentAppearance" xml:space="preserve">
+    <value>Tampilan tombol saat ini</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationHeading" xml:space="preserve">
+    <value>Pertahankan tampilan?</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationMessage" xml:space="preserve">
+    <value>Tombol ini sudah memiliki tampilan sendiri. Untuk setiap status yang disediakan, gunakan tampilan dari aksi atau berikan salah satu tampilan yang ada. Hanya tampilan yang disalin.</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationUseProvided" xml:space="preserve">
+    <value>Gunakan tampilan yang disediakan</value>
+  </data>
   <data name="Widgets.Editor.AppearanceSection" xml:space="preserve">
     <value>Bagian tampilan</value>
   </data>

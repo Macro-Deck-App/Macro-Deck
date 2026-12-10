@@ -22022,6 +22022,21 @@ Macro Deck установлен из репозитория APT, поэтому 
   <data name="Widgets.Editor.Appearance" xml:space="preserve">
     <value>Оформление</value>
   </data>
+  <data name="Widgets.Editor.AppearanceMigrationApply" xml:space="preserve">
+    <value>Применить оформление</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationCurrentAppearance" xml:space="preserve">
+    <value>Текущее оформление кнопки</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationHeading" xml:space="preserve">
+    <value>Сохранить оформление?</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationMessage" xml:space="preserve">
+    <value>У этой кнопки уже есть собственное оформление. Для каждого предоставленного состояния используйте оформление, предоставленное действием, или назначьте одно из имеющихся. Копируется только оформление.</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationUseProvided" xml:space="preserve">
+    <value>Использовать предоставленное оформление</value>
+  </data>
   <data name="Widgets.Editor.AppearanceSection" xml:space="preserve">
     <value>Раздел оформления</value>
   </data>

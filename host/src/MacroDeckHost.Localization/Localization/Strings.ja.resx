@@ -22022,6 +22022,21 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
   <data name="Widgets.Editor.Appearance" xml:space="preserve">
     <value>外観</value>
   </data>
+  <data name="Widgets.Editor.AppearanceMigrationApply" xml:space="preserve">
+    <value>外観を適用</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationCurrentAppearance" xml:space="preserve">
+    <value>ボタンの現在の外観</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationHeading" xml:space="preserve">
+    <value>外観を引き継ぎますか？</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationMessage" xml:space="preserve">
+    <value>このボタンにはすでに独自の外観があります。提供された各状態に、アクションが提供する外観を使用するか、既存の外観を割り当ててください。コピーされるのは外観のみです。</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationUseProvided" xml:space="preserve">
+    <value>提供された外観を使用</value>
+  </data>
   <data name="Widgets.Editor.AppearanceSection" xml:space="preserve">
     <value>外観セクション</value>
   </data>

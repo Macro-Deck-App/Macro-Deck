@@ -116,6 +116,7 @@ internal static class ActionButtonWidgetConfigView
 		var offerUseIcon = new UiState<bool>(true);
 		var pendingSwitch = new UiState<ProviderSwitch?>(null);
 		var pendingStop = new UiState<string?>(null);
+		var pendingMigration = new UiState<AppearanceMigration?>(null);
 		var stateNotices = new UiState<IReadOnlyList<ProviderNotice>>([]);
 		var iconNotices = new UiState<IReadOnlyList<ProviderNotice>>([]);
 		var iconHasSnapshot = new UiAsyncState<bool?>(async cancellationToken =>
@@ -233,9 +234,135 @@ internal static class ActionButtonWidgetConfigView
 			}
 		}
 
+		JsonObject RootAppearanceSnapshot()
+		{
+			var rootLabel = ReadRootLabel();
+			var snapshot = new JsonObject();
+
+			foreach (var key in _typographyKeys.Concat(_positionKeys).Concat(_lookKeys).Prepend("label"))
+			{
+				if (IsLabelKeyModified(rootLabel, key))
+				{
+					snapshot[key] = rootLabel[key]!.DeepClone();
+				}
+			}
+
+			if (backgroundColor.Value.Length > 0)
+			{
+				snapshot["backgroundColor"] = backgroundColor.Value;
+			}
+
+			if (iconColor.Value.Length > 0)
+			{
+				snapshot["iconColor"] = iconColor.Value;
+			}
+
+			if (icon.Value is { } reference)
+			{
+				snapshot["icon"] = reference.ToJson();
+			}
+
+			if (iconFit.Value != "contain"
+				|| iconZoom.Value != 100
+				|| iconOffsetX.Value != 0
+				|| iconOffsetY.Value != 0
+				|| iconOpacity.Value != 100)
+			{
+				snapshot["iconDisplay"] = new JsonObject
+				{
+					["fit"] = iconFit.Value,
+					["zoom"] = iconZoom.Value,
+					["offsetX"] = iconOffsetX.Value,
+					["offsetY"] = iconOffsetY.Value,
+					["opacity"] = iconOpacity.Value
+				};
+			}
+
+			if (borderStyle.Value != "off")
+			{
+				var border = new JsonObject { ["style"] = borderStyle.Value };
+
+				if (borderColor.Value.Length > 0)
+				{
+					border["color"] = borderColor.Value;
+				}
+
+				snapshot["border"] = border;
+			}
+
+			if (extraLabels.Value.Count > 0)
+			{
+				snapshot[ActionButtonLabelJson.ExtraLabelsKey]
+					= new JsonArray([.. extraLabels.Value.Select(extra => extra.DeepClone())]);
+			}
+
+			return snapshot;
+		}
+
+		List<AppearanceSource> MigrationSources(IReadOnlyCollection<string> providedIds)
+		{
+			if (!stateMode.Value)
+			{
+				var snapshot = RootAppearanceSnapshot();
+
+				return snapshot.Count > 0
+					? [new AppearanceSource(CurrentAppearanceSourceId, null, snapshot)]
+					: [];
+			}
+
+			return
+			[
+				.. states.Value
+					.Where(state => state.Appearance is { Count: > 0 } && !providedIds.Contains(state.Id))
+					.Select(state => new AppearanceSource(state.Id,
+						state.Label,
+						(JsonObject)state.Appearance!.DeepClone()))
+			];
+		}
+
+		IReadOnlyList<UiOption> MigrationOptions()
+		{
+			return
+			[
+				UiOption.Of(ProvidedAppearanceChoice, AppStrings.Widgets.Editor.AppearanceMigrationUseProvided()),
+				.. (pendingMigration.Value?.Sources ?? []).Select(source => UiOption.Of(source.Id,
+					source.Name is { Length: > 0 } name
+						? LocalizedText.FromLiteral(name)
+						: AppStrings.Widgets.Editor.AppearanceMigrationCurrentAppearance()))
+			];
+		}
+
+		void ApplyAppearanceMigration()
+		{
+			if (pendingMigration.Value is not { } migration)
+			{
+				return;
+			}
+
+			pendingMigration.Value = null;
+
+			if (stateProvider.Value is null)
+			{
+				return;
+			}
+
+			states.Value =
+			[
+				.. states.Value.Select(state
+					=> migration.Choices.TryGetValue(state.Id, out var sourceId)
+					&& migration.Sources.FirstOrDefault(source => source.Id == sourceId) is { } chosen
+						? state with { Appearance = (JsonObject)chosen.Appearance.DeepClone() }
+						: state)
+			];
+		}
+
 		void ApplyEnableStateProvider(ActionButtonFlowBlockInfo block, ActionStateSnapshot snapshot)
 		{
 			var switching = stateProvider.Value is not null;
+			var migrationSources = switching ? [] : MigrationSources([.. snapshot.States.Select(state => state.Id)]);
+			var ownIds = stateMode.Value
+				? states.Value.Select(state => state.Id).ToHashSet(StringComparer.Ordinal)
+				: [];
 
 			if (!switching)
 			{
@@ -265,6 +392,17 @@ internal static class ActionButtonWidgetConfigView
 			if (!switching || states.Value.All(s => s.Id != activeStoredStateId.Value))
 			{
 				activeStoredStateId.Value = states.Value.Count > 0 ? states.Value[0].Id : string.Empty;
+			}
+
+			if (!switching)
+			{
+				var targets = states.Value
+					.Where(state => !ownIds.Contains(state.Id))
+					.Select(state => state.Id)
+					.ToHashSet(StringComparer.Ordinal);
+				pendingMigration.Value = migrationSources.Count > 0 && targets.Count > 0
+					? new AppearanceMigration(migrationSources, targets, new Dictionary<string, string>())
+					: null;
 			}
 		}
 
@@ -2097,6 +2235,52 @@ internal static class ActionButtonWidgetConfigView
 								},
 								true)
 						]),
+					Dialog("appearanceMigration",
+						() => pendingMigration.Value is not null,
+						() => AppStrings.Widgets.Editor.AppearanceMigrationHeading(),
+						() => AppStrings.Widgets.Editor.AppearanceMigrationMessage(),
+						() => pendingMigration.Value = null,
+						() =>
+						[
+							.. states.Value
+								.Where(state => pendingMigration.Value?.Targets.Contains(state.Id) == true)
+								.Select(state => new UiChoiceInput
+								{
+									Key = $"appearanceMigration-{ShortKey(state.Id)}",
+									Transient = true,
+									Label = state.Label,
+									Binding = Bind.Custom(()
+											=> pendingMigration.Value?.Choices.GetValueOrDefault(state.Id)
+											?? ProvidedAppearanceChoice,
+										value =>
+										{
+											if (pendingMigration.Value is not { } migration)
+											{
+												return;
+											}
+
+											var choices = new Dictionary<string, string>(migration.Choices);
+
+											if (value == ProvidedAppearanceChoice)
+											{
+												choices.Remove(state.Id);
+											}
+											else
+											{
+												choices[state.Id] = value;
+											}
+
+											pendingMigration.Value = migration with { Choices = choices };
+										}),
+									Options = UiValue.From(MigrationOptions)
+								}),
+							AnswerButton("appearanceMigrationDismiss",
+								AppStrings.Feedback.Dismiss(),
+								() => pendingMigration.Value = null),
+							AnswerButton("appearanceMigrationApply",
+								AppStrings.Widgets.Editor.AppearanceMigrationApply(),
+								ApplyAppearanceMigration)
+						]),
 					Dialog("stopIconProvider",
 						() => pendingStop.Value == "icon",
 						() => AppStrings.Widgets.Editor.StopUsingIconProviderHeading(),
@@ -3107,6 +3291,17 @@ internal static class ActionButtonWidgetConfigView
 	}
 
 	private sealed record ProviderNotice(string Id, LocalizedString Text, string Severity);
+
+	private const string CurrentAppearanceSourceId = "@current";
+
+	private const string ProvidedAppearanceChoice = "@provided";
+
+	private sealed record AppearanceSource(string Id, string? Name, JsonObject Appearance);
+
+	private sealed record AppearanceMigration(
+		IReadOnlyList<AppearanceSource> Sources,
+		IReadOnlySet<string> Targets,
+		Dictionary<string, string> Choices);
 
 	private sealed record ProviderOffer(ActionButtonFlowBlockInfo Block, ActionStateSnapshot? States, bool Icon);
 

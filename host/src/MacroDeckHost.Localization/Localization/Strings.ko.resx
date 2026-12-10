@@ -22022,6 +22022,21 @@ Macro Deck 웹사이트에서 다운로드한 후 설치한 AppImage, DEB 또는
   <data name="Widgets.Editor.Appearance" xml:space="preserve">
     <value>모양</value>
   </data>
+  <data name="Widgets.Editor.AppearanceMigrationApply" xml:space="preserve">
+    <value>모양 적용</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationCurrentAppearance" xml:space="preserve">
+    <value>현재 버튼 모양</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationHeading" xml:space="preserve">
+    <value>모양을 유지하시겠습니까?</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationMessage" xml:space="preserve">
+    <value>이 버튼에는 이미 고유한 모양이 있습니다. 제공된 각 상태에 작업이 제공하는 모양을 사용하거나 기존 모양 중 하나를 지정하세요. 모양만 복사됩니다.</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationUseProvided" xml:space="preserve">
+    <value>제공된 모양 사용</value>
+  </data>
   <data name="Widgets.Editor.AppearanceSection" xml:space="preserve">
     <value>모양 섹션</value>
   </data>

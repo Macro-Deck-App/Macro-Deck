@@ -22001,6 +22001,21 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
   <data name="Widgets.Editor.Appearance" xml:space="preserve">
     <value>Erscheinungsbild</value>
   </data>
+  <data name="Widgets.Editor.AppearanceMigrationApply" xml:space="preserve">
+    <value>Erscheinungsbild übernehmen</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationCurrentAppearance" xml:space="preserve">
+    <value>Aktuelles Erscheinungsbild der Taste</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationHeading" xml:space="preserve">
+    <value>Erscheinungsbild übernehmen?</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationMessage" xml:space="preserve">
+    <value>Diese Taste hat bereits ein eigenes Erscheinungsbild. Verwende für jeden bereitgestellten Status das Erscheinungsbild der Aktion oder gib ihm eines deiner eigenen. Übernommen wird nur das Erscheinungsbild.</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationUseProvided" xml:space="preserve">
+    <value>Bereitgestelltes Erscheinungsbild</value>
+  </data>
   <data name="Widgets.Editor.AppearanceSection" xml:space="preserve">
     <value>Bereich Erscheinungsbild</value>
   </data>

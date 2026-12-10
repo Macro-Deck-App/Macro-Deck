@@ -22022,6 +22022,21 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
   <data name="Widgets.Editor.Appearance" xml:space="preserve">
     <value>Uiterlijk</value>
   </data>
+  <data name="Widgets.Editor.AppearanceMigrationApply" xml:space="preserve">
+    <value>Uiterlijk toepassen</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationCurrentAppearance" xml:space="preserve">
+    <value>Huidig uiterlijk van de knop</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationHeading" xml:space="preserve">
+    <value>Uiterlijk behouden?</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationMessage" xml:space="preserve">
+    <value>Deze knop heeft al een eigen uiterlijk. Gebruik voor elke aangeleverde status het uiterlijk van de actie of geef hem een van je eigen uiterlijken. Alleen het uiterlijk wordt gekopieerd.</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationUseProvided" xml:space="preserve">
+    <value>Aangeleverd uiterlijk gebruiken</value>
+  </data>
   <data name="Widgets.Editor.AppearanceSection" xml:space="preserve">
     <value>Sectie Uiterlijk</value>
   </data>

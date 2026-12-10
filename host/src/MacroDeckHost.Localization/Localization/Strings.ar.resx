@@ -22022,6 +22022,21 @@
   <data name="Widgets.Editor.Appearance" xml:space="preserve">
     <value>المظهر</value>
   </data>
+  <data name="Widgets.Editor.AppearanceMigrationApply" xml:space="preserve">
+    <value>تطبيق المظهر</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationCurrentAppearance" xml:space="preserve">
+    <value>المظهر الحالي للزر</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationHeading" xml:space="preserve">
+    <value>الاحتفاظ بالمظهر؟</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationMessage" xml:space="preserve">
+    <value>لهذا الزر مظهر خاص به بالفعل. لكل حالة مُقدَّمة، استخدم المظهر الذي يقدمه الإجراء أو عيّن لها أحد المظاهر الحالية. يُنسخ المظهر فقط.</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationUseProvided" xml:space="preserve">
+    <value>استخدام المظهر المُقدَّم</value>
+  </data>
   <data name="Widgets.Editor.AppearanceSection" xml:space="preserve">
     <value>قسم المظهر</value>
   </data>

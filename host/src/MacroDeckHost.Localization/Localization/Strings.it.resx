@@ -22003,6 +22003,21 @@ Questa copia portatile non si aggiorna da sola. Scarica lo ZIP portatile dal sit
   <data name="Widgets.Editor.Appearance" xml:space="preserve">
     <value>Aspetto</value>
   </data>
+  <data name="Widgets.Editor.AppearanceMigrationApply" xml:space="preserve">
+    <value>Applica aspetto</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationCurrentAppearance" xml:space="preserve">
+    <value>Aspetto attuale del pulsante</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationHeading" xml:space="preserve">
+    <value>Mantenere l'aspetto?</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationMessage" xml:space="preserve">
+    <value>Questo pulsante ha già un aspetto personalizzato. Per ogni stato fornito, usa l'aspetto fornito dall'azione o assegnagli uno dei tuoi. Viene copiato solo l'aspetto.</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationUseProvided" xml:space="preserve">
+    <value>Usa l'aspetto fornito</value>
+  </data>
   <data name="Widgets.Editor.AppearanceSection" xml:space="preserve">
     <value>Sezione aspetto</value>
   </data>

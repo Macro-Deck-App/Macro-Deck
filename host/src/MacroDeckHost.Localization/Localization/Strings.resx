@@ -22027,6 +22027,21 @@ This portable copy does not update itself. Download the portable ZIP from the Ma
   <data name="Widgets.Editor.Appearance" xml:space="preserve">
     <value>Appearance</value>
   </data>
+  <data name="Widgets.Editor.AppearanceMigrationApply" xml:space="preserve">
+    <value>Apply appearance</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationCurrentAppearance" xml:space="preserve">
+    <value>Current button appearance</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationHeading" xml:space="preserve">
+    <value>Keep your appearance?</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationMessage" xml:space="preserve">
+    <value>This button already has its own appearance. For each provided state, use the appearance the action provides or give it one of your own. Only the appearance is copied.</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationUseProvided" xml:space="preserve">
+    <value>Use provided appearance</value>
+  </data>
   <data name="Widgets.Editor.AppearanceSection" xml:space="preserve">
     <value>Appearance section</value>
   </data>

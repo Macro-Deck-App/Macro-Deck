@@ -22003,6 +22003,21 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
   <data name="Widgets.Editor.Appearance" xml:space="preserve">
     <value>Apparence</value>
   </data>
+  <data name="Widgets.Editor.AppearanceMigrationApply" xml:space="preserve">
+    <value>Appliquer l'apparence</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationCurrentAppearance" xml:space="preserve">
+    <value>Apparence actuelle du bouton</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationHeading" xml:space="preserve">
+    <value>Conserver l'apparence ?</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationMessage" xml:space="preserve">
+    <value>Ce bouton a déjà sa propre apparence. Pour chaque état fourni, utilise l'apparence fournie par l'action ou attribue-lui l'une des tiennes. Seule l'apparence est copiée.</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationUseProvided" xml:space="preserve">
+    <value>Utiliser l'apparence fournie</value>
+  </data>
   <data name="Widgets.Editor.AppearanceSection" xml:space="preserve">
     <value>Section apparence</value>
   </data>

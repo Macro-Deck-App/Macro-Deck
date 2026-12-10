@@ -481,7 +481,9 @@ The button then shows the truth even when you mute in Discord itself.
 Some actions know their own state, for example **Mute / Unmute** or OBS's scene actions. The action list
 marks them, and each one gets a button to let it drive this button's states. When you add such an action,
 the editor offers this right away. The action then decides which states exist, and you still style each of
-them. The **×** next to *Provided by* brings your own states back. Plugin actions that supply an icon work the same
+them. If the button already has states of its own or a look you set, the editor asks whether to carry it over: pick, for each
+new state the action provides, which of your previous states it should look like, or keep the look the action
+provides. Only the look is copied. The **×** next to *Provided by* brings your own states back. Plugin actions that supply an icon work the same
 way for the button's icon.
 
 ## Icon appearances

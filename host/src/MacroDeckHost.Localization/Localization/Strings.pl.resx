@@ -22003,6 +22003,21 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
   <data name="Widgets.Editor.Appearance" xml:space="preserve">
     <value>Wygląd</value>
   </data>
+  <data name="Widgets.Editor.AppearanceMigrationApply" xml:space="preserve">
+    <value>Zastosuj wygląd</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationCurrentAppearance" xml:space="preserve">
+    <value>Obecny wygląd przycisku</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationHeading" xml:space="preserve">
+    <value>Zachować wygląd?</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationMessage" xml:space="preserve">
+    <value>Ten przycisk ma już własny wygląd. Dla każdego dostarczonego stanu użyj wyglądu dostarczonego przez akcję lub przypisz mu jeden z dotychczasowych wyglądów. Kopiowany jest tylko wygląd.</value>
+  </data>
+  <data name="Widgets.Editor.AppearanceMigrationUseProvided" xml:space="preserve">
+    <value>Użyj dostarczonego wyglądu</value>
+  </data>
   <data name="Widgets.Editor.AppearanceSection" xml:space="preserve">
     <value>Sekcja wyglądu</value>
   </data>
