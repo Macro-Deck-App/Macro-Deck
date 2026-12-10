@@ -163,6 +163,9 @@ test('a multi-state button switched from manual mapping to an action-provided st
 
   await page.getByRole('button', { name: "Provide this button's state", exact: true }).click();
   await expect(page.getByText(/Provided by\s*Mute volume/)).toBeVisible();
+  const appearance = page.getByRole('dialog').filter({ hasText: 'Keep your appearance?' });
+  await appearance.getByRole('button', { name: 'Dismiss', exact: true }).click();
+  await expect(appearance).toBeHidden();
   await save(page);
 
   const stored = (await api.findWidget(button.id)).parsed;
