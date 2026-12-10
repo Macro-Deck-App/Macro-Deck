@@ -65,12 +65,22 @@ public sealed class UiTestHost
 	private UiTestHost(UiView view)
 	{
 		_view = view;
-		_appliedTree = view.Tree;
+		var tree = view.Tree;
 
 		// A render that flushed - a value provider that started the load it is waiting for - already produced
 		// the tree the host is holding, so the patch describing the way there has nothing left to apply to.
 		// Starting with an empty patch list is the same contract ClearPatches offers afterwards.
 		view.DrainPatches();
+
+		// A write from another thread between the read and the drain would lose its patch and leave the host
+		// a revision behind for good, so read again until no flush fell in between.
+		for (var current = view.Tree; current.Revision != tree.Revision; current = view.Tree)
+		{
+			tree = current;
+			view.DrainPatches();
+		}
+
+		_appliedTree = tree;
 	}
 
 	/// <summary>Renders <paramref name="root" /> on a configuration surface in an exclusive session - the
