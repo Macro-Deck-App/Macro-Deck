@@ -24,7 +24,7 @@ export function previousReleaseTag(version, tags) {
     const candidate = tryParse(tag.slice(1));
     if (
       candidate === null
-      || candidate.isBeta !== current.isBeta
+      || (candidate.isBeta && !current.isBeta)
       || compareReleaseVersions(candidate.version, current.version) >= 0
     ) {
       continue;
