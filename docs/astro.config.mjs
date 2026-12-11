@@ -61,6 +61,10 @@ const projectRepo = 'https://github.com/Macro-Deck-App/Macro-Deck';
 export default defineConfig({
 	site,
 	// No `base`: the site is served from the root of its own domain.
+	// The marketing site is macro-deck.app, so the docs root opens the user guide instead of a landing page.
+	redirects: {
+		'/': '/guide/'
+	},
 	integrations: [
 		// Must precede Starlight so ```mermaid fences are transformed before rendering.
 		mermaid(),

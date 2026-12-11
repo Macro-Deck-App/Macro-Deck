@@ -4,11 +4,11 @@
 // configured title from the sr-only span.
 import { logos } from 'virtual:starlight/user-images';
 
-const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute;
+const { siteTitle } = Astro.locals.starlightRoute;
 const logo = logos.dark;
 ---
 
-<a href={siteTitleHref} class="site-title">
+<a href="/guide/" class="site-title">
 	{logo && <img alt="" src={logo.src} width={logo.width} height={logo.height} />}
 	<span class="wordmark" translate="no" aria-hidden="true">Macro Deck</span>
 	<span class="docs-label" aria-hidden="true">Docs</span>
