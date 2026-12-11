@@ -27,6 +27,33 @@ password you copy then shows up in that variable while it is on the clipboard.
 
 Changing the settings takes effect at once.
 
+## Examples
+
+### Copy a text snippet with one press
+
+1. Add an **Action Button** with the action **Copy text**.
+2. Enter the snippet under **Text**, for example your address or a standard reply. It can span several
+   lines and contain variables, such as `{{ vars.deaths }}`.
+
+### Clear the clipboard after a while
+
+1. Add an **Action Button** with **Wait**, for example 30 seconds.
+2. Add **Clear clipboard** below it.
+
+Run it after you copied something private, or put both actions after a **Copy text** on the same button.
+
+### Open a copied ticket number in the browser
+
+1. Turn on **Watch the clipboard**.
+2. Create an [automation](/guide/automations/) with the event **Copied text matches** and the **Pattern**
+   `PROJ-\d+`.
+3. Add **Open Website** with the **Website URL** `https://your-team.atlassian.net/browse/{{ event.match }}`.
+
+### Show what is on the clipboard
+
+With **Watch the clipboard** on, use the label `{{ vars.clipboard_content_type }}`. It shows `text`, `image`,
+`files`, `other` or `empty`. See [Variables](/guide/variables/).
+
 ## Actions
 
 | Action | What it does |

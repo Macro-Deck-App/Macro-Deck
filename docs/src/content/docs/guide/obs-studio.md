@@ -6,6 +6,147 @@ description: How Macro Deck changes what OBS Studio sources show, turns audio mo
 Macro Deck connects to OBS Studio through its built-in WebSocket server (obs-websocket 5.x). Add the
 connection under **Integrations**, then use OBS actions, variables and triggers in your deck.
 
+## What you need
+
+- OBS Studio 28 or newer, on this computer or another one in your network. These versions come with
+  obs-websocket 5, the WebSocket server Macro Deck talks to.
+- The WebSocket server enabled in OBS.
+- The server's port and password. In OBS, open **Tools** > **WebSocket Server Settings** to find them.
+
+## Set it up
+
+1. In OBS, open **Tools** > **WebSocket Server Settings** and note the port and the password.
+2. In Macro Deck, open **Integrations**, choose **OBS Studio** and start its setup. The step is called
+   **Connect OBS Studio**.
+3. Enter a **Configuration name**, for example `Local`. Macro Deck names the OBS variables after it, see
+   [Variables](#variables).
+4. Leave **Host** at `127.0.0.1` when OBS runs on this computer. When OBS runs on another computer, enter
+   that computer's address.
+5. Leave **Port** at `4455`, the OBS default, unless OBS shows another port.
+6. Enter the **Password** from OBS. Leave it empty if authentication is turned off in OBS. Macro Deck stores
+   it encrypted.
+7. Continue. Macro Deck tests the connection and finishes the setup.
+
+Keep OBS running while you use it. When you close OBS, Macro Deck keeps trying to reconnect and picks it up
+again on its own after you start it.
+
+To control more than one OBS, for example on your gaming PC and on your streaming PC, set up one
+configuration for each. Every OBS action has a **Configuration** field where you pick which OBS it controls.
+
+## Examples
+
+### Switch a scene and see when it is live
+
+1. Add an **Action Button** and give it the OBS action **Set Scene**.
+2. Pick your OBS under **Configuration** and the scene under **Scene**.
+3. Accept the editor's offer to let the action drive the button's states, see
+   [Button states](/guide/actions/#button-states).
+4. Give the **Active** state a bright color.
+
+The button lights up while its scene is live, also when you switch scenes in OBS. Make one button per scene.
+
+### Start and stop the stream with a long press
+
+1. Add an **Action Button** and put the action **Toggle Streaming** under **Long Press**.
+2. Let the action drive the button's states.
+3. Style **Not streaming** and **Streaming**, for example **Streaming** in red.
+
+A quick tap does nothing, so you cannot end the stream by accident.
+
+### Mute your mic and see it
+
+1. Add an **Action Button** with the action **Mute Input**.
+2. Pick your mic source under **Input** and leave **Mode** on **Toggle**.
+3. Let the action drive the button's states and give **Muted** a red color and a crossed-out mic icon.
+
+The button can lag behind a change you make in OBS itself by a couple of seconds. For an instant update,
+see [Changes show up quickly](#changes-show-up-quickly).
+
+### Save a replay
+
+1. Add a button with the action **Toggle Replay Buffer** to start the replay buffer. Its states are **Off**
+   and **On**.
+2. Add a second button with the action **Save Replay Buffer**.
+3. To get a message for each saved clip, create an [automation](/guide/automations/) with the OBS event
+   **Replay Buffer Saved**. It carries the clip's file path.
+
+### Show the stream time on a button
+
+1. Add an **Action Button**.
+2. Set its label to `{{ vars.obs_local_streaming_timecode }}`. For recording, use
+   `{{ vars.obs_local_recording_timecode }}`.
+3. To color the button while OBS records, use **State mapping** with the variable **Recording**, see
+   [Button states](/guide/actions/#button-states).
+
+`local` stands for the configuration name `Local`. With another name, the part in the middle changes, see
+[Variables](#variables).
+
+### One "Go live" script
+
+1. Create a [script](/guide/automations/) named `Go live`.
+2. Add **Set Scene** with your live scene.
+3. Add **Mute Input** with your mic under **Input** and **Mode** set to **Unmute**.
+4. Add **Start Streaming**.
+5. Give a button the action **Run Script** with `Go live`.
+
+### Record every stream
+
+1. Create an [automation](/guide/automations/) with the OBS event **Streaming Started**.
+2. Add the action **Start Recording**.
+3. Create a second automation with **Streaming Stopped** and the action **Stop Recording**.
+
+## Actions
+
+| What | Actions |
+| --- | --- |
+| Scenes | **Set Scene**, **Set Preview Scene**, **Toggle Studio Mode** |
+| Profiles and scene collections | **Set Profile**, **Set Scene Collection** |
+| Streaming | **Start Streaming**, **Stop Streaming**, **Toggle Streaming** |
+| Recording | **Start Recording**, **Stop Recording**, **Toggle Recording**, **Pause/Resume Recording**, **Split Recording File**, **Create Recording Chapter**, **Set Recording Directory** |
+| Replay buffer | **Start Replay Buffer**, **Stop Replay Buffer**, **Toggle Replay Buffer**, **Save Replay Buffer** |
+| Virtual camera | **Start Virtual Camera**, **Stop Virtual Camera**, **Toggle Virtual Camera** |
+| Sources and audio | **Set Source Visibility**, **Set Source Filter**, **Mute Input**, **Set Input Volume**, **Set Input Audio Monitoring**, **Set Input Setting** |
+| Other outputs | **Start Output**, **Stop Output**, **Toggle Output**, for outputs by name, including those added by OBS plugins |
+| Read a value | **Get Input Mute State**, **Get Input Volume**, **Get Source Visibility**, **Get Filter State**, **Get Output State** write the value into a variable you pick under **Save to variable** |
+
+**Set Scene**, **Set Preview Scene**, **Set Profile**, **Set Scene Collection**, the **Toggle** actions,
+**Pause/Resume Recording**, **Mute Input**, **Set Source Visibility**, **Set Source Filter** and
+**Set Input Audio Monitoring** can drive a button's states. **Start Output**, **Stop Output** and
+**Toggle Output** need obs-websocket 5.7 or newer.
+
+## Variables
+
+Each OBS configuration gets these variables. Their names start with `obs_`, then the configuration name in
+lowercase with `_` for spaces and other characters, then the part below. A configuration named
+`Streaming PC` gives `obs_streaming_pc_is_streaming`. If that name is taken, Macro Deck adds a number, so
+pick the variable from the list in the editor when in doubt.
+
+| Variable | Name ends in | Holds |
+| --- | --- | --- |
+| Connected | `is_connected` | Whether Macro Deck is connected to OBS |
+| Current Scene | `current_scene` | The live scene |
+| Preview Scene | `preview_scene` | The Studio Mode preview scene |
+| Streaming | `is_streaming` | Whether OBS is streaming |
+| Streaming Timecode | `streaming_timecode` | How long the stream runs |
+| Recording | `is_recording` | Whether OBS is recording |
+| Recording Paused | `recording_paused` | Whether the recording is paused |
+| Recording Timecode | `recording_timecode` | How long the recording runs |
+| Replay Buffer Active | `replay_buffer_active` | Whether the replay buffer runs |
+| Virtual Camera Active | `virtual_camera_active` | Whether the virtual camera runs |
+| Studio Mode Active | `studio_mode_active` | Whether Studio Mode is on |
+| Current Profile | `current_profile` | The active profile |
+| Current Scene Collection | `current_scene_collection` | The active scene collection |
+| FPS, Max FPS | `fps`, `max_fps` | Current and target frame rate |
+| CPU Usage | `cpu_usage` | OBS's CPU usage |
+| Streaming Bitrate (kbps), Recording Bitrate (kbps) | `streaming_bitrate`, `recording_bitrate` | Current bitrate |
+| Dropped Frames, Dropped Frames % | `dropped_frames`, `dropped_frames_percent` | Frames the stream dropped |
+| Skipped Frames (Encoding), Skipped Frames % (Encoding) | `skipped_frames`, `skipped_frames_percent` | Frames the encoder skipped |
+| Last Recording File, Last Screenshot | `last_recording_file`, `last_screenshot` | The latest file paths, see [Managing OBS recordings](#managing-obs-recordings) |
+
+The OBS variables also offer values for single inputs, scenes and filters, such as whether an input is muted,
+its volume, whether a source is visible in a scene and whether a filter is enabled. See
+[Changes show up quickly](#changes-show-up-quickly).
+
 ## Changing what a source shows
 
 The action **Set Input Setting** changes one setting of an OBS source. Choose the source under **Input**,
@@ -173,3 +314,35 @@ Custom events come from outside Macro Deck, so they are checked:
   Nested objects and arrays are only available inside `event.data`.
 - More than about 20 events per second are dropped. A short burst is allowed.
 - Values are only ever used as plain text. They are never run as code or opened as a path.
+
+## Managing OBS recordings
+
+Besides starting and stopping a recording, the OBS Studio integration can manage one while it runs:
+
+- **Split Recording File** starts a new file and keeps recording.
+- **Create Recording Chapter** adds a chapter marker, optionally with a name. OBS supports chapters only for
+  the **Hybrid MP4** format.
+- **Set Recording Directory** changes the folder OBS saves new recordings to. Enter the path as OBS sees it:
+  when OBS runs on another computer, that is a folder on that computer.
+
+Split and chapter only work while OBS is recording. Otherwise the action fails and says that OBS is not
+recording. If OBS refuses a request, for example a chapter in a format without chapter support or a folder it
+cannot use, the action fails and shows OBS's reason.
+
+Use the events **Recording File Changed** (when a recording starts, moves to a new file or stops) and
+**Screenshot Saved** as triggers, for example to move a finished file or to send yourself a notification. Both
+carry the file's path. The variables **Last Recording File** and **Last Screenshot** hold the latest of these
+paths. They keep their value across splits and when OBS disconnects, and start empty again when Macro Deck
+restarts or you edit the OBS configuration.
+
+## Troubleshooting
+
+- **Timed out while connecting**: OBS is not running, its WebSocket server is not enabled, or the host or
+  port is wrong. Check them under **Tools** > **WebSocket Server Settings** in OBS.
+- **Could not connect to OBS at** your host and port, followed by a reason: Macro Deck reached no OBS there
+  or OBS refused the connection. A wrong password is one cause. Copy the password from OBS again, or leave
+  **Password** empty if authentication is turned off in OBS.
+- OBS runs on another computer and the setup times out: that computer has to accept connections on the
+  OBS port, `4455` by default. Allow it in that computer's firewall.
+- **OBS is not connected** on an action: the setup worked before, but OBS is closed now. Start OBS and
+  Macro Deck reconnects on its own.

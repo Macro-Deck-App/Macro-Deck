@@ -18,6 +18,36 @@ If the setup says SoundPad did not answer, make sure SoundPad is running, then t
 Keep SoundPad running while you use it from Macro Deck. When you close SoundPad, Macro Deck reconnects on
 its own within a few seconds after you start it again; you do not have to set it up again.
 
+## Examples
+
+### Play a sound with one button
+
+1. Add an **Action Button** and give it the action **Play Sound**.
+2. Under **Sound**, pick the sound from your SoundPad list.
+3. Give the button the sound's name as its label.
+
+Add a button with **Stop Playback** next to your sound buttons to cut a sound off.
+
+### Play a random sound only you hear
+
+1. Add an **Action Button** with the action **Play Random Sound**.
+2. Pick a **Category**, or leave it empty to pick from all sounds.
+3. Turn off **Play through microphone**. The sound plays on your speakers only.
+
+### Start and stop a recording with one button
+
+1. Add an **Action Button** and give it **If / Else**.
+2. Set the condition to `soundpad_recording` *is* `true`.
+3. Under **Then**, add **Stop Recording**. Under **Else**, add **Start Recording** and set **Record from** to
+   **Microphone**.
+4. Use the label `{{ vars.soundpad_recording }}`, or give the button two states with **State mapping** on
+   `soundpad_recording`, see [Button states](/guide/actions/#button-states).
+
+### Control SoundPad's volume with a slider
+
+Add a **Slider** and pick `soundpad_volume` as its variable. Dragging it changes SoundPad's volume. See
+[Widgets](/guide/widgets/).
+
 ## Music Player widget
 
 Place a **Music Player** widget and choose **SoundPad** as its player. It shows the sound that is playing,

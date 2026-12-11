@@ -15,8 +15,8 @@ Jump to your platform:
 - [macOS](#macos)
 - [Linux](#linux)
 
-Stable releases are recommended for everyday use. Beta releases get new features first, but may
-contain incomplete or unstable functionality.
+Take the stable release. Betas get new features a few weeks earlier, but they can still have bugs, so
+only pick one if you want to try things first.
 
 ## Windows
 
@@ -79,35 +79,7 @@ requires macOS 14 or later on an Apple silicon Mac.
 Install from the Macro Deck APT repository to receive updates through `apt`. The beta suite also
 receives every stable release.
 
-<div data-hide-when-stable>
-
-:::note
-There is no stable release of Macro Deck 3 yet, so the stable suite is still empty. Use the beta
-suite for now.
-:::
-
-</div>
-
-<div data-prefer-stable>
 <Tabs>
-<TabItem label="Beta">
-
-```bash
-sudo install -d -m 0755 /etc/apt/keyrings
-sudo curl -fsSLo /etc/apt/keyrings/macro-deck.asc https://packages.macro-deck.app/gpg.asc
-sudo tee /etc/apt/sources.list.d/macro-deck.sources > /dev/null <<'EOF'
-Types: deb
-URIs: https://packages.macro-deck.app
-Suites: beta
-Components: main
-Architectures: amd64
-Signed-By: /etc/apt/keyrings/macro-deck.asc
-EOF
-sudo apt update
-sudo apt install macro-deck
-```
-
-</TabItem>
 <TabItem label="Stable">
 
 ```bash
@@ -126,8 +98,25 @@ sudo apt install macro-deck
 ```
 
 </TabItem>
+<TabItem label="Beta">
+
+```bash
+sudo install -d -m 0755 /etc/apt/keyrings
+sudo curl -fsSLo /etc/apt/keyrings/macro-deck.asc https://packages.macro-deck.app/gpg.asc
+sudo tee /etc/apt/sources.list.d/macro-deck.sources > /dev/null <<'EOF'
+Types: deb
+URIs: https://packages.macro-deck.app
+Suites: beta
+Components: main
+Architectures: amd64
+Signed-By: /etc/apt/keyrings/macro-deck.asc
+EOF
+sudo apt update
+sudo apt install macro-deck
+```
+
+</TabItem>
 </Tabs>
-</div>
 
 Updates then arrive with `sudo apt upgrade`.
 
@@ -138,7 +127,7 @@ which then does not receive updates.
 
 ### Other distributions
 
-Install the RPM package or run the AppImage. Macro Deck is not in the AUR yet.
+Install the RPM package or run the AppImage. Macro Deck is not in the AUR.
 
 <Downloads packages={['rpm', 'appimage']} />
 

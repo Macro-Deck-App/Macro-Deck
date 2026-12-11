@@ -25,6 +25,31 @@ answer like AdGuard Home. The password is stored encrypted and is never sent to 
 The list of configurations shows for each server whether it is connected. A server whose sign-in is rejected
 shows that it needs to be set up again.
 
+## Examples
+
+### Pause ad blocking for five minutes
+
+1. Add an **Action Button** with the action **Disable protection temporarily**.
+2. Pick the server under **Instance**.
+3. Set **Duration** to **5 minutes**. AdGuard Home turns protection back on by itself.
+
+### A protection switch that shows its state
+
+1. Add an **Action Button** with the action **Toggle protection** and pick the **Instance**.
+2. Let the action drive the button's states when the editor offers it, see
+   [Button states](/guide/actions/#button-states). The button then shows whether protection is on, also
+   when you change it in AdGuard Home.
+
+### Show how much is blocked
+
+Use a label such as `{{ vars.adguard_home_home_blocked_percentage | round: 1 }} %`, with your own
+configuration name in place of the second `home`. See [Variables](/guide/variables/).
+
+### Turn protection back on every morning
+
+1. Create an [automation](/guide/automations/) with the event **Schedule**, **Daily At**, `07:00`.
+2. Add the action **Enable protection** and pick the **Instance**. It also ends a pause.
+
 ## Actions
 
 Every action has an **Instance** field for the server it controls.

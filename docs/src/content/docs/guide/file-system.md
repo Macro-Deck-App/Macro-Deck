@@ -14,6 +14,38 @@ macOS and Linux and needs no account or online service.
 Open **Integrations**, choose **File System** and turn it on. It is off by default, because its actions can
 change and delete files. It needs no setup.
 
+## Examples
+
+### Write a note to a file with one press
+
+1. Add an **Action Button** with the action **Write to File**.
+2. Enter the **File**, for example `~/Documents/stream-notes.txt`.
+3. Leave **Mode** on **Append** and **Add a line break** on, and enter the **Text**, for example
+   `Highlight at {{ vars.obs_local_streaming_timecode }}` to note the stream time from
+   [OBS Studio](/guide/obs-studio/).
+
+Every press adds one line. A missing file is created.
+
+### Move your newest recording to another folder
+
+1. Add **Find Newest or Oldest File** with the **Folder** of your recordings, **Find** set to **Newest file**,
+   the **Name filter** `*.mp4;*.mkv` and `newest_recording` as **Save to variable**.
+2. Add **Move File** below it with `{{ vars.newest_recording }}` as **Source file**.
+3. Enter the folder to move it to as **Destination**, for example a folder on your NAS.
+
+### Get told when a new screenshot arrives
+
+1. Create an [automation](/guide/automations/) with the event **File Created**.
+2. Pick your screenshot **Folder** and enter `*.png` as **Name filter**.
+3. Add **Show Macro Deck notification** with the **Title** `New screenshot` and the **Message**
+   `{{ event.name }}`.
+
+### Show how full your Downloads folder is
+
+1. On the **Monitored folders** tab, choose **Add folder**, name it `Downloads` and enter its path. See
+   [Monitored folders](#monitored-folders).
+2. Use the label `{{ vars.file_system_folder_downloads_size_gb | round: 1 }} GB`.
+
 ## Paths
 
 Every path is a full path on the computer running Macro Deck, for example `C:\Users\me\Videos\clip.mp4` or
@@ -165,7 +197,7 @@ the variable an action saves its result to under **Save to variable**, and the v
 
 The File System integration has no variables for drives. The System integration already shows every disk as
 `system_disk_0_*`, `system_disk_1_*` and so on, with `_total_bytes`, `_used_bytes`, `_free_bytes` and
-`_usage_percent` (see [System variables](/guide/concepts/#variables)). To show the free space in GB, divide in a
+`_usage_percent` (see [System variables](/guide/variables/)). To show the free space in GB, divide in a
 template, for example `{{ vars.system_disk_0_free_bytes | divided_by: 1000000000.0 | round: 1 }} GB free`.
 
 ## Monitored folders

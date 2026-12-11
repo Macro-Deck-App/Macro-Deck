@@ -39,6 +39,38 @@ The second step chooses what Macro Deck keeps up to date:
 Set up the configuration again to change any of this. The list of configurations shows for each site whether
 it is connected; a site that rejects the token shows that it needs to be set up again.
 
+## Examples
+
+### Show your open issues and open them with one press
+
+1. Add an **Action Button** with the label `{{ vars.jira_work_assigned_count }} open`, with your own
+   configuration name in place of `work`.
+2. Give it the action **Open in browser** and pick the **Jira site**.
+3. Set **Open** to **Search results** and enter `assignee = currentUser() AND statusCategory != Done` as
+   **JQL query**.
+
+### Log a bug with one press
+
+1. Add an **Action Button** with the action **Create issue**.
+2. Pick the **Project** and the **Issue type**, and enter a **Summary**.
+3. Turn on **Assign to me**. Optional: enter a variable under **Save issue key to variable** to get the new
+   key, for example to show it on the button.
+
+### Start work on an issue
+
+1. Add an **Action Button** with the action **Assign issue to me** and enter the **Issue key**, for example
+   `PROJ-123`.
+2. Add **Move issue** below it with the same **Issue key**.
+3. Under **Transition**, pick the one that leads to `In Progress`, or enter `In Progress`.
+
+The key can come from a variable, so one button can work on the issue you created last.
+
+### Count down the sprint
+
+Use a label such as `{{ vars.jira_work_sprint_team_board_days_left }} days left`. The **Variables** page
+lists the exact name for your board. For progress and the issues in one tile, add the **Jira Cloud** widget
+with the **View** **Sprint**.
+
 ## Actions
 
 Every action has a **Jira site** field for the site it uses. Fields that take an issue key accept variables.

@@ -281,7 +281,7 @@ mode.
 - If the configuration was already that large when you opened it, switch to **JSON** mode and remove
   some actions or events.
 
-To keep a button small, put a long list of actions into a [script](/guide/concepts/#scripts-and-automations)
+To keep a button small, put a long list of actions into a [script](/guide/automations/)
 and run it from the button with **Run Script**.
 
 ## The Companion app stays unlicensed after a purchase
@@ -611,7 +611,7 @@ its calendars anew.
 
 - **The sign-in asks for an administrator's approval:** your organization lets only administrators allow
   apps. Ask an administrator to allow Macro Deck, or to grant the **Calendars.Read** permission of an
-  [app of your own](/guide/concepts/#use-an-app-of-your-own), then connect again.
+  [app of your own](/guide/calendars/#use-an-app-of-your-own), then connect again.
 - **The Azure portal does not let you register an app** with a personal Microsoft account: Microsoft only
   allows app registrations in a Microsoft Entra directory. Create one first, for example with a free Azure
   account, or sign in through Macro Deck's app by leaving **Advanced** empty.
@@ -649,7 +649,7 @@ The IMAP setup says **The server refused the username or password**, or later **
 
 - **Two-step verification is on:** most providers, Gmail and iCloud Mail among them, refuse your normal
   password from other apps. Create an app password in your account's security settings and enter it as the
-  password, see [Connect an IMAP account](/guide/concepts/#connect-an-imap-account).
+  password, see [Connect an IMAP account](/guide/email/#connect-an-imap-account).
 - **You changed your password** or revoked the app password: choose **Edit connection** next to the account
   and enter the current one. The account keeps its name, so widgets, triggers and variables keep working.
 - **The username is not your full email address:** most providers expect the whole address.
@@ -693,7 +693,7 @@ the **Email (IMAP)** page next to the account:
 - **Email folder missing:** the folder was renamed or deleted on the server. Choose **Edit connection** next
   to the account and enter its new name. Another folder counts as another inbox: pick it again in your
   Email Inbox widgets and Email triggers, and use its variables, which get a new name such as
-  `email_work_2_unread_count`. See [Connect an IMAP account](/guide/concepts/#connect-an-imap-account).
+  `email_work_2_unread_count`. See [Connect an IMAP account](/guide/email/#connect-an-imap-account).
 - **The integration is turned off:** turn it on again under **Integrations**.
 
 ## Jellyfin does not connect or a button does nothing
@@ -821,9 +821,8 @@ The client usually shows the code Macro Deck answered with. The full list is in
 
 ## Installing on Linux
 
-- **The stable APT suite is empty:** there is no stable release of Macro Deck 3 yet. Use the beta
-  suite as described in [Installation](/guide/installation/#debian-and-ubuntu).
-- **Macro Deck is not in the AUR:** that is expected for now. Use the RPM package or the AppImage.
+- **Macro Deck is not in the AUR:** use the RPM package or the AppImage, see
+  [Installation](/guide/installation/#other-distributions).
 
 ## Emoji look different in the AppImage
 

@@ -132,7 +132,7 @@ one the user removed from your configuration.
 You write no variable code for your devices. Macro Deck writes the seven variables of every device itself
 and files them under the plugin or integration that published it, so they are listed with your other
 variables and an Android phone's are listed under the ADB integration. What each one reads is described in
-[Battery variables](/guide/concepts/#battery-variables).
+[Battery variables](/guide/variables/#battery-variables).
 
 - **Do not create these names yourself.** Macro Deck never takes over a variable you created: if yours
   already has a device variable's name, that one variable is not written for the device. `IVariableApi.GetAllAsync` lists them among your variables;

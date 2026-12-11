@@ -37,10 +37,11 @@ The host log, which includes your plugin's forwarded lines. Windows: `%APPDATA%\
 
 ### `dotnet tool install` finds no package
 
-Only `-preview` versions are published before 3.0, and `dotnet tool install` skips prereleases.
+Check the package name, `MacroDeck.Plugin.Cli`, and that NuGet.org is one of your package sources
+(`dotnet nuget list source`).
 
 ```bash
-dotnet tool install --global MacroDeck.Plugin.Cli --prerelease
+dotnet tool install --global MacroDeck.Plugin.Cli
 ```
 
 ### `run` or `test` reports it cannot find `Microsoft.AspNetCore.App`

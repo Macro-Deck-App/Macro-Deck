@@ -61,6 +61,10 @@ const projectRepo = 'https://github.com/Macro-Deck-App/Macro-Deck';
 export default defineConfig({
 	site,
 	// No `base`: the site is served from the root of its own domain.
+	// The marketing site is macro-deck.app, so the docs root opens the user guide instead of a landing page.
+	redirects: {
+		'/': '/guide/'
+	},
 	integrations: [
 		// Must precede Starlight so ```mermaid fences are transformed before rendering.
 		mermaid(),
@@ -82,6 +86,7 @@ export default defineConfig({
 				Banner: './src/components/Banner.astro',
 				Footer: './src/components/Footer.astro',
 				SiteTitle: './src/components/SiteTitle.astro',
+				SocialIcons: './src/components/SocialIcons.astro',
 			},
 			social: [
 				{ icon: 'github', label: 'GitHub', href: projectRepo },
@@ -123,7 +128,25 @@ export default defineConfig({
 										{ label: 'Overview', slug: 'guide' },
 										'guide/installation',
 										'guide/getting-started',
+										{ label: 'Ideas and examples', slug: 'guide/examples' },
 										'guide/usb-connection',
+									],
+								},
+								{
+									label: 'Basics',
+									items: [
+										'guide/concepts',
+										'guide/profiles-and-folders',
+										'guide/widgets',
+										'guide/actions',
+										'guide/variables',
+										'guide/automations',
+										'guide/notifications',
+										'guide/icons',
+										'guide/fonts',
+										'guide/devices',
+										{ label: 'Integrations and the Store', slug: 'guide/store' },
+										'guide/tips',
 									],
 								},
 								{
@@ -144,8 +167,51 @@ export default defineConfig({
 									],
 								},
 								{
-									label: 'Using Macro Deck',
-									items: ['guide/concepts', 'guide/fonts', 'guide/tips', 'guide/obs-studio', 'guide/soundpad', 'guide/voicemod', 'guide/autohotkey', 'guide/youtube', 'guide/jellyfin', 'guide/adguard-home', 'guide/jira', 'guide/github', 'guide/ping', 'guide/steam', 'guide/rss-feeds', 'guide/discord-webhooks', 'guide/wake-on-lan', 'guide/clipboard', 'guide/file-system', 'guide/updates', 'guide/backups', 'guide/ai-clients', 'guide/troubleshooting'],
+									label: 'Integrations',
+									collapsed: true,
+									items: [
+										'guide/adguard-home',
+										'guide/autohotkey',
+										'guide/calendars',
+										'guide/clipboard',
+										'guide/discord',
+										'guide/discord-webhooks',
+										'guide/email',
+										'guide/file-system',
+										'guide/github',
+										'guide/home-assistant',
+										'guide/http-requests',
+										'guide/jellyfin',
+										'guide/jira',
+										'guide/keyboard-and-mouse',
+										'guide/meld-studio',
+										'guide/music-players',
+										'guide/obs-studio',
+										'guide/ping',
+										'guide/rss-feeds',
+										'guide/soundpad',
+										'guide/spotify',
+										'guide/steam',
+										'guide/streamerbot',
+										'guide/streamlabs-desktop',
+										'guide/system',
+										'guide/twitch',
+										'guide/voicemeeter',
+										'guide/voicemod',
+										'guide/wake-on-lan',
+										'guide/weather',
+										'guide/youtube',
+									],
+								},
+								{
+									label: 'Help',
+									items: [
+										{ label: 'FAQ', slug: 'guide/faq' },
+										'guide/troubleshooting',
+										'guide/updates',
+										'guide/backups',
+										'guide/ai-clients',
+									],
 								},
 								{
 									label: 'Reference',

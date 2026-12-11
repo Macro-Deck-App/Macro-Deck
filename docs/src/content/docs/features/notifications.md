@@ -171,7 +171,7 @@ the desktop app and administrator sessions see the list, also when the popup was
 
 Users get the same thing without code: the System integration has the action **Show Macro Deck
 notification** with title, message, severity, how to show it and a timeout, and it renders template
-variables like any other action parameter. See [Notifications](/guide/concepts/#notifications) in the user
+variables like any other action parameter. See [Notifications](/guide/notifications/) in the user
 guide.
 
 ## Over the plugin protocol

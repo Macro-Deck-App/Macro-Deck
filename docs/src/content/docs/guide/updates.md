@@ -102,7 +102,7 @@ from its page, its card or **Update all**. **Installed** still shows the newer v
 
 Macro Deck never offers or installs an update to a version the Store has withdrawn. If the version you have
 installed is withdrawn, a warning notification says so, whether or not **Notify about updates** is on; see
-[Withdrawn versions](/guide/concepts/#withdrawn-versions).
+[Withdrawn versions](/guide/store/#withdrawn-versions).
 
 A failed install or update offers **Retry** only when trying again can help, for example after a download
 failed. When the item needs a newer Macro Deck, the Store offers **Check for updates** instead; when it does not

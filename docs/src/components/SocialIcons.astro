@@ -1,0 +1,37 @@
+---
+// Adds a way back to macro-deck.app in front of the social icons, which Starlight hides below its
+// mobile breakpoint, so the link sits in the mobile menu footer there like the icons do.
+import Default from '@astrojs/starlight/components/SocialIcons.astro';
+---
+
+<a class="website-link" href="https://macro-deck.app/">
+	<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+		stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<path d="m12 19-7-7 7-7"></path>
+		<path d="M19 12H5"></path>
+	</svg>
+	<span>macro-deck.app</span>
+</a>
+<Default />
+
+<style>
+	.website-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.375rem;
+		margin-inline-end: 0.5rem;
+		padding: 0.3125rem 0.75rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 999px;
+		color: var(--sl-color-white);
+		font-size: var(--sl-text-sm);
+		font-weight: 500;
+		text-decoration: none;
+		white-space: nowrap;
+	}
+
+	.website-link:hover {
+		border-color: var(--sl-color-accent);
+		color: var(--sl-color-accent-high);
+	}
+</style>

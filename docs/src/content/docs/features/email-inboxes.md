@@ -194,7 +194,7 @@ offers for email. You declare none of it:
 - The **Refresh Email Inboxes** action, which reads every inbox right away instead of waiting for the next
   change.
 
-The [user guide](/guide/concepts/#email-inbox-widget) describes them from the user's side. Do not build your own versions
+The [user guide](/guide/email/#email-inbox-widget) describes them from the user's side. Do not build your own versions
 of these. If your service offers more, such as archiving a message, add [actions](/features/actions/) of
 your own.
 

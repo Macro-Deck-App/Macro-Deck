@@ -12,7 +12,7 @@ after that, tap it to open its deck.
 
 A new installation opens with three short steps before the Connections list:
 
-1. **Welcome to Macro Deck**: what the app is, with a note that Macro Deck 3 is in beta and links to report bugs
+1. **Welcome to Macro Deck**: what the app is, with links to report bugs
    on Discord or GitHub.
 2. **Connect to your computer**: the app needs Macro Deck installed and running on your computer. **Get Macro
    Deck** opens [macro-deck.app](https://macro-deck.app) if you do not have it yet.

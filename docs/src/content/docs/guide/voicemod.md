@@ -28,6 +28,42 @@ its own after you start it again; you do not have to set it up again. If Voicemo
 Macro Deck stops trying and shows an issue under **Integrations**. Choose **Open setup** there and enter
 the key again.
 
+## Examples
+
+### A voice changer button that shows whether it is on
+
+1. Add an **Action Button** and give it the action **Voice Changer**.
+2. Leave **Action** on **Toggle**.
+3. Let the action drive the button's states when the editor offers it, see
+   [Button states](/guide/actions/#button-states), and style the on and off state.
+
+**Mute Microphone** and **Hear Myself** work the same way.
+
+### Switch to one voice with one button
+
+1. Add an **Action Button** with the action **Select Voice**.
+2. Pick the voice under **Voice**.
+3. Let the action drive the button's states. The button shows its active state while that voice is on,
+   also when you switch voices in Voicemod.
+
+The voice is only heard while the voice changer is on.
+
+### A sound button with the sound's picture and name
+
+1. Add an **Action Button** with the action **Play Sound** and pick the sound under **Sound**.
+2. Click **Use this action to provide the button's icon** in the action's header to show the sound's picture.
+3. Switch the button to **Multi state** and click **Use this action to provide the button's state** to show
+   the sound's name.
+
+Add one button with **Stop All Sounds** to silence every sound at once.
+
+### Pick a random voice and show its name
+
+1. Add an **Action Button** with the action **Random Voice**.
+2. Set **Choose from** to **Favorite voices**.
+3. Use the label `{{ vars.voicemod_current_voice }}`. The label shows the voice you got. See
+   [Variables](/guide/variables/).
+
 ## Actions
 
 | Action | What it does |

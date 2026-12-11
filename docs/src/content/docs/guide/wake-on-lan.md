@@ -37,6 +37,30 @@ Open **Integrations**, choose **Wake on LAN** and add a configuration for each d
 A broadcast to another subnet only arrives when the router between the two networks forwards it, which
 most home routers do not do.
 
+## Examples
+
+### Wake your PC with one press
+
+1. Add an **Action Button** with the action **Wake device**.
+2. Under **Device**, pick the device you saved, for example *Gaming PC*.
+
+### Wake your NAS and open its web page
+
+1. Add an **Action Button** with the action **Wake device** and pick the NAS.
+2. Add **Wait** below it, long enough for the NAS to start.
+3. Add **Open Website** and enter the NAS's address as **Website URL**.
+
+### Show whether the device woke up
+
+The packet gets no answer, so add the device as a [Ping](/guide/ping/) target too. Then give the wake button
+two states with **State mapping** on its `…_online` variable, for example `ping_nas_online`, see
+[Button states](/guide/actions/#button-states). Or place a **Ping status** widget next to it.
+
+### Wake a device every morning
+
+1. Create an [automation](/guide/automations/) with the event **Schedule**, **Daily At**, for example `07:30`.
+2. Add the action **Wake device** and pick the device.
+
 ## Waking a device
 
 Add the action **Wake device** to a button, automation or script and choose the device. When the action runs,

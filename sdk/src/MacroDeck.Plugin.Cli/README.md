@@ -8,11 +8,10 @@ suite - all without installing Macro Deck itself.
 ## Install
 
 ```bash
-dotnet tool install --global MacroDeck.Plugin.Cli --prerelease
+dotnet tool install --global MacroDeck.Plugin.Cli
 ```
 
-**`--prerelease` is required today**: only `-preview` versions are published ahead of the 3.0 release.
-Drop the flag once a stable 3.0 build ships.
+This installs the newest stable release. Add `--prerelease` for the newest beta.
 
 **Requires the ASP.NET Core shared framework** (not just the .NET runtime): this tool pulls
 [`MacroDeck.Plugin.Testing`](https://www.nuget.org/packages/MacroDeck.Plugin.Testing) transitively, whose
