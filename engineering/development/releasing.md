@@ -17,6 +17,8 @@ The release notes compare against the newest earlier release by version, never b
 - every pull request an earlier release already listed: for a stable release any earlier stable release, for a beta any earlier release. A rebuilt hotfix branch repeats its commits, and 3.1.0 listed twelve 3.0.3 fixes a second time.
 - on a beta, every pull request not merged into `main`. Hotfixes reach `main` through the production merge, so 27.1.0-beta.2 listed the .NET 10 security update next to the .NET 11 one. A beta that carries shipped hotfixes says so in one line that links those stable releases.
 
+Above the list, Claude writes a short highlights block from the notes and the pull request descriptions ([`ci/scripts/release-highlights.mjs`](../../ci/scripts/release-highlights.mjs)). It only summarises: which pull requests a release lists is never up to the model. Without an API key, or when the request fails, the notes go out without highlights. The Discord announcement takes the same highlights from the notes, so both name the same changes, and asks Claude itself only when the notes have none.
+
 ## Hotfixes and the production branch
 
 `production` holds what stable users run. A hotfix branches from `production` and takes fixes from `main` only by cherry-pick. A pull request into `production` that carries any commit of `main` that `production` does not already have fails the `Production carries no unreleased main commits` check in [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml): that is how 3.0.3 shipped the 3.1 features, through a dependency update branched from `main` and retargeted to `production`. Only a pull request whose head is `main` itself is exempt.

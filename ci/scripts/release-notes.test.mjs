@@ -2,7 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-import { parseReleaseNotes } from './discord-release-announcement.mjs';
+import { releaseAnnouncement } from './discord-release-announcement.mjs';
+import { parseReleaseNotes } from './release-highlights.mjs';
 import {
   generateReleaseNotes,
   parseReleaseConfig,
@@ -20,6 +21,7 @@ function pull(number, base, labels, title = `Change ${number}`) {
     number,
     title,
     author: 'someone',
+    credited: false,
     url: pullUrl(number),
     labels,
     base,
@@ -117,9 +119,11 @@ test('notes group pull requests by their first category and keep the format the 
     config,
     pullRequests: [
       pull(2005, 'main', ['feature', 'bug']),
-      pull(2004, 'main', ['bug', 'platform:windows']),
+      { ...pull(2004, 'main', ['bug', 'platform:windows']), author: 'newcomer', credited: true },
       pull(2033, 'main', ['flaky-test', 'bug']),
-      pull(2041, 'main', [])
+      pull(2041, 'main', []),
+      pull(1972, 'main', ['dependencies']),
+      pull(1971, 'main', ['dependencies'])
     ],
     carriedReleases: ['3.1.1', '3.1.2']
   });
@@ -127,9 +131,17 @@ test('notes group pull requests by their first category and keep the format the 
   assert.equal(notes, [
     "## What's Changed",
     '### 🎉 Exciting New Features',
-    `* Change 2005 by @someone in ${pullUrl(2005)}`,
+    `* Change 2005 ([#2005](${pullUrl(2005)}))`,
     '### 🐞 Bug Fixes',
-    `* Change 2004 by @someone in ${pullUrl(2004)}`,
+    `* Change 2004 ([#2004](${pullUrl(2004)})) by @newcomer`,
+    '### ⬆️ Dependencies',
+    '<details>',
+    '<summary>2 pull requests</summary>',
+    '',
+    `* Change 1971 ([#1971](${pullUrl(1971)}))`,
+    `* Change 1972 ([#1972](${pullUrl(1972)}))`,
+    '',
+    '</details>',
     '',
     `Also includes every change from [3.1.1](https://github.com/${repository}/releases/tag/v3.1.1) and `
       + `[3.1.2](https://github.com/${repository}/releases/tag/v3.1.2).`,
@@ -139,8 +151,29 @@ test('notes group pull requests by their first category and keep the format the 
   ].join('\n'));
   assert.deepEqual(parseReleaseNotes(notes).map(({ category, number }) => [category, number]), [
     ['🎉 Exciting New Features', 2005],
-    ['🐞 Bug Fixes', 2004]
+    ['🐞 Bug Fixes', 2004],
+    ['⬆️ Dependencies', 1971],
+    ['⬆️ Dependencies', 1972]
   ]);
+});
+
+test('the highlights open the notes and the Discord announcement uses them without asking Claude again', async () => {
+  const notes = renderReleaseNotes({
+    repository,
+    version: '27.1.0-beta.2',
+    previousTag: 'v27.1.0-beta.1',
+    config,
+    pullRequests: [pull(2005, 'main', ['feature']), pull(2004, 'main', ['bug'])],
+    highlights: ['✏️ Edit several widgets of the same type at once']
+  });
+
+  assert.ok(notes.startsWith("## ✨ Highlights\n- ✏️ Edit several widgets of the same type at once\n\n## What's Changed\n"));
+  assert.deepEqual(parseReleaseNotes(notes).map(({ number }) => number), [2005, 2004]);
+
+  const neverCalled = async () => assert.fail('the highlights are already in the notes');
+  const releaseUrl = `https://github.com/${repository}/releases/tag/v27.1.0-beta.2`;
+  const payload = await releaseAnnouncement('27.1.0-beta.2', releaseUrl, notes, 'key', { repository }, neverCalled);
+  assert.match(payload.embeds[0].description, /^\*\*Highlights\*\*\n✏️ Edit several widgets of the same type at once\n🐞 Plus 1 bug fix\n/);
 });
 
 test('the generator reads the commit range, skips issue numbers and fails on a GitHub error', async () => {
@@ -177,14 +210,20 @@ test('the generator reads the commit range, skips issue numbers and fails on a G
     return 'Update .NET to 11.0.1 (#2037)\nMerge production into main\nUpdate .NET to 10.0.16 (#2038)\nFixes the thing (#9)\n';
   };
 
+  const summarized = [];
   const notes = await generateReleaseNotes({
     version: '27.1.0-beta.2',
     target: 'abc123',
     previousTag: 'v27.1.0-beta.1',
     repository,
     token: 'token',
+    apiKey: 'key',
     git,
-    fetchImpl
+    fetchImpl,
+    summarize: async (version, plain) => {
+      summarized.push(plain);
+      return ['🛡️ Macro Deck runs on the patched .NET 11.0.1'];
+    }
   });
 
   assert.deepEqual(gitCalls, [['log', '--format=%s', 'v27.1.0-beta.1..abc123']]);
@@ -192,6 +231,23 @@ test('the generator reads the commit range, skips issue numbers and fails on a G
   assert.doesNotMatch(notes, /10\.0\.16/);
   assert.match(notes, /Also includes every change from \[3\.1\.2\]/);
   assert.ok(requested.some((url) => url.endsWith('/pulls/9')));
+  assert.doesNotMatch(summarized[0], /Highlights/);
+  assert.match(notes, /^## ✨ Highlights\n- 🛡️ Macro Deck runs on the patched \.NET 11\.0\.1\n/);
+
+  const withoutSummary = await generateReleaseNotes({
+    version: '27.1.0-beta.2',
+    target: 'abc123',
+    previousTag: 'v27.1.0-beta.1',
+    repository,
+    token: 'token',
+    apiKey: 'key',
+    git,
+    fetchImpl,
+    summarize: async () => {
+      throw new Error('Claude API answered 529');
+    }
+  });
+  assert.equal(withoutSummary, notes.slice(notes.indexOf("## What's Changed")));
 
   await assert.rejects(generateReleaseNotes({
     version: '27.1.0-beta.2',

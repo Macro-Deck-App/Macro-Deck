@@ -1,17 +1,20 @@
 #!/usr/bin/env node
 // Usage: release-notes.mjs <version> <targetCommit> [previousTag]
-// Prints the release notes. Reads GITHUB_REPOSITORY and GH_TOKEN, runs git in the current checkout.
+// Prints the release notes. Reads GITHUB_REPOSITORY, GH_TOKEN and optionally ANTHROPIC_API_KEY, runs git here.
 
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
+import { HighlightsHeading, summarizeReleaseNotes } from './release-highlights.mjs';
 import { compareReleaseVersions, parseReleaseVersion } from './release-version.mjs';
 
 const ReleaseConfigUrl = new URL('../../.github/release.yml', import.meta.url);
 const MainBranch = 'main';
 const StableBranches = /^(main|production|hotfix\/.+)$/;
 const FetchConcurrency = 8;
+const CollapsedCategories = /dependencies|plugin sdk/i;
+const TeamAssociations = new Set(['OWNER', 'MEMBER', 'COLLABORATOR']);
 
 function tryParse(version) {
   try {
@@ -113,7 +116,19 @@ function joinWithAnd(items) {
   return items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`;
 }
 
-export function renderReleaseNotes({ repository, version, previousTag, config, pullRequests, carriedReleases = [] }) {
+function entryLine({ number, title, url, author, credited }) {
+  return `* ${title} ([#${number}](${url}))${credited ? ` by @${author}` : ''}`;
+}
+
+export function renderReleaseNotes({
+  repository,
+  version,
+  previousTag,
+  config,
+  pullRequests,
+  carriedReleases = [],
+  highlights = []
+}) {
   const excluded = new Set(config.excludeLabels);
   const sections = config.categories.map((category) => ({ ...category, entries: [] }));
   const ordered = [...pullRequests].sort((left, right) => left.mergedAt.localeCompare(right.mergedAt)
@@ -128,11 +143,17 @@ export function renderReleaseNotes({ repository, version, previousTag, config, p
     section?.entries.push(pullRequest);
   }
 
-  const lines = ["## What's Changed"];
+  const lines = highlights.length > 0
+    ? [HighlightsHeading, ...highlights.map((highlight) => `- ${highlight}`), '', "## What's Changed"]
+    : ["## What's Changed"];
   for (const section of sections.filter(({ entries }) => entries.length > 0)) {
     lines.push(`### ${section.title}`);
-    for (const entry of section.entries) {
-      lines.push(`* ${entry.title} by @${entry.author} in ${entry.url}`);
+    const entries = section.entries.map(entryLine);
+    if (CollapsedCategories.test(section.title)) {
+      const count = entries.length === 1 ? '1 pull request' : `${entries.length} pull requests`;
+      lines.push('<details>', `<summary>${count}</summary>`, '', ...entries, '', '</details>');
+    } else {
+      lines.push(...entries);
     }
   }
 
@@ -189,6 +210,7 @@ async function fetchPullRequests(repository, numbers, token, fetchImpl) {
           number,
           title: pull.title,
           author: pull.user?.login ?? 'ghost',
+          credited: pull.user?.type !== 'Bot' && !TeamAssociations.has(pull.author_association),
           url: pull.html_url,
           labels: pull.labels.map((label) => label.name),
           base: pull.base.ref,
@@ -201,7 +223,31 @@ async function fetchPullRequests(repository, numbers, token, fetchImpl) {
   return results.sort((left, right) => left.number - right.number);
 }
 
-export async function generateReleaseNotes({ version, target, previousTag, repository, token, git, fetchImpl = fetch }) {
+// Notes without highlights beat no notes: a failed summary only costs the highlights block.
+async function releaseHighlights(version, notes, apiKey, github, summarize) {
+  if (!apiKey) {
+    console.error('::warning::ANTHROPIC_API_KEY is not configured; the release notes have no highlights.');
+    return [];
+  }
+  try {
+    return await summarize(version, notes, apiKey, github);
+  } catch (error) {
+    console.error(`::warning::Could not write the highlights; the release notes have none. ${error.message}`);
+    return [];
+  }
+}
+
+export async function generateReleaseNotes({
+  version,
+  target,
+  previousTag,
+  repository,
+  token,
+  apiKey,
+  git,
+  fetchImpl = fetch,
+  summarize = summarizeReleaseNotes
+}) {
   const range = previousTag ? `${previousTag}..${target}` : target;
   const subjects = git(['log', '--format=%s', range]).split('\n').filter(Boolean);
   const [pullRequests, releases] = await Promise.all([
@@ -209,14 +255,19 @@ export async function generateReleaseNotes({ version, target, previousTag, repos
     fetchReleases(repository, token, fetchImpl)
   ]);
   const { included, carriedReleases } = selectPullRequests({ version, repository, pullRequests, releases });
-  return renderReleaseNotes({
+  const notes = {
     repository,
     version,
     previousTag,
     config: parseReleaseConfig(readFileSync(ReleaseConfigUrl, 'utf8')),
     pullRequests: included,
     carriedReleases
-  });
+  };
+  const plain = renderReleaseNotes(notes);
+  const highlights = included.length > 0
+    ? await releaseHighlights(version, plain, apiKey, { repository, token }, summarize)
+    : [];
+  return highlights.length > 0 ? renderReleaseNotes({ ...notes, highlights }) : plain;
 }
 
 async function main(argv) {
@@ -234,6 +285,7 @@ async function main(argv) {
       previousTag: previousTag || null,
       repository,
       token: process.env.GH_TOKEN,
+      apiKey: process.env.ANTHROPIC_API_KEY,
       git: (args) => execFileSync('git', args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })
     }));
   } catch (error) {
