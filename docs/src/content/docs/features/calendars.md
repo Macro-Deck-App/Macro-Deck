@@ -184,7 +184,7 @@ offers for calendars. You declare none of it:
 - The **Refresh Calendars** action, which reads every provider's accounts right away instead of waiting
   for the next update.
 
-The [user guide](/guide/concepts/#calendar-widget) describes them from the user's side. Do not
+The [user guide](/guide/calendars/#calendar-widget) describes them from the user's side. Do not
 build your own versions of these. If your service offers more, such as accepting an invitation, add
 [actions](/features/actions/) of your own.
 

@@ -59,7 +59,7 @@ The pack must pass these checks, or nothing is changed:
 - Every icon has a master image, and every icon name is unique (compared case-insensitively) and usable as
   an address: not blank, no surrounding whitespace, no `/`, no control characters, at most 128 characters
   (`icon-pack-names-invalid`, which lists every offending name).
-  [Appearances](/guide/concepts/#icon-appearances) are not icons of their own: they need no name, and the
+  [Appearances](/guide/icons/#icon-appearances) are not icons of their own: they need no name, and the
   plugin addresses an icon by its name whatever appearances it has. A trait `variant` marks a named style such
   as `outlined` and is never picked automatically; it is limited like every trait to a lowercase-first
   letters-and-digits token of at most 32 characters.

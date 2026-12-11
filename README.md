@@ -14,10 +14,15 @@ Macro Deck is the open-source macro pad for Windows, macOS and Linux that lets y
 
 Use Macro Deck from your phone, tablet or compatible hardware to control applications, services and devices from one place.
 
-Macro Deck 3 is currently under active development and may contain incomplete or unstable functionality.
+<p align="center">
+  <img src=".github/images/setup.webp" alt="A desk with Macro Deck on the monitor, an iPad and a small touch display, all showing the same deck with music, the clock, the weather, a volume slider and buttons" width="900" />
+</p>
 
 <p align="center">
-  <img src=".github/images/deck.webp" alt="The Macro Deck 3 deck editor with buttons, a clock, a volume slider, the weather, a music player and a CPU usage graph" width="900" />
+  <a href="https://macro-deck.app/"><b>Website</b></a> ·
+  <a href="https://docs.macro-deck.app/guide/installation/"><b>Download</b></a> ·
+  <a href="https://docs.macro-deck.app/guide/"><b>User guide</b></a> ·
+  <a href="https://discord.macro-deck.app/"><b>Discord</b></a>
 </p>
 
 ## Platforms
@@ -47,8 +52,9 @@ sudo apt update
 sudo apt install macro-deck
 ```
 
-Updates then arrive with `sudo apt upgrade`. Use `Suites: beta` to receive prereleases as well. The
-stable suite carries packages from the first stable Macro Deck 3 release on.
+Updates then arrive with `sudo apt upgrade`. Use `Suites: beta` to receive prereleases as well.
+Packages for Windows, macOS and other Linux distributions are listed in the
+[installation guide](https://docs.macro-deck.app/guide/installation/).
 
 ## What makes Macro Deck different
 
@@ -57,6 +63,10 @@ stable suite carries packages from the first stable Macro Deck 3 release on.
 Create multiple profiles, organize them using folders and build your control surfaces from interactive widgets. Widgets can be simple action buttons or richer controls and displays such as sliders, media players, weather information and more.
 
 Automate workflows and control supported applications, services and devices through built-in integrations, or extend Macro Deck with plugins using the public plugin SDK and protocol.
+
+<p align="center">
+  <img src=".github/images/deck.webp" alt="The Macro Deck deck editor with buttons, a clock, a volume slider, the weather, a music player and a CPU usage graph" width="900" />
+</p>
 
 ### Web-based architecture
 

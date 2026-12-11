@@ -187,7 +187,7 @@ Good for a clock or a **Go Back** button.
 
 - **Your phone's battery on the deck:** under **Settings > ADB** turn on **Enable ADB**, turn on the
   **ADB / Android Debug Bridge** integration under **Integrations**, connect the phone once and allow USB
-  debugging, then add a **Battery** widget. See [Battery](/guide/concepts/#battery).
+  debugging, then add a **Battery** widget. See [Battery](/guide/widgets/#battery).
 - **Phones and tablets with the Companion app** appear in the Battery widget by themselves once they connect.
 - **Your laptop's battery** appears while the **System** integration is on.
 - **Sensors from Home Assistant:** reconfigure Home Assistant under **Integrations** and check the battery
@@ -195,7 +195,7 @@ Good for a clock or a **Go Back** button.
 - **Headsets, controllers and more** appear in the same widget when a plugin reports them.
 - **React to a low battery:** every device has a `battery_..._level` variable, so an automation on
   **Variable Changed** with an **If / Else** can warn you or change a button's color when it drops. See
-  [Battery variables](/guide/concepts/#battery-variables).
+  [Battery variables](/guide/variables/#battery-variables).
 
 ## Variables in text
 
@@ -229,7 +229,7 @@ to store a new random number in a variable each time the action runs. A template
   or remove it. **Reset to defaults** brings back the standard ranges.
 - **Set Accent Color** recolors a widget that has an accent color, such as a slider or history graph. On those
   two it only shows while their color thresholds are off, and on a slider also not while
-  [**Color by state**](/guide/concepts/#widgets) picks a state with a **Color**. Put it inside an
+  [**Color by state**](/guide/widgets/#slider-states) picks a state with a **Color**. Put it inside an
   **If / Else** on a value for a rule thresholds cannot express. **Reset** returns to your theme color.
 - **Control any OBS output:** **Start Output**, **Stop Output** and **Toggle Output** work on every output OBS
   lists by name, including the ones OBS plugins add, such as a multi-RTMP stream or a second recording.
@@ -277,3 +277,11 @@ does not have it.
 
 In Arabic the app reads right to left. Your deck keeps its layout: buttons stay where you placed them in
 every language.
+
+## Open source licenses
+
+Macro Deck is built on open source software. **Settings > About > Open source licenses** lists every
+third-party component it includes, with its license and the full license text; search by name or license.
+On a phone or tablet, the web client's settings offer the same list under **Open source licenses**. The
+files `LICENSE`, `NOTICE` and `THIRD-PARTY-NOTICES` also sit next to the Macro Deck host in the installation
+folder, and the Linux AppImage adds a notices file for the system libraries it bundles.

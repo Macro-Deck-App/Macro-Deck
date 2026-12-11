@@ -7,7 +7,7 @@ A Discord webhook lets anything that knows its URL post into one channel. The Di
 saves webhooks under a name and gives an action a visual editor for the message, with a preview that looks
 like Discord. It does not need the Discord app or a Discord account on this computer.
 
-The [Discord](/guide/concepts/#integrations-and-the-store) integration has an older **Execute webhook** action
+The [Discord](/guide/store/) integration has an older **Execute webhook** action
 with one embed and no preview. It keeps working; use Discord Webhooks for anything richer.
 
 ## Creating a webhook in Discord
@@ -30,6 +30,34 @@ Macro Deck accepts only Discord webhook addresses on `discord.com`, `discordapp.
 `canary.discord.com`. The URL is stored encrypted. It is never shown again, never written to the log and never
 part of the preview. To change it, enter it again.
 
+## Examples
+
+### Post to Discord when you go live
+
+1. Save the webhook of your announcement channel under **Integrations**, for example as `Announcements`.
+2. Create an [automation](/guide/automations/) with the OBS event **Streaming Started**.
+3. Add the action **Send Discord webhook message** and pick `Announcements` under **Webhook**.
+4. On the **Message** tab, write the **Message text**, for example `I am live now`.
+
+### Ping a role with the announcement
+
+1. On the **Message** tab, choose **Mention a role**, enter the role's **Discord ID** and choose **Insert**.
+2. On the **Mentions** tab, set **Role mentions** to **Notify everyone mentioned**.
+
+Without the second step the role is shown but nobody is notified.
+
+### Send a message with an embed from a button
+
+1. Add an **Action Button** with the action **Send Discord webhook message** and pick the **Webhook**.
+2. On the **Embeds** tab, add an embed with a **Title**, a **Color** and the **Timestamp** **Time of sending**.
+3. Choose **Send test message**, then **Send now**, to see it in Discord before you use it.
+
+### Put a live value in the message
+
+Write a variable into any text field, for example `CPU at {{ vars.system_cpu_usage_percent | round: 0 }} %`.
+It is filled in when the action runs. A test message sends it as written. See
+[Template variables](/guide/variables/#template-variables).
+
 ## Writing the message
 
 Add the action **Send Discord webhook message** to a button, automation or script. The editor has four tabs:
@@ -46,7 +74,7 @@ right-click the user or role and choose **Copy ID**.
 
 An embed's **Timestamp** is either a fixed date and time or **Time of sending**, the moment the action runs.
 
-All text fields accept [template variables](/guide/concepts/#template-variables). They are filled in when the
+All text fields accept [template variables](/guide/variables/#template-variables). They are filled in when the
 action runs, so a message can carry the current scene, song or viewer count.
 
 ## Mentions and notifications

@@ -70,7 +70,7 @@ jobs:
           dotnet-version: 10.0.x
 
       - name: Install the CLI
-        run: dotnet tool install --global MacroDeck.Plugin.Cli --version 3.0.0-beta.11
+        run: dotnet tool install --global MacroDeck.Plugin.Cli --version 3.1.2
 
       - name: Unit tests
         run: dotnet test
@@ -107,7 +107,7 @@ To publish one package for every platform, add a job that merges what the matrix
           dotnet-version: 10.0.x
 
       - name: Install the CLI
-        run: dotnet tool install --global MacroDeck.Plugin.Cli --version 3.0.0-beta.11
+        run: dotnet tool install --global MacroDeck.Plugin.Cli --version 3.1.2
 
       - uses: actions/download-artifact@v4
         with:
@@ -132,9 +132,8 @@ To publish one package for every platform, add a job that merges what the matrix
   platform. It needs the ASP.NET Core shared framework, which the .NET SDK includes.
 - **`validate --level publication`** fails (exit 1) on missing Store metadata such as `repository`; drop
   the step until you are ready to publish. See [Publishing to the Store](/guides/publishing/).
-- **Pin the version.** `--prerelease` resolves to `3.0.0-preview.10`: SemVer orders `beta` before
-  `preview`, so the newest published release, `3.0.0-beta.11`, is not the one it picks - and
-  `preview.10` has no `merge`. Install with `--version` until a stable 3.0 CLI ships.
+- **Pin the version.** Install the CLI with `--version`, so a new CLI release never changes a build
+  without you noticing. Bump it on purpose when you update the SDK packages.
 - **Never put a signing key or certificate in CI.** A publishing workflow submits an unsigned artifact;
   the Creator Portal signs it.
 - **Tell a broken plugin from a broken runner:** exit 1 means the plugin is wrong, exit 3 means an input

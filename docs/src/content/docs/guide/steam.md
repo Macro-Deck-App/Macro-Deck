@@ -43,6 +43,34 @@ or when it does not hand out the friends or the games of an account because they
 friends of an account, open Steam, choose **Edit Profile**, then **Privacy Settings**, and set **Friends List** to
 **Public**. For owned games and playtime, set **Game details** to **Public** as well.
 
+## Examples
+
+### Start a game with one press
+
+1. Add an **Action Button** with the action **Launch Steam game**.
+2. Under **Game**, pick one of your installed games or type its Steam app ID.
+
+For several games in one tile, add the **Steam game launcher** widget instead.
+
+### Switch to your gaming profile when a game starts
+
+1. Create an [automation](/guide/automations/) with the event **Game started**.
+2. Add the action **Change Profile to** and pick your gaming profile.
+3. Create a second automation with **Game closed** that switches back.
+
+### Show what you are playing
+
+Add a configuration, for example `Main`, then use the label `{{ vars.steam_main_current_game_name }}`. It is
+empty while you play nothing. See [Variables](/guide/variables/).
+
+### Close a game with a long press
+
+1. Add an **Action Button** and put **Close Steam game** under **Long Press**, so a quick tap does not close
+   it by accident.
+2. Leave **Force quit** off, so the game can save first.
+
+This works on Windows only.
+
 ## What needs what
 
 | | Works without a key | Needs the key |

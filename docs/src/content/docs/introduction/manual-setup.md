@@ -214,7 +214,7 @@ registration and lifecycle. Runtime behaviour - registration modes, lifecycle, r
 ## Run it
 
 ```bash
-dotnet tool install --global MacroDeck.Plugin.Cli --prerelease
+dotnet tool install --global MacroDeck.Plugin.Cli
 ```
 
 ```bash

@@ -117,6 +117,39 @@ later by setting the configuration up again:
 
 Widgets do not need watched repositories: each widget names its own repositories in its settings.
 
+## Examples
+
+### Start a deployment with one press
+
+1. Connect the account with **Actions that change GitHub** turned on.
+2. Add an **Action Button** with the action **Trigger workflow**.
+3. Enter the **Repository**, pick the **Workflow** and, if it has inputs, enter them as **Workflow inputs**,
+   for example `{"environment": "staging"}`.
+
+The workflow must support manual runs.
+
+### Show your review requests and open them
+
+1. Add an **Action Button** with the label `{{ vars.github_work_review_requests }} reviews`, with your own
+   configuration name in place of `work`.
+2. Give it the action **Open review queue**. A press opens every pull request that waits for your review.
+
+### Get told when a build fails
+
+1. Create an [automation](/guide/automations/) with the event **Workflow run failed**.
+2. Enter the **Repository** and, optionally, the **Workflow** and **Branch** to watch.
+3. Add **Show Macro Deck notification** with the **Title** `{{ event.workflowName }} failed` and the
+   **Message** `{{ event.repository }} on {{ event.branch }}`.
+
+### Show the result of the latest CI run
+
+1. Add the workflow under **Watched workflows**, see
+   [Watched repositories and workflows](#watched-repositories-and-workflows).
+2. Use a label such as `{{ vars.github_work_workflow_hello_world_ci_conclusion }}`. The **Variables** page lists
+   the exact name. It shows `success` or `failure`, and nothing while the run is going.
+3. To color the button instead, give it states with **State mapping** on that variable, see
+   [Button states](/guide/actions/#button-states).
+
 ## The widgets
 
 Every GitHub widget has the **Account**, **Title** and **Accent color** settings and the usual appearance
@@ -301,11 +334,11 @@ are shortened and repeated ones get `_2`; the **Variables** page shows the exact
 
 A variable is unavailable while the account lacks the access it needs, for example notifications with a
 fine-grained token. When GitHub cannot be reached, variables keep their last value. Variables of repositories
-and workflows you stop watching are removed. See [Variables](/guide/concepts/#variables) for how to use them.
+and workflows you stop watching are removed. See [Variables](/guide/variables/) for how to use them.
 
 ## Triggers
 
-The GitHub events start [automations](/guide/concepts/#scripts-and-automations) and event triggers. Each one
+The GitHub events start [automations](/guide/automations/) and event triggers. Each one
 has an **Account** field; left empty, it reacts to every account. Each payload carries the account and its
 login.
 

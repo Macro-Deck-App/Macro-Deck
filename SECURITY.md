@@ -2,9 +2,7 @@
 
 ## Supported versions
 
-Security fixes are provided for the latest supported Macro Deck 3 release line. During pre-release development, this means the latest published beta or development release where applicable.
-
-Older releases may no longer receive security updates. Users should reproduce an issue against the latest available version before reporting it when practical.
+Security fixes are provided for the latest Macro Deck 3 release. Older releases may no longer receive security updates. Reproduce an issue against the latest version before reporting it when practical.
 
 ## Reporting a vulnerability
 

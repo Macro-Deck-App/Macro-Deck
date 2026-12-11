@@ -55,6 +55,35 @@ opens the AutoHotkey download page. After installing, choose **Check again**.
 You can still write and edit scripts in the meantime. Actions that run a script fail with
 "AutoHotkey v2 is not available", and scripts set to start with Macro Deck do not start.
 
+## Examples
+
+### Run a script from a button
+
+1. On the integration's **Scripts** tab, create a script with **+**, write it and choose **Save**.
+2. Add an **Action Button** and give it the action **Run AutoHotkey script**.
+3. Pick your script under **AutoHotkey script**.
+
+### Turn a hotkey script on and off
+
+1. Write a script with your hotkeys on the **Scripts** tab.
+2. Add an **Action Button** with **Toggle AutoHotkey script**, set **Target** to **AutoHotkey script from the
+   library** and pick the script.
+3. Give the **Running** and **Not running** states their own look, see
+   [Button states](/guide/actions/#button-states).
+
+### Show what a script returns on its button
+
+1. End the script with `MacroDeck.SetResult(...)`, for example `MacroDeck.SetResult(A_ComputerName)`.
+2. In **Run AutoHotkey script**, turn on **Wait until it finishes** and enter `ahk_result` as
+   **Output variable**.
+3. Use the label `{{ vars.ahk_result }}`. See [Variables](/guide/variables/).
+
+### Get told when a script fails
+
+1. Create an [automation](/guide/automations/) with the event **AutoHotkey script failed**.
+2. Add **Show Macro Deck notification** with the **Title** `{{ event.script }}` and the **Message**
+   `{{ event.reason }}`.
+
 ## The Scripts tab
 
 The AutoHotkey integration's page has a **Scripts** tab beside its other tabs. It is your library of

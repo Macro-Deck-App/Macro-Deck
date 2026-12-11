@@ -450,7 +450,7 @@ if (appearance?.IconId is { } iconId)
 - **Cache by `IconId` and `IconVersion`.** Re-rendering an icon keeps its id; the version says the bytes
   changed.
 - **`IconId` names the image to draw.** When the user's icon has
-  [appearances](/guide/concepts/#icon-appearances), `IconId` is the GUID of the appearance Macro Deck chose
+  [appearances](/guide/icons/#icon-appearances), `IconId` is the GUID of the appearance Macro Deck chose
   for this device, which can differ from the icon id stored on the widget. If your layout declares
   `Visuals` with `AnimatedIcons` false, that is the icon's static appearance when it has one. Fetch it with
   `GetIconAsync` like any other id; it does not appear in icon listings.

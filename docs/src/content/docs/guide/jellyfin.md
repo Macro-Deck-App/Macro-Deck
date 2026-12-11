@@ -25,6 +25,33 @@ Macro Deck follows a server live through its WebSocket on Jellyfin 10.11 and lat
 send live updates, such as Jellyfin 10.10 with an API key or an account that is not an administrator,
 Macro Deck asks for the sessions every two seconds instead.
 
+## Examples
+
+### Pause the TV with one button
+
+1. Add an **Action Button** with the action **Toggle Play/Pause**.
+2. Under **Session**, pick the device, for example **Home · Living Room TV**. Leave it on **Active session**
+   to control whatever played last.
+
+### Start a movie on the TV
+
+1. Add an **Action Button** with the action **Play media**.
+2. Pick the device under **Session**.
+3. Search for the movie, episode, song or album under **Media** and pick it.
+
+It replaces what plays on that device.
+
+### Show what is playing on a button
+
+Use a label such as `{{ vars.jellyfin_home_living_room_tv_title }}`, with your own server and device names.
+The **Variables** page lists the exact names. The label is empty when nothing plays. See
+[Variables](/guide/variables/).
+
+### Control the volume with a slider
+
+Add a **Slider** and pick the device's `volume` variable, for example `jellyfin_home_living_room_tv_volume`.
+Dragging it sets the volume on that device. This works in the Jellyfin apps, usually not in a browser tab.
+
 ## Sessions and devices
 
 A Jellyfin client becomes a **device** in Macro Deck the first time Macro Deck sees it while it can be

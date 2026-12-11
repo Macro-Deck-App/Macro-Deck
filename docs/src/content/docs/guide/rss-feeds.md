@@ -45,6 +45,33 @@ network.
 If you serve a feed yourself, for example from a NAS or a home server, turn on **Allow local network
 addresses** for that one feed. Images of its articles may then come from your network too.
 
+## Examples
+
+### Show your news headlines on one tile
+
+1. Add your news feeds with the same **Group**, for example `News`.
+2. Add the **Feed List** widget, set **Show** to **One group** and pick `News`.
+3. Set **Articles** to the number that fits the widget, for example `5`.
+
+### Get told about every new article
+
+1. Create an [automation](/guide/automations/) with the event **New feed article** and pick the **Feed**.
+2. Add **Show Macro Deck notification** with the **Title** `{{ event.feedTitle }}` and the **Message**
+   `{{ event.title }}`.
+
+To post it to Discord instead, use a [Discord webhook](/guide/discord-webhooks/) with `{{ event.url }}` in
+the message.
+
+### Count unread articles on a button
+
+Use the label `{{ vars.feeds_all_unread_count }} unread`. For one feed, use its own `…_unread_count`
+variable from the **Variables** page.
+
+### Check for new articles right now
+
+Add an **Action Button** with the action **Refresh feeds**. Pick a **Feed**, or leave it empty to check all
+of them. Do not run it on a short timer.
+
 ## The Feed List widget
 
 The **Feed List** widget lists the newest articles with their title, the date, and the feed's name when it
