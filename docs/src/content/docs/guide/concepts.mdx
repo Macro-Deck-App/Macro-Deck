@@ -1,0 +1,40 @@
+---
+title: How Macro Deck works
+description: The building blocks of Macro Deck on one page, and where to read more about each of them.
+---
+
+import MovedSections from '../../../components/MovedSections.astro';
+
+Macro Deck runs on your computer. Phones, tablets, browsers and hardware decks connect to it over your
+network and show your deck. A press on any of them runs on the computer.
+
+![The Home folder of a Streaming profile: folder buttons, a mic button, a counter, a slider, a clock, a CPU graph and the weather](../../../assets/guide/deck.png)
+
+| Building block | What it is | Example |
+| --- | --- | --- |
+| [Profile](/guide/profiles-and-folders/) | A whole deck for one use | **Streaming**, **Work**, **Gaming** |
+| [Folder](/guide/profiles-and-folders/) | One page of widgets in a profile | **Scenes**, **Audio**, **Chat** |
+| [Widget](/guide/widgets/) | A tile on a page | A button, a volume slider, the weather |
+| [Action](/guide/actions/) | One thing a widget does | Switch the OBS scene, press a hotkey |
+| [Trigger](/guide/actions/#actions-and-triggers) | When the actions run | Short press, long press, OBS started streaming |
+| [Button state](/guide/actions/#button-states) | How a button looks right now | **Live** in green, **Muted** in red |
+| [Variable](/guide/variables/) | A live value | CPU load, current scene, your death counter |
+| [Script](/guide/automations/) | Actions you reuse on several buttons | **Go live** |
+| [Automation](/guide/automations/) | Actions that run by themselves | Switch to **Streaming** every day at 18:00 |
+| [Integration](/guide/store/) | The connection to an app or service | OBS Studio, Spotify, Home Assistant |
+| [Device](/guide/devices/) | Something that shows your deck | Your phone, a tablet, a Stream Deck |
+
+## How they fit together
+
+A **profile** holds **folders**, a folder holds **widgets**. A widget runs **actions** when a **trigger**
+fires. Actions come from **integrations**, and integrations also bring **variables** and **events**. A
+widget shows variables in its label and changes its **state** when they change.
+
+So a mute button is an Action Button whose short press runs **Mute / Unmute** from the **System**
+integration, and whose state turns red while the mic is muted.
+
+Read [Getting started](/guide/getting-started/) to build your first button, or look at
+[Ideas and examples](/guide/examples/) for ready-made setups.
+
+
+<MovedSections />

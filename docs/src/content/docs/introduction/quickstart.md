@@ -24,10 +24,10 @@ flowchart LR
 ## 1. Install the CLI
 
 ```bash
-dotnet tool install --global MacroDeck.Plugin.Cli --prerelease
+dotnet tool install --global MacroDeck.Plugin.Cli
 ```
 
-`--prerelease` is required until a stable 3.0 build ships. See [Plugin CLI](/cli/).
+See [Plugin CLI](/cli/) for updating it and installing a beta.
 
 ## 2. Create a plugin
 

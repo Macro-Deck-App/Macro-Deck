@@ -68,7 +68,7 @@ The device's variables are **Battery level**, **Charging**, **Orientation**, **S
 **Platform**, **App version**, **In focus**, **Network type**, **Metered network**, **Internet access**,
 **Network name** (Android, needs the Wi-Fi name permission), **CPU usage** (iOS) and **Memory usage**. Use them in
 labels, conditions and automations like any other variable. The device's battery also appears in the
-[Battery widget](/guide/concepts/#battery), with its own [battery variables](/guide/concepts/#battery-variables).
+[Battery widget](/guide/widgets/#battery), with its own [battery variables](/guide/variables/#battery-variables).
 
 ## Turn the screen off when Macro Deck quits
 
@@ -146,7 +146,7 @@ It does not affect the **Macro Deck Companion** integration's own actions, varia
 deck itself.
 
 The battery level, name and kind of your Companion devices are not covered by this setting: while the
-**Macro Deck Companion** integration is turned on, they are shown in the [Battery widget](/guide/concepts/#battery)
+**Macro Deck Companion** integration is turned on, they are shown in the [Battery widget](/guide/widgets/#battery)
 and every plugin can read them, like the batteries plugins report. Turn off the integration under
 **Integrations** to hide them.
 

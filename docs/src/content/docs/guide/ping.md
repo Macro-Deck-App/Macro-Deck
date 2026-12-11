@@ -26,6 +26,35 @@ in turn and counts the device as online as soon as one of them answers.
 
 The list of configurations shows for each target whether it is online.
 
+## Examples
+
+### Show whether the server is up
+
+1. Add a target for the server, for example `NAS` with the **Host** `192.168.1.10`.
+2. Add the **Ping status** widget and pick `NAS` under **Target**.
+
+It shows a green dot and the latency while the server answers, and a red dot once it counts as offline.
+
+### Get told when a device goes offline
+
+1. Create an [automation](/guide/automations/) with the event **Target offline**.
+2. Pick the **Target**, or leave it empty for all of them.
+3. Add **Show Macro Deck notification** with the **Title** `Offline` and the **Message** `{{ event.host }}`.
+
+Add a second automation on **Target online** to hear when it is back.
+
+### Color a button by whether a device is online
+
+1. Give an **Action Button** two states, for example **Online** and **Offline**, each with its own color.
+2. Use **State mapping** with a rule that picks **Online** while `ping_nas_online` is `true`. When no rule
+   matches, the button shows the fallback state, here **Offline**.
+
+See [Button states](/guide/actions/#button-states).
+
+### Graph the latency over a longer time
+
+Add a **History Graph** and pick the target's latency variable, for example `ping_nas_latency`.
+
 ## Triggers
 
 Ping offers two events for automations and widget flows:

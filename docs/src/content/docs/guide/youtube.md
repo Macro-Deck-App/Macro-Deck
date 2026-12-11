@@ -42,6 +42,36 @@ shows that the YouTube sign-in expired; reconnect the channel with its **Fix** b
 and secret again. To stay signed in, publish the consent screen in the Google Cloud console. Google may ask you
 to verify the app for that, because YouTube access is a sensitive permission.
 
+## Examples
+
+### Thank everyone who sends a Super Chat
+
+1. Create an [automation](/guide/automations/) with the event **Super Chat**.
+2. Add the action **Send Chat Message**.
+3. Under **Message**, enter `Thank you, {{ event.authorName }}, for {{ event.amount }}`.
+
+A chat message costs quota, see [Quota](#quota).
+
+### Show your viewer count on a button
+
+Put `{{ vars.youtube_<channel>_viewer_count }}` in a button's label, with your channel's handle in place of
+`<channel>`. The **Variables** page lists the exact name. The **YouTube Stream Stats** widget shows this and
+more in one tile. See [Variables](/guide/variables/).
+
+### Start an ad break with one press
+
+1. Add an **Action Button** with the action **Start Ad Break**.
+2. Pick the **Length**, for example **1 minute**.
+
+It only works while you are live and your channel can show mid-roll ads.
+
+### Change the stream title before you go live
+
+1. Add an **Action Button** with the action **Set Stream Title**.
+2. Enter the new **Title**. When you are not live, it goes to your next scheduled broadcast.
+
+Add **Set Stream Tags** to the same button to change the tags at the same time.
+
 ## Quota
 
 Google gives every project 10,000 units of quota a day. It resets at midnight Pacific Time. Reading the stream
@@ -74,7 +104,7 @@ in the Google Cloud console under **APIs & Services > YouTube Data API v3 > Quot
 - **Actions**: **Send Chat Message**, **Set Stream Title**, **Set Stream Description**, **Set Stream Tags**,
   **Start Ad Break**, **Go Live** and **End Stream**.
 - **Widgets**: **YouTube Chat** and **YouTube Stream Stats**, offered once a channel is connected. They work
-  like the [Twitch Chat and Twitch Stream Stats widgets](/guide/concepts/#widgets).
+  like the [Twitch Chat and Twitch Stream Stats widgets](/guide/widgets/).
 
 The title, description and tags apply to the broadcast that is live, or to the next scheduled one when you
 are not live. **Go Live** starts the next scheduled broadcast whose stream is already arriving at YouTube:
@@ -89,7 +119,7 @@ starting Macro Deck while you are already live does not fire **Stream Online**.
 ## Moderating YouTube chat
 
 Press the **YouTube Chat** widget to open the chat with moderation, as for
-[Twitch](/guide/concepts/#moderating-from-the-chat-widgets). Deleting a message, timing out and banning work
+[Twitch](/guide/widgets/#moderating-from-the-chat-widgets). Deleting a message, timing out and banning work
 as on Twitch. **Unban** only lifts a ban that you made through Macro Deck during the current broadcast, and
 only until Macro Deck restarts or the YouTube integration is set up again, because YouTube does not tell
 Macro Deck which bans exist. Lift any other ban in YouTube Studio.

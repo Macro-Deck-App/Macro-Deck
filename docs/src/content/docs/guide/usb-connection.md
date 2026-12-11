@@ -97,7 +97,7 @@ Turning off **Allow plugins to use ADB** stops every plugin from using Macro Dec
 does not affect USB connections for the app or the web client.
 
 The battery level, name and kind of your Android devices are not covered by this setting: while the ADB
-integration is turned on, they are shown in the [Battery widget](/guide/concepts/#battery) and every
+integration is turned on, they are shown in the [Battery widget](/guide/widgets/#battery) and every
 plugin can read them, like the batteries plugins report. Turn off the ADB integration under
 **Integrations** to hide them.
 

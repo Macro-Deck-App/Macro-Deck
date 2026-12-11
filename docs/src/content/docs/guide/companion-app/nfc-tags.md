@@ -4,7 +4,7 @@ description: Tap an NFC tag to open a computer's deck or run a Macro Deck script
 ---
 
 An NFC tag on your desk can open a computer's deck in the Companion app, run a Macro Deck
-[script](/guide/concepts/#scripts-and-automations), or do both. You set up each tag in the app and write it to an
+[script](/guide/automations/), or do both. You set up each tag in the app and write it to an
 NFC sticker, card or key fob. Any rewritable NDEF tag works, for example an NTAG213, NTAG215 or NTAG216.
 
 A tag holds only a link, never the computer's address, your account or a password. Which computer and which

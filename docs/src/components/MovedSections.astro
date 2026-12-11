@@ -1,0 +1,35 @@
+---
+// The user guide's concepts page used to hold every section. Links into it, from the website and
+// from older docs, are sent on to the page the section moved to.
+---
+
+<script is:inline>
+	(() => {
+		const moved = {
+			profiles: 'profiles-and-folders', folders: 'profiles-and-folders',
+			widgets: 'widgets', 'moderating-from-the-chat-widgets': 'widgets', 'the-stream-stats-widgets': 'widgets',
+			'countdown-and-stopwatch': 'widgets', gauges: 'widgets', battery: 'widgets',
+			'actions-and-triggers': 'actions', 'button-states': 'actions',
+			'icon-appearances': 'icons', 'the-included-icon-pack': 'icons', 'icon-packs-from-plugins': 'icons',
+			variables: 'variables', 'application-variables': 'variables',
+			'variables-of-a-widget-script-or-automation': 'variables', 'battery-variables': 'variables',
+			'template-variables': 'variables', 'find-where-a-variable-is-used': 'variables',
+			'share-variables-with-another-macro-deck': 'variables',
+			'scripts-and-automations': 'automations',
+			'connect-google-calendar': 'calendars', 'connect-outlook-calendar': 'calendars',
+			'use-an-app-of-your-own': 'calendars', 'calendar-widget': 'calendars',
+			'calendar-triggers-and-join-meeting': 'calendars',
+			'connect-an-imap-account': 'email', 'email-inbox-widget': 'email', 'email-triggers-and-variables': 'email',
+			notifications: 'notifications', 'show-a-notification-from-a-button': 'notifications',
+			'ask-a-question-in-a-flow': 'notifications',
+			'integrations-and-the-store': 'store', tests: 'store', 'withdrawn-versions': 'store',
+			devices: 'devices', 'sort-filter-and-pin-devices': 'devices', 'remove-several-devices-at-once': 'devices',
+			'managing-obs-recordings': 'obs-studio', 'open-source-licenses': 'tips',
+		};
+		const anchor = decodeURIComponent(location.hash.slice(1));
+		const page = moved[anchor];
+		if (!page) return;
+		const keep = anchor === page || ['variables', 'widgets', 'devices', 'notifications', 'scripts-and-automations', 'integrations-and-the-store'].includes(anchor);
+		location.replace(`/guide/${page}/${keep ? '' : '#' + anchor}`);
+	})();
+</script>

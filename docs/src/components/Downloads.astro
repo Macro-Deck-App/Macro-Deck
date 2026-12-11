@@ -118,12 +118,6 @@ const releasesPage = 'https://github.com/Macro-Deck-App/Macro-Deck/releases';
 	loadChannels().then(
 		(channels) => {
 			roots.forEach((root) => root.replaceChildren(table(root.dataset.downloads!, channels)));
-			if (!channels[0][1]) return;
-			// Pages mark content that only applies until the first stable release with these attributes.
-			document.querySelectorAll<HTMLElement>('[data-hide-when-stable]').forEach((e) => (e.hidden = true));
-			document.querySelectorAll<HTMLElement>('[data-prefer-stable] [role="tab"]').forEach((tab) => {
-				if (tab.textContent?.trim() === 'Stable') tab.click();
-			});
 		},
 		() =>
 			roots.forEach((root) => {

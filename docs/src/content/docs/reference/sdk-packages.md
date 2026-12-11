@@ -18,7 +18,7 @@ built with; each package's README is its NuGet overview.
 | `MacroDeck.Plugin.Analyzers` | `dotnet add package MacroDeck.Plugin.Analyzers` | Compile-time diagnostics, and the source generator that turns `Localization/*.resx` into a typed API. | [Analyzers](/reference/analyzers/) |
 | `MacroDeck.Plugin.Serilog` | `dotnet add package MacroDeck.Plugin.Serilog` | Forwarding Serilog events to the host log. | [Logging and health](/features/logging/) |
 | `MacroDeck.Plugin.Testing` | `dotnet add package MacroDeck.Plugin.Testing` | Test host, fakes and the conformance suite. | [Testing plugins](/features/testing/) |
-| `MacroDeck.Plugin.Cli` | `dotnet tool install --global MacroDeck.Plugin.Cli --prerelease` | The `macrodeck-plugin` tool. | [Plugin CLI](/cli/) |
+| `MacroDeck.Plugin.Cli` | `dotnet tool install --global MacroDeck.Plugin.Cli` | The `macrodeck-plugin` tool. | [Plugin CLI](/cli/) |
 | `MacroDeck.Ui` | `dotnet add package MacroDeck.Ui` | The Macro Deck UI framework: declarative C# DSL and reactive runtime over `MacroDeck.Ui.Model`. | [Macro Deck UI](/ui/) |
 | `MacroDeck.Ui.Testing` | `dotnet add package MacroDeck.Ui.Testing` | Headless testing of Macro Deck UI views. | [Macro Deck UI](/ui/) |
 | `MacroDeck.Ui.Model` | `dotnet add package MacroDeck.Ui.Model` | Transport-neutral UI tree, events, patches, resources and capability negotiation - the wire contract under the UI framework. | [Macro Deck UI](/ui/) |
@@ -26,7 +26,7 @@ built with; each package's README is its NuGet overview.
 | `MacroDeck.Plugin.Protocol` | `dotnet add package MacroDeck.Plugin.Protocol` | Low-level plugin wire contracts. Most plugins use `MacroDeck.Plugin.Hosting` instead. | [Plugin protocol](/reference/protocol/) |
 | `MacroDeck.Signing` | `dotnet add package MacroDeck.Signing` | Ed25519 package signing and verification shared by the CLI, host and Platform. | [Security model](/policies/security/) |
 
-Only `-preview` versions are published before 3.0, so add `--prerelease` to `dotnet add package` too.
+These commands add the newest stable release. Add `--prerelease` to try a beta.
 
 The packages target `net10.0`, the oldest .NET major Macro Deck runs plugins on, so a .NET 10 plugin and
 a .NET 11 plugin use the same packages and updating them never requires retargeting a plugin. The
@@ -91,7 +91,7 @@ var outcome = await harness.Actions.ExecuteAsync("log-message",
 ### `MacroDeck.Plugin.Cli`
 
 ```bash
-dotnet tool install --global MacroDeck.Plugin.Cli --prerelease
+dotnet tool install --global MacroDeck.Plugin.Cli
 macrodeck-plugin new --name "Hue Lights" --id com.example.hue-lights
 macrodeck-plugin build
 ```

@@ -3,7 +3,7 @@ title: Run scripts from other apps
 description: Run Macro Deck scripts from Tasker, MacroDroid, other apps, Android shortcuts, Quick Settings tiles and a scripts widget, with an Android intent or a run-script link, and the automation key that protects it.
 ---
 
-The Companion app can run a Macro Deck [script](/guide/concepts/#scripts-and-automations) on one of your computers when another app asks
+The Companion app can run a Macro Deck [script](/guide/automations/) on one of your computers when another app asks
 for it: an automation app such as Tasker or MacroDroid on Android, or any app that can open a link on iPhone and
 iPad. On iPhone and iPad, the **Run Script** action in Shortcuts does the same without any setup; see
 [Shortcuts and Siri](/guide/companion-app/ios/#shortcuts-and-siri).

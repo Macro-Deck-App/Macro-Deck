@@ -184,7 +184,7 @@ belongs to the targeted state, like the icon itself.
 
 ## Choosing the icon's appearance
 
-An icon can have [appearances](/guide/concepts/#icon-appearances), such as a dark or a static version, and
+An icon can have [appearances](/guide/icons/#icon-appearances), such as a dark or a static version, and
 Macro Deck normally picks the one that fits the screen. A button or slider can be pinned to one of them
 instead. The user picks it under **Icon appearance** in the editor, and a flow sets it with the **Set Icon
 Appearance** action.
