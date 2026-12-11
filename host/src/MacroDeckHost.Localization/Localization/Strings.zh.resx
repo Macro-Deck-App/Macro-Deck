@@ -18179,6 +18179,207 @@ Macro Deck 是通过 APT 软件源安装的，因此新版本在那里发布后�
   <data name="Settings.Network.Description" xml:space="preserve">
     <value>Macro Deck 为你网络中的手机、平板和浏览器监听的端口。</value>
   </data>
+  <data name="Settings.Network.Diagnostics.AddressesHeading" xml:space="preserve">
+    <value>网络地址</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Check.Firewall" xml:space="preserve">
+    <value>防火墙</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Check.Rule" xml:space="preserve">
+    <value>Macro Deck 的防火墙规则</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.Adapter" xml:space="preserve">
+    <value>适配器</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.Address" xml:space="preserve">
+    <value>地址</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.Profile" xml:space="preserve">
+    <value>网络配置文件</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.QrCode" xml:space="preserve">
+    <value>二维码</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.Type" xml:space="preserve">
+    <value>类型</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Description" xml:space="preserve">
+    <value>手机、平板或浏览器无法连接时，原因通常在这台电脑上。Macro Deck 在此检查最常见的原因。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Action" xml:space="preserve">
+    <value>修复防火墙规则</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Busy" xml:space="preserve">
+    <value>正在创建防火墙规则。请确认 Windows 提示。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.ConfirmHeading" xml:space="preserve">
+    <value>允许 Macro Deck 通过 Windows 防火墙？</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.ConfirmMessage" xml:space="preserve">
+    <value>Macro Deck 会创建一条 Windows 防火墙规则，让任何网络上的设备都能访问它。Macro Deck 现有的传入规则（包括阻止规则）将被替换。随后 Windows 会请求管理员权限。提示中显示的是 Windows 命令处理程序，它负责运行防火墙命令。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Declined" xml:space="preserve">
+    <value>未授予管理员权限，因此未创建防火墙规则。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Failed" xml:space="preserve">
+    <value>无法创建防火墙规则。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Fixed" xml:space="preserve">
+    <value>已创建 Macro Deck 的防火墙规则。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.NotAvailable" xml:space="preserve">
+    <value>防火墙规则无需修复。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.TimedOut" xml:space="preserve">
+    <value>尚未响应 Windows 提示。提示可能仍处于打开状态。响应后请再次检查。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Waiting" xml:space="preserve">
+    <value>请确认 Windows 提示…</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Heading" xml:space="preserve">
+    <value>连接检查</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.InQrCode" xml:space="preserve">
+    <value>在二维码中</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.Container" xml:space="preserve">
+    <value>容器网络</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.Lan" xml:space="preserve">
+    <value>本地网络</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.LinkLocal" xml:space="preserve">
+    <value>自动分配的地址</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.Virtual" xml:space="preserve">
+    <value>虚拟适配器</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.Vpn" xml:space="preserve">
+    <value>VPN</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.LoadFailed" xml:space="preserve">
+    <value>无法运行连接检查。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.NotInQrCode" xml:space="preserve">
+    <value>不在二维码中</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.Http" xml:space="preserve">
+    <value>Macro Deck 正在端口 {port} 上侦听，未使用 HTTPS。</value>
+    <comment>[port:int]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.HttpAndHttps" xml:space="preserve">
+    <value>Macro Deck 正在端口 {port} 上侦听，并在端口 {httpsPort} 上通过 HTTPS 侦听。</value>
+    <comment>[port:int] [httpsPort:int]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.Https" xml:space="preserve">
+    <value>Macro Deck 正在端口 {httpsPort} 上通过 HTTPS 侦听。</value>
+    <comment>[httpsPort:int]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.Lan" xml:space="preserve">
+    <value>二维码包含这台电脑的网络地址。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LanWithExcluded" xml:space="preserve">
+    <value>二维码包含这台电脑的网络地址。虚拟适配器和 VPN 适配器的地址未包含在内，因为手机通常无法访问它们。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LinuxFirewalld" xml:space="preserve">
+    <value>firewalld 已启用。如果设备无法连接，请在 firewalld 中允许 Macro Deck 侦听的端口。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LinuxNone" xml:space="preserve">
+    <value>ufw 和 firewalld 均未启用。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LinuxUfw" xml:space="preserve">
+    <value>ufw 已启用。如果设备无法连接，请在 ufw 中允许 Macro Deck 侦听的端口。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LinuxUfwAndFirewalld" xml:space="preserve">
+    <value>ufw 和 firewalld 均已启用。如果设备无法连接，请在两者中都允许 Macro Deck 侦听的端口。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsAllowed" xml:space="preserve">
+    <value>macOS 防火墙允许到 Macro Deck 的传入连接。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsAllowedSigned" xml:space="preserve">
+    <value>macOS 防火墙允许 Macro Deck，因为它是已签名的软件。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsBlockAll" xml:space="preserve">
+    <value>macOS 防火墙阻止所有传入连接。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsBlocked" xml:space="preserve">
+    <value>macOS 防火墙阻止到 Macro Deck 的传入连接。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsNotListed" xml:space="preserve">
+    <value>Macro Deck 不在 macOS 防火墙的列表中。设备首次连接时，macOS 会询问是否允许它。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsOff" xml:space="preserve">
+    <value>macOS 防火墙已关闭。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsOn" xml:space="preserve">
+    <value>macOS 防火墙已开启。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.NoLanAddress" xml:space="preserve">
+    <value>这台电脑只有虚拟适配器或 VPN 适配器的地址。这些地址包含在二维码中，但你网络中的手机通常无法访问它们。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.None" xml:space="preserve">
+    <value>这台电脑没有可供设备连接的网络地址。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.NotListening" xml:space="preserve">
+    <value>Macro Deck 未在端口 {port} 上侦听，因此设备无法连接。</value>
+    <comment>[port:int]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.OnlySelfAssigned" xml:space="preserve">
+    <value>这台电脑只有以 169.254 开头的自动分配地址，说明它没有从路由器获取到地址。请检查网线或 Wi-Fi 连接。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.Unreadable" xml:space="preserve">
+    <value>无法读取这台电脑的防火墙设置。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsAllowed" xml:space="preserve">
+    <value>Windows 防火墙在以下网络上允许 Macro Deck：{profiles}。</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsBlockAll" xml:space="preserve">
+    <value>Windows 防火墙在这些网络上阻止所有传入连接，包括允许的应用：{profiles}。</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsBlocked" xml:space="preserve">
+    <value>一条 Windows 防火墙规则在以下网络上阻止 Macro Deck：{profiles}。阻止规则优先于允许规则。</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsMissing" xml:space="preserve">
+    <value>没有 Windows 防火墙规则在设备连接所用的网络上允许 Macro Deck。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsOff" xml:space="preserve">
+    <value>设备连接所用网络的 Windows 防火墙已关闭。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsOn" xml:space="preserve">
+    <value>以下网络的 Windows 防火墙已开启：{profiles}。</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsOtherProduct" xml:space="preserve">
+    <value>这台电脑的防火墙由其他安全软件管理。Macro Deck 无法查看其规则，请在该软件中确认已允许 Macro Deck。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsPolicy" xml:space="preserve">
+    <value>这台电脑的防火墙规则由你的组织管理。请联系管理员允许 Macro Deck。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsProfileGap" xml:space="preserve">
+    <value>Windows 防火墙在以下网络上不允许 Macro Deck：{profiles}。</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Profile.Domain" xml:space="preserve">
+    <value>域</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Profile.Private" xml:space="preserve">
+    <value>专用</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Profile.Public" xml:space="preserve">
+    <value>公用</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Status.Fail" xml:space="preserve">
+    <value>问题</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Status.Pass" xml:space="preserve">
+    <value>通过</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Status.Warning" xml:space="preserve">
+    <value>警告</value>
+  </data>
   <data name="Settings.Network.IdentityDescription" xml:space="preserve">
     <value>当手机或平板通过输入这台电脑的地址进行连接时，Macro Deck 应用会显示相同的代码。只有两者一致时才在那里登录。</value>
   </data>

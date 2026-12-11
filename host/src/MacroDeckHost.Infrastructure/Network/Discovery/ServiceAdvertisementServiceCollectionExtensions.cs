@@ -2,6 +2,7 @@ using System.Net.NetworkInformation;
 using System.Net.Sockets;
 using MacroDeckHost.Application.Network.Discovery;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace MacroDeckHost.Infrastructure.Network.Discovery;
 
@@ -9,7 +10,7 @@ public static class ServiceAdvertisementServiceCollectionExtensions
 {
 	public static IServiceCollection AddServiceAdvertisement(this IServiceCollection services)
 	{
-		services.AddSingleton<INetworkInterfaceSnapshotProvider, NetworkInterfaceSnapshotProvider>();
+		services.TryAddSingleton<INetworkInterfaceSnapshotProvider, NetworkInterfaceSnapshotProvider>();
 		services.AddSingleton(CreateAdvertiser);
 		services.AddSingleton<ServiceAdvertisementBackgroundService>();
 		services.AddHostedService(provider => provider.GetRequiredService<ServiceAdvertisementBackgroundService>());
@@ -82,7 +83,8 @@ internal sealed class NetworkInterfaceSnapshotProvider : INetworkInterfaceSnapsh
 						.Select(address => address.Address)
 						.Where(address => address.AddressFamily == AddressFamily.InterNetwork)
 						.ToList(),
-					Convert.ToHexString(nic.GetPhysicalAddress().GetAddressBytes())));
+					Convert.ToHexString(nic.GetPhysicalAddress().GetAddressBytes()),
+					nic.Id));
 			}
 			catch (NetworkInformationException)
 			{

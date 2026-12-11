@@ -40,6 +40,19 @@ the entry records the operation, `InvalidJson` and the same JSON location shown 
 does not include the archive contents, password or local filename. The configured minimum log level
 must allow warnings. JSON paths can include custom field names, so review an excerpt before sharing it.
 
+## Check the network in Macro Deck
+
+**Settings > Network** has a **Connection check**. It looks at the most common causes on the computer running
+Macro Deck and marks each one as passed, as a warning or as a problem:
+
+- whether Macro Deck is listening on its port, and on which one,
+- which network addresses the computer has and which of them are in the QR code,
+- whether a firewall on the computer lets devices reach Macro Deck.
+
+**Learn more** next to a result opens the matching section below. Choose **Check again** after you changed
+something. The check cannot see your router or the other device, so when everything passes and a device still
+cannot connect, go through [a device cannot connect](#a-device-cannot-connect).
+
 ## A device cannot connect
 
 - **Same network:** your phone, tablet or browser must be on the same network as the computer
@@ -58,6 +71,7 @@ must allow warnings. JSON paths can include custom field names, so review an exc
 - **Port:** Macro Deck listens on port `8193` by default, and on `8194` for HTTPS. You can see the
   port it is actually using in **Settings > Network**.
 - **Firewall:** allow Macro Deck, or the port above, through the firewall of the computer running it.
+  The [connection check](#check-the-network-in-macro-deck) shows whether the firewall lets devices in.
 - **Wi-Fi driver:** see [the connection drops after a few minutes](#the-connection-drops-after-a-few-minutes).
 - **No Wi-Fi at all:** a phone or tablet can connect over a USB cable instead, see
   [Connect over USB](/guide/usb-connection/).
@@ -81,6 +95,70 @@ deck sits idle.
 If another program already uses the port, Macro Deck starts without it and devices cannot connect.
 **Settings > Network** then says the port could not be used. Choose a different port there and
 restart Macro Deck.
+
+## Some addresses are not in the QR code
+
+The QR code and the address list for devices only contain addresses of the computer's local network
+adapters. Addresses of adapters a phone usually cannot reach are left out: virtual adapters of Hyper-V, WSL,
+VirtualBox or VMware, container networks such as Docker, VPN adapters such as Tailscale, ZeroTier or
+WireGuard, and self-assigned addresses that start with `169.254`. The connection check lists every address
+with its adapter, and whether it is in the QR code.
+
+If the computer has no local network address at all, the QR code contains the other addresses anyway, and
+the check shows a warning. A self-assigned `169.254` address usually means the computer did not get an
+address from the router: check the cable or the Wi-Fi connection.
+
+If Hyper-V shares the network adapter with a virtual switch of type **External**, Windows moves the
+computer's own address to a `vEthernet` adapter. Macro Deck then takes it for a virtual adapter. If a device
+cannot connect because of that, type the address yourself, see [enter the address](/guide/companion-app/setup/#enter-the-address).
+
+## Windows Firewall blocks Macro Deck
+
+The installer creates a Windows Firewall rule that lets devices reach Macro Deck. There is none if you
+declined the administrator prompt during the installation or use the portable version. If you chose
+**Cancel** when Windows asked whether to allow Macro Deck, Windows created a rule that blocks it, and a
+blocking rule wins over an allowing one.
+
+When the connection check finds no allowing rule, or a blocking one, choose **Fix firewall rule** in
+**Settings > Network** and confirm the Windows prompt. Macro Deck then replaces its incoming firewall rules,
+blocking ones included, with one that allows it on every network. The prompt names **Windows Command
+Processor**, which runs the firewall command.
+
+To do it yourself, open **Windows Defender Firewall with Advanced Security**, delete the blocking rules for
+Macro Deck under **Inbound Rules** and create an allowing rule for the program. A rule you create by hand often
+applies to **Private** networks only. The check shows the network profile of each address: if Windows
+treats your network as **Public**, either set the network to **Private** in **Settings > Network & internet**
+or let the rule apply to public networks too.
+
+If your organization manages the firewall, its rules replace yours, and only an administrator can allow
+Macro Deck.
+
+## Another program manages the firewall
+
+When a security program such as an antivirus suite replaces Windows Firewall, Macro Deck cannot read its
+rules. Open that program and allow Macro Deck there, or the port shown in **Settings > Network**.
+
+## The macOS firewall blocks Macro Deck
+
+macOS asks whether to allow incoming connections the first time a device connects to Macro Deck. If you
+chose **Deny**, or if the firewall blocks all incoming connections, devices cannot connect. Open **System
+Settings > Network > Firewall > Options**, turn off **Block all incoming connections** and set Macro Deck to
+**Allow incoming connections**.
+
+## A Linux firewall blocks Macro Deck
+
+The connection check only says whether ufw or firewalld is active; it does not read their rules. If a device
+cannot connect, allow the port shown in **Settings > Network**, for example `8193`:
+
+```bash
+sudo ufw allow 8193/tcp
+```
+
+```bash
+sudo firewall-cmd --permanent --add-port=8193/tcp && sudo firewall-cmd --reload
+```
+
+Also allow the HTTPS port if you turned on HTTPS.
 
 ## Macro Deck stays on Connecting to Macro Deck
 

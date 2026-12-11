@@ -18179,6 +18179,207 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
   <data name="Settings.Network.Description" xml:space="preserve">
     <value>De poort waarop Macro Deck luistert naar telefoons, tablets en browsers in je netwerk.</value>
   </data>
+  <data name="Settings.Network.Diagnostics.AddressesHeading" xml:space="preserve">
+    <value>Netwerkadressen</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Check.Firewall" xml:space="preserve">
+    <value>Firewall</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Check.Rule" xml:space="preserve">
+    <value>Firewallregel voor Macro Deck</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.Adapter" xml:space="preserve">
+    <value>Adapter</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.Address" xml:space="preserve">
+    <value>Adres</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.Profile" xml:space="preserve">
+    <value>Netwerkprofiel</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.QrCode" xml:space="preserve">
+    <value>QR-code</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.Type" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Description" xml:space="preserve">
+    <value>Als een telefoon, tablet of browser geen verbinding kan maken, ligt de oorzaak meestal op deze computer. Macro Deck controleert hier de meest voorkomende.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Action" xml:space="preserve">
+    <value>Firewallregel herstellen</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Busy" xml:space="preserve">
+    <value>De firewallregel wordt al gemaakt. Bevestig de vraag van Windows.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.ConfirmHeading" xml:space="preserve">
+    <value>Macro Deck toestaan in Windows Firewall?</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.ConfirmMessage" xml:space="preserve">
+    <value>Macro Deck maakt een regel in Windows Firewall waarmee apparaten op elk netwerk het kunnen bereiken. Bestaande inkomende regels voor Macro Deck, ook blokkerende, worden vervangen. Windows vraagt daarna om beheerdersrechten. In de vraag staat Windows-opdrachtprocessor, die de firewallopdracht uitvoert.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Declined" xml:space="preserve">
+    <value>Er zijn geen beheerdersrechten gegeven, dus de firewallregel is niet gemaakt.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Failed" xml:space="preserve">
+    <value>De firewallregel kon niet worden gemaakt.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Fixed" xml:space="preserve">
+    <value>De firewallregel voor Macro Deck is gemaakt.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.NotAvailable" xml:space="preserve">
+    <value>De firewallregel hoeft niet te worden hersteld.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.TimedOut" xml:space="preserve">
+    <value>De vraag van Windows is nog niet beantwoord. Misschien staat die nog open. Controleer opnieuw zodra je hem hebt beantwoord.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Waiting" xml:space="preserve">
+    <value>Bevestig de vraag van Windows…</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Heading" xml:space="preserve">
+    <value>Verbindingscontrole</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.InQrCode" xml:space="preserve">
+    <value>In de QR-code</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.Container" xml:space="preserve">
+    <value>Containernetwerk</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.Lan" xml:space="preserve">
+    <value>Lokaal netwerk</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.LinkLocal" xml:space="preserve">
+    <value>Zelf toegewezen adres</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.Virtual" xml:space="preserve">
+    <value>Virtuele adapter</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.Vpn" xml:space="preserve">
+    <value>VPN</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.LoadFailed" xml:space="preserve">
+    <value>De verbindingscontrole kon niet worden uitgevoerd.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.NotInQrCode" xml:space="preserve">
+    <value>Niet in de QR-code</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.Http" xml:space="preserve">
+    <value>Macro Deck luistert op poort {port} zonder HTTPS.</value>
+    <comment>[port:int]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.HttpAndHttps" xml:space="preserve">
+    <value>Macro Deck luistert op poort {port} en op poort {httpsPort} met HTTPS.</value>
+    <comment>[port:int] [httpsPort:int]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.Https" xml:space="preserve">
+    <value>Macro Deck luistert op poort {httpsPort} met HTTPS.</value>
+    <comment>[httpsPort:int]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.Lan" xml:space="preserve">
+    <value>De QR-code bevat de netwerkadressen van deze computer.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LanWithExcluded" xml:space="preserve">
+    <value>De QR-code bevat de netwerkadressen van deze computer. Adressen van virtuele en VPN-adapters zijn weggelaten, omdat een telefoon ze meestal niet kan bereiken.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LinuxFirewalld" xml:space="preserve">
+    <value>firewalld is actief. Als apparaten geen verbinding kunnen maken, sta in firewalld de poort toe waarop Macro Deck luistert.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LinuxNone" xml:space="preserve">
+    <value>ufw en firewalld zijn geen van beide actief.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LinuxUfw" xml:space="preserve">
+    <value>ufw is actief. Als apparaten geen verbinding kunnen maken, sta in ufw de poort toe waarop Macro Deck luistert.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LinuxUfwAndFirewalld" xml:space="preserve">
+    <value>ufw en firewalld zijn actief. Als apparaten geen verbinding kunnen maken, sta in beide de poort toe waarop Macro Deck luistert.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsAllowed" xml:space="preserve">
+    <value>De macOS-firewall staat inkomende verbindingen naar Macro Deck toe.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsAllowedSigned" xml:space="preserve">
+    <value>De macOS-firewall staat Macro Deck toe omdat het ondertekende software is.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsBlockAll" xml:space="preserve">
+    <value>De macOS-firewall blokkeert alle inkomende verbindingen.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsBlocked" xml:space="preserve">
+    <value>De macOS-firewall blokkeert inkomende verbindingen naar Macro Deck.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsNotListed" xml:space="preserve">
+    <value>Macro Deck staat niet in de lijst van de macOS-firewall. macOS vraagt of het toegestaan moet worden zodra een apparaat voor het eerst verbinding maakt.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsOff" xml:space="preserve">
+    <value>De macOS-firewall staat uit.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsOn" xml:space="preserve">
+    <value>De macOS-firewall staat aan.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.NoLanAddress" xml:space="preserve">
+    <value>Deze computer heeft alleen adressen van virtuele of VPN-adapters. Ze staan in de QR-code, maar een telefoon in je netwerk kan ze meestal niet bereiken.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.None" xml:space="preserve">
+    <value>Deze computer heeft geen netwerkadres waarmee een apparaat verbinding kan maken.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.NotListening" xml:space="preserve">
+    <value>Macro Deck luistert niet op poort {port}, dus apparaten kunnen geen verbinding maken.</value>
+    <comment>[port:int]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.OnlySelfAssigned" xml:space="preserve">
+    <value>Deze computer heeft alleen een zelf toegewezen adres dat met 169.254 begint, dus hij heeft geen adres van de router gekregen. Controleer de kabel of de wifiverbinding.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.Unreadable" xml:space="preserve">
+    <value>De firewallinstellingen van deze computer konden niet worden gelezen.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsAllowed" xml:space="preserve">
+    <value>Windows Firewall staat Macro Deck toe op deze netwerken: {profiles}.</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsBlockAll" xml:space="preserve">
+    <value>Windows Firewall blokkeert op deze netwerken alle inkomende verbindingen, ook die van toegestane apps: {profiles}.</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsBlocked" xml:space="preserve">
+    <value>Een regel van Windows Firewall blokkeert Macro Deck op deze netwerken: {profiles}. Een blokkerende regel gaat voor een toestaande regel.</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsMissing" xml:space="preserve">
+    <value>Geen enkele regel van Windows Firewall staat Macro Deck toe op de netwerken waarlangs apparaten verbinding maken.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsOff" xml:space="preserve">
+    <value>Windows Firewall staat uit voor de netwerken waarlangs apparaten verbinding maken.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsOn" xml:space="preserve">
+    <value>Windows Firewall staat aan voor deze netwerken: {profiles}.</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsOtherProduct" xml:space="preserve">
+    <value>Een ander beveiligingsprogramma beheert de firewall van deze computer. Macro Deck kan de regels ervan niet zien, dus controleer in dat programma of Macro Deck is toegestaan.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsPolicy" xml:space="preserve">
+    <value>De firewallregels van deze computer worden beheerd door je organisatie. Vraag je beheerder om Macro Deck toe te staan.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsProfileGap" xml:space="preserve">
+    <value>Windows Firewall staat Macro Deck niet toe op deze netwerken: {profiles}.</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Profile.Domain" xml:space="preserve">
+    <value>Domein</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Profile.Private" xml:space="preserve">
+    <value>Privé</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Profile.Public" xml:space="preserve">
+    <value>Openbaar</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Status.Fail" xml:space="preserve">
+    <value>Probleem</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Status.Pass" xml:space="preserve">
+    <value>Geslaagd</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Status.Warning" xml:space="preserve">
+    <value>Waarschuwing</value>
+  </data>
   <data name="Settings.Network.IdentityDescription" xml:space="preserve">
     <value>De Macro Deck-app toont dezelfde code wanneer een telefoon of tablet verbinding maakt door het adres van deze computer in te typen. Meld je daar alleen aan als beide overeenkomen.</value>
   </data>

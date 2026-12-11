@@ -18178,6 +18178,207 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
   <data name="Settings.Network.Description" xml:space="preserve">
     <value>Le port sur lequel Macro Deck écoute pour les téléphones, tablettes et navigateurs de ton réseau.</value>
   </data>
+  <data name="Settings.Network.Diagnostics.AddressesHeading" xml:space="preserve">
+    <value>Adresses réseau</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Check.Firewall" xml:space="preserve">
+    <value>Pare-feu</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Check.Rule" xml:space="preserve">
+    <value>Règle de pare-feu pour Macro Deck</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.Adapter" xml:space="preserve">
+    <value>Adaptateur</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.Address" xml:space="preserve">
+    <value>Adresse</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.Profile" xml:space="preserve">
+    <value>Profil réseau</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.QrCode" xml:space="preserve">
+    <value>Code QR</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.Type" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Description" xml:space="preserve">
+    <value>Quand un téléphone, une tablette ou un navigateur ne parvient pas à se connecter, la cause se trouve généralement sur cet ordinateur. Macro Deck vérifie ici les plus courantes.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Action" xml:space="preserve">
+    <value>Réparer la règle de pare-feu</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Busy" xml:space="preserve">
+    <value>La règle de pare-feu est déjà en cours de création. Confirme la demande de Windows.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.ConfirmHeading" xml:space="preserve">
+    <value>Autoriser Macro Deck dans le Pare-feu Windows ?</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.ConfirmMessage" xml:space="preserve">
+    <value>Macro Deck crée une règle du Pare-feu Windows qui permet aux appareils de tous les réseaux de l'atteindre. Les règles entrantes existantes pour Macro Deck, y compris les règles de blocage, sont remplacées. Windows demande ensuite l'autorisation d'administrateur. La demande mentionne Processeur de commandes Windows, qui exécute la commande du pare-feu.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Declined" xml:space="preserve">
+    <value>L'autorisation d'administrateur n'a pas été accordée, la règle de pare-feu n'a donc pas été créée.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Failed" xml:space="preserve">
+    <value>La règle de pare-feu n'a pas pu être créée.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Fixed" xml:space="preserve">
+    <value>La règle de pare-feu pour Macro Deck a été créée.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.NotAvailable" xml:space="preserve">
+    <value>La règle de pare-feu n'a pas besoin d'être réparée.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.TimedOut" xml:space="preserve">
+    <value>La demande de Windows n'a pas encore reçu de réponse. Elle est peut-être encore ouverte. Vérifie à nouveau une fois que tu y as répondu.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Waiting" xml:space="preserve">
+    <value>Confirme la demande de Windows…</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Heading" xml:space="preserve">
+    <value>Vérification de la connexion</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.InQrCode" xml:space="preserve">
+    <value>Dans le code QR</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.Container" xml:space="preserve">
+    <value>Réseau de conteneurs</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.Lan" xml:space="preserve">
+    <value>Réseau local</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.LinkLocal" xml:space="preserve">
+    <value>Adresse auto-attribuée</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.Virtual" xml:space="preserve">
+    <value>Adaptateur virtuel</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.Vpn" xml:space="preserve">
+    <value>VPN</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.LoadFailed" xml:space="preserve">
+    <value>La vérification de la connexion n'a pas pu être effectuée.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.NotInQrCode" xml:space="preserve">
+    <value>Pas dans le code QR</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.Http" xml:space="preserve">
+    <value>Macro Deck écoute sur le port {port} sans HTTPS.</value>
+    <comment>[port:int]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.HttpAndHttps" xml:space="preserve">
+    <value>Macro Deck écoute sur le port {port}, et sur le port {httpsPort} avec HTTPS.</value>
+    <comment>[port:int] [httpsPort:int]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.Https" xml:space="preserve">
+    <value>Macro Deck écoute sur le port {httpsPort} avec HTTPS.</value>
+    <comment>[httpsPort:int]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.Lan" xml:space="preserve">
+    <value>Le code QR contient les adresses réseau de cet ordinateur.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LanWithExcluded" xml:space="preserve">
+    <value>Le code QR contient les adresses réseau de cet ordinateur. Les adresses des adaptateurs virtuels et VPN sont exclues, car un téléphone ne peut généralement pas les joindre.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LinuxFirewalld" xml:space="preserve">
+    <value>firewalld est actif. Si les appareils ne peuvent pas se connecter, autorise dans firewalld le port sur lequel Macro Deck écoute.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LinuxNone" xml:space="preserve">
+    <value>Ni ufw ni firewalld n'est actif.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LinuxUfw" xml:space="preserve">
+    <value>ufw est actif. Si les appareils ne peuvent pas se connecter, autorise dans ufw le port sur lequel Macro Deck écoute.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LinuxUfwAndFirewalld" xml:space="preserve">
+    <value>ufw et firewalld sont actifs. Si les appareils ne peuvent pas se connecter, autorise dans les deux le port sur lequel Macro Deck écoute.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsAllowed" xml:space="preserve">
+    <value>Le pare-feu de macOS autorise les connexions entrantes vers Macro Deck.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsAllowedSigned" xml:space="preserve">
+    <value>Le pare-feu de macOS autorise Macro Deck, car c'est un logiciel signé.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsBlockAll" xml:space="preserve">
+    <value>Le pare-feu de macOS bloque toutes les connexions entrantes.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsBlocked" xml:space="preserve">
+    <value>Le pare-feu de macOS bloque les connexions entrantes vers Macro Deck.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsNotListed" xml:space="preserve">
+    <value>Macro Deck ne figure pas dans la liste du pare-feu de macOS. macOS demande s'il faut l'autoriser la première fois qu'un appareil se connecte.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsOff" xml:space="preserve">
+    <value>Le pare-feu de macOS est désactivé.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsOn" xml:space="preserve">
+    <value>Le pare-feu de macOS est activé.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.NoLanAddress" xml:space="preserve">
+    <value>Cet ordinateur n'a que des adresses d'adaptateurs virtuels ou VPN. Elles figurent dans le code QR, mais un téléphone de ton réseau ne peut généralement pas les joindre.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.None" xml:space="preserve">
+    <value>Cet ordinateur n'a aucune adresse réseau à laquelle un appareil pourrait se connecter.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.NotListening" xml:space="preserve">
+    <value>Macro Deck n'écoute pas sur le port {port}, les appareils ne peuvent donc pas se connecter.</value>
+    <comment>[port:int]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.OnlySelfAssigned" xml:space="preserve">
+    <value>Cet ordinateur n'a qu'une adresse auto-attribuée qui commence par 169.254 : il n'a pas reçu d'adresse du routeur. Vérifie le câble ou la connexion Wi-Fi.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.Unreadable" xml:space="preserve">
+    <value>Les paramètres du pare-feu de cet ordinateur n'ont pas pu être lus.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsAllowed" xml:space="preserve">
+    <value>Le Pare-feu Windows autorise Macro Deck sur ces réseaux : {profiles}.</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsBlockAll" xml:space="preserve">
+    <value>Le Pare-feu Windows bloque toutes les connexions entrantes sur ces réseaux, y compris celles des applications autorisées : {profiles}.</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsBlocked" xml:space="preserve">
+    <value>Une règle du Pare-feu Windows bloque Macro Deck sur ces réseaux : {profiles}. Une règle de blocage l'emporte sur une règle d'autorisation.</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsMissing" xml:space="preserve">
+    <value>Aucune règle du Pare-feu Windows n'autorise Macro Deck sur les réseaux par lesquels les appareils se connectent.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsOff" xml:space="preserve">
+    <value>Le Pare-feu Windows est désactivé pour les réseaux par lesquels les appareils se connectent.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsOn" xml:space="preserve">
+    <value>Le Pare-feu Windows est activé pour ces réseaux : {profiles}.</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsOtherProduct" xml:space="preserve">
+    <value>Un autre logiciel de sécurité gère le pare-feu de cet ordinateur. Macro Deck ne peut pas voir ses règles : vérifie dans ce logiciel que Macro Deck est autorisé.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsPolicy" xml:space="preserve">
+    <value>Les règles de pare-feu de cet ordinateur sont gérées par ton organisation. Demande à ton administrateur d'autoriser Macro Deck.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsProfileGap" xml:space="preserve">
+    <value>Le Pare-feu Windows n'autorise pas Macro Deck sur ces réseaux : {profiles}.</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Profile.Domain" xml:space="preserve">
+    <value>Domaine</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Profile.Private" xml:space="preserve">
+    <value>Privé</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Profile.Public" xml:space="preserve">
+    <value>Public</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Status.Fail" xml:space="preserve">
+    <value>Problème</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Status.Pass" xml:space="preserve">
+    <value>Réussi</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Status.Warning" xml:space="preserve">
+    <value>Avertissement</value>
+  </data>
   <data name="Settings.Network.IdentityDescription" xml:space="preserve">
     <value>L'app Macro Deck affiche le même code quand un téléphone ou une tablette se connecte en saisissant l'adresse de cet ordinateur. Connecte-toi seulement si les deux correspondent.</value>
   </data>

@@ -18179,6 +18179,207 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
   <data name="Settings.Network.Description" xml:space="preserve">
     <value>वह पोर्ट जिस पर Macro Deck आपके नेटवर्क के फ़ोन, टैबलेट और ब्राउज़र के कनेक्शन सुनता है।</value>
   </data>
+  <data name="Settings.Network.Diagnostics.AddressesHeading" xml:space="preserve">
+    <value>नेटवर्क पते</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Check.Firewall" xml:space="preserve">
+    <value>फ़ायरवॉल</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Check.Rule" xml:space="preserve">
+    <value>Macro Deck के लिए फ़ायरवॉल नियम</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.Adapter" xml:space="preserve">
+    <value>एडेप्टर</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.Address" xml:space="preserve">
+    <value>पता</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.Profile" xml:space="preserve">
+    <value>नेटवर्क प्रोफ़ाइल</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.QrCode" xml:space="preserve">
+    <value>QR कोड</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.Type" xml:space="preserve">
+    <value>प्रकार</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Description" xml:space="preserve">
+    <value>जब कोई फ़ोन, टैबलेट या ब्राउज़र कनेक्ट नहीं हो पाता, तो कारण आमतौर पर इसी कंप्यूटर पर होता है। Macro Deck यहाँ सबसे आम कारणों की जाँच करता है।</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Action" xml:space="preserve">
+    <value>फ़ायरवॉल नियम ठीक करें</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Busy" xml:space="preserve">
+    <value>फ़ायरवॉल नियम पहले से बनाया जा रहा है। Windows संकेत की पुष्टि करें।</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.ConfirmHeading" xml:space="preserve">
+    <value>Windows फ़ायरवॉल में Macro Deck को अनुमति दें?</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.ConfirmMessage" xml:space="preserve">
+    <value>Macro Deck एक Windows फ़ायरवॉल नियम बनाता है, जिससे हर नेटवर्क के डिवाइस उस तक पहुँच सकें। Macro Deck के मौजूदा आने वाले नियम, ब्लॉक करने वाले नियमों सहित, बदल दिए जाते हैं। फिर Windows व्यवस्थापक अनुमति माँगता है। संकेत में Windows Command Processor का नाम दिखता है, जो फ़ायरवॉल कमांड चलाता है।</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Declined" xml:space="preserve">
+    <value>व्यवस्थापक अनुमति नहीं दी गई, इसलिए फ़ायरवॉल नियम नहीं बनाया गया।</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Failed" xml:space="preserve">
+    <value>फ़ायरवॉल नियम नहीं बनाया जा सका।</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Fixed" xml:space="preserve">
+    <value>Macro Deck के लिए फ़ायरवॉल नियम बना दिया गया।</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.NotAvailable" xml:space="preserve">
+    <value>फ़ायरवॉल नियम को ठीक करने की ज़रूरत नहीं है।</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.TimedOut" xml:space="preserve">
+    <value>Windows संकेत का अभी तक जवाब नहीं दिया गया है। हो सकता है वह अभी भी खुला हो। जवाब देने के बाद फिर से जाँचें।</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Waiting" xml:space="preserve">
+    <value>Windows संकेत की पुष्टि करें…</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Heading" xml:space="preserve">
+    <value>कनेक्शन जाँच</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.InQrCode" xml:space="preserve">
+    <value>QR कोड में</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.Container" xml:space="preserve">
+    <value>कंटेनर नेटवर्क</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.Lan" xml:space="preserve">
+    <value>लोकल नेटवर्क</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.LinkLocal" xml:space="preserve">
+    <value>स्वतः निर्दिष्ट पता</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.Virtual" xml:space="preserve">
+    <value>वर्चुअल एडेप्टर</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.Vpn" xml:space="preserve">
+    <value>VPN</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.LoadFailed" xml:space="preserve">
+    <value>कनेक्शन जाँच नहीं चलाई जा सकी।</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.NotInQrCode" xml:space="preserve">
+    <value>QR कोड में नहीं</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.Http" xml:space="preserve">
+    <value>Macro Deck पोर्ट {port} पर HTTPS के बिना सुन रहा है।</value>
+    <comment>[port:int]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.HttpAndHttps" xml:space="preserve">
+    <value>Macro Deck पोर्ट {port} पर, और पोर्ट {httpsPort} पर HTTPS के साथ सुन रहा है।</value>
+    <comment>[port:int] [httpsPort:int]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.Https" xml:space="preserve">
+    <value>Macro Deck पोर्ट {httpsPort} पर HTTPS के साथ सुन रहा है।</value>
+    <comment>[httpsPort:int]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.Lan" xml:space="preserve">
+    <value>QR कोड में इस कंप्यूटर के नेटवर्क पते हैं।</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LanWithExcluded" xml:space="preserve">
+    <value>QR कोड में इस कंप्यूटर के नेटवर्क पते हैं। वर्चुअल और VPN एडेप्टर के पते छोड़ दिए गए हैं, क्योंकि फ़ोन आमतौर पर उन तक नहीं पहुँच सकता।</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LinuxFirewalld" xml:space="preserve">
+    <value>firewalld सक्रिय है। अगर डिवाइस कनेक्ट नहीं हो पाते, तो firewalld में वह पोर्ट अनुमत करें जिस पर Macro Deck सुनता है।</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LinuxNone" xml:space="preserve">
+    <value>न ufw सक्रिय है, न firewalld।</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LinuxUfw" xml:space="preserve">
+    <value>ufw सक्रिय है। अगर डिवाइस कनेक्ट नहीं हो पाते, तो ufw में वह पोर्ट अनुमत करें जिस पर Macro Deck सुनता है।</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LinuxUfwAndFirewalld" xml:space="preserve">
+    <value>ufw और firewalld दोनों सक्रिय हैं। अगर डिवाइस कनेक्ट नहीं हो पाते, तो दोनों में वह पोर्ट अनुमत करें जिस पर Macro Deck सुनता है।</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsAllowed" xml:space="preserve">
+    <value>macOS फ़ायरवॉल Macro Deck पर आने वाले कनेक्शन की अनुमति देता है।</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsAllowedSigned" xml:space="preserve">
+    <value>macOS फ़ायरवॉल Macro Deck को अनुमति देता है, क्योंकि यह हस्ताक्षरित सॉफ़्टवेयर है।</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsBlockAll" xml:space="preserve">
+    <value>macOS फ़ायरवॉल सभी आने वाले कनेक्शन ब्लॉक करता है।</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsBlocked" xml:space="preserve">
+    <value>macOS फ़ायरवॉल Macro Deck पर आने वाले कनेक्शन ब्लॉक करता है।</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsNotListed" xml:space="preserve">
+    <value>Macro Deck macOS फ़ायरवॉल की सूची में नहीं है। जब कोई डिवाइस पहली बार कनेक्ट होता है, तो macOS पूछता है कि इसे अनुमति देनी है या नहीं।</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsOff" xml:space="preserve">
+    <value>macOS फ़ायरवॉल बंद है।</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsOn" xml:space="preserve">
+    <value>macOS फ़ायरवॉल चालू है।</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.NoLanAddress" xml:space="preserve">
+    <value>इस कंप्यूटर के पास केवल वर्चुअल या VPN एडेप्टर के पते हैं। वे QR कोड में हैं, लेकिन आपके नेटवर्क का फ़ोन आमतौर पर उन तक नहीं पहुँच सकता।</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.None" xml:space="preserve">
+    <value>इस कंप्यूटर का कोई ऐसा नेटवर्क पता नहीं है जिससे कोई डिवाइस कनेक्ट हो सके।</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.NotListening" xml:space="preserve">
+    <value>Macro Deck पोर्ट {port} पर सुन नहीं रहा है, इसलिए डिवाइस कनेक्ट नहीं हो सकते।</value>
+    <comment>[port:int]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.OnlySelfAssigned" xml:space="preserve">
+    <value>इस कंप्यूटर के पास केवल 169.254 से शुरू होने वाला स्वतः असाइन किया गया पता है, यानी इसे राउटर से पता नहीं मिला। केबल या Wi-Fi कनेक्शन जांचें।</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.Unreadable" xml:space="preserve">
+    <value>इस कंप्यूटर की फ़ायरवॉल सेटिंग्स पढ़ी नहीं जा सकीं।</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsAllowed" xml:space="preserve">
+    <value>Windows फ़ायरवॉल इन नेटवर्क पर Macro Deck को अनुमति देता है: {profiles}।</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsBlockAll" xml:space="preserve">
+    <value>Windows फ़ायरवॉल इन नेटवर्क पर सभी आने वाले कनेक्शन ब्लॉक करता है, अनुमति वाले ऐप्स के भी: {profiles}।</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsBlocked" xml:space="preserve">
+    <value>Windows फ़ायरवॉल का एक नियम इन नेटवर्क पर Macro Deck को ब्लॉक करता है: {profiles}। ब्लॉक करने वाला नियम अनुमति देने वाले नियम पर भारी पड़ता है।</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsMissing" xml:space="preserve">
+    <value>जिन नेटवर्क से डिवाइस कनेक्ट होते हैं, उन पर Macro Deck को अनुमति देने वाला कोई Windows फ़ायरवॉल नियम नहीं है।</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsOff" xml:space="preserve">
+    <value>जिन नेटवर्क से डिवाइस कनेक्ट होते हैं, उन पर Windows फ़ायरवॉल बंद है।</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsOn" xml:space="preserve">
+    <value>Windows फ़ायरवॉल इन नेटवर्क के लिए चालू है: {profiles}।</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsOtherProduct" xml:space="preserve">
+    <value>इस कंप्यूटर का फ़ायरवॉल कोई दूसरा सुरक्षा प्रोग्राम प्रबंधित करता है। Macro Deck उसके नियम नहीं देख सकता, इसलिए उस प्रोग्राम में जाँचें कि Macro Deck को अनुमति है।</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsPolicy" xml:space="preserve">
+    <value>इस कंप्यूटर के फ़ायरवॉल नियम आपका संगठन प्रबंधित करता है। अपने व्यवस्थापक से Macro Deck को अनुमति देने के लिए कहें।</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsProfileGap" xml:space="preserve">
+    <value>Windows फ़ायरवॉल इन नेटवर्क पर Macro Deck को अनुमति नहीं देता: {profiles}।</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Profile.Domain" xml:space="preserve">
+    <value>डोमेन</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Profile.Private" xml:space="preserve">
+    <value>निजी</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Profile.Public" xml:space="preserve">
+    <value>सार्वजनिक</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Status.Fail" xml:space="preserve">
+    <value>समस्या</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Status.Pass" xml:space="preserve">
+    <value>सफल</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Status.Warning" xml:space="preserve">
+    <value>चेतावनी</value>
+  </data>
   <data name="Settings.Network.IdentityDescription" xml:space="preserve">
     <value>जब फ़ोन या टैबलेट इस कंप्यूटर का पता टाइप करके कनेक्ट होता है, तो Macro Deck ऐप वही कोड दिखाता है। वहाँ तभी साइन इन करें जब दोनों कोड मेल खाते हों।</value>
   </data>

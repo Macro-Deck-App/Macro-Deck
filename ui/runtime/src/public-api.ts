@@ -1247,6 +1247,7 @@ export {
   type GetHttpSettingsResponse,
   type GetLoggingSettingsResponse,
   type GetNativeUsbSettingsResponse,
+  type GetNetworkDiagnosticsResponse,
   type GetNetworkSettingsResponse,
   type GetOnboardingStateRequest,
   type GetOnboardingStateResponse,
@@ -1281,6 +1282,12 @@ export {
   type UpdateNetworkSettingsRequest,
   type UpdateNetworkSettingsResponse,
   type UpdateNetworkTlsCertificateRequest,
+  type FixNetworkFirewallResponse,
+  type NetworkAdapterKind,
+  type NetworkDiagnosticAddress,
+  type NetworkDiagnosticCheck,
+  type NetworkDiagnosticStatus,
+  type NetworkFirewallFixOutcome,
 } from './protocol/messages/settings';
 export {
   type GetStoreCatalogResponse,

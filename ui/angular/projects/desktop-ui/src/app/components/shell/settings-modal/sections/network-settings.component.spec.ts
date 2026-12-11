@@ -88,8 +88,10 @@ describe('NetworkSettingsComponent', () => {
       'updateNetworkSettings',
       'restartApplication',
       'onNotification',
+      'getNetworkDiagnostics',
     ]);
     api.onNotification.and.returnValue(EMPTY);
+    api.getNetworkDiagnostics.and.resolveTo({ checks: [], addresses: [], firewallFixAvailable: false });
     api.getConnectionInfo.and.resolveTo(connectionInfo);
     installApi();
     api.restartApplication.and.resolveTo({ success: true, supported: true, error: null });
