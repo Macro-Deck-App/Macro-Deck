@@ -132,6 +132,8 @@
     </shared-settings-row>
   </shared-settings-section>
 
+  <app-network-diagnostics />
+
   @if (loaded() && networkState(); as state) {
     <app-network-tls-settings
       [state]="state"

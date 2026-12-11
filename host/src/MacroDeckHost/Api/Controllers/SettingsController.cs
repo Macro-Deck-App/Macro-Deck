@@ -47,6 +47,12 @@ public class SettingsController : ControllerBase
 	private readonly IUiTransportMessageHandler<RegenerateTlsCertificateAuthorityRequest,
 		UpdateNetworkSettingsResponse> _regenerateTlsCertificateAuthority;
 
+	private readonly IUiTransportMessageHandler<GetNetworkDiagnosticsRequest, GetNetworkDiagnosticsResponse>
+		_getNetworkDiagnostics;
+
+	private readonly IUiTransportMessageHandler<FixNetworkFirewallRequest, FixNetworkFirewallResponse>
+		_fixNetworkFirewall;
+
 	private readonly IUiTransportMessageHandler<GetAdbSettingsRequest, GetAdbSettingsResponse> _getAdb;
 
 	private readonly IUiTransportMessageHandler<UpdateAdbSettingsRequest, UpdateAdbSettingsResponse> _updateAdb;
@@ -119,6 +125,9 @@ public class SettingsController : ControllerBase
 			reissueTlsCertificate,
 		IUiTransportMessageHandler<RegenerateTlsCertificateAuthorityRequest, UpdateNetworkSettingsResponse>
 			regenerateTlsCertificateAuthority,
+		IUiTransportMessageHandler<GetNetworkDiagnosticsRequest, GetNetworkDiagnosticsResponse>
+			getNetworkDiagnostics,
+		IUiTransportMessageHandler<FixNetworkFirewallRequest, FixNetworkFirewallResponse> fixNetworkFirewall,
 		IUiTransportMessageHandler<GetAdbSettingsRequest, GetAdbSettingsResponse> getAdb,
 		IUiTransportMessageHandler<UpdateAdbSettingsRequest, UpdateAdbSettingsResponse> updateAdb,
 		IUiTransportMessageHandler<RestartAdbServerRequest, RestartAdbServerResponse> restartAdbServer,
@@ -159,6 +168,8 @@ public class SettingsController : ControllerBase
 		_updateNetworkTlsCertificate = updateNetworkTlsCertificate;
 		_reissueTlsCertificate = reissueTlsCertificate;
 		_regenerateTlsCertificateAuthority = regenerateTlsCertificateAuthority;
+		_getNetworkDiagnostics = getNetworkDiagnostics;
+		_fixNetworkFirewall = fixNetworkFirewall;
 		_getAdb = getAdb;
 		_updateAdb = updateAdb;
 		_restartAdbServer = restartAdbServer;
@@ -242,6 +253,18 @@ public class SettingsController : ControllerBase
 	public Task<UpdateNetworkSettingsResponse> RegenerateTlsCertificateAuthority(CancellationToken ct)
 	{
 		return _regenerateTlsCertificateAuthority.Handle(new RegenerateTlsCertificateAuthorityRequest(), ct).AsTask();
+	}
+
+	[HttpGet("network/diagnostics")]
+	public Task<GetNetworkDiagnosticsResponse> GetNetworkDiagnostics(CancellationToken ct)
+	{
+		return _getNetworkDiagnostics.Handle(new GetNetworkDiagnosticsRequest(), ct).AsTask();
+	}
+
+	[HttpPost("network/diagnostics/firewall-fix")]
+	public Task<FixNetworkFirewallResponse> FixNetworkFirewall(CancellationToken ct)
+	{
+		return _fixNetworkFirewall.Handle(new FixNetworkFirewallRequest(), ct).AsTask();
 	}
 
 	[HttpGet("http")]

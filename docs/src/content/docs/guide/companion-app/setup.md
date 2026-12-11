@@ -71,8 +71,9 @@ such as many guest networks, hide the computer.
 ### Enter the address
 
 Choose **Enter address** and type the computer's address, the port and a name for the connection.
-**Settings > Network** in Macro Deck and the network panel list the addresses; the port is the **Listening
-port** there. Tap **Continue**.
+The network panel in Macro Deck lists the computer's local network addresses, and the connection check in
+**Settings > Network** lists every address, those of virtual and VPN adapters included; the port is the
+**Listening port** there. Tap **Continue**.
 
 ![Adding a connection by address on Android: host 192.168.1.20, port 8391 and the name Streaming Computer](../../../../assets/guide/companion/android-enter-address.png)
 

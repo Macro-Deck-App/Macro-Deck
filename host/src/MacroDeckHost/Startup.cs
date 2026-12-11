@@ -114,6 +114,7 @@ using MacroDeckHost.Infrastructure.Icons.AppIcons;
 using MacroDeckHost.Infrastructure.Lifecycle;
 using MacroDeckHost.Infrastructure.MusicPlayer;
 using MacroDeckHost.Infrastructure.Network.Discovery;
+using MacroDeckHost.Infrastructure.Network.Firewall;
 using MacroDeckHost.Infrastructure.Network.Tls;
 using MacroDeckHost.Infrastructure.Notifications;
 using MacroDeckHost.Infrastructure.Migration;
@@ -1174,6 +1175,7 @@ public class Startup
 
 		services.AddPublicTlsCertificateStore();
 		services.AddServiceAdvertisement();
+		services.AddNetworkDiagnostics();
 
 		// AddDataProtection registers its key manager and hosted service with TryAdd, so they resolve
 		// even though Program.cs's provider wins IDataProtectionProvider - and they would point at the

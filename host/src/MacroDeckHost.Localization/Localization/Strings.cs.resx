@@ -18178,6 +18178,207 @@ Tato přenosná kopie se neaktualizuje sama. Stáhněte přenosný ZIP z webu Ma
   <data name="Settings.Network.Description" xml:space="preserve">
     <value>Port, na kterém Macro Deck naslouchá telefonům, tabletům a prohlížečům v lokální síti.</value>
   </data>
+  <data name="Settings.Network.Diagnostics.AddressesHeading" xml:space="preserve">
+    <value>Síťové adresy</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Check.Firewall" xml:space="preserve">
+    <value>Brána firewall</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Check.Rule" xml:space="preserve">
+    <value>Pravidlo brány firewall pro Macro Deck</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.Adapter" xml:space="preserve">
+    <value>Adaptér</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.Address" xml:space="preserve">
+    <value>Adresa</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.Profile" xml:space="preserve">
+    <value>Síťový profil</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.QrCode" xml:space="preserve">
+    <value>QR kód</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.Type" xml:space="preserve">
+    <value>Typ</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Description" xml:space="preserve">
+    <value>Pokud se telefon, tablet nebo prohlížeč nemůže připojit, příčina bývá obvykle na tomto počítači. Macro Deck zde kontroluje ty nejčastější.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Action" xml:space="preserve">
+    <value>Opravit pravidlo brány firewall</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Busy" xml:space="preserve">
+    <value>Pravidlo brány firewall se již vytváří. Potvrďte výzvu systému Windows.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.ConfirmHeading" xml:space="preserve">
+    <value>Povolit Macro Deck v bráně Windows Firewall?</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.ConfirmMessage" xml:space="preserve">
+    <value>Macro Deck vytvoří pravidlo brány Windows Firewall, které zařízením v jakékoli síti umožní se k němu připojit. Stávající příchozí pravidla pro Macro Deck, včetně blokujících, budou nahrazena. Windows poté požádá o oprávnění správce. Výzva uvádí Procesor příkazů systému Windows, který spouští příkaz brány firewall.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Declined" xml:space="preserve">
+    <value>Oprávnění správce nebylo uděleno, pravidlo brány firewall proto nebylo vytvořeno.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Failed" xml:space="preserve">
+    <value>Pravidlo brány firewall nelze vytvořit.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Fixed" xml:space="preserve">
+    <value>Pravidlo brány firewall pro Macro Deck bylo vytvořeno.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.NotAvailable" xml:space="preserve">
+    <value>Pravidlo brány firewall není třeba opravovat.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.TimedOut" xml:space="preserve">
+    <value>Výzva systému Windows zatím nebyla zodpovězena. Možná je stále otevřená. Po jejím zodpovězení spusťte kontrolu znovu.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Waiting" xml:space="preserve">
+    <value>Potvrďte výzvu systému Windows…</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Heading" xml:space="preserve">
+    <value>Kontrola připojení</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.InQrCode" xml:space="preserve">
+    <value>V QR kódu</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.Container" xml:space="preserve">
+    <value>Síť kontejnerů</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.Lan" xml:space="preserve">
+    <value>Místní síť</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.LinkLocal" xml:space="preserve">
+    <value>Automaticky přiřazená adresa</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.Virtual" xml:space="preserve">
+    <value>Virtuální adaptér</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.Vpn" xml:space="preserve">
+    <value>VPN</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.LoadFailed" xml:space="preserve">
+    <value>Kontrolu připojení nelze spustit.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.NotInQrCode" xml:space="preserve">
+    <value>Není v QR kódu</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.Http" xml:space="preserve">
+    <value>Macro Deck naslouchá na portu {port} bez HTTPS.</value>
+    <comment>[port:int]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.HttpAndHttps" xml:space="preserve">
+    <value>Macro Deck naslouchá na portu {port} a na portu {httpsPort} s HTTPS.</value>
+    <comment>[port:int] [httpsPort:int]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.Https" xml:space="preserve">
+    <value>Macro Deck naslouchá na portu {httpsPort} s HTTPS.</value>
+    <comment>[httpsPort:int]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.Lan" xml:space="preserve">
+    <value>QR kód obsahuje síťové adresy tohoto počítače.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LanWithExcluded" xml:space="preserve">
+    <value>QR kód obsahuje síťové adresy tohoto počítače. Adresy virtuálních adaptérů a adaptérů VPN jsou vynechány, protože je telefon obvykle nedosáhne.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LinuxFirewalld" xml:space="preserve">
+    <value>firewalld je aktivní. Pokud se zařízení nemohou připojit, povolte ve firewalld port, na kterém Macro Deck naslouchá.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LinuxNone" xml:space="preserve">
+    <value>Není aktivní ufw ani firewalld.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LinuxUfw" xml:space="preserve">
+    <value>ufw je aktivní. Pokud se zařízení nemohou připojit, povolte v ufw port, na kterém Macro Deck naslouchá.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LinuxUfwAndFirewalld" xml:space="preserve">
+    <value>ufw a firewalld jsou aktivní. Pokud se zařízení nemohou připojit, povolte v obou port, na kterém Macro Deck naslouchá.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsAllowed" xml:space="preserve">
+    <value>Firewall systému macOS povoluje příchozí připojení k Macro Deck.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsAllowedSigned" xml:space="preserve">
+    <value>Firewall systému macOS povoluje Macro Deck, protože jde o podepsaný software.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsBlockAll" xml:space="preserve">
+    <value>Firewall systému macOS blokuje všechna příchozí připojení.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsBlocked" xml:space="preserve">
+    <value>Firewall systému macOS blokuje příchozí připojení k Macro Deck.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsNotListed" xml:space="preserve">
+    <value>Macro Deck není v seznamu firewallu systému macOS. macOS se zeptá, zda ho povolit, když se poprvé připojí zařízení.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsOff" xml:space="preserve">
+    <value>Firewall systému macOS je vypnutý.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsOn" xml:space="preserve">
+    <value>Firewall systému macOS je zapnutý.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.NoLanAddress" xml:space="preserve">
+    <value>Tento počítač má pouze adresy virtuálních adaptérů nebo adaptérů VPN. Jsou v QR kódu, ale telefon v místní síti je obvykle nedosáhne.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.None" xml:space="preserve">
+    <value>Tento počítač nemá žádnou síťovou adresu, ke které by se zařízení mohlo připojit.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.NotListening" xml:space="preserve">
+    <value>Macro Deck nenaslouchá na portu {port}, zařízení se proto nemohou připojit.</value>
+    <comment>[port:int]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.OnlySelfAssigned" xml:space="preserve">
+    <value>Tento počítač má jen automaticky přidělenou adresu začínající 169.254, takže nedostal adresu od routeru. Zkontrolujte kabel nebo připojení Wi-Fi.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.Unreadable" xml:space="preserve">
+    <value>Nastavení brány firewall tohoto počítače nelze přečíst.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsAllowed" xml:space="preserve">
+    <value>Brána Windows Firewall povoluje Macro Deck v těchto sítích: {profiles}.</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsBlockAll" xml:space="preserve">
+    <value>Brána Windows Firewall v těchto sítích blokuje všechna příchozí připojení, včetně povolených aplikací: {profiles}.</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsBlocked" xml:space="preserve">
+    <value>Pravidlo brány Windows Firewall blokuje Macro Deck v těchto sítích: {profiles}. Blokující pravidlo má přednost před povolujícím.</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsMissing" xml:space="preserve">
+    <value>Žádné pravidlo brány Windows Firewall nepovoluje Macro Deck v sítích, přes které se zařízení připojují.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsOff" xml:space="preserve">
+    <value>Brána Windows Firewall je vypnutá pro sítě, přes které se zařízení připojují.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsOn" xml:space="preserve">
+    <value>Brána Windows Firewall je zapnutá pro tyto sítě: {profiles}.</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsOtherProduct" xml:space="preserve">
+    <value>Bránu firewall tohoto počítače spravuje jiný bezpečnostní program. Macro Deck nevidí jeho pravidla, proto v tomto programu ověřte, že je Macro Deck povolen.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsPolicy" xml:space="preserve">
+    <value>Pravidla brány firewall tohoto počítače spravuje organizace. Požádejte správce o povolení aplikace Macro Deck.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsProfileGap" xml:space="preserve">
+    <value>Brána Windows Firewall nepovoluje Macro Deck v těchto sítích: {profiles}.</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Profile.Domain" xml:space="preserve">
+    <value>Doménová</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Profile.Private" xml:space="preserve">
+    <value>Soukromá</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Profile.Public" xml:space="preserve">
+    <value>Veřejná</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Status.Fail" xml:space="preserve">
+    <value>Problém</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Status.Pass" xml:space="preserve">
+    <value>V pořádku</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Status.Warning" xml:space="preserve">
+    <value>Varování</value>
+  </data>
   <data name="Settings.Network.IdentityDescription" xml:space="preserve">
     <value>Aplikace Macro Deck zobrazí stejný kód, když se telefon nebo tablet připojí zadáním adresy tohoto počítače. Přihlásit se tam je vhodné jen tehdy, když se oba kódy shodují.</value>
   </data>

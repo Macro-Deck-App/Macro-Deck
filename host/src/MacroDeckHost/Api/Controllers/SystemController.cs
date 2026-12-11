@@ -1,8 +1,6 @@
 using MacroDeckHost.Application.Auth;
-using System.Net;
-using System.Net.NetworkInformation;
-using System.Net.Sockets;
 using MacroDeckHost.Application.Configuration;
+using MacroDeckHost.Application.Network;
 using MacroDeckHost.Application.Rendering;
 using MacroDeckHost.Application.Services;
 using MacroDeckHost.Application.ThirdParty;
@@ -39,6 +37,7 @@ public class SystemController : ControllerBase
 	private readonly IHostListenerState _listenerState;
 	private readonly IHostIdentityKeyProvider _hostIdentity;
 	private readonly IThirdPartyNotices _thirdPartyNotices;
+	private readonly ILocalInterfaceAddressProvider _localAddresses;
 
 	public SystemController(
 		IUiTransportMessageHandler<GetVersionRequest, GetVersionResponse> getVersion,
@@ -53,7 +52,8 @@ public class SystemController : ControllerBase
 		IFontCatalog fontCatalog,
 		IHostListenerState listenerState,
 		IHostIdentityKeyProvider hostIdentity,
-		IThirdPartyNotices thirdPartyNotices)
+		IThirdPartyNotices thirdPartyNotices,
+		ILocalInterfaceAddressProvider localAddresses)
 	{
 		_getVersion = getVersion;
 		_getAboutInfo = getAboutInfo;
@@ -66,6 +66,7 @@ public class SystemController : ControllerBase
 		_listenerState = listenerState;
 		_hostIdentity = hostIdentity;
 		_thirdPartyNotices = thirdPartyNotices;
+		_localAddresses = localAddresses;
 	}
 
 	[HttpGet("version")]
@@ -127,7 +128,9 @@ public class SystemController : ControllerBase
 	[HttpGet("connection-info")]
 	public async Task<GetConnectionInfoResponse> GetConnectionInfo()
 	{
-		var endpoints = GetReachableIpv4Addresses()
+		var endpoints = ConnectAddresses.Select(_localAddresses.GetInterfaceAddresses())
+			.Addresses
+			.Select(address => address.Address.ToString())
 			.SelectMany(address => _listenerState.PublicEndpoints.Endpoints,
 				(address, endpoint) => new ConnectionEndpointDto
 				{
@@ -157,20 +160,6 @@ public class SystemController : ControllerBase
 		{
 			return null;
 		}
-	}
-
-	private static List<string> GetReachableIpv4Addresses()
-	{
-		return NetworkInterface.GetAllNetworkInterfaces()
-			.Where(nic =>
-				nic.OperationalStatus == OperationalStatus.Up
-				&& nic.NetworkInterfaceType != NetworkInterfaceType.Loopback)
-			.SelectMany(nic => nic.GetIPProperties().UnicastAddresses)
-			.Where(address => address.Address.AddressFamily == AddressFamily.InterNetwork
-				&& !IPAddress.IsLoopback(address.Address))
-			.Select(address => address.Address.ToString())
-			.Distinct()
-			.ToList();
 	}
 
 	[HttpGet("application-focus")]

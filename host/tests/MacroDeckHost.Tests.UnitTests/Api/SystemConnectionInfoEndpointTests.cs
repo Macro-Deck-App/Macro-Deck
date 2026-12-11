@@ -1,8 +1,10 @@
 using System.Net;
+using System.Net.NetworkInformation;
 using System.Security.Cryptography;
 using System.Text.Json;
 using MacroDeckHost.Application.Auth;
 using MacroDeckHost.Application.Configuration;
+using MacroDeckHost.Application.Network;
 using MacroDeckHost.Application.Paths;
 using MacroDeckHost.Application.Services;
 using MacroDeckHost.Infrastructure.Persistence;
@@ -164,9 +166,43 @@ public class SystemConnectionInfoEndpointTests
 		await host.StopAsync();
 	}
 
-	private static async Task<List<(string Address, int Port, bool Ssl)>> GetEndpoints(PublicEndpointSet configured)
+	[Test]
+	public async Task Connection_info_leaves_out_vpn_and_virtual_addresses_while_a_lan_address_exists()
 	{
-		using var host = await StartHost(configured);
+		var addresses = new FixedAddresses(Address("192.168.20.13", NetworkAdapterKind.Lan),
+			Address("100.123.95.52", NetworkAdapterKind.Vpn),
+			Address("172.27.48.1", NetworkAdapterKind.Virtual));
+
+		var endpoints = await GetEndpoints(PublicEndpointSet.HttpOnly(PublicHttpPort), addresses);
+
+		Assert.That(endpoints.Select(e => e.Address), Is.EqualTo(new[] { "192.168.20.13" }));
+	}
+
+	[Test]
+	public async Task Connection_info_offers_a_vpn_address_when_it_is_the_only_one()
+	{
+		var addresses = new FixedAddresses(Address("100.123.95.52", NetworkAdapterKind.Vpn));
+
+		var endpoints = await GetEndpoints(PublicEndpointSet.HttpOnly(PublicHttpPort), addresses);
+
+		Assert.That(endpoints.Select(e => e.Address), Is.EqualTo(new[] { "100.123.95.52" }));
+	}
+
+	private static LocalInterfaceAddress Address(string address, NetworkAdapterKind kind)
+	{
+		return new LocalInterfaceAddress(IPAddress.Parse(address),
+			string.Empty,
+			kind.ToString(),
+			kind.ToString(),
+			NetworkInterfaceType.Ethernet,
+			kind);
+	}
+
+	private static async Task<List<(string Address, int Port, bool Ssl)>> GetEndpoints(
+		PublicEndpointSet configured,
+		ILocalInterfaceAddressProvider? addresses = null)
+	{
+		using var host = await StartHost(configured, addresses: addresses);
 		using var client = host.GetTestClient();
 
 		var response = await client.GetAsync("/api/system/connection-info");
@@ -189,7 +225,8 @@ public class SystemConnectionInfoEndpointTests
 
 	private static async Task<IHost> StartHost(
 		PublicEndpointSet publicEndpoints,
-		IHostIdentityKeyProvider? identity = null)
+		IHostIdentityKeyProvider? identity = null,
+		ILocalInterfaceAddressProvider? addresses = null)
 	{
 		var listenerState = new FakeHostListenerState { PublicEndpoints = publicEndpoints };
 
@@ -211,6 +248,12 @@ public class SystemConnectionInfoEndpointTests
 					{
 						services.RemoveAll<IHostIdentityKeyProvider>();
 						services.AddSingleton(identity);
+					}
+
+					if (addresses is not null)
+					{
+						services.RemoveAll<ILocalInterfaceAddressProvider>();
+						services.AddSingleton(addresses);
 					}
 				});
 			})
@@ -240,6 +283,14 @@ public class SystemConnectionInfoEndpointTests
 				});
 				next(app);
 			};
+		}
+	}
+
+	private sealed class FixedAddresses(params LocalInterfaceAddress[] addresses) : ILocalInterfaceAddressProvider
+	{
+		public IReadOnlyList<LocalInterfaceAddress> GetInterfaceAddresses()
+		{
+			return addresses;
 		}
 	}
 

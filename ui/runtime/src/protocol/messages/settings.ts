@@ -149,6 +149,38 @@ export interface UpdateNetworkSettingsResponse extends GetNetworkSettingsRespons
   error: string | null;
 }
 
+export type NetworkDiagnosticStatus = 'pass' | 'warning' | 'fail';
+export type NetworkAdapterKind = 'lan' | 'virtual' | 'container' | 'vpn' | 'linkLocal';
+export type NetworkFirewallFixOutcome = 'fixed' | 'declined' | 'failed' | 'timedOut' | 'busy' | 'notAvailable';
+
+export interface NetworkDiagnosticCheck {
+  id: string;
+  status: NetworkDiagnosticStatus;
+  outcome: string;
+  parameters: Record<string, string>;
+  docsAnchor: string;
+}
+
+export interface NetworkDiagnosticAddress {
+  address: string;
+  adapterName: string;
+  adapterDescription: string;
+  kind: NetworkAdapterKind;
+  offeredToDevices: boolean;
+  profile: string | null;
+}
+
+export interface GetNetworkDiagnosticsResponse {
+  checks: NetworkDiagnosticCheck[];
+  addresses: NetworkDiagnosticAddress[];
+  firewallFixAvailable: boolean;
+}
+
+export interface FixNetworkFirewallResponse {
+  outcome: NetworkFirewallFixOutcome;
+  diagnostics: GetNetworkDiagnosticsResponse;
+}
+
 export interface UpdateNetworkTlsCertificateRequest {
   certificatePem: string;
   privateKeyPem: string;
