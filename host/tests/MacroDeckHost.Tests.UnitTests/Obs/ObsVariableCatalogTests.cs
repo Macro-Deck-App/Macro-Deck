@@ -600,6 +600,112 @@ internal sealed class ObsVariableCatalogTests
 	}
 
 	[Test]
+	public async Task Cyrillic_scene_items_suggest_distinct_readable_names()
+	{
+		var client = new FakeObsClient
+		{
+			IsConnected = true,
+			SceneNames = ["Сцена"],
+			SceneItems = { ["Сцена"] = ["Міллер", "Хекс"] }
+		};
+		var runtime = CreateRuntime(client);
+		var provider = new ObsVariableCatalog(() => [runtime]);
+
+		var miller = await SceneItemVisibleNameAsync(provider, runtime.Id, "Сцена", "Міллер");
+		var kheks = await SceneItemVisibleNameAsync(provider, runtime.Id, "Сцена", "Хекс");
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(VariableNames.Sanitize(miller), Is.EqualTo("obs_stsena_miller_visible"));
+			Assert.That(VariableNames.Sanitize(kheks), Is.EqualTo("obs_stsena_kheks_visible"));
+		});
+	}
+
+	[Test]
+	public async Task Accented_greek_and_latin_names_fold_to_their_base_letters()
+	{
+		var client = new FakeObsClient
+		{
+			IsConnected = true,
+			SceneNames = ["Σκηνή"],
+			SceneItems = { ["Σκηνή"] = ["Ünter Ström"] }
+		};
+		var runtime = CreateRuntime(client);
+		var provider = new ObsVariableCatalog(() => [runtime]);
+
+		var name = await SceneItemVisibleNameAsync(provider, runtime.Id, "Σκηνή", "Ünter Ström");
+
+		Assert.That(VariableNames.Sanitize(name), Is.EqualTo("obs_skini_unter_strom_visible"));
+	}
+
+	[Test]
+	public async Task Ascii_names_keep_their_suggested_name()
+	{
+		var client = new FakeObsClient
+		{
+			IsConnected = true,
+			SceneNames = ["Gameplay"],
+			SceneItems = { ["Gameplay"] = ["Main Camera (4K)"] }
+		};
+		var runtime = CreateRuntime(client);
+		var provider = new ObsVariableCatalog(() => [runtime]);
+
+		var name = await SceneItemVisibleNameAsync(provider, runtime.Id, "Gameplay", "Main Camera (4K)");
+
+		Assert.That(name, Is.EqualTo("obs_gameplay_main_camera__4k__visible"));
+	}
+
+	[Test]
+	public async Task Names_without_a_latin_spelling_stay_distinct_and_stable()
+	{
+		var client = new FakeObsClient
+		{
+			IsConnected = true,
+			SceneNames = ["场景"],
+			SceneItems = { ["场景"] = ["摄像头", "麦克风", "🎤", "🎵"] }
+		};
+		var runtime = CreateRuntime(client);
+		var provider = new ObsVariableCatalog(() => [runtime]);
+		var items = new[] { "摄像头", "麦克风", "🎤", "🎵" };
+
+		var names = new List<string>();
+		foreach (var item in items)
+		{
+			names.Add(VariableNames.Sanitize(await SceneItemVisibleNameAsync(provider, runtime.Id, "场景", item)));
+		}
+
+		var again = await SceneItemVisibleNameAsync(new ObsVariableCatalog(() => [runtime]), runtime.Id, "场景", "摄像头");
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(names, Is.Unique);
+			Assert.That(names.Select(VariableNames.IsValid), Is.All.True);
+			Assert.That(VariableNames.Sanitize(again), Is.EqualTo(names[0]));
+		});
+	}
+
+	[Test]
+	public async Task Cyrillic_filter_names_suggest_distinct_names()
+	{
+		var client = new FakeObsClient
+		{
+			IsConnected = true,
+			InputNames = ["Мікрофон"],
+			SourceFilters = { ["Мікрофон"] = ["Шумоподавлення", "Компресор"] }
+		};
+		var runtime = CreateRuntime(client);
+		var provider = new ObsVariableCatalog(() => [runtime]);
+
+		var names = (await DiscoverTreeAsync(provider))
+			.Where(definition => definition.Id!.EndsWith("/enabled", StringComparison.Ordinal))
+			.Select(definition => VariableNames.Sanitize(definition.Name))
+			.ToList();
+
+		Assert.That(names,
+			Is.EquivalentTo(new[] { "obs_mikrofon_shumopodavlennya_enabled", "obs_mikrofon_kompresor_enabled" }));
+	}
+
+	[Test]
 	public async Task Active_and_showing_differ()
 	{
 		var client = new FakeObsClient
@@ -916,6 +1022,19 @@ internal sealed class ObsVariableCatalogTests
 		var containerId = await InputContainerIdAsync(provider, runtimeId, inputName);
 		var leaves = await DiscoverAllAsync(provider, containerId);
 		return leaves.Single(leaf => leaf.DisplayName.Literal == leafName).Id!;
+	}
+
+	private static async Task<string> SceneItemVisibleNameAsync(
+		ObsVariableCatalog provider,
+		Guid runtimeId,
+		string sceneName,
+		string itemName)
+	{
+		var sceneId = await SceneContainerIdAsync(provider, runtimeId, sceneName);
+		var items = await DiscoverAllAsync(provider, sceneId);
+		var itemContainer = items.Single(item => item.DisplayName.Literal == itemName);
+		var leaves = await DiscoverAllAsync(provider, itemContainer.Id!);
+		return leaves.Single(leaf => leaf.DisplayName.Literal == "visible").Name!;
 	}
 
 	private static async Task<string> SceneItemLeafIdAsync(
