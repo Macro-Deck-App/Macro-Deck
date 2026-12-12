@@ -374,6 +374,18 @@ export interface GetStoreRatingsResponse {
   ratings: Record<string, StoreRatingSummaryBody>;
 }
 
+export type StoreQualityClassification = 'Excellent' | 'Good' | 'Fair' | 'Poor';
+
+export interface StoreQualityScoreBody {
+  score: number;
+  classification: StoreQualityClassification;
+}
+
+export interface GetStoreQualityScoresResponse {
+  available: boolean;
+  scores: Record<string, StoreQualityScoreBody>;
+}
+
 export interface GetStoreInstallsResponse {
   available: boolean;
   installs: Record<string, number>;

@@ -126,12 +126,13 @@ describe('StorePageComponent', () => {
     api = jasmine.createSpyObj<ApiService>('ApiService', [
       'onNotification', 'getStoreCatalog', 'refreshStoreRegistry', 'getStoreOperations', 'installStoreExtension',
       'retryStoreOperation', 'getStoreExtensionIconUrl', 'uninstallStoreExtension', 'getStoreStatus', 'getStoreRatings',
-      'getStoreInstalls', 'getStoreCategories',
+      'getStoreInstalls', 'getStoreQualityScores', 'getStoreCategories',
     ]);
     api.getStoreCategories.and.callFake(() => catalog.categories === 'unsupported'
       ? Promise.reject(new Error('404'))
       : Promise.resolve({ categories: catalog.categories ?? [] }));
     api.getStoreRatings.and.resolveTo({ available: false, ratings: {} });
+    api.getStoreQualityScores.and.resolveTo({ available: false, scores: {} });
     api.getStoreInstalls.and.callFake(() => Promise.resolve(catalog.installs
       ? { available: true, installs: catalog.installs }
       : { available: false, installs: {} }));

@@ -96,6 +96,35 @@ internal sealed class MeldVariableCatalogTests
 					|| id.EndsWith("/muted", StringComparison.Ordinal))));
 	}
 
+	[Test]
+	public async Task Cyrillic_track_names_suggest_distinct_readable_names()
+	{
+		const string cyrillicSession =
+			"""
+			{"items":{
+			"track1":{"name":"Музика","muted":false,"monitoring":false,"type":"track"},
+			"track2":{"name":"Голос","muted":false,"monitoring":false,"type":"track"}
+			}}
+			""";
+		var client = new FakeQWebChannelClient();
+		client.Objects["meld"] = FakeQWebChannelClient.BuildMeldObjectInfo(sessionJson: cyrillicSession);
+		using var connection = new MeldConnection(() => client, _uri);
+		connection.Start();
+		await WaitForAsync(() => connection.IsConnected, "the connection to come up");
+		var catalog = new MeldVariableCatalog(() => connection);
+
+		var names = new List<string>();
+		foreach (var track in (await catalog.DiscoverAsync(new VariableCatalogQuery())).Items)
+		{
+			var leaves = await catalog.DiscoverAsync(new VariableCatalogQuery { ParentId = track.Id });
+			names.Add(VariableNames.Sanitize(leaves.Items
+				.Single(leaf => leaf.Id!.EndsWith("/gain", StringComparison.Ordinal))
+				.Name));
+		}
+
+		Assert.That(names, Is.EquivalentTo(new[] { "meld_muzika_gain", "meld_golos_gain" }));
+	}
+
 	private static async Task<string> GainIdAsync(MeldVariableCatalog catalog, MeldConnection connection)
 	{
 		_ = connection;

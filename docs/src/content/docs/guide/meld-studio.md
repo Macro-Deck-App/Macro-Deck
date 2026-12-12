@@ -105,7 +105,8 @@ removed it in Meld Studio, the action fails and says so: pick it again.
 | `meld_api_version` | The version of Meld Studio's API |
 
 Each audio track also offers **Gain**, **Muted** and **Monitoring** under **Unbound variables**. Bind the
-ones you need, as described in [Variables](/guide/variables/).
+ones you need, as described in [Variables](/guide/variables/). The suggested name comes from the track name,
+with Cyrillic and Greek letters spelled in Latin letters: a track named `Голос` gives `meld_golos_gain`.
 
 ## Events
 

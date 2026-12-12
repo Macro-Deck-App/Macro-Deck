@@ -60,8 +60,10 @@ Signing in with OAuth, the browser sign-in that Google Calendar and Outlook Cale
 yet, so accounts that only allow that cannot be connected for now.
 
 To add another account or another folder of the same account, choose **Add configuration** on the Email
-(IMAP) page. A folder that is already connected is refused. Macro Deck keeps a connection open and hears
-about new mail within seconds when the server supports it, and checks every minute when it does not. When
+(IMAP) page. A folder that is already connected is refused. Macro Deck keeps a connection open for every
+folder and hears about new mail within seconds when the server supports it, and checks every minute when it
+does not. Providers limit how many connections one account may keep open at once, shared with your other mail
+apps, so connect only the folders you need. When
 the server refuses the password later, for example after you changed it, **Integrations** shows **Email
 sign-in failed** for the account: choose **Edit connection** next to the account and enter the current
 password or a new app password. See [Troubleshooting](/guide/troubleshooting/#email-sign-in-failed) for other problems.

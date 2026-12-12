@@ -1,5 +1,4 @@
 using System.Globalization;
-using System.Text;
 using MacroDeck.Sdk.Actions;
 using MacroDeck.Sdk.Variables;
 using MacroDeckHost.Integrations.Meld.Connections;
@@ -259,19 +258,8 @@ internal sealed class MeldVariableCatalog
 
 	private static string SuggestedName(string trackId, string? name, string? leaf)
 	{
-		var head = "meld_" + Sanitize(name is { Length: > 0 } ? name : trackId);
+		var head = "meld_" + VariableNameHints.Sanitize(name is { Length: > 0 } ? name : trackId);
 		return leaf is null ? head : head + "_" + leaf;
-	}
-
-	private static string Sanitize(string value)
-	{
-		var builder = new StringBuilder(value.Length);
-		foreach (var character in value.ToLowerInvariant())
-		{
-			builder.Append(char.IsAsciiLetterLower(character) || char.IsAsciiDigit(character) ? character : '_');
-		}
-
-		return builder.ToString();
 	}
 
 	private static ParsedId? Parse(string id)

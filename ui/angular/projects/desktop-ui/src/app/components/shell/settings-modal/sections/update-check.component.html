@@ -6,18 +6,20 @@
       <p class="update__note">{{ 'macrodeck.app:Settings.Update.UnsupportedNote' | translate }}</p>
     } @else {
       <shared-settings-row [label]="'macrodeck.app:Settings.Update.SoftwareUpdateLabel' | translate" [description]="statusText()">
-        @if (showDetails()) {
-          <shared-button variant="secondary" (click)="openDetails()">
-            {{ 'macrodeck.app:Settings.Update.ViewDetailsAction' | translate }}
+        <shared-button-group wrap>
+          @if (showDetails()) {
+            <shared-button variant="primary" (click)="openDetails()">
+              {{ 'macrodeck.app:Settings.Update.ViewDetailsAction' | translate }}
+            </shared-button>
+          }
+          <shared-button
+            variant="secondary"
+            [loading]="updates.phase() === 'checking'"
+            [disabled]="updates.phase() === 'checking'"
+            (click)="check()">
+            {{ checkLabel() }}
           </shared-button>
-        }
-        <shared-button
-          variant="secondary"
-          [loading]="updates.phase() === 'checking'"
-          [disabled]="updates.phase() === 'checking'"
-          (click)="check()">
-          {{ checkLabel() }}
-        </shared-button>
+        </shared-button-group>
       </shared-settings-row>
       @if (channelKnown()) {
         <p class="update__meta">

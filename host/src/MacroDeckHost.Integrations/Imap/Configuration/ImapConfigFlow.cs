@@ -137,6 +137,7 @@ internal sealed class ImapConfigFlow : IConfigFlow
 				ImapFailure.FolderNotFound => new TestFailure(ImapConfigKeys.Folder,
 					Strings.FolderNotFound(settings.Folder)),
 				ImapFailure.Certificate => new TestFailure(null, Strings.CertificateFailed(settings.Host)),
+				ImapFailure.Refused => new TestFailure(null, Strings.ServerRefused(settings.Host, ex.Message)),
 				_ => new TestFailure(null,
 					Strings.ConnectionFailed(settings.Host,
 						settings.Port.ToString(CultureInfo.InvariantCulture)))

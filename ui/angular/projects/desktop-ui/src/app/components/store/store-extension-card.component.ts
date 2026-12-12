@@ -5,7 +5,9 @@ import { AppStrings, StoreCatalogItemBody, StoreOperationBody } from '@macro-dec
 import { ApiService, LocalizationService, TranslatePipe } from '@shared';
 import { PluginRuntimeService } from '../../services/plugin-runtime.service';
 import { StoreRatingsService } from '../../services/store-ratings.service';
+import { TooltipDirective } from '../overlay/tooltip/tooltip.directive';
 import { storeFreshness } from '../../util/store-badges';
+import { storeQualityDescriptionId, storeQualityScoreDisplay } from '../../util/store-quality-score';
 import { formatStoreCount, formatStoreInstallCount, formatStoreRating } from '../../util/store-rating-format';
 import { storeKindIcon, storeKindLabelKey, storeTrustLabelKey } from '../../util/store-operation-display';
 import { StoreInstallButtonComponent } from './store-install-button.component';
@@ -14,7 +16,7 @@ import { StoreRatingStarsComponent } from './store-rating-stars.component';
 @Component({
   selector: 'shared-store-extension-card',
   standalone: true,
-  imports: [NgTemplateOutlet, RouterLink, StoreInstallButtonComponent, StoreRatingStarsComponent, TranslatePipe],
+  imports: [NgTemplateOutlet, RouterLink, StoreInstallButtonComponent, StoreRatingStarsComponent, TooltipDirective, TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './store-extension-card.component.html',
   styleUrls: ['./store-extension-card.component.scss'],
@@ -136,6 +138,10 @@ export class StoreExtensionCardComponent {
       }),
     };
   });
+
+  protected readonly qualityScore = computed(() =>
+    storeQualityScoreDisplay(this.ratings.qualityScores().get(this.item().id), this.localization));
+  protected readonly qualityDescriptionId = storeQualityDescriptionId();
 
   constructor() {
     effect(() => {

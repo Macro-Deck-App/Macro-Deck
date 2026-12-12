@@ -8546,6 +8546,9 @@
   <data name="Integrations.Imap.Config.SecurityStartTls" xml:space="preserve">
     <value>STARTTLS</value>
   </data>
+  <data name="Integrations.Imap.Config.ServerRefused" xml:space="preserve">
+    <value>رفض {host} تسجيل الدخول: {message}</value>
+  </data>
   <data name="Integrations.Imap.Config.SignInRejected" xml:space="preserve">
     <value>رفض الخادم اسم المستخدم أو كلمة المرور. إذا كان حسابك يستخدم التحقق بخطوتين، فاستخدم كلمة مرور للتطبيق.</value>
   </data>
@@ -8570,6 +8573,12 @@
   <data name="Integrations.Imap.Issues.FolderNotFoundTitle" xml:space="preserve">
     <value>مجلد البريد مفقود لـ {account}</value>
   </data>
+  <data name="Integrations.Imap.Issues.ServerRefusedDescription" xml:space="preserve">
+    <value>ردّ خادم البريد: {message} يواصل Macro Deck المحاولة. إذا ذكر عددًا كبيرًا جدًا من الاتصالات، فأغلق تطبيقات البريد الأخرى التي تستخدم هذا الحساب أو أزل هنا المجلدات غير اللازمة: لكل مجلد اتصال خاص به.</value>
+  </data>
+  <data name="Integrations.Imap.Issues.ServerRefusedTitle" xml:space="preserve">
+    <value>خادم البريد يرفض اتصال {account}</value>
+  </data>
   <data name="Integrations.Imap.Issues.SignInFailedDescription" xml:space="preserve">
     <value>رفض خادم البريد اسم المستخدم أو كلمة المرور المحفوظين. اختر «تعديل الاتصال» بجانب الحساب وأدخل كلمة المرور الحالية أو كلمة مرور للتطبيق.</value>
   </data>
@@ -8587,6 +8596,9 @@
   </data>
   <data name="Integrations.Imap.Status.FolderNotFound" xml:space="preserve">
     <value>لم يعد المجلد {folder} موجودًا.</value>
+  </data>
+  <data name="Integrations.Imap.Status.ServerRefused" xml:space="preserve">
+    <value>رفض {host} الاتصال: {message} يواصل Macro Deck المحاولة.</value>
   </data>
   <data name="Integrations.Imap.Status.SignInFailed" xml:space="preserve">
     <value>فشل تسجيل الدخول. اختر «تعديل الاتصال» بجانب الحساب وأدخل كلمة المرور الحالية أو كلمة مرور للتطبيق.</value>
@@ -20130,6 +20142,27 @@
   </data>
   <data name="Store.PublisherVerified" xml:space="preserve">
     <value>الناشر موثّق</value>
+  </data>
+  <data name="Store.QualityScore.Badge" xml:space="preserve">
+    <value>{score} · {classification}</value>
+  </data>
+  <data name="Store.QualityScore.Classification.Excellent" xml:space="preserve">
+    <value>ممتاز</value>
+  </data>
+  <data name="Store.QualityScore.Classification.Good" xml:space="preserve">
+    <value>جيد</value>
+  </data>
+  <data name="Store.QualityScore.Classification.Fair" xml:space="preserve">
+    <value>مقبول</value>
+  </data>
+  <data name="Store.QualityScore.Classification.Poor" xml:space="preserve">
+    <value>ضعيف</value>
+  </data>
+  <data name="Store.QualityScore.Explanation" xml:space="preserve">
+    <value>تُحسب تلقائيًا من التقييمات والصيانة والتوافق والفحوصات التلقائية والتوثيق والشعبية. إنها مؤشر وليست حكمًا على الأمان.</value>
+  </data>
+  <data name="Store.QualityScore.Summary" xml:space="preserve">
+    <value>درجة الجودة {score} من 100: {classification}</value>
   </data>
   <data name="Store.Queued" xml:space="preserve">
     <value>في الانتظار</value>

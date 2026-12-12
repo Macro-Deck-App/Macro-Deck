@@ -147,6 +147,11 @@ The OBS variables also offer values for single inputs, scenes and filters, such 
 its volume, whether a source is visible in a scene and whether a filter is enabled. See
 [Changes show up quickly](#changes-show-up-quickly).
 
+When you bind one of them, Macro Deck suggests a name built from the scene, source or filter name. Cyrillic
+and Greek letters are spelled in Latin letters, so `Хекс` in the scene `Сцена` gives
+`obs_stsena_kheks_visible`. A name in another script, or made of emoji, gets a short code instead, so every
+source still gets its own name. You can change the suggestion before you bind.
+
 ## Changing what a source shows
 
 The action **Set Input Setting** changes one setting of an OBS source. Choose the source under **Input**,

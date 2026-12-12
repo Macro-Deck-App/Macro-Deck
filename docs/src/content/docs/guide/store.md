@@ -60,8 +60,8 @@ bottom of every Store page open them, next to the imprint and privacy policy. **
 **Discover** opens with a search box and a chip for each kind of item (**All**, **Plugins**, **Icon packs**)
 with how many there are. Under those, a chip for each Store category that has items of that kind, such as
 **Music** or **Streaming**, lists only that category; choose it again to see everything. Below it, every item
-is listed as a card showing its kind, rating, installs and whether it is **New** (published in the last 30
-days) or recently **Updated**. The list is sorted by **Most popular** unless you pick another order or search.
+is listed as a card showing its kind, rating, installs, quality score and whether it is **New** (published in
+the last 30 days) or recently **Updated**. The list is sorted by **Most popular** unless you pick another order or search.
 Once the Store has enough items, rows for **Featured**, **Popular** and **New & updated** appear above the
 list, each item in at most one row. Searching also finds items by their tags. **Only available for this
 platform** hides items that do not run on your computer, and it stays on until you turn it off; a note says
@@ -164,6 +164,14 @@ with Macro Deck Connect under **Settings > Account** and install the item first:
 installed can be rated. When you sign in, and whenever you install something while signed in, Macro
 Deck records your installed Store items for your account so you can rate them. If ratings or install
 counts cannot be reached, the Store keeps working without them.
+
+Store items also show a quality score from 0 to 100, with a coloured dot for its class: green for
+**Excellent**, blue for **Good**, orange for **Fair** and red for **Poor**. An item's page names the class
+next to the score. Hold the pointer over the score for a short explanation. The score is
+calculated automatically from the item's ratings, how well it is maintained, its compatibility, automated
+checks, its documentation and how popular it is. It is a hint and nothing more: it is no security verdict,
+and it does not change how the Store sorts, filters or recommends items. An item with too little data for a
+score, such as a brand-new one, shows none. Like ratings, the score is left out when it cannot be reached.
 
 While you are signed in, Macro Deck occasionally asks you to rate one of your installed Store items. The
 dialog shows the item and five stars; choose a star and **Submit** to send the rating, or add a written

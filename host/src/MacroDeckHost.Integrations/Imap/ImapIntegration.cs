@@ -34,7 +34,10 @@ public sealed class ImapIntegration
 
 	internal const string FolderIssuePrefix = "folder-not-found:";
 
-	private static readonly string[] _issuePrefixes = [SignInIssuePrefix, CertificateIssuePrefix, FolderIssuePrefix];
+	internal const string RefusedIssuePrefix = "server-refused:";
+
+	private static readonly string[] _issuePrefixes =
+		[SignInIssuePrefix, CertificateIssuePrefix, FolderIssuePrefix, RefusedIssuePrefix];
 
 	private static readonly ILogger _logger = IntegrationLog.For<ImapIntegration>(IntegrationId);
 	private static readonly byte[] _icon = LoadIcon();
@@ -241,6 +244,13 @@ public sealed class ImapIntegration
 				Id = FolderIssuePrefix + entryId,
 				Title = Strings.Issues.FolderNotFoundTitle(connection.Title),
 				Description = Strings.Issues.FolderNotFoundDescription(connection.Settings.Folder),
+				Severity = IntegrationIssueSeverity.Warning
+			},
+			ImapFailure.Refused => new IntegrationIssue
+			{
+				Id = RefusedIssuePrefix + entryId,
+				Title = Strings.Issues.ServerRefusedTitle(connection.Title),
+				Description = Strings.Issues.ServerRefusedDescription(connection.ServerMessage ?? string.Empty),
 				Severity = IntegrationIssueSeverity.Warning
 			},
 			_ => null
