@@ -18179,6 +18179,207 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
   <data name="Settings.Network.Description" xml:space="preserve">
     <value>Macro Deck'in ağınızdaki telefonlar, tabletler ve tarayıcılar için dinlediği bağlantı noktası.</value>
   </data>
+  <data name="Settings.Network.Diagnostics.AddressesHeading" xml:space="preserve">
+    <value>Ağ adresleri</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Check.Firewall" xml:space="preserve">
+    <value>Güvenlik duvarı</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Check.Rule" xml:space="preserve">
+    <value>Macro Deck için güvenlik duvarı kuralı</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.Adapter" xml:space="preserve">
+    <value>Bağdaştırıcı</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.Address" xml:space="preserve">
+    <value>Adres</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.Profile" xml:space="preserve">
+    <value>Ağ profili</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.QrCode" xml:space="preserve">
+    <value>QR kodu</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.Type" xml:space="preserve">
+    <value>Tür</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Description" xml:space="preserve">
+    <value>Bir telefon, tablet veya tarayıcı bağlanamıyorsa neden genellikle bu bilgisayardadır. Macro Deck en yaygın nedenleri burada denetler.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Action" xml:space="preserve">
+    <value>Güvenlik duvarı kuralını düzelt</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Busy" xml:space="preserve">
+    <value>Güvenlik duvarı kuralı zaten oluşturuluyor. Windows istemini onaylayın.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.ConfirmHeading" xml:space="preserve">
+    <value>Macro Deck'e Windows Güvenlik Duvarı'nda izin verilsin mi?</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.ConfirmMessage" xml:space="preserve">
+    <value>Macro Deck, her ağdaki cihazların kendisine ulaşmasını sağlayan bir Windows Güvenlik Duvarı kuralı oluşturur. Macro Deck için mevcut gelen kuralları, engelleyenler dahil, değiştirilir. Ardından Windows yönetici izni ister. İstemde, güvenlik duvarı komutunu çalıştıran Windows Komut İşlemcisi adı görünür.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Declined" xml:space="preserve">
+    <value>Yönetici izni verilmediği için güvenlik duvarı kuralı oluşturulmadı.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Failed" xml:space="preserve">
+    <value>Güvenlik duvarı kuralı oluşturulamadı.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Fixed" xml:space="preserve">
+    <value>Macro Deck için güvenlik duvarı kuralı oluşturuldu.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.NotAvailable" xml:space="preserve">
+    <value>Güvenlik duvarı kuralının düzeltilmesi gerekmiyor.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.TimedOut" xml:space="preserve">
+    <value>Windows istemi henüz yanıtlanmadı. Hâlâ açık olabilir. Yanıtladıktan sonra yeniden denetleyin.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Waiting" xml:space="preserve">
+    <value>Windows istemini onaylayın…</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Heading" xml:space="preserve">
+    <value>Bağlantı denetimi</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.InQrCode" xml:space="preserve">
+    <value>QR kodunda</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.Container" xml:space="preserve">
+    <value>Kapsayıcı ağı</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.Lan" xml:space="preserve">
+    <value>Yerel ağ</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.LinkLocal" xml:space="preserve">
+    <value>Kendinden atanmış adres</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.Virtual" xml:space="preserve">
+    <value>Sanal bağdaştırıcı</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.Vpn" xml:space="preserve">
+    <value>VPN</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.LoadFailed" xml:space="preserve">
+    <value>Bağlantı denetimi çalıştırılamadı.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.NotInQrCode" xml:space="preserve">
+    <value>QR kodunda değil</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.Http" xml:space="preserve">
+    <value>Macro Deck {port} numaralı bağlantı noktasını HTTPS olmadan dinliyor.</value>
+    <comment>[port:int]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.HttpAndHttps" xml:space="preserve">
+    <value>Macro Deck {port} numaralı bağlantı noktasını ve HTTPS ile {httpsPort} numaralı bağlantı noktasını dinliyor.</value>
+    <comment>[port:int] [httpsPort:int]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.Https" xml:space="preserve">
+    <value>Macro Deck {httpsPort} numaralı bağlantı noktasını HTTPS ile dinliyor.</value>
+    <comment>[httpsPort:int]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.Lan" xml:space="preserve">
+    <value>QR kodu bu bilgisayarın ağ adreslerini içerir.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LanWithExcluded" xml:space="preserve">
+    <value>QR kodu bu bilgisayarın ağ adreslerini içerir. Sanal ve VPN bağdaştırıcılarının adresleri, bir telefon genellikle onlara ulaşamadığı için dışarıda bırakılır.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LinuxFirewalld" xml:space="preserve">
+    <value>firewalld etkin. Cihazlar bağlanamıyorsa Macro Deck'in dinlediği bağlantı noktasına firewalld'de izin verin.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LinuxNone" xml:space="preserve">
+    <value>Ne ufw ne de firewalld etkin.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LinuxUfw" xml:space="preserve">
+    <value>ufw etkin. Cihazlar bağlanamıyorsa Macro Deck'in dinlediği bağlantı noktasına ufw'de izin verin.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LinuxUfwAndFirewalld" xml:space="preserve">
+    <value>ufw ve firewalld etkin. Cihazlar bağlanamıyorsa Macro Deck'in dinlediği bağlantı noktasına her ikisinde de izin verin.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsAllowed" xml:space="preserve">
+    <value>macOS güvenlik duvarı Macro Deck'e gelen bağlantılara izin veriyor.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsAllowedSigned" xml:space="preserve">
+    <value>macOS güvenlik duvarı, imzalı bir yazılım olduğu için Macro Deck'e izin veriyor.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsBlockAll" xml:space="preserve">
+    <value>macOS güvenlik duvarı tüm gelen bağlantıları engelliyor.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsBlocked" xml:space="preserve">
+    <value>macOS güvenlik duvarı Macro Deck'e gelen bağlantıları engelliyor.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsNotListed" xml:space="preserve">
+    <value>Macro Deck, macOS güvenlik duvarının listesinde yok. macOS, bir cihaz ilk kez bağlandığında izin verilip verilmeyeceğini sorar.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsOff" xml:space="preserve">
+    <value>macOS güvenlik duvarı kapalı.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsOn" xml:space="preserve">
+    <value>macOS güvenlik duvarı açık.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.NoLanAddress" xml:space="preserve">
+    <value>Bu bilgisayarın yalnızca sanal veya VPN bağdaştırıcılarına ait adresleri var. Bunlar QR kodunda yer alır, ancak ağınızdaki bir telefon genellikle onlara ulaşamaz.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.None" xml:space="preserve">
+    <value>Bu bilgisayarın bir cihazın bağlanabileceği hiçbir ağ adresi yok.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.NotListening" xml:space="preserve">
+    <value>Macro Deck {port} numaralı bağlantı noktasını dinlemiyor, bu yüzden cihazlar bağlanamaz.</value>
+    <comment>[port:int]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.OnlySelfAssigned" xml:space="preserve">
+    <value>Bu bilgisayarda yalnızca 169.254 ile başlayan, kendi atadığı bir adres var; yani yönlendiriciden adres alamadı. Kabloyu veya Wi-Fi bağlantısını kontrol edin.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.Unreadable" xml:space="preserve">
+    <value>Bu bilgisayarın güvenlik duvarı ayarları okunamadı.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsAllowed" xml:space="preserve">
+    <value>Windows Güvenlik Duvarı şu ağlarda Macro Deck'e izin veriyor: {profiles}.</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsBlockAll" xml:space="preserve">
+    <value>Windows Güvenlik Duvarı bu ağlarda, izin verilen uygulamalar dahil tüm gelen bağlantıları engelliyor: {profiles}.</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsBlocked" xml:space="preserve">
+    <value>Bir Windows Güvenlik Duvarı kuralı şu ağlarda Macro Deck'i engelliyor: {profiles}. Engelleyen kural, izin veren kurala göre önceliklidir.</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsMissing" xml:space="preserve">
+    <value>Cihazların bağlandığı ağlarda Macro Deck'e izin veren bir Windows Güvenlik Duvarı kuralı yok.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsOff" xml:space="preserve">
+    <value>Windows Güvenlik Duvarı, cihazların bağlandığı ağlarda kapalı.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsOn" xml:space="preserve">
+    <value>Windows Güvenlik Duvarı şu ağlarda açık: {profiles}.</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsOtherProduct" xml:space="preserve">
+    <value>Bu bilgisayarın güvenlik duvarını başka bir güvenlik programı yönetiyor. Macro Deck bu programın kurallarını göremez; Macro Deck'e izin verildiğini o programda denetleyin.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsPolicy" xml:space="preserve">
+    <value>Bu bilgisayarın güvenlik duvarı kurallarını kuruluşunuz yönetiyor. Macro Deck'e izin vermesini yöneticinizden isteyin.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsProfileGap" xml:space="preserve">
+    <value>Windows Güvenlik Duvarı şu ağlarda Macro Deck'e izin vermiyor: {profiles}.</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Profile.Domain" xml:space="preserve">
+    <value>Etki alanı</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Profile.Private" xml:space="preserve">
+    <value>Özel</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Profile.Public" xml:space="preserve">
+    <value>Ortak</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Status.Fail" xml:space="preserve">
+    <value>Sorun</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Status.Pass" xml:space="preserve">
+    <value>Başarılı</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Status.Warning" xml:space="preserve">
+    <value>Uyarı</value>
+  </data>
   <data name="Settings.Network.IdentityDescription" xml:space="preserve">
     <value>Telefon veya tablet bu bilgisayarın adresini yazarak bağlandığında Macro Deck uygulaması aynı kodu gösterir. Yalnızca ikisi eşleşiyorsa oturum açın.</value>
   </data>

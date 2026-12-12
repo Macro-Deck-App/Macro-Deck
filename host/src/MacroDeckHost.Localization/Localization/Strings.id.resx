@@ -18179,6 +18179,207 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
   <data name="Settings.Network.Description" xml:space="preserve">
     <value>Port tempat Macro Deck menerima koneksi dari ponsel, tablet, dan browser di jaringan Anda.</value>
   </data>
+  <data name="Settings.Network.Diagnostics.AddressesHeading" xml:space="preserve">
+    <value>Alamat jaringan</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Check.Firewall" xml:space="preserve">
+    <value>Firewall</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Check.Rule" xml:space="preserve">
+    <value>Aturan firewall untuk Macro Deck</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.Adapter" xml:space="preserve">
+    <value>Adaptor</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.Address" xml:space="preserve">
+    <value>Alamat</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.Profile" xml:space="preserve">
+    <value>Profil jaringan</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.QrCode" xml:space="preserve">
+    <value>Kode QR</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.Type" xml:space="preserve">
+    <value>Jenis</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Description" xml:space="preserve">
+    <value>Jika ponsel, tablet, atau browser tidak dapat terhubung, penyebabnya biasanya ada di komputer ini. Macro Deck memeriksa penyebab yang paling umum di sini.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Action" xml:space="preserve">
+    <value>Perbaiki aturan firewall</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Busy" xml:space="preserve">
+    <value>Aturan firewall sedang dibuat. Konfirmasi permintaan Windows.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.ConfirmHeading" xml:space="preserve">
+    <value>Izinkan Macro Deck melalui Windows Firewall?</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.ConfirmMessage" xml:space="preserve">
+    <value>Macro Deck membuat aturan Windows Firewall yang memungkinkan perangkat di jaringan mana pun menjangkaunya. Aturan masuk yang ada untuk Macro Deck, termasuk aturan pemblokiran, akan diganti. Windows lalu meminta izin administrator. Permintaan tersebut menyebut Windows Command Processor, yang menjalankan perintah firewall.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Declined" xml:space="preserve">
+    <value>Izin administrator tidak diberikan, sehingga aturan firewall tidak dibuat.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Failed" xml:space="preserve">
+    <value>Aturan firewall tidak dapat dibuat.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Fixed" xml:space="preserve">
+    <value>Aturan firewall untuk Macro Deck telah dibuat.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.NotAvailable" xml:space="preserve">
+    <value>Aturan firewall tidak perlu diperbaiki.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.TimedOut" xml:space="preserve">
+    <value>Permintaan Windows belum dijawab. Permintaan itu mungkin masih terbuka. Periksa lagi setelah menjawabnya.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Waiting" xml:space="preserve">
+    <value>Konfirmasi permintaan Windows…</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Heading" xml:space="preserve">
+    <value>Pemeriksaan koneksi</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.InQrCode" xml:space="preserve">
+    <value>Ada di kode QR</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.Container" xml:space="preserve">
+    <value>Jaringan kontainer</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.Lan" xml:space="preserve">
+    <value>Jaringan lokal</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.LinkLocal" xml:space="preserve">
+    <value>Alamat yang ditetapkan sendiri</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.Virtual" xml:space="preserve">
+    <value>Adaptor virtual</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.Vpn" xml:space="preserve">
+    <value>VPN</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.LoadFailed" xml:space="preserve">
+    <value>Pemeriksaan koneksi tidak dapat dijalankan.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.NotInQrCode" xml:space="preserve">
+    <value>Tidak ada di kode QR</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.Http" xml:space="preserve">
+    <value>Macro Deck mendengarkan di port {port} tanpa HTTPS.</value>
+    <comment>[port:int]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.HttpAndHttps" xml:space="preserve">
+    <value>Macro Deck mendengarkan di port {port}, dan di port {httpsPort} dengan HTTPS.</value>
+    <comment>[port:int] [httpsPort:int]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.Https" xml:space="preserve">
+    <value>Macro Deck mendengarkan di port {httpsPort} dengan HTTPS.</value>
+    <comment>[httpsPort:int]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.Lan" xml:space="preserve">
+    <value>Kode QR berisi alamat jaringan komputer ini.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LanWithExcluded" xml:space="preserve">
+    <value>Kode QR berisi alamat jaringan komputer ini. Alamat adaptor virtual dan VPN tidak disertakan karena ponsel biasanya tidak dapat menjangkaunya.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LinuxFirewalld" xml:space="preserve">
+    <value>firewalld aktif. Jika perangkat tidak dapat terhubung, izinkan di firewalld port yang didengarkan Macro Deck.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LinuxNone" xml:space="preserve">
+    <value>ufw maupun firewalld tidak aktif.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LinuxUfw" xml:space="preserve">
+    <value>ufw aktif. Jika perangkat tidak dapat terhubung, izinkan di ufw port yang didengarkan Macro Deck.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LinuxUfwAndFirewalld" xml:space="preserve">
+    <value>ufw dan firewalld aktif. Jika perangkat tidak dapat terhubung, izinkan di keduanya port yang didengarkan Macro Deck.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsAllowed" xml:space="preserve">
+    <value>Firewall macOS mengizinkan koneksi masuk ke Macro Deck.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsAllowedSigned" xml:space="preserve">
+    <value>Firewall macOS mengizinkan Macro Deck karena merupakan perangkat lunak yang ditandatangani.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsBlockAll" xml:space="preserve">
+    <value>Firewall macOS memblokir semua koneksi masuk.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsBlocked" xml:space="preserve">
+    <value>Firewall macOS memblokir koneksi masuk ke Macro Deck.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsNotListed" xml:space="preserve">
+    <value>Macro Deck tidak ada dalam daftar firewall macOS. macOS menanyakan apakah akan mengizinkannya saat perangkat pertama kali terhubung.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsOff" xml:space="preserve">
+    <value>Firewall macOS dinonaktifkan.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsOn" xml:space="preserve">
+    <value>Firewall macOS aktif.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.NoLanAddress" xml:space="preserve">
+    <value>Komputer ini hanya memiliki alamat adaptor virtual atau VPN. Alamat tersebut ada di kode QR, tetapi ponsel di jaringan Anda biasanya tidak dapat menjangkaunya.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.None" xml:space="preserve">
+    <value>Komputer ini tidak memiliki alamat jaringan yang dapat dihubungi perangkat.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.NotListening" xml:space="preserve">
+    <value>Macro Deck tidak mendengarkan di port {port}, sehingga perangkat tidak dapat terhubung.</value>
+    <comment>[port:int]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.OnlySelfAssigned" xml:space="preserve">
+    <value>Komputer ini hanya memiliki alamat yang ditetapkan sendiri yang diawali 169.254, jadi tidak mendapat alamat dari router. Periksa kabel atau koneksi Wi-Fi.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.Unreadable" xml:space="preserve">
+    <value>Pengaturan firewall komputer ini tidak dapat dibaca.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsAllowed" xml:space="preserve">
+    <value>Windows Firewall mengizinkan Macro Deck di jaringan ini: {profiles}.</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsBlockAll" xml:space="preserve">
+    <value>Windows Firewall memblokir semua koneksi masuk di jaringan ini, termasuk aplikasi yang diizinkan: {profiles}.</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsBlocked" xml:space="preserve">
+    <value>Aturan Windows Firewall memblokir Macro Deck di jaringan ini: {profiles}. Aturan pemblokiran lebih diutamakan daripada aturan yang mengizinkan.</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsMissing" xml:space="preserve">
+    <value>Tidak ada aturan Windows Firewall yang mengizinkan Macro Deck di jaringan yang digunakan perangkat untuk terhubung.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsOff" xml:space="preserve">
+    <value>Windows Firewall dinonaktifkan untuk jaringan yang digunakan perangkat untuk terhubung.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsOn" xml:space="preserve">
+    <value>Windows Firewall aktif untuk jaringan ini: {profiles}.</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsOtherProduct" xml:space="preserve">
+    <value>Program keamanan lain mengelola firewall komputer ini. Macro Deck tidak dapat melihat aturannya, jadi periksa di program tersebut bahwa Macro Deck diizinkan.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsPolicy" xml:space="preserve">
+    <value>Aturan firewall komputer ini dikelola oleh organisasi Anda. Minta administrator untuk mengizinkan Macro Deck.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsProfileGap" xml:space="preserve">
+    <value>Windows Firewall tidak mengizinkan Macro Deck di jaringan ini: {profiles}.</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Profile.Domain" xml:space="preserve">
+    <value>Domain</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Profile.Private" xml:space="preserve">
+    <value>Pribadi</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Profile.Public" xml:space="preserve">
+    <value>Publik</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Status.Fail" xml:space="preserve">
+    <value>Masalah</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Status.Pass" xml:space="preserve">
+    <value>Lulus</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Status.Warning" xml:space="preserve">
+    <value>Peringatan</value>
+  </data>
   <data name="Settings.Network.IdentityDescription" xml:space="preserve">
     <value>Aplikasi Macro Deck menampilkan kode yang sama saat ponsel atau tablet terhubung dengan mengetik alamat komputer ini. Masuk di sana hanya jika keduanya sama.</value>
   </data>

@@ -1,0 +1,119 @@
+<shared-settings-section
+  [heading]="'macrodeck.app:Settings.Network.Diagnostics.Heading' | translate"
+  [description]="'macrodeck.app:Settings.Network.Diagnostics.Description' | translate">
+  <shared-button
+    settingsSectionAction
+    variant="secondary"
+    size="compact"
+    data-testid="network-diagnostics-run"
+    [loading]="loading()"
+    [disabled]="fixing()"
+    (click)="run()">
+    {{ 'macrodeck.app:Settings.Update.CheckAgainAction' | translate }}
+  </shared-button>
+
+  @if (error(); as message) {
+    <shared-error-banner [message]="message" (dismiss)="dismissError()" />
+  }
+
+  @if (loading() && checks().length === 0) {
+    <p class="diagnostics__muted">{{ 'macrodeck.app:Settings.CompanionApp.State.Checking' | translate }}</p>
+  }
+
+  @if (checks().length > 0) {
+    <ul class="diagnostics__checks">
+      @for (check of checks(); track check.id) {
+        <li class="diagnostics__check" [class]="'diagnostics__check--' + check.status"
+          [attr.data-testid]="'network-diagnostics-check-' + check.id">
+          <span class="icon icon-sm diagnostics__status-icon" [class]="check.icon"
+            role="img" [attr.aria-label]="check.statusLabel"></span>
+          <div class="diagnostics__text">
+            <span class="diagnostics__title">{{ check.title }}</span>
+            <span class="diagnostics__detail">{{ check.detail }}</span>
+          </div>
+          <shared-button variant="ghost" size="compact" (click)="openDocs(check)">
+            <span class="icon icon-external-link icon-sm" aria-hidden="true"></span>
+            {{ 'macrodeck.app:Integrations.Detail.IssueHelpLink' | translate }}
+          </shared-button>
+        </li>
+      }
+    </ul>
+  }
+
+  @if (fixAvailable() || fixing()) {
+    <div class="diagnostics__fix">
+      <shared-button
+        variant="primary"
+        data-testid="network-diagnostics-fix"
+        [loading]="fixing()"
+        [disabled]="loading()"
+        (click)="askToFix()">
+        <span class="icon icon-shield-check icon-sm" aria-hidden="true"></span>
+        {{ 'macrodeck.app:Settings.Network.Diagnostics.Fix.Action' | translate }}
+      </shared-button>
+      @if (fixing()) {
+        <span class="diagnostics__muted" role="status">
+          {{ 'macrodeck.app:Settings.Network.Diagnostics.Fix.Waiting' | translate }}
+        </span>
+      }
+    </div>
+  }
+
+  @if (fixResult(); as result) {
+    <p class="diagnostics__result" [class.diagnostics__result--ok]="result.outcome === 'fixed'"
+      role="status" data-testid="network-diagnostics-fix-result">
+      {{ result.message }}
+    </p>
+  }
+
+  @if (addresses().length > 0) {
+    <h3 class="diagnostics__subheading">
+      {{ 'macrodeck.app:Settings.Network.Diagnostics.AddressesHeading' | translate }}
+    </h3>
+    <div class="diagnostics__table-wrap">
+      <table class="diagnostics__table" data-testid="network-diagnostics-addresses">
+        <thead>
+          <tr>
+            <th scope="col">{{ 'macrodeck.app:Settings.Network.Diagnostics.Column.Address' | translate }}</th>
+            <th scope="col">{{ 'macrodeck.app:Settings.Network.Diagnostics.Column.Adapter' | translate }}</th>
+            <th scope="col">{{ 'macrodeck.app:Settings.Network.Diagnostics.Column.Type' | translate }}</th>
+            @if (showProfiles()) {
+              <th scope="col">{{ 'macrodeck.app:Settings.Network.Diagnostics.Column.Profile' | translate }}</th>
+            }
+            <th scope="col">{{ 'macrodeck.app:Settings.Network.Diagnostics.Column.QrCode' | translate }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of addresses(); track row.address) {
+            <tr>
+              <td class="diagnostics__address">{{ row.address }}</td>
+              <td>{{ row.adapter }}</td>
+              <td>{{ row.kind }}</td>
+              @if (showProfiles()) {
+                <td>{{ row.profile }}</td>
+              }
+              <td>
+                @if (row.offered) {
+                  {{ 'macrodeck.app:Settings.Network.Diagnostics.InQrCode' | translate }}
+                } @else {
+                  <span class="diagnostics__muted">
+                    {{ 'macrodeck.app:Settings.Network.Diagnostics.NotInQrCode' | translate }}
+                  </span>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</shared-settings-section>
+
+@if (fixConfirmOpen()) {
+  <shared-confirmation-modal
+    [heading]="'macrodeck.app:Settings.Network.Diagnostics.Fix.ConfirmHeading' | translate"
+    [message]="'macrodeck.app:Settings.Network.Diagnostics.Fix.ConfirmMessage' | translate"
+    [confirmText]="'macrodeck:Common.Continue' | translate"
+    (confirm)="fix()"
+    (cancel)="cancelFix()" />
+}

@@ -1,5 +1,4 @@
 using System.Net;
-using System.Net.NetworkInformation;
 using System.Net.Sockets;
 using System.Text;
 using MacroDeckHost.Application.Configuration;
@@ -11,18 +10,6 @@ public static class ServiceAdvertisementPlanner
 	public const string ServiceType = "_macrodeck._tcp";
 
 	private const int MaximumLabelBytes = 63;
-
-	private static readonly string[] _virtualNamePrefixes =
-	[
-		"vEthernet", "docker", "br-", "veth", "virbr", "vmnet", "bridge", "utun", "tun", "tap", "wg", "zt",
-		"tailscale", "ipsec", "awdl", "llw", "anpi"
-	];
-
-	private static readonly string[] _virtualDescriptionMarkers =
-	[
-		"Hyper-V", "WSL", "Docker", "VirtualBox", "VMware", "TAP-", "WireGuard", "Tailscale", "ZeroTier", "OpenVPN",
-		"Virtual", "Loopback"
-	];
 
 	public static ServiceAdvertisement? Plan(
 		bool enabled,
@@ -60,25 +47,14 @@ public static class ServiceAdvertisementPlanner
 
 	internal static bool IsLanInterface(NetworkInterfaceSnapshot nic)
 	{
-		return nic.IsUp
-			&& nic.Index > 0
-			&& nic.Type is not (NetworkInterfaceType.Loopback
-				or NetworkInterfaceType.Tunnel
-				or NetworkInterfaceType.Ppp)
-			&& !_virtualNamePrefixes.Any(prefix => nic.Name.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
-			&& !_virtualDescriptionMarkers.Any(marker =>
-				nic.Description.Contains(marker, StringComparison.OrdinalIgnoreCase));
+		return nic.IsUp && nic.Index > 0 && NetworkAdapterClassifier.ClassifyInterface(nic) == NetworkAdapterKind.Lan;
 	}
 
 	internal static bool IsLanAddress(IPAddress address)
 	{
-		if (address.AddressFamily != AddressFamily.InterNetwork || IPAddress.IsLoopback(address))
-		{
-			return false;
-		}
-
-		var bytes = address.GetAddressBytes();
-		return !(bytes[0] == 169 && bytes[1] == 254);
+		return address.AddressFamily == AddressFamily.InterNetwork
+			&& !IPAddress.IsLoopback(address)
+			&& !NetworkAdapterClassifier.IsLinkLocal(address);
 	}
 
 	private static string ToDnsLabel(string name)

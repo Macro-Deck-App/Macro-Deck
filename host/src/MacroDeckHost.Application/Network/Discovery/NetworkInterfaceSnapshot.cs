@@ -10,7 +10,8 @@ public sealed record NetworkInterfaceSnapshot(
 	NetworkInterfaceType Type,
 	bool IsUp,
 	IReadOnlyList<IPAddress> Ipv4Addresses,
-	string PhysicalAddress = "");
+	string PhysicalAddress = "",
+	string AdapterId = "");
 
 public interface INetworkInterfaceSnapshotProvider
 {

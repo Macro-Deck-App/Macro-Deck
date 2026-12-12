@@ -4,6 +4,7 @@ import { AppStrings, GetNetworkSettingsResponse } from '@macro-deck/runtime';
 import { ApiService, ButtonComponent, ErrorBannerComponent, InputComponent, LocalizationService, SettingsRowComponent, SettingsSectionComponent, ToggleSwitchComponent, TranslatePipe } from '@shared';
 import { ConfirmationModalComponent } from '../../../overlay/confirmation-modal/confirmation-modal.component';
 import { RestartNoticeService } from '../../../../services/restart-notice.service';
+import { NetworkDiagnosticsComponent } from './network-diagnostics.component';
 import { NetworkTlsSettingsComponent } from './network-tls-settings.component';
 
 @Component({
@@ -18,6 +19,7 @@ import { NetworkTlsSettingsComponent } from './network-tls-settings.component';
     ButtonComponent,
     ErrorBannerComponent,
     ConfirmationModalComponent,
+    NetworkDiagnosticsComponent,
     NetworkTlsSettingsComponent,
     TranslatePipe,
   ],

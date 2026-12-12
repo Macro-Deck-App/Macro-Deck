@@ -108,6 +108,7 @@ import {
   ExportFolderRequest,
   ExportProfileRequest,
   ExportWidgetsRequest,
+  FixNetworkFirewallResponse,
   FlushUiSessionRequest,
   FlushUiSessionResponse,
   FolderViewCatalogChangedEvent,
@@ -182,6 +183,7 @@ import {
   GetLogsResponse,
   GetMusicPlayerInstancesResponse,
   GetMusicPlayerStateResponse,
+  GetNetworkDiagnosticsResponse,
   GetNetworkSettingsResponse,
   GetPairedPluginsResponse,
   GetPluginCompatibilityResponse,
@@ -1467,6 +1469,14 @@ export class ApiService {
     request: UpdateNetworkTlsCertificateRequest
   ): Promise<UpdateNetworkSettingsResponse> {
     return this.http('PUT', '/api/settings/network/tls/certificate', request);
+  }
+
+  getNetworkDiagnostics(): Promise<GetNetworkDiagnosticsResponse> {
+    return this.http('GET', '/api/settings/network/diagnostics');
+  }
+
+  fixNetworkFirewall(): Promise<FixNetworkFirewallResponse> {
+    return this.http('POST', '/api/settings/network/diagnostics/firewall-fix');
   }
 
   reissueNetworkTlsCertificate(): Promise<UpdateNetworkSettingsResponse> {

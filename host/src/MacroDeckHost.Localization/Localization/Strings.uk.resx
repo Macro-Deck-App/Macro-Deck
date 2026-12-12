@@ -18179,6 +18179,207 @@ Macro Deck встановлено з репозиторію APT, тож післ
   <data name="Settings.Network.Description" xml:space="preserve">
     <value>Порт, на якому Macro Deck очікує підключень від телефонів, планшетів і браузерів у вашій мережі.</value>
   </data>
+  <data name="Settings.Network.Diagnostics.AddressesHeading" xml:space="preserve">
+    <value>Мережеві адреси</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Check.Firewall" xml:space="preserve">
+    <value>Брандмауер</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Check.Rule" xml:space="preserve">
+    <value>Правило брандмауера для Macro Deck</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.Adapter" xml:space="preserve">
+    <value>Адаптер</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.Address" xml:space="preserve">
+    <value>Адреса</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.Profile" xml:space="preserve">
+    <value>Мережевий профіль</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.QrCode" xml:space="preserve">
+    <value>QR-код</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.Type" xml:space="preserve">
+    <value>Тип</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Description" xml:space="preserve">
+    <value>Якщо телефон, планшет або браузер не може підключитися, причина зазвичай на цьому комп'ютері. Macro Deck перевіряє тут найпоширеніші з них.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Action" xml:space="preserve">
+    <value>Виправити правило брандмауера</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Busy" xml:space="preserve">
+    <value>Правило брандмауера вже створюється. Підтвердьте запит Windows.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.ConfirmHeading" xml:space="preserve">
+    <value>Дозволити Macro Deck у брандмауері Windows?</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.ConfirmMessage" xml:space="preserve">
+    <value>Macro Deck створить правило брандмауера Windows, яке дозволить пристроям у будь-якій мережі підключатися до нього. Наявні вхідні правила для Macro Deck, зокрема блокувальні, буде замінено. Потім Windows попросить права адміністратора. У запиті буде вказано Обробник команд Windows, який виконує команду брандмауера.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Declined" xml:space="preserve">
+    <value>Права адміністратора не надано, тому правило брандмауера не створено.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Failed" xml:space="preserve">
+    <value>Не вдалося створити правило брандмауера.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Fixed" xml:space="preserve">
+    <value>Правило брандмауера для Macro Deck створено.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.NotAvailable" xml:space="preserve">
+    <value>Правило брандмауера не потребує виправлення.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.TimedOut" xml:space="preserve">
+    <value>На запит Windows ще не відповіли. Можливо, він досі відкритий. Перевірте знову, коли відповісте на нього.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Waiting" xml:space="preserve">
+    <value>Підтвердьте запит Windows…</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Heading" xml:space="preserve">
+    <value>Перевірка підключення</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.InQrCode" xml:space="preserve">
+    <value>У QR-коді</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.Container" xml:space="preserve">
+    <value>Мережа контейнерів</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.Lan" xml:space="preserve">
+    <value>Локальна мережа</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.LinkLocal" xml:space="preserve">
+    <value>Самопризначена адреса</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.Virtual" xml:space="preserve">
+    <value>Віртуальний адаптер</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.Vpn" xml:space="preserve">
+    <value>VPN</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.LoadFailed" xml:space="preserve">
+    <value>Не вдалося виконати перевірку підключення.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.NotInQrCode" xml:space="preserve">
+    <value>Не в QR-коді</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.Http" xml:space="preserve">
+    <value>Macro Deck прослуховує порт {port} без HTTPS.</value>
+    <comment>[port:int]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.HttpAndHttps" xml:space="preserve">
+    <value>Macro Deck прослуховує порт {port}, а також порт {httpsPort} з HTTPS.</value>
+    <comment>[port:int] [httpsPort:int]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.Https" xml:space="preserve">
+    <value>Macro Deck прослуховує порт {httpsPort} з HTTPS.</value>
+    <comment>[httpsPort:int]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.Lan" xml:space="preserve">
+    <value>QR-код містить мережеві адреси цього комп'ютера.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LanWithExcluded" xml:space="preserve">
+    <value>QR-код містить мережеві адреси цього комп'ютера. Адреси віртуальних і VPN-адаптерів пропущено, бо телефон зазвичай не може до них дістатися.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LinuxFirewalld" xml:space="preserve">
+    <value>firewalld активний. Якщо пристрої не можуть підключитися, дозвольте в firewalld порт, який прослуховує Macro Deck.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LinuxNone" xml:space="preserve">
+    <value>Ні ufw, ні firewalld не активні.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LinuxUfw" xml:space="preserve">
+    <value>ufw активний. Якщо пристрої не можуть підключитися, дозвольте в ufw порт, який прослуховує Macro Deck.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LinuxUfwAndFirewalld" xml:space="preserve">
+    <value>ufw і firewalld активні. Якщо пристрої не можуть підключитися, дозвольте в обох порт, який прослуховує Macro Deck.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsAllowed" xml:space="preserve">
+    <value>Брандмауер macOS дозволяє вхідні підключення до Macro Deck.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsAllowedSigned" xml:space="preserve">
+    <value>Брандмауер macOS дозволяє Macro Deck, оскільки це підписане ПЗ.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsBlockAll" xml:space="preserve">
+    <value>Брандмауер macOS блокує всі вхідні підключення.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsBlocked" xml:space="preserve">
+    <value>Брандмауер macOS блокує вхідні підключення до Macro Deck.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsNotListed" xml:space="preserve">
+    <value>Macro Deck немає в списку брандмауера macOS. macOS запитає, чи дозволити його, коли пристрій підключиться вперше.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsOff" xml:space="preserve">
+    <value>Брандмауер macOS вимкнено.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsOn" xml:space="preserve">
+    <value>Брандмауер macOS увімкнено.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.NoLanAddress" xml:space="preserve">
+    <value>Цей комп'ютер має лише адреси віртуальних або VPN-адаптерів. Вони є в QR-коді, але телефон у вашій мережі зазвичай не може до них дістатися.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.None" xml:space="preserve">
+    <value>Цей комп'ютер не має мережевої адреси, до якої міг би підключитися пристрій.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.NotListening" xml:space="preserve">
+    <value>Macro Deck не прослуховує порт {port}, тому пристрої не можуть підключитися.</value>
+    <comment>[port:int]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.OnlySelfAssigned" xml:space="preserve">
+    <value>У цього комп'ютера є лише автоматично призначена адреса, що починається з 169.254, тобто він не отримав адресу від роутера. Перевірте кабель або підключення до Wi-Fi.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.Unreadable" xml:space="preserve">
+    <value>Не вдалося прочитати налаштування брандмауера цього комп'ютера.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsAllowed" xml:space="preserve">
+    <value>Брандмауер Windows дозволяє Macro Deck у цих мережах: {profiles}.</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsBlockAll" xml:space="preserve">
+    <value>Брандмауер Windows блокує всі вхідні підключення в цих мережах, зокрема дозволених програм: {profiles}.</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsBlocked" xml:space="preserve">
+    <value>Правило брандмауера Windows блокує Macro Deck у цих мережах: {profiles}. Блокувальне правило має перевагу над дозвільним.</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsMissing" xml:space="preserve">
+    <value>Жодне правило брандмауера Windows не дозволяє Macro Deck у мережах, через які підключаються пристрої.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsOff" xml:space="preserve">
+    <value>Брандмауер Windows вимкнено для мереж, через які підключаються пристрої.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsOn" xml:space="preserve">
+    <value>Брандмауер Windows увімкнено для цих мереж: {profiles}.</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsOtherProduct" xml:space="preserve">
+    <value>Брандмауером цього комп'ютера керує інша програма безпеки. Macro Deck не бачить її правил, тому перевірте в цій програмі, що Macro Deck дозволено.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsPolicy" xml:space="preserve">
+    <value>Правилами брандмауера цього комп'ютера керує ваша організація. Попросіть адміністратора дозволити Macro Deck.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsProfileGap" xml:space="preserve">
+    <value>Брандмауер Windows не дозволяє Macro Deck у цих мережах: {profiles}.</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Profile.Domain" xml:space="preserve">
+    <value>Доменна</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Profile.Private" xml:space="preserve">
+    <value>Приватна</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Profile.Public" xml:space="preserve">
+    <value>Загальнодоступна</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Status.Fail" xml:space="preserve">
+    <value>Проблема</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Status.Pass" xml:space="preserve">
+    <value>Пройдено</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Status.Warning" xml:space="preserve">
+    <value>Попередження</value>
+  </data>
   <data name="Settings.Network.IdentityDescription" xml:space="preserve">
     <value>Застосунок Macro Deck показує той самий код, коли телефон або планшет підключається, введення адреси цього комп’ютера. Входьте, лише якщо обидва коди збігаються.</value>
   </data>

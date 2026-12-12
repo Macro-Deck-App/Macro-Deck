@@ -18179,6 +18179,207 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
   <data name="Settings.Network.Description" xml:space="preserve">
     <value>スマートフォン、タブレット、ブラウザーがネットワーク上で Macro Deck に接続するためのポートです。</value>
   </data>
+  <data name="Settings.Network.Diagnostics.AddressesHeading" xml:space="preserve">
+    <value>ネットワーク アドレス</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Check.Firewall" xml:space="preserve">
+    <value>ファイアウォール</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Check.Rule" xml:space="preserve">
+    <value>Macro Deck のファイアウォール規則</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.Adapter" xml:space="preserve">
+    <value>アダプター</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.Address" xml:space="preserve">
+    <value>アドレス</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.Profile" xml:space="preserve">
+    <value>ネットワーク プロファイル</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.QrCode" xml:space="preserve">
+    <value>QR コード</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.Type" xml:space="preserve">
+    <value>種類</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Description" xml:space="preserve">
+    <value>スマートフォン、タブレット、ブラウザーが接続できない場合、原因はたいていこのコンピューターにあります。Macro Deck がよくある原因をここで確認します。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Action" xml:space="preserve">
+    <value>ファイアウォール規則を修正</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Busy" xml:space="preserve">
+    <value>ファイアウォール規則はすでに作成中です。Windows の確認画面で許可してください。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.ConfirmHeading" xml:space="preserve">
+    <value>Windows ファイアウォールで Macro Deck を許可しますか？</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.ConfirmMessage" xml:space="preserve">
+    <value>Macro Deck は、すべてのネットワーク上のデバイスから接続できるようにする Windows ファイアウォールの規則を作成します。Macro Deck の既存の受信規則は、ブロックする規則も含めて置き換えられます。その後、Windows が管理者の許可を求めます。確認画面には、ファイアウォール コマンドを実行する Windows コマンド プロセッサが表示されます。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Declined" xml:space="preserve">
+    <value>管理者の許可が得られなかったため、ファイアウォール規則は作成されませんでした。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Failed" xml:space="preserve">
+    <value>ファイアウォール規則を作成できませんでした。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Fixed" xml:space="preserve">
+    <value>Macro Deck のファイアウォール規則を作成しました。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.NotAvailable" xml:space="preserve">
+    <value>ファイアウォール規則を修正する必要はありません。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.TimedOut" xml:space="preserve">
+    <value>Windows の確認画面にまだ応答がありません。まだ開いている可能性があります。応答してから、もう一度確認してください。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Waiting" xml:space="preserve">
+    <value>Windows の確認画面で許可してください…</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Heading" xml:space="preserve">
+    <value>接続チェック</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.InQrCode" xml:space="preserve">
+    <value>QR コードに含まれる</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.Container" xml:space="preserve">
+    <value>コンテナー ネットワーク</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.Lan" xml:space="preserve">
+    <value>ローカル ネットワーク</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.LinkLocal" xml:space="preserve">
+    <value>自動割り当てアドレス</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.Virtual" xml:space="preserve">
+    <value>仮想アダプター</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.Vpn" xml:space="preserve">
+    <value>VPN</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.LoadFailed" xml:space="preserve">
+    <value>接続チェックを実行できませんでした。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.NotInQrCode" xml:space="preserve">
+    <value>QR コードに含まれない</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.Http" xml:space="preserve">
+    <value>Macro Deck はポート {port} で HTTPS なしで待ち受けています。</value>
+    <comment>[port:int]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.HttpAndHttps" xml:space="preserve">
+    <value>Macro Deck はポート {port} と、HTTPS によりポート {httpsPort} で待ち受けています。</value>
+    <comment>[port:int] [httpsPort:int]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.Https" xml:space="preserve">
+    <value>Macro Deck はポート {httpsPort} で HTTPS により待ち受けています。</value>
+    <comment>[httpsPort:int]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.Lan" xml:space="preserve">
+    <value>QR コードにはこのコンピューターのネットワーク アドレスが含まれています。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LanWithExcluded" xml:space="preserve">
+    <value>QR コードにはこのコンピューターのネットワーク アドレスが含まれています。仮想アダプターと VPN アダプターのアドレスは、スマートフォンから通常届かないため除外されています。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LinuxFirewalld" xml:space="preserve">
+    <value>firewalld が有効です。デバイスが接続できない場合は、Macro Deck が待ち受けるポートを firewalld で許可してください。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LinuxNone" xml:space="preserve">
+    <value>ufw も firewalld も有効ではありません。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LinuxUfw" xml:space="preserve">
+    <value>ufw が有効です。デバイスが接続できない場合は、Macro Deck が待ち受けるポートを ufw で許可してください。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LinuxUfwAndFirewalld" xml:space="preserve">
+    <value>ufw と firewalld が有効です。デバイスが接続できない場合は、Macro Deck が待ち受けるポートを両方で許可してください。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsAllowed" xml:space="preserve">
+    <value>macOS のファイアウォールは Macro Deck への受信接続を許可しています。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsAllowedSigned" xml:space="preserve">
+    <value>Macro Deck は署名済みソフトウェアのため、macOS のファイアウォールで許可されています。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsBlockAll" xml:space="preserve">
+    <value>macOS のファイアウォールはすべての受信接続をブロックしています。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsBlocked" xml:space="preserve">
+    <value>macOS のファイアウォールは Macro Deck への受信接続をブロックしています。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsNotListed" xml:space="preserve">
+    <value>Macro Deck は macOS のファイアウォールの一覧にありません。デバイスが初めて接続するときに、許可するかどうか macOS が確認します。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsOff" xml:space="preserve">
+    <value>macOS のファイアウォールはオフです。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsOn" xml:space="preserve">
+    <value>macOS のファイアウォールはオンです。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.NoLanAddress" xml:space="preserve">
+    <value>このコンピューターには仮想アダプターまたは VPN アダプターのアドレスしかありません。QR コードには含まれていますが、ネットワーク上のスマートフォンからは通常届きません。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.None" xml:space="preserve">
+    <value>このコンピューターには、デバイスが接続できるネットワーク アドレスがありません。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.NotListening" xml:space="preserve">
+    <value>Macro Deck がポート {port} で待ち受けていないため、デバイスは接続できません。</value>
+    <comment>[port:int]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.OnlySelfAssigned" xml:space="preserve">
+    <value>このコンピューターには 169.254 で始まる自動割り当てアドレスしかないため、ルーターからアドレスを取得できていません。ケーブルまたは Wi-Fi 接続を確認してください。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.Unreadable" xml:space="preserve">
+    <value>このコンピューターのファイアウォール設定を読み取れませんでした。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsAllowed" xml:space="preserve">
+    <value>Windows ファイアウォールは次のネットワークで Macro Deck を許可しています: {profiles}。</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsBlockAll" xml:space="preserve">
+    <value>Windows ファイアウォールは、許可されたアプリを含め、次のネットワークで受信接続をすべてブロックしています: {profiles}。</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsBlocked" xml:space="preserve">
+    <value>Windows ファイアウォールの規則が次のネットワークで Macro Deck をブロックしています: {profiles}。ブロックする規則は許可する規則より優先されます。</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsMissing" xml:space="preserve">
+    <value>デバイスが接続に使うネットワークで Macro Deck を許可する Windows ファイアウォールの規則がありません。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsOff" xml:space="preserve">
+    <value>デバイスが接続に使うネットワークで Windows ファイアウォールがオフになっています。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsOn" xml:space="preserve">
+    <value>Windows ファイアウォールは次のネットワークでオンです: {profiles}。</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsOtherProduct" xml:space="preserve">
+    <value>このコンピューターのファイアウォールは別のセキュリティ ソフトウェアが管理しています。Macro Deck はその規則を確認できないため、そのソフトウェアで Macro Deck が許可されているか確認してください。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsPolicy" xml:space="preserve">
+    <value>このコンピューターのファイアウォール規則は組織によって管理されています。Macro Deck を許可するよう管理者に依頼してください。</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsProfileGap" xml:space="preserve">
+    <value>Windows ファイアウォールは次のネットワークで Macro Deck を許可していません: {profiles}。</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Profile.Domain" xml:space="preserve">
+    <value>ドメイン</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Profile.Private" xml:space="preserve">
+    <value>プライベート</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Profile.Public" xml:space="preserve">
+    <value>パブリック</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Status.Fail" xml:space="preserve">
+    <value>問題</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Status.Pass" xml:space="preserve">
+    <value>合格</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Status.Warning" xml:space="preserve">
+    <value>警告</value>
+  </data>
   <data name="Settings.Network.IdentityDescription" xml:space="preserve">
     <value>スマートフォンやタブレットがこのコンピューターのアドレスを入力して接続すると、Macro Deck アプリに同じコードが表示されます。両方が一致する場合にのみサインインしてください。</value>
   </data>

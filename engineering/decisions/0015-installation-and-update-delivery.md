@@ -176,6 +176,11 @@ silent, passive and updater-driven runs, and failure is never fatal anywhere: a 
 convenience, and an install that failed because someone declined a prompt is strictly worse than the
 native prompt this replaces.
 
+The running host can run the same command from **Settings > Network** when its connection check finds
+no allowing rule or a blocking one. It is only ever an explicit user action, preceded by a confirmation that
+explains the prompt, guarded the same way (a drive-absolute program path without quotes or `%`), and never
+fatal: a declined prompt or a timeout leaves the host running and is reported in the check.
+
 The rule is program-scoped rather than port-scoped, because the public port is overridable and a
 port-pinned rule would silently stop matching. It covers all three profiles, TCP only, and is matched
 for delete by program path rather than display name — Windows can leave a *block* rule for a program a
@@ -234,7 +239,8 @@ installed copy, because single-instance would otherwise make that launch exit im
   proactivity for never fetching a payload before consent.
 - The Windows firewall fix applies to fresh installs and manual re-runs of `setup.exe`, not
   retroactively: an auto-update skips the step, so a user who only ever auto-updates keeps whatever they
-  answered at Windows' own prompt. Closing that would need a runtime check inside the running app.
+  answered at Windows' own prompt. The connection check in **Settings > Network** closes that: it shows a
+  missing or blocking rule and offers to fix it.
 - A declined UAC prompt on uninstall orphans the rule. It is inert once Macro Deck is gone.
 - On macOS the setup screen can only appear from an installed copy. There is no `~/Applications`
   fallback: if the bundle cannot be resolved or the move fails, the user is told to drag it themselves.

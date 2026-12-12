@@ -18179,6 +18179,207 @@
   <data name="Settings.Network.Description" xml:space="preserve">
     <value>المنفذ الذي يستمع إليه Macro Deck للهواتف والأجهزة اللوحية والمتصفحات على شبكتك.</value>
   </data>
+  <data name="Settings.Network.Diagnostics.AddressesHeading" xml:space="preserve">
+    <value>عناوين الشبكة</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Check.Firewall" xml:space="preserve">
+    <value>جدار الحماية</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Check.Rule" xml:space="preserve">
+    <value>قاعدة جدار الحماية لـ Macro Deck</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.Adapter" xml:space="preserve">
+    <value>المحول</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.Address" xml:space="preserve">
+    <value>العنوان</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.Profile" xml:space="preserve">
+    <value>ملف تعريف الشبكة</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.QrCode" xml:space="preserve">
+    <value>رمز QR</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.Type" xml:space="preserve">
+    <value>النوع</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Description" xml:space="preserve">
+    <value>عندما يتعذر على هاتف أو جهاز لوحي أو متصفح الاتصال، يكون السبب عادةً في هذا الكمبيوتر. يفحص Macro Deck هنا الأسباب الأكثر شيوعًا.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Action" xml:space="preserve">
+    <value>إصلاح قاعدة جدار الحماية</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Busy" xml:space="preserve">
+    <value>يجري إنشاء قاعدة جدار الحماية بالفعل. أكّد مطالبة Windows.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.ConfirmHeading" xml:space="preserve">
+    <value>هل تريد السماح بـ Macro Deck عبر جدار حماية Windows؟</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.ConfirmMessage" xml:space="preserve">
+    <value>ينشئ Macro Deck قاعدة في جدار حماية Windows تتيح للأجهزة على أي شبكة الوصول إليه. تُستبدل القواعد الواردة الحالية لـ Macro Deck، بما فيها قواعد الحظر. بعد ذلك يطلب Windows إذن المسؤول. تذكر المطالبة Windows Command Processor، وهو الذي يشغّل أمر جدار الحماية.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Declined" xml:space="preserve">
+    <value>لم يُمنح إذن المسؤول، لذا لم تُنشأ قاعدة جدار الحماية.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Failed" xml:space="preserve">
+    <value>تعذر إنشاء قاعدة جدار الحماية.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Fixed" xml:space="preserve">
+    <value>تم إنشاء قاعدة جدار الحماية لـ Macro Deck.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.NotAvailable" xml:space="preserve">
+    <value>لا تحتاج قاعدة جدار الحماية إلى إصلاح.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.TimedOut" xml:space="preserve">
+    <value>لم تتم الإجابة عن مطالبة Windows بعد. قد تكون لا تزال مفتوحة. افحص مرة أخرى بعد الإجابة عنها.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Waiting" xml:space="preserve">
+    <value>أكّد مطالبة Windows…</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Heading" xml:space="preserve">
+    <value>فحص الاتصال</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.InQrCode" xml:space="preserve">
+    <value>في رمز QR</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.Container" xml:space="preserve">
+    <value>شبكة حاويات</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.Lan" xml:space="preserve">
+    <value>شبكة محلية</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.LinkLocal" xml:space="preserve">
+    <value>عنوان معيّن ذاتيًا</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.Virtual" xml:space="preserve">
+    <value>محول افتراضي</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.Vpn" xml:space="preserve">
+    <value>VPN</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.LoadFailed" xml:space="preserve">
+    <value>تعذر إجراء فحص الاتصال.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.NotInQrCode" xml:space="preserve">
+    <value>ليس في رمز QR</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.Http" xml:space="preserve">
+    <value>يستمع Macro Deck على المنفذ {port} دون HTTPS.</value>
+    <comment>[port:int]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.HttpAndHttps" xml:space="preserve">
+    <value>يستمع Macro Deck على المنفذ {port}، وعلى المنفذ {httpsPort} مع HTTPS.</value>
+    <comment>[port:int] [httpsPort:int]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.Https" xml:space="preserve">
+    <value>يستمع Macro Deck على المنفذ {httpsPort} مع HTTPS.</value>
+    <comment>[httpsPort:int]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.Lan" xml:space="preserve">
+    <value>يحتوي رمز QR على عناوين الشبكة لهذا الكمبيوتر.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LanWithExcluded" xml:space="preserve">
+    <value>يحتوي رمز QR على عناوين الشبكة لهذا الكمبيوتر. تُستبعد عناوين المحولات الافتراضية ومحولات VPN لأن الهاتف لا يستطيع الوصول إليها عادةً.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LinuxFirewalld" xml:space="preserve">
+    <value>firewalld نشط. إذا تعذر على الأجهزة الاتصال، فاسمح في firewalld بالمنفذ الذي يستمع عليه Macro Deck.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LinuxNone" xml:space="preserve">
+    <value>لا ufw ولا firewalld نشط.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LinuxUfw" xml:space="preserve">
+    <value>ufw نشط. إذا تعذر على الأجهزة الاتصال، فاسمح في ufw بالمنفذ الذي يستمع عليه Macro Deck.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LinuxUfwAndFirewalld" xml:space="preserve">
+    <value>ufw و firewalld نشطان. إذا تعذر على الأجهزة الاتصال، فاسمح في كليهما بالمنفذ الذي يستمع عليه Macro Deck.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsAllowed" xml:space="preserve">
+    <value>يسمح جدار حماية macOS بالاتصالات الواردة إلى Macro Deck.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsAllowedSigned" xml:space="preserve">
+    <value>يسمح جدار حماية macOS بـ Macro Deck لأنه برنامج موقّع.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsBlockAll" xml:space="preserve">
+    <value>يحظر جدار حماية macOS جميع الاتصالات الواردة.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsBlocked" xml:space="preserve">
+    <value>يحظر جدار حماية macOS الاتصالات الواردة إلى Macro Deck.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsNotListed" xml:space="preserve">
+    <value>Macro Deck غير موجود في قائمة جدار حماية macOS. يسأل macOS عما إذا كان سيسمح به عند أول اتصال من جهاز.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsOff" xml:space="preserve">
+    <value>جدار حماية macOS متوقف.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsOn" xml:space="preserve">
+    <value>جدار حماية macOS قيد التشغيل.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.NoLanAddress" xml:space="preserve">
+    <value>لا يملك هذا الكمبيوتر سوى عناوين محولات افتراضية أو محولات VPN. وهي موجودة في رمز QR، لكن الهاتف على شبكتك لا يستطيع الوصول إليها عادةً.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.None" xml:space="preserve">
+    <value>لا يملك هذا الكمبيوتر أي عنوان شبكة يمكن لجهاز الاتصال به.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.NotListening" xml:space="preserve">
+    <value>لا يستمع Macro Deck على المنفذ {port}، لذا لا يمكن للأجهزة الاتصال.</value>
+    <comment>[port:int]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.OnlySelfAssigned" xml:space="preserve">
+    <value>لا يملك هذا الكمبيوتر سوى عنوان معيَّن تلقائيًا يبدأ بـ 169.254، أي أنه لم يحصل على عنوان من الموجّه. تحقّق من الكابل أو من اتصال Wi-Fi.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.Unreadable" xml:space="preserve">
+    <value>تعذرت قراءة إعدادات جدار الحماية في هذا الكمبيوتر.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsAllowed" xml:space="preserve">
+    <value>يسمح جدار حماية Windows بـ Macro Deck على هذه الشبكات: {profiles}.</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsBlockAll" xml:space="preserve">
+    <value>يحظر جدار حماية Windows جميع الاتصالات الواردة على هذه الشبكات، بما فيها اتصالات التطبيقات المسموح بها: {profiles}.</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsBlocked" xml:space="preserve">
+    <value>تحظر قاعدة في جدار حماية Windows برنامج Macro Deck على هذه الشبكات: {profiles}. قاعدة الحظر تتقدم على قاعدة السماح.</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsMissing" xml:space="preserve">
+    <value>لا توجد قاعدة في جدار حماية Windows تسمح بـ Macro Deck على الشبكات التي تتصل الأجهزة عبرها.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsOff" xml:space="preserve">
+    <value>جدار حماية Windows متوقف على الشبكات التي تتصل الأجهزة عبرها.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsOn" xml:space="preserve">
+    <value>جدار حماية Windows قيد التشغيل على هذه الشبكات: {profiles}.</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsOtherProduct" xml:space="preserve">
+    <value>يدير برنامج أمان آخر جدار الحماية في هذا الكمبيوتر. لا يستطيع Macro Deck رؤية قواعده، لذا تحقق في ذلك البرنامج من أن Macro Deck مسموح به.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsPolicy" xml:space="preserve">
+    <value>تدير مؤسستك قواعد جدار الحماية في هذا الكمبيوتر. اطلب من المسؤول السماح بـ Macro Deck.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsProfileGap" xml:space="preserve">
+    <value>لا يسمح جدار حماية Windows بـ Macro Deck على هذه الشبكات: {profiles}.</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Profile.Domain" xml:space="preserve">
+    <value>المجال</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Profile.Private" xml:space="preserve">
+    <value>خاصة</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Profile.Public" xml:space="preserve">
+    <value>عامة</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Status.Fail" xml:space="preserve">
+    <value>مشكلة</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Status.Pass" xml:space="preserve">
+    <value>ناجح</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Status.Warning" xml:space="preserve">
+    <value>تحذير</value>
+  </data>
   <data name="Settings.Network.IdentityDescription" xml:space="preserve">
     <value>يعرض تطبيق Macro Deck الرمز نفسه عندما يتصل هاتف أو جهاز لوحي بكتابة عنوان هذا الكمبيوتر. سجّل الدخول هناك فقط إذا تطابق الرمزان.</value>
   </data>

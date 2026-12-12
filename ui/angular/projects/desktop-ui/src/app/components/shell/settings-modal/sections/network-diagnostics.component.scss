@@ -1,0 +1,121 @@
+:host {
+  display: block;
+}
+
+.diagnostics__checks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.diagnostics__check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background-color: var(--color-success-muted);
+}
+
+.diagnostics__check--warning {
+  background-color: var(--color-warning-muted);
+}
+
+.diagnostics__check--fail {
+  background-color: var(--color-danger-muted);
+}
+
+.diagnostics__status-icon {
+  flex: none;
+  margin-top: 0.15em;
+  color: var(--color-success);
+
+  .diagnostics__check--warning & {
+    color: var(--color-warning);
+  }
+
+  .diagnostics__check--fail & {
+    color: var(--color-danger);
+  }
+}
+
+.diagnostics__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.diagnostics__title {
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  color: var(--color-text-primary);
+}
+
+.diagnostics__detail {
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--color-text-secondary);
+}
+
+.diagnostics__fix {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.diagnostics__result {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-warning);
+}
+
+.diagnostics__result--ok {
+  color: var(--color-success);
+}
+
+.diagnostics__subheading {
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  color: var(--color-text-primary);
+}
+
+.diagnostics__table-wrap {
+  overflow-x: auto;
+}
+
+.diagnostics__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+
+  th,
+  td {
+    padding: var(--space-2);
+    border-bottom: 1px solid var(--color-border);
+    text-align: start;
+    vertical-align: top;
+  }
+
+  th {
+    font-weight: var(--font-semibold);
+    color: var(--color-text-primary);
+  }
+}
+
+.diagnostics__address {
+  font-family: var(--font-mono);
+  white-space: nowrap;
+  user-select: all;
+}
+
+.diagnostics__muted {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}

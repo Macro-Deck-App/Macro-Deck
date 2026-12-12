@@ -9,15 +9,13 @@ import { DropdownMenuComponent } from '../../overlay/dropdown-menu/dropdown-menu
 import { TooltipDirective } from '../../overlay/tooltip/tooltip.directive';
 import { BackupService } from '../../../services/backup.service';
 import { IconPackService } from '../../../services/icon-pack.service';
-import { ExternalLinkService } from '../../../services/external-link.service';
+import { ExternalLinkService, troubleshootingUrl } from '../../../services/external-link.service';
 import { NotificationCenterService } from '../../../services/notification-center.service';
 import { PluginAdbConsentService } from '../../../services/plugin-adb-consent.service';
 import { PluginCompanionConsentService } from '../../../services/plugin-companion-consent.service';
 import { DOWNLOAD_PAGE_URL, RestartNoticeService, SettingsModalService, UpdateModalService, UpdateService } from '../../../services';
 import { BACKUP_CANCEL_KEY_PREFIX } from '../../../util/backup-progress-display';
 import { NotificationActionEvent, NotificationItemComponent, requiresAttention } from './notification-item.component';
-
-const TROUBLESHOOTING_GUIDE_URL = 'https://docs.macro-deck.app/guide/troubleshooting/';
 
 @Component({
   selector: 'app-notification-panel',
@@ -128,9 +126,7 @@ export class NotificationPanelComponent {
         this.externalLinks.open(DOWNLOAD_PAGE_URL);
         break;
       case 'OpenTroubleshootingGuide':
-        this.externalLinks.open(
-          action.target ? `${TROUBLESHOOTING_GUIDE_URL}#${encodeURIComponent(action.target)}` : TROUBLESHOOTING_GUIDE_URL,
-        );
+        this.externalLinks.open(troubleshootingUrl(action.target));
         break;
       case 'None':
         break;

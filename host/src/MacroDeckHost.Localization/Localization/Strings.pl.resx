@@ -18178,6 +18178,207 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
   <data name="Settings.Network.Description" xml:space="preserve">
     <value>Port, na którym Macro Deck nasłuchuje połączeń z telefonów, tabletów i przeglądarek w sieci.</value>
   </data>
+  <data name="Settings.Network.Diagnostics.AddressesHeading" xml:space="preserve">
+    <value>Adresy sieciowe</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Check.Firewall" xml:space="preserve">
+    <value>Zapora</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Check.Rule" xml:space="preserve">
+    <value>Reguła zapory dla Macro Deck</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.Adapter" xml:space="preserve">
+    <value>Karta sieciowa</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.Address" xml:space="preserve">
+    <value>Adres</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.Profile" xml:space="preserve">
+    <value>Profil sieciowy</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.QrCode" xml:space="preserve">
+    <value>Kod QR</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.Type" xml:space="preserve">
+    <value>Typ</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Description" xml:space="preserve">
+    <value>Gdy telefon, tablet lub przeglądarka nie może się połączyć, przyczyna zwykle leży po stronie tego komputera. Macro Deck sprawdza tu najczęstsze z nich.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Action" xml:space="preserve">
+    <value>Napraw regułę zapory</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Busy" xml:space="preserve">
+    <value>Reguła zapory jest już tworzona. Potwierdź monit systemu Windows.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.ConfirmHeading" xml:space="preserve">
+    <value>Zezwolić na Macro Deck w Zaporze systemu Windows?</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.ConfirmMessage" xml:space="preserve">
+    <value>Macro Deck utworzy regułę Zapory systemu Windows, która pozwoli urządzeniom w każdej sieci się z nim łączyć. Istniejące reguły przychodzące dla Macro Deck, także blokujące, zostaną zastąpione. Następnie Windows poprosi o uprawnienia administratora. Monit wymienia Procesor poleceń systemu Windows, który uruchamia polecenie zapory.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Declined" xml:space="preserve">
+    <value>Nie przyznano uprawnień administratora, więc reguła zapory nie została utworzona.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Failed" xml:space="preserve">
+    <value>Nie udało się utworzyć reguły zapory.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Fixed" xml:space="preserve">
+    <value>Utworzono regułę zapory dla Macro Deck.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.NotAvailable" xml:space="preserve">
+    <value>Reguła zapory nie wymaga naprawy.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.TimedOut" xml:space="preserve">
+    <value>Monit systemu Windows nie otrzymał jeszcze odpowiedzi. Może być wciąż otwarty. Po udzieleniu odpowiedzi sprawdź ponownie.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Waiting" xml:space="preserve">
+    <value>Potwierdź monit systemu Windows…</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Heading" xml:space="preserve">
+    <value>Sprawdzanie połączenia</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.InQrCode" xml:space="preserve">
+    <value>W kodzie QR</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.Container" xml:space="preserve">
+    <value>Sieć kontenerów</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.Lan" xml:space="preserve">
+    <value>Sieć lokalna</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.LinkLocal" xml:space="preserve">
+    <value>Adres przypisany automatycznie</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.Virtual" xml:space="preserve">
+    <value>Karta wirtualna</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.Vpn" xml:space="preserve">
+    <value>VPN</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.LoadFailed" xml:space="preserve">
+    <value>Nie udało się przeprowadzić sprawdzania połączenia.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.NotInQrCode" xml:space="preserve">
+    <value>Poza kodem QR</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.Http" xml:space="preserve">
+    <value>Macro Deck nasłuchuje na porcie {port} bez HTTPS.</value>
+    <comment>[port:int]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.HttpAndHttps" xml:space="preserve">
+    <value>Macro Deck nasłuchuje na porcie {port} oraz na porcie {httpsPort} z HTTPS.</value>
+    <comment>[port:int] [httpsPort:int]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.Https" xml:space="preserve">
+    <value>Macro Deck nasłuchuje na porcie {httpsPort} z HTTPS.</value>
+    <comment>[httpsPort:int]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.Lan" xml:space="preserve">
+    <value>Kod QR zawiera adresy sieciowe tego komputera.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LanWithExcluded" xml:space="preserve">
+    <value>Kod QR zawiera adresy sieciowe tego komputera. Adresy kart wirtualnych i VPN są pominięte, ponieważ telefon zwykle nie może się z nimi połączyć.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LinuxFirewalld" xml:space="preserve">
+    <value>firewalld jest aktywny. Jeśli urządzenia nie mogą się połączyć, należy zezwolić w firewalld na port, na którym nasłuchuje Macro Deck.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LinuxNone" xml:space="preserve">
+    <value>Ani ufw, ani firewalld nie jest aktywny.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LinuxUfw" xml:space="preserve">
+    <value>ufw jest aktywny. Jeśli urządzenia nie mogą się połączyć, należy zezwolić w ufw na port, na którym nasłuchuje Macro Deck.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LinuxUfwAndFirewalld" xml:space="preserve">
+    <value>ufw i firewalld są aktywne. Jeśli urządzenia nie mogą się połączyć, należy zezwolić w obu na port, na którym nasłuchuje Macro Deck.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsAllowed" xml:space="preserve">
+    <value>Zapora systemu macOS zezwala na połączenia przychodzące do Macro Deck.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsAllowedSigned" xml:space="preserve">
+    <value>Zapora systemu macOS zezwala na Macro Deck, ponieważ jest to podpisane oprogramowanie.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsBlockAll" xml:space="preserve">
+    <value>Zapora systemu macOS blokuje wszystkie połączenia przychodzące.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsBlocked" xml:space="preserve">
+    <value>Zapora systemu macOS blokuje połączenia przychodzące do Macro Deck.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsNotListed" xml:space="preserve">
+    <value>Macro Deck nie znajduje się na liście zapory systemu macOS. macOS zapyta, czy na niego zezwolić, gdy urządzenie połączy się po raz pierwszy.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsOff" xml:space="preserve">
+    <value>Zapora systemu macOS jest wyłączona.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsOn" xml:space="preserve">
+    <value>Zapora systemu macOS jest włączona.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.NoLanAddress" xml:space="preserve">
+    <value>Ten komputer ma tylko adresy kart wirtualnych lub VPN. Są w kodzie QR, ale telefon w sieci lokalnej zwykle nie może się z nimi połączyć.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.None" xml:space="preserve">
+    <value>Ten komputer nie ma adresu sieciowego, z którym mogłoby się połączyć urządzenie.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.NotListening" xml:space="preserve">
+    <value>Macro Deck nie nasłuchuje na porcie {port}, więc urządzenia nie mogą się połączyć.</value>
+    <comment>[port:int]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.OnlySelfAssigned" xml:space="preserve">
+    <value>Ten komputer ma tylko samodzielnie przypisany adres zaczynający się od 169.254, więc nie otrzymał adresu od routera. Sprawdź kabel lub połączenie Wi-Fi.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.Unreadable" xml:space="preserve">
+    <value>Nie udało się odczytać ustawień zapory tego komputera.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsAllowed" xml:space="preserve">
+    <value>Zapora systemu Windows zezwala na Macro Deck w tych sieciach: {profiles}.</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsBlockAll" xml:space="preserve">
+    <value>Zapora systemu Windows blokuje w tych sieciach wszystkie połączenia przychodzące, także dozwolonych aplikacji: {profiles}.</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsBlocked" xml:space="preserve">
+    <value>Reguła Zapory systemu Windows blokuje Macro Deck w tych sieciach: {profiles}. Reguła blokująca ma pierwszeństwo przed zezwalającą.</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsMissing" xml:space="preserve">
+    <value>Żadna reguła Zapory systemu Windows nie zezwala na Macro Deck w sieciach, przez które łączą się urządzenia.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsOff" xml:space="preserve">
+    <value>Zapora systemu Windows jest wyłączona w sieciach, przez które łączą się urządzenia.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsOn" xml:space="preserve">
+    <value>Zapora systemu Windows jest włączona w tych sieciach: {profiles}.</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsOtherProduct" xml:space="preserve">
+    <value>Zaporą tego komputera zarządza inny program zabezpieczający. Macro Deck nie widzi jego reguł, dlatego należy sprawdzić w tym programie, czy Macro Deck jest dozwolony.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsPolicy" xml:space="preserve">
+    <value>Regułami zapory tego komputera zarządza organizacja. Należy poprosić administratora o zezwolenie na Macro Deck.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsProfileGap" xml:space="preserve">
+    <value>Zapora systemu Windows nie zezwala na Macro Deck w tych sieciach: {profiles}.</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Profile.Domain" xml:space="preserve">
+    <value>Domena</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Profile.Private" xml:space="preserve">
+    <value>Prywatna</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Profile.Public" xml:space="preserve">
+    <value>Publiczna</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Status.Fail" xml:space="preserve">
+    <value>Problem</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Status.Pass" xml:space="preserve">
+    <value>Zaliczono</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Status.Warning" xml:space="preserve">
+    <value>Ostrzeżenie</value>
+  </data>
   <data name="Settings.Network.IdentityDescription" xml:space="preserve">
     <value>Aplikacja Macro Deck pokazuje ten sam kod, gdy telefon lub tablet łączy się przez wpisanie adresu tego komputera. Należy się tam zalogować tylko wtedy, gdy oba kody są zgodne.</value>
   </data>

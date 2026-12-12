@@ -18176,6 +18176,207 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
   <data name="Settings.Network.Description" xml:space="preserve">
     <value>Der Port, über den Smartphones, Tablets und Browser in deinem Netzwerk Macro Deck erreichen.</value>
   </data>
+  <data name="Settings.Network.Diagnostics.AddressesHeading" xml:space="preserve">
+    <value>Netzwerkadressen</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Check.Firewall" xml:space="preserve">
+    <value>Firewall</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Check.Rule" xml:space="preserve">
+    <value>Firewall-Regel für Macro Deck</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.Adapter" xml:space="preserve">
+    <value>Adapter</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.Address" xml:space="preserve">
+    <value>Adresse</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.Profile" xml:space="preserve">
+    <value>Netzwerkprofil</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.QrCode" xml:space="preserve">
+    <value>QR-Code</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Column.Type" xml:space="preserve">
+    <value>Typ</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Description" xml:space="preserve">
+    <value>Wenn sich ein Handy, Tablet oder Browser nicht verbinden kann, liegt die Ursache meist an diesem Computer. Macro Deck prüft hier die häufigsten Gründe.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Action" xml:space="preserve">
+    <value>Firewall-Regel reparieren</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Busy" xml:space="preserve">
+    <value>Die Firewall-Regel wird bereits erstellt. Bestätige die Windows-Abfrage.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.ConfirmHeading" xml:space="preserve">
+    <value>Macro Deck durch die Windows-Firewall zulassen?</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.ConfirmMessage" xml:space="preserve">
+    <value>Macro Deck erstellt eine Regel in der Windows-Firewall, mit der Geräte es in jedem Netzwerk erreichen. Bestehende eingehende Regeln für Macro Deck, auch blockierende, werden ersetzt. Windows fragt dann nach Administratorrechten. In der Abfrage steht Windows-Befehlsprozessor, der den Firewall-Befehl ausführt.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Declined" xml:space="preserve">
+    <value>Administratorrechte wurden nicht erteilt, daher wurde die Firewall-Regel nicht erstellt.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Failed" xml:space="preserve">
+    <value>Die Firewall-Regel konnte nicht erstellt werden.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Fixed" xml:space="preserve">
+    <value>Die Firewall-Regel für Macro Deck wurde erstellt.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.NotAvailable" xml:space="preserve">
+    <value>Die Firewall-Regel muss nicht repariert werden.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.TimedOut" xml:space="preserve">
+    <value>Die Windows-Abfrage wurde noch nicht beantwortet. Sie ist vielleicht noch offen. Prüfe erneut, sobald du sie beantwortet hast.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Fix.Waiting" xml:space="preserve">
+    <value>Bestätige die Windows-Abfrage…</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Heading" xml:space="preserve">
+    <value>Verbindungsprüfung</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.InQrCode" xml:space="preserve">
+    <value>Im QR-Code</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.Container" xml:space="preserve">
+    <value>Container-Netzwerk</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.Lan" xml:space="preserve">
+    <value>Lokales Netzwerk</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.LinkLocal" xml:space="preserve">
+    <value>Selbst zugewiesene Adresse</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.Virtual" xml:space="preserve">
+    <value>Virtueller Adapter</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Kind.Vpn" xml:space="preserve">
+    <value>VPN</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.LoadFailed" xml:space="preserve">
+    <value>Die Verbindungsprüfung konnte nicht ausgeführt werden.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.NotInQrCode" xml:space="preserve">
+    <value>Nicht im QR-Code</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.Http" xml:space="preserve">
+    <value>Macro Deck lauscht auf Port {port} ohne HTTPS.</value>
+    <comment>[port:int]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.HttpAndHttps" xml:space="preserve">
+    <value>Macro Deck lauscht auf Port {port} und auf Port {httpsPort} mit HTTPS.</value>
+    <comment>[port:int] [httpsPort:int]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.Https" xml:space="preserve">
+    <value>Macro Deck lauscht auf Port {httpsPort} mit HTTPS.</value>
+    <comment>[httpsPort:int]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.Lan" xml:space="preserve">
+    <value>Der QR-Code enthält die Netzwerkadressen dieses Computers.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LanWithExcluded" xml:space="preserve">
+    <value>Der QR-Code enthält die Netzwerkadressen dieses Computers. Adressen virtueller und VPN-Adapter fehlen darin, weil ein Handy sie meist nicht erreicht.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LinuxFirewalld" xml:space="preserve">
+    <value>firewalld ist aktiv. Wenn sich Geräte nicht verbinden können, gib in firewalld den Port frei, auf dem Macro Deck lauscht.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LinuxNone" xml:space="preserve">
+    <value>Weder ufw noch firewalld ist aktiv.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LinuxUfw" xml:space="preserve">
+    <value>ufw ist aktiv. Wenn sich Geräte nicht verbinden können, gib in ufw den Port frei, auf dem Macro Deck lauscht.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.LinuxUfwAndFirewalld" xml:space="preserve">
+    <value>ufw und firewalld sind aktiv. Wenn sich Geräte nicht verbinden können, gib in beiden den Port frei, auf dem Macro Deck lauscht.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsAllowed" xml:space="preserve">
+    <value>Die macOS-Firewall lässt eingehende Verbindungen zu Macro Deck zu.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsAllowedSigned" xml:space="preserve">
+    <value>Die macOS-Firewall lässt Macro Deck zu, weil es signierte Software ist.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsBlockAll" xml:space="preserve">
+    <value>Die macOS-Firewall blockiert alle eingehenden Verbindungen.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsBlocked" xml:space="preserve">
+    <value>Die macOS-Firewall blockiert eingehende Verbindungen zu Macro Deck.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsNotListed" xml:space="preserve">
+    <value>Macro Deck steht nicht in der Liste der macOS-Firewall. macOS fragt beim ersten Verbindungsversuch eines Geräts, ob es zugelassen werden soll.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsOff" xml:space="preserve">
+    <value>Die macOS-Firewall ist ausgeschaltet.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.MacOsOn" xml:space="preserve">
+    <value>Die macOS-Firewall ist eingeschaltet.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.NoLanAddress" xml:space="preserve">
+    <value>Dieser Computer hat nur Adressen virtueller oder VPN-Adapter. Sie stehen im QR-Code, aber ein Handy in deinem Netzwerk erreicht sie meist nicht.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.None" xml:space="preserve">
+    <value>Dieser Computer hat keine Netzwerkadresse, mit der sich ein Gerät verbinden könnte.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.NotListening" xml:space="preserve">
+    <value>Macro Deck lauscht nicht auf Port {port}, daher können sich keine Geräte verbinden.</value>
+    <comment>[port:int]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.OnlySelfAssigned" xml:space="preserve">
+    <value>Dieser Computer hat nur eine selbst zugewiesene Adresse, die mit 169.254 beginnt, er hat also keine Adresse vom Router bekommen. Prüfe das Kabel oder die WLAN-Verbindung.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.Unreadable" xml:space="preserve">
+    <value>Die Firewall-Einstellungen dieses Computers konnten nicht gelesen werden.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsAllowed" xml:space="preserve">
+    <value>Die Windows-Firewall lässt Macro Deck in diesen Netzwerken zu: {profiles}.</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsBlockAll" xml:space="preserve">
+    <value>Die Windows-Firewall blockiert in diesen Netzwerken alle eingehenden Verbindungen, auch die zugelassener Apps: {profiles}.</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsBlocked" xml:space="preserve">
+    <value>Eine Regel der Windows-Firewall blockiert Macro Deck in diesen Netzwerken: {profiles}. Eine blockierende Regel hat Vorrang vor einer zulassenden.</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsMissing" xml:space="preserve">
+    <value>Keine Regel der Windows-Firewall lässt Macro Deck in den Netzwerken zu, über die sich Geräte verbinden.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsOff" xml:space="preserve">
+    <value>Die Windows-Firewall ist für die Netzwerke ausgeschaltet, über die sich Geräte verbinden.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsOn" xml:space="preserve">
+    <value>Die Windows-Firewall ist für diese Netzwerke eingeschaltet: {profiles}.</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsOtherProduct" xml:space="preserve">
+    <value>Ein anderes Sicherheitsprogramm verwaltet die Firewall dieses Computers. Macro Deck kann dessen Regeln nicht sehen, prüfe also in diesem Programm, ob Macro Deck zugelassen ist.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsPolicy" xml:space="preserve">
+    <value>Die Firewall-Regeln dieses Computers werden von deiner Organisation verwaltet. Bitte deinen Administrator, Macro Deck zuzulassen.</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Outcome.WindowsProfileGap" xml:space="preserve">
+    <value>Die Windows-Firewall lässt Macro Deck in diesen Netzwerken nicht zu: {profiles}.</value>
+    <comment>[profiles:string]</comment>
+  </data>
+  <data name="Settings.Network.Diagnostics.Profile.Domain" xml:space="preserve">
+    <value>Domäne</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Profile.Private" xml:space="preserve">
+    <value>Privat</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Profile.Public" xml:space="preserve">
+    <value>Öffentlich</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Status.Fail" xml:space="preserve">
+    <value>Problem</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Status.Pass" xml:space="preserve">
+    <value>Bestanden</value>
+  </data>
+  <data name="Settings.Network.Diagnostics.Status.Warning" xml:space="preserve">
+    <value>Warnung</value>
+  </data>
   <data name="Settings.Network.IdentityDescription" xml:space="preserve">
     <value>Die Macro-Deck-App zeigt denselben Code, wenn sich ein Handy oder Tablet über die eingetippte Adresse dieses Computers verbindet. Melde dich dort nur an, wenn beide übereinstimmen.</value>
   </data>

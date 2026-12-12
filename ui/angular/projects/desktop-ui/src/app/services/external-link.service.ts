@@ -1,6 +1,12 @@
 import { Injectable } from '@angular/core';
 import { shellBridge } from '../util/shell-bridge';
 
+export const TROUBLESHOOTING_GUIDE_URL = 'https://docs.macro-deck.app/guide/troubleshooting/';
+
+export function troubleshootingUrl(anchor?: string | null): string {
+  return anchor ? `${TROUBLESHOOTING_GUIDE_URL}#${encodeURIComponent(anchor)}` : TROUBLESHOOTING_GUIDE_URL;
+}
+
 @Injectable({ providedIn: 'root' })
 export class ExternalLinkService {
   get usesShell(): boolean {
