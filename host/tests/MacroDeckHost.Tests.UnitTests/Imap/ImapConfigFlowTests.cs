@@ -104,6 +104,23 @@ internal sealed class ImapConfigFlowTests
 	}
 
 	[Test]
+	public async Task A_sign_in_refused_with_a_server_message_keeps_the_form_with_that_message_as_a_general_error()
+	{
+		_server.ConnectionLimit = 0;
+
+		var result = await _integration.CreateConfigFlow()
+			.SubmitAsync(ImapConfigFlow.StepId, ValidInput(), new TestFlowContext(), CancellationToken.None);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(result.Kind, Is.EqualTo(ConfigFlowResultKind.Error));
+			Assert.That(result.ErrorMessage.Localized?.Arguments["message"]?.ToString(),
+				Is.EqualTo(FakeImapServer.TooManyConnections));
+			Assert.That(result.FieldErrors, Is.Null.Or.Empty);
+		});
+	}
+
+	[Test]
 	public async Task An_unreachable_server_keeps_the_form_with_a_general_error()
 	{
 		_server.Unreachable = true;

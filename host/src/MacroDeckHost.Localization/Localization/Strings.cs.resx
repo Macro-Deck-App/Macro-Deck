@@ -8545,6 +8545,9 @@ Tato přenosná kopie se neaktualizuje sama. Stáhněte přenosný ZIP z webu Ma
   <data name="Integrations.Imap.Config.SecurityStartTls" xml:space="preserve">
     <value>STARTTLS</value>
   </data>
+  <data name="Integrations.Imap.Config.ServerRefused" xml:space="preserve">
+    <value>{host} odmítl přihlášení: {message}</value>
+  </data>
   <data name="Integrations.Imap.Config.SignInRejected" xml:space="preserve">
     <value>Server odmítl uživatelské jméno nebo heslo. Pokud účet používá dvoufázové ověření, použijte heslo aplikace.</value>
   </data>
@@ -8569,6 +8572,12 @@ Tato přenosná kopie se neaktualizuje sama. Stáhněte přenosný ZIP z webu Ma
   <data name="Integrations.Imap.Issues.FolderNotFoundTitle" xml:space="preserve">
     <value>Chybí e-mailová složka pro {account}</value>
   </data>
+  <data name="Integrations.Imap.Issues.ServerRefusedDescription" xml:space="preserve">
+    <value>Poštovní server odpověděl: {message} Macro Deck to zkouší dál. Pokud zmiňuje příliš mnoho připojení, zavřete jiné poštovní aplikace používající tento účet nebo zde odeberte nepotřebné složky: každá složka udržuje vlastní připojení.</value>
+  </data>
+  <data name="Integrations.Imap.Issues.ServerRefusedTitle" xml:space="preserve">
+    <value>E-mailový server odmítá připojení pro {account}</value>
+  </data>
   <data name="Integrations.Imap.Issues.SignInFailedDescription" xml:space="preserve">
     <value>Poštovní server odmítl uložené uživatelské jméno nebo heslo. U účtu zvolte Upravit připojení a zadejte aktuální heslo nebo heslo aplikace.</value>
   </data>
@@ -8586,6 +8595,9 @@ Tato přenosná kopie se neaktualizuje sama. Stáhněte přenosný ZIP z webu Ma
   </data>
   <data name="Integrations.Imap.Status.FolderNotFound" xml:space="preserve">
     <value>Složka {folder} už neexistuje.</value>
+  </data>
+  <data name="Integrations.Imap.Status.ServerRefused" xml:space="preserve">
+    <value>{host} odmítl připojení: {message} Macro Deck to zkouší dál.</value>
   </data>
   <data name="Integrations.Imap.Status.SignInFailed" xml:space="preserve">
     <value>Přihlášení se nezdařilo. U účtu zvolte Upravit připojení a zadejte aktuální heslo nebo heslo aplikace.</value>

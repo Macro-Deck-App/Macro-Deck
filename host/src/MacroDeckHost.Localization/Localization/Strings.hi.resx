@@ -8546,6 +8546,9 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
   <data name="Integrations.Imap.Config.SecurityStartTls" xml:space="preserve">
     <value>STARTTLS</value>
   </data>
+  <data name="Integrations.Imap.Config.ServerRefused" xml:space="preserve">
+    <value>{host} ने साइन-इन अस्वीकार कर दिया: {message}</value>
+  </data>
   <data name="Integrations.Imap.Config.SignInRejected" xml:space="preserve">
     <value>सर्वर ने उपयोगकर्ता नाम या पासवर्ड अस्वीकार कर दिया। यदि आपका खाता दो-चरणीय सत्यापन का उपयोग करता है, तो ऐप पासवर्ड का उपयोग करें।</value>
   </data>
@@ -8570,6 +8573,12 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
   <data name="Integrations.Imap.Issues.FolderNotFoundTitle" xml:space="preserve">
     <value>{account} के लिए ईमेल फ़ोल्डर नहीं मिला</value>
   </data>
+  <data name="Integrations.Imap.Issues.ServerRefusedDescription" xml:space="preserve">
+    <value>मेल सर्वर का जवाब: {message} Macro Deck कोशिश करता रहेगा। अगर इसमें बहुत ज़्यादा कनेक्शन की बात है, तो इस खाते का उपयोग करने वाले अन्य मेल ऐप बंद करें या यहाँ से वे फ़ोल्डर हटाएँ जिनकी आपको ज़रूरत नहीं है: हर फ़ोल्डर अपना अलग कनेक्शन रखता है।</value>
+  </data>
+  <data name="Integrations.Imap.Issues.ServerRefusedTitle" xml:space="preserve">
+    <value>ईमेल सर्वर {account} का कनेक्शन अस्वीकार कर रहा है</value>
+  </data>
   <data name="Integrations.Imap.Issues.SignInFailedDescription" xml:space="preserve">
     <value>मेल सर्वर ने संग्रहीत उपयोगकर्ता नाम या पासवर्ड अस्वीकार कर दिया। खाते के पास कनेक्शन संपादित करें चुनें और मौजूदा पासवर्ड या ऐप पासवर्ड दर्ज करें।</value>
   </data>
@@ -8587,6 +8596,9 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
   </data>
   <data name="Integrations.Imap.Status.FolderNotFound" xml:space="preserve">
     <value>फ़ोल्डर {folder} अब मौजूद नहीं है।</value>
+  </data>
+  <data name="Integrations.Imap.Status.ServerRefused" xml:space="preserve">
+    <value>{host} ने कनेक्शन अस्वीकार कर दिया: {message} Macro Deck कोशिश करता रहेगा।</value>
   </data>
   <data name="Integrations.Imap.Status.SignInFailed" xml:space="preserve">
     <value>साइन-इन विफल रहा। खाते के पास कनेक्शन संपादित करें चुनें और मौजूदा पासवर्ड या ऐप पासवर्ड दर्ज करें।</value>

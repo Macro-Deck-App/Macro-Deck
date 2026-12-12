@@ -41,6 +41,7 @@ internal sealed class ImapAccountConnection : IAsyncDisposable
 	private long _generation;
 	private EmailInboxStatus _status = EmailInboxStatus.Connecting;
 	private ImapFailure? _failure;
+	private string? _serverMessage;
 	private Task? _loop;
 	private int _disposed;
 
@@ -88,6 +89,17 @@ internal sealed class ImapAccountConnection : IAsyncDisposable
 			lock (_sync)
 			{
 				return _status == EmailInboxStatus.Connected ? null : _failure;
+			}
+		}
+	}
+
+	public string? ServerMessage
+	{
+		get
+		{
+			lock (_sync)
+			{
+				return _status == EmailInboxStatus.Connected ? null : _serverMessage;
 			}
 		}
 	}
@@ -273,7 +285,9 @@ internal sealed class ImapAccountConnection : IAsyncDisposable
 		ImapFailure? failure = null)
 	{
 		var reported = status ?? _status;
-		var message = StatusMessage(reported, status is null ? _failure : failure);
+		var message = status is null
+			? StatusMessage(reported, _failure, _serverMessage)
+			: StatusMessage(reported, failure, null);
 
 		if (_known.TryGetValue((query.MaxMessages, query.UnreadOnly), out var exact))
 		{
@@ -296,7 +310,7 @@ internal sealed class ImapAccountConnection : IAsyncDisposable
 		throw new InvalidOperationException($"IMAP inbox '{InboxId}' has no data yet; the connection is {reported}.");
 	}
 
-	private string? StatusMessage(EmailInboxStatus status, ImapFailure? failure)
+	private string? StatusMessage(EmailInboxStatus status, ImapFailure? failure, string? serverMessage)
 	{
 		return status switch
 		{
@@ -307,6 +321,8 @@ internal sealed class ImapAccountConnection : IAsyncDisposable
 			{
 				ImapFailure.Certificate => ImapText.Resolve(Strings.Status.CertificateFailed(Settings.Host)),
 				ImapFailure.FolderNotFound => ImapText.Resolve(Strings.Status.FolderNotFound(Settings.Folder)),
+				ImapFailure.Refused => ImapText.Resolve(Strings.Status.ServerRefused(Settings.Host,
+					serverMessage ?? string.Empty)),
 				_ => ImapText.Resolve(Strings.Status.Unreachable(Settings.Host))
 			}
 		};
@@ -325,7 +341,7 @@ internal sealed class ImapAccountConnection : IAsyncDisposable
 				await AttachAsync(session, cancellationToken).ConfigureAwait(false);
 				failures = 0;
 				_logger.Information("Connected to {Account}", Settings);
-				SetStatus(EmailInboxStatus.Connected, null);
+				SetStatus(EmailInboxStatus.Connected, null, null);
 				await PumpAsync(session, cancellationToken).ConfigureAwait(false);
 			}
 			catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
@@ -338,20 +354,21 @@ internal sealed class ImapAccountConnection : IAsyncDisposable
 				_logger.Warning("The IMAP server refused the sign-in for {Account}; waiting for new credentials",
 					Settings);
 				await DetachAsync(session).ConfigureAwait(false);
-				SetStatus(EmailInboxStatus.Error, ImapFailure.Authentication);
+				SetStatus(EmailInboxStatus.Error, ImapFailure.Authentication, null);
 				return;
 			}
 			catch (Exception ex)
 			{
 				failures++;
 				var failure = (ex as ImapSessionException)?.Failure ?? ImapFailure.Unreachable;
+				var serverMessage = failure == ImapFailure.Refused ? ex.Message : null;
 				_logger.Information("The connection to {Account} failed ({Failure}, {Failures} in a row): {Message}",
 					Settings,
 					failure,
 					failures,
 					ex.Message);
 				await DetachAsync(session).ConfigureAwait(false);
-				SetStatus(EmailInboxStatus.Disconnected, failure);
+				SetStatus(EmailInboxStatus.Disconnected, failure, serverMessage);
 			}
 
 			try
@@ -516,17 +533,21 @@ internal sealed class ImapAccountConnection : IAsyncDisposable
 		RaiseChanged();
 	}
 
-	private void SetStatus(EmailInboxStatus status, ImapFailure? failure)
+	private void SetStatus(EmailInboxStatus status, ImapFailure? failure, string? serverMessage)
 	{
 		lock (_sync)
 		{
-			if (_status == status && _failure == failure && status != EmailInboxStatus.Connected)
+			if (_status == status
+				&& _failure == failure
+				&& _serverMessage == serverMessage
+				&& status != EmailInboxStatus.Connected)
 			{
 				return;
 			}
 
 			_status = status;
 			_failure = failure;
+			_serverMessage = serverMessage;
 			_fresh.Clear();
 			_generation++;
 		}

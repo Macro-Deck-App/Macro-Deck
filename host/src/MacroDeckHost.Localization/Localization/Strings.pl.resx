@@ -8545,6 +8545,9 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
   <data name="Integrations.Imap.Config.SecurityStartTls" xml:space="preserve">
     <value>STARTTLS</value>
   </data>
+  <data name="Integrations.Imap.Config.ServerRefused" xml:space="preserve">
+    <value>{host} odrzucił logowanie: {message}</value>
+  </data>
   <data name="Integrations.Imap.Config.SignInRejected" xml:space="preserve">
     <value>Serwer odrzucił nazwę użytkownika lub hasło. Jeśli konto korzysta z weryfikacji dwuetapowej, użyj hasła aplikacji.</value>
   </data>
@@ -8569,6 +8572,12 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
   <data name="Integrations.Imap.Issues.FolderNotFoundTitle" xml:space="preserve">
     <value>Brak folderu poczty dla {account}</value>
   </data>
+  <data name="Integrations.Imap.Issues.ServerRefusedDescription" xml:space="preserve">
+    <value>Serwer poczty odpowiedział: {message} Macro Deck próbuje dalej. Jeśli mowa o zbyt wielu połączeniach, zamknij inne aplikacje pocztowe korzystające z tego konta lub usuń tutaj niepotrzebne foldery: każdy folder utrzymuje własne połączenie.</value>
+  </data>
+  <data name="Integrations.Imap.Issues.ServerRefusedTitle" xml:space="preserve">
+    <value>Serwer poczty odrzuca połączenie dla {account}</value>
+  </data>
   <data name="Integrations.Imap.Issues.SignInFailedDescription" xml:space="preserve">
     <value>Serwer poczty odrzucił zapisaną nazwę użytkownika lub hasło. Wybierz Edytuj połączenie obok konta i wpisz aktualne hasło lub hasło aplikacji.</value>
   </data>
@@ -8586,6 +8595,9 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
   </data>
   <data name="Integrations.Imap.Status.FolderNotFound" xml:space="preserve">
     <value>Folder {folder} już nie istnieje.</value>
+  </data>
+  <data name="Integrations.Imap.Status.ServerRefused" xml:space="preserve">
+    <value>{host} odrzucił połączenie: {message} Macro Deck próbuje dalej.</value>
   </data>
   <data name="Integrations.Imap.Status.SignInFailed" xml:space="preserve">
     <value>Logowanie nie powiodło się. Wybierz Edytuj połączenie obok konta i wpisz aktualne hasło lub hasło aplikacji.</value>

@@ -8546,6 +8546,9 @@
   <data name="Integrations.Imap.Config.SecurityStartTls" xml:space="preserve">
     <value>STARTTLS</value>
   </data>
+  <data name="Integrations.Imap.Config.ServerRefused" xml:space="preserve">
+    <value>رفض {host} تسجيل الدخول: {message}</value>
+  </data>
   <data name="Integrations.Imap.Config.SignInRejected" xml:space="preserve">
     <value>رفض الخادم اسم المستخدم أو كلمة المرور. إذا كان حسابك يستخدم التحقق بخطوتين، فاستخدم كلمة مرور للتطبيق.</value>
   </data>
@@ -8570,6 +8573,12 @@
   <data name="Integrations.Imap.Issues.FolderNotFoundTitle" xml:space="preserve">
     <value>مجلد البريد مفقود لـ {account}</value>
   </data>
+  <data name="Integrations.Imap.Issues.ServerRefusedDescription" xml:space="preserve">
+    <value>ردّ خادم البريد: {message} يواصل Macro Deck المحاولة. إذا ذكر عددًا كبيرًا جدًا من الاتصالات، فأغلق تطبيقات البريد الأخرى التي تستخدم هذا الحساب أو أزل هنا المجلدات غير اللازمة: لكل مجلد اتصال خاص به.</value>
+  </data>
+  <data name="Integrations.Imap.Issues.ServerRefusedTitle" xml:space="preserve">
+    <value>خادم البريد يرفض اتصال {account}</value>
+  </data>
   <data name="Integrations.Imap.Issues.SignInFailedDescription" xml:space="preserve">
     <value>رفض خادم البريد اسم المستخدم أو كلمة المرور المحفوظين. اختر «تعديل الاتصال» بجانب الحساب وأدخل كلمة المرور الحالية أو كلمة مرور للتطبيق.</value>
   </data>
@@ -8587,6 +8596,9 @@
   </data>
   <data name="Integrations.Imap.Status.FolderNotFound" xml:space="preserve">
     <value>لم يعد المجلد {folder} موجودًا.</value>
+  </data>
+  <data name="Integrations.Imap.Status.ServerRefused" xml:space="preserve">
+    <value>رفض {host} الاتصال: {message} يواصل Macro Deck المحاولة.</value>
   </data>
   <data name="Integrations.Imap.Status.SignInFailed" xml:space="preserve">
     <value>فشل تسجيل الدخول. اختر «تعديل الاتصال» بجانب الحساب وأدخل كلمة المرور الحالية أو كلمة مرور للتطبيق.</value>

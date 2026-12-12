@@ -44,7 +44,8 @@ internal enum ImapFailure
 	Unreachable,
 	Certificate,
 	Authentication,
-	FolderNotFound
+	FolderNotFound,
+	Refused
 }
 
 internal sealed class ImapSessionException(ImapFailure failure, string message, Exception? innerException = null)

@@ -8546,6 +8546,9 @@ Macro Deck 是通过 APT 软件源安装的，因此新版本在那里发布后�
   <data name="Integrations.Imap.Config.SecurityStartTls" xml:space="preserve">
     <value>STARTTLS</value>
   </data>
+  <data name="Integrations.Imap.Config.ServerRefused" xml:space="preserve">
+    <value>{host} 拒绝了登录：{message}</value>
+  </data>
   <data name="Integrations.Imap.Config.SignInRejected" xml:space="preserve">
     <value>服务器拒绝了用户名或密码。如果帐户启用了两步验证，请使用应用专用密码。</value>
   </data>
@@ -8570,6 +8573,12 @@ Macro Deck 是通过 APT 软件源安装的，因此新版本在那里发布后�
   <data name="Integrations.Imap.Issues.FolderNotFoundTitle" xml:space="preserve">
     <value>{account} 的邮件文件夹缺失</value>
   </data>
+  <data name="Integrations.Imap.Issues.ServerRefusedDescription" xml:space="preserve">
+    <value>邮件服务器返回：{message} Macro Deck 会继续尝试。如果提到连接过多，请关闭使用此账户的其他邮件应用，或在此处移除不需要的文件夹：每个文件夹都会保持各自的连接。</value>
+  </data>
+  <data name="Integrations.Imap.Issues.ServerRefusedTitle" xml:space="preserve">
+    <value>邮件服务器拒绝了 {account} 的连接</value>
+  </data>
   <data name="Integrations.Imap.Issues.SignInFailedDescription" xml:space="preserve">
     <value>邮件服务器拒绝了保存的用户名或密码。请在该帐户旁选择“编辑连接”，并输入当前密码或应用专用密码。</value>
   </data>
@@ -8587,6 +8596,9 @@ Macro Deck 是通过 APT 软件源安装的，因此新版本在那里发布后�
   </data>
   <data name="Integrations.Imap.Status.FolderNotFound" xml:space="preserve">
     <value>文件夹 {folder} 已不存在。</value>
+  </data>
+  <data name="Integrations.Imap.Status.ServerRefused" xml:space="preserve">
+    <value>{host} 拒绝了连接：{message} Macro Deck 会继续尝试。</value>
   </data>
   <data name="Integrations.Imap.Status.SignInFailed" xml:space="preserve">
     <value>登录失败。请在该帐户旁选择“编辑连接”，并输入当前密码或应用专用密码。</value>

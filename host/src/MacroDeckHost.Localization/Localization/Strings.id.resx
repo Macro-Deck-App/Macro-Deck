@@ -8546,6 +8546,9 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
   <data name="Integrations.Imap.Config.SecurityStartTls" xml:space="preserve">
     <value>STARTTLS</value>
   </data>
+  <data name="Integrations.Imap.Config.ServerRefused" xml:space="preserve">
+    <value>{host} menolak proses masuk: {message}</value>
+  </data>
   <data name="Integrations.Imap.Config.SignInRejected" xml:space="preserve">
     <value>Server menolak nama pengguna atau kata sandi. Jika akun menggunakan verifikasi dua langkah, gunakan sandi aplikasi.</value>
   </data>
@@ -8570,6 +8573,12 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
   <data name="Integrations.Imap.Issues.FolderNotFoundTitle" xml:space="preserve">
     <value>Folder email untuk {account} tidak ditemukan</value>
   </data>
+  <data name="Integrations.Imap.Issues.ServerRefusedDescription" xml:space="preserve">
+    <value>Server email menjawab: {message} Macro Deck terus mencoba. Jika disebutkan terlalu banyak koneksi, tutup aplikasi email lain yang memakai akun ini atau hapus folder yang tidak diperlukan di sini: setiap folder memakai koneksinya sendiri.</value>
+  </data>
+  <data name="Integrations.Imap.Issues.ServerRefusedTitle" xml:space="preserve">
+    <value>Server email menolak koneksi untuk {account}</value>
+  </data>
   <data name="Integrations.Imap.Issues.SignInFailedDescription" xml:space="preserve">
     <value>Server email menolak nama pengguna atau kata sandi yang tersimpan. Pilih Edit koneksi di samping akun, lalu masukkan kata sandi saat ini atau sandi aplikasi.</value>
   </data>
@@ -8587,6 +8596,9 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
   </data>
   <data name="Integrations.Imap.Status.FolderNotFound" xml:space="preserve">
     <value>Folder {folder} sudah tidak ada.</value>
+  </data>
+  <data name="Integrations.Imap.Status.ServerRefused" xml:space="preserve">
+    <value>{host} menolak koneksi: {message} Macro Deck terus mencoba.</value>
   </data>
   <data name="Integrations.Imap.Status.SignInFailed" xml:space="preserve">
     <value>Gagal masuk. Pilih Edit koneksi di samping akun, lalu masukkan kata sandi saat ini atau sandi aplikasi.</value>

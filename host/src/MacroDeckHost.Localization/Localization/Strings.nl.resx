@@ -8546,6 +8546,9 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
   <data name="Integrations.Imap.Config.SecurityStartTls" xml:space="preserve">
     <value>STARTTLS</value>
   </data>
+  <data name="Integrations.Imap.Config.ServerRefused" xml:space="preserve">
+    <value>{host} heeft de aanmelding geweigerd: {message}</value>
+  </data>
   <data name="Integrations.Imap.Config.SignInRejected" xml:space="preserve">
     <value>De server heeft de gebruikersnaam of het wachtwoord geweigerd. Gebruik een app-wachtwoord als je account verificatie in twee stappen gebruikt.</value>
   </data>
@@ -8570,6 +8573,12 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
   <data name="Integrations.Imap.Issues.FolderNotFoundTitle" xml:space="preserve">
     <value>E-mailmap ontbreekt voor {account}</value>
   </data>
+  <data name="Integrations.Imap.Issues.ServerRefusedDescription" xml:space="preserve">
+    <value>De mailserver meldt: {message} Macro Deck blijft het proberen. Gaat het om te veel verbindingen, sluit dan andere mail-apps die dit account gebruiken of verwijder hier mappen die je niet nodig hebt: elke map houdt een eigen verbinding open.</value>
+  </data>
+  <data name="Integrations.Imap.Issues.ServerRefusedTitle" xml:space="preserve">
+    <value>E-mailserver weigert de verbinding voor {account}</value>
+  </data>
   <data name="Integrations.Imap.Issues.SignInFailedDescription" xml:space="preserve">
     <value>De mailserver heeft de opgeslagen gebruikersnaam of het wachtwoord geweigerd. Kies Verbinding bewerken naast het account en vul het huidige wachtwoord of een app-wachtwoord in.</value>
   </data>
@@ -8587,6 +8596,9 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
   </data>
   <data name="Integrations.Imap.Status.FolderNotFound" xml:space="preserve">
     <value>De map {folder} bestaat niet meer.</value>
+  </data>
+  <data name="Integrations.Imap.Status.ServerRefused" xml:space="preserve">
+    <value>{host} heeft de verbinding geweigerd: {message} Macro Deck blijft het proberen.</value>
   </data>
   <data name="Integrations.Imap.Status.SignInFailed" xml:space="preserve">
     <value>Aanmelden mislukt. Kies Verbinding bewerken naast het account en vul het huidige wachtwoord of een app-wachtwoord in.</value>

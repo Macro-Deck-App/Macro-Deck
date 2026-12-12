@@ -670,6 +670,10 @@ The IMAP setup says **The server refused the username or password**, or later **
   exactly as the certificate names it, as your provider documents it. For a server of your own, give it a
   certificate from a public certificate authority, or trust its certificate in your operating system's
   certificate store.
+- **... refused the sign-in:** followed by the server's own message. Do what it says: **Too many simultaneous
+  connections** means other apps or other folders already use all the connections the provider allows for
+  the account, see [The Email Inbox widget shows Offline](#the-email-inbox-widget-shows-offline); a message
+  about an app password means you need one, see [Email sign-in failed](#email-sign-in-failed).
 - **This account has no folder named** ...: folder names are those of the server, which can differ from what
   your mail app shows, especially for subfolders or in another language. Leave **Folder** at `INBOX` for the
   inbox.
@@ -687,6 +691,13 @@ the **Email (IMAP)** page next to the account:
   down. Macro Deck reconnects on its own and the widget catches up, including emails that arrived meanwhile.
   This one only shows in the widget, because it fixes itself.
 - **Email sign-in failed:** see [Email sign-in failed](#email-sign-in-failed).
+- **Email server refuses the connection**, with the server's own message, and Macro Deck keeps trying: the
+  server turned the connection away for a reason other than the password. Most often it says **Too many
+  simultaneous connections**: every folder you added keeps its own connection, and mail apps on your
+  computer and phone use some too, while providers allow only a limited number per account. Close mail apps
+  you do not need or remove folders you do not need from the Email (IMAP) page; the folder reconnects on
+  its own once a connection is free. When the message asks for an app password, follow
+  [Email sign-in failed](#email-sign-in-failed).
 - **Email server certificate not trusted:** see
   [The email setup cannot connect](#the-email-setup-cannot-connect), then choose **Edit connection** next to
   the account and correct the server name.
