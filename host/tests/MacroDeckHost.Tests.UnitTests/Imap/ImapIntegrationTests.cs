@@ -184,6 +184,51 @@ internal sealed class ImapIntegrationTests
 	}
 
 	[Test]
+	public async Task A_folder_refused_over_the_connection_limit_retries_and_recovers_while_others_keep_working()
+	{
+		_server.Seed(3, uid => uid != 3);
+		_server.ConnectionLimit = 3;
+		_context.AddAccount("Inbox");
+		_context.AddAccount("Sent", folder: "Sent");
+		_context.AddAccount("Archive", folder: "Archive");
+		await _integration.InitializeAsync(_context);
+		var inboxes = _integration.GetInboxes();
+		var sent = inboxes.Single(inbox => inbox.DisplayName == "Sent").Id;
+		var others = inboxes.Where(inbox => inbox.Id != sent).Select(inbox => inbox.Id).ToList();
+		await WaitUntilAsync(() => inboxes.All(inbox => Read(inbox.Id)?.Status == EmailInboxStatus.Connected),
+			"all three folders connected");
+
+		_server.DropFolderAndGiveItsSlotToAnotherClient("Sent");
+		await WaitUntilAsync(() => _integration.GetIssuesAsync().Result.Count == 1,
+			"the refused folder raised an issue");
+		var attempts = _server.SessionsCreated;
+		await WaitUntilAsync(() => _server.SessionsCreated > attempts + 1, "the refused folder kept retrying");
+
+		var refused = Read(sent)!;
+		var issue = (await _integration.GetIssuesAsync()).Single();
+		var othersWhileRefused = others.Select(Read).ToList();
+		Assert.Multiple(() =>
+		{
+			Assert.That(refused.Status, Is.EqualTo(EmailInboxStatus.Disconnected));
+			Assert.That(refused.StatusMessage, Does.Contain(FakeImapServer.TooManyConnections));
+			Assert.That(issue.Id, Does.StartWith(ImapIntegration.RefusedIssuePrefix));
+			Assert.That(issue.Severity, Is.EqualTo(IntegrationIssueSeverity.Warning));
+			Assert.That(issue.Description.Localized?.Arguments["message"]?.ToString(),
+				Is.EqualTo(FakeImapServer.TooManyConnections));
+			Assert.That(othersWhileRefused.Select(snapshot => snapshot?.Status),
+				Is.All.EqualTo(EmailInboxStatus.Connected));
+			Assert.That(othersWhileRefused.Select(snapshot => snapshot?.UnreadCount), Is.All.EqualTo(1));
+		});
+
+		_server.CloseAnotherClient();
+		await WaitUntilAsync(() => Read(sent)?.Status == EmailInboxStatus.Connected, "the refused folder reconnected");
+		_server.Deliver("After the slot was freed");
+		await WaitUntilAsync(() => Read(sent)?.UnreadCount == 2, "the reconnected folder reports new unread mail");
+
+		Assert.That(await _integration.GetIssuesAsync(), Is.Empty);
+	}
+
+	[Test]
 	public async Task New_credentials_saved_after_a_refused_sign_in_connect_again()
 	{
 		_server.RejectSignIn = true;
@@ -270,6 +315,20 @@ internal sealed class ImapIntegrationTests
 
 		Assert.ThrowsAsync<InvalidOperationException>(() =>
 			_integration.GetSnapshotAsync("i0000000000000000", new EmailMessageQuery(), CancellationToken.None));
+	}
+
+	private EmailInboxSnapshot? Read(string inboxId)
+	{
+		try
+		{
+			return _integration
+				.GetSnapshotAsync(inboxId, new EmailMessageQuery { MaxMessages = 5 }, CancellationToken.None)
+				.Result;
+		}
+		catch (AggregateException ex) when (ex.InnerException is InvalidOperationException)
+		{
+			return null;
+		}
 	}
 
 	private void SetFailure(ImapFailure failure, bool on)

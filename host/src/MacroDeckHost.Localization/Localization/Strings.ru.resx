@@ -8546,6 +8546,9 @@ Macro Deck установлен из репозитория APT, поэтому 
   <data name="Integrations.Imap.Config.SecurityStartTls" xml:space="preserve">
     <value>STARTTLS</value>
   </data>
+  <data name="Integrations.Imap.Config.ServerRefused" xml:space="preserve">
+    <value>{host} отклонил вход: {message}</value>
+  </data>
   <data name="Integrations.Imap.Config.SignInRejected" xml:space="preserve">
     <value>Сервер отклонил имя пользователя или пароль. Если в учётной записи включена двухэтапная проверка, используйте пароль приложения.</value>
   </data>
@@ -8570,6 +8573,12 @@ Macro Deck установлен из репозитория APT, поэтому 
   <data name="Integrations.Imap.Issues.FolderNotFoundTitle" xml:space="preserve">
     <value>Не найдена папка почты для {account}</value>
   </data>
+  <data name="Integrations.Imap.Issues.ServerRefusedDescription" xml:space="preserve">
+    <value>Ответ почтового сервера: {message} Macro Deck продолжает попытки. Если речь идёт о слишком большом числе подключений, закройте другие почтовые приложения, использующие эту учётную запись, или удалите здесь ненужные папки: каждая папка держит собственное подключение.</value>
+  </data>
+  <data name="Integrations.Imap.Issues.ServerRefusedTitle" xml:space="preserve">
+    <value>Почтовый сервер отклоняет подключение для {account}</value>
+  </data>
   <data name="Integrations.Imap.Issues.SignInFailedDescription" xml:space="preserve">
     <value>Почтовый сервер отклонил сохранённое имя пользователя или пароль. Выберите «Изменить подключение» рядом с учётной записью и введите текущий пароль или пароль приложения.</value>
   </data>
@@ -8587,6 +8596,9 @@ Macro Deck установлен из репозитория APT, поэтому 
   </data>
   <data name="Integrations.Imap.Status.FolderNotFound" xml:space="preserve">
     <value>Папки {folder} больше нет.</value>
+  </data>
+  <data name="Integrations.Imap.Status.ServerRefused" xml:space="preserve">
+    <value>{host} отклонил подключение: {message} Macro Deck продолжает попытки.</value>
   </data>
   <data name="Integrations.Imap.Status.SignInFailed" xml:space="preserve">
     <value>Не удалось войти. Выберите «Изменить подключение» рядом с учётной записью и введите текущий пароль или пароль приложения.</value>
