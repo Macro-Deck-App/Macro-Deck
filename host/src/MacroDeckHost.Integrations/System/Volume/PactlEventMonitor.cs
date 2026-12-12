@@ -100,13 +100,15 @@ internal sealed class PactlEventMonitor : IDisposable
 	{
 		using var process = ProcessRunner.StartStreaming(_fileName, _arguments, _environment);
 		using var registration = token.Register(() => Kill(process));
-		_ = process.StandardError.ReadToEndAsync(CancellationToken.None);
+		using var standardOutput = process.StandardOutput;
+		using var standardError = process.StandardError;
+		_ = standardError.ReadToEndAsync(CancellationToken.None);
 
 		Volatile.Write(ref _listeningSince, Environment.TickCount64);
 		try
 		{
 			Notify();
-			while (await process.StandardOutput.ReadLineAsync(token) is { } line)
+			while (await standardOutput.ReadLineAsync(token) is { } line)
 			{
 				if (PactlOutputParser.IsAudioEvent(line))
 				{

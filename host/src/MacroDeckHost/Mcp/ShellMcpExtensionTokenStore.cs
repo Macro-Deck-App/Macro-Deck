@@ -67,8 +67,10 @@ public sealed partial class ShellMcpExtensionTokenStore : IMcpExtensionTokenStor
 			return false;
 		}
 
-		var output = process.StandardOutput.ReadToEndAsync();
-		var error = process.StandardError.ReadToEndAsync();
+		using var standardOutput = process.StandardOutput;
+		using var standardError = process.StandardError;
+		var output = standardOutput.ReadToEndAsync();
+		var error = standardError.ReadToEndAsync();
 		try
 		{
 			if (input is not null)

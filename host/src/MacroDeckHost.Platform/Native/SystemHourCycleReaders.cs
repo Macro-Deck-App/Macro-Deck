@@ -216,7 +216,8 @@ internal sealed class LinuxHourCycleReader
 				return null;
 			}
 
-			var output = process.StandardOutput.ReadToEndAsync();
+			using var standardOutput = process.StandardOutput;
+			var output = standardOutput.ReadToEndAsync();
 			if (!process.WaitForExit(_gsettingsTimeout))
 			{
 				process.Kill(true);

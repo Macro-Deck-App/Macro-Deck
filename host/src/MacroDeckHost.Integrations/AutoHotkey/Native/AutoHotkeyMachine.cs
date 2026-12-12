@@ -103,8 +103,10 @@ internal sealed class AutoHotkeyMachine : IAutoHotkeyMachine
 				return false;
 			}
 
-			_ = process.StandardOutput.ReadToEndAsync(cancellationToken);
-			_ = process.StandardError.ReadToEndAsync(cancellationToken);
+			using var standardOutput = process.StandardOutput;
+			using var standardError = process.StandardError;
+			_ = standardOutput.ReadToEndAsync(cancellationToken);
+			_ = standardError.ReadToEndAsync(cancellationToken);
 
 			using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
 			timeout.CancelAfter(_runCheckTimeout);

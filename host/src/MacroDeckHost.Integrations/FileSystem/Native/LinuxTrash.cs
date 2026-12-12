@@ -43,10 +43,12 @@ internal sealed class LinuxTrash : ITrash
 
 		using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
 		timeout.CancelAfter(_timeout);
+		using var standardOutput = process.StandardOutput;
+		using var standardError = process.StandardError;
 		try
 		{
-			var drain = Task.WhenAll(process.StandardOutput.ReadToEndAsync(timeout.Token),
-				process.StandardError.ReadToEndAsync(timeout.Token));
+			var drain = Task.WhenAll(standardOutput.ReadToEndAsync(timeout.Token),
+				standardError.ReadToEndAsync(timeout.Token));
 			await process.WaitForExitAsync(timeout.Token).ConfigureAwait(false);
 			await drain.ConfigureAwait(false);
 		}

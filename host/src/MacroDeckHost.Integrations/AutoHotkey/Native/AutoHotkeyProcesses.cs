@@ -180,6 +180,8 @@ internal sealed class AutoHotkeyLauncher : IAutoHotkeyLauncher
 
 		public void Dispose()
 		{
+			_process.StandardOutput.Dispose();
+			_process.StandardError.Dispose();
 			_process.Dispose();
 		}
 	}

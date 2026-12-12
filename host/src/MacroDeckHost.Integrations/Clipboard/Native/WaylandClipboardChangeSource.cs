@@ -177,6 +177,8 @@ internal sealed class WaylandClipboardChangeSource : IClipboardChangeSource
 			}
 
 			ClipboardProcess.Kill(process);
+			process.StandardOutput.Dispose();
+			process.StandardError.Dispose();
 			process.Dispose();
 		}
 
