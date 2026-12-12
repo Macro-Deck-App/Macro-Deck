@@ -8546,6 +8546,9 @@ Esta cópia portátil não se atualiza sozinha. Baixe o ZIP portátil no site do
   <data name="Integrations.Imap.Config.SecurityStartTls" xml:space="preserve">
     <value>STARTTLS</value>
   </data>
+  <data name="Integrations.Imap.Config.ServerRefused" xml:space="preserve">
+    <value>{host} recusou o login: {message}</value>
+  </data>
   <data name="Integrations.Imap.Config.SignInRejected" xml:space="preserve">
     <value>O servidor recusou o nome de usuário ou a senha. Se a conta usa verificação em duas etapas, use uma senha de app.</value>
   </data>
@@ -8570,6 +8573,12 @@ Esta cópia portátil não se atualiza sozinha. Baixe o ZIP portátil no site do
   <data name="Integrations.Imap.Issues.FolderNotFoundTitle" xml:space="preserve">
     <value>Pasta de e-mail ausente para {account}</value>
   </data>
+  <data name="Integrations.Imap.Issues.ServerRefusedDescription" xml:space="preserve">
+    <value>O servidor de e-mail respondeu: {message} O Macro Deck continua tentando. Se mencionar conexões demais, feche outros apps de e-mail que usam esta conta ou remova aqui as pastas de que não precisa: cada pasta mantém a própria conexão.</value>
+  </data>
+  <data name="Integrations.Imap.Issues.ServerRefusedTitle" xml:space="preserve">
+    <value>O servidor de e-mail recusa a conexão de {account}</value>
+  </data>
   <data name="Integrations.Imap.Issues.SignInFailedDescription" xml:space="preserve">
     <value>O servidor de e-mail recusou o nome de usuário ou a senha salvos. Escolha Editar conexão ao lado da conta e digite a senha atual ou uma senha de app.</value>
   </data>
@@ -8587,6 +8596,9 @@ Esta cópia portátil não se atualiza sozinha. Baixe o ZIP portátil no site do
   </data>
   <data name="Integrations.Imap.Status.FolderNotFound" xml:space="preserve">
     <value>A pasta {folder} não existe mais.</value>
+  </data>
+  <data name="Integrations.Imap.Status.ServerRefused" xml:space="preserve">
+    <value>{host} recusou a conexão: {message} O Macro Deck continua tentando.</value>
   </data>
   <data name="Integrations.Imap.Status.SignInFailed" xml:space="preserve">
     <value>Falha no login. Escolha Editar conexão ao lado da conta e digite a senha atual ou uma senha de app.</value>

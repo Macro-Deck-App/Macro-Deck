@@ -8546,6 +8546,9 @@ Macro Deck встановлено з репозиторію APT, тож післ
   <data name="Integrations.Imap.Config.SecurityStartTls" xml:space="preserve">
     <value>STARTTLS</value>
   </data>
+  <data name="Integrations.Imap.Config.ServerRefused" xml:space="preserve">
+    <value>{host} відхилив вхід: {message}</value>
+  </data>
   <data name="Integrations.Imap.Config.SignInRejected" xml:space="preserve">
     <value>Сервер відхилив ім'я користувача або пароль. Якщо в обліковому записі ввімкнено двоетапну перевірку, використовуйте пароль програми.</value>
   </data>
@@ -8570,6 +8573,12 @@ Macro Deck встановлено з репозиторію APT, тож післ
   <data name="Integrations.Imap.Issues.FolderNotFoundTitle" xml:space="preserve">
     <value>Не знайдено папку пошти для {account}</value>
   </data>
+  <data name="Integrations.Imap.Issues.ServerRefusedDescription" xml:space="preserve">
+    <value>Відповідь поштового сервера: {message} Macro Deck продовжує спроби. Якщо йдеться про забагато підключень, закрийте інші поштові застосунки, що використовують цей обліковий запис, або видаліть тут непотрібні папки: кожна папка тримає власне підключення.</value>
+  </data>
+  <data name="Integrations.Imap.Issues.ServerRefusedTitle" xml:space="preserve">
+    <value>Поштовий сервер відхиляє підключення для {account}</value>
+  </data>
   <data name="Integrations.Imap.Issues.SignInFailedDescription" xml:space="preserve">
     <value>Поштовий сервер відхилив збережене ім'я користувача або пароль. Виберіть «Редагувати підключення» поруч з обліковим записом і введіть поточний пароль або пароль програми.</value>
   </data>
@@ -8587,6 +8596,9 @@ Macro Deck встановлено з репозиторію APT, тож післ
   </data>
   <data name="Integrations.Imap.Status.FolderNotFound" xml:space="preserve">
     <value>Папки {folder} більше немає.</value>
+  </data>
+  <data name="Integrations.Imap.Status.ServerRefused" xml:space="preserve">
+    <value>{host} відхилив підключення: {message} Macro Deck продовжує спроби.</value>
   </data>
   <data name="Integrations.Imap.Status.SignInFailed" xml:space="preserve">
     <value>Не вдалося увійти. Виберіть «Редагувати підключення» поруч з обліковим записом і введіть поточний пароль або пароль програми.</value>

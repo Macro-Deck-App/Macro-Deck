@@ -34,8 +34,20 @@ internal sealed class MailKitImapSession : IImapSession
 		CheckCertificateRevocation = false
 	};
 
+	private readonly Func<ImapClient, ImapAccountSettings, CancellationToken, Task> _connect;
+
 	private IMailFolder? _folder;
 	private volatile bool _fetching;
+
+	public MailKitImapSession()
+		: this(ConnectAsync)
+	{
+	}
+
+	internal MailKitImapSession(Func<ImapClient, ImapAccountSettings, CancellationToken, Task> connect)
+	{
+		_connect = connect;
+	}
 
 	public event EventHandler? MailboxChanged;
 
@@ -47,14 +59,8 @@ internal sealed class MailKitImapSession : IImapSession
 
 	public async Task OpenAsync(ImapAccountSettings settings, CancellationToken cancellationToken)
 	{
-		var options = settings.Security == ImapSecurity.StartTls
-			? SecureSocketOptions.StartTls
-			: SecureSocketOptions.SslOnConnect;
-
-		await RunAsync(() => _client.ConnectAsync(settings.Host, settings.Port, options, cancellationToken))
-			.ConfigureAwait(false);
-		await RunAsync(() => _client.AuthenticateAsync(settings.Username, settings.Password, cancellationToken))
-			.ConfigureAwait(false);
+		await RunAsync(() => _connect(_client, settings, cancellationToken)).ConfigureAwait(false);
+		await SignInAsync(settings, cancellationToken).ConfigureAwait(false);
 
 		IMailFolder folder;
 		try
@@ -157,6 +163,43 @@ internal sealed class MailKitImapSession : IImapSession
 		finally
 		{
 			_client.Dispose();
+		}
+	}
+
+	private static Task ConnectAsync(
+		ImapClient client,
+		ImapAccountSettings settings,
+		CancellationToken cancellationToken)
+	{
+		var options = settings.Security == ImapSecurity.StartTls
+			? SecureSocketOptions.StartTls
+			: SecureSocketOptions.SslOnConnect;
+		return client.ConnectAsync(settings.Host, settings.Port, options, cancellationToken);
+	}
+
+	// MailKit raises the same exception for every refused sign-in. One that carries an ALERT is the server
+	// explaining itself, such as a connection limit, so only a bare refusal counts as wrong credentials.
+	private async Task SignInAsync(ImapAccountSettings settings, CancellationToken cancellationToken)
+	{
+		string? alert = null;
+		EventHandler<AlertEventArgs> onAlert = (_, args) => alert = args.Message;
+		_client.Alert += onAlert;
+		try
+		{
+			await _client.AuthenticateAsync(settings.Username, settings.Password, cancellationToken)
+				.ConfigureAwait(false);
+		}
+		catch (AuthenticationException ex) when (!string.IsNullOrWhiteSpace(alert))
+		{
+			throw new ImapSessionException(ImapFailure.Refused, alert.Trim(), ex);
+		}
+		catch (Exception ex) when (Translate(ex) is { } translated)
+		{
+			throw translated;
+		}
+		finally
+		{
+			_client.Alert -= onAlert;
 		}
 	}
 

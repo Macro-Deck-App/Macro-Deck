@@ -21,10 +21,14 @@ internal sealed record FakeMail(
 
 internal sealed class FakeImapServer : IImapSessionFactory
 {
+	public const string TooManyConnections = "Too many simultaneous connections. (Failure)";
+
 	private readonly Lock _gate = new();
 	private readonly List<FakeMail> _mails = [];
+	private readonly List<FakeImapSession> _open = [];
 	private FakeImapSession? _active;
 	private int _sessions;
+	private int _otherClients;
 
 	public uint UidValidity { get; set; } = 7;
 
@@ -37,6 +41,8 @@ internal sealed class FakeImapServer : IImapSessionFactory
 	public volatile bool MissingFolder;
 
 	public volatile bool UntrustedCertificate;
+
+	public int? ConnectionLimit { get; set; }
 
 	public int SessionsCreated => Volatile.Read(ref _sessions);
 
@@ -94,7 +100,7 @@ internal sealed class FakeImapServer : IImapSessionFactory
 			_mails.Add(mail);
 		}
 
-		Active?.RaiseMailboxChanged();
+		RaiseMailboxChanged();
 		return mail;
 	}
 
@@ -106,7 +112,7 @@ internal sealed class FakeImapServer : IImapSessionFactory
 			_mails[index] = _mails[index] with { Seen = true };
 		}
 
-		Active?.RaiseMailboxChanged();
+		RaiseMailboxChanged();
 	}
 
 	public void DropConnection()
@@ -115,12 +121,61 @@ internal sealed class FakeImapServer : IImapSessionFactory
 		Active?.Drop();
 	}
 
+	public void DropFolderAndGiveItsSlotToAnotherClient(string folder)
+	{
+		FakeImapSession session;
+		lock (_gate)
+		{
+			session = _open.Single(open => open.Folder == folder);
+			_open.Remove(session);
+			_otherClients++;
+		}
+
+		session.Drop();
+	}
+
+	public void CloseAnotherClient()
+	{
+		lock (_gate)
+		{
+			_otherClients--;
+		}
+	}
+
 	internal void Opened(FakeImapSession session, ImapAccountSettings settings)
 	{
 		lock (_gate)
 		{
+			if (ConnectionLimit is { } limit && _open.Count + _otherClients >= limit)
+			{
+				throw new ImapSessionException(ImapFailure.Refused, TooManyConnections);
+			}
+
+			_open.Add(session);
 			_active = session;
 			LastOpened = settings;
+		}
+	}
+
+	internal void Closed(FakeImapSession session)
+	{
+		lock (_gate)
+		{
+			_open.Remove(session);
+		}
+	}
+
+	private void RaiseMailboxChanged()
+	{
+		FakeImapSession[] open;
+		lock (_gate)
+		{
+			open = [.. _open];
+		}
+
+		foreach (var session in open)
+		{
+			session.RaiseMailboxChanged();
 		}
 	}
 }
@@ -138,6 +193,8 @@ internal sealed class FakeImapSession(FakeImapServer server) : IImapSession
 	public uint UidValidity => server.UidValidity;
 
 	public bool Disposed { get; private set; }
+
+	public string? Folder { get; private set; }
 
 	public Task OpenAsync(ImapAccountSettings settings, CancellationToken cancellationToken)
 	{
@@ -161,6 +218,7 @@ internal sealed class FakeImapSession(FakeImapServer server) : IImapSession
 			throw new ImapSessionException(ImapFailure.FolderNotFound, "no folder");
 		}
 
+		Folder = settings.Folder;
 		server.Opened(this, settings);
 		return Task.CompletedTask;
 	}
@@ -213,6 +271,7 @@ internal sealed class FakeImapSession(FakeImapServer server) : IImapSession
 	public ValueTask DisposeAsync()
 	{
 		Disposed = true;
+		server.Closed(this);
 		return ValueTask.CompletedTask;
 	}
 

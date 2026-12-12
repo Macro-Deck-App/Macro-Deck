@@ -8546,6 +8546,9 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
   <data name="Integrations.Imap.Config.SecurityStartTls" xml:space="preserve">
     <value>STARTTLS</value>
   </data>
+  <data name="Integrations.Imap.Config.ServerRefused" xml:space="preserve">
+    <value>{host} oturum açmayı reddetti: {message}</value>
+  </data>
   <data name="Integrations.Imap.Config.SignInRejected" xml:space="preserve">
     <value>Sunucu kullanıcı adını veya parolayı reddetti. Hesabınız iki adımlı doğrulama kullanıyorsa bir uygulama şifresi kullanın.</value>
   </data>
@@ -8570,6 +8573,12 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
   <data name="Integrations.Imap.Issues.FolderNotFoundTitle" xml:space="preserve">
     <value>{account} için e-posta klasörü bulunamadı</value>
   </data>
+  <data name="Integrations.Imap.Issues.ServerRefusedDescription" xml:space="preserve">
+    <value>Posta sunucusunun yanıtı: {message} Macro Deck denemeye devam ediyor. Çok fazla bağlantıdan söz ediyorsa bu hesabı kullanan diğer posta uygulamalarını kapatın veya burada ihtiyacınız olmayan klasörleri kaldırın: her klasör kendi bağlantısını tutar.</value>
+  </data>
+  <data name="Integrations.Imap.Issues.ServerRefusedTitle" xml:space="preserve">
+    <value>E-posta sunucusu {account} için bağlantıyı reddediyor</value>
+  </data>
   <data name="Integrations.Imap.Issues.SignInFailedDescription" xml:space="preserve">
     <value>Posta sunucusu kayıtlı kullanıcı adını veya parolayı reddetti. Hesabın yanındaki Bağlantıyı düzenle seçeneğini seçin ve geçerli parolayı veya bir uygulama şifresini girin.</value>
   </data>
@@ -8587,6 +8596,9 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
   </data>
   <data name="Integrations.Imap.Status.FolderNotFound" xml:space="preserve">
     <value>{folder} klasörü artık yok.</value>
+  </data>
+  <data name="Integrations.Imap.Status.ServerRefused" xml:space="preserve">
+    <value>{host} bağlantıyı reddetti: {message} Macro Deck denemeye devam ediyor.</value>
   </data>
   <data name="Integrations.Imap.Status.SignInFailed" xml:space="preserve">
     <value>Oturum açılamadı. Hesabın yanındaki Bağlantıyı düzenle seçeneğini seçin ve geçerli parolayı veya bir uygulama şifresini girin.</value>

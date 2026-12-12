@@ -8546,6 +8546,9 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
   <data name="Integrations.Imap.Config.SecurityStartTls" xml:space="preserve">
     <value>STARTTLS</value>
   </data>
+  <data name="Integrations.Imap.Config.ServerRefused" xml:space="preserve">
+    <value>{host} がサインインを拒否しました：{message}</value>
+  </data>
   <data name="Integrations.Imap.Config.SignInRejected" xml:space="preserve">
     <value>サーバーがユーザー名またはパスワードを拒否しました。アカウントで 2 段階認証を使用している場合は、アプリパスワードを使用してください。</value>
   </data>
@@ -8570,6 +8573,12 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
   <data name="Integrations.Imap.Issues.FolderNotFoundTitle" xml:space="preserve">
     <value>{account} のメールフォルダーが見つかりません</value>
   </data>
+  <data name="Integrations.Imap.Issues.ServerRefusedDescription" xml:space="preserve">
+    <value>メールサーバーの応答：{message} Macro Deck は再試行を続けます。接続数が多すぎるという内容の場合は、このアカウントを使用している他のメールアプリを閉じるか、ここで不要なフォルダーを削除してください。フォルダーごとに個別の接続を保持します。</value>
+  </data>
+  <data name="Integrations.Imap.Issues.ServerRefusedTitle" xml:space="preserve">
+    <value>メールサーバーが {account} の接続を拒否しています</value>
+  </data>
   <data name="Integrations.Imap.Issues.SignInFailedDescription" xml:space="preserve">
     <value>メールサーバーが保存されているユーザー名またはパスワードを拒否しました。アカウントの横にある「接続を編集」を選び、現在のパスワードまたはアプリパスワードを入力してください。</value>
   </data>
@@ -8587,6 +8596,9 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
   </data>
   <data name="Integrations.Imap.Status.FolderNotFound" xml:space="preserve">
     <value>フォルダー {folder} はもう存在しません。</value>
+  </data>
+  <data name="Integrations.Imap.Status.ServerRefused" xml:space="preserve">
+    <value>{host} が接続を拒否しました：{message} Macro Deck は再試行を続けます。</value>
   </data>
   <data name="Integrations.Imap.Status.SignInFailed" xml:space="preserve">
     <value>サインインに失敗しました。アカウントの横にある「接続を編集」を選び、現在のパスワードまたはアプリパスワードを入力してください。</value>

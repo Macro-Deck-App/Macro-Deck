@@ -8545,6 +8545,9 @@ Esta copia portátil no se actualiza sola. Descarga el ZIP portátil desde el si
   <data name="Integrations.Imap.Config.SecurityStartTls" xml:space="preserve">
     <value>STARTTLS</value>
   </data>
+  <data name="Integrations.Imap.Config.ServerRefused" xml:space="preserve">
+    <value>{host} rechazó el inicio de sesión: {message}</value>
+  </data>
   <data name="Integrations.Imap.Config.SignInRejected" xml:space="preserve">
     <value>El servidor rechazó el nombre de usuario o la contraseña. Si tu cuenta usa la verificación en dos pasos, usa una contraseña de aplicación.</value>
   </data>
@@ -8569,6 +8572,12 @@ Esta copia portátil no se actualiza sola. Descarga el ZIP portátil desde el si
   <data name="Integrations.Imap.Issues.FolderNotFoundTitle" xml:space="preserve">
     <value>Falta la carpeta de correo de {account}</value>
   </data>
+  <data name="Integrations.Imap.Issues.ServerRefusedDescription" xml:space="preserve">
+    <value>El servidor de correo respondió: {message} Macro Deck sigue intentándolo. Si menciona demasiadas conexiones, cierra otras apps de correo que usen esta cuenta o quita aquí las carpetas que no necesites: cada carpeta mantiene su propia conexión.</value>
+  </data>
+  <data name="Integrations.Imap.Issues.ServerRefusedTitle" xml:space="preserve">
+    <value>El servidor de correo rechaza la conexión de {account}</value>
+  </data>
   <data name="Integrations.Imap.Issues.SignInFailedDescription" xml:space="preserve">
     <value>El servidor de correo rechazó el nombre de usuario o la contraseña guardados. Elige Editar conexión junto a la cuenta e introduce la contraseña actual o una contraseña de aplicación.</value>
   </data>
@@ -8586,6 +8595,9 @@ Esta copia portátil no se actualiza sola. Descarga el ZIP portátil desde el si
   </data>
   <data name="Integrations.Imap.Status.FolderNotFound" xml:space="preserve">
     <value>La carpeta {folder} ya no existe.</value>
+  </data>
+  <data name="Integrations.Imap.Status.ServerRefused" xml:space="preserve">
+    <value>{host} rechazó la conexión: {message} Macro Deck sigue intentándolo.</value>
   </data>
   <data name="Integrations.Imap.Status.SignInFailed" xml:space="preserve">
     <value>Error al iniciar sesión. Elige Editar conexión junto a la cuenta e introduce la contraseña actual o una contraseña de aplicación.</value>

@@ -8546,6 +8546,9 @@ Macro Deck 웹사이트에서 다운로드한 후 설치한 AppImage, DEB 또는
   <data name="Integrations.Imap.Config.SecurityStartTls" xml:space="preserve">
     <value>STARTTLS</value>
   </data>
+  <data name="Integrations.Imap.Config.ServerRefused" xml:space="preserve">
+    <value>{host}이(가) 로그인을 거부했습니다: {message}</value>
+  </data>
   <data name="Integrations.Imap.Config.SignInRejected" xml:space="preserve">
     <value>서버가 사용자 이름 또는 비밀번호를 거부했습니다. 계정에서 2단계 인증을 사용한다면 앱 비밀번호를 사용하세요.</value>
   </data>
@@ -8570,6 +8573,12 @@ Macro Deck 웹사이트에서 다운로드한 후 설치한 AppImage, DEB 또는
   <data name="Integrations.Imap.Issues.FolderNotFoundTitle" xml:space="preserve">
     <value>{account} 이메일 폴더 없음</value>
   </data>
+  <data name="Integrations.Imap.Issues.ServerRefusedDescription" xml:space="preserve">
+    <value>메일 서버 응답: {message} Macro Deck이 계속 시도합니다. 연결이 너무 많다는 내용이면 이 계정을 사용하는 다른 메일 앱을 닫거나 여기에서 필요 없는 폴더를 제거하세요. 폴더마다 별도의 연결을 유지합니다.</value>
+  </data>
+  <data name="Integrations.Imap.Issues.ServerRefusedTitle" xml:space="preserve">
+    <value>이메일 서버가 {account}의 연결을 거부합니다</value>
+  </data>
   <data name="Integrations.Imap.Issues.SignInFailedDescription" xml:space="preserve">
     <value>메일 서버가 저장된 사용자 이름 또는 비밀번호를 거부했습니다. 계정 옆의 '연결 편집'을 선택하고 현재 비밀번호나 앱 비밀번호를 입력하세요.</value>
   </data>
@@ -8587,6 +8596,9 @@ Macro Deck 웹사이트에서 다운로드한 후 설치한 AppImage, DEB 또는
   </data>
   <data name="Integrations.Imap.Status.FolderNotFound" xml:space="preserve">
     <value>{folder} 폴더가 더 이상 없습니다.</value>
+  </data>
+  <data name="Integrations.Imap.Status.ServerRefused" xml:space="preserve">
+    <value>{host}이(가) 연결을 거부했습니다: {message} Macro Deck이 계속 시도합니다.</value>
   </data>
   <data name="Integrations.Imap.Status.SignInFailed" xml:space="preserve">
     <value>로그인하지 못했습니다. 계정 옆의 '연결 편집'을 선택하고 현재 비밀번호나 앱 비밀번호를 입력하세요.</value>

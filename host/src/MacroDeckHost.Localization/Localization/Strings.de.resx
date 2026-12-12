@@ -8544,6 +8544,9 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
   <data name="Integrations.Imap.Config.SecurityStartTls" xml:space="preserve">
     <value>STARTTLS</value>
   </data>
+  <data name="Integrations.Imap.Config.ServerRefused" xml:space="preserve">
+    <value>{host} hat die Anmeldung abgelehnt: {message}</value>
+  </data>
   <data name="Integrations.Imap.Config.SignInRejected" xml:space="preserve">
     <value>Der Server hat den Benutzernamen oder das Passwort abgelehnt. Wenn dein Konto die Zwei-Faktor-Authentifizierung nutzt, verwende ein App-Passwort.</value>
   </data>
@@ -8568,6 +8571,12 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
   <data name="Integrations.Imap.Issues.FolderNotFoundTitle" xml:space="preserve">
     <value>E-Mail-Ordner für {account} fehlt</value>
   </data>
+  <data name="Integrations.Imap.Issues.ServerRefusedDescription" xml:space="preserve">
+    <value>Der Mailserver meldet: {message} Macro Deck versucht es weiter. Ist von zu vielen Verbindungen die Rede, schließe andere Mail-Apps, die dieses Konto nutzen, oder entferne Ordner, die du hier nicht brauchst: Jeder Ordner hält eine eigene Verbindung.</value>
+  </data>
+  <data name="Integrations.Imap.Issues.ServerRefusedTitle" xml:space="preserve">
+    <value>E-Mail-Server lehnt die Verbindung für {account} ab</value>
+  </data>
   <data name="Integrations.Imap.Issues.SignInFailedDescription" xml:space="preserve">
     <value>Der Mailserver hat den gespeicherten Benutzernamen oder das Passwort abgelehnt. Wähle neben dem Konto Verbindung bearbeiten und gib das aktuelle Passwort oder ein App-Passwort ein.</value>
   </data>
@@ -8585,6 +8594,9 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
   </data>
   <data name="Integrations.Imap.Status.FolderNotFound" xml:space="preserve">
     <value>Der Ordner {folder} existiert nicht mehr.</value>
+  </data>
+  <data name="Integrations.Imap.Status.ServerRefused" xml:space="preserve">
+    <value>{host} hat die Verbindung abgelehnt: {message} Macro Deck versucht es weiter.</value>
   </data>
   <data name="Integrations.Imap.Status.SignInFailed" xml:space="preserve">
     <value>Anmeldung fehlgeschlagen. Wähle neben dem Konto Verbindung bearbeiten und gib das aktuelle Passwort oder ein App-Passwort ein.</value>
