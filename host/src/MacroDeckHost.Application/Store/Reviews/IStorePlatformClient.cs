@@ -10,6 +10,10 @@ public interface IStorePlatformClient
 		IReadOnlyCollection<string> packageIds,
 		CancellationToken cancellationToken = default);
 
+	Task<StorePlatformResult<IReadOnlyDictionary<string, StorePlatformQualityScore>>> GetQualityScores(
+		IReadOnlyCollection<string> packageIds,
+		CancellationToken cancellationToken = default);
+
 	Task<StorePlatformResult<StorePlatformRating>> GetRating(
 		string packageId,
 		CancellationToken cancellationToken = default);

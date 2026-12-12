@@ -20122,6 +20122,27 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
   <data name="Store.PublisherVerified" xml:space="preserve">
     <value>發行者已驗證</value>
   </data>
+  <data name="Store.QualityScore.Badge" xml:space="preserve">
+    <value>{score} · {classification}</value>
+  </data>
+  <data name="Store.QualityScore.Classification.Excellent" xml:space="preserve">
+    <value>優秀</value>
+  </data>
+  <data name="Store.QualityScore.Classification.Good" xml:space="preserve">
+    <value>良好</value>
+  </data>
+  <data name="Store.QualityScore.Classification.Fair" xml:space="preserve">
+    <value>普通</value>
+  </data>
+  <data name="Store.QualityScore.Classification.Poor" xml:space="preserve">
+    <value>較差</value>
+  </data>
+  <data name="Store.QualityScore.Explanation" xml:space="preserve">
+    <value>依據評分、維護狀況、相容性、自動檢查、文件與受歡迎程度自動計算。僅供參考，並非安全性評估。</value>
+  </data>
+  <data name="Store.QualityScore.Summary" xml:space="preserve">
+    <value>品質分數 {score}/100：{classification}</value>
+  </data>
   <data name="Store.Queued" xml:space="preserve">
     <value>排隊中</value>
   </data>

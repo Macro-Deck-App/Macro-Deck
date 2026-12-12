@@ -1,5 +1,6 @@
 @use '../../../styles/index' as ds;
 @use 'store-kind' as store;
+@use 'store-quality' as quality;
 
 .store-card {
   position: relative;
@@ -107,6 +108,14 @@
   gap: var(--space-1);
   font-size: var(--text-xs);
   color: var(--color-text-muted);
+}
+
+.card-quality {
+  @include quality.quality-badge;
+  flex-shrink: 0;
+  // Above the stretched title link, or the pointer never reaches it and its tooltip never opens.
+  position: relative;
+  z-index: 1;
 }
 
 .card-identity {

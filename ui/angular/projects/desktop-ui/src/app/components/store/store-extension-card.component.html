@@ -38,6 +38,15 @@
           <span class="icon icon-{{ kindIcon() }} icon-xs" aria-hidden="true"></span>
           {{ kindLabel() }}
         </span>
+        @if (qualityScore(); as quality) {
+          <span class="card-quality" role="img" [attr.data-tone]="quality.tone" [attr.aria-label]="quality.summary"
+            [attr.aria-describedby]="qualityDescriptionId"
+            [sharedTooltip]="quality.summary" [tooltipSecondary]="quality.explanation">
+            <span class="quality-dot" aria-hidden="true"></span>
+            <span aria-hidden="true">{{ quality.text }}</span>
+          </span>
+          <span [id]="qualityDescriptionId" hidden>{{ quality.explanation }}</span>
+        }
         @if (featured()) {
           <span class="store-badge" data-badge="featured">
             <span class="icon icon-star icon-xs" aria-hidden="true"></span>

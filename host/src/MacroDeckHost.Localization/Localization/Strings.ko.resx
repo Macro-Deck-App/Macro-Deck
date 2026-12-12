@@ -20122,6 +20122,27 @@ Macro Deck 웹사이트에서 다운로드한 후 설치한 AppImage, DEB 또는
   <data name="Store.PublisherVerified" xml:space="preserve">
     <value>인증된 게시자</value>
   </data>
+  <data name="Store.QualityScore.Badge" xml:space="preserve">
+    <value>{score} · {classification}</value>
+  </data>
+  <data name="Store.QualityScore.Classification.Excellent" xml:space="preserve">
+    <value>우수</value>
+  </data>
+  <data name="Store.QualityScore.Classification.Good" xml:space="preserve">
+    <value>양호</value>
+  </data>
+  <data name="Store.QualityScore.Classification.Fair" xml:space="preserve">
+    <value>보통</value>
+  </data>
+  <data name="Store.QualityScore.Classification.Poor" xml:space="preserve">
+    <value>미흡</value>
+  </data>
+  <data name="Store.QualityScore.Explanation" xml:space="preserve">
+    <value>평점, 유지 관리, 호환성, 자동 검사, 문서, 인기도를 바탕으로 자동 계산됩니다. 참고용이며 보안 판정이 아닙니다.</value>
+  </data>
+  <data name="Store.QualityScore.Summary" xml:space="preserve">
+    <value>품질 점수 {score}/100: {classification}</value>
+  </data>
   <data name="Store.Queued" xml:space="preserve">
     <value>대기 중</value>
   </data>

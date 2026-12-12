@@ -5,6 +5,7 @@ import { ActivatedRoute, Navigation, Router } from '@angular/router';
 
 import {
   AppStrings,
+  GetStoreQualityScoresResponse,
   GetStoreRepositoryIssuesResponse,
   StoreCatalogItemBody,
   StoreCategoryBody,
@@ -109,18 +110,20 @@ describe('StoreDetailPageComponent', () => {
     reviewsAvailable = false,
     installs: Record<string, number> = {},
     shareLinksEnabled = true,
+    qualityScores: GetStoreQualityScoresResponse['scores'] = {},
   ): Promise<void> {
     notifications = new Map();
     api = jasmine.createSpyObj<ApiService>('ApiService', [
       'getStoreExtension', 'getStoreExtensionIconUrl', 'getStoreScreenshotUrl', 'getStoreStatus', 'onNotification',
       'getStoreRating', 'getStoreReviews', 'getOwnStoreReview', 'getStoreInstalls', 'getStoreRatings',
-      'getStoreSimilar', 'getStoreCategories', 'getStoreRepositoryIssues',
+      'getStoreQualityScores', 'getStoreSimilar', 'getStoreCategories', 'getStoreRepositoryIssues',
     ]);
     api.getStoreRepositoryIssues.and.callFake(() => issuesResponse);
     api.getStoreSimilar.and.resolveTo({ items: similarItems });
     api.getStoreCategories.and.callFake(() => Promise.resolve({ categories }));
     api.getStoreRatings.and.resolveTo({ available: false, ratings: {} });
     api.getStoreInstalls.and.resolveTo({ available: true, installs });
+    api.getStoreQualityScores.and.resolveTo({ available: true, scores: qualityScores });
     api.getStoreRating.and.resolveTo({ available: reviewsAvailable, rating: null, ratingCount: 0, distribution: [] });
     api.getStoreReviews.and.resolveTo({ available: false, items: [], page: 1, pageSize: 20, totalCount: 0, reviewCount: 0 });
     api.getOwnStoreReview.and.resolveTo({ state: 'SignedOut', review: null });
@@ -254,6 +257,36 @@ describe('StoreDetailPageComponent', () => {
     await createFixture(null);
 
     expect(rows().some(row => row.includes('Installs'))).toBeFalse();
+  });
+
+  it('shows the quality score and its class in the header with the explanation, and nothing without a score', async () => {
+    await createFixture(null, {}, false, {}, true, { 'app.example.plugin': { score: 87, classification: 'Excellent' } });
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const quality = () => (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>('.header-quality');
+    const localization = TestBed.inject(LocalizationService);
+    const summary = localization.translateKey(AppStrings.Store.QualityScore.Summary, {
+      score: '87',
+      classification: localization.translateKey(AppStrings.Store.QualityScore.Classification.Excellent),
+    });
+
+    expect(quality()!.textContent?.trim()).toBe(localization.translateKey(AppStrings.Store.QualityScore.Badge, {
+      score: '87',
+      classification: localization.translateKey(AppStrings.Store.QualityScore.Classification.Excellent),
+    }));
+    expect(quality()!.getAttribute('aria-label')).toBe(summary);
+    expect(quality()!.tabIndex).toBe(0);
+    expect(quality()!.dataset['tone']).toBe('success');
+    expect(quality()!.getAttribute('role')).toBe('img');
+    expect(document.getElementById(quality()!.getAttribute('aria-describedby')!)?.textContent)
+      .toBe(localization.translateKey(AppStrings.Store.QualityScore.Explanation));
+
+    TestBed.resetTestingModule();
+    await createFixture(null);
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(quality()).toBeNull();
   });
 
   it('offers reporting the item only where the Store can take reports for it', async () => {

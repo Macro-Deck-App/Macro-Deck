@@ -20121,6 +20121,27 @@ Questa copia portatile non si aggiorna da sola. Scarica lo ZIP portatile dal sit
   <data name="Store.PublisherVerified" xml:space="preserve">
     <value>Autore verificato</value>
   </data>
+  <data name="Store.QualityScore.Badge" xml:space="preserve">
+    <value>{score} · {classification}</value>
+  </data>
+  <data name="Store.QualityScore.Classification.Excellent" xml:space="preserve">
+    <value>Eccellente</value>
+  </data>
+  <data name="Store.QualityScore.Classification.Good" xml:space="preserve">
+    <value>Buono</value>
+  </data>
+  <data name="Store.QualityScore.Classification.Fair" xml:space="preserve">
+    <value>Discreto</value>
+  </data>
+  <data name="Store.QualityScore.Classification.Poor" xml:space="preserve">
+    <value>Scarso</value>
+  </data>
+  <data name="Store.QualityScore.Explanation" xml:space="preserve">
+    <value>Calcolato automaticamente da valutazioni, manutenzione, compatibilità, controlli automatici, documentazione e popolarità. È un'indicazione, non un giudizio sulla sicurezza.</value>
+  </data>
+  <data name="Store.QualityScore.Summary" xml:space="preserve">
+    <value>Punteggio di qualità {score} su 100: {classification}</value>
+  </data>
   <data name="Store.Queued" xml:space="preserve">
     <value>In coda</value>
   </data>

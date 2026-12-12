@@ -20121,6 +20121,27 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
   <data name="Store.PublisherVerified" xml:space="preserve">
     <value>Wydawca zweryfikowany</value>
   </data>
+  <data name="Store.QualityScore.Badge" xml:space="preserve">
+    <value>{score} · {classification}</value>
+  </data>
+  <data name="Store.QualityScore.Classification.Excellent" xml:space="preserve">
+    <value>Doskonały</value>
+  </data>
+  <data name="Store.QualityScore.Classification.Good" xml:space="preserve">
+    <value>Dobry</value>
+  </data>
+  <data name="Store.QualityScore.Classification.Fair" xml:space="preserve">
+    <value>Przeciętny</value>
+  </data>
+  <data name="Store.QualityScore.Classification.Poor" xml:space="preserve">
+    <value>Słaby</value>
+  </data>
+  <data name="Store.QualityScore.Explanation" xml:space="preserve">
+    <value>Obliczany automatycznie na podstawie ocen, utrzymania, zgodności, automatycznych testów, dokumentacji i popularności. To wskazówka, a nie ocena bezpieczeństwa.</value>
+  </data>
+  <data name="Store.QualityScore.Summary" xml:space="preserve">
+    <value>Wynik jakości {score} na 100: {classification}</value>
+  </data>
   <data name="Store.Queued" xml:space="preserve">
     <value>W kolejce</value>
   </data>

@@ -20122,6 +20122,27 @@
   <data name="Store.PublisherVerified" xml:space="preserve">
     <value>الناشر موثّق</value>
   </data>
+  <data name="Store.QualityScore.Badge" xml:space="preserve">
+    <value>{score} · {classification}</value>
+  </data>
+  <data name="Store.QualityScore.Classification.Excellent" xml:space="preserve">
+    <value>ممتاز</value>
+  </data>
+  <data name="Store.QualityScore.Classification.Good" xml:space="preserve">
+    <value>جيد</value>
+  </data>
+  <data name="Store.QualityScore.Classification.Fair" xml:space="preserve">
+    <value>مقبول</value>
+  </data>
+  <data name="Store.QualityScore.Classification.Poor" xml:space="preserve">
+    <value>ضعيف</value>
+  </data>
+  <data name="Store.QualityScore.Explanation" xml:space="preserve">
+    <value>تُحسب تلقائيًا من التقييمات والصيانة والتوافق والفحوصات التلقائية والتوثيق والشعبية. إنها مؤشر وليست حكمًا على الأمان.</value>
+  </data>
+  <data name="Store.QualityScore.Summary" xml:space="preserve">
+    <value>درجة الجودة {score} من 100: {classification}</value>
+  </data>
   <data name="Store.Queued" xml:space="preserve">
     <value>في الانتظار</value>
   </data>

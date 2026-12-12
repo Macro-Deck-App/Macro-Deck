@@ -20122,6 +20122,27 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
   <data name="Store.PublisherVerified" xml:space="preserve">
     <value>Penerbit terverifikasi</value>
   </data>
+  <data name="Store.QualityScore.Badge" xml:space="preserve">
+    <value>{score} · {classification}</value>
+  </data>
+  <data name="Store.QualityScore.Classification.Excellent" xml:space="preserve">
+    <value>Sangat baik</value>
+  </data>
+  <data name="Store.QualityScore.Classification.Good" xml:space="preserve">
+    <value>Baik</value>
+  </data>
+  <data name="Store.QualityScore.Classification.Fair" xml:space="preserve">
+    <value>Cukup</value>
+  </data>
+  <data name="Store.QualityScore.Classification.Poor" xml:space="preserve">
+    <value>Kurang</value>
+  </data>
+  <data name="Store.QualityScore.Explanation" xml:space="preserve">
+    <value>Dihitung otomatis dari penilaian, pemeliharaan, kompatibilitas, pemeriksaan otomatis, dokumentasi, dan popularitas. Ini petunjuk, bukan penilaian keamanan.</value>
+  </data>
+  <data name="Store.QualityScore.Summary" xml:space="preserve">
+    <value>Skor kualitas {score} dari 100: {classification}</value>
+  </data>
   <data name="Store.Queued" xml:space="preserve">
     <value>Dalam antrean</value>
   </data>

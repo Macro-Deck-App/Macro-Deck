@@ -1,5 +1,6 @@
 @use '../../../../styles/index' as ds;
 @use '../../store/store-kind' as store;
+@use '../../store/store-quality' as quality;
 
 :host {
   display: block;
@@ -133,6 +134,14 @@
   align-items: center;
   gap: var(--space-1);
   color: var(--color-text-muted);
+}
+
+.header-quality {
+  @include quality.quality-badge;
+
+  &:focus-visible {
+    @include ds.focus-ring;
+  }
 }
 
 .header-description {

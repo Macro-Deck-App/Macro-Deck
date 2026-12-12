@@ -175,6 +175,74 @@ internal sealed class StoreReviewServiceTests
 	}
 
 	[Test]
+	public async Task Quality_scores_are_asked_for_official_packages_only_and_cached_briefly()
+	{
+		_packages.Listed.Add("com.acme.icons");
+		_platform.QualityScores[PackageId] = new StorePlatformQualityScore(87, "Excellent");
+		_platform.QualityScores["com.acme.icons"] = new StorePlatformQualityScore(52, "Fair");
+
+		var first = await _service.GetQualityScores([PackageId, "com.acme.icons", "com.other.thing"],
+			CancellationToken.None);
+		await _service.GetQualityScores([PackageId, "com.acme.icons"], CancellationToken.None);
+		_time.Advance(StorePlatformOptions.Default.RatingsCacheLifetime);
+		await _service.GetQualityScores([PackageId], CancellationToken.None);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(first.Available, Is.True);
+			Assert.That(first.Scores.Keys, Is.EquivalentTo(new[] { PackageId, "com.acme.icons" }));
+			Assert.That(first.Scores[PackageId].Score, Is.EqualTo(87));
+			Assert.That(first.Scores[PackageId].Classification, Is.EqualTo("Excellent"));
+			Assert.That(first.Scores["com.acme.icons"].Classification, Is.EqualTo("Fair"));
+			Assert.That(_platform.QualityScoreRequests.SelectMany(request => request),
+				Does.Not.Contain("com.other.thing"));
+			Assert.That(_platform.QualityScoreRequests, Has.Count.EqualTo(2));
+		});
+	}
+
+	[Test]
+	public async Task A_package_that_is_not_rated_or_unknown_to_the_platform_has_no_quality_score()
+	{
+		_packages.Listed.Add("com.acme.new");
+		_packages.Listed.Add("com.acme.future");
+		_platform.QualityScores[PackageId] = new StorePlatformQualityScore(null, "NotRated");
+		_platform.QualityScores["com.acme.future"] = new StorePlatformQualityScore(70, "Outstanding");
+
+		var scores = await _service.GetQualityScores([PackageId, "com.acme.new", "com.acme.future"],
+			CancellationToken.None);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(scores.Available, Is.True);
+			Assert.That(scores.Scores, Is.Empty);
+		});
+	}
+
+	[Test]
+	public async Task Unreachable_quality_scores_are_unavailable_for_a_while_and_leave_ratings_alone()
+	{
+		_platform.QualityScoresFailure = StorePlatformFailure.Unavailable;
+		_platform.Ratings[PackageId] = new StorePlatformRating(4.5, 2, []);
+
+		var failed = await _service.GetQualityScores([PackageId], CancellationToken.None);
+		_platform.QualityScoresFailure = StorePlatformFailure.None;
+		_platform.QualityScores[PackageId] = new StorePlatformQualityScore(66, "Good");
+		var backedOff = await _service.GetQualityScores([PackageId], CancellationToken.None);
+		var ratings = await _service.GetRatings([PackageId], CancellationToken.None);
+		_time.Advance(StorePlatformOptions.Default.RatingsCacheLifetime);
+		var recovered = await _service.GetQualityScores([PackageId], CancellationToken.None);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(failed.Available, Is.False);
+			Assert.That(backedOff.Available, Is.False);
+			Assert.That(_platform.QualityScoreRequests, Has.Count.EqualTo(2));
+			Assert.That(ratings.Available, Is.True);
+			Assert.That(recovered.Scores[PackageId].Score, Is.EqualTo(66));
+		});
+	}
+
+	[Test]
 	public async Task Signed_out_users_can_read_but_are_asked_to_sign_in_to_review()
 	{
 		_session.Current = ConnectSessionSnapshot.SignedOut;

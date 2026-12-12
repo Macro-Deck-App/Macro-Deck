@@ -20122,6 +20122,27 @@ Macro Deck установлен из репозитория APT, поэтому 
   <data name="Store.PublisherVerified" xml:space="preserve">
     <value>Издатель подтверждён</value>
   </data>
+  <data name="Store.QualityScore.Badge" xml:space="preserve">
+    <value>{score} · {classification}</value>
+  </data>
+  <data name="Store.QualityScore.Classification.Excellent" xml:space="preserve">
+    <value>Отлично</value>
+  </data>
+  <data name="Store.QualityScore.Classification.Good" xml:space="preserve">
+    <value>Хорошо</value>
+  </data>
+  <data name="Store.QualityScore.Classification.Fair" xml:space="preserve">
+    <value>Удовлетворительно</value>
+  </data>
+  <data name="Store.QualityScore.Classification.Poor" xml:space="preserve">
+    <value>Слабо</value>
+  </data>
+  <data name="Store.QualityScore.Explanation" xml:space="preserve">
+    <value>Рассчитывается автоматически по отзывам, сопровождению, совместимости, автоматическим проверкам, документации и популярности. Это ориентир, а не оценка безопасности.</value>
+  </data>
+  <data name="Store.QualityScore.Summary" xml:space="preserve">
+    <value>Оценка качества {score} из 100: {classification}</value>
+  </data>
   <data name="Store.Queued" xml:space="preserve">
     <value>В очереди</value>
   </data>
