@@ -48,6 +48,7 @@ export {
   generateBlockId,
   hydrateBlockParameters,
   insertAfterBlock,
+  findContainingList,
   insertBlockAt,
   isInvalidNestedMove,
   isListInsideLoop,

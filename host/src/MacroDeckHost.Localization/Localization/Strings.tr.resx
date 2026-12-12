@@ -216,6 +216,9 @@
   <data name="ActionBuilder.Frame.Off" xml:space="preserve">
     <value>Kapalı</value>
   </data>
+  <data name="ActionBuilder.Frame.SelectedAriaLabel" xml:space="preserve">
+    <value>Seçili</value>
+  </data>
   <data name="ActionBuilder.Frame.SkipTooltip" xml:space="preserve">
     <value>Akış çalıştığında bu eylemi atla</value>
   </data>
@@ -259,7 +262,7 @@
     <value>Yapıştır</value>
   </data>
   <data name="ActionBuilder.PasteCopiedActionTooltip" xml:space="preserve">
-    <value>Kopyalanan eylemi yapıştır</value>
+    <value>Kopyalananı yapıştır</value>
   </data>
   <data name="ActionBuilder.Picker.AllSources" xml:space="preserve">
     <value>Tümü</value>
@@ -612,7 +615,7 @@
     <value>Otomasyonlar yükleniyor…</value>
   </data>
   <data name="Automations.MoveActionRemoveFailed" xml:space="preserve">
-    <value>Taşınan eylem, kesildiği yerden kaldırılamadı</value>
+    <value>Taşınan içerik, kesildiği yerden kaldırılamadı</value>
   </data>
   <data name="Automations.NameFieldLabel" xml:space="preserve">
     <value>Ad</value>
@@ -16269,7 +16272,7 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
     <value>Küçük harfler, rakamlar, alt çizgiler</value>
   </data>
   <data name="Scripts.MoveActionRemoveFailed" xml:space="preserve">
-    <value>Taşınan eylem, kesildiği yerden kaldırılamadı</value>
+    <value>Taşınan içerik, kesildiği yerden kaldırılamadı</value>
   </data>
   <data name="Scripts.NameFieldLabel" xml:space="preserve">
     <value>Ad</value>
@@ -21583,7 +21586,7 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
     <value>Değişiklikler henüz seçili widget'lara uygulanmadı.</value>
   </data>
   <data name="WidgetEditor.Page.CutMoveFailedToast" xml:space="preserve">
-    <value>Kesilen eylem bulunduğu yerden kaldırılamadı</value>
+    <value>Taşınan içerik, kesildiği yerden kaldırılamadı</value>
   </data>
   <data name="WidgetEditor.Page.DiscardChangesAction" xml:space="preserve">
     <value>Değişiklikleri at</value>

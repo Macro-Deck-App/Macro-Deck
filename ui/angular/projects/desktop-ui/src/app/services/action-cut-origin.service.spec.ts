@@ -64,8 +64,8 @@ describe('ActionCutOriginService', () => {
   });
 
   function pendingCut(target: Parameters<ActionCutOriginService['settle']>[0]): void {
-    clipboard.cut(block('block-1'), { kind: 'widget', widgetId: 'w1' });
-    clipboard.markPasted(target, 'pasted-1');
+    clipboard.cut([block('block-1')], { kind: 'widget', widgetId: 'w1' });
+    clipboard.markPasted(target, ['pasted-1']);
   }
 
   const saved = flows(block('pasted-1'));
@@ -76,7 +76,7 @@ describe('ActionCutOriginService', () => {
   });
 
   it('does nothing for a copy, which has no source to remove', async () => {
-    clipboard.copy(block('block-1'));
+    clipboard.copy([block('block-1')]);
 
     expect(await service.settle({ kind: 'widget', widgetId: 'w2' }, saved)).toBeNull();
     expect(api.getFolders).not.toHaveBeenCalled();
@@ -212,12 +212,73 @@ describe('ActionCutOriginService', () => {
         updatedAt: '',
       }],
     });
-    clipboard.cut(block('block-1'), { kind: 'script', scriptId: 's1' });
-    clipboard.markPasted({ kind: 'widget', widgetId: 'w2' }, 'pasted-1');
+    clipboard.cut([block('block-1')], { kind: 'script', scriptId: 's1' });
+    clipboard.markPasted({ kind: 'widget', widgetId: 'w2' }, ['pasted-1']);
 
     expect(await service.settle({ kind: 'widget', widgetId: 'w2' }, saved)).toEqual({ success: true });
     const [id, changes] = updateScript.calls.mostRecent().args as [string, { flows: ActionFlow[] }];
     expect(id).toBe('s1');
+    expect(changes.flows[0].children.map(c => c.id)).toEqual(['block-2']);
+  });
+
+  it('removes every block of a multi-action cut from the source script in one write', async () => {
+    api.getScripts.and.resolveTo({
+      scripts: [{
+        id: 's1',
+        name: 'Script',
+        description: '',
+        flows: JSON.stringify(flows(block('block-1'), block('block-2'), block('block-3'))),
+        createdAt: '',
+        updatedAt: '',
+      }],
+    });
+    clipboard.cut([block('block-1'), block('block-3')], { kind: 'script', scriptId: 's1' });
+    clipboard.markPasted({ kind: 'widget', widgetId: 'w2' }, ['pasted-1', 'pasted-3']);
+
+    const savedBoth = flows(block('pasted-1'), block('pasted-3'));
+    expect(await service.settle({ kind: 'widget', widgetId: 'w2' }, savedBoth)).toEqual({ success: true });
+    expect(updateScript).toHaveBeenCalledTimes(1);
+    const [, changes] = updateScript.calls.mostRecent().args as [string, { flows: ActionFlow[] }];
+    expect(changes.flows[0].children.map(c => c.id)).toEqual(['block-2']);
+    expect(clipboard.entry()).toBeNull();
+  });
+
+  it('removes every block of a multi-action cut from the source widget', async () => {
+    api.getFolders.and.resolveTo({
+      folders: [{
+        id: 'f1',
+        name: 'A',
+        order: 0,
+        widgets: [ipcWidget({ label: 'Hi', flows: JSON.stringify(flows(block('block-1'), block('block-2'), block('block-3'))) })],
+      }],
+    });
+    clipboard.cut([block('block-1'), block('block-2')], { kind: 'widget', widgetId: 'w1' });
+    clipboard.markPasted({ kind: 'automation', automationId: 'a2' }, ['pasted-1', 'pasted-2']);
+
+    const savedBoth = flows(block('pasted-1'), block('pasted-2'));
+    expect(await service.settle({ kind: 'automation', automationId: 'a2' }, savedBoth)).toEqual({ success: true });
+    expect(api.updateWidget).toHaveBeenCalledTimes(1);
+    const data = JSON.parse(api.updateWidget.calls.mostRecent().args[0].data!) as { flows: string };
+    expect((JSON.parse(data.flows) as ActionFlow[])[0].children.map(c => c.id)).toEqual(['block-3']);
+  });
+
+  it('leaves a cut action in its source when its pasted copy was deleted before saving', async () => {
+    api.getScripts.and.resolveTo({
+      scripts: [{
+        id: 's1',
+        name: 'Script',
+        description: '',
+        flows: JSON.stringify(flows(block('block-1'), block('block-2'), block('block-3'))),
+        createdAt: '',
+        updatedAt: '',
+      }],
+    });
+    clipboard.cut([block('block-1'), block('block-2'), block('block-3')], { kind: 'script', scriptId: 's1' });
+    clipboard.markPasted({ kind: 'widget', widgetId: 'w2' }, ['pasted-1', 'pasted-2', 'pasted-3']);
+
+    const savedWithoutSecond = flows(block('pasted-1'), block('pasted-3'));
+    expect(await service.settle({ kind: 'widget', widgetId: 'w2' }, savedWithoutSecond)).toEqual({ success: true });
+    const [, changes] = updateScript.calls.mostRecent().args as [string, { flows: ActionFlow[] }];
     expect(changes.flows[0].children.map(c => c.id)).toEqual(['block-2']);
   });
 
@@ -233,8 +294,8 @@ describe('ActionCutOriginService', () => {
         updatedAt: '',
       }],
     });
-    clipboard.cut(block('block-1'), { kind: 'automation', automationId: 'a1' });
-    clipboard.markPasted({ kind: 'script', scriptId: 's2' }, 'pasted-1');
+    clipboard.cut([block('block-1')], { kind: 'automation', automationId: 'a1' });
+    clipboard.markPasted({ kind: 'script', scriptId: 's2' }, ['pasted-1']);
 
     expect(await service.settle({ kind: 'script', scriptId: 's2' }, saved)).toEqual({ success: true });
     const [id, changes] = updateAutomation.calls.mostRecent().args as [string, { flows: ActionFlow[] }];

@@ -3,7 +3,8 @@
   [class]="colorClass"
   [class.collapsed]="!expanded"
   [class.disabled]="block.disabled"
-  [class.cut-source]="isCutSource">
+  [class.cut-source]="isCutSource"
+  [class.selected]="isSelected">
   <!--
     The header doubles as a drag area (in addition to the dotted grip
     in the wrapper): a press becomes a drag only after a few px of
@@ -15,7 +16,7 @@
     role="button"
     [attr.aria-expanded]="collapsible ? expanded : null"
     (pointerdown)="onHeaderPress($event)"
-    (click)="toggle()"
+    (click)="onHeaderClick($event)"
     (contextmenu)="onHeaderContextMenu($event)"
     (keydown)="onHeaderKeydown($event)">
     @if (source; as source) {
@@ -46,6 +47,9 @@
       (click)="$event.stopPropagation()"
       (changed)="store.toggleDisabled(block.id)" />
     <span class="action-title">{{ block.label }}</span>
+    @if (isSelected) {
+      <span class="action-card-sr-only">{{ selectedLabel() }}</span>
+    }
     @if (!expanded && summary) {
       <span class="action-summary" [title]="summary">{{ summary }}</span>
     }

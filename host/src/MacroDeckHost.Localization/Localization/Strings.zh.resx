@@ -216,6 +216,9 @@
   <data name="ActionBuilder.Frame.Off" xml:space="preserve">
     <value>关</value>
   </data>
+  <data name="ActionBuilder.Frame.SelectedAriaLabel" xml:space="preserve">
+    <value>已选择</value>
+  </data>
   <data name="ActionBuilder.Frame.SkipTooltip" xml:space="preserve">
     <value>流程运行时跳过此动作</value>
   </data>
@@ -259,7 +262,7 @@
     <value>粘贴</value>
   </data>
   <data name="ActionBuilder.PasteCopiedActionTooltip" xml:space="preserve">
-    <value>粘贴已复制的动作</value>
+    <value>粘贴已复制的内容</value>
   </data>
   <data name="ActionBuilder.Picker.AllSources" xml:space="preserve">
     <value>全部</value>
@@ -612,7 +615,7 @@
     <value>正在加载自动化…</value>
   </data>
   <data name="Automations.MoveActionRemoveFailed" xml:space="preserve">
-    <value>无法从剪切位置移除被移动的动作</value>
+    <value>无法从剪切位置移除被移动的内容</value>
   </data>
   <data name="Automations.NameFieldLabel" xml:space="preserve">
     <value>名称</value>
@@ -16269,7 +16272,7 @@ Macro Deck 是通过 APT 软件源安装的，因此新版本在那里发布后�
     <value>小写字母、数字、下划线</value>
   </data>
   <data name="Scripts.MoveActionRemoveFailed" xml:space="preserve">
-    <value>无法从剪切位置移除被移动的动作</value>
+    <value>无法从剪切位置移除被移动的内容</value>
   </data>
   <data name="Scripts.NameFieldLabel" xml:space="preserve">
     <value>名称</value>
@@ -21583,7 +21586,7 @@ Macro Deck 是通过 APT 软件源安装的，因此新版本在那里发布后�
     <value>更改尚未应用到所选组件。</value>
   </data>
   <data name="WidgetEditor.Page.CutMoveFailedToast" xml:space="preserve">
-    <value>无法从剪切位置移除被移动的动作</value>
+    <value>无法从剪切位置移除被移动的内容</value>
   </data>
   <data name="WidgetEditor.Page.DiscardChangesAction" xml:space="preserve">
     <value>放弃更改</value>

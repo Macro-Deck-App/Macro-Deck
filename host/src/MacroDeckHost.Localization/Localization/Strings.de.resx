@@ -216,6 +216,9 @@
   <data name="ActionBuilder.Frame.Off" xml:space="preserve">
     <value>Aus</value>
   </data>
+  <data name="ActionBuilder.Frame.SelectedAriaLabel" xml:space="preserve">
+    <value>Ausgewählt</value>
+  </data>
   <data name="ActionBuilder.Frame.SkipTooltip" xml:space="preserve">
     <value>Diese Aktion beim Ausführen des Ablaufs überspringen</value>
   </data>
@@ -259,7 +262,7 @@
     <value>Einfügen</value>
   </data>
   <data name="ActionBuilder.PasteCopiedActionTooltip" xml:space="preserve">
-    <value>Kopierte Aktion einfügen</value>
+    <value>Kopiertes einfügen</value>
   </data>
   <data name="ActionBuilder.Picker.AllSources" xml:space="preserve">
     <value>Alle</value>
@@ -612,7 +615,7 @@
     <value>Automationen werden geladen …</value>
   </data>
   <data name="Automations.MoveActionRemoveFailed" xml:space="preserve">
-    <value>Die verschobene Aktion konnte nicht von ihrem ursprünglichen Ort entfernt werden</value>
+    <value>Das Verschobene konnte nicht von seinem ursprünglichen Ort entfernt werden</value>
   </data>
   <data name="Automations.NameFieldLabel" xml:space="preserve">
     <value>Name</value>
@@ -16266,7 +16269,7 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
     <value>Kleinbuchstaben, Ziffern, Unterstriche</value>
   </data>
   <data name="Scripts.MoveActionRemoveFailed" xml:space="preserve">
-    <value>Die verschobene Aktion konnte nicht von ihrem ursprünglichen Ort entfernt werden</value>
+    <value>Das Verschobene konnte nicht von seinem ursprünglichen Ort entfernt werden</value>
   </data>
   <data name="Scripts.NameFieldLabel" xml:space="preserve">
     <value>Name</value>
@@ -21580,7 +21583,7 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
     <value>Die Änderungen wurden noch nicht auf die ausgewählten Widgets angewendet.</value>
   </data>
   <data name="WidgetEditor.Page.CutMoveFailedToast" xml:space="preserve">
-    <value>Die verschobene Aktion konnte an der Ausschneide-Stelle nicht entfernt werden</value>
+    <value>Das Verschobene konnte nicht von seinem ursprünglichen Ort entfernt werden</value>
   </data>
   <data name="WidgetEditor.Page.DiscardChangesAction" xml:space="preserve">
     <value>Änderungen verwerfen</value>

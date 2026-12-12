@@ -2,6 +2,7 @@ import { ActionBlock, ActionBlockDefinition, ActionBlockParameter, ActionFlow } 
 import {
   cloneBlockWithNewIds,
   createBlockFromDefinition,
+  findContainingList,
   collectSecretIds,
   hydrateBlockParameters,
   insertAfterBlock,
@@ -98,6 +99,43 @@ describe('insertAfterBlock', () => {
 
     expect(insertAfterBlock(tree, 'missing', makeBlock({ id: 'copy' }))).toBeFalse();
     expect(tree[0].children.length).toBe(2);
+  });
+});
+
+describe('findContainingList', () => {
+  const tree: ActionFlow[] = [
+    {
+      triggerId: 't',
+      triggerType: 'onShortPress',
+      children: [
+        makeBlock({ id: 'a' }),
+        makeBlock({ id: 'loop', type: 'loop', children: [makeBlock({ id: 'inner1' }), makeBlock({ id: 'inner2' })] }),
+        makeBlock({
+          id: 'if',
+          type: 'condition',
+          branches: [
+            { id: 'then', kind: 'if', children: [makeBlock({ id: 'then1' })] },
+            { id: 'else', kind: 'else', children: [makeBlock({ id: 'else1' })] },
+          ],
+        }),
+      ],
+    },
+  ];
+
+  it('names the root list of a top-level block with its siblings in order', () => {
+    expect(findContainingList(tree, 'loop')).toEqual({ listId: 'flow:t', ids: ['a', 'loop', 'if'] });
+  });
+
+  it('names a nested children list', () => {
+    expect(findContainingList(tree, 'inner2')).toEqual({ listId: 'children:loop', ids: ['inner1', 'inner2'] });
+  });
+
+  it('names the branch a block lives in', () => {
+    expect(findContainingList(tree, 'else1')).toEqual({ listId: 'branch:if:else', ids: ['else1'] });
+  });
+
+  it('returns null for a block that does not exist', () => {
+    expect(findContainingList(tree, 'missing')).toBeNull();
   });
 });
 

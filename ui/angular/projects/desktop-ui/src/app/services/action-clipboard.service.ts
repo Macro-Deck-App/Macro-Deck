@@ -15,11 +15,11 @@ export function sameActionFlowOwner(a: ActionFlowOwner | null, b: ActionFlowOwne
 }
 
 export interface ActionClipboardEntry {
-  block: ActionBlock;
+  blocks: ActionBlock[];
   isCut: boolean;
-  origin: { owner: ActionFlowOwner; blockId: string } | null;
+  origin: { owner: ActionFlowOwner; blockIds: string[] } | null;
   pendingPasteOwner: ActionFlowOwner | null;
-  pendingPasteBlockId: string | null;
+  pendingPasteBlockIds: string[];
 }
 
 @Injectable({ providedIn: 'root' })
@@ -30,34 +30,36 @@ export class ActionClipboardService {
 
   readonly hasContent = computed(() => this._entry() !== null);
 
-  readonly cutBlockId = computed(() => {
+  readonly cutBlockIds = computed<ReadonlySet<string>>(() => {
     const entry = this._entry();
-    return entry?.isCut ? entry.origin?.blockId ?? null : null;
+    return new Set(entry?.isCut ? entry.origin?.blockIds ?? [] : []);
   });
 
-  copy(block: ActionBlock): void {
+  copy(blocks: readonly ActionBlock[]): void {
+    if (blocks.length === 0) return;
     this._entry.set({
-      block: structuredClone(block),
+      blocks: structuredClone([...blocks]),
       isCut: false,
       origin: null,
       pendingPasteOwner: null,
-      pendingPasteBlockId: null,
+      pendingPasteBlockIds: [],
     });
   }
 
-  cut(block: ActionBlock, owner: ActionFlowOwner): void {
+  cut(blocks: readonly ActionBlock[], owner: ActionFlowOwner): void {
+    if (blocks.length === 0) return;
     this._entry.set({
-      block: structuredClone(block),
+      blocks: structuredClone([...blocks]),
       isCut: true,
-      origin: { owner, blockId: block.id },
+      origin: { owner, blockIds: blocks.map(block => block.id) },
       pendingPasteOwner: null,
-      pendingPasteBlockId: null,
+      pendingPasteBlockIds: [],
     });
   }
 
-  markPasted(owner: ActionFlowOwner, blockId: string): void {
+  markPasted(owner: ActionFlowOwner, blockIds: string[]): void {
     this._entry.update(entry =>
-      entry?.isCut ? { ...entry, pendingPasteOwner: owner, pendingPasteBlockId: blockId } : entry,
+      entry?.isCut ? { ...entry, pendingPasteOwner: owner, pendingPasteBlockIds: [...blockIds] } : entry,
     );
   }
 

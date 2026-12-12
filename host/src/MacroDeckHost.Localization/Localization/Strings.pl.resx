@@ -217,6 +217,9 @@
   <data name="ActionBuilder.Frame.Off" xml:space="preserve">
     <value>Wyłączone</value>
   </data>
+  <data name="ActionBuilder.Frame.SelectedAriaLabel" xml:space="preserve">
+    <value>Zaznaczono</value>
+  </data>
   <data name="ActionBuilder.Frame.SkipTooltip" xml:space="preserve">
     <value>Pomiń tę akcję podczas uruchamiania przebiegu</value>
   </data>
@@ -260,7 +263,7 @@
     <value>Wklej</value>
   </data>
   <data name="ActionBuilder.PasteCopiedActionTooltip" xml:space="preserve">
-    <value>Wklej skopiowaną akcję</value>
+    <value>Wklej skopiowaną zawartość</value>
   </data>
   <data name="ActionBuilder.Picker.AllSources" xml:space="preserve">
     <value>Wszystkie</value>
@@ -613,7 +616,7 @@
     <value>Wczytywanie automatyzacji…</value>
   </data>
   <data name="Automations.MoveActionRemoveFailed" xml:space="preserve">
-    <value>Nie udało się usunąć przeniesionej akcji z miejsca, z którego została wycięta</value>
+    <value>Nie udało się usunąć przeniesionej zawartości z miejsca, z którego została wycięta</value>
   </data>
   <data name="Automations.NameFieldLabel" xml:space="preserve">
     <value>Nazwa</value>
@@ -16268,7 +16271,7 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
     <value>Małe litery, cyfry, podkreślenia</value>
   </data>
   <data name="Scripts.MoveActionRemoveFailed" xml:space="preserve">
-    <value>Nie udało się usunąć przeniesionej akcji z miejsca, z którego została wycięta</value>
+    <value>Nie udało się usunąć przeniesionej zawartości z miejsca, z którego została wycięta</value>
   </data>
   <data name="Scripts.NameFieldLabel" xml:space="preserve">
     <value>Nazwa</value>
@@ -21582,7 +21585,7 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
     <value>Zmiany nie zostały jeszcze zastosowane do zaznaczonych widgetów.</value>
   </data>
   <data name="WidgetEditor.Page.CutMoveFailedToast" xml:space="preserve">
-    <value>Nie udało się usunąć przeniesionej akcji z miejsca, z którego została wycięta</value>
+    <value>Nie udało się usunąć przeniesionej zawartości z miejsca, z którego została wycięta</value>
   </data>
   <data name="WidgetEditor.Page.DiscardChangesAction" xml:space="preserve">
     <value>Odrzuć zmiany</value>

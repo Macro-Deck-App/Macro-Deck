@@ -216,6 +216,9 @@
   <data name="ActionBuilder.Frame.Off" xml:space="preserve">
     <value>Uit</value>
   </data>
+  <data name="ActionBuilder.Frame.SelectedAriaLabel" xml:space="preserve">
+    <value>Geselecteerd</value>
+  </data>
   <data name="ActionBuilder.Frame.SkipTooltip" xml:space="preserve">
     <value>Deze actie overslaan wanneer de stroom wordt uitgevoerd</value>
   </data>
@@ -259,7 +262,7 @@
     <value>Plakken</value>
   </data>
   <data name="ActionBuilder.PasteCopiedActionTooltip" xml:space="preserve">
-    <value>De gekopieerde actie plakken</value>
+    <value>Gekopieerde inhoud plakken</value>
   </data>
   <data name="ActionBuilder.Picker.AllSources" xml:space="preserve">
     <value>Alles</value>
@@ -612,7 +615,7 @@
     <value>Automatiseringen laden…</value>
   </data>
   <data name="Automations.MoveActionRemoveFailed" xml:space="preserve">
-    <value>De verplaatste actie kon niet worden verwijderd van de plek waar hij is geknipt</value>
+    <value>Het verplaatste kon niet worden verwijderd van de plaats waar het is geknipt</value>
   </data>
   <data name="Automations.NameFieldLabel" xml:space="preserve">
     <value>Naam</value>
@@ -16269,7 +16272,7 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
     <value>Kleine letters, cijfers, underscores</value>
   </data>
   <data name="Scripts.MoveActionRemoveFailed" xml:space="preserve">
-    <value>De verplaatste actie kon niet worden verwijderd van de plaats waar hij is geknipt</value>
+    <value>Het verplaatste kon niet worden verwijderd van de plaats waar het is geknipt</value>
   </data>
   <data name="Scripts.NameFieldLabel" xml:space="preserve">
     <value>Naam</value>
@@ -21583,7 +21586,7 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
     <value>De wijzigingen zijn nog niet toegepast op de geselecteerde widgets.</value>
   </data>
   <data name="WidgetEditor.Page.CutMoveFailedToast" xml:space="preserve">
-    <value>De verplaatste actie kon niet worden verwijderd van waar hij was geknipt</value>
+    <value>Het verplaatste kon niet worden verwijderd van de plaats waar het is geknipt</value>
   </data>
   <data name="WidgetEditor.Page.DiscardChangesAction" xml:space="preserve">
     <value>Wijzigingen verwerpen</value>

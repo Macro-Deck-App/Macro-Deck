@@ -217,6 +217,9 @@
   <data name="ActionBuilder.Frame.Off" xml:space="preserve">
     <value>Desactivado</value>
   </data>
+  <data name="ActionBuilder.Frame.SelectedAriaLabel" xml:space="preserve">
+    <value>Seleccionada</value>
+  </data>
   <data name="ActionBuilder.Frame.SkipTooltip" xml:space="preserve">
     <value>Omitir esta acción cuando se ejecute el flujo</value>
   </data>
@@ -260,7 +263,7 @@
     <value>Pegar</value>
   </data>
   <data name="ActionBuilder.PasteCopiedActionTooltip" xml:space="preserve">
-    <value>Pegar la acción copiada</value>
+    <value>Pegar lo copiado</value>
   </data>
   <data name="ActionBuilder.Picker.AllSources" xml:space="preserve">
     <value>Todas</value>
@@ -613,7 +616,7 @@
     <value>Cargando automatizaciones…</value>
   </data>
   <data name="Automations.MoveActionRemoveFailed" xml:space="preserve">
-    <value>La acción movida no se pudo quitar de donde se cortó</value>
+    <value>No se pudo quitar lo movido del lugar de donde se cortó</value>
   </data>
   <data name="Automations.NameFieldLabel" xml:space="preserve">
     <value>Nombre</value>
@@ -16268,7 +16271,7 @@ Esta copia portátil no se actualiza sola. Descarga el ZIP portátil desde el si
     <value>Letras minúsculas, dígitos, guiones bajos</value>
   </data>
   <data name="Scripts.MoveActionRemoveFailed" xml:space="preserve">
-    <value>No se pudo quitar la acción movida del lugar de donde se cortó</value>
+    <value>No se pudo quitar lo movido del lugar de donde se cortó</value>
   </data>
   <data name="Scripts.NameFieldLabel" xml:space="preserve">
     <value>Nombre</value>
@@ -21582,7 +21585,7 @@ Esta copia portátil no se actualiza sola. Descarga el ZIP portátil desde el si
     <value>Los cambios aún no se han aplicado a los widgets seleccionados.</value>
   </data>
   <data name="WidgetEditor.Page.CutMoveFailedToast" xml:space="preserve">
-    <value>La acción movida no se pudo quitar de donde se cortó</value>
+    <value>No se pudo quitar lo movido del lugar de donde se cortó</value>
   </data>
   <data name="WidgetEditor.Page.DiscardChangesAction" xml:space="preserve">
     <value>Descartar cambios</value>

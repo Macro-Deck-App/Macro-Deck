@@ -22,7 +22,7 @@ import type { Variable, VariableScope } from '@macro-deck/runtime';
 import { ActionFlowValidationResult } from '../../domain/action-flow-validation.util';
 import { scopeLabelKey } from '../../domain/variable-source.util';
 import { isToolbarCompact, measureToolbarNaturalWidth } from './action-builder-layout';
-import { offersPasteMenu } from './paste-target.util';
+import { isBackgroundClick, offersPasteMenu } from './paste-target.util';
 import { TEMPLATE_PREVIEW_SERVICE } from '../../domain/template-preview.interface';
 import { TabBarComponent } from '../tab-bar/tab-bar.component';
 import type { TabItem } from '../tab-bar/tab-bar.model';
@@ -648,6 +648,10 @@ export class ActionBuilderComponent implements OnChanges, AfterViewInit {
     if (!offersPasteMenu(event)) return;
     event.preventDefault();
     this.panelMenu.set({ isOpen: true, x: event.clientX, y: event.clientY });
+  }
+
+  protected onPanelClick(event: MouseEvent): void {
+    if (isBackgroundClick(event)) this.store.clearSelection();
   }
 
   protected closePanelMenu(): void {

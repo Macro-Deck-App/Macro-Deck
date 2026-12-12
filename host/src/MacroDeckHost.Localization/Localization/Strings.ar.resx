@@ -216,6 +216,9 @@
   <data name="ActionBuilder.Frame.Off" xml:space="preserve">
     <value>إيقاف</value>
   </data>
+  <data name="ActionBuilder.Frame.SelectedAriaLabel" xml:space="preserve">
+    <value>محدد</value>
+  </data>
   <data name="ActionBuilder.Frame.SkipTooltip" xml:space="preserve">
     <value>تخطّي هذا الإجراء عند تشغيل التدفق</value>
   </data>
@@ -259,7 +262,7 @@
     <value>لصق</value>
   </data>
   <data name="ActionBuilder.PasteCopiedActionTooltip" xml:space="preserve">
-    <value>لصق الإجراء المنسوخ</value>
+    <value>لصق ما تم نسخه</value>
   </data>
   <data name="ActionBuilder.Picker.AllSources" xml:space="preserve">
     <value>الكل</value>
@@ -612,7 +615,7 @@
     <value>جارٍ تحميل الأتمتة…</value>
   </data>
   <data name="Automations.MoveActionRemoveFailed" xml:space="preserve">
-    <value>تعذّر حذف الإجراء المنقول من موقعه الأصلي بعد قصّه</value>
+    <value>تعذّر حذف المحتوى المنقول من مكانه الأصلي بعد القص</value>
   </data>
   <data name="Automations.NameFieldLabel" xml:space="preserve">
     <value>الاسم</value>
@@ -16269,7 +16272,7 @@
     <value>أحرف صغيرة، وأرقام، وشرطات سفلية</value>
   </data>
   <data name="Scripts.MoveActionRemoveFailed" xml:space="preserve">
-    <value>تعذّر حذف الإجراء المنقول من مكانه الأصلي بعد القص</value>
+    <value>تعذّر حذف المحتوى المنقول من مكانه الأصلي بعد القص</value>
   </data>
   <data name="Scripts.NameFieldLabel" xml:space="preserve">
     <value>الاسم</value>
@@ -21583,7 +21586,7 @@
     <value>لم تُطبَّق التغييرات على الأدوات المحددة بعد.</value>
   </data>
   <data name="WidgetEditor.Page.CutMoveFailedToast" xml:space="preserve">
-    <value>تعذّر حذف الإجراء المنقول من موضعه الأصلي بعد قصّه</value>
+    <value>تعذّر حذف المحتوى المنقول من مكانه الأصلي بعد القص</value>
   </data>
   <data name="WidgetEditor.Page.DiscardChangesAction" xml:space="preserve">
     <value>تجاهل التغييرات</value>

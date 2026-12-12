@@ -217,6 +217,9 @@
   <data name="ActionBuilder.Frame.Off" xml:space="preserve">
     <value>Désactivé</value>
   </data>
+  <data name="ActionBuilder.Frame.SelectedAriaLabel" xml:space="preserve">
+    <value>Sélectionnée</value>
+  </data>
   <data name="ActionBuilder.Frame.SkipTooltip" xml:space="preserve">
     <value>Ignorer cette action lors de l'exécution du flux</value>
   </data>
@@ -260,7 +263,7 @@
     <value>Coller</value>
   </data>
   <data name="ActionBuilder.PasteCopiedActionTooltip" xml:space="preserve">
-    <value>Coller l'action copiée</value>
+    <value>Coller le contenu copié</value>
   </data>
   <data name="ActionBuilder.Picker.AllSources" xml:space="preserve">
     <value>Toutes</value>
@@ -613,7 +616,7 @@
     <value>Chargement des automatisations…</value>
   </data>
   <data name="Automations.MoveActionRemoveFailed" xml:space="preserve">
-    <value>L'action déplacée n'a pas pu être retirée de son emplacement d'origine</value>
+    <value>Le contenu déplacé n'a pas pu être retiré de son emplacement d'origine</value>
   </data>
   <data name="Automations.NameFieldLabel" xml:space="preserve">
     <value>Nom</value>
@@ -16268,7 +16271,7 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
     <value>Lettres minuscules, chiffres, tirets bas</value>
   </data>
   <data name="Scripts.MoveActionRemoveFailed" xml:space="preserve">
-    <value>L'action déplacée n'a pas pu être retirée de son emplacement d'origine</value>
+    <value>Le contenu déplacé n'a pas pu être retiré de son emplacement d'origine</value>
   </data>
   <data name="Scripts.NameFieldLabel" xml:space="preserve">
     <value>Nom</value>
@@ -21582,7 +21585,7 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
     <value>Les modifications n'ont pas encore été appliquées aux widgets sélectionnés.</value>
   </data>
   <data name="WidgetEditor.Page.CutMoveFailedToast" xml:space="preserve">
-    <value>L'action déplacée n'a pas pu être retirée de son emplacement d'origine</value>
+    <value>Le contenu déplacé n'a pas pu être retiré de son emplacement d'origine</value>
   </data>
   <data name="WidgetEditor.Page.DiscardChangesAction" xml:space="preserve">
     <value>Annuler les modifications</value>

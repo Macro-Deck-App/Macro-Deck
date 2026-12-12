@@ -27,63 +27,78 @@ describe('ActionClipboardService', () => {
   it('starts empty', () => {
     expect(service.entry()).toBeNull();
     expect(service.hasContent()).toBeFalse();
-    expect(service.cutBlockId()).toBeNull();
+    expect(service.cutBlockIds().size).toBe(0);
   });
 
   it('holds a snapshot on copy, without an origin to settle', () => {
-    service.copy(block());
+    service.copy([block()]);
 
     const entry = service.entry()!;
-    expect(entry.block.label).toBe('Kill Application');
+    expect(entry.blocks.map(b => b.label)).toEqual(['Kill Application']);
     expect(entry.isCut).toBeFalse();
     expect(entry.origin).toBeNull();
     expect(service.hasContent()).toBeTrue();
-    expect(service.cutBlockId()).toBeNull();
+    expect(service.cutBlockIds().size).toBe(0);
   });
 
   it('deep-copies the block so later edits to the original do not leak in', () => {
     const source = block();
-    service.copy(source);
+    service.copy([source]);
 
     source.parameters![0].value = 'changed';
 
-    expect(service.entry()!.block.parameters![0].value as string).toBe('Steam');
+    expect(service.entry()!.blocks[0].parameters![0].value as string).toBe('Steam');
   });
 
   it('records the origin on cut and names the source block', () => {
-    service.cut(block(), { kind: 'widget', widgetId: 'w1' });
+    service.cut([block()], { kind: 'widget', widgetId: 'w1' });
 
     const entry = service.entry()!;
     expect(entry.isCut).toBeTrue();
-    expect(entry.origin).toEqual({ owner: { kind: 'widget', widgetId: 'w1' }, blockId: 'block-1' });
+    expect(entry.origin).toEqual({ owner: { kind: 'widget', widgetId: 'w1' }, blockIds: ['block-1'] });
     expect(entry.pendingPasteOwner).toBeNull();
-    expect(service.cutBlockId()).toBe('block-1');
+    expect([...service.cutBlockIds()]).toEqual(['block-1']);
   });
 
   it('remembers where a cut was pasted, so the move can be settled when that record saves', () => {
-    service.cut(block(), { kind: 'widget', widgetId: 'w1' });
+    service.cut([block()], { kind: 'widget', widgetId: 'w1' });
 
-    service.markPasted({ kind: 'script', scriptId: 's1' }, 'pasted-1');
+    service.markPasted({ kind: 'script', scriptId: 's1' }, ['pasted-1']);
 
     expect(service.entry()!.pendingPasteOwner).toEqual({ kind: 'script', scriptId: 's1' });
-    expect(service.entry()!.pendingPasteBlockId).toBe('pasted-1');
+    expect(service.entry()!.pendingPasteBlockIds).toEqual(['pasted-1']);
   });
 
   it('ignores a paste marker for a copy - there is no source to remove', () => {
-    service.copy(block());
+    service.copy([block()]);
 
-    service.markPasted({ kind: 'widget', widgetId: 'w2' }, 'pasted-1');
+    service.markPasted({ kind: 'widget', widgetId: 'w2' }, ['pasted-1']);
 
     expect(service.entry()!.pendingPasteOwner).toBeNull();
   });
 
+  it('keeps several cut blocks in their order and marks every one as a cut source', () => {
+    service.cut([block({ id: 'b' }), block({ id: 'a' })], { kind: 'script', scriptId: 's1' });
+
+    expect(service.entry()!.blocks.map(b => b.id)).toEqual(['b', 'a']);
+    expect(service.entry()!.origin!.blockIds).toEqual(['b', 'a']);
+    expect([...service.cutBlockIds()]).toEqual(['b', 'a']);
+  });
+
+  it('ignores an empty copy or cut', () => {
+    service.copy([]);
+    service.cut([], { kind: 'widget', widgetId: 'w1' });
+
+    expect(service.entry()).toBeNull();
+  });
+
   it('clears', () => {
-    service.cut(block(), { kind: 'widget', widgetId: 'w1' });
+    service.cut([block()], { kind: 'widget', widgetId: 'w1' });
 
     service.clear();
 
     expect(service.entry()).toBeNull();
-    expect(service.cutBlockId()).toBeNull();
+    expect(service.cutBlockIds().size).toBe(0);
   });
 });
 

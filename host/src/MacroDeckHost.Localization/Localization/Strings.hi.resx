@@ -216,6 +216,9 @@
   <data name="ActionBuilder.Frame.Off" xml:space="preserve">
     <value>बंद</value>
   </data>
+  <data name="ActionBuilder.Frame.SelectedAriaLabel" xml:space="preserve">
+    <value>चयनित</value>
+  </data>
   <data name="ActionBuilder.Frame.SkipTooltip" xml:space="preserve">
     <value>डेक चलने पर इस क्रिया को छोड़ें</value>
   </data>
@@ -259,7 +262,7 @@
     <value>चिपकाएं</value>
   </data>
   <data name="ActionBuilder.PasteCopiedActionTooltip" xml:space="preserve">
-    <value>कॉपी की गई क्रिया चिपकाएं</value>
+    <value>कॉपी की गई सामग्री चिपकाएं</value>
   </data>
   <data name="ActionBuilder.Picker.AllSources" xml:space="preserve">
     <value>सभी</value>
@@ -612,7 +615,7 @@
     <value>ऑटोमेशन लोड हो रहे हैं…</value>
   </data>
   <data name="Automations.MoveActionRemoveFailed" xml:space="preserve">
-    <value>स्थानांतरित की गई क्रिया को जहाँ से काटा गया था वहाँ से हटाया नहीं जा सका</value>
+    <value>स्थानांतरित की गई सामग्री को उस जगह से नहीं हटाया जा सका जहाँ से उसे काटा गया था</value>
   </data>
   <data name="Automations.NameFieldLabel" xml:space="preserve">
     <value>नाम</value>
@@ -16269,7 +16272,7 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
     <value>छोटे अक्षर, अंक, अंडरस्कोर</value>
   </data>
   <data name="Scripts.MoveActionRemoveFailed" xml:space="preserve">
-    <value>स्थानांतरित की गई क्रिया को उस जगह से नहीं हटाया जा सका जहाँ से उसे काटा गया था</value>
+    <value>स्थानांतरित की गई सामग्री को उस जगह से नहीं हटाया जा सका जहाँ से उसे काटा गया था</value>
   </data>
   <data name="Scripts.NameFieldLabel" xml:space="preserve">
     <value>नाम</value>
@@ -21583,7 +21586,7 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
     <value>बदलाव अभी चयनित विजेट पर लागू नहीं हुए हैं।</value>
   </data>
   <data name="WidgetEditor.Page.CutMoveFailedToast" xml:space="preserve">
-    <value>स्थानांतरित की गई क्रिया को जहाँ से काटी गई थी, वहाँ से हटाया नहीं जा सका</value>
+    <value>स्थानांतरित की गई सामग्री को उस जगह से नहीं हटाया जा सका जहाँ से उसे काटा गया था</value>
   </data>
   <data name="WidgetEditor.Page.DiscardChangesAction" xml:space="preserve">
     <value>बदलाव छोड़ें</value>
