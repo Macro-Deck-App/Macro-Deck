@@ -33,10 +33,12 @@ internal static class ClipboardProcess
 		timeout.CancelAfter(CallTimeout);
 		using var process = Start(startInfo);
 		using var killOnTimeout = timeout.Token.Register(() => Kill(process));
-		var errorTask = ReadCappedTextAsync(process.StandardError.BaseStream, timeout.Token);
+		using var standardOutput = process.StandardOutput;
+		using var standardError = process.StandardError;
+		var errorTask = ReadCappedTextAsync(standardError.BaseStream, timeout.Token);
 		try
 		{
-			var (output, truncated) = await ReadCappedAsync(process.StandardOutput.BaseStream,
+			var (output, truncated) = await ReadCappedAsync(standardOutput.BaseStream,
 					maxOutputBytes,
 					timeout.Token)
 				.ConfigureAwait(false);

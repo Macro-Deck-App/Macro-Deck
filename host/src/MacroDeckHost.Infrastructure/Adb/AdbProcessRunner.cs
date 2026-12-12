@@ -118,8 +118,10 @@ internal sealed class AdbProcessRunner : IAdbProcessRunner, IDisposable
 			using var cts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
 			cts.CancelAfter(timeout);
 
-			var outputTask = process.StandardOutput.ReadToEndAsync(cts.Token);
-			var errorTask = process.StandardError.ReadToEndAsync(cts.Token);
+			using var standardOutput = process.StandardOutput;
+			using var standardError = process.StandardError;
+			var outputTask = standardOutput.ReadToEndAsync(cts.Token);
+			var errorTask = standardError.ReadToEndAsync(cts.Token);
 
 			try
 			{
@@ -168,8 +170,10 @@ internal sealed class AdbProcessRunner : IAdbProcessRunner, IDisposable
 			using var cts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
 			cts.CancelAfter(timeout);
 
-			var outputTask = ReadBoundedAsync(process.StandardOutput, maxChars, cts.Token);
-			var errorTask = ReadBoundedAsync(process.StandardError, maxChars, cts.Token);
+			using var standardOutput = process.StandardOutput;
+			using var standardError = process.StandardError;
+			var outputTask = ReadBoundedAsync(standardOutput, maxChars, cts.Token);
+			var errorTask = ReadBoundedAsync(standardError, maxChars, cts.Token);
 
 			try
 			{
@@ -219,11 +223,14 @@ internal sealed class AdbProcessRunner : IAdbProcessRunner, IDisposable
 			using var cts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
 			cts.CancelAfter(timeout);
 
+			using var standardOutput = process.StandardOutput;
+			using var standardError = process.StandardError;
+
 			// A StreamReader would decode the PNG bytes as text and corrupt them on re-encoding, so the
 			// raw stream is copied byte-for-byte instead.
 			var outputStream = new MemoryStream();
-			var copyTask = process.StandardOutput.BaseStream.CopyToAsync(outputStream, cts.Token);
-			var errorTask = process.StandardError.ReadToEndAsync(cts.Token);
+			var copyTask = standardOutput.BaseStream.CopyToAsync(outputStream, cts.Token);
+			var errorTask = standardError.ReadToEndAsync(cts.Token);
 
 			try
 			{

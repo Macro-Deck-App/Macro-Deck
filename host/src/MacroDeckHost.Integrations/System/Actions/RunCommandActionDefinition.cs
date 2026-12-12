@@ -276,8 +276,10 @@ internal sealed class RunCommandActionDefinition : IActionDefinition
 				var error = string.Empty;
 				if (capture)
 				{
-					var outputTask = process.StandardOutput.ReadToEndAsync(cts.Token);
-					var errorTask = process.StandardError.ReadToEndAsync(cts.Token);
+					using var standardOutput = process.StandardOutput;
+					using var standardError = process.StandardError;
+					var outputTask = standardOutput.ReadToEndAsync(cts.Token);
+					var errorTask = standardError.ReadToEndAsync(cts.Token);
 					await Task.WhenAll(outputTask, errorTask);
 					output = outputTask.Result;
 					error = errorTask.Result;

@@ -53,8 +53,10 @@ internal static class ProcessRunner
 		using var process = Process.Start(startInfo)
 			?? throw new InvalidOperationException($"Failed to start '{fileName}'.");
 
-		var outputTask = process.StandardOutput.ReadToEndAsync(cancellationToken);
-		var errorTask = process.StandardError.ReadToEndAsync(cancellationToken);
+		using var standardOutput = process.StandardOutput;
+		using var standardError = process.StandardError;
+		var outputTask = standardOutput.ReadToEndAsync(cancellationToken);
+		var errorTask = standardError.ReadToEndAsync(cancellationToken);
 		try
 		{
 			await Task.WhenAll(outputTask, errorTask);

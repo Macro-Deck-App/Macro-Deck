@@ -274,8 +274,10 @@ public sealed class DotnetMuxerLocator : IDotnetMuxerLocator
 		using var process = new Process { StartInfo = startInfo };
 		process.Start();
 
-		var stdOutTask = process.StandardOutput.ReadToEndAsync();
-		var stdErrTask = process.StandardError.ReadToEndAsync();
+		using var standardOutput = process.StandardOutput;
+		using var standardError = process.StandardError;
+		var stdOutTask = standardOutput.ReadToEndAsync();
+		var stdErrTask = standardError.ReadToEndAsync();
 
 		using var cts = new CancellationTokenSource(_probeTimeout);
 		try
