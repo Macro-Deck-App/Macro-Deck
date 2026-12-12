@@ -110,6 +110,7 @@ jobs:
       - name: Generate release notes
         env:
           GH_TOKEN: ${{ github.token }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           VERSION: ${{ needs.prepare.outputs.version }}
           PREVIOUS_TAG: ${{ needs.prepare.outputs.previous_tag }}
         run: node ci/scripts/release-notes.mjs "$VERSION" "$GITHUB_SHA" "$PREVIOUS_TAG" > release-notes.md
