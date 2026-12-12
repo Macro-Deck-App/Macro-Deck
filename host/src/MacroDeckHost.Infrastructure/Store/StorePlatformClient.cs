@@ -116,6 +116,34 @@ public sealed class StorePlatformClient : IStorePlatformClient, IDisposable
 		return StorePlatformResult.Ok<IReadOnlyDictionary<string, StorePlatformInstalls>>(merged);
 	}
 
+	public async Task<StorePlatformResult<IReadOnlyDictionary<string, StorePlatformQualityScore>>> GetQualityScores(
+		IReadOnlyCollection<string> packageIds,
+		CancellationToken cancellationToken = default)
+	{
+		var merged = new Dictionary<string, StorePlatformQualityScore>(StringComparer.Ordinal);
+		foreach (var chunk in Chunks(packageIds))
+		{
+			var result = await Send<Dictionary<string, StorePlatformQualityScore>>(HttpMethod.Get,
+				$"api/v1/store/quality-scores?packageIds={JoinIds(chunk)}",
+				null,
+				false,
+				cancellationToken);
+			if (!result.Success)
+			{
+				return StorePlatformResult.Fail<IReadOnlyDictionary<string, StorePlatformQualityScore>>(result.Failure,
+					result.RetryAfter,
+					result.Field);
+			}
+
+			foreach (var (id, score) in result.Value ?? [])
+			{
+				merged[id] = score;
+			}
+		}
+
+		return StorePlatformResult.Ok<IReadOnlyDictionary<string, StorePlatformQualityScore>>(merged);
+	}
+
 	public Task<StorePlatformResult<StorePlatformRating>> GetRating(
 		string packageId,
 		CancellationToken cancellationToken = default)

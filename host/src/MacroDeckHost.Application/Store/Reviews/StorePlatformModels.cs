@@ -55,6 +55,8 @@ public sealed record StorePlatformRating(
 
 public sealed record StorePlatformInstalls(long Installs);
 
+public sealed record StorePlatformQualityScore(int? Score, string? Classification);
+
 public sealed record StorePlatformReviewAuthor(string DisplayName, string? AvatarUrl);
 
 public sealed record StorePlatformReviewReply(

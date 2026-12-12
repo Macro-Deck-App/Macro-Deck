@@ -1,11 +1,18 @@
 import { provideZonelessChangeDetection, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { AppStrings, PluginRuntimeInfo, StoreCatalogItemBody, StoreRatingSummaryBody } from '@macro-deck/runtime';
+import {
+  AppStrings,
+  PluginRuntimeInfo,
+  StoreCatalogItemBody,
+  StoreQualityScoreBody,
+  StoreRatingSummaryBody,
+} from '@macro-deck/runtime';
 import { LocalizationService } from '@shared';
 import { DeveloperModeService } from '../../services/developer-mode.service';
 import { PluginRuntimeService } from '../../services/plugin-runtime.service';
 import { StoreRatingsService } from '../../services/store-ratings.service';
+import { TOOLTIP_SHOW_DELAY_MS } from '../overlay/tooltip/tooltip.directive';
 import { StoreExtensionCardComponent } from './store-extension-card.component';
 import { provideLocalizationTesting } from '../../../testing/localization-test-support';
 
@@ -133,7 +140,9 @@ describe('StoreExtensionCardComponent rating', () => {
     }
   });
 
-  function setup(ratings: Map<string, StoreRatingSummaryBody>, installs = new Map<string, number>()): void {
+  function setup(ratings: Map<string, StoreRatingSummaryBody>,
+    installs = new Map<string, number>(),
+    qualityScores = new Map<string, StoreQualityScoreBody>()): void {
     TestBed.configureTestingModule({
       imports: [StoreExtensionCardComponent],
       providers: [
@@ -146,6 +155,7 @@ describe('StoreExtensionCardComponent rating', () => {
           useValue: {
             ratings: signal<ReadonlyMap<string, StoreRatingSummaryBody>>(ratings),
             installs: signal<ReadonlyMap<string, number>>(installs),
+            qualityScores: signal<ReadonlyMap<string, StoreQualityScoreBody>>(qualityScores),
           },
         },
       ],
@@ -214,6 +224,55 @@ describe('StoreExtensionCardComponent rating', () => {
     setup(new Map([['com.acme.deck-tools', { rating: 4.5, ratingCount: 12 }]]));
 
     expect(installs()).toBeNull();
+  });
+
+  it('shows the quality score, names it and its class to readers and explains it on hover', () => {
+    setup(new Map(), new Map(), new Map([['com.acme.deck-tools', { score: 87, classification: 'Excellent' }]]));
+    const localization = TestBed.inject(LocalizationService);
+    const summary = localization.translateKey(AppStrings.Store.QualityScore.Summary, {
+      score: '87',
+      classification: localization.translateKey(AppStrings.Store.QualityScore.Classification.Excellent),
+    });
+    const quality = (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>('.card-quality')!;
+
+    expect(quality.textContent?.trim()).toBe('87');
+    expect(quality.dataset['tone']).toBe('success');
+    expect(quality.getAttribute('role')).toBe('img');
+    expect(quality.getAttribute('aria-label')).toBe(summary);
+    expect(document.getElementById(quality.getAttribute('aria-describedby')!)?.textContent)
+      .toBe(localization.translateKey(AppStrings.Store.QualityScore.Explanation));
+
+    jasmine.clock().install();
+    try {
+      quality.dispatchEvent(new MouseEvent('mouseenter'));
+      jasmine.clock().tick(TOOLTIP_SHOW_DELAY_MS + 1);
+      fixture.detectChanges();
+      const tooltip = document.body.textContent ?? '';
+      expect(tooltip).toContain(summary);
+      expect(tooltip).toContain(localization.translateKey(AppStrings.Store.QualityScore.Explanation));
+      quality.dispatchEvent(new MouseEvent('mouseleave'));
+    } finally {
+      jasmine.clock().uninstall();
+    }
+  });
+
+  it('tones the quality badge by its class as the Creator Portal does', () => {
+    const tones = { Excellent: 'success', Good: 'info', Fair: 'warning', Poor: 'danger' } as const;
+    for (const [classification, tone] of Object.entries(tones)) {
+      TestBed.resetTestingModule();
+      setup(new Map(), new Map(), new Map([['com.acme.deck-tools', {
+        score: 50,
+        classification: classification as StoreQualityScoreBody['classification'],
+      }]]));
+      const quality = (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>('.card-quality')!;
+      expect(quality.dataset['tone']).withContext(classification).toBe(tone);
+    }
+  });
+
+  it('shows no quality score when the platform has none for the item', () => {
+    setup(new Map(), new Map([['com.acme.deck-tools', 5]]));
+
+    expect((fixture.nativeElement as HTMLElement).querySelector('.card-quality')).toBeNull();
   });
 });
 

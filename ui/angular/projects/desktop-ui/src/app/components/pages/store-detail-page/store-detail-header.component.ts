@@ -11,13 +11,15 @@ import { StoreShareService } from '../../../services/store-share.service';
 import { STORE_SHARE_LINKS_ENABLED } from '../../../util/store-share-link';
 import { storeFreshness } from '../../../util/store-badges';
 import { formatStoreCount, formatStoreRating } from '../../../util/store-rating-format';
+import { storeQualityDescriptionId, storeQualityScoreDisplay } from '../../../util/store-quality-score';
+import { TooltipDirective } from '../../overlay/tooltip/tooltip.directive';
 import { storeKindIcon, storeKindLabelKey } from '../../../util/store-operation-display';
 import { StoreTrustBadgeComponent } from './store-trust-badge.component';
 
 @Component({
   selector: 'app-store-detail-header',
   standalone: true,
-  imports: [ButtonComponent, FormsModule, RouterLink, SelectComponent, StoreInstallButtonComponent, StoreRatingStarsComponent, StoreTrustBadgeComponent, TranslatePipe],
+  imports: [ButtonComponent, FormsModule, RouterLink, SelectComponent, StoreInstallButtonComponent, StoreRatingStarsComponent, StoreTrustBadgeComponent, TooltipDirective, TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './store-detail-header.component.html',
   styleUrls: ['./store-detail-header.component.scss'],
@@ -101,6 +103,10 @@ export class StoreDetailHeaderComponent {
       })
       : null;
   });
+
+  protected readonly qualityScore = computed(() =>
+    storeQualityScoreDisplay(this.ratings.qualityScores().get(this.extension().id), this.localization));
+  protected readonly qualityDescriptionId = storeQualityDescriptionId();
 
   protected readonly showVersionSelect = computed(() => this.versionOptions().length > 1);
 

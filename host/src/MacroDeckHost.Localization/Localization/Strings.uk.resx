@@ -20134,6 +20134,27 @@ Macro Deck встановлено з репозиторію APT, тож післ
   <data name="Store.PublisherVerified" xml:space="preserve">
     <value>Видавця перевірено</value>
   </data>
+  <data name="Store.QualityScore.Badge" xml:space="preserve">
+    <value>{score} · {classification}</value>
+  </data>
+  <data name="Store.QualityScore.Classification.Excellent" xml:space="preserve">
+    <value>Відмінно</value>
+  </data>
+  <data name="Store.QualityScore.Classification.Good" xml:space="preserve">
+    <value>Добре</value>
+  </data>
+  <data name="Store.QualityScore.Classification.Fair" xml:space="preserve">
+    <value>Задовільно</value>
+  </data>
+  <data name="Store.QualityScore.Classification.Poor" xml:space="preserve">
+    <value>Слабко</value>
+  </data>
+  <data name="Store.QualityScore.Explanation" xml:space="preserve">
+    <value>Обчислюється автоматично за відгуками, супроводом, сумісністю, автоматичними перевірками, документацією та популярністю. Це орієнтир, а не оцінка безпеки.</value>
+  </data>
+  <data name="Store.QualityScore.Summary" xml:space="preserve">
+    <value>Оцінка якості {score} зі 100: {classification}</value>
+  </data>
   <data name="Store.Queued" xml:space="preserve">
     <value>У черзі</value>
   </data>

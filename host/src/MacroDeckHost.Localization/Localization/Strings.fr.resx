@@ -20133,6 +20133,27 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
   <data name="Store.PublisherVerified" xml:space="preserve">
     <value>Éditeur vérifié</value>
   </data>
+  <data name="Store.QualityScore.Badge" xml:space="preserve">
+    <value>{score} · {classification}</value>
+  </data>
+  <data name="Store.QualityScore.Classification.Excellent" xml:space="preserve">
+    <value>Excellent</value>
+  </data>
+  <data name="Store.QualityScore.Classification.Good" xml:space="preserve">
+    <value>Bon</value>
+  </data>
+  <data name="Store.QualityScore.Classification.Fair" xml:space="preserve">
+    <value>Moyen</value>
+  </data>
+  <data name="Store.QualityScore.Classification.Poor" xml:space="preserve">
+    <value>Faible</value>
+  </data>
+  <data name="Store.QualityScore.Explanation" xml:space="preserve">
+    <value>Calculé automatiquement à partir des notes, de la maintenance, de la compatibilité, des vérifications automatiques, de la documentation et de la popularité. C'est une indication, pas un verdict de sécurité.</value>
+  </data>
+  <data name="Store.QualityScore.Summary" xml:space="preserve">
+    <value>Score de qualité {score} sur 100 : {classification}</value>
+  </data>
   <data name="Store.Queued" xml:space="preserve">
     <value>En attente</value>
   </data>

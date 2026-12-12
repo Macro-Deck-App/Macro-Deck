@@ -51,6 +51,22 @@ public class StoreReviewsController : ControllerBase
 			: await _reviews.GetInstalls(packageIds, ct);
 	}
 
+	[HttpGet("quality-scores")]
+	public async Task<ActionResult<GetStoreQualityScoresResponse>> GetQualityScores(
+		[FromQuery] string? ids,
+		CancellationToken ct)
+	{
+		var packageIds = ParseIds(ids);
+		if (packageIds.Count > StorePlatformOptions.MaxIdsPerRequest)
+		{
+			return BadRequest();
+		}
+
+		return packageIds.Count == 0
+			? new GetStoreQualityScoresResponse { Available = true }
+			: await _reviews.GetQualityScores(packageIds, ct);
+	}
+
 	[HttpGet("catalog/{kind}/{id}/rating")]
 	public Task<GetStoreRatingResponse> GetRating(StoreExtensionKind kind, string id, CancellationToken ct)
 	{

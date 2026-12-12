@@ -15,6 +15,10 @@ public interface IStoreReviewService
 		IReadOnlyCollection<string> packageIds,
 		CancellationToken cancellationToken);
 
+	Task<GetStoreQualityScoresResponse> GetQualityScores(
+		IReadOnlyCollection<string> packageIds,
+		CancellationToken cancellationToken);
+
 	Task<GetStoreRatingResponse> GetRating(StoreExtensionKind kind, string id, CancellationToken cancellationToken);
 
 	Task<GetStoreReviewsResponse> GetReviews(
@@ -75,6 +79,9 @@ public sealed class StoreReviewService : IStoreReviewService
 	public static readonly IReadOnlyList<string> ReviewReportCategories =
 		["Spam", "Abuse", "OffTopic", OtherReportCategory];
 
+	public static readonly IReadOnlySet<string> QualityClassifications =
+		new HashSet<string>(StringComparer.Ordinal) { "Excellent", "Good", "Fair", "Poor" };
+
 	private readonly IStorePlatformClient _platform;
 	private readonly IStoreOfficialPackages _packages;
 	private readonly IConnectSessionService _session;
@@ -84,6 +91,8 @@ public sealed class StoreReviewService : IStoreReviewService
 	private long _ratingsUnavailableUntilTicks;
 	private readonly ConcurrentDictionary<string, CachedInstalls> _installs = new(StringComparer.Ordinal);
 	private long _installsUnavailableUntilTicks;
+	private readonly ConcurrentDictionary<string, CachedQualityScore> _qualityScores = new(StringComparer.Ordinal);
+	private long _qualityScoresUnavailableUntilTicks;
 
 	public StoreReviewService(
 		IStorePlatformClient platform,
@@ -181,6 +190,52 @@ public sealed class StoreReviewService : IStoreReviewService
 			if (_installs.TryGetValue(id, out var cached) && cached.Installs is { } installs)
 			{
 				response.Installs[id] = installs.Installs;
+			}
+		}
+
+		return response;
+	}
+
+	public async Task<GetStoreQualityScoresResponse> GetQualityScores(
+		IReadOnlyCollection<string> packageIds,
+		CancellationToken cancellationToken)
+	{
+		var ids = _packages.ListedPackageIds(packageIds);
+		var now = _timeProvider.GetUtcNow();
+		var missing = ids
+			.Where(id => !_qualityScores.TryGetValue(id, out var cached) || cached.ExpiresAt <= now)
+			.ToList();
+
+		if (missing.Count > 0)
+		{
+			if (now.UtcTicks < Interlocked.Read(ref _qualityScoresUnavailableUntilTicks))
+			{
+				return new GetStoreQualityScoresResponse { Available = false };
+			}
+
+			var fetched = await _platform.GetQualityScores(missing, cancellationToken);
+			if (!fetched.Success)
+			{
+				Interlocked.Exchange(ref _qualityScoresUnavailableUntilTicks,
+					(now + _options.RatingsCacheLifetime).UtcTicks);
+				return new GetStoreQualityScoresResponse { Available = false };
+			}
+
+			var expiresAt = now + _options.RatingsCacheLifetime;
+			foreach (var id in missing)
+			{
+				_qualityScores[id] = new CachedQualityScore(fetched.Value!.GetValueOrDefault(id), expiresAt);
+			}
+		}
+
+		var response = new GetStoreQualityScoresResponse { Available = true };
+		foreach (var id in ids)
+		{
+			if (_qualityScores.TryGetValue(id, out var cached)
+				&& cached.QualityScore is { Score: >= 0 and <= 100 and var score, Classification: { } classification }
+				&& QualityClassifications.Contains(classification))
+			{
+				response.Scores[id] = new StoreQualityScoreBody { Score = score, Classification = classification };
 			}
 		}
 
@@ -636,6 +691,8 @@ public sealed class StoreReviewService : IStoreReviewService
 	private sealed record CachedRating(StorePlatformRating? Rating, DateTimeOffset ExpiresAt);
 
 	private sealed record CachedInstalls(StorePlatformInstalls? Installs, DateTimeOffset ExpiresAt);
+
+	private sealed record CachedQualityScore(StorePlatformQualityScore? QualityScore, DateTimeOffset ExpiresAt);
 
 	private sealed record PreparedReport(string PackageId, string Category, string? Detail);
 }

@@ -53,6 +53,15 @@
           {{ installs }}
         </span>
       }
+      @if (qualityScore(); as quality) {
+        <span class="header-quality" role="img" [attr.data-tone]="quality.tone" tabindex="0" [attr.aria-label]="quality.summary"
+          [attr.aria-describedby]="qualityDescriptionId"
+          [sharedTooltip]="quality.summary" [tooltipSecondary]="quality.explanation">
+          <span class="quality-dot" aria-hidden="true"></span>
+          <span aria-hidden="true">{{ quality.label }}</span>
+        </span>
+        <span [id]="qualityDescriptionId" hidden>{{ quality.explanation }}</span>
+      }
     </div>
     @if (extension().description) {
       <p class="header-description">{{ extension().description }}</p>

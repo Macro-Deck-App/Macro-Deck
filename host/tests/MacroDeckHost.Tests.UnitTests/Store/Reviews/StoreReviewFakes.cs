@@ -70,6 +70,24 @@ internal sealed class FakeStorePlatformClient : IStorePlatformClient
 				.ToDictionary(pair => pair.Key, pair => new StorePlatformInstalls(pair.Value))));
 	}
 
+	public ConcurrentQueue<IReadOnlyList<string>> QualityScoreRequests { get; } = new();
+
+	public Dictionary<string, StorePlatformQualityScore> QualityScores { get; } = new(StringComparer.Ordinal);
+
+	public StorePlatformFailure QualityScoresFailure { get; set; }
+
+	public Task<StorePlatformResult<IReadOnlyDictionary<string, StorePlatformQualityScore>>> GetQualityScores(
+		IReadOnlyCollection<string> packageIds,
+		CancellationToken cancellationToken = default)
+	{
+		QualityScoreRequests.Enqueue(packageIds.ToList());
+		return Task.FromResult(QualityScoresFailure != StorePlatformFailure.None
+			? StorePlatformResult.Fail<IReadOnlyDictionary<string, StorePlatformQualityScore>>(QualityScoresFailure)
+			: StorePlatformResult.Ok<IReadOnlyDictionary<string, StorePlatformQualityScore>>(QualityScores
+				.Where(pair => packageIds.Contains(pair.Key))
+				.ToDictionary()));
+	}
+
 	public Task<StorePlatformResult<StorePlatformRating>> GetRating(
 		string packageId,
 		CancellationToken cancellationToken = default)

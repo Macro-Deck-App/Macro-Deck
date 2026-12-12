@@ -20134,6 +20134,27 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
   <data name="Store.PublisherVerified" xml:space="preserve">
     <value>発行元確認済み</value>
   </data>
+  <data name="Store.QualityScore.Badge" xml:space="preserve">
+    <value>{score} · {classification}</value>
+  </data>
+  <data name="Store.QualityScore.Classification.Excellent" xml:space="preserve">
+    <value>優秀</value>
+  </data>
+  <data name="Store.QualityScore.Classification.Good" xml:space="preserve">
+    <value>良好</value>
+  </data>
+  <data name="Store.QualityScore.Classification.Fair" xml:space="preserve">
+    <value>普通</value>
+  </data>
+  <data name="Store.QualityScore.Classification.Poor" xml:space="preserve">
+    <value>低い</value>
+  </data>
+  <data name="Store.QualityScore.Explanation" xml:space="preserve">
+    <value>評価、メンテナンス、互換性、自動チェック、ドキュメント、人気度から自動的に算出されます。目安であり、安全性の判定ではありません。</value>
+  </data>
+  <data name="Store.QualityScore.Summary" xml:space="preserve">
+    <value>品質スコア {score}/100: {classification}</value>
+  </data>
   <data name="Store.Queued" xml:space="preserve">
     <value>待機中</value>
   </data>

@@ -20138,6 +20138,27 @@ This portable copy does not update itself. Download the portable ZIP from the Ma
   <data name="Store.PublisherVerified" xml:space="preserve">
     <value>Publisher verified</value>
   </data>
+  <data name="Store.QualityScore.Badge" xml:space="preserve">
+    <value>{score} · {classification}</value>
+  </data>
+  <data name="Store.QualityScore.Classification.Excellent" xml:space="preserve">
+    <value>Excellent</value>
+  </data>
+  <data name="Store.QualityScore.Classification.Good" xml:space="preserve">
+    <value>Good</value>
+  </data>
+  <data name="Store.QualityScore.Classification.Fair" xml:space="preserve">
+    <value>Fair</value>
+  </data>
+  <data name="Store.QualityScore.Classification.Poor" xml:space="preserve">
+    <value>Poor</value>
+  </data>
+  <data name="Store.QualityScore.Explanation" xml:space="preserve">
+    <value>Calculated automatically from ratings, maintenance, compatibility, automated checks, documentation and popularity. A hint, not a security verdict.</value>
+  </data>
+  <data name="Store.QualityScore.Summary" xml:space="preserve">
+    <value>Quality score {score} of 100: {classification}</value>
+  </data>
   <data name="Store.Queued" xml:space="preserve">
     <value>Queued</value>
   </data>
