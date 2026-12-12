@@ -18,6 +18,11 @@ import {
   nodeIsHorizontal,
   nodeJustify,
   nodePaddingPx,
+  secondaryArtworkBehind,
+  secondaryArtworkFit,
+  secondaryArtworkOpacity,
+  secondaryArtworkTransform,
+  secondaryArtworkZoom,
   stackBackground,
   stackClipsStart,
 } from './style';
@@ -68,6 +73,7 @@ export interface StackButtonState {
   artwork: ArtworkCrossfadeState<ButtonArtworkLook>;
   border: WidgetBorderHandle | null;
   tintFilter: TintFilterHold;
+  secondaryTintFilter: TintFilterHold;
   corner: ButtonCornerState;
 }
 
@@ -76,6 +82,7 @@ export function createStackButtonState(): StackButtonState {
     artwork: createArtworkCrossfadeState(),
     border: null,
     tintFilter: createTintFilterHold(),
+    secondaryTintFilter: createTintFilterHold(),
     corner: { observer: null, stopSettled: null, height: null, padding: 0 },
   };
 }
@@ -288,6 +295,7 @@ export function paintButtonArtwork<TState>(
   swapArtwork(state.artwork, artwork, look, artworkCrossfades(node) && tint === null, showsBitmap(outgoing),
     () => ctx.repaint());
   repaintArtwork();
+  paintSecondaryArtwork(node, ctx, state, edge);
 
   const ring = ctx.isTreeRoot && ctx.host.ownsRootWidgetBorder?.() === true
     ? undefined
@@ -308,10 +316,75 @@ export function paintButtonArtwork<TState>(
   }
 }
 
+function paintSecondaryArtwork<TState>(
+  node: UiNode,
+  ctx: UiComponentContext<TState>,
+  state: StackButtonState,
+  edge: number,
+): void {
+  const resource = nodeResource(node, UiComponentProperties.SecondarySource);
+  const source = resource === undefined
+    ? null
+    : ctx.host.resourceUrl(resource, edge > 0 ? { displayPx: edge * secondaryArtworkZoom(node) } : undefined);
+  if (source === null) {
+    ctx.dropPart('secondary-artwork');
+    ctx.dropPart('secondary-artwork-tint');
+    releaseTintFilter(state.secondaryTintFilter);
+    return;
+  }
+
+  const fit = secondaryArtworkFit(node);
+  const className = secondaryArtworkBehind(node)
+    ? 'widget-button-artwork-secondary widget-button-artwork-secondary-behind'
+    : 'widget-button-artwork-secondary widget-button-artwork-secondary-front';
+  const transform = secondaryArtworkTransform(node);
+  const opacity = String(secondaryArtworkOpacity(node));
+  const image = ctx.part('secondary-artwork', 'img') as HTMLImageElement;
+  ctx.setClassName(image, className);
+  ctx.setAttribute(image, 'alt', '');
+  ctx.setAttribute(image, 'draggable', 'false');
+  ctx.setAttribute(image, 'aria-hidden', 'true');
+  ctx.setStyle(image, 'object-fit', fit);
+  ctx.setAttribute(image, 'data-object-fit', fit);
+  ctx.setStyle(image, 'transform', transform);
+  setImageSource(image, source);
+
+  const tint = nodeHexColor(node, UiComponentProperties.SecondaryTint) ?? null;
+  if (tint !== null && supportsFilterTint()) {
+    ctx.dropPart('secondary-artwork-tint');
+    ctx.setStyle(image, 'filter', holdTintFilter(state.secondaryTintFilter, image.ownerDocument, tint));
+    ctx.setStyle(image, 'opacity', opacity);
+    return;
+  }
+
+  releaseTintFilter(state.secondaryTintFilter);
+  ctx.setStyle(image, 'filter', null);
+  // Same as the first artwork: the mask fetch has no retry, so it waits for the image to load.
+  const tinted = tint !== null && supportsMasks() && image.complete && image.naturalWidth > 0;
+  ctx.setStyle(image, 'opacity', tinted ? '0' : opacity);
+  if (!tinted) {
+    ctx.dropPart('secondary-artwork-tint');
+    if (tint !== null && supportsMasks()) repaintOnLoad(image, ctx);
+    return;
+  }
+
+  const layer = ctx.part('secondary-artwork-tint', 'div') as HTMLElement;
+  ctx.setClassName(layer, className);
+  ctx.setAttribute(layer, 'aria-hidden', 'true');
+  ctx.setStyle(layer, 'background-color', tint);
+  ctx.setStyle(layer, 'mask-image', maskImageUrl(source));
+  ctx.setStyle(layer, 'mask-size', fit);
+  ctx.setStyle(layer, 'mask-position', 'center');
+  ctx.setStyle(layer, 'mask-repeat', 'no-repeat');
+  ctx.setStyle(layer, 'opacity', opacity);
+  ctx.setStyle(layer, 'transform', transform);
+}
+
 export function releaseStackButtonState(state: StackButtonState): void {
   stopWatchingLaidOutHeight(state.corner);
   releaseArtworkCrossfade(state.artwork);
   releaseTintFilter(state.tintFilter);
+  releaseTintFilter(state.secondaryTintFilter);
   if (state.border !== null) {
     state.border.destroy();
     state.border = null;

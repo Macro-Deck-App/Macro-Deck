@@ -388,6 +388,109 @@ describe('WidgetAppearanceActionFieldsComponent', () => {
     ]);
   });
 
+  const iconLayerParameter = (value: string): ActionBlockParameter => ({
+    name: 'iconLayer', type: 'choice', label: 'Which icon', value,
+    options: [{ value: 'primary', label: 'Icon' }, { value: 'secondary', label: 'Second Icon' }],
+  });
+
+  const displayBlock = (fit: string, layer: string) => {
+    const displayed = block('set-icon-display', 'button');
+    displayed.parameters!.push(
+      iconLayerParameter(layer),
+      { name: 'iconFit', type: 'choice', label: 'Display', value: fit },
+      { name: 'iconZoom', type: 'number', label: 'Zoom', value: '' },
+      { name: 'iconOffsetX', type: 'number', label: 'X', value: '' },
+      { name: 'iconOffsetY', type: 'number', label: 'Y', value: '' },
+      { name: 'iconOpacity', type: 'number', label: 'Opacity', value: '' },
+      { name: 'placement', type: 'choice', label: 'Layer', value: '', options: [
+        { value: '', label: 'Unchanged' }, { value: 'front', label: 'In Front' }, { value: 'behind', label: 'Behind' },
+      ] },
+    );
+    return displayed;
+  };
+
+  const selectOffering = (value: string): SelectComponent | undefined => fixture.debugElement
+    .queryAll(By.directive(SelectComponent))
+    .map(select => select.componentInstance as SelectComponent)
+    .find(select => select.options.some(option => option.value === value));
+
+  const render = async (rendered: ActionBlock) => {
+    fixture.componentRef.setInput('block', rendered);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+  };
+
+  it('lets an icon action pick the icon or the second icon', async () => {
+    options.getOptions.and.resolveTo({
+      options: [{ value: 'button', metadata: { type: 'ActionButton', appearanceProperties: 'Icon,IconDisplay,SecondaryIconDisplay' } }],
+      allowsCustomValue: false,
+    });
+    await render(displayBlock('', 'primary'));
+
+    const layer = selectOffering('secondary')!;
+    expect(layer.options.map(option => option.value)).toEqual(['primary', 'secondary']);
+    expect(selectOffering('behind')).toBeUndefined();
+
+    fixture.debugElement.queryAll(By.directive(SelectComponent))
+      .find(select => select.componentInstance === layer)!
+      .triggerEventHandler('ngModelChange', 'secondary');
+    expect(updateParam.calls.mostRecent().args).toEqual(['action-1', 'iconLayer', 'secondary']);
+  });
+
+  it('offers the layer of the second icon with its framing', async () => {
+    await render(displayBlock('', 'secondary'));
+
+    expect(fixture.nativeElement.querySelector('shared-widget-icon-display-control')).not.toBeNull();
+    const placement = selectOffering('behind')!;
+    expect(placement.options.map(option => option.value)).toEqual(['', 'front', 'behind']);
+
+    fixture.debugElement.queryAll(By.directive(SelectComponent))
+      .find(select => select.componentInstance === placement)!
+      .triggerEventHandler('ngModelChange', 'behind');
+    expect(updateParam.calls.mostRecent().args).toEqual(['action-1', 'placement', 'behind']);
+  });
+
+  it('resets the second icon\'s layer with its framing and hides the layer while resetting', async () => {
+    await render(displayBlock('cover', 'secondary'));
+
+    const control = fixture.debugElement.query(By.directive(WidgetIconDisplayControlComponent))
+      .componentInstance as WidgetIconDisplayControlComponent;
+    control.resetRequested.emit();
+
+    expect(updateParam.calls.allArgs()).toContain(['action-1', 'iconFit', WIDGET_APPEARANCE_RESET]);
+    expect(updateParam.calls.allArgs()).toContain(['action-1', 'placement', '']);
+
+    await render(displayBlock(WIDGET_APPEARANCE_RESET, 'secondary'));
+    expect(selectOffering('behind')).toBeUndefined();
+  });
+
+  it('reports the second icon as unsupported on a widget that has none', async () => {
+    options.getOptions.and.resolveTo({
+      options: [{ value: 'slider', metadata: { type: 'Slider', appearanceProperties: 'Icon,IconColor,Border,BorderColor' } }],
+      allowsCustomValue: false,
+    });
+    const colored = block('set-icon-color', 'slider');
+    colored.parameters!.push(iconLayerParameter('secondary'));
+    await render(colored);
+
+    expect(fixture.debugElement.query(By.directive(ColorPickerComponent))).toBeNull();
+    expect(fixture.nativeElement.textContent).toContain('does not support this appearance setting');
+  });
+
+  it('hides the icon choice on a widget type without a second icon', async () => {
+    options.getOptions.and.resolveTo({
+      options: [{ value: 'slider', metadata: { type: 'Slider', appearanceProperties: 'Icon,IconColor,Border,BorderColor' } }],
+      allowsCustomValue: false,
+    });
+    const colored = block('set-icon-color', 'slider');
+    colored.parameters!.push(iconLayerParameter('primary'));
+    await render(colored);
+
+    expect(selectOffering('secondary')).toBeUndefined();
+    expect(fixture.debugElement.query(By.directive(ColorPickerComponent))).not.toBeNull();
+  });
+
   const labelNumberParameter = (value: string): ActionBlockParameter => ({
     name: 'labelNumber', type: 'choice', label: 'Label to change', value,
     options: [1, 2, 3, 4].map(number => ({ value: `${number}`, label: `Label ${number}` })),

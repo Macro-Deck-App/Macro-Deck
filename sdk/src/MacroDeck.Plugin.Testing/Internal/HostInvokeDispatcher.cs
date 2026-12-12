@@ -1390,7 +1390,16 @@ internal static class HostInvokeDispatcher
 			BorderColor = dto.BorderColor,
 			AccentColor = dto.AccentColor,
 			IconAppearance = dto.IconAppearance,
-			LabelNumber = dto.LabelNumber
+			LabelNumber = dto.LabelNumber,
+			SecondaryIconId = dto.SecondaryIconId,
+			SecondaryIconFit = dto.SecondaryIconFit,
+			SecondaryIconZoom = dto.SecondaryIconZoom,
+			SecondaryIconOffsetX = dto.SecondaryIconOffsetX,
+			SecondaryIconOffsetY = dto.SecondaryIconOffsetY,
+			SecondaryIconOpacity = dto.SecondaryIconOpacity,
+			SecondaryIconColor = dto.SecondaryIconColor,
+			SecondaryIconPlacement = dto.SecondaryIconPlacement,
+			SecondaryIconAppearance = dto.SecondaryIconAppearance
 		};
 	}
 

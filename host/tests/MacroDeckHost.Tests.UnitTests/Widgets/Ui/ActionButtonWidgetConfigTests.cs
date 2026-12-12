@@ -111,6 +111,97 @@ public class ActionButtonWidgetConfigTests
 	}
 
 	[Test]
+	public void A_second_icon_offers_its_layer_colour_and_framing_once_set_and_validates_against_the_schema()
+	{
+		var host = Render(new { });
+		host.ById("icon").Change(new { type = "icon-pack", reference = "bolt" });
+		host.ById("iconPicker").Change("secondary");
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(host.FindById("secondaryIconPlacement"), Is.Null);
+			Assert.That(host.FindById("secondaryIconColor"), Is.Null);
+			Assert.That(host.FindById("secondaryIconDisplay"), Is.Null);
+		});
+
+		host.ById("secondaryIcon").Change(new { type = "icon-pack", reference = "badge" });
+		host.ById("secondaryIconPlacement").Change("behind");
+		host.ById("secondaryIconColor").Change("#ff00ff");
+		host.ById("secondaryIconDisplay")
+			.Change(new { fit = "cover", zoom = 50d, offsetX = 30d, offsetY = -20d, opacity = 60d });
+
+		var composed = ComposeRoot(host);
+		AssertValidatesAgainstSchema(composed);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(composed.GetProperty("secondaryIcon").GetProperty("reference").GetString(),
+				Is.EqualTo("badge"));
+			Assert.That(composed.GetProperty("secondaryIconPlacement").GetString(), Is.EqualTo("behind"));
+			Assert.That(composed.GetProperty("secondaryIconColor").GetString(), Is.EqualTo("#ff00ff"));
+			Assert.That(composed.GetProperty("secondaryIconDisplay").GetProperty("zoom").GetDouble(), Is.EqualTo(50));
+			Assert.That(composed.GetProperty("secondaryIconDisplay").GetProperty("offsetX").GetDouble(),
+				Is.EqualTo(30));
+			Assert.That(composed.GetProperty("icon").GetProperty("reference").GetString(), Is.EqualTo("bolt"));
+			Assert.That(composed.TryGetProperty("iconColor", out var iconColor) ? iconColor.GetString() : null,
+				Is.Null.Or.Empty,
+				"the second icon's colour never tints the first");
+			Assert.That(host.ById("secondaryIconDisplay").Text(UiConfigProperties.Tint), Is.EqualTo("#ff00ff"));
+		});
+	}
+
+	[Test]
+	public void The_icon_picker_shows_one_icon_at_a_time_and_keeps_the_other()
+	{
+		var host = Render(new
+		{
+			icon = new { type = "icon-pack", reference = "bolt" },
+			secondaryIcon = new { type = "icon-pack", reference = "badge" }
+		});
+
+		var first = (Icon: host.FindById("icon"), Second: host.FindById("secondaryIcon"));
+		host.ById("iconPicker").Change("secondary");
+		var second = (Icon: host.FindById("icon"), Second: host.FindById("secondaryIcon"));
+		var composed = ComposeRoot(host);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(first.Icon, Is.Not.Null);
+			Assert.That(first.Second, Is.Null);
+			Assert.That(second.Icon, Is.Null);
+			Assert.That(second.Second, Is.Not.Null);
+			Assert.That(host.ById("iconPicker").Text(UiConfigProperties.Value), Is.EqualTo("secondary"));
+			Assert.That(composed.GetProperty("icon").GetProperty("reference").GetString(), Is.EqualTo("bolt"));
+			Assert.That(composed.GetProperty("secondaryIcon").GetProperty("reference").GetString(),
+				Is.EqualTo("badge"));
+		});
+	}
+
+	[Test]
+	public void A_state_second_icon_is_stored_on_that_state_only()
+	{
+		var host = Render(_twoStates);
+
+		host.ById("activeStateId").Change("on");
+		host.ById("states.on.appearance.iconPicker").Change("secondary");
+		host.ById("states.on.appearance.secondaryIcon").Change(new { type = "icon-pack", reference = "badge" });
+		host.ById("states.on.appearance.secondaryIconPlacement").Change("behind");
+		host.ById("states.on.appearance.secondaryIconDisplay").Change(new { zoom = 50d });
+
+		var states = ReadStates(host);
+		var on = states.First(s => Id(s) == "on").GetProperty("appearance");
+		var off = states.First(s => Id(s) == "off");
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(on.GetProperty("secondaryIcon").GetProperty("reference").GetString(), Is.EqualTo("badge"));
+			Assert.That(on.GetProperty("secondaryIconPlacement").GetString(), Is.EqualTo("behind"));
+			Assert.That(on.GetProperty("secondaryIconDisplay").GetProperty("zoom").GetDouble(), Is.EqualTo(50));
+			Assert.That(off.TryGetProperty("appearance", out _), Is.False);
+		});
+	}
+
+	[Test]
 	public void A_state_icon_colour_is_stored_on_that_state_only()
 	{
 		var host = Render(_twoStates);
@@ -2125,6 +2216,8 @@ public class ActionButtonWidgetConfigTests
 
 	private static JsonElement ComposeRoot(UiTestHost host)
 	{
+		var shownIcon = host.ById("iconPicker").Text(UiConfigProperties.Value);
+		host.ById("iconPicker").Change("primary");
 		var data = new Dictionary<string, object?>
 		{
 			["label"] = host.ById("label").Text(UiConfigProperties.Value),
@@ -2150,6 +2243,16 @@ public class ActionButtonWidgetConfigTests
 			}
 		};
 
+		host.ById("iconPicker").Change("secondary");
+		if (host.FindById("secondaryIconPlacement") is not null)
+		{
+			data["secondaryIcon"] = host.ById("secondaryIcon").Property(UiConfigProperties.Value);
+			data["secondaryIconPlacement"] = host.ById("secondaryIconPlacement").Text(UiConfigProperties.Value);
+			data["secondaryIconColor"] = host.ById("secondaryIconColor").Text(UiConfigProperties.Value);
+			data["secondaryIconDisplay"] = host.ById("secondaryIconDisplay").Property(UiConfigProperties.Value);
+		}
+
+		host.ById("iconPicker").Change(shownIcon!);
 		return JsonSerializer.SerializeToElement(data);
 	}
 

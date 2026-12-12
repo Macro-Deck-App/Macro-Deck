@@ -634,9 +634,126 @@ public class ActionButtonWidgetViewTests
 		});
 	}
 
+	[Test]
+	public void A_second_icon_is_drawn_with_its_own_framing_colour_and_layer()
+	{
+		var host = Render(new
+			{
+				iconId = "icon-a",
+				iconDisplay = new { zoom = 200 },
+				secondaryIcon = new { type = "icon-pack", reference = "badge" },
+				secondaryIconDisplay = new { fit = "cover", zoom = 50, offsetX = 30, offsetY = -20, opacity = 60 },
+				secondaryIconColor = "#00FF00",
+				secondaryIconPlacement = "behind"
+			},
+			new Dictionary<WidgetIconReference, UiResource>
+			{
+				[WidgetIconReference.IconPack("icon-a")] = Icon(),
+				[WidgetIconReference.IconPack("badge")] = Badge()
+			});
+
+		var button = host.ById("actionButton");
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(button.Property("secondarySource")!.Value.GetProperty("resourceId").GetString(),
+				Is.EqualTo("res-badge"));
+			Assert.That(button.Text("secondaryFit"), Is.EqualTo(UiComponentImageFits.Cover));
+			Assert.That(button.Number("secondaryZoom"), Is.EqualTo(0.5).Within(1e-9));
+			Assert.That(button.Number("secondaryOffsetX"), Is.EqualTo(0.3).Within(1e-9));
+			Assert.That(button.Number("secondaryOffsetY"), Is.EqualTo(-0.2).Within(1e-9));
+			Assert.That(button.Number("secondaryOpacity"), Is.EqualTo(0.6).Within(1e-9));
+			Assert.That(button.Text("secondaryTint"), Is.EqualTo("#00ff00"));
+			Assert.That(button.Text("secondaryPlacement"), Is.EqualTo(UiComponentArtworkPlacements.Behind));
+			Assert.That(button.Number("zoom"), Is.EqualTo(2.0).Within(1e-9), "the first icon keeps its own framing");
+			Assert.That(button.HasProperty("tint"), Is.False, "the second icon's colour never tints the first");
+		});
+	}
+
+	[Test]
+	public void A_second_icon_in_front_with_default_framing_carries_only_its_source()
+	{
+		var host = Render(new { secondaryIcon = new { type = "icon-pack", reference = "badge" } },
+			new Dictionary<WidgetIconReference, UiResource> { [WidgetIconReference.IconPack("badge")] = Badge() });
+
+		var button = host.ById("actionButton");
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(button.HasProperty("secondarySource"), Is.True);
+			Assert.That(button.HasProperty("source"), Is.False, "a second icon does not need a first one");
+			Assert.That(button.HasProperty("secondaryFit"), Is.False);
+			Assert.That(button.HasProperty("secondaryZoom"), Is.False);
+			Assert.That(button.HasProperty("secondaryOffsetX"), Is.False);
+			Assert.That(button.HasProperty("secondaryOffsetY"), Is.False);
+			Assert.That(button.HasProperty("secondaryOpacity"), Is.False);
+			Assert.That(button.HasProperty("secondaryTint"), Is.False);
+			Assert.That(button.HasProperty("secondaryPlacement"), Is.False);
+		});
+	}
+
+	[Test]
+	public void Each_state_draws_only_its_own_second_icon_and_never_the_roots()
+	{
+		var data = new
+		{
+			stateMode = true,
+			secondaryIcon = new { type = "icon-pack", reference = "root-badge" },
+			states = new object[]
+			{
+				new
+				{
+					id = "off",
+					label = "Off",
+					appearance = new { secondaryIcon = new { type = "icon-pack", reference = "badge" } }
+				},
+				new { id = "on", label = "On", appearance = new { } }
+			}
+		};
+		var icons = new Dictionary<WidgetIconReference, UiResource>
+		{
+			[WidgetIconReference.IconPack("badge")] = Badge(),
+			[WidgetIconReference.IconPack("root-badge")] = Icon()
+		};
+
+		var off = Render(data, icons, activeStateId: "off");
+		var on = Render(data, icons, activeStateId: "on");
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(off.ById("actionButton").Property("secondarySource")!.Value.GetProperty("resourceId")
+					.GetString(),
+				Is.EqualTo("res-badge"));
+			Assert.That(on.ById("actionButton").HasProperty("secondarySource"), Is.False);
+		});
+	}
+
+	[Test]
+	public void A_second_icon_that_cannot_be_resolved_draws_nothing()
+	{
+		var host = Render(new
+		{
+			secondaryIcon = new { type = "icon-pack", reference = "missing" },
+			secondaryIconPlacement = "behind"
+		});
+
+		var button = host.ById("actionButton");
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(button.HasProperty("secondarySource"), Is.False);
+			Assert.That(button.HasProperty("secondaryPlacement"), Is.False);
+		});
+	}
+
 	private static UiResource Icon()
 	{
 		return new UiResource { ResourceId = "res-1" };
+	}
+
+	private static UiResource Badge()
+	{
+		return new UiResource { ResourceId = "res-badge" };
 	}
 
 	private static List<string?> TextsUnder(UiTestNode node)

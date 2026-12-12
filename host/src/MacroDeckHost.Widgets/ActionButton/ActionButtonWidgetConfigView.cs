@@ -81,6 +81,22 @@ internal static class ActionButtonWidgetConfigView
 		var iconOffsetY = new UiState<double>(WidgetConfigJson.ReadDouble(iconDisplayData, "offsetY") ?? 0);
 		var iconOpacity = new UiState<double>(WidgetConfigJson.ReadDouble(iconDisplayData, "opacity") ?? 100);
 		var iconColor = new UiState<string>(WidgetConfigJson.ReadString(data, "iconColor") ?? string.Empty);
+		var secondaryIcon = new UiState<WidgetIconReference?>(ReadIcon(data, "secondaryIcon"));
+		var secondaryIconDisplayData = WidgetConfigJson.ReadObject(data, "secondaryIconDisplay");
+		var secondaryIconFit =
+			new UiState<string>(WidgetConfigJson.ReadString(secondaryIconDisplayData, "fit") ?? "contain");
+		var secondaryIconZoom =
+			new UiState<double>(WidgetConfigJson.ReadDouble(secondaryIconDisplayData, "zoom") ?? 100);
+		var secondaryIconOffsetX =
+			new UiState<double>(WidgetConfigJson.ReadDouble(secondaryIconDisplayData, "offsetX") ?? 0);
+		var secondaryIconOffsetY =
+			new UiState<double>(WidgetConfigJson.ReadDouble(secondaryIconDisplayData, "offsetY") ?? 0);
+		var secondaryIconOpacity =
+			new UiState<double>(WidgetConfigJson.ReadDouble(secondaryIconDisplayData, "opacity") ?? 100);
+		var secondaryIconColor =
+			new UiState<string>(WidgetConfigJson.ReadString(data, "secondaryIconColor") ?? string.Empty);
+		var secondaryIconPlacement = new UiState<string>(WidgetConfigJson.ReadString(data, "secondaryIconPlacement")
+			?? ActionButtonSecondaryIcon.FrontPlacement);
 		var backgroundColor =
 			new UiState<string>(WidgetConfigJson.ReadString(data, "backgroundColor") ?? string.Empty);
 		var labelColor = new UiState<string>(WidgetConfigJson.ReadString(data, "labelColor") ?? string.Empty);
@@ -110,6 +126,7 @@ internal static class ActionButtonWidgetConfigView
 		// ---- Local, session-only UI state - never bound to a widget-data key ----------------------------
 
 		var selectedLabel = new UiState<int>(0);
+		var selectedIcon = new UiState<string>(PrimaryIconChoice);
 		var labelClipboardVersion = new UiState<int>(0);
 		var pendingOffer = new UiState<ProviderOffer?>(null);
 		var offerUseState = new UiState<bool>(true);
@@ -276,6 +293,37 @@ internal static class ActionButtonWidgetConfigView
 					["offsetY"] = iconOffsetY.Value,
 					["opacity"] = iconOpacity.Value
 				};
+			}
+
+			if (secondaryIcon.Value is { } secondaryReference)
+			{
+				snapshot["secondaryIcon"] = secondaryReference.ToJson();
+
+				if (secondaryIconColor.Value.Length > 0)
+				{
+					snapshot["secondaryIconColor"] = secondaryIconColor.Value;
+				}
+
+				if (secondaryIconPlacement.Value == ActionButtonSecondaryIcon.BehindPlacement)
+				{
+					snapshot["secondaryIconPlacement"] = secondaryIconPlacement.Value;
+				}
+
+				if (secondaryIconFit.Value != "contain"
+					|| secondaryIconZoom.Value != 100
+					|| secondaryIconOffsetX.Value != 0
+					|| secondaryIconOffsetY.Value != 0
+					|| secondaryIconOpacity.Value != 100)
+				{
+					snapshot["secondaryIconDisplay"] = new JsonObject
+					{
+						["fit"] = secondaryIconFit.Value,
+						["zoom"] = secondaryIconZoom.Value,
+						["offsetX"] = secondaryIconOffsetX.Value,
+						["offsetY"] = secondaryIconOffsetY.Value,
+						["opacity"] = secondaryIconOpacity.Value
+					};
+				}
 			}
 
 			if (borderStyle.Value != "off")
@@ -1433,7 +1481,8 @@ internal static class ActionButtonWidgetConfigView
 			LabelAxis yAxis,
 			ExtraLabelList extraLabels,
 			PrimaryLabel primary,
-			LabelSections primarySections)
+			LabelSections primarySections,
+			SecondaryIconFields secondary)
 		{
 			return new UiTabs
 			{
@@ -1484,42 +1533,135 @@ internal static class ActionButtonWidgetConfigView
 						Children =
 						[
 							WidgetConfigFragments.Background(backgroundColorBinding),
-							WidgetIconField.Build("icon",
-								AppStrings.Widgets.Editor.Icon(),
-								readIcon,
-								writeIcon,
-								context.Icons,
-								UiValue.From(() => iconProviderState.Value is not null)),
+							new UiChoiceInput
+							{
+								Key = "iconPicker",
+								Transient = true,
+								HideLabel = true,
+								Label = AppStrings.Widgets.Editor.Icon(),
+								Binding = Bind.Custom(() => selectedIcon.Value,
+									value => selectedIcon.Value = value == SecondaryIconChoice
+										? SecondaryIconChoice
+										: PrimaryIconChoice),
+								Options = UiValue.Of<IReadOnlyList<UiOption>>([
+									UiOption.Of(PrimaryIconChoice, AppStrings.Widgets.Editor.IconPickerPrimary()),
+									UiOption.Of(SecondaryIconChoice, AppStrings.Widgets.Editor.IconPickerSecondary())
+								])
+							},
 							new UiWhen
 							{
-								Key = "icon-color-when",
-								Condition = () => iconProviderState.Value is null && currentIcon() is not null,
-								Content = () => new UiColorInput
+								Key = "primary-icon-when",
+								Condition = () => selectedIcon.Value != SecondaryIconChoice,
+								Content = () => new UiFragment
 								{
-									Key = "iconColor",
-									AllowVariables = true,
-									Label = AppStrings.Widgets.Editor.IconColor(),
-									Binding = iconColorBinding,
-									SupportsReset = true,
-									DefaultValue = string.Empty
+									Key = "primary-icon",
+									Children =
+									[
+										WidgetIconField.Build("icon",
+											AppStrings.Widgets.Editor.Icon(),
+											readIcon,
+											writeIcon,
+											context.Icons,
+											UiValue.From(() => iconProviderState.Value is not null)),
+										new UiWhen
+										{
+											Key = "icon-color-when",
+											Condition = () => iconProviderState.Value is null
+												&& currentIcon() is not null,
+											Content = () => new UiColorInput
+											{
+												Key = "iconColor",
+												AllowVariables = true,
+												Label = AppStrings.Widgets.Editor.IconColor(),
+												Binding = iconColorBinding,
+												SupportsReset = true,
+												DefaultValue = string.Empty
+											}
+										},
+										new UiWhen
+										{
+											Key = "icon-display-when",
+											// Only while an icon is actually set - the original editor's own preview needs
+											// something to frame, and offering the drag/zoom control over nothing invites a
+											// gesture with no visible effect.
+											Condition = () => iconProviderState.Value is null
+												&& currentIcon() is not null,
+											Content = () => new UiIconDisplayInput
+											{
+												Key = "iconDisplay",
+												Label = AppStrings.Widgets.Editor.IconDisplay(),
+												Binding = iconDisplayBinding,
+												Icon = UiValue.From(currentIcon),
+												AspectRatio = aspectRatio,
+												Background = UiValue.From(currentBackgroundColor),
+												Tint = UiValue.From(currentIconColor)
+											}
+										}
+									]
 								}
 							},
 							new UiWhen
 							{
-								Key = "icon-display-when",
-								// Only while an icon is actually set - the original editor's own preview needs
-								// something to frame, and offering the drag/zoom control over nothing invites a
-								// gesture with no visible effect.
-								Condition = () => iconProviderState.Value is null && currentIcon() is not null,
-								Content = () => new UiIconDisplayInput
+								Key = "secondary-icon-when",
+								Condition = () => selectedIcon.Value == SecondaryIconChoice,
+								Content = () => new UiFragment
 								{
-									Key = "iconDisplay",
-									Label = AppStrings.Widgets.Editor.IconDisplay(),
-									Binding = iconDisplayBinding,
-									Icon = UiValue.From(currentIcon),
-									AspectRatio = aspectRatio,
-									Background = UiValue.From(currentBackgroundColor),
-									Tint = UiValue.From(currentIconColor)
+									Key = "secondary-icon",
+									Children =
+									[
+										WidgetIconField.Build("secondaryIcon",
+											AppStrings.Widgets.Editor.SecondaryIcon(),
+											secondary.Read,
+											secondary.Write,
+											context.Icons),
+										new UiWhen
+										{
+											Key = "secondary-icon-placement-when",
+											Condition = () => secondary.Read() is not null,
+											Content = () => new UiChoiceInput
+											{
+												Key = "secondaryIconPlacement",
+												Segmented = true,
+												Label = AppStrings.Widgets.Editor.SecondaryIconPlacement(),
+												Binding = secondary.Placement,
+												Options = UiValue.Of<IReadOnlyList<UiOption>>([
+													UiOption.Of(ActionButtonSecondaryIcon.FrontPlacement,
+														AppStrings.Widgets.Editor.SecondaryIconPlacementFront()),
+													UiOption.Of(ActionButtonSecondaryIcon.BehindPlacement,
+														AppStrings.Widgets.Editor.SecondaryIconPlacementBehind())
+												])
+											}
+										},
+										new UiWhen
+										{
+											Key = "secondary-icon-color-when",
+											Condition = () => secondary.Read() is not null,
+											Content = () => new UiColorInput
+											{
+												Key = "secondaryIconColor",
+												AllowVariables = true,
+												Label = AppStrings.Widgets.Editor.SecondaryIconColor(),
+												Binding = secondary.Color,
+												SupportsReset = true,
+												DefaultValue = string.Empty
+											}
+										},
+										new UiWhen
+										{
+											Key = "secondary-icon-display-when",
+											Condition = () => secondary.Read() is not null,
+											Content = () => new UiIconDisplayInput
+											{
+												Key = "secondaryIconDisplay",
+												Label = AppStrings.Widgets.Editor.SecondaryIconDisplay(),
+												Binding = secondary.Display,
+												Icon = UiValue.From(() => ToUiIcon(secondary.Read())!),
+												AspectRatio = aspectRatio,
+												Background = UiValue.From(currentBackgroundColor),
+												Tint = UiValue.From(secondary.CurrentColor)
+											}
+										}
+									]
 								}
 							}
 						]
@@ -1834,7 +1976,17 @@ internal static class ActionButtonWidgetConfigView
 								&& LabelKeysWithPresets(keys).Any(own.ContainsKey),
 							keys => MutateAppearance(states,
 								stateId,
-								appearance => RemoveLabelKeys(appearance, keys))))
+								appearance => RemoveLabelKeys(appearance, keys))),
+						new SecondaryIconFields(() => ReadStateWidgetIcon(states.Value, stateId, "secondaryIcon"),
+							value => WriteStateIcon(states, stateId, value, "secondaryIcon"),
+							StateIconDisplayBinding(states, stateId, "secondaryIconDisplay"),
+							StateStringBinding(states, stateId, "secondaryIconColor"),
+							StateStringBinding(states,
+								stateId,
+								"secondaryIconPlacement",
+								null,
+								ActionButtonSecondaryIcon.FrontPlacement),
+							() => ReadAppearanceString(states.Value, stateId, "secondaryIconColor") ?? string.Empty))
 				]
 			};
 		}
@@ -2343,40 +2495,7 @@ internal static class ActionButtonWidgetConfigView
 				Bind.To(backgroundColor),
 				() => icon.Value,
 				value => icon.Value = value,
-				Bind.Custom(() => new UiIconDisplay(iconFit.Value,
-						iconZoom.Value,
-						iconOffsetX.Value,
-						iconOffsetY.Value,
-						iconOpacity.Value),
-					value =>
-					{
-						value ??= DefaultIconDisplay();
-
-						if (value.Fit is not null)
-						{
-							iconFit.Value = value.Fit;
-						}
-
-						if (value.Zoom is not null)
-						{
-							iconZoom.Value = value.Zoom.Value;
-						}
-
-						if (value.OffsetX is not null)
-						{
-							iconOffsetX.Value = value.OffsetX.Value;
-						}
-
-						if (value.OffsetY is not null)
-						{
-							iconOffsetY.Value = value.OffsetY.Value;
-						}
-
-						if (value.Opacity is not null)
-						{
-							iconOpacity.Value = value.Opacity.Value;
-						}
-					}),
+				RootIconDisplayBinding(iconFit, iconZoom, iconOffsetX, iconOffsetY, iconOpacity),
 				Bind.To(iconColor),
 				WidgetConfigFragments.Border(borderStyle, borderColor, false),
 				() => ToUiIcon(icon.Value)!,
@@ -2395,7 +2514,17 @@ internal static class ActionButtonWidgetConfigView
 						var content = ReadRootLabel();
 						RemoveLabelKeys(content, keys);
 						WriteRootLabel(content);
-					}));
+					}),
+				new SecondaryIconFields(() => secondaryIcon.Value,
+					value => secondaryIcon.Value = value,
+					RootIconDisplayBinding(secondaryIconFit,
+						secondaryIconZoom,
+						secondaryIconOffsetX,
+						secondaryIconOffsetY,
+						secondaryIconOpacity),
+					Bind.To(secondaryIconColor),
+					Bind.To(secondaryIconPlacement),
+					() => secondaryIconColor.Value));
 		}
 
 		JsonObject ReadRootLabel()
@@ -2674,9 +2803,10 @@ internal static class ActionButtonWidgetConfigView
 
 	private static WidgetIconReference? ReadStateWidgetIcon(
 		IReadOnlyList<ActionButtonStateEntry> states,
-		string stateId)
+		string stateId,
+		string key = "icon")
 	{
-		return WidgetIconReference.Read(states.FirstOrDefault(s => s.Id == stateId)?.Appearance?["icon"], null);
+		return WidgetIconReference.Read(states.FirstOrDefault(s => s.Id == stateId)?.Appearance?[key], null);
 	}
 
 	private static UiIconReference? ReadStateIcon(IReadOnlyList<ActionButtonStateEntry> states, string stateId)
@@ -2692,7 +2822,8 @@ internal static class ActionButtonWidgetConfigView
 	private static void WriteStateIcon(
 		UiState<List<ActionButtonStateEntry>> states,
 		string stateId,
-		WidgetIconReference? value)
+		WidgetIconReference? value,
+		string key = "icon")
 	{
 		MutateAppearance(states,
 			stateId,
@@ -2700,28 +2831,67 @@ internal static class ActionButtonWidgetConfigView
 			{
 				if (value is null)
 				{
-					appearance.Remove("icon");
+					appearance.Remove(key);
 
 					return;
 				}
 
-				appearance["icon"] = value.Value.ToJson();
+				appearance[key] = value.Value.ToJson();
+			});
+	}
+
+	private static UiBinding<UiIconDisplay> RootIconDisplayBinding(
+		UiState<string> fit,
+		UiState<double> zoom,
+		UiState<double> offsetX,
+		UiState<double> offsetY,
+		UiState<double> opacity)
+	{
+		return Bind.Custom(() => new UiIconDisplay(fit.Value, zoom.Value, offsetX.Value, offsetY.Value, opacity.Value),
+			value =>
+			{
+				value ??= DefaultIconDisplay();
+
+				if (value.Fit is not null)
+				{
+					fit.Value = value.Fit;
+				}
+
+				if (value.Zoom is not null)
+				{
+					zoom.Value = value.Zoom.Value;
+				}
+
+				if (value.OffsetX is not null)
+				{
+					offsetX.Value = value.OffsetX.Value;
+				}
+
+				if (value.OffsetY is not null)
+				{
+					offsetY.Value = value.OffsetY.Value;
+				}
+
+				if (value.Opacity is not null)
+				{
+					opacity.Value = value.Opacity.Value;
+				}
 			});
 	}
 
 	private static UiBinding<UiIconDisplay> StateIconDisplayBinding(
 		UiState<List<ActionButtonStateEntry>> states,
-		string stateId)
+		string stateId,
+		string key = "iconDisplay")
 	{
 		double? Numeric(string field)
 		{
-			var display = states.Value.FirstOrDefault(s => s.Id == stateId)?.Appearance?["iconDisplay"] as JsonObject;
+			var display = states.Value.FirstOrDefault(s => s.Id == stateId)?.Appearance?[key] as JsonObject;
 
 			return display?[field] is JsonValue value && value.TryGetValue<double>(out var d) ? d : null;
 		}
 
-		return Bind.Custom(() => new UiIconDisplay(
-				ReadAppearanceString(states.Value, stateId, "iconDisplay", "fit") ?? "contain",
+		return Bind.Custom(() => new UiIconDisplay(ReadAppearanceString(states.Value, stateId, key, "fit") ?? "contain",
 				Numeric("zoom") ?? 100,
 				Numeric("offsetX") ?? 0,
 				Numeric("offsetY") ?? 0,
@@ -2734,6 +2904,7 @@ internal static class ActionButtonWidgetConfigView
 
 				MutateIconDisplay(states,
 					stateId,
+					key,
 					display =>
 					{
 						if (value.Fit is not null)
@@ -2774,15 +2945,16 @@ internal static class ActionButtonWidgetConfigView
 	private static void MutateIconDisplay(
 		UiState<List<ActionButtonStateEntry>> states,
 		string stateId,
+		string key,
 		Action<JsonObject> mutate)
 	{
 		MutateAppearance(states,
 			stateId,
 			appearance =>
 			{
-				var display = (JsonObject?)appearance["iconDisplay"] as JsonObject ?? new JsonObject();
+				var display = (JsonObject?)appearance[key] as JsonObject ?? new JsonObject();
 				mutate(display);
-				appearance["iconDisplay"] = display;
+				appearance[key] = display;
 			});
 	}
 
@@ -2959,6 +3131,14 @@ internal static class ActionButtonWidgetConfigView
 	}
 
 	private sealed record LabelAxis(Func<double> Get, Action<double> Set);
+
+	private sealed record SecondaryIconFields(
+		Func<WidgetIconReference?> Read,
+		Action<WidgetIconReference?> Write,
+		UiBinding<UiIconDisplay> Display,
+		UiBinding<string> Color,
+		UiBinding<string> Placement,
+		Func<string> CurrentColor);
 
 	private sealed record PrimaryLabel(Func<JsonObject> Read, Action<JsonObject> Write);
 
@@ -3296,6 +3476,10 @@ internal static class ActionButtonWidgetConfigView
 
 	private const string ProvidedAppearanceChoice = "@provided";
 
+	private const string PrimaryIconChoice = "primary";
+
+	private const string SecondaryIconChoice = "secondary";
+
 	private sealed record AppearanceSource(string Id, string? Name, JsonObject Appearance);
 
 	private sealed record AppearanceMigration(
@@ -3310,15 +3494,15 @@ internal static class ActionButtonWidgetConfigView
 		ActionButtonFlowBlockInfo Block,
 		ActionStateSnapshot? States);
 
-	private static WidgetIconReference? ReadIcon(JsonElement data)
+	private static WidgetIconReference? ReadIcon(JsonElement data, string key = "icon")
 	{
 		var iconNode = data.ValueKind == JsonValueKind.Object
-			&& data.TryGetProperty("icon", out var iconElement)
+			&& data.TryGetProperty(key, out var iconElement)
 			&& iconElement.ValueKind == JsonValueKind.Object
 				? JsonNode.Parse(iconElement.GetRawText())
 				: null;
 
-		var legacyIconId = WidgetConfigJson.ReadString(data, "iconId");
+		var legacyIconId = key == "icon" ? WidgetConfigJson.ReadString(data, "iconId") : null;
 		return WidgetIconReference.Read(iconNode, legacyIconId);
 	}
 }

@@ -61,6 +61,14 @@ internal static class DeviceSurfaceComparison
 			&& left.LabelX == right.LabelX
 			&& left.LabelY == right.LabelY
 			&& left.ExtraLabels.SequenceEqual(right.ExtraLabels)
+			&& string.Equals(left.SecondaryIconId, right.SecondaryIconId, StringComparison.Ordinal)
+			&& string.Equals(left.SecondaryIconVersion, right.SecondaryIconVersion, StringComparison.Ordinal)
+			&& string.Equals(left.SecondaryIconFit, right.SecondaryIconFit, StringComparison.Ordinal)
+			&& left.SecondaryIconZoom == right.SecondaryIconZoom
+			&& left.SecondaryIconOffsetX == right.SecondaryIconOffsetX
+			&& left.SecondaryIconOffsetY == right.SecondaryIconOffsetY
+			&& left.SecondaryIconOpacity == right.SecondaryIconOpacity
+			&& string.Equals(left.SecondaryIconPlacement, right.SecondaryIconPlacement, StringComparison.Ordinal)
 			&& SameExtra(left.Extra, right.Extra);
 	}
 

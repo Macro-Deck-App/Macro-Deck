@@ -14606,6 +14606,12 @@ Macro Deck 是通过 APT 软件源安装的，因此新版本在那里发布后�
   <data name="Integrations.Widgets.Actions.IconLabel" xml:space="preserve">
     <value>图标</value>
   </data>
+  <data name="Integrations.Widgets.Actions.IconLayerDescription" xml:space="preserve">
+    <value>此操作更改图标还是第二图标。</value>
+  </data>
+  <data name="Integrations.Widgets.Actions.IconLayerLabel" xml:space="preserve">
+    <value>哪个图标</value>
+  </data>
   <data name="Integrations.Widgets.Actions.IconOffsetXDescription" xml:space="preserve">
     <value>沿组件宽度方向的偏移，以其宽度的百分比计；0 表示居中。</value>
   </data>
@@ -14662,6 +14668,9 @@ Macro Deck 是通过 APT 软件源安装的，因此新版本在那里发布后�
   </data>
   <data name="Integrations.Widgets.Actions.PositionTop" xml:space="preserve">
     <value>顶部</value>
+  </data>
+  <data name="Integrations.Widgets.Actions.SecondaryIconPlacementDescription" xml:space="preserve">
+    <value>第二图标绘制在图标前面还是后面。</value>
   </data>
   <data name="Integrations.Widgets.Actions.SetAccentColorDescription" xml:space="preserve">
     <value>更改组件的强调色，例如滑块或历史图表。滑块或历史图表启用颜色阈值时无效。</value>
@@ -22322,6 +22331,12 @@ Macro Deck 是通过 APT 软件源安装的，因此新版本在那里发布后�
   <data name="Widgets.Editor.Icon" xml:space="preserve">
     <value>图标</value>
   </data>
+  <data name="Widgets.Editor.IconPickerPrimary" xml:space="preserve">
+    <value>主图标</value>
+  </data>
+  <data name="Widgets.Editor.IconPickerSecondary" xml:space="preserve">
+    <value>次图标</value>
+  </data>
   <data name="Widgets.Editor.IconColor" xml:space="preserve">
     <value>图标颜色</value>
   </data>
@@ -22444,6 +22459,24 @@ Macro Deck 是通过 APT 软件源安装的，因此新版本在那里发布后�
   </data>
   <data name="Widgets.Editor.RestoreManualStatesMessage" xml:space="preserve">
     <value>之前手动配置的状态将被恢复。</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIcon" xml:space="preserve">
+    <value>第二图标</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconColor" xml:space="preserve">
+    <value>第二图标颜色</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconDisplay" xml:space="preserve">
+    <value>第二图标显示</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconPlacement" xml:space="preserve">
+    <value>图层</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconPlacementBehind" xml:space="preserve">
+    <value>在图标后面</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconPlacementFront" xml:space="preserve">
+    <value>在图标前面</value>
   </data>
   <data name="Widgets.Editor.SingleState" xml:space="preserve">
     <value>单状态</value>

@@ -14606,6 +14606,12 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
   <data name="Integrations.Widgets.Actions.IconLabel" xml:space="preserve">
     <value>आइकन</value>
   </data>
+  <data name="Integrations.Widgets.Actions.IconLayerDescription" xml:space="preserve">
+    <value>यह कार्रवाई आइकन बदलती है या दूसरा आइकन।</value>
+  </data>
+  <data name="Integrations.Widgets.Actions.IconLayerLabel" xml:space="preserve">
+    <value>कौन-सा आइकन</value>
+  </data>
   <data name="Integrations.Widgets.Actions.IconOffsetXDescription" xml:space="preserve">
     <value>विजेट की चौड़ाई के अनुसार प्रतिशत में खिसकाएं; 0 केंद्र है।</value>
   </data>
@@ -14662,6 +14668,9 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
   </data>
   <data name="Integrations.Widgets.Actions.PositionTop" xml:space="preserve">
     <value>ऊपर</value>
+  </data>
+  <data name="Integrations.Widgets.Actions.SecondaryIconPlacementDescription" xml:space="preserve">
+    <value>दूसरा आइकन, आइकन के आगे बनाया जाए या पीछे।</value>
   </data>
   <data name="Integrations.Widgets.Actions.SetAccentColorDescription" xml:space="preserve">
     <value>किसी विजेट का एक्सेंट रंग बदलता है, जैसे स्लाइडर या इतिहास ग्राफ़। स्लाइडर या इतिहास ग्राफ़ पर, जब उसकी रंग सीमाएं चालू हों, तब इसका कोई प्रभाव नहीं होता।</value>
@@ -22340,6 +22349,12 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
   <data name="Widgets.Editor.Icon" xml:space="preserve">
     <value>आइकन</value>
   </data>
+  <data name="Widgets.Editor.IconPickerPrimary" xml:space="preserve">
+    <value>प्राथमिक आइकन</value>
+  </data>
+  <data name="Widgets.Editor.IconPickerSecondary" xml:space="preserve">
+    <value>द्वितीयक आइकन</value>
+  </data>
   <data name="Widgets.Editor.IconColor" xml:space="preserve">
     <value>आइकन रंग</value>
   </data>
@@ -22462,6 +22477,24 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
   </data>
   <data name="Widgets.Editor.RestoreManualStatesMessage" xml:space="preserve">
     <value>पिछली मैन्युअल स्थिति कॉन्फ़िगरेशन बहाल कर दिया जाएगा।</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIcon" xml:space="preserve">
+    <value>दूसरा आइकन</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconColor" xml:space="preserve">
+    <value>दूसरे आइकन का रंग</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconDisplay" xml:space="preserve">
+    <value>दूसरे आइकन का प्रदर्शन</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconPlacement" xml:space="preserve">
+    <value>परत</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconPlacementBehind" xml:space="preserve">
+    <value>आइकन के पीछे</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconPlacementFront" xml:space="preserve">
+    <value>आइकन के आगे</value>
   </data>
   <data name="Widgets.Editor.SingleState" xml:space="preserve">
     <value>एकल स्थिति</value>

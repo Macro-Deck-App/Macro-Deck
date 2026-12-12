@@ -14606,6 +14606,12 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
   <data name="Integrations.Widgets.Actions.IconLabel" xml:space="preserve">
     <value>アイコン</value>
   </data>
+  <data name="Integrations.Widgets.Actions.IconLayerDescription" xml:space="preserve">
+    <value>このアクションでアイコンと2つ目のアイコンのどちらを変更するかです。</value>
+  </data>
+  <data name="Integrations.Widgets.Actions.IconLayerLabel" xml:space="preserve">
+    <value>対象のアイコン</value>
+  </data>
   <data name="Integrations.Widgets.Actions.IconOffsetXDescription" xml:space="preserve">
     <value>ウィジェットの幅に対する割合で左右にずらします。0 で中央です。</value>
   </data>
@@ -14662,6 +14668,9 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
   </data>
   <data name="Integrations.Widgets.Actions.PositionTop" xml:space="preserve">
     <value>上</value>
+  </data>
+  <data name="Integrations.Widgets.Actions.SecondaryIconPlacementDescription" xml:space="preserve">
+    <value>2つ目のアイコンをアイコンの前面と背面のどちらに描画するかを指定します。</value>
   </data>
   <data name="Integrations.Widgets.Actions.SetAccentColorDescription" xml:space="preserve">
     <value>スライダーや履歴グラフなど、ウィジェットのアクセントカラーを変更します。スライダーや履歴グラフでは、色のしきい値が有効な間は効果がありません。</value>
@@ -22340,6 +22349,12 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
   <data name="Widgets.Editor.Icon" xml:space="preserve">
     <value>アイコン</value>
   </data>
+  <data name="Widgets.Editor.IconPickerPrimary" xml:space="preserve">
+    <value>メインアイコン</value>
+  </data>
+  <data name="Widgets.Editor.IconPickerSecondary" xml:space="preserve">
+    <value>サブアイコン</value>
+  </data>
   <data name="Widgets.Editor.IconColor" xml:space="preserve">
     <value>アイコンの色</value>
   </data>
@@ -22462,6 +22477,24 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
   </data>
   <data name="Widgets.Editor.RestoreManualStatesMessage" xml:space="preserve">
     <value>以前の手動の状態設定が復元されます。</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIcon" xml:space="preserve">
+    <value>2つ目のアイコン</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconColor" xml:space="preserve">
+    <value>2つ目のアイコンの色</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconDisplay" xml:space="preserve">
+    <value>2つ目のアイコンの表示</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconPlacement" xml:space="preserve">
+    <value>レイヤー</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconPlacementBehind" xml:space="preserve">
+    <value>アイコンの背面</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconPlacementFront" xml:space="preserve">
+    <value>アイコンの前面</value>
   </data>
   <data name="Widgets.Editor.SingleState" xml:space="preserve">
     <value>単一の状態</value>

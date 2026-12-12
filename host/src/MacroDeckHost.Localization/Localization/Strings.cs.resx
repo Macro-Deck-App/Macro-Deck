@@ -14605,6 +14605,12 @@ Tato přenosná kopie se neaktualizuje sama. Stáhněte přenosný ZIP z webu Ma
   <data name="Integrations.Widgets.Actions.IconLabel" xml:space="preserve">
     <value>Ikona</value>
   </data>
+  <data name="Integrations.Widgets.Actions.IconLayerDescription" xml:space="preserve">
+    <value>Zda akce mění ikonu, nebo druhou ikonu.</value>
+  </data>
+  <data name="Integrations.Widgets.Actions.IconLayerLabel" xml:space="preserve">
+    <value>Která ikona</value>
+  </data>
   <data name="Integrations.Widgets.Actions.IconOffsetXDescription" xml:space="preserve">
     <value>Posun podél šířky widgetu v procentech její hodnoty; 0 znamená na střed.</value>
   </data>
@@ -14661,6 +14667,9 @@ Tato přenosná kopie se neaktualizuje sama. Stáhněte přenosný ZIP z webu Ma
   </data>
   <data name="Integrations.Widgets.Actions.PositionTop" xml:space="preserve">
     <value>Nahoře</value>
+  </data>
+  <data name="Integrations.Widgets.Actions.SecondaryIconPlacementDescription" xml:space="preserve">
+    <value>Zda se druhá ikona vykreslí před ikonou, nebo za ní.</value>
   </data>
   <data name="Integrations.Widgets.Actions.SetAccentColorDescription" xml:space="preserve">
     <value>Změní zvýrazňující barvu widgetu, například posuvníku nebo grafu historie. U posuvníku a grafu historie nemá vliv, dokud jsou zapnuté barevné prahy.</value>
@@ -22321,6 +22330,12 @@ Tato přenosná kopie se neaktualizuje sama. Stáhněte přenosný ZIP z webu Ma
   <data name="Widgets.Editor.Icon" xml:space="preserve">
     <value>Ikona</value>
   </data>
+  <data name="Widgets.Editor.IconPickerPrimary" xml:space="preserve">
+    <value>Primární ikona</value>
+  </data>
+  <data name="Widgets.Editor.IconPickerSecondary" xml:space="preserve">
+    <value>Sekundární ikona</value>
+  </data>
   <data name="Widgets.Editor.IconColor" xml:space="preserve">
     <value>Barva ikony</value>
   </data>
@@ -22442,6 +22457,24 @@ Tato přenosná kopie se neaktualizuje sama. Stáhněte přenosný ZIP z webu Ma
   </data>
   <data name="Widgets.Editor.RestoreManualStatesMessage" xml:space="preserve">
     <value>Obnoví se předchozí ruční konfigurace stavů.</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIcon" xml:space="preserve">
+    <value>Druhá ikona</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconColor" xml:space="preserve">
+    <value>Barva druhé ikony</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconDisplay" xml:space="preserve">
+    <value>Zobrazení druhé ikony</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconPlacement" xml:space="preserve">
+    <value>Vrstva</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconPlacementBehind" xml:space="preserve">
+    <value>Za ikonou</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconPlacementFront" xml:space="preserve">
+    <value>Před ikonou</value>
   </data>
   <data name="Widgets.Editor.SingleState" xml:space="preserve">
     <value>Jeden stav</value>

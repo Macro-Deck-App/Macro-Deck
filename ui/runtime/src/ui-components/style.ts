@@ -14,6 +14,7 @@ import { effectiveTreeRoot } from '../ui-framework/responsive';
 import {
   UI_COMPONENT_BORDER_STYLES_WELL_KNOWN,
   UiComponentAlignments,
+  UiComponentArtworkPlacements,
   UiComponentButtonCorners,
   UiComponentDirections,
   UiComponentImageFits,
@@ -135,6 +136,30 @@ export function buttonArtworkTransform(node: UiNode): string {
   const offsetX = (nodeNumber(node, UiComponentProperties.OffsetX) ?? 0) * 100;
   const offsetY = (nodeNumber(node, UiComponentProperties.OffsetY) ?? 0) * 100;
   return `translate(${offsetX}%, ${offsetY}%) scale(${buttonZoom(node)})`;
+}
+
+export function secondaryArtworkFit(node: UiNode): string {
+  return nodeString(node, UiComponentProperties.SecondaryFit) === UiComponentImageFits.Cover ? 'cover' : 'contain';
+}
+
+export function secondaryArtworkZoom(node: UiNode): number {
+  const zoom = nodeNumber(node, UiComponentProperties.SecondaryZoom);
+  return zoom !== undefined && zoom > 0 ? zoom : 1;
+}
+
+export function secondaryArtworkOpacity(node: UiNode): number {
+  const opacity = nodeNumber(node, UiComponentProperties.SecondaryOpacity);
+  return opacity !== undefined ? clampUnit(opacity) : 1;
+}
+
+export function secondaryArtworkTransform(node: UiNode): string {
+  const offsetX = (nodeNumber(node, UiComponentProperties.SecondaryOffsetX) ?? 0) * 100;
+  const offsetY = (nodeNumber(node, UiComponentProperties.SecondaryOffsetY) ?? 0) * 100;
+  return `translate(${offsetX}%, ${offsetY}%) scale(${secondaryArtworkZoom(node)})`;
+}
+
+export function secondaryArtworkBehind(node: UiNode): boolean {
+  return nodeString(node, UiComponentProperties.SecondaryPlacement) === UiComponentArtworkPlacements.Behind;
 }
 
 export function buttonBorder(node: UiNode): WidgetBorder | undefined {

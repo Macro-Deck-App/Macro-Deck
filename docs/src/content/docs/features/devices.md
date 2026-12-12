@@ -460,6 +460,22 @@ if (appearance?.IconId is { } iconId)
 
 The bytes travel the `host.asset.*` chunked channel; `GetIconAsync` hides that.
 
+## A second icon
+
+An Action Button can show a second icon in front of or behind its first one. `Appearance.SecondaryIconId`
+names it, or is null when the button shows none, and the rest of the second icon's look comes with it:
+
+- **`SecondaryIconId` and `SecondaryIconVersion`** work like `IconId` and `IconVersion`: fetch the image
+  with `GetIconAsync` and cache it by both. It is always an icon-pack GUID, never a provider icon.
+- **`SecondaryIconPlacement`** is `front` or `behind`: draw the second icon over the first one or under it.
+- **`SecondaryIconFit`, `SecondaryIconZoom`, `SecondaryIconOffsetX`, `SecondaryIconOffsetY` and
+  `SecondaryIconOpacity`** frame it as the matching `Icon` fields frame the first icon; opacity is in percent
+  and null means fully opaque.
+- In state mode the fields describe the shown state's own second icon. A state without one has none, even
+  when the button stores one for itself.
+
+A provider built against an older SDK does not know these fields and draws the first icon alone.
+
 ## Fetching a provider-controlled icon
 
 ```csharp

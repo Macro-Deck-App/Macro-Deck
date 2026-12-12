@@ -384,6 +384,92 @@ public class WidgetActionTargetTests
 		Assert.That(result.ErrorCode, Is.EqualTo(ActionErrorCodes.PermissionDenied));
 	}
 
+	[Test]
+	public async Task The_icon_actions_change_the_second_icon_when_it_is_picked()
+	{
+		var second = new Dictionary<string, object> { ["widget"] = SelfWidget, ["iconLayer"] = "secondary" };
+
+		await Execute("set-icon", new Dictionary<string, object>(second) { ["iconId"] = "badge" }, SelfWidget);
+		await Execute("set-icon-color", new Dictionary<string, object>(second) { ["color"] = "#ff0000" }, SelfWidget);
+		await Execute("set-icon-appearance",
+			new Dictionary<string, object>(second) { ["iconAppearance"] = "colorScheme=dark" },
+			SelfWidget);
+		await Execute("set-icon-display",
+			new Dictionary<string, object>(second) { ["iconZoom"] = 40d, ["placement"] = "behind" },
+			SelfWidget);
+
+		var patches = _widgets.Applied.Select(request => request.Patch).ToList();
+		Assert.That(patches,
+			Is.EqualTo(new[]
+			{
+				new WidgetAppearancePatch { SecondaryIconId = "badge" },
+				new WidgetAppearancePatch { SecondaryIconColor = "#ff0000" },
+				new WidgetAppearancePatch { SecondaryIconAppearance = "colorScheme=dark" },
+				new WidgetAppearancePatch { SecondaryIconZoom = 40, SecondaryIconPlacement = "behind" }
+			}));
+	}
+
+	[TestCase("set-icon-color", "color", WidgetAppearanceProperty.SecondaryIconColor)]
+	[TestCase("set-icon-appearance", "iconAppearance", WidgetAppearanceProperty.SecondaryIconAppearance)]
+	[TestCase("set-icon-display", "iconFit", WidgetAppearanceProperty.SecondaryIconDisplay)]
+	public async Task A_reset_on_the_second_icon_clears_only_the_second_icon(
+		string actionId,
+		string parameter,
+		WidgetAppearanceProperty cleared)
+	{
+		await Execute(actionId,
+			new Dictionary<string, object>
+			{
+				["widget"] = SelfWidget, ["iconLayer"] = "secondary", [parameter] = WidgetAppearanceValues.Reset
+			},
+			SelfWidget);
+
+		var request = _widgets.Applied.Single();
+		Assert.Multiple(() =>
+		{
+			Assert.That(request.Patch.IsEmpty, Is.True);
+			Assert.That(request.ClearProperties, Is.EqualTo(new[] { cleared }));
+		});
+	}
+
+	[Test]
+	public async Task A_flow_without_the_icon_choice_changes_the_first_icon_and_ignores_the_layer()
+	{
+		await Execute("set-icon-display",
+			new Dictionary<string, object> { ["widget"] = SelfWidget, ["iconZoom"] = 40d, ["placement"] = "behind" },
+			SelfWidget);
+
+		Assert.That(_widgets.Applied.Single().Patch, Is.EqualTo(new WidgetAppearancePatch { IconZoom = 40 }));
+	}
+
+	[Test]
+	public async Task An_icon_provider_never_refuses_a_change_to_the_second_icon()
+	{
+		await UseWidgets(new FakeOutcomeWidgetApi { ApplyResult = false });
+		_widgets.Targets.Add(Target(SelfWidget, WidgetAppearanceProperty.SecondaryIcon, true));
+
+		var result = await Execute("set-icon",
+			new Dictionary<string, object>
+				{ ["widget"] = SelfWidget, ["iconLayer"] = "secondary", ["iconId"] = "badge" },
+			SelfWidget);
+
+		Assert.That(result.ErrorCode, Is.Not.EqualTo(ActionErrorCodes.PermissionDenied));
+	}
+
+	[Test]
+	public async Task A_second_icon_change_on_a_widget_without_one_is_reported_unsupported()
+	{
+		await UseWidgets(new FakeOutcomeWidgetApi { ApplyResult = false });
+		_widgets.Targets.Add(Target(SelfWidget, WidgetAppearanceProperty.IconColor, false));
+
+		var result = await Execute("set-icon-color",
+			new Dictionary<string, object>
+				{ ["widget"] = SelfWidget, ["iconLayer"] = "secondary", ["color"] = "#ff0000" },
+			SelfWidget);
+
+		Assert.That(result.ErrorCode, Is.EqualTo(ActionErrorCodes.InvalidParameter));
+	}
+
 	[TestCase("set-label-color")]
 	[TestCase("set-icon-color")]
 	[TestCase("set-border")]

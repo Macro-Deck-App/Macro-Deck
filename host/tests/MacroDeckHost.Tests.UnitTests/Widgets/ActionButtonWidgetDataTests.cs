@@ -312,6 +312,39 @@ public class ActionButtonWidgetDataTests
 		});
 	}
 
+	[Test]
+	public void A_second_icon_is_read_per_state_in_state_mode_and_from_the_root_otherwise()
+	{
+		var plain = Parse("""
+						  {"secondaryIcon":{"type":"icon-pack","reference":"root"},
+						   "secondaryIconColor":"#FF0000","secondaryIconPlacement":"behind",
+						   "states":[{"id":"a","label":"A","appearance":{"secondaryIcon":{"type":"icon-pack","reference":"dormant"}}}]}
+						  """);
+		var stateful = Parse("""
+							 {"stateMode":true,"secondaryIcon":{"type":"icon-pack","reference":"root"},
+							  "states":[{"id":"a","label":"A","appearance":{"secondaryIcon":{"type":"icon-pack","reference":"a"},
+							                                              "secondaryIconPlacement":"sideways"}},
+							            {"id":"b","label":"B"}]}
+							 """);
+
+		Assert.Multiple(() =>
+		{
+			var root = plain.ResolveSecondaryIcon(null)!;
+			Assert.That(root.Icon, Is.EqualTo(WidgetIconReference.IconPack("root")));
+			Assert.That(root.Color, Is.EqualTo("#ff0000"));
+			Assert.That(root.Behind, Is.True);
+			Assert.That(plain.AllIconReferences(), Does.Contain(WidgetIconReference.IconPack("root")));
+			Assert.That(plain.AllIconReferences(), Does.Not.Contain(WidgetIconReference.IconPack("dormant")));
+
+			var stateA = stateful.ResolveSecondaryIcon("a")!;
+			Assert.That(stateA.Icon, Is.EqualTo(WidgetIconReference.IconPack("a")));
+			Assert.That(stateA.Behind, Is.False, "an unknown placement draws in front");
+			Assert.That(stateful.ResolveSecondaryIcon("b"), Is.Null, "a state never falls back to the root");
+			Assert.That(stateful.AllIconReferences(), Does.Contain(WidgetIconReference.IconPack("a")));
+			Assert.That(stateful.AllIconReferences(), Does.Not.Contain(WidgetIconReference.IconPack("root")));
+		});
+	}
+
 	private static ActionButtonWidgetData Parse(string json)
 	{
 		return ActionButtonWidgetData.Parse(JsonElement.Parse(json));

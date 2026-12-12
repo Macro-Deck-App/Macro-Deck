@@ -212,6 +212,49 @@ empty string. In state mode the pin belongs to the icon of the targeted state, l
   `ApplyAsync` return `false` there. `WidgetTargetInfo.AppearanceProperties` lists `IconAppearance` for a
   button or slider on a host that supports it.
 
+## A second icon
+
+An action button can show a second icon, in front of the first one or behind it, with its own framing
+(fit, zoom, position, opacity) and its own colour. Users use it for badges, status overlays and frames. The
+user sets it in the button editor, and a flow sets it with the **Set Icon**, **Set Icon Display**, **Set
+Icon Color** and **Set Icon Appearance** actions, whose **Which icon** choice picks the first or the second
+icon.
+
+```csharp
+await context.Widgets.ApplyAsync(new WidgetAppearanceRequest
+{
+	WidgetId = widgetId,
+	Patch = new WidgetAppearancePatch
+	{
+		SecondaryIconId = badgeIconId,
+		SecondaryIconZoom = 40,
+		SecondaryIconOffsetX = 30,
+		SecondaryIconOffsetY = -30,
+		SecondaryIconPlacement = "front",
+	},
+});
+```
+
+The `SecondaryIcon` properties mean what their `Icon` counterparts mean, for the second icon alone.
+`SecondaryIconPlacement` takes `front` or `behind`; a value the host does not know is stored as `front`. To
+remove the second icon send an empty `SecondaryIconId` or clear `WidgetAppearanceProperty.SecondaryIcon`.
+`SecondaryIconAppearance` pins an appearance of the second icon with the keys and rules of
+`IconAppearance`. Clearing `SecondaryIconDisplay` returns its framing and its layer to the defaults,
+clearing `SecondaryIconColor` returns it to its own colours, and clearing `SecondaryIconAppearance` returns
+it to automatic selection.
+
+- The second icon follows the first icon's state rule: in state mode each state has its own, and a state
+  without one shows none, whatever the button itself stores.
+- An icon provider owns only the first icon. A button with a provider still shows its own second icon, and
+  the icon actions set to the second icon work on it.
+- Only an action button has a second icon. Every other widget type, a plugin's included, drops the
+  properties, and `WidgetTargetInfo.AppearanceProperties` lists `SecondaryIcon`, `SecondaryIconDisplay`,
+  `SecondaryIconColor` and `SecondaryIconAppearance` only for a button on a host that supports them.
+- A host that predates the second icon ignores the fields, so a patch that changes only the second icon
+  makes `ApplyAsync` return `false` there.
+- A device provider receives the second icon as `DeviceSurfaceAppearance.SecondaryIconId` and its sibling
+  fields; see [Devices](/features/devices/).
+
 ## Over the plugin protocol
 
 | Operation | SDK member |

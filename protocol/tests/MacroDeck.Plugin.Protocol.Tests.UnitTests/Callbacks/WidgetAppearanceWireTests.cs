@@ -69,4 +69,58 @@ public class WidgetAppearanceWireTests
 			Assert.That(roundTripped.IconAppearance, Is.EqualTo("colorScheme=dark;motion=static"));
 		});
 	}
+
+	[Test]
+	public void A_patch_from_a_plugin_that_predates_the_second_icon_leaves_it_unchanged()
+	{
+		var args = JsonSerializer.Deserialize<WidgetsApplyArgumentsV2>(
+			"""{"widgetId":"w1","patch":{"iconId":"i1"},"stateIds":["current"],"clearProperties":[]}""",
+			PluginProtocolJson.Options)!;
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(args.Patch.SecondaryIconId, Is.Null);
+			Assert.That(args.Patch.SecondaryIconFit, Is.Null);
+			Assert.That(args.Patch.SecondaryIconZoom, Is.Null);
+			Assert.That(args.Patch.SecondaryIconOffsetX, Is.Null);
+			Assert.That(args.Patch.SecondaryIconOffsetY, Is.Null);
+			Assert.That(args.Patch.SecondaryIconOpacity, Is.Null);
+			Assert.That(args.Patch.SecondaryIconColor, Is.Null);
+			Assert.That(args.Patch.SecondaryIconPlacement, Is.Null);
+		});
+	}
+
+	[Test]
+	public void The_second_icon_travels_under_its_frozen_wire_names()
+	{
+		var json = JsonSerializer.SerializeToElement(new WidgetAppearancePatchDto
+			{
+				SecondaryIconId = "badge",
+				SecondaryIconFit = "cover",
+				SecondaryIconZoom = 50,
+				SecondaryIconOffsetX = 30,
+				SecondaryIconOffsetY = -20,
+				SecondaryIconOpacity = 60,
+				SecondaryIconColor = "#ef4444",
+				SecondaryIconPlacement = "behind"
+			},
+			PluginProtocolJson.Options);
+
+		var roundTripped = json.Deserialize<WidgetAppearancePatchDto>(PluginProtocolJson.Options)!;
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(json.GetProperty("secondaryIconId").GetString(), Is.EqualTo("badge"));
+			Assert.That(json.GetProperty("secondaryIconFit").GetString(), Is.EqualTo("cover"));
+			Assert.That(json.GetProperty("secondaryIconZoom").GetDouble(), Is.EqualTo(50));
+			Assert.That(json.GetProperty("secondaryIconOffsetX").GetDouble(), Is.EqualTo(30));
+			Assert.That(json.GetProperty("secondaryIconOffsetY").GetDouble(), Is.EqualTo(-20));
+			Assert.That(json.GetProperty("secondaryIconOpacity").GetDouble(), Is.EqualTo(60));
+			Assert.That(json.GetProperty("secondaryIconColor").GetString(), Is.EqualTo("#ef4444"));
+			Assert.That(json.GetProperty("secondaryIconPlacement").GetString(), Is.EqualTo("behind"));
+			Assert.That(roundTripped.SecondaryIconId, Is.EqualTo("badge"));
+			Assert.That(roundTripped.SecondaryIconZoom, Is.EqualTo(50));
+			Assert.That(roundTripped.SecondaryIconPlacement, Is.EqualTo("behind"));
+		});
+	}
 }

@@ -14605,6 +14605,12 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
   <data name="Integrations.Widgets.Actions.IconLabel" xml:space="preserve">
     <value>Icône</value>
   </data>
+  <data name="Integrations.Widgets.Actions.IconLayerDescription" xml:space="preserve">
+    <value>Si l'action modifie l'icône ou la deuxième icône.</value>
+  </data>
+  <data name="Integrations.Widgets.Actions.IconLayerLabel" xml:space="preserve">
+    <value>Quelle icône</value>
+  </data>
   <data name="Integrations.Widgets.Actions.IconOffsetXDescription" xml:space="preserve">
     <value>Décalage le long de la largeur du widget, en pourcentage de celle-ci ; 0 est centré.</value>
   </data>
@@ -14661,6 +14667,9 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
   </data>
   <data name="Integrations.Widgets.Actions.PositionTop" xml:space="preserve">
     <value>Haut</value>
+  </data>
+  <data name="Integrations.Widgets.Actions.SecondaryIconPlacementDescription" xml:space="preserve">
+    <value>Indique si la deuxième icône est dessinée devant ou derrière l'icône.</value>
   </data>
   <data name="Integrations.Widgets.Actions.SetAccentColorDescription" xml:space="preserve">
     <value>Change la couleur d'accent d'un widget, par exemple un curseur ou un graphique d'historique. Sans effet sur un curseur ou un graphique d'historique tant que ses seuils de couleur sont activés.</value>
@@ -22321,6 +22330,12 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
   <data name="Widgets.Editor.Icon" xml:space="preserve">
     <value>Icône</value>
   </data>
+  <data name="Widgets.Editor.IconPickerPrimary" xml:space="preserve">
+    <value>Icône principale</value>
+  </data>
+  <data name="Widgets.Editor.IconPickerSecondary" xml:space="preserve">
+    <value>Icône secondaire</value>
+  </data>
   <data name="Widgets.Editor.IconColor" xml:space="preserve">
     <value>Couleur de l'icône</value>
   </data>
@@ -22442,6 +22457,24 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
   </data>
   <data name="Widgets.Editor.RestoreManualStatesMessage" xml:space="preserve">
     <value>La configuration d'état manuelle précédente sera restaurée.</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIcon" xml:space="preserve">
+    <value>Deuxième icône</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconColor" xml:space="preserve">
+    <value>Couleur de la deuxième icône</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconDisplay" xml:space="preserve">
+    <value>Affichage de la deuxième icône</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconPlacement" xml:space="preserve">
+    <value>Calque</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconPlacementBehind" xml:space="preserve">
+    <value>Derrière l'icône</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconPlacementFront" xml:space="preserve">
+    <value>Devant l'icône</value>
   </data>
   <data name="Widgets.Editor.SingleState" xml:space="preserve">
     <value>État unique</value>

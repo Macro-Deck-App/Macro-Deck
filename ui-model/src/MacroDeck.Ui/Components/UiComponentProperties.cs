@@ -334,6 +334,32 @@ public static class UiComponentProperties
 	/// as a boolean - see <see cref="UiTextRun.Shadow" />.</summary>
 	public const string Shadow = "shadow";
 
+	/// <summary>A second artwork on a <see cref="UiButton" />, drawn behind the children like
+	/// <see cref="Source" /> - see <see cref="UiButton.SecondarySource" />.</summary>
+	public const string SecondarySource = "secondarySource";
+
+	/// <summary>How the second artwork fills the box - see <see cref="UiComponentImageFits" />.</summary>
+	public const string SecondaryFit = "secondaryFit";
+
+	/// <summary>A multiplier scaling the second artwork about its own centre, in <c>0.1..4</c>.</summary>
+	public const string SecondaryZoom = "secondaryZoom";
+
+	/// <summary>The second artwork shifted across, as a fraction of the box width in <c>-1..1</c>.</summary>
+	public const string SecondaryOffsetX = "secondaryOffsetX";
+
+	/// <summary>The second artwork shifted down, as a fraction of the box height in <c>-1..1</c>.</summary>
+	public const string SecondaryOffsetY = "secondaryOffsetY";
+
+	/// <summary>How opaque the second artwork is drawn, in <c>0..1</c>.</summary>
+	public const string SecondaryOpacity = "secondaryOpacity";
+
+	/// <summary>The second artwork recoloured, as <c>#rrggbb</c> - see <see cref="Tint" />.</summary>
+	public const string SecondaryTint = "secondaryTint";
+
+	/// <summary>Whether the second artwork is drawn in front of or behind <see cref="Source" /> - see
+	/// <see cref="UiComponentArtworkPlacements" />.</summary>
+	public const string SecondaryPlacement = "secondaryPlacement";
+
 	/// <summary>The property keys this profile ships.</summary>
 	public static readonly IReadOnlyList<string> WellKnown =
 	[
@@ -344,6 +370,7 @@ public static class UiComponentProperties
 		Digits, Answer, Placeholder, Rotation, OriginX, OriginY, Shape, CornerRadius, StrokeColor,
 		StrokeWidth, Path, Icon, Columns, Rows, MinCellSize, ColumnSpan, RowSpan, StartAngle, EndAngle, On, Selected,
 		Modifiers, Frame, Clip, Mask, Variants, Spans, Overflow, Anchor, Stream, Shadow,
-		TrackColor
+		TrackColor, SecondarySource, SecondaryFit, SecondaryZoom, SecondaryOffsetX, SecondaryOffsetY,
+		SecondaryOpacity, SecondaryTint, SecondaryPlacement
 	];
 }

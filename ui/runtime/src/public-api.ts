@@ -335,6 +335,7 @@ export {
   type WidgetIconDisplay,
   type WidgetIconFit,
   type WidgetIconProvider,
+  type WidgetSecondaryIconPlacement,
   WidgetType,
 } from './domain/widget.interface';
 
@@ -627,6 +628,7 @@ export {
   UiComponentShapes,
   UiComponentAlignments,
   UiComponentBorderStyles,
+  UiComponentArtworkPlacements,
   UiComponentButtonCorners,
   UiComponentSliderInteractions,
   UiComponentDirections,

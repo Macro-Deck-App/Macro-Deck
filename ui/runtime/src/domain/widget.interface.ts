@@ -87,11 +87,17 @@ export const ICON_DISPLAY_LIMITS = {
   opacity: { min: 0, max: 100 },
 } as const;
 
+export type WidgetSecondaryIconPlacement = 'front' | 'behind';
+
 export interface ButtonState {
   iconId?: string;
   icon?: WidgetIconRef;
   iconDisplay?: WidgetIconDisplay;
   iconColor?: string;
+  secondaryIcon?: WidgetIconRef;
+  secondaryIconDisplay?: WidgetIconDisplay;
+  secondaryIconColor?: string;
+  secondaryIconPlacement?: WidgetSecondaryIconPlacement;
   backgroundColor?: string;
   label?: string;
   labelPosition?: 'top' | 'center' | 'bottom';
@@ -176,6 +182,10 @@ export interface ActionButtonData {
   icon?: WidgetIconRef;
   iconDisplay?: WidgetIconDisplay;
   iconColor?: string;
+  secondaryIcon?: WidgetIconRef;
+  secondaryIconDisplay?: WidgetIconDisplay;
+  secondaryIconColor?: string;
+  secondaryIconPlacement?: WidgetSecondaryIconPlacement;
 
   stateMode?: boolean;
   // A press steps to the next state unless this is explicitly false, and never while a provider or a

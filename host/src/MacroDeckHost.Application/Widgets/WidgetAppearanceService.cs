@@ -244,7 +244,20 @@ public sealed class WidgetAppearanceService : IWidgetAppearanceService
 	private static bool TryCanonicalizeIconAppearance(WidgetAppearancePatch patch, out WidgetAppearancePatch canonical)
 	{
 		canonical = patch;
-		if (patch.IconAppearance is not { Length: > 0 } pin || pin == WidgetIconReference.DefaultAppearance)
+		if (!TryCanonicalizeAppearanceKey(patch.IconAppearance, out var icon)
+			|| !TryCanonicalizeAppearanceKey(patch.SecondaryIconAppearance, out var secondary))
+		{
+			return false;
+		}
+
+		canonical = patch with { IconAppearance = icon, SecondaryIconAppearance = secondary };
+		return true;
+	}
+
+	private static bool TryCanonicalizeAppearanceKey(string? pin, out string? canonical)
+	{
+		canonical = pin;
+		if (pin is not { Length: > 0 } || pin == WidgetIconReference.DefaultAppearance)
 		{
 			return true;
 		}
@@ -254,7 +267,7 @@ public sealed class WidgetAppearanceService : IWidgetAppearanceService
 			return false;
 		}
 
-		canonical = patch with { IconAppearance = IconAppearanceTraits.ToKey(traits) };
+		canonical = IconAppearanceTraits.ToKey(traits);
 		return true;
 	}
 

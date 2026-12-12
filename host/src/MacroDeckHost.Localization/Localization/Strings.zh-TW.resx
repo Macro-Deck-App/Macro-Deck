@@ -14606,6 +14606,12 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
   <data name="Integrations.Widgets.Actions.IconLabel" xml:space="preserve">
     <value>圖示</value>
   </data>
+  <data name="Integrations.Widgets.Actions.IconLayerDescription" xml:space="preserve">
+    <value>此動作變更圖示還是第二個圖示。</value>
+  </data>
+  <data name="Integrations.Widgets.Actions.IconLayerLabel" xml:space="preserve">
+    <value>哪個圖示</value>
+  </data>
   <data name="Integrations.Widgets.Actions.IconOffsetXDescription" xml:space="preserve">
     <value>沿小工具寬度移動，以寬度的百分比計算；0 為置中。</value>
   </data>
@@ -14662,6 +14668,9 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
   </data>
   <data name="Integrations.Widgets.Actions.PositionTop" xml:space="preserve">
     <value>頂部</value>
+  </data>
+  <data name="Integrations.Widgets.Actions.SecondaryIconPlacementDescription" xml:space="preserve">
+    <value>第二個圖示要繪製在圖示前方或後方。</value>
   </data>
   <data name="Integrations.Widgets.Actions.SetAccentColorDescription" xml:space="preserve">
     <value>變更小工具的強調色，例如滑桿或歷史圖表。滑桿或歷史圖表啟用顏色門檻時無效。</value>
@@ -22340,6 +22349,12 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
   <data name="Widgets.Editor.Icon" xml:space="preserve">
     <value>圖示</value>
   </data>
+  <data name="Widgets.Editor.IconPickerPrimary" xml:space="preserve">
+    <value>主要圖示</value>
+  </data>
+  <data name="Widgets.Editor.IconPickerSecondary" xml:space="preserve">
+    <value>次要圖示</value>
+  </data>
   <data name="Widgets.Editor.IconColor" xml:space="preserve">
     <value>圖示顏色</value>
   </data>
@@ -22462,6 +22477,24 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
   </data>
   <data name="Widgets.Editor.RestoreManualStatesMessage" xml:space="preserve">
     <value>將還原先前手動設定的狀態。</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIcon" xml:space="preserve">
+    <value>第二個圖示</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconColor" xml:space="preserve">
+    <value>第二個圖示的顏色</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconDisplay" xml:space="preserve">
+    <value>第二個圖示顯示方式</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconPlacement" xml:space="preserve">
+    <value>圖層</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconPlacementBehind" xml:space="preserve">
+    <value>在圖示後方</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconPlacementFront" xml:space="preserve">
+    <value>在圖示前方</value>
   </data>
   <data name="Widgets.Editor.SingleState" xml:space="preserve">
     <value>單一狀態</value>

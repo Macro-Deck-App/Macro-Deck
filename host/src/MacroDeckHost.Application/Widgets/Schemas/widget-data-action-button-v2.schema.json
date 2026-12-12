@@ -36,6 +36,22 @@
       "type": ["string", "null"],
       "description": "stateMode off only: the colour the root icon is drawn in, every pixel keeping its own transparency. Unset draws the icon's own colours. stateMode on uses each state's own iconColor and never falls back to this one."
     },
+    "secondaryIcon": {
+      "$ref": "#/$defs/widgetIcon",
+      "description": "stateMode off only: a second icon drawn on the button face in front of or behind icon, with its own framing and colour. stateMode on uses each state's own secondaryIcon and never falls back to this field."
+    },
+    "secondaryIconDisplay": {
+      "$ref": "#/$defs/iconDisplay",
+      "description": "stateMode off only: framing (fit, zoom, position, opacity) of the root secondaryIcon."
+    },
+    "secondaryIconColor": {
+      "type": ["string", "null"],
+      "description": "stateMode off only: the colour the root secondaryIcon is drawn in. Unset draws the icon's own colours."
+    },
+    "secondaryIconPlacement": {
+      "enum": ["front", "behind", null],
+      "description": "stateMode off only: whether the root secondaryIcon is drawn in front of icon (front, the default) or behind it."
+    },
     "backgroundColor": {
       "type": ["string", "null"],
       "description": "Button background color, as #rrggbb or transparent (no face and no tile behind the button). With stateMode off this is what renders; with it on, this is the fallback a state uses when that state's own background color is unset - it is not a duplicate of the per-state color."
@@ -357,6 +373,22 @@
         "iconColor": {
           "type": ["string", "null"],
           "description": "Per-state icon colour, every pixel keeping its own transparency. Unset draws the icon's own colours."
+        },
+        "secondaryIcon": {
+          "$ref": "#/$defs/widgetIcon",
+          "description": "A second icon for this state, drawn in front of or behind icon. Never falls back to the root secondaryIcon."
+        },
+        "secondaryIconDisplay": {
+          "$ref": "#/$defs/iconDisplay",
+          "description": "Per-state framing of secondaryIcon."
+        },
+        "secondaryIconColor": {
+          "type": ["string", "null"],
+          "description": "Per-state colour of secondaryIcon. Unset draws the icon's own colours."
+        },
+        "secondaryIconPlacement": {
+          "enum": ["front", "behind", null],
+          "description": "Whether this state's secondaryIcon is drawn in front of icon (front, the default) or behind it."
         },
         "backgroundColor": {
           "type": ["string", "null"],

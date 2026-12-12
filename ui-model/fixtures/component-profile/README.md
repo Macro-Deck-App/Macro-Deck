@@ -345,6 +345,11 @@ artwork and its own ring, so this tree pins three things no other fixture exerci
   that carries a `source` and **none** of those keys. The second is the case that matters: a reader that
   resolved its own defaults into the wire, or that treated absence as zero and drew a collapsed or
   invisible rect, passes a fixture containing only the first;
+- a **second artwork** on both of those buttons: on `conformance.full` with every `secondary*` framing key
+  at a non-default value, `secondaryPlacement: "behind"` and a `secondaryTint`, and on `conformance.press`
+  as a bare `secondarySource` with none of them, which resolves to its own defaults and is drawn in front
+  of the first. The second artwork's framing never borrows the first's, which is why the two buttons
+  frame their first artwork in the opposite way to their second;
 - a button with **no `source` at all** - a label-only face, distinct from a backdrop resolved to
   defaults, which is why both live in the tree side by side;
 - a tinted ring (`borderStyle: "static"` with a `borderColor`), a `hue-shift` ring with **no**

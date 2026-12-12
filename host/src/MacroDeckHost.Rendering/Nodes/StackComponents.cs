@@ -106,6 +106,8 @@ internal static class StackComponents
 			image.Paint = artwork;
 		}
 
+		PaintSecondaryArtwork(node, scope, edge);
+
 		var style = node.String("borderStyle");
 		var ring = scope.IsTreeRoot && scope.Host.OwnsRootBorder || style is null || !_borderStyles.Contains(style)
 			? null
@@ -118,5 +120,26 @@ internal static class StackComponents
 			overlay.SetAttribute("data-ring-color", UiLength.HexColor(node, "borderColor"));
 			scope.Host.HasRing = true;
 		}
+	}
+
+	private static void PaintSecondaryArtwork(UiNode node, NodeScope scope, double edge)
+	{
+		var zoom = Layouts.Zoom(node, "secondaryZoom");
+		var artwork = scope.Host.Resource(node.Raw("secondarySource"), edge > 0 ? edge * zoom : null);
+		if (artwork is null)
+		{
+			return;
+		}
+
+		var image = scope.Part("secondary-artwork", "img");
+		image.SetClassName(node.String("secondaryPlacement") == "behind"
+			? "widget-button-artwork-secondary widget-button-artwork-secondary-behind"
+			: "widget-button-artwork-secondary widget-button-artwork-secondary-front");
+		image.SetStyle("object-fit", Layouts.Fit(node, "secondaryFit"));
+		image.SetStyle("transform",
+			Layouts.ArtworkTransform(node, "secondaryZoom", "secondaryOffsetX", "secondaryOffsetY"));
+		image.SetStyle("opacity", NodeScope.Num(Layouts.Opacity(node, "secondaryOpacity")));
+		image.SetAttribute("data-tint", UiLength.HexColor(node, "secondaryTint"));
+		image.Paint = artwork;
 	}
 }

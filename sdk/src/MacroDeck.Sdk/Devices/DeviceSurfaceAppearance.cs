@@ -79,6 +79,34 @@ public sealed record DeviceSurfaceAppearance
 	/// </summary>
 	public IReadOnlyList<DeviceSurfaceLabel> ExtraLabels { get; init; } = [];
 
+	/// <summary>
+	/// The id of an Action Button's second icon, served by <see cref="IDeviceSession.GetIconAsync" /> like
+	/// <see cref="IconId" />, or null when the button shows none. The second icon is drawn in front of or
+	/// behind the first one as <see cref="SecondaryIconPlacement" /> says, framed by the SecondaryIcon
+	/// properties below, and never comes from an action icon provider. A provider built against an older
+	/// SDK does not know these fields and draws the first icon only.
+	/// </summary>
+	public string? SecondaryIconId { get; init; }
+
+	/// <summary>The second icon's content identity, with the same meaning and caching rule as
+	/// <see cref="IconVersion" />. Set exactly when <see cref="SecondaryIconId" /> is.</summary>
+	public string? SecondaryIconVersion { get; init; }
+
+	public string? SecondaryIconFit { get; init; }
+
+	public double? SecondaryIconZoom { get; init; }
+
+	public double? SecondaryIconOffsetX { get; init; }
+
+	public double? SecondaryIconOffsetY { get; init; }
+
+	/// <summary>The second icon's opacity in percent; null draws it fully opaque.</summary>
+	public double? SecondaryIconOpacity { get; init; }
+
+	/// <summary><c>front</c> or <c>behind</c>: whether the second icon is drawn over the first one or under
+	/// it. Set exactly when <see cref="SecondaryIconId" /> is.</summary>
+	public string? SecondaryIconPlacement { get; init; }
+
 	/// <summary>Forward-compatible escape hatch for appearance data not yet promoted to a named property.</summary>
 	public IReadOnlyDictionary<string, string> Extra { get; init; }
 		= new Dictionary<string, string>(StringComparer.Ordinal);

@@ -15,6 +15,10 @@ internal sealed class WidgetAppearancePropertyValueTests
 	[TestCase(WidgetAppearanceProperty.IconDisplay, 7)]
 	[TestCase(WidgetAppearanceProperty.IconColor, 9)]
 	[TestCase(WidgetAppearanceProperty.IconAppearance, 10)]
+	[TestCase(WidgetAppearanceProperty.SecondaryIcon, 11)]
+	[TestCase(WidgetAppearanceProperty.SecondaryIconDisplay, 12)]
+	[TestCase(WidgetAppearanceProperty.SecondaryIconColor, 13)]
+	[TestCase(WidgetAppearanceProperty.SecondaryIconAppearance, 14)]
 	public void Every_value_keeps_the_number_plugins_and_stored_data_already_use(
 		WidgetAppearanceProperty property,
 		int expected)
@@ -32,5 +36,11 @@ internal sealed class WidgetAppearancePropertyValueTests
 	public void An_icon_appearance_alone_is_a_change()
 	{
 		Assert.That(new WidgetAppearancePatch { IconAppearance = "default" }.IsEmpty, Is.False);
+	}
+
+	[Test]
+	public void A_second_icon_appearance_alone_is_a_change()
+	{
+		Assert.That(new WidgetAppearancePatch { SecondaryIconAppearance = "default" }.IsEmpty, Is.False);
 	}
 }

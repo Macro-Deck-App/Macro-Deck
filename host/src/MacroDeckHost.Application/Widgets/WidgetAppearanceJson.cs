@@ -10,6 +10,16 @@ public static class WidgetAppearanceJson
 	/// <summary>Fixed key used for every widget type that has exactly one appearance (not a State-Mode action button).</summary>
 	private const string SingleAppearanceStateId = "off";
 
+	private const string SecondaryIconKey = "secondaryIcon";
+
+	private const string SecondaryIconDisplayKey = "secondaryIconDisplay";
+
+	private const string SecondaryIconPlacementKey = "secondaryIconPlacement";
+
+	private const string FrontPlacement = "front";
+
+	private const string BehindPlacement = "behind";
+
 	public static IReadOnlyList<WidgetAppearanceProperty> ProviderOptionalProperties { get; } =
 	[
 		WidgetAppearanceProperty.BackgroundColor,
@@ -140,7 +150,11 @@ public static class WidgetAppearanceJson
 				WidgetAppearanceProperty.IconAppearance,
 				WidgetAppearanceProperty.Font,
 				WidgetAppearanceProperty.Border,
-				WidgetAppearanceProperty.BorderColor
+				WidgetAppearanceProperty.BorderColor,
+				WidgetAppearanceProperty.SecondaryIcon,
+				WidgetAppearanceProperty.SecondaryIconDisplay,
+				WidgetAppearanceProperty.SecondaryIconColor,
+				WidgetAppearanceProperty.SecondaryIconAppearance
 			],
 			WidgetTypeIds.Slider =>
 			[
@@ -332,6 +346,7 @@ public static class WidgetAppearanceJson
 			changed |= SetIconAppearance(stateObject, patch.IconAppearance);
 			changed |= ApplyIconDisplay(stateObject, patch);
 			changed |= SetIfPresent(stateObject, "iconColor", patch.IconColor);
+			changed |= ApplySecondaryIcon(stateObject, patch);
 			changed |= ApplyBorder(stateObject, patch);
 			return changed;
 		}
@@ -351,8 +366,68 @@ public static class WidgetAppearanceJson
 		flatChanged |= SetIconAppearance(data, patch.IconAppearance);
 		flatChanged |= ApplyIconDisplay(data, patch);
 		flatChanged |= SetIfPresent(data, "iconColor", patch.IconColor);
+		flatChanged |= ApplySecondaryIcon(data, patch);
 
 		return flatChanged;
+	}
+
+	private static bool ApplySecondaryIcon(JsonObject target, WidgetAppearancePatch patch)
+	{
+		var changed = false;
+		if (patch.SecondaryIconId is { } iconId)
+		{
+			changed = iconId.Length == 0
+				? target.Remove(SecondaryIconKey)
+				: SetIconReference(target, SecondaryIconKey, WidgetIconReference.IconPack(iconId));
+		}
+
+		changed |= SetIconAppearance(target, patch.SecondaryIconAppearance, SecondaryIconKey);
+		changed |= SetIfPresent(target, "secondaryIconColor", patch.SecondaryIconColor);
+		changed |= SetIfPresent(target, SecondaryIconPlacementKey, NormalizePlacement(patch.SecondaryIconPlacement));
+
+		if (patch.SecondaryIconFit is null
+			&& patch.SecondaryIconZoom is null
+			&& patch.SecondaryIconOffsetX is null
+			&& patch.SecondaryIconOffsetY is null
+			&& patch.SecondaryIconOpacity is null)
+		{
+			return changed;
+		}
+
+		if (target[SecondaryIconDisplayKey] is not JsonObject display)
+		{
+			display = [];
+			target[SecondaryIconDisplayKey] = display;
+		}
+
+		changed |= SetIfPresent(display, "fit", patch.SecondaryIconFit);
+		changed |= SetIfPresent(display, "zoom", patch.SecondaryIconZoom);
+		changed |= SetIfPresent(display, "offsetX", patch.SecondaryIconOffsetX);
+		changed |= SetIfPresent(display, "offsetY", patch.SecondaryIconOffsetY);
+		return changed | SetIfPresent(display, "opacity", patch.SecondaryIconOpacity);
+	}
+
+	// The stored data is schema-checked, so a placement the host does not know is stored as the default.
+	private static string? NormalizePlacement(string? placement)
+	{
+		return placement switch
+		{
+			null => null,
+			"" => string.Empty,
+			_ when string.Equals(placement, BehindPlacement, StringComparison.OrdinalIgnoreCase) => BehindPlacement,
+			_ => FrontPlacement
+		};
+	}
+
+	private static bool SetIconReference(JsonObject target, string key, WidgetIconReference next)
+	{
+		if (WidgetIconReference.Read(target[key], null) is { } existing && existing.SameIcon(next))
+		{
+			return false;
+		}
+
+		target[key] = next.ToJson();
+		return true;
 	}
 
 	/// <summary>
@@ -386,22 +461,26 @@ public static class WidgetAppearanceJson
 		return true;
 	}
 
-	private static bool SetIconAppearance(JsonObject target, string? appearance)
+	private static bool SetIconAppearance(JsonObject target, string? appearance, string key = "icon")
 	{
-		if (appearance is null
-			|| WidgetIconReference.Read(target["icon"], ReadString(target, "iconId")) is not { } current)
+		var legacyId = key == "icon" ? ReadString(target, "iconId") : null;
+		if (appearance is null || WidgetIconReference.Read(target[key], legacyId) is not { } current)
 		{
 			return false;
 		}
 
 		var pin = appearance.Length == 0 ? null : appearance;
-		if (target["icon"] is JsonObject && string.Equals(current.Appearance, pin, StringComparison.Ordinal))
+		if (target[key] is JsonObject && string.Equals(current.Appearance, pin, StringComparison.Ordinal))
 		{
 			return false;
 		}
 
-		target.Remove("iconId");
-		target["icon"] = (current with { Appearance = pin }).ToJson();
+		if (key == "icon")
+		{
+			target.Remove("iconId");
+		}
+
+		target[key] = (current with { Appearance = pin }).ToJson();
 		return true;
 	}
 
@@ -577,6 +656,12 @@ public static class WidgetAppearanceJson
 			WidgetAppearanceProperty.IconDisplay => Remove(target, "iconDisplay"),
 			WidgetAppearanceProperty.IconColor => Remove(target, "iconColor"),
 			WidgetAppearanceProperty.IconAppearance => target["icon"] is JsonObject icon && Remove(icon, "appearance"),
+			WidgetAppearanceProperty.SecondaryIcon => Remove(target, SecondaryIconKey),
+			WidgetAppearanceProperty.SecondaryIconDisplay =>
+				Remove(target, SecondaryIconDisplayKey, SecondaryIconPlacementKey),
+			WidgetAppearanceProperty.SecondaryIconColor => Remove(target, "secondaryIconColor"),
+			WidgetAppearanceProperty.SecondaryIconAppearance => target[SecondaryIconKey] is JsonObject secondary
+				&& Remove(secondary, "appearance"),
 			WidgetAppearanceProperty.Font => Remove(target, "fontFaceId", "fontSize", "textAlign", "labelPosition"),
 			WidgetAppearanceProperty.Border => Remove(target, "border"),
 			WidgetAppearanceProperty.BorderColor => target["border"] is JsonObject border && Remove(border, "color"),

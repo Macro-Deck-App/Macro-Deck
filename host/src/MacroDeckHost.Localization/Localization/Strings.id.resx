@@ -14606,6 +14606,12 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
   <data name="Integrations.Widgets.Actions.IconLabel" xml:space="preserve">
     <value>Ikon</value>
   </data>
+  <data name="Integrations.Widgets.Actions.IconLayerDescription" xml:space="preserve">
+    <value>Apakah tindakan ini mengubah ikon atau ikon kedua.</value>
+  </data>
+  <data name="Integrations.Widgets.Actions.IconLayerLabel" xml:space="preserve">
+    <value>Ikon mana</value>
+  </data>
   <data name="Integrations.Widgets.Actions.IconOffsetXDescription" xml:space="preserve">
     <value>Geser sepanjang lebar widget, dalam persen; 0 berada di tengah.</value>
   </data>
@@ -14662,6 +14668,9 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
   </data>
   <data name="Integrations.Widgets.Actions.PositionTop" xml:space="preserve">
     <value>Atas</value>
+  </data>
+  <data name="Integrations.Widgets.Actions.SecondaryIconPlacementDescription" xml:space="preserve">
+    <value>Apakah ikon kedua digambar di depan atau di belakang ikon.</value>
   </data>
   <data name="Integrations.Widgets.Actions.SetAccentColorDescription" xml:space="preserve">
     <value>Mengubah warna aksen widget, misalnya penggeser atau grafik riwayat. Tidak berpengaruh pada penggeser atau grafik riwayat selama ambang warnanya aktif.</value>
@@ -22340,6 +22349,12 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
   <data name="Widgets.Editor.Icon" xml:space="preserve">
     <value>Ikon</value>
   </data>
+  <data name="Widgets.Editor.IconPickerPrimary" xml:space="preserve">
+    <value>Ikon utama</value>
+  </data>
+  <data name="Widgets.Editor.IconPickerSecondary" xml:space="preserve">
+    <value>Ikon sekunder</value>
+  </data>
   <data name="Widgets.Editor.IconColor" xml:space="preserve">
     <value>Warna ikon</value>
   </data>
@@ -22462,6 +22477,24 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
   </data>
   <data name="Widgets.Editor.RestoreManualStatesMessage" xml:space="preserve">
     <value>Konfigurasi status manual sebelumnya akan dipulihkan.</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIcon" xml:space="preserve">
+    <value>Ikon kedua</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconColor" xml:space="preserve">
+    <value>Warna ikon kedua</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconDisplay" xml:space="preserve">
+    <value>Tampilan ikon kedua</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconPlacement" xml:space="preserve">
+    <value>Lapisan</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconPlacementBehind" xml:space="preserve">
+    <value>Di belakang ikon</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconPlacementFront" xml:space="preserve">
+    <value>Di depan ikon</value>
   </data>
   <data name="Widgets.Editor.SingleState" xml:space="preserve">
     <value>Status tunggal</value>

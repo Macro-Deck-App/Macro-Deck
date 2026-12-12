@@ -14606,6 +14606,12 @@ Macro Deck 웹사이트에서 다운로드한 후 설치한 AppImage, DEB 또는
   <data name="Integrations.Widgets.Actions.IconLabel" xml:space="preserve">
     <value>아이콘</value>
   </data>
+  <data name="Integrations.Widgets.Actions.IconLayerDescription" xml:space="preserve">
+    <value>이 동작이 아이콘과 두 번째 아이콘 중 무엇을 변경할지 선택합니다.</value>
+  </data>
+  <data name="Integrations.Widgets.Actions.IconLayerLabel" xml:space="preserve">
+    <value>대상 아이콘</value>
+  </data>
   <data name="Integrations.Widgets.Actions.IconOffsetXDescription" xml:space="preserve">
     <value>위젯 너비에 대한 백분율로 가로 방향 이동입니다. 0이면 가운데입니다.</value>
   </data>
@@ -14662,6 +14668,9 @@ Macro Deck 웹사이트에서 다운로드한 후 설치한 AppImage, DEB 또는
   </data>
   <data name="Integrations.Widgets.Actions.PositionTop" xml:space="preserve">
     <value>위</value>
+  </data>
+  <data name="Integrations.Widgets.Actions.SecondaryIconPlacementDescription" xml:space="preserve">
+    <value>두 번째 아이콘을 아이콘 앞에 그릴지 뒤에 그릴지 정합니다.</value>
   </data>
   <data name="Integrations.Widgets.Actions.SetAccentColorDescription" xml:space="preserve">
     <value>슬라이더나 기록 그래프 같은 위젯의 강조 색을 변경합니다. 슬라이더나 기록 그래프에서는 색상 임계값이 켜져 있으면 효과가 없습니다.</value>
@@ -22340,6 +22349,12 @@ Macro Deck 웹사이트에서 다운로드한 후 설치한 AppImage, DEB 또는
   <data name="Widgets.Editor.Icon" xml:space="preserve">
     <value>아이콘</value>
   </data>
+  <data name="Widgets.Editor.IconPickerPrimary" xml:space="preserve">
+    <value>기본 아이콘</value>
+  </data>
+  <data name="Widgets.Editor.IconPickerSecondary" xml:space="preserve">
+    <value>보조 아이콘</value>
+  </data>
   <data name="Widgets.Editor.IconColor" xml:space="preserve">
     <value>아이콘 색</value>
   </data>
@@ -22462,6 +22477,24 @@ Macro Deck 웹사이트에서 다운로드한 후 설치한 AppImage, DEB 또는
   </data>
   <data name="Widgets.Editor.RestoreManualStatesMessage" xml:space="preserve">
     <value>이전 수동 상태 설정이 복원됩니다.</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIcon" xml:space="preserve">
+    <value>두 번째 아이콘</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconColor" xml:space="preserve">
+    <value>두 번째 아이콘 색</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconDisplay" xml:space="preserve">
+    <value>두 번째 아이콘 표시</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconPlacement" xml:space="preserve">
+    <value>레이어</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconPlacementBehind" xml:space="preserve">
+    <value>아이콘 뒤</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconPlacementFront" xml:space="preserve">
+    <value>아이콘 앞</value>
   </data>
   <data name="Widgets.Editor.SingleState" xml:space="preserve">
     <value>단일 상태</value>

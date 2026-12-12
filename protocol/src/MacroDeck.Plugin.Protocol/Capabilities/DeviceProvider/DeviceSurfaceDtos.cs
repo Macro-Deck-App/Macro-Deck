@@ -230,6 +230,25 @@ public sealed record DeviceSurfaceAppearanceDto
 	/// provider that predates it ignores the field and draws the primary label only.</summary>
 	public IReadOnlyList<DeviceSurfaceLabelDto> ExtraLabels { get; init; } = [];
 
+	/// <summary>Optional and additive, like every SecondaryIcon field below - see the SDK's
+	/// <c>DeviceSurfaceAppearance.SecondaryIconId</c>. A provider that predates them draws the first icon
+	/// only.</summary>
+	public string? SecondaryIconId { get; init; }
+
+	public string? SecondaryIconVersion { get; init; }
+
+	public string? SecondaryIconFit { get; init; }
+
+	public double? SecondaryIconZoom { get; init; }
+
+	public double? SecondaryIconOffsetX { get; init; }
+
+	public double? SecondaryIconOffsetY { get; init; }
+
+	public double? SecondaryIconOpacity { get; init; }
+
+	public string? SecondaryIconPlacement { get; init; }
+
 	public IReadOnlyDictionary<string, string> Extra { get; init; }
 		= new Dictionary<string, string>(StringComparer.Ordinal);
 }

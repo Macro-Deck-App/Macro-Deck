@@ -23,6 +23,31 @@ Macro Deck shows the dark version on dark themes. See [Icon appearances](#icon-a
 Add `play.static.png` next to an animated `play.gif`. Devices that ask for reduced motion show the still
 image.
 
+### A badge on a button
+
+On an Action Button's background tab, switch the icon list from **Primary Icon** to **Secondary Icon**
+and pick an icon, for example a small red dot. Set **Layer** to **In Front of the Icon** and use **Second
+Icon Display** to shrink it and move it into a corner. A flow can show and hide it with the **Set Icon**
+action set to **Secondary Icon**, for example while your microphone is muted.
+See [A second icon](#a-second-icon).
+
+## A second icon
+
+An Action Button can show a second icon on top of its icon or behind it:
+
+- The list at the top of the background tab switches between the **Primary Icon** and the
+  **Secondary Icon** settings. Both stay on the button whichever one the list shows.
+- **Second Icon** picks it. Clear it to remove it again.
+- **Layer** puts it **In Front of the Icon** or **Behind the Icon**.
+- **Second Icon Color** and **Second Icon Display** color and frame it on their own, so the second icon can
+  be smaller, moved to a corner or half transparent while the icon stays as it is.
+- A button with states has a second icon per state, like its icon. A state without one shows none.
+- The actions **Set Icon**, **Set Icon Display**, **Set Icon Color** and **Set Icon Appearance** change
+  it from a flow when their **Which icon** is set to **Secondary Icon**. **Set Icon Display** then also
+  offers its **Layer**.
+- An action that controls the button's icon, such as album artwork, leaves the second icon alone.
+- An older Companion app or stream controller plugin shows only the icon until it is updated.
+
 ## Icon appearances
 
 An icon can have more than one appearance: a light and a dark version, or an animated icon and a still

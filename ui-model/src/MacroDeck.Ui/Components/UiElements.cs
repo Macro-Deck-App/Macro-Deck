@@ -1031,6 +1031,42 @@ public sealed record UiButton : UiComponentContainer
 	/// which states the normative result. Absent means the artwork's own colours.</summary>
 	public UiValue<string> Tint { get; init; }
 
+	/// <summary>
+	/// A second artwork, drawn across the whole box behind the children like <see cref="Source" />, in
+	/// front of or behind it as <see cref="SecondaryPlacement" /> says. Absent means none. It is framed by
+	/// its own fit, zoom, offset, opacity and tint only; <see cref="Brightness" />, <see cref="Saturation" />
+	/// and <see cref="Transition" /> apply to <see cref="Source" /> alone, so a change of it is never
+	/// crossfaded. A reader that predates it draws <see cref="Source" /> only.
+	/// </summary>
+	public UiValue<UiResource> SecondarySource { get; init; }
+
+	/// <summary>How the second artwork fills the box - see <see cref="UiComponentImageFits" />. Absent means
+	/// <see cref="UiComponentImageFits.Contain" />.</summary>
+	public UiValue<string> SecondaryFit { get; init; }
+
+	/// <summary>A multiplier scaling the second artwork about its own centre, in <c>0.1..4</c>. Absent means
+	/// <c>1</c>.</summary>
+	public UiValue<double> SecondaryZoom { get; init; }
+
+	/// <summary>The second artwork shifted across, as a fraction of the element's own width in <c>-1..1</c>,
+	/// applied after <see cref="SecondaryZoom" />. Absent means <c>0</c>.</summary>
+	public UiValue<double> SecondaryOffsetX { get; init; }
+
+	/// <summary>The same down the element's own height. Absent means <c>0</c>.</summary>
+	public UiValue<double> SecondaryOffsetY { get; init; }
+
+	/// <summary>How opaque the second artwork is drawn, in <c>0..1</c>. Absent means fully opaque.</summary>
+	public UiValue<double> SecondaryOpacity { get; init; }
+
+	/// <summary>The second artwork recoloured, as <c>#rrggbb</c> - see <see cref="Tint" />. Absent means its
+	/// own colours.</summary>
+	public UiValue<string> SecondaryTint { get; init; }
+
+	/// <summary>Whether the second artwork is drawn in front of or behind <see cref="Source" /> - see
+	/// <see cref="UiComponentArtworkPlacements" />. Absent means
+	/// <see cref="UiComponentArtworkPlacements.Front" />.</summary>
+	public UiValue<string> SecondaryPlacement { get; init; }
+
 	/// <summary>How the ring is drawn - see <see cref="UiComponentBorderStyles" />. Absent means no
 	/// ring.</summary>
 	public UiValue<string> BorderStyle { get; init; }
@@ -1072,6 +1108,14 @@ public sealed record UiButton : UiComponentContainer
 		properties.Set(UiComponentProperties.BorderStyle, BorderStyle);
 		properties.Set(UiComponentProperties.BorderColor, BorderColor);
 		properties.Set(UiComponentProperties.Corner, Corner);
+		properties.Set(UiComponentProperties.SecondarySource, SecondarySource);
+		properties.Set(UiComponentProperties.SecondaryFit, SecondaryFit);
+		properties.Set(UiComponentProperties.SecondaryZoom, SecondaryZoom);
+		properties.Set(UiComponentProperties.SecondaryOffsetX, SecondaryOffsetX);
+		properties.Set(UiComponentProperties.SecondaryOffsetY, SecondaryOffsetY);
+		properties.Set(UiComponentProperties.SecondaryOpacity, SecondaryOpacity);
+		properties.Set(UiComponentProperties.SecondaryTint, SecondaryTint);
+		properties.Set(UiComponentProperties.SecondaryPlacement, SecondaryPlacement);
 	}
 }
 
