@@ -1,5 +1,4 @@
 using System.Globalization;
-using System.Text;
 using System.Text.Json;
 using MacroDeck.Localization;
 using MacroDeck.Sdk.Identity;
@@ -755,7 +754,7 @@ internal sealed class ObsVariableCatalog
 	{
 		return VariableDefinition.OnDemand(InputSettingId(runtimeId, inputName, key), type) with
 		{
-			Name = SuggestedName(inputName, Sanitize(key)),
+			Name = SuggestedName(inputName, VariableNameHints.Sanitize(key)),
 			DisplayName = key,
 			ParentId = InputContainerId(runtimeId, inputName),
 			RefreshInterval = TimeSpan.FromSeconds(5),
@@ -771,7 +770,7 @@ internal sealed class ObsVariableCatalog
 	{
 		return VariableDefinition.OnDemand(id, VariableType.Boolean) with
 		{
-			Name = $"{SuggestedName(sourceName, Sanitize(filterName))}_{EnabledLeaf}",
+			Name = $"{SuggestedName(sourceName, VariableNameHints.Sanitize(filterName))}_{EnabledLeaf}",
 			DisplayName = EnabledLeaf,
 			ParentId = parentId,
 			RefreshInterval = TimeSpan.FromSeconds(2),
@@ -787,7 +786,7 @@ internal sealed class ObsVariableCatalog
 	{
 		return VariableDefinition.OnDemand(id, VariableType.Boolean) with
 		{
-			Name = $"{SuggestedName(sceneName, Sanitize(itemName))}_{VisibleLeaf}",
+			Name = $"{SuggestedName(sceneName, VariableNameHints.Sanitize(itemName))}_{VisibleLeaf}",
 			DisplayName = VisibleLeaf,
 			ParentId = parentId,
 			RefreshInterval = TimeSpan.FromSeconds(1),
@@ -797,18 +796,7 @@ internal sealed class ObsVariableCatalog
 
 	private static string SuggestedName(string sourceName, string suffix)
 	{
-		return $"obs_{Sanitize(sourceName)}_{suffix}";
-	}
-
-	private static string Sanitize(string value)
-	{
-		var builder = new StringBuilder(value.Length);
-		foreach (var character in value.ToLowerInvariant())
-		{
-			builder.Append(char.IsAsciiLetterLower(character) || char.IsAsciiDigit(character) ? character : '_');
-		}
-
-		return builder.ToString();
+		return $"obs_{VariableNameHints.Sanitize(sourceName)}_{suffix}";
 	}
 
 	private static bool TryGetSetting(string json, string key, out VariableType type, out object value)
