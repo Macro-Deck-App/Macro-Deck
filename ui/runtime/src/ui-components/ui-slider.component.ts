@@ -5,10 +5,16 @@ import { nodeClaimsValue } from '../ui-framework/node-gestures';
 import { UiComponentProperties } from './component-properties';
 import { nodeThicknessPx } from './style';
 import {
+  sliderFillSpan,
+  sliderHasOriginMark,
   sliderIsVertical,
   sliderLevel,
   sliderLevelColor,
   sliderLevelFromPointer,
+  sliderOrigin,
+  sliderOriginMarkAcrossPx,
+  sliderOriginMarkCentrePx,
+  sliderOriginMarkLengthPx,
   sliderThumbDiameterPx,
   sliderThumbOffsetPx,
   sliderThumbStrokePx,
@@ -87,12 +93,45 @@ function paintSliderLevel(node: UiNode, ctx: UiComponentContext<UiSliderState>):
   // The parts outlive an orientation change - the renderer rebuilds a node's DOM only when its type
   // changes - so the axis just left behind is cleared, or the stale inline value keeps beating the
   // stylesheet that would otherwise span the fill across the track and centre the thumb on it.
-  ctx.setStyle(fill, vertical ? 'height' : 'width', `${level * 100}%`);
+  const origin = sliderOrigin(node);
+  const span = sliderFillSpan(level, origin);
+  ctx.setStyle(fill, vertical ? 'height' : 'width', `${span.length * 100}%`);
   ctx.setStyle(fill, vertical ? 'width' : 'height', null);
+  ctx.setStyle(fill, vertical ? 'bottom' : 'left', origin === null ? null : `${span.start * 100}%`);
+  ctx.setStyle(fill, vertical ? 'left' : 'bottom', null);
   ctx.setStyle(thumb, vertical ? 'bottom' : 'left', px(sliderThumbOffsetPx(level, extent, thickness)));
   ctx.setStyle(thumb, vertical ? 'left' : 'bottom', null);
   ctx.setClass(fill, 'widget-slider-fill-dragging', dragging);
   ctx.setClass(thumb, 'widget-slider-thumb-dragging', dragging);
+}
+
+function paintSliderOriginMark(
+  node: UiNode,
+  ctx: UiComponentContext<UiSliderState>,
+  element: HTMLElement,
+  thumb: HTMLElement | SVGElement,
+  vertical: boolean,
+  thickness: number,
+): void {
+  const origin = sliderOrigin(node);
+  if (!sliderHasOriginMark(origin)) {
+    ctx.dropPart('sliderOriginMark');
+    return;
+  }
+
+  const mark = ctx.part('sliderOriginMark', 'div');
+  // A part created after the first paint is appended last, so it is moved under the thumb explicitly.
+  if (mark.nextSibling !== thumb) element.insertBefore(mark, thumb);
+  ctx.setClassName(mark, 'widget-slider-origin');
+  const length = sliderOriginMarkLengthPx(thickness);
+  const across = sliderOriginMarkAcrossPx(thickness);
+  const extent = (vertical ? ctx.box.height ?? thickness : ctx.box.width) ?? 0;
+  ctx.setStyle(mark, vertical ? 'height' : 'width', px(length));
+  ctx.setStyle(mark, vertical ? 'width' : 'height', px(across));
+  ctx.setStyle(mark, 'border-radius', px(length / 2));
+  const offset = sliderOriginMarkCentrePx(origin, extent, thickness) - length / 2;
+  ctx.setStyle(mark, vertical ? 'bottom' : 'left', px(offset));
+  ctx.setStyle(mark, vertical ? 'left' : 'bottom', null);
 }
 
 function sendSliderAdjust(ctx: UiComponentContext<UiSliderState>, node: UiNode, level: number, now: number): void {
@@ -376,6 +415,7 @@ export const uiSliderComponent: UiComponentDefinition<UiSliderState> = {
 
     const thumb = ctx.part('sliderThumb', 'div');
     ctx.setClassName(thumb, 'widget-slider-thumb');
+    paintSliderOriginMark(node, ctx, element, thumb, vertical, thickness);
     const diameter = sliderThumbDiameterPx(thickness);
     ctx.setStyle(thumb, 'width', px(diameter));
     ctx.setStyle(thumb, 'height', px(diameter));

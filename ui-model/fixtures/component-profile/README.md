@@ -316,6 +316,8 @@ allowed to *offer*, which no other fixture exercises:
 - both axes, including the `vertical` one, whose fill runs bottom to top;
 - `interaction` of `relative` on one slider and **absent** on the others - absent is absolute, and a
   reader that spelled the default into the tree would pass a fixture containing only the first;
+- an `origin` of `0.5` on one slider and **absent** on the others - its filled span runs from the origin
+  to the level and an origin tick marks it, while the others fill from the start and draw no tick;
 - a `level` of exactly `0`, which is where a reader tends to paint a rounded stub one radius wide instead
   of nothing;
 - a one-step fallback to `ui.range-bar` carrying **both** colours - a reader too old to draw the

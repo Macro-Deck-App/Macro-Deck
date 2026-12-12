@@ -23352,6 +23352,24 @@ Questa copia portatile non si aggiorna da sola. Scarica lo ZIP portatile dal sit
   <data name="Widgets.Slider.InteractionModeDescription" xml:space="preserve">
     <value>Assoluta salta dove tocchi. Relativa lascia il valore dov'è e lo sposta di quanto trascini.</value>
   </data>
+  <data name="Widgets.Slider.FillOrigin" xml:space="preserve">
+    <value>Riempi da</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginDescription" xml:space="preserve">
+    <value>Dove inizia il riempimento del cursore. Centro è adatto a panning e bilanciamento: il riempimento cresce verso la maniglia da entrambi i lati.</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginStart" xml:space="preserve">
+    <value>Inizio</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginCenter" xml:space="preserve">
+    <value>Centro</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginValue" xml:space="preserve">
+    <value>Valore personalizzato</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginValueLabel" xml:space="preserve">
+    <value>Valore iniziale</value>
+  </data>
   <data name="Widgets.Slider.LegacyActionBindingNotice" xml:space="preserve">
     <value>Questo cursore contiene ancora un'azione associata da una versione precedente. Non viene più usata e verrà rimossa al prossimo salvataggio.</value>
   </data>

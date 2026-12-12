@@ -65,6 +65,7 @@ const ASSERTED_KEYS = new Set([
   'interactive', 'interactiveWidth', 'interactiveHeight', 'thumbRadius', 'thumbRingWidth', 'thumbCentre',
   'fillPainted', 'fillFrom', 'fillLengthAtAnchor', 'fillLengthAt30s',
   'fillStart', 'fillEnd', 'marker',
+  'fillOffset', 'originMark', 'originMarkCentre', 'originMarkLength', 'originMarkAcross',
   'background', 'backdropFit', 'backdropWidth', 'backdropOffsetX', 'backdropHeight', 'backdropOffsetY',
   'pressSurfaceWidth', 'pressSurfaceHeight',
   'backdropOpacity', 'ringStyle', 'ringColor', 'ringWidth', 'pressMinVisibleMs',
@@ -499,6 +500,24 @@ describe('component-profile conformance fixtures: slider tree', () => {
           const fillFraction = num(vertical ? fill.style.height : fill.style.width) / 100;
           expect(fillFraction * trackLength).withContext(`${id}.fillLength`)
             .toBeCloseTo(spec.fillLength as number, 2);
+          if ('fillOffset' in spec) {
+            const offset = num(vertical ? fill.style.bottom : fill.style.left) / 100;
+            expect(offset * trackLength).withContext(`${id}.fillOffset`).toBeCloseTo(spec.fillOffset as number, 2);
+          }
+
+          const mark = el.querySelector(':scope > .widget-slider-origin') as HTMLElement | null;
+          if ('originMark' in spec) {
+            expect(mark !== null).withContext(`${id}.originMark`).toBe(spec.originMark as boolean);
+          }
+          if (mark !== null && 'originMarkCentre' in spec) {
+            const markLength = num(vertical ? mark.style.height : mark.style.width);
+            const markOffset = num(vertical ? mark.style.bottom : mark.style.left);
+            expect(markOffset + markLength / 2).withContext(`${id}.originMarkCentre`)
+              .toBeCloseTo(spec.originMarkCentre as number, 2);
+            expect(markLength).withContext(`${id}.originMarkLength`).toBeCloseTo(spec.originMarkLength as number, 2);
+            expect(num(vertical ? mark.style.width : mark.style.height)).withContext(`${id}.originMarkAcross`)
+              .toBeCloseTo(spec.originMarkAcross as number, 2);
+          }
 
           if ('fillColor' in spec) {
             if (spec.fillColor === 'reader-accent') {

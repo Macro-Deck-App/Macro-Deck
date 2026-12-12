@@ -77,6 +77,7 @@ export const UiComponentProperties = {
   Stream: 'stream',
   Shadow: 'shadow',
   TrackColor: 'trackColor',
+  Origin: 'origin',
 } as const;
 
 export const UI_COMPONENT_PROPERTIES_WELL_KNOWN: readonly string[] =

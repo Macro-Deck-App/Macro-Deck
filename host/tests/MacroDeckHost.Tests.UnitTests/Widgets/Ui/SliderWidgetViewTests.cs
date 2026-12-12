@@ -197,6 +197,98 @@ public class SliderWidgetViewTests
 		});
 	}
 
+	[Test]
+	public void Fill_from_center_or_a_value_reaches_the_track_and_its_fallback()
+	{
+		var center = Render(new { fillOrigin = "center", valueVariable = "vol" }, _boundEvents);
+		var value = Render(new { fillOrigin = "value", fillOriginValue = 25, valueVariable = "vol" }, _boundEvents);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(center.ById("slider.track").Number("origin"), Is.EqualTo(0.5).Within(1e-9));
+			Assert.That(center.ById("slider.track").Fallback!.Number("start"), Is.EqualTo(0.42).Within(1e-9));
+			Assert.That(center.ById("slider.track").Fallback!.Number("end"), Is.EqualTo(0.5).Within(1e-9));
+			Assert.That(value.ById("slider.track").Number("origin"), Is.EqualTo(0.25).Within(1e-9));
+			Assert.That(value.ById("slider.track").Fallback!.Number("start"), Is.EqualTo(0.25).Within(1e-9));
+			Assert.That(value.ById("slider.track").Fallback!.Number("end"), Is.EqualTo(0.42).Within(1e-9));
+		});
+	}
+
+	[Test]
+	public void Fill_from_the_start_leaves_the_origin_out_and_the_fallback_starts_at_zero()
+	{
+		var start = Render(new { fillOrigin = "start", valueVariable = "vol" }, _boundEvents);
+		var absent = Render(new { valueVariable = "vol" }, _boundEvents);
+		var unknown = Render(new { fillOrigin = "middle", valueVariable = "vol" }, _boundEvents);
+
+		Assert.Multiple(() =>
+		{
+			foreach (var host in new[] { start, absent, unknown })
+			{
+				Assert.That(host.ById("slider.track").HasProperty("origin"), Is.False);
+				Assert.That(host.ById("slider.track").Fallback!.Number("start"), Is.Zero);
+				Assert.That(host.ById("slider.track").Fallback!.Number("end"), Is.EqualTo(0.42).Within(1e-9));
+			}
+		});
+	}
+
+	[TestCase(-40, null, TestName = "BelowTheMinimum")]
+	[TestCase(0, null, TestName = "AtTheMinimum")]
+	[TestCase(150, 1.0, TestName = "AboveTheMaximum")]
+	[TestCase(80, 0.8, TestName = "InsideTheRange")]
+	public void A_custom_fill_value_is_clamped_to_the_range(double value, double? expected)
+	{
+		var config = SliderWidgetData.Parse(JsonSerializer.SerializeToElement(new
+		{
+			fillOrigin = "value", fillOriginValue = value, valueVariable = "vol"
+		}));
+
+		var origin = SliderWidgetView.ComputeOrigin(config, new SliderWidgetReadout(true, 0, 100, 1, 42));
+
+		Assert.That(origin, Is.EqualTo(expected).Within(1e-9));
+	}
+
+	[Test]
+	public void A_fill_origin_gives_no_origin_without_a_value_or_a_range()
+	{
+		var center = SliderWidgetData.Parse(JsonSerializer.SerializeToElement(new
+		{
+			fillOrigin = "center", valueVariable = "vol"
+		}));
+		var missing = SliderWidgetData.Parse(JsonSerializer.SerializeToElement(new
+		{
+			fillOrigin = "value", valueVariable = "vol"
+		}));
+		var degenerate = SliderWidgetData.Parse(JsonSerializer.SerializeToElement(new
+		{
+			fillOrigin = "value", fillOriginValue = 10, valueVariable = "vol"
+		}));
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(SliderWidgetView.ComputeOrigin(missing, new SliderWidgetReadout(true, 0, 100, 1, 42)),
+				Is.Null);
+			Assert.That(SliderWidgetView.ComputeOrigin(degenerate, new SliderWidgetReadout(true, 50, 50, 1, 50)),
+				Is.Null);
+			Assert.That(SliderWidgetView.ComputeOrigin(center, new SliderWidgetReadout(true, 50, 50, 1, 50)),
+				Is.Null);
+			Assert.That(SliderWidgetView.ComputeOrigin(center, SliderWidgetReadout.Empty), Is.Null);
+		});
+	}
+
+	[Test]
+	public void An_unbound_slider_maps_a_custom_fill_value_onto_its_configured_range()
+	{
+		var config = SliderWidgetData.Parse(JsonSerializer.SerializeToElement(new
+		{
+			fillOrigin = "value", fillOriginValue = 0, min = -100, max = 100
+		}));
+
+		var origin = SliderWidgetView.ComputeOrigin(config, SliderWidgetReadout.Empty);
+
+		Assert.That(origin, Is.EqualTo(0.5).Within(1e-9));
+	}
+
 	/// <summary>ADR 0081 removed the Slider's action binding, but stored widget data still carries the
 	/// block. Parsing has to read the variable binding out of such a document and ignore the leftover
 	/// rather than fail on it.</summary>

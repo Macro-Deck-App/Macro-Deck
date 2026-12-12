@@ -23372,6 +23372,24 @@ Macro Deck установлен из репозитория APT, поэтому 
   <data name="Widgets.Slider.InteractionModeDescription" xml:space="preserve">
     <value>Абсолютный режим перемещает ползунок туда, где вы касаетесь. Относительный оставляет значение на месте и меняет его на величину перетаскивания.</value>
   </data>
+  <data name="Widgets.Slider.FillOrigin" xml:space="preserve">
+    <value>Заполнять от</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginDescription" xml:space="preserve">
+    <value>Где начинается заливка ползунка. Центр подходит для панорамы и баланса: заливка растёт к ручке в обе стороны.</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginStart" xml:space="preserve">
+    <value>Начало</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginCenter" xml:space="preserve">
+    <value>Центр</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginValue" xml:space="preserve">
+    <value>Своё значение</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginValueLabel" xml:space="preserve">
+    <value>Начальное значение</value>
+  </data>
   <data name="Widgets.Slider.LegacyActionBindingNotice" xml:space="preserve">
     <value>Этот ползунок всё ещё содержит привязку действия из старой версии. Она больше не используется и будет удалена при следующем сохранении.</value>
   </data>

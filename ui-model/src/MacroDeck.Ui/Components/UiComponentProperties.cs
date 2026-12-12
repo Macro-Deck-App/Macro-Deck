@@ -201,6 +201,11 @@ public static class UiComponentProperties
 	/// ignores it and keeps that absolute behaviour, which still leaves a working slider.</summary>
 	public const string Interaction = "interaction";
 
+	/// <summary>Where a slider's filled span starts along its track, in <c>0..1</c> - the slider's fill
+	/// origin, not a transform pivot like <see cref="OriginX" />. Absent means <c>0</c>, the track's start.
+	/// A reader that does not implement the key fills from the start and draws no origin tick.</summary>
+	public const string Origin = "origin";
+
 	/// <summary>How a button's ring is drawn - see <see cref="UiComponentBorderStyles" />. Absent means no ring
 	/// at all; there is deliberately no value spelling "off", because absence already spells it and a
 	/// second spelling of one state is one that can contradict the first.</summary>
@@ -344,6 +349,6 @@ public static class UiComponentProperties
 		Digits, Answer, Placeholder, Rotation, OriginX, OriginY, Shape, CornerRadius, StrokeColor,
 		StrokeWidth, Path, Icon, Columns, Rows, MinCellSize, ColumnSpan, RowSpan, StartAngle, EndAngle, On, Selected,
 		Modifiers, Frame, Clip, Mask, Variants, Spans, Overflow, Anchor, Stream, Shadow,
-		TrackColor
+		TrackColor, Origin
 	];
 }

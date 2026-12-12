@@ -23372,6 +23372,24 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
   <data name="Widgets.Slider.InteractionModeDescription" xml:space="preserve">
     <value>पूर्ण मोड में जहाँ छूते हैं वहीं मान चला जाता है। सापेक्ष मोड में मान वहीं रहता है और खींचने की दूरी के अनुसार बदलता है।</value>
   </data>
+  <data name="Widgets.Slider.FillOrigin" xml:space="preserve">
+    <value>भराव की शुरुआत</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginDescription" xml:space="preserve">
+    <value>स्लाइडर का भराव कहाँ से शुरू होता है। बीच का विकल्प पैन और बैलेंस नियंत्रण के लिए उपयुक्त है: भराव दोनों ओर हैंडल की तरफ़ बढ़ता है।</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginStart" xml:space="preserve">
+    <value>शुरुआत</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginCenter" xml:space="preserve">
+    <value>बीच</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginValue" xml:space="preserve">
+    <value>कस्टम मान</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginValueLabel" xml:space="preserve">
+    <value>शुरुआती मान</value>
+  </data>
   <data name="Widgets.Slider.LegacyActionBindingNotice" xml:space="preserve">
     <value>इस स्लाइडर में पुराने संस्करण की एक क्रिया बाइंडिंग अभी भी है। यह अब उपयोग नहीं होती और अगली बार सहेजने पर हटा दी जाएगी।</value>
   </data>

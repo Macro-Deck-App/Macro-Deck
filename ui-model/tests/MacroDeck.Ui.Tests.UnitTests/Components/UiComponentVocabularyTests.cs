@@ -65,7 +65,7 @@ public class UiComponentVocabularyTests
 		"endAngle",
 		"on", "selected",
 		"modifiers", "frame", "clip", "mask", "variants", "spans", "overflow", "anchor", "stream", "shadow",
-		"trackColor"
+		"trackColor", "origin"
 	];
 
 	private static readonly string[] _expectedIconsVersion1 =
@@ -476,6 +476,7 @@ public class UiComponentVocabularyTests
 					LevelColor = "#3aa0ff",
 					Direction = UiComponentDirections.Vertical,
 					Interaction = UiComponentSliderInteractions.Relative,
+					Origin = 0.5,
 					Thickness = UiSize.FromBasis(0.12, 0.55),
 					Fill = true,
 					Events =

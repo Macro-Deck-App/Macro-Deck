@@ -23352,6 +23352,24 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
   <data name="Widgets.Slider.InteractionModeDescription" xml:space="preserve">
     <value>Absolu saute là où tu touches. Relatif laisse la valeur en place et la déplace selon la distance que tu fais glisser.</value>
   </data>
+  <data name="Widgets.Slider.FillOrigin" xml:space="preserve">
+    <value>Remplir depuis</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginDescription" xml:space="preserve">
+    <value>Où commence le remplissage du curseur. Centre convient au panoramique et à la balance : le remplissage s'étend vers la poignée des deux côtés.</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginStart" xml:space="preserve">
+    <value>Début</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginCenter" xml:space="preserve">
+    <value>Centre</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginValue" xml:space="preserve">
+    <value>Valeur personnalisée</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginValueLabel" xml:space="preserve">
+    <value>Valeur de départ</value>
+  </data>
   <data name="Widgets.Slider.LegacyActionBindingNotice" xml:space="preserve">
     <value>Ce curseur contient encore une action liée héritée d'une version précédente. Elle n'est plus utilisée et sera supprimée au prochain enregistrement.</value>
   </data>

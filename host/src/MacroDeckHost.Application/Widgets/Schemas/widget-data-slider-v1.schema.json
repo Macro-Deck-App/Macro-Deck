@@ -18,6 +18,14 @@
       "enum": ["absolute", "relative", null],
       "description": "How a drag maps to the value. 'absolute' (also when absent or null) jumps to the pointer; 'relative' leaves the value where it is on press and moves it by the pointer's travel, the full track length spanning the full range."
     },
+    "fillOrigin": {
+      "enum": ["start", "center", "value", null],
+      "description": "Where the slider's fill starts. 'start' (also when absent, null or unknown) fills from the track's start; 'center' fills from the middle toward the thumb on either side; 'value' fills from 'fillOriginValue'. A missing or out-of-range value, or a range of zero, falls back to the start."
+    },
+    "fillOriginValue": {
+      "type": ["number", "null"],
+      "description": "The value the fill starts at while 'fillOrigin' is 'value', in the slider's own units. Clamped to the slider's range."
+    },
     "color": {
       "type": ["string", "null"],
       "description": "Color of the slider body/track (the fill is a lighter tint of it)."

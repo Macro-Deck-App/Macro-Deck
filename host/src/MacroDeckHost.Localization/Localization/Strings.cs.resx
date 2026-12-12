@@ -23352,6 +23352,24 @@ Tato přenosná kopie se neaktualizuje sama. Stáhněte přenosný ZIP z webu Ma
   <data name="Widgets.Slider.InteractionModeDescription" xml:space="preserve">
     <value>Absolutní režim nastaví hodnotu podle místa dotyku. Relativní režim hodnotu ponechá a posune ji o délku tažení.</value>
   </data>
+  <data name="Widgets.Slider.FillOrigin" xml:space="preserve">
+    <value>Vyplnit od</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginDescription" xml:space="preserve">
+    <value>Kde začíná výplň posuvníku. Střed se hodí pro panorama a vyvážení: výplň pak roste k úchytu na obě strany.</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginStart" xml:space="preserve">
+    <value>Začátek</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginCenter" xml:space="preserve">
+    <value>Střed</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginValue" xml:space="preserve">
+    <value>Vlastní hodnota</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginValueLabel" xml:space="preserve">
+    <value>Počáteční hodnota</value>
+  </data>
   <data name="Widgets.Slider.LegacyActionBindingNotice" xml:space="preserve">
     <value>Tento posuvník stále obsahuje vazbu na akci ze starší verze. Už se nepoužívá a při příštím uložení bude odstraněna.</value>
   </data>

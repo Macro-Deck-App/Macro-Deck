@@ -81,6 +81,22 @@ sends neither `adjust` nor `change`.
 A reader that predates `interaction` ignores it and keeps the absolute behaviour, so the slider still
 works, only without the grab.
 
+## Fill from a point
+
+```csharp
+Origin = 0.5,
+```
+
+By default the fill runs from the track's start to the level. `Origin` moves where it starts: at `0.5` it
+grows from the middle toward the thumb, to the left or right on a horizontal slider and down or up on a
+vertical one, as a pan or balance control does. When the level equals the origin there is no fill. Between
+the ends, a short tick across the track marks the origin. Only the paint changes: the level, the step and
+every event are the same as without it.
+
+A reader that predates `origin` ignores it and fills from the start, without the tick. If the fallback is a
+range bar, give it the same span (`Start` the smaller and `End` the larger of origin and level) so a reader
+without `ui.slider` shows it too.
+
 ## Colour and fallback
 
 ```csharp
@@ -99,6 +115,7 @@ A reader without `ui.slider` draws the fallback, here the same level as a read-o
 | `LevelColor` (`levelColor`) | `#rrggbb` | The reader's own accent colour | The filled span's colour. |
 | `Direction` (`direction`) | `horizontal`, `vertical` | `horizontal` - unlike `ui.stack` | The axis the level travels along. |
 | `Interaction` (`interaction`) | `relative` | Absolute: the level jumps to the pointer | How a pointer maps to the level - see [Relative drag](#relative-drag). An unknown value reads as absent. |
+| `Origin` (`origin`) | `0..1` | `0`, the track's start | Where the filled span starts - see [Fill from a point](#fill-from-a-point). Clamped to `0..1`; `0` or less is the same as absent. |
 | `Thickness` (`thickness`) | length | Left to the reader | The drawn track's thickness on the cross axis. |
 
 `LevelColor` is a literal colour, not a theme role - see [Colours and text](/ui/concepts/theming/).
@@ -159,7 +176,13 @@ overlaps the space around it. See [Sizing](/ui/concepts/sizing/).
   The press step and the ends are described under
   [Stepping a Slider](/features/devices/#stepping-a-slider). Keyboard and deck-input activation in the
   Macro Deck clients leaves a slider alone.
-- **Geometry is normative:** the track and thumb are implemented exactly; the fixtures in
+- **Origin:** the filled span runs from the smaller to the larger of `origin` and `level`, measured along the
+  drawn track, which is inset from each end of the box by `0.28 * thickness`. For an origin strictly between
+  `0` and `1` the reader draws a tick `0.2 * thickness` along the axis and `1.6 * thickness` across, with
+  round ends, in its secondary text colour, centred on the cross axis at
+  `inset + origin * (length - 2 * inset)` from the leading edge, above the fill and below the thumb. It
+  takes no input.
+- **Geometry is normative:** the track, the origin tick and the thumb are implemented exactly; the fixtures in
   `ui-model/fixtures/component-profile/` resolve both at two sizes.
 
 ## See also

@@ -61,6 +61,35 @@ export function sliderLevel(node: UiNode): number {
   return clampUnit(nodeNumber(node, UiComponentProperties.Level) ?? 0);
 }
 
+export function sliderOrigin(node: UiNode): number | null {
+  const origin = nodeNumber(node, UiComponentProperties.Origin);
+  if (origin === undefined) return null;
+  const clamped = clampUnit(origin);
+  return clamped > 0 ? clamped : null;
+}
+
+export function sliderFillSpan(level: number, origin: number | null): { start: number; length: number } {
+  if (origin === null) return { start: 0, length: level };
+  return { start: Math.min(origin, level), length: Math.abs(level - origin) };
+}
+
+export function sliderHasOriginMark(origin: number | null): origin is number {
+  return origin !== null && origin < 1;
+}
+
+export function sliderOriginMarkLengthPx(thicknessPx: number): number {
+  return 0.2 * thicknessPx;
+}
+
+export function sliderOriginMarkAcrossPx(thicknessPx: number): number {
+  return 1.6 * thicknessPx;
+}
+
+export function sliderOriginMarkCentrePx(origin: number, extentPx: number, thicknessPx: number): number {
+  const inset = sliderTrackInsetPx(thicknessPx);
+  return inset + origin * (extentPx - 2 * inset);
+}
+
 export function sliderLevelColor(node: UiNode): string {
   return nodeHexColor(node, UiComponentProperties.LevelColor) ?? 'var(--color-accent)';
 }

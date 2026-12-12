@@ -23372,6 +23372,24 @@ Macro Deck 웹사이트에서 다운로드한 후 설치한 AppImage, DEB 또는
   <data name="Widgets.Slider.InteractionModeDescription" xml:space="preserve">
     <value>절대값 모드는 터치한 위치로 바로 이동합니다. 상대값 모드는 값을 그대로 두고 드래그한 만큼 이동합니다.</value>
   </data>
+  <data name="Widgets.Slider.FillOrigin" xml:space="preserve">
+    <value>채우기 시작 위치</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginDescription" xml:space="preserve">
+    <value>슬라이더 채우기가 시작되는 위치입니다. 가운데는 팬과 밸런스 조절에 적합하며, 채우기가 양쪽 모두 핸들 쪽으로 늘어납니다.</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginStart" xml:space="preserve">
+    <value>시작</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginCenter" xml:space="preserve">
+    <value>가운데</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginValue" xml:space="preserve">
+    <value>사용자 지정 값</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginValueLabel" xml:space="preserve">
+    <value>시작 값</value>
+  </data>
   <data name="Widgets.Slider.LegacyActionBindingNotice" xml:space="preserve">
     <value>이 슬라이더에는 이전 버전의 액션 바인딩이 남아 있습니다. 더 이상 사용되지 않으며 다음 저장 시 제거됩니다.</value>
   </data>

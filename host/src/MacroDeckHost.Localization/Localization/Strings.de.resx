@@ -23350,6 +23350,24 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
   <data name="Widgets.Slider.InteractionModeDescription" xml:space="preserve">
     <value>Absolut springt dorthin, wo du tippst. Relativ lässt den Wert stehen und verschiebt ihn um die Strecke, die du ziehst.</value>
   </data>
+  <data name="Widgets.Slider.FillOrigin" xml:space="preserve">
+    <value>Füllen ab</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginDescription" xml:space="preserve">
+    <value>Wo die Füllung des Schiebereglers beginnt. Mitte passt zu Panorama und Balance: Die Füllung wächst dann auf beiden Seiten zum Griff hin.</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginStart" xml:space="preserve">
+    <value>Anfang</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginCenter" xml:space="preserve">
+    <value>Mitte</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginValue" xml:space="preserve">
+    <value>Eigener Wert</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginValueLabel" xml:space="preserve">
+    <value>Startwert</value>
+  </data>
   <data name="Widgets.Slider.LegacyActionBindingNotice" xml:space="preserve">
     <value>Dieser Schieberegler enthält noch eine Aktionsbindung aus einer älteren Version. Sie wird nicht mehr verwendet und beim nächsten Speichern entfernt.</value>
   </data>

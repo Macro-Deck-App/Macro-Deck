@@ -23379,6 +23379,24 @@ This portable copy does not update itself. Download the portable ZIP from the Ma
   <data name="Widgets.Slider.InteractionModeDescription" xml:space="preserve">
     <value>Absolute jumps to where you touch. Relative leaves the value in place and moves it by how far you drag.</value>
   </data>
+  <data name="Widgets.Slider.FillOrigin" xml:space="preserve">
+    <value>Fill from</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginDescription" xml:space="preserve">
+    <value>Where the slider's fill starts. Center suits pan and balance controls: the fill then grows toward the handle on either side.</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginStart" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginCenter" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginValue" xml:space="preserve">
+    <value>Custom value</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginValueLabel" xml:space="preserve">
+    <value>Start value</value>
+  </data>
   <data name="Widgets.Slider.LegacyActionBindingNotice" xml:space="preserve">
     <value>This slider still carries an action binding from an older version. It is no longer used and is removed the next time you save.</value>
   </data>

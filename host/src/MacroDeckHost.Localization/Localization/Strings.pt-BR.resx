@@ -23372,6 +23372,24 @@ Esta cópia portátil não se atualiza sozinha. Baixe o ZIP portátil no site do
   <data name="Widgets.Slider.InteractionModeDescription" xml:space="preserve">
     <value>O modo absoluto salta para onde você toca. O relativo mantém o valor no lugar e o altera conforme o quanto você arrasta.</value>
   </data>
+  <data name="Widgets.Slider.FillOrigin" xml:space="preserve">
+    <value>Preencher a partir de</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginDescription" xml:space="preserve">
+    <value>Onde o preenchimento do controle começa. Centro é ideal para pan e balanço: o preenchimento cresce em direção à alça dos dois lados.</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginStart" xml:space="preserve">
+    <value>Início</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginCenter" xml:space="preserve">
+    <value>Centro</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginValue" xml:space="preserve">
+    <value>Valor personalizado</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginValueLabel" xml:space="preserve">
+    <value>Valor inicial</value>
+  </data>
   <data name="Widgets.Slider.LegacyActionBindingNotice" xml:space="preserve">
     <value>Este controle ainda tem uma vinculação de ação de uma versão anterior. Ela não é mais usada e será removida na próxima vez que você salvar.</value>
   </data>

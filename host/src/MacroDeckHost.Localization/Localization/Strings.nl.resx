@@ -23372,6 +23372,24 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
   <data name="Widgets.Slider.InteractionModeDescription" xml:space="preserve">
     <value>Absoluut springt naar waar je aanraakt. Relatief laat de waarde staan en verplaatst die met de afstand die je sleept.</value>
   </data>
+  <data name="Widgets.Slider.FillOrigin" xml:space="preserve">
+    <value>Vullen vanaf</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginDescription" xml:space="preserve">
+    <value>Waar de vulling van de schuifregelaar begint. Midden past bij pan- en balansregelaars: de vulling groeit dan aan beide kanten naar de knop toe.</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginStart" xml:space="preserve">
+    <value>Begin</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginCenter" xml:space="preserve">
+    <value>Midden</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginValue" xml:space="preserve">
+    <value>Aangepaste waarde</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginValueLabel" xml:space="preserve">
+    <value>Beginwaarde</value>
+  </data>
   <data name="Widgets.Slider.LegacyActionBindingNotice" xml:space="preserve">
     <value>Deze schuifregelaar heeft nog een actiekoppeling uit een oudere versie. Die wordt niet meer gebruikt en wordt de volgende keer dat je opslaat verwijderd.</value>
   </data>
