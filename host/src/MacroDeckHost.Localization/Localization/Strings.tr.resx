@@ -23405,6 +23405,24 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
   <data name="Widgets.Slider.InteractionModeDescription" xml:space="preserve">
     <value>Mutlak, dokunduğunuz yere atlar. Göreli, değeri yerinde bırakır ve sürüklediğiniz mesafe kadar değiştirir.</value>
   </data>
+  <data name="Widgets.Slider.FillOrigin" xml:space="preserve">
+    <value>Doldurma başlangıcı</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginDescription" xml:space="preserve">
+    <value>Kaydırıcı dolgusunun başladığı yer. Orta, pan ve denge kontrolleri için uygundur: dolgu her iki yönde de tutamağa doğru büyür.</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginStart" xml:space="preserve">
+    <value>Başlangıç</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginCenter" xml:space="preserve">
+    <value>Orta</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginValue" xml:space="preserve">
+    <value>Özel değer</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginValueLabel" xml:space="preserve">
+    <value>Başlangıç değeri</value>
+  </data>
   <data name="Widgets.Slider.LegacyActionBindingNotice" xml:space="preserve">
     <value>Bu kaydırıcı hâlâ eski bir sürümden bir eylem bağlamasını taşıyor. Artık kullanılmıyor ve bir sonraki kaydetmenizde kaldırılacak.</value>
   </data>

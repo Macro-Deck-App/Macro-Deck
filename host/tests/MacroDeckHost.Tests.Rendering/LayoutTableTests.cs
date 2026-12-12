@@ -39,7 +39,7 @@ public sealed partial class LayoutTableTests
 	private static readonly Dictionary<string, string[]> _proseTableKeys = new(StringComparer.Ordinal)
 	{
 		["conformance-action-button-layout.json"] = ["artwork", "ring", "press", "label"],
-		["conformance-slider-layout.json"] = ["interactiveSurface", "fillColor", "thumb"],
+		["conformance-slider-layout.json"] = ["interactiveSurface", "fillColor", "thumb", "origin"],
 		["conformance-music-player-layout.json"] = ["progressResolution", "barFraction", "fillColor"]
 	};
 
@@ -501,6 +501,33 @@ public sealed partial class LayoutTableTests
 				break;
 			case "fillPainted":
 				checks.Flag(key, value.GetBoolean(), SliderFill(element) > 0);
+				break;
+			case "fillOffset":
+				checks.Number(key,
+					value,
+					StylePx(Part(element, "widget-slider-fill"), Vertical(element) ? "bottom" : "left")
+					/ 100
+					* SliderLength(element));
+				break;
+			case "originMark":
+				checks.Flag(key, value.GetBoolean(), Find(element, "widget-slider-origin") is not null);
+				break;
+			case "originMarkCentre":
+				var mark = Part(element, "widget-slider-origin");
+				checks.Number(key,
+					value,
+					StylePx(mark, Vertical(element) ? "bottom" : "left")
+					+ StylePx(mark, Vertical(element) ? "height" : "width") / 2);
+				break;
+			case "originMarkLength":
+				checks.Number(key,
+					value,
+					StylePx(Part(element, "widget-slider-origin"), Vertical(element) ? "height" : "width"));
+				break;
+			case "originMarkAcross":
+				checks.Number(key,
+					value,
+					StylePx(Part(element, "widget-slider-origin"), Vertical(element) ? "width" : "height"));
 				break;
 			case "fillFrom":
 				CheckFillFrom(node, value.GetString()!, checks);

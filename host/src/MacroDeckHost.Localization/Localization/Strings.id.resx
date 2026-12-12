@@ -23405,6 +23405,24 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
   <data name="Widgets.Slider.InteractionModeDescription" xml:space="preserve">
     <value>Absolut melompat ke titik yang Anda sentuh. Relatif membiarkan nilai tetap dan menggesernya sesuai jarak seret.</value>
   </data>
+  <data name="Widgets.Slider.FillOrigin" xml:space="preserve">
+    <value>Isi dari</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginDescription" xml:space="preserve">
+    <value>Tempat isian penggeser dimulai. Tengah cocok untuk kontrol pan dan keseimbangan: isian tumbuh ke arah pegangan di kedua sisi.</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginStart" xml:space="preserve">
+    <value>Awal</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginCenter" xml:space="preserve">
+    <value>Tengah</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginValue" xml:space="preserve">
+    <value>Nilai kustom</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginValueLabel" xml:space="preserve">
+    <value>Nilai awal</value>
+  </data>
   <data name="Widgets.Slider.LegacyActionBindingNotice" xml:space="preserve">
     <value>Penggeser ini masih memiliki pengikatan aksi dari versi lama. Pengikatan ini tidak lagi digunakan dan akan dihapus saat Anda menyimpan berikutnya.</value>
   </data>

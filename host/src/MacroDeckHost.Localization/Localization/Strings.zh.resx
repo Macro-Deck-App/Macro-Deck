@@ -23387,6 +23387,24 @@ Macro Deck 是通过 APT 软件源安装的，因此新版本在那里发布后�
   <data name="Widgets.Slider.InteractionModeDescription" xml:space="preserve">
     <value>“绝对”会跳到你触摸的位置。“相对”会让值保持原位，并按你拖动的距离来移动它。</value>
   </data>
+  <data name="Widgets.Slider.FillOrigin" xml:space="preserve">
+    <value>填充起点</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginDescription" xml:space="preserve">
+    <value>滑块填充开始的位置。居中适合声像和平衡控制：填充会从中间向两侧的手柄延伸。</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginStart" xml:space="preserve">
+    <value>起点</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginCenter" xml:space="preserve">
+    <value>居中</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginValue" xml:space="preserve">
+    <value>自定义值</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginValueLabel" xml:space="preserve">
+    <value>起始值</value>
+  </data>
   <data name="Widgets.Slider.LegacyActionBindingNotice" xml:space="preserve">
     <value>此滑块仍带有来自旧版本的动作绑定。它已不再使用，并会在你下次保存时被移除。</value>
   </data>

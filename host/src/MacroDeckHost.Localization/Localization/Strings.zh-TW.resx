@@ -23405,6 +23405,24 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
   <data name="Widgets.Slider.InteractionModeDescription" xml:space="preserve">
     <value>絕對模式會直接跳到觸碰的位置。相對模式則保持目前數值，依拖曳距離移動。</value>
   </data>
+  <data name="Widgets.Slider.FillOrigin" xml:space="preserve">
+    <value>填滿起點</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginDescription" xml:space="preserve">
+    <value>滑桿填滿開始的位置。置中適合聲像與平衡控制：填滿會從中間朝兩側的把手延伸。</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginStart" xml:space="preserve">
+    <value>起點</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginCenter" xml:space="preserve">
+    <value>置中</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginValue" xml:space="preserve">
+    <value>自訂值</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginValueLabel" xml:space="preserve">
+    <value>起始值</value>
+  </data>
   <data name="Widgets.Slider.LegacyActionBindingNotice" xml:space="preserve">
     <value>此滑桿仍保留舊版本的動作繫結。目前已不再使用，下次儲存時將會移除。</value>
   </data>

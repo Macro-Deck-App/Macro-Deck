@@ -23405,6 +23405,24 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
   <data name="Widgets.Slider.InteractionModeDescription" xml:space="preserve">
     <value>絶対: タッチした位置に値が移動します。相対: 値はそのままで、ドラッグした距離だけ移動します。</value>
   </data>
+  <data name="Widgets.Slider.FillOrigin" xml:space="preserve">
+    <value>塗りつぶしの開始位置</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginDescription" xml:space="preserve">
+    <value>スライダーの塗りつぶしが始まる位置です。中央はパンやバランスの操作に適しており、塗りつぶしはどちら側にもつまみに向かって伸びます。</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginStart" xml:space="preserve">
+    <value>開始</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginCenter" xml:space="preserve">
+    <value>中央</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginValue" xml:space="preserve">
+    <value>カスタム値</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginValueLabel" xml:space="preserve">
+    <value>開始値</value>
+  </data>
   <data name="Widgets.Slider.LegacyActionBindingNotice" xml:space="preserve">
     <value>このスライダーには、古いバージョンのアクションバインドが残っています。現在は使用されておらず、次回保存時に削除されます。</value>
   </data>

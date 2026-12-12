@@ -783,11 +783,21 @@ public sealed record UiVideoStream : UiComponentLeaf
 /// <item>The track spans the element's full extent along <see cref="Direction" />, is
 /// <see cref="Thickness" /> across, is centred on the cross axis, and has fully rounded ends.</item>
 /// <item>The unfilled track is painted in the reader's tertiary surface colour.</item>
-/// <item>The filled span runs from the track's start to <see cref="Level" /> of its length, painted flat
-/// in <see cref="LevelColor" />, or in the reader's <b>accent</b> colour when that is absent. It carries
-/// the track's own fully rounded ends, so a span short of the end still reads as a pill rather than a
-/// cut-off block. A <see cref="Level" /> of <c>0</c> paints nothing - not a rounded stub one radius
-/// wide.</item>
+/// <item>The filled span runs from <see cref="Origin" /> to <see cref="Level" /> of the track's length,
+/// whichever of the two is smaller to whichever is larger, painted flat in <see cref="LevelColor" />, or in
+/// the reader's <b>accent</b> colour when that is absent. Without an origin that is from the track's start
+/// to the level. It carries the track's own fully rounded ends, so a span short of the end still reads as
+/// a pill rather than a cut-off block. A span of zero length - a <see cref="Level" /> of <c>0</c> without
+/// an origin, or a level equal to the origin - paints nothing, not a rounded stub one radius wide. Both
+/// the start and the length are measured along the drawn track, which is inset from each end of the box
+/// by <c>0.28 * Thickness</c>.</item>
+/// <item>When <see cref="Origin" /> lies strictly between <c>0</c> and <c>1</c>, an <b>origin tick</b>
+/// marks it: a bar <c>0.2 * Thickness</c> along the axis and <c>1.6 * Thickness</c> across, with fully
+/// rounded ends, centred on the cross axis and painted in the reader's secondary text colour. Its centre
+/// lies <c>inset + Origin * (extent - 2 * inset)</c> from the leading edge of the box - the point the
+/// filled span starts from - where <c>inset</c> is <c>0.28 * Thickness</c> and <c>extent</c> is the box's
+/// length along the axis. It is drawn above the track and the filled span and below the thumb, and it
+/// takes no part in interaction. An origin of <c>0</c> or <c>1</c> draws no tick.</item>
 /// <item>A <b>thumb</b> is drawn at <see cref="Level" />, and it is what makes the element read as
 /// something to take hold of rather than a bar that happens to move. It is a filled disc of radius
 /// <c>1.25 * Thickness</c> in the reader's primary text colour - not in <see cref="LevelColor" />,
@@ -855,6 +865,13 @@ public sealed record UiSlider : UiComponentLeaf
 	/// it through to its styling layer.</summary>
 	public UiValue<string> LevelColor { get; init; }
 
+	/// <summary>Where the filled span starts, as a fraction of the track in <c>0..1</c>: <c>0.5</c> fills
+	/// from the centre toward the thumb on either side, as a pan or balance control does. Absent, or any
+	/// value at or below <c>0</c>, means the track's start - exactly the slider without this property. Values
+	/// outside <c>0..1</c> are clamped. It changes only the paint: <see cref="Level" />, <see cref="Step" />
+	/// and every event stay the same. A reader that predates the key fills from the start.</summary>
+	public UiValue<double> Origin { get; init; }
+
 	/// <summary>The axis the level travels along - see <see cref="UiComponentDirections" />. Absent means
 	/// <see cref="UiComponentDirections.Horizontal" />.</summary>
 	public UiValue<string> Direction { get; init; }
@@ -882,6 +899,7 @@ public sealed record UiSlider : UiComponentLeaf
 		properties.Set(UiComponentProperties.LevelColor, LevelColor);
 		properties.Set(UiComponentProperties.Direction, Direction);
 		properties.Set(UiComponentProperties.Interaction, Interaction);
+		properties.Set(UiComponentProperties.Origin, Origin);
 		properties.Set(UiComponentProperties.Thickness, Thickness.Value);
 	}
 }

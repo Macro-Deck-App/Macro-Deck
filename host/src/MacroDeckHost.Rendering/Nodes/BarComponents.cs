@@ -110,6 +110,20 @@ internal static class BarComponents
 		fill.SetClassName("widget-slider-fill");
 		fill.SetStyle("border-radius", NodeScope.Px(thickness / 2));
 		fill.SetStyle("background", Layouts.LevelColor(node));
+		var extent = (vertical ? scope.Box.Height ?? thickness : scope.Box.Width) ?? 0;
+		var origin = Origin(node);
+		if (origin is > 0 and < 1)
+		{
+			var mark = scope.Part("sliderOriginMark", "div");
+			mark.SetClassName("widget-slider-origin");
+			var length = 0.2 * thickness;
+			var centre = 0.28 * thickness + origin.Value * (extent - 2 * 0.28 * thickness);
+			mark.SetStyle(vertical ? "height" : "width", NodeScope.Px(length));
+			mark.SetStyle(vertical ? "width" : "height", NodeScope.Px(1.6 * thickness));
+			mark.SetStyle("border-radius", NodeScope.Px(length / 2));
+			mark.SetStyle(vertical ? "bottom" : "left", NodeScope.Px(centre - length / 2));
+		}
+
 		var thumb = scope.Part("sliderThumb", "div");
 		thumb.SetClassName("widget-slider-thumb");
 		var stroke = 0.28 * thickness;
@@ -117,10 +131,23 @@ internal static class BarComponents
 		thumb.SetStyle("width", NodeScope.Px(diameter));
 		thumb.SetStyle("height", NodeScope.Px(diameter));
 		thumb.SetStyle("border", $"{NodeScope.Num(stroke)}px solid var(--color-bg-secondary)");
-		var extent = (vertical ? scope.Box.Height ?? thickness : scope.Box.Width) ?? 0;
 		var level = Layouts.Level(node);
-		fill.SetStyle(vertical ? "height" : "width", $"{NodeScope.Num(level * 100)}%");
+		var start = origin is null ? 0 : Math.Min(origin.Value, level);
+		var span = origin is null ? level : Math.Abs(level - origin.Value);
+		fill.SetStyle(vertical ? "height" : "width", $"{NodeScope.Num(span * 100)}%");
+		if (origin is not null)
+		{
+			fill.SetStyle(vertical ? "bottom" : "left", $"{NodeScope.Num(start * 100)}%");
+		}
+
 		thumb.SetStyle(vertical ? "bottom" : "left", NodeScope.Px(ThumbOffset(level, extent, thickness)));
+	}
+
+	private static double? Origin(UiNode node)
+	{
+		return node.Number("origin") is { } origin && Layouts.ClampUnit(origin) is > 0 and var clamped
+			? clamped
+			: null;
 	}
 
 	private static double ThumbOffset(double level, double extent, double thickness)

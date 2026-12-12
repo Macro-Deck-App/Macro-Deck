@@ -23405,6 +23405,24 @@
   <data name="Widgets.Slider.InteractionModeDescription" xml:space="preserve">
     <value>المطلق ينتقل إلى النقطة التي تلمسها. النسبي يُبقي القيمة في مكانها ويحركها بمقدار السحب.</value>
   </data>
+  <data name="Widgets.Slider.FillOrigin" xml:space="preserve">
+    <value>بدء التعبئة من</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginDescription" xml:space="preserve">
+    <value>موضع بدء تعبئة شريط التمرير. يناسب المنتصف التحكم في التوزيع والتوازن، إذ تمتد التعبئة نحو المقبض في الاتجاهين.</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginStart" xml:space="preserve">
+    <value>البداية</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginCenter" xml:space="preserve">
+    <value>المنتصف</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginValue" xml:space="preserve">
+    <value>قيمة مخصصة</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginValueLabel" xml:space="preserve">
+    <value>قيمة البداية</value>
+  </data>
   <data name="Widgets.Slider.LegacyActionBindingNotice" xml:space="preserve">
     <value>ما زال شريط التمرير هذا يحمل ربط إجراء من إصدار أقدم. لم يعد يُستخدم وسيُزال عند الحفظ التالي.</value>
   </data>

@@ -85,6 +85,7 @@ export const UiComponentProperties = {
   SecondaryOpacity: 'secondaryOpacity',
   SecondaryTint: 'secondaryTint',
   SecondaryPlacement: 'secondaryPlacement',
+  Origin: 'origin',
 } as const;
 
 export const UI_COMPONENT_PROPERTIES_WELL_KNOWN: readonly string[] =

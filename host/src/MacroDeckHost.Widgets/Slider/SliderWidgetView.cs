@@ -73,6 +73,27 @@ internal static class SliderWidgetView
 		return fraction > 0 && fraction <= 1 ? fraction : null;
 	}
 
+	internal static double? ComputeOrigin(SliderWidgetData config, SliderWidgetReadout readout)
+	{
+		var (min, max) = IsBound(config) ? (readout.Min, readout.Max) : (config.Min, config.Max);
+		if (max <= min)
+		{
+			return null;
+		}
+
+		switch (config.FillOrigin)
+		{
+			case SliderFillOrigin.Center:
+				return 0.5;
+			case SliderFillOrigin.Value when config.FillOriginValue is { } value:
+				var fraction = Math.Clamp((value - min) / (max - min), 0, 1);
+
+				return fraction > 0 ? fraction : null;
+			default:
+				return null;
+		}
+	}
+
 	private static List<UiElement> BuildHorizontalChildren(
 		SliderWidgetData config,
 		UiState<SliderWidgetReadout> state,
@@ -265,6 +286,8 @@ internal static class SliderWidgetView
 		// across, so a heavier track would swallow it.
 		var thickness = isVertical ? UiSize.FromBasis(0.11, 0.35) : UiSize.FromBasis(0.09, 0.4);
 		var level = LevelValue(config, state);
+		var origin = UiValue.Optional(()
+			=> ComputeOrigin(config, state.Value) is { } fraction ? UiValue.Of(fraction) : UiValue.None<double>());
 		var fallbackColor = UiValue.From(()
 			=> TrackColor(config, state.Value, accent.Value, stateColor?.Value) ?? DefaultAccent);
 
@@ -277,6 +300,7 @@ internal static class SliderWidgetView
 				? UiValue.Of(UiComponentSliderInteractions.Relative)
 				: UiValue.None<string>(),
 			Level = level,
+			Origin = origin,
 			Step = StepValue(config, state),
 			LevelColor = UiValue.Optional(()
 				=> ColorValue(TrackColor(config, state.Value, accent.Value, stateColor?.Value))),
@@ -286,8 +310,8 @@ internal static class SliderWidgetView
 			{
 				Key = "trackFallback",
 				Thickness = thickness,
-				Start = 0,
-				End = level,
+				Start = UiValue.From(() => FallbackSpan(config, state.Value).Start),
+				End = UiValue.From(() => FallbackSpan(config, state.Value).End),
 				StartColor = fallbackColor,
 				EndColor = fallbackColor
 			}
@@ -325,6 +349,14 @@ internal static class SliderWidgetView
 	private static UiValue<double> LevelValue(SliderWidgetData config, UiState<SliderWidgetReadout> state)
 	{
 		return IsBound(config) ? UiValue.From(() => ComputeLevel(state.Value)) : UiValue.Of(UnboundPreviewLevel);
+	}
+
+	private static (double Start, double End) FallbackSpan(SliderWidgetData config, SliderWidgetReadout readout)
+	{
+		var level = IsBound(config) ? ComputeLevel(readout) : UnboundPreviewLevel;
+		var origin = ComputeOrigin(config, readout) ?? 0;
+
+		return (Math.Min(origin, level), Math.Max(origin, level));
 	}
 
 	private static UiValue<double> StepValue(SliderWidgetData config, UiState<SliderWidgetReadout> state)

@@ -59,6 +59,8 @@ public class SliderWidgetConfigTests
 		host.ById("fontFamily").Change("Acme");
 		host.ById("orientation").Change("vertical");
 		host.ById("interaction").Change("relative");
+		host.ById("fillOrigin").Change("value");
+		host.ById("fillOriginValue").Change(-30);
 		host.ById("color").Change("#444444");
 		host.ById("labelColor").Change("#555555");
 		host.ById("backgroundColor").Change("#666666");
@@ -79,8 +81,39 @@ public class SliderWidgetConfigTests
 			Assert.That(composed.GetProperty("label").GetString(), Is.EqualTo("Master"));
 			Assert.That(composed.GetProperty("orientation").GetString(), Is.EqualTo("vertical"));
 			Assert.That(SliderWidgetData.Parse(composed).IsRelative, Is.True);
+			Assert.That(SliderWidgetData.Parse(composed).FillOrigin, Is.EqualTo(SliderFillOrigin.Value));
+			Assert.That(SliderWidgetData.Parse(composed).FillOriginValue, Is.EqualTo(-30));
 			Assert.That(composed.GetProperty("min").GetDouble(), Is.EqualTo(-60));
 			Assert.That(composed.GetProperty("border").GetProperty("style").GetString(), Is.EqualTo("comet"));
+		});
+	}
+
+	[Test]
+	public void The_fill_value_is_offered_only_for_a_custom_fill_and_starts_in_the_middle_of_the_range()
+	{
+		var host = Render(new { min = -100, max = 100 }, new VariableRegistry());
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(host.ById("fillOrigin").Text(UiConfigProperties.Value), Is.EqualTo("start"));
+			Assert.That(WidgetConfigTestSupport.IsVisible(host, "fillOriginValue"), Is.False);
+			Assert.That(host.ById("fillOriginValue").Number(UiConfigProperties.Value), Is.Zero);
+		});
+
+		host.ById("fillOrigin").Change("value");
+
+		Assert.That(WidgetConfigTestSupport.IsVisible(host, "fillOriginValue"), Is.True);
+	}
+
+	[Test]
+	public void A_stored_custom_fill_is_offered_as_stored()
+	{
+		var host = Render(new { fillOrigin = "value", fillOriginValue = 12.5 }, new VariableRegistry());
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(host.ById("fillOrigin").Text(UiConfigProperties.Value), Is.EqualTo("value"));
+			Assert.That(host.ById("fillOriginValue").Number(UiConfigProperties.Value), Is.EqualTo(12.5));
 		});
 	}
 
@@ -668,6 +701,8 @@ public class SliderWidgetConfigTests
 			["fontFaceId"] = host.ById("fontFaceId").Text(UiConfigProperties.Value),
 			["orientation"] = host.ById("orientation").Text(UiConfigProperties.Value),
 			["interaction"] = host.ById("interaction").Text(UiConfigProperties.Value),
+			["fillOrigin"] = host.ById("fillOrigin").Text(UiConfigProperties.Value),
+			["fillOriginValue"] = host.ById("fillOriginValue").Number(UiConfigProperties.Value),
 			["color"] = host.ById("color").Text(UiConfigProperties.Value),
 			["labelColor"] = host.ById("labelColor").Text(UiConfigProperties.Value),
 			["backgroundColor"] = host.ById("backgroundColor").Text(UiConfigProperties.Value),

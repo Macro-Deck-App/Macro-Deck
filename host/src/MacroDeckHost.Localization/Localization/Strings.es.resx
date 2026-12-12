@@ -23385,6 +23385,24 @@ Esta copia portátil no se actualiza sola. Descarga el ZIP portátil desde el si
   <data name="Widgets.Slider.InteractionModeDescription" xml:space="preserve">
     <value>Absoluto salta a donde tocas. Relativo deja el valor donde está y lo mueve según lo que arrastres.</value>
   </data>
+  <data name="Widgets.Slider.FillOrigin" xml:space="preserve">
+    <value>Rellenar desde</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginDescription" xml:space="preserve">
+    <value>Dónde empieza el relleno del control deslizante. Centro sirve para paneo y balance: el relleno crece hacia el tirador a ambos lados.</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginStart" xml:space="preserve">
+    <value>Inicio</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginCenter" xml:space="preserve">
+    <value>Centro</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginValue" xml:space="preserve">
+    <value>Valor personalizado</value>
+  </data>
+  <data name="Widgets.Slider.FillOriginValueLabel" xml:space="preserve">
+    <value>Valor inicial</value>
+  </data>
   <data name="Widgets.Slider.LegacyActionBindingNotice" xml:space="preserve">
     <value>Este deslizador todavía tiene una acción vinculada de una versión anterior. Ya no se usa y se elimina la próxima vez que guardes.</value>
   </data>

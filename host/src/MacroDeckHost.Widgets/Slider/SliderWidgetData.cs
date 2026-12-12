@@ -22,6 +22,10 @@ public sealed record SliderWidgetData
 
 	public bool IsRelative { get; init; }
 
+	public SliderFillOrigin FillOrigin { get; init; }
+
+	public double? FillOriginValue { get; init; }
+
 	public string? Color { get; init; }
 
 	public string? LabelColor { get; init; }
@@ -84,6 +88,13 @@ public sealed record SliderWidgetData
 			Label = Trimmed(ReadString(data, "label")),
 			IsVertical = string.Equals(ReadString(data, "orientation"), "vertical", StringComparison.Ordinal),
 			IsRelative = string.Equals(ReadString(data, "interaction"), "relative", StringComparison.Ordinal),
+			FillOrigin = ReadString(data, "fillOrigin") switch
+			{
+				"center" => SliderFillOrigin.Center,
+				"value" => SliderFillOrigin.Value,
+				_ => SliderFillOrigin.Start
+			},
+			FillOriginValue = ReadDouble(data, "fillOriginValue"),
 			Color = WidgetColor.Normalize(ReadString(data, "color")),
 			LabelColor = WidgetColor.Normalize(ReadString(data, "labelColor")),
 			BackgroundColor = WidgetColor.NormalizeBackground(ReadString(data, "backgroundColor")),

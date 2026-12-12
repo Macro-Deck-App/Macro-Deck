@@ -63,6 +63,11 @@ the slider after it; you can change the title in the same dialog. **Skip** adds 
 and without a title, and it then uses its own widget variable `slider_value` until you pick one in the widget
 editor. Picking a variable there also names a slider that has no title yet.
 
+**Fill from** sets where the slider's fill starts. **Start** fills from the left, or from the bottom of a
+vertical slider. **Center** fills from the middle toward the handle, which suits a pan or balance control
+with a range such as -100 to 100. **Custom value** fills from a value you enter, in the slider's own units.
+A small tick marks where the fill starts when it is not at an end.
+
 ### Slider states
 
 **Color by state** gives a slider its own states, the way an Action Button has

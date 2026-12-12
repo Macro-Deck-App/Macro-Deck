@@ -634,7 +634,7 @@
   left: 0;
   top: 0;
   bottom: 0;
-  transition: width 80ms linear;
+  transition: width 80ms linear, left 80ms linear;
 }
 
 .widget-slider-vertical .widget-slider-fill {
@@ -642,7 +642,21 @@
   left: 0;
   right: 0;
   bottom: 0;
-  transition: height 80ms linear;
+  transition: height 80ms linear, bottom 80ms linear;
+}
+
+.widget-slider-origin {
+  position: absolute;
+  background: var(--color-text-secondary);
+  pointer-events: none;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.widget-slider-vertical .widget-slider-origin {
+  top: auto;
+  left: 50%;
+  transform: translateX(-50%);
 }
 
 .widget-slider-thumb {

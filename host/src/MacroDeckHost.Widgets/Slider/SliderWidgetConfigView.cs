@@ -67,6 +67,10 @@ internal static class SliderWidgetConfigView
 			return SliderRange.Resolve(Picked(variables, widgetId, valueVariable.Value), min.Value, max.Value);
 		}
 
+		var fillOrigin = new UiState<string>(WidgetConfigJson.ReadString(data, "fillOrigin") ?? "start");
+		var fillOriginValue = new UiState<double>(WidgetConfigJson.ReadDouble(data, "fillOriginValue")
+			?? (Range().Min + Range().Max) / 2);
+
 		return new UiWidgetConfiguration
 		{
 			Key = "root",
@@ -198,6 +202,28 @@ internal static class SliderWidgetConfigView
 											UiOption.Of("absolute", AppStrings.Widgets.Slider.InteractionAbsolute()),
 											UiOption.Of("relative", AppStrings.Widgets.Slider.InteractionRelative())
 										])
+									},
+									new UiChoiceInput
+									{
+										Key = "fillOrigin",
+										Label = AppStrings.Widgets.Slider.FillOrigin(),
+										Description = AppStrings.Widgets.Slider.FillOriginDescription(),
+										Binding = Bind.To(fillOrigin),
+										Options = UiValue.Of<IReadOnlyList<UiOption>>([
+											UiOption.Of("start", AppStrings.Widgets.Slider.FillOriginStart()),
+											UiOption.Of("center", AppStrings.Widgets.Slider.FillOriginCenter()),
+											UiOption.Of("value", AppStrings.Widgets.Slider.FillOriginValue())
+										])
+									},
+									new UiNumberInput
+									{
+										Key = "fillOriginValue",
+										Label = AppStrings.Widgets.Slider.FillOriginValueLabel(),
+										Binding = Bind.To(fillOriginValue),
+										Min = UiValue.From(() => Range().Min),
+										Max = UiValue.From(() => Range().Max),
+										VisibleWhen = new UiVisibleWhen
+											{ ParameterName = "fillOrigin", Values = ["value"] }
 									},
 									// Colours reset to unset, not a literal hex: a blank value follows the theme,
 									// so clearing never pins today's accent into the widget.
