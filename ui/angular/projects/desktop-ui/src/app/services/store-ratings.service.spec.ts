@@ -2,7 +2,7 @@ import { provideZonelessChangeDetection, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Observable, Subject } from 'rxjs';
 
-import { GetStoreInstallsResponse, GetStoreRatingsResponse } from '@macro-deck/runtime';
+import { GetStoreInstallsResponse, GetStoreQualityScoresResponse, GetStoreRatingsResponse } from '@macro-deck/runtime';
 import { ApiService } from '@shared';
 import { StoreRatingsService } from './store-ratings.service';
 
@@ -22,9 +22,17 @@ describe('StoreRatingsService', () => {
     return { available: true, installs: Object.fromEntries(ids.map(id => [id, 1234])) };
   }
 
+  function qualityScoresFor(ids: readonly string[]): GetStoreQualityScoresResponse {
+    return {
+      available: true,
+      scores: Object.fromEntries(ids.map(id => [id, { score: 87, classification: 'Excellent' as const }])),
+    };
+  }
+
   beforeEach(() => {
     notifications = new Map();
-    api = jasmine.createSpyObj<ApiService>('ApiService', ['getStoreRatings', 'getStoreInstalls', 'onNotification']);
+    api = jasmine.createSpyObj<ApiService>('ApiService',
+      ['getStoreRatings', 'getStoreInstalls', 'getStoreQualityScores', 'onNotification']);
     Object.defineProperty(api, 'connectionStateSignal', { value: signal('disconnected') });
     api.onNotification.and.callFake((method: string) => {
       let subject = notifications.get(method);
@@ -36,6 +44,7 @@ describe('StoreRatingsService', () => {
     });
     api.getStoreRatings.and.callFake(async ids => ratingsFor(ids));
     api.getStoreInstalls.and.callFake(async ids => installsFor(ids));
+    api.getStoreQualityScores.and.callFake(async ids => qualityScoresFor(ids));
 
     TestBed.configureTestingModule({
       providers: [provideZonelessChangeDetection(), { provide: ApiService, useValue: api }],
@@ -162,5 +171,35 @@ describe('StoreRatingsService', () => {
     await service.ensure(['a']);
 
     expect(service.installs().has('a')).toBeFalse();
+  });
+
+  it('loads quality scores with ratings and keeps none for a package the platform does not score', async () => {
+    api.getStoreQualityScores.and.resolveTo({ available: true, scores: { a: { score: 87, classification: 'Excellent' } } });
+
+    await service.ensure(['a', 'b']);
+
+    expect(api.getStoreQualityScores).toHaveBeenCalledOnceWith(['a', 'b']);
+    expect(service.qualityScores().get('a')).toEqual({ score: 87, classification: 'Excellent' });
+    expect(service.qualityScores().has('b')).toBeFalse();
+  });
+
+  it('forgets quality scores when the catalog changes and loads them again', async () => {
+    await service.ensure(['a']);
+
+    notifications.get('StoreCatalogChangedEvent')!.next({});
+    expect(service.qualityScores().size).toBe(0);
+    await service.ensure(['a']);
+
+    expect(api.getStoreQualityScores).toHaveBeenCalledTimes(2);
+    expect(service.qualityScores().get('a')?.score).toBe(87);
+  });
+
+  it('keeps the store working without quality scores when they are unavailable', async () => {
+    api.getStoreQualityScores.and.resolveTo({ available: false, scores: {} });
+
+    await service.ensure(['a']);
+
+    expect(service.qualityScores().size).toBe(0);
+    expect(service.summary('a')).toEqual({ rating: 4, ratingCount: 3 });
   });
 });

@@ -86,6 +86,37 @@ internal sealed class StorePlatformClientTests
 	}
 
 	[Test]
+	public async Task Quality_scores_for_more_than_a_hundred_packages_are_requested_anonymously_in_batches_and_merged()
+	{
+		var ids = Enumerable.Range(1, 150).Select(number => $"com.acme.p{number}").ToList();
+		_handler.Respond = request =>
+		{
+			var requested = Uri.UnescapeDataString(request.RequestUri!.Query).Split('=')[1].Split(',');
+			return Json(requested.ToDictionary(id => id,
+				id => id == "com.acme.p150"
+					? new { score = (int?)87, classification = "Excellent" }
+					: new { score = (int?)null, classification = "NotRated" }));
+		};
+
+		var result = await _client.GetQualityScores(ids);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(result.Success, Is.True);
+			Assert.That(result.Value!.Keys, Is.EquivalentTo(ids));
+			Assert.That(result.Value!["com.acme.p150"], Is.EqualTo(new StorePlatformQualityScore(87, "Excellent")));
+			Assert.That(result.Value!["com.acme.p1"], Is.EqualTo(new StorePlatformQualityScore(null, "NotRated")));
+			Assert.That(_handler.Requests.Select(request => request.Uri.AbsolutePath),
+				Is.All.EqualTo("/api/v1/store/quality-scores"));
+			Assert.That(_handler.Requests.Select(request => request.Uri.Query.Split(',').Length),
+				Is.EqualTo(new[] { 100, 50 }));
+			Assert.That(_handler.Requests.All(request => request.Authorization is null),
+				Is.True,
+				"public reads must not carry the account token");
+		});
+	}
+
+	[Test]
 	public async Task The_creator_guidelines_are_read_anonymously_as_markdown()
 	{
 		_handler.Respond = _ => new HttpResponseMessage(HttpStatusCode.OK)

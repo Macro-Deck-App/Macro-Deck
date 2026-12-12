@@ -1,5 +1,5 @@
 import { Injectable, effect, inject, signal, untracked } from '@angular/core';
-import { StoreRatingSummaryBody } from '@macro-deck/runtime';
+import { StoreQualityScoreBody, StoreRatingSummaryBody } from '@macro-deck/runtime';
 import { ApiService } from '@shared';
 
 export const STORE_RATINGS_MAX_IDS_PER_REQUEST = 100;
@@ -16,9 +16,11 @@ export class StoreRatingsService {
 
   readonly ratings = signal<ReadonlyMap<string, StoreRatingSummaryBody>>(new Map());
   readonly installs = signal<ReadonlyMap<string, number>>(new Map());
+  readonly qualityScores = signal<ReadonlyMap<string, StoreQualityScoreBody>>(new Map());
 
   private readonly ratingsTrack: FetchTrack = { fetchedAt: new Map(), inFlight: new Set() };
   private readonly installsTrack: FetchTrack = { fetchedAt: new Map(), inFlight: new Set() };
+  private readonly qualityScoresTrack: FetchTrack = { fetchedAt: new Map(), inFlight: new Set() };
   private generation = 0;
 
   constructor() {
@@ -40,6 +42,7 @@ export class StoreRatingsService {
     await Promise.all([
       ...this.chunks(this.stale(this.ratingsTrack, packageIds, now)).map(chunk => this.fetchRatings(chunk)),
       ...this.chunks(this.stale(this.installsTrack, packageIds, now)).map(chunk => this.fetchInstalls(chunk)),
+      ...this.chunks(this.stale(this.qualityScoresTrack, packageIds, now)).map(chunk => this.fetchQualityScores(chunk)),
     ]);
   }
 
@@ -61,12 +64,13 @@ export class StoreRatingsService {
 
   private clear(): void {
     this.generation++;
-    for (const track of [this.ratingsTrack, this.installsTrack]) {
+    for (const track of [this.ratingsTrack, this.installsTrack, this.qualityScoresTrack]) {
       track.fetchedAt.clear();
       track.inFlight.clear();
     }
     this.ratings.set(new Map());
     this.installs.set(new Map());
+    this.qualityScores.set(new Map());
   }
 
   private stale(track: FetchTrack, packageIds: readonly string[], now: number): string[] {
@@ -120,6 +124,27 @@ export class StoreRatingsService {
           const count = response.installs?.[id];
           if (typeof count === 'number' && count > 0) {
             next.set(id, count);
+          } else {
+            next.delete(id);
+          }
+        }
+        return next;
+      });
+    });
+  }
+
+  private fetchQualityScores(ids: string[]): Promise<void> {
+    return this.fetch(this.qualityScoresTrack, ids, 'store quality scores', async () => {
+      const response = await this.api.getStoreQualityScores(ids);
+      if (!response.available) {
+        return null;
+      }
+      return () => this.qualityScores.update(current => {
+        const next = new Map(current);
+        for (const id of ids) {
+          const score = response.scores?.[id];
+          if (score) {
+            next.set(id, score);
           } else {
             next.delete(id);
           }

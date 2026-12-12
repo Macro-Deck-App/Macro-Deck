@@ -24,6 +24,20 @@ public class GetStoreInstallsResponse
 	public Dictionary<string, long> Installs { get; set; } = [];
 }
 
+public class StoreQualityScoreBody
+{
+	public int Score { get; set; }
+
+	public string Classification { get; set; } = string.Empty;
+}
+
+public class GetStoreQualityScoresResponse
+{
+	public bool Available { get; set; }
+
+	public Dictionary<string, StoreQualityScoreBody> Scores { get; set; } = [];
+}
+
 public class GetStoreCreatorGuidelinesResponse
 {
 	public bool Available { get; set; }

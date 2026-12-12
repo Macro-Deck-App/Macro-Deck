@@ -173,6 +173,13 @@ internal sealed class FakeStoreInstallCounts : IStoreReviewService
 		throw new NotSupportedException();
 	}
 
+	public Task<GetStoreQualityScoresResponse> GetQualityScores(
+		IReadOnlyCollection<string> packageIds,
+		CancellationToken cancellationToken)
+	{
+		throw new NotSupportedException();
+	}
+
 	public Task<GetStoreRatingResponse> GetRating(
 		StoreExtensionKind kind,
 		string id,

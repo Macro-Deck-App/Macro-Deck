@@ -334,6 +334,7 @@ import {
   StoreOperationActionResponse,
   GetStoreCreatorGuidelinesResponse,
   GetStoreInstallsResponse,
+  GetStoreQualityScoresResponse,
   GetStoreRatingsResponse,
   GetStoreRatingResponse,
   GetStoreReviewsResponse,
@@ -1297,6 +1298,11 @@ export class ApiService {
   getStoreInstalls(packageIds: readonly string[]): Promise<GetStoreInstallsResponse> {
     const ids = packageIds.map(id => encodeURIComponent(id)).join(',');
     return this.http('GET', `/api/store/installs?ids=${ids}`);
+  }
+
+  getStoreQualityScores(packageIds: readonly string[]): Promise<GetStoreQualityScoresResponse> {
+    const ids = packageIds.map(id => encodeURIComponent(id)).join(',');
+    return this.http('GET', `/api/store/quality-scores?ids=${ids}`);
   }
 
   getStoreCreatorGuidelines(): Promise<GetStoreCreatorGuidelinesResponse> {
