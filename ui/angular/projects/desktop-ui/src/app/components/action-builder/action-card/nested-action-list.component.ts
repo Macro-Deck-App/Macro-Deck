@@ -12,7 +12,7 @@ import {
 import { AppStrings } from '@macro-deck/runtime';
 import { ContextMenuComponent, ContextMenuItem, LocalizationService } from '@shared';
 import type { ActionBlock } from '@macro-deck/runtime';
-import { offersPasteMenu } from '../paste-target.util';
+import { isBackgroundClick, offersPasteMenu } from '../paste-target.util';
 import { ActionFlowStore } from '../services/action-flow.store';
 import { ActionDragService } from '../services/action-drag.service';
 import { ActionCardComponent } from './action-card.component';
@@ -59,6 +59,10 @@ export class NestedActionListComponent {
     event.preventDefault();
     event.stopPropagation();
     this.menu.set({ isOpen: true, x: event.clientX, y: event.clientY });
+  }
+
+  onBackgroundClick(event: MouseEvent): void {
+    if (isBackgroundClick(event)) this.store.clearSelection();
   }
 
   closeMenu(): void {

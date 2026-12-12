@@ -5,7 +5,8 @@
   [class.is-empty]="!items || items.length === 0"
   [class.drop-target]="isDropTarget()"
   [attr.data-list-id]="listId"
-  (contextmenu)="onContextMenu($event)">
+  (contextmenu)="onContextMenu($event)"
+  (click)="onBackgroundClick($event)">
 
   @for (block of items; track block.id; let i = $index) {
     @if (slotAt(i)) {

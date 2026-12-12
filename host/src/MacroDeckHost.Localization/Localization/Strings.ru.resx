@@ -216,6 +216,9 @@
   <data name="ActionBuilder.Frame.Off" xml:space="preserve">
     <value>Выкл.</value>
   </data>
+  <data name="ActionBuilder.Frame.SelectedAriaLabel" xml:space="preserve">
+    <value>Выбрано</value>
+  </data>
   <data name="ActionBuilder.Frame.SkipTooltip" xml:space="preserve">
     <value>Пропустить это действие при запуске цепочки</value>
   </data>
@@ -259,7 +262,7 @@
     <value>Вставить</value>
   </data>
   <data name="ActionBuilder.PasteCopiedActionTooltip" xml:space="preserve">
-    <value>Вставить скопированное действие</value>
+    <value>Вставить скопированное</value>
   </data>
   <data name="ActionBuilder.Picker.AllSources" xml:space="preserve">
     <value>Все</value>
@@ -612,7 +615,7 @@
     <value>Загрузка автоматизаций…</value>
   </data>
   <data name="Automations.MoveActionRemoveFailed" xml:space="preserve">
-    <value>Перемещённое действие не удалось удалить из исходного места</value>
+    <value>Перенесённое не удалось удалить из места, откуда его вырезали</value>
   </data>
   <data name="Automations.NameFieldLabel" xml:space="preserve">
     <value>Название</value>
@@ -16269,7 +16272,7 @@ Macro Deck установлен из репозитория APT, поэтому 
     <value>Строчные буквы, цифры, подчёркивания</value>
   </data>
   <data name="Scripts.MoveActionRemoveFailed" xml:space="preserve">
-    <value>Перенесённое действие не удалось удалить из места, откуда его вырезали</value>
+    <value>Перенесённое не удалось удалить из места, откуда его вырезали</value>
   </data>
   <data name="Scripts.NameFieldLabel" xml:space="preserve">
     <value>Название</value>
@@ -21583,7 +21586,7 @@ Macro Deck установлен из репозитория APT, поэтому 
     <value>Изменения ещё не применены к выбранным виджетам.</value>
   </data>
   <data name="WidgetEditor.Page.CutMoveFailedToast" xml:space="preserve">
-    <value>Не удалось удалить перемещаемое действие из исходного места</value>
+    <value>Перенесённое не удалось удалить из места, откуда его вырезали</value>
   </data>
   <data name="WidgetEditor.Page.DiscardChangesAction" xml:space="preserve">
     <value>Отменить изменения</value>

@@ -11,7 +11,7 @@ import {
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
-import { AppStrings } from '@macro-deck/runtime';
+import { AppStrings, isApplePlatform, isSelectionModifierEvent } from '@macro-deck/runtime';
 import { ContextMenuComponent, ContextMenuItem, InputComponent, LocalizationService, OverlayPanelComponent, ToggleSwitchComponent } from '@shared';
 import type { ActionBlock } from '@macro-deck/runtime';
 import { TooltipDirective } from '../../../overlay/tooltip/tooltip.directive';
@@ -55,6 +55,8 @@ export class ActionCardFrameComponent {
     this.localization.translateKey(AppStrings.ActionBuilder.Frame.CommentPlaceholder));
   protected readonly commentFieldAriaLabel = computed(() =>
     this.localization.translateKey(AppStrings.ActionBuilder.Frame.CommentFieldAriaLabel));
+  protected readonly selectedLabel = computed(() =>
+    this.localization.translateKey(AppStrings.ActionBuilder.Frame.SelectedAriaLabel));
 
   protected readonly menu = signal<{ isOpen: boolean; x: number; y: number }>({
     isOpen: false,
@@ -103,6 +105,10 @@ export class ActionCardFrameComponent {
     return this.store.isCutSource(this.block.id);
   }
 
+  get isSelected(): boolean {
+    return this.store.isSelected(this.block.id);
+  }
+
   get expanded(): boolean {
     return !this.collapsible || this.store.isExpanded(this.block.id);
   }
@@ -130,6 +136,7 @@ export class ActionCardFrameComponent {
   }
 
   onHeaderPress(event: PointerEvent): void {
+    if (event.shiftKey) event.preventDefault();
     this.drag?.press(event, this.block, this.host.nativeElement);
   }
 
@@ -153,16 +160,34 @@ export class ActionCardFrameComponent {
     this.store.updateBlockComment(this.block.id, String(value));
   }
 
-  toggle(): void {
+  onHeaderClick(event: MouseEvent): void {
     // A drag that started on this header must not also toggle the card.
     if (this.drag?.consumeClickSuppression()) return;
+    if (isSelectionModifierEvent(event, isApplePlatform())) {
+      this.focusHeader(event);
+      this.store.toggleSelection(this.block.id);
+      return;
+    }
+    if (event.shiftKey) {
+      this.focusHeader(event);
+      this.store.selectRange(this.block.id);
+      return;
+    }
+    this.store.anchorSelection(this.block.id);
     if (!this.collapsible) return;
     this.store.toggleExpanded(this.block.id);
+  }
+
+  // Shift-click cancels its pointerdown to keep text unselected, which also keeps focus where it was;
+  // the keyboard commands act on the focused card, so focus has to follow the click.
+  private focusHeader(event: MouseEvent): void {
+    (event.currentTarget as HTMLElement | null)?.focus({ preventScroll: true });
   }
 
   onHeaderContextMenu(event: MouseEvent): void {
     event.preventDefault();
     event.stopPropagation();
+    if (!this.isSelected) this.store.clearSelection();
     this.menu.set({ isOpen: true, x: event.clientX, y: event.clientY });
   }
 
@@ -171,24 +196,25 @@ export class ActionCardFrameComponent {
   }
 
   onMenuAction(action: string): void {
+    const targets = this.store.commandTargets(this.block.id);
     switch (action) {
       case 'copy':
-        this.store.copyBlock(this.block.id);
+        this.store.copyBlocks(targets);
         break;
       case 'cut':
-        this.store.cutBlock(this.block.id);
+        this.store.cutBlocks(targets);
         break;
       case 'cancel-cut':
         this.store.cancelCut();
         break;
       case 'duplicate':
-        void this.store.duplicateBlock(this.block.id);
+        void this.store.duplicateBlocks(targets);
         break;
       case 'paste':
         void this.store.pasteAfter(this.block.id);
         break;
       case 'delete':
-        this.store.removeBlock(this.block.id);
+        this.store.removeBlocks(targets);
         break;
     }
   }
@@ -200,11 +226,14 @@ export class ActionCardFrameComponent {
       const key = event.key.toLowerCase();
       if (key === 'c') {
         event.preventDefault();
-        this.store.copyBlock(this.block.id);
+        this.store.copyBlocks(this.store.commandTargets(this.block.id));
       } else if (key === 'x') {
         event.preventDefault();
         if (this.isCutSource) this.store.cancelCut();
-        else this.store.cutBlock(this.block.id);
+        else this.store.cutBlocks(this.store.commandTargets(this.block.id));
+      } else if (key === 'a') {
+        event.preventDefault();
+        this.store.selectAllSiblings(this.block.id);
       } else if (key === 'v') {
         event.preventDefault();
         void this.store.pasteAfter(this.block.id);
@@ -217,7 +246,11 @@ export class ActionCardFrameComponent {
       if (this.collapsible) this.store.toggleExpanded(this.block.id);
     } else if (event.key === 'Delete' || event.key === 'Backspace') {
       event.preventDefault();
-      this.store.removeBlock(this.block.id);
+      this.store.removeBlocks(this.store.commandTargets(this.block.id));
+    } else if (event.key === 'Escape' && this.store.hasSelection()) {
+      event.preventDefault();
+      event.stopPropagation();
+      this.store.clearSelection();
     }
   }
 }

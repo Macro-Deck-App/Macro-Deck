@@ -216,6 +216,9 @@
   <data name="ActionBuilder.Frame.Off" xml:space="preserve">
     <value>끔</value>
   </data>
+  <data name="ActionBuilder.Frame.SelectedAriaLabel" xml:space="preserve">
+    <value>선택됨</value>
+  </data>
   <data name="ActionBuilder.Frame.SkipTooltip" xml:space="preserve">
     <value>흐름이 실행될 때 이 액션을 건너뜁니다</value>
   </data>
@@ -259,7 +262,7 @@
     <value>붙여넣기</value>
   </data>
   <data name="ActionBuilder.PasteCopiedActionTooltip" xml:space="preserve">
-    <value>복사한 액션 붙여넣기</value>
+    <value>복사한 내용 붙여넣기</value>
   </data>
   <data name="ActionBuilder.Picker.AllSources" xml:space="preserve">
     <value>전체</value>
@@ -612,7 +615,7 @@
     <value>자동화를 불러오는 중…</value>
   </data>
   <data name="Automations.MoveActionRemoveFailed" xml:space="preserve">
-    <value>이동하려던 액션을 잘라낸 위치에서 제거하지 못했습니다</value>
+    <value>이동한 내용을 잘라낸 위치에서 제거하지 못했습니다</value>
   </data>
   <data name="Automations.NameFieldLabel" xml:space="preserve">
     <value>이름</value>
@@ -16269,7 +16272,7 @@ Macro Deck 웹사이트에서 다운로드한 후 설치한 AppImage, DEB 또는
     <value>소문자, 숫자, 밑줄</value>
   </data>
   <data name="Scripts.MoveActionRemoveFailed" xml:space="preserve">
-    <value>이동한 액션을 잘라낸 위치에서 제거하지 못했습니다</value>
+    <value>이동한 내용을 잘라낸 위치에서 제거하지 못했습니다</value>
   </data>
   <data name="Scripts.NameFieldLabel" xml:space="preserve">
     <value>이름</value>
@@ -21583,7 +21586,7 @@ Macro Deck 웹사이트에서 다운로드한 후 설치한 AppImage, DEB 또는
     <value>변경 사항이 아직 선택한 위젯에 적용되지 않았습니다.</value>
   </data>
   <data name="WidgetEditor.Page.CutMoveFailedToast" xml:space="preserve">
-    <value>잘라낸 위치에서 이동한 액션을 제거할 수 없습니다</value>
+    <value>이동한 내용을 잘라낸 위치에서 제거하지 못했습니다</value>
   </data>
   <data name="WidgetEditor.Page.DiscardChangesAction" xml:space="preserve">
     <value>변경 사항 취소</value>

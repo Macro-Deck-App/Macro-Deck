@@ -18,10 +18,13 @@ export class ActionCutOriginService {
     const entry = this.clipboard.entry();
     if (!entry?.isCut || !entry.origin || !entry.pendingPasteOwner) return null;
     if (!sameActionFlowOwner(entry.pendingPasteOwner, target)) return null;
-    if (!entry.pendingPasteBlockId || !findBlock(savedFlows, entry.pendingPasteBlockId)) return null;
+    const pasted = entry.pendingPasteBlockIds;
+    const moved = entry.origin.blockIds
+      .filter((_, index) => !!pasted[index] && !!findBlock(savedFlows, pasted[index]));
+    if (moved.length === 0) return null;
 
     try {
-      await this.removeFrom(entry.origin.owner, entry.origin.blockId);
+      await this.removeFrom(entry.origin.owner, moved);
     } catch (error) {
       console.error('Failed to remove the moved action from its source:', error);
       return { success: false };
@@ -31,25 +34,25 @@ export class ActionCutOriginService {
     return { success: true };
   }
 
-  private async removeFrom(owner: ActionFlowOwner, blockId: string): Promise<void> {
+  private async removeFrom(owner: ActionFlowOwner, blockIds: string[]): Promise<void> {
     switch (owner.kind) {
       case 'widget':
-        return this.removeFromWidget(owner.widgetId, blockId);
+        return this.removeFromWidget(owner.widgetId, blockIds);
       case 'script':
-        return this.removeFromScript(owner.scriptId, blockId);
+        return this.removeFromScript(owner.scriptId, blockIds);
       case 'automation':
-        return this.removeFromAutomation(owner.automationId, blockId);
+        return this.removeFromAutomation(owner.automationId, blockIds);
     }
   }
 
-  private async removeFromWidget(widgetId: string, blockId: string): Promise<void> {
+  private async removeFromWidget(widgetId: string, blockIds: string[]): Promise<void> {
     for (const profileId of this.candidateProfileIds()) {
       const response = await this.api.getFolders(profileId);
       for (const folder of response.folders ?? []) {
         const widget = folder.widgets?.find(w => w.id === widgetId);
         if (!widget) continue;
 
-        const data = this.withBlockRemoved(widget.data, blockId);
+        const data = this.withBlocksRemoved(widget.data, blockIds);
         if (!data) return;
 
         await this.api.updateWidget({
@@ -67,23 +70,23 @@ export class ActionCutOriginService {
     }
   }
 
-  private async removeFromScript(scriptId: string, blockId: string): Promise<void> {
+  private async removeFromScript(scriptId: string, blockIds: string[]): Promise<void> {
     const response = await this.api.getScripts();
     const script = response.scripts?.find(s => s.id === scriptId);
     if (!script) return;
 
-    const removal = removeBlockFromFlows(parseStoredFlows(script.flows), blockId);
+    const removal = removeBlocks(parseStoredFlows(script.flows), blockIds);
     if (!removal.removed) return;
 
     await this.scripts.updateScript(scriptId, { flows: removal.flows });
   }
 
-  private async removeFromAutomation(automationId: string, blockId: string): Promise<void> {
+  private async removeFromAutomation(automationId: string, blockIds: string[]): Promise<void> {
     const response = await this.api.getAutomations();
     const automation = response.automations?.find(a => a.id === automationId);
     if (!automation) return;
 
-    const removal = removeBlockFromFlows(parseStoredFlows(automation.flows), blockId);
+    const removal = removeBlocks(parseStoredFlows(automation.flows), blockIds);
     if (!removal.removed) return;
 
     await this.automations.updateAutomation(automationId, { flows: removal.flows });
@@ -96,7 +99,7 @@ export class ActionCutOriginService {
     return ordered.length > 0 ? ordered : [undefined];
   }
 
-  private withBlockRemoved(raw: string | undefined, blockId: string): string | null {
+  private withBlocksRemoved(raw: string | undefined, blockIds: string[]): string | null {
     if (!raw) return null;
 
     let record: Record<string, unknown>;
@@ -109,10 +112,20 @@ export class ActionCutOriginService {
     }
 
     const stored = record['flows'];
-    const removal = removeBlockFromFlows(parseStoredFlows(stored), blockId);
+    const removal = removeBlocks(parseStoredFlows(stored), blockIds);
     if (!removal.removed) return null;
 
     record['flows'] = typeof stored === 'string' ? JSON.stringify(removal.flows) : removal.flows;
     return JSON.stringify(record);
   }
+}
+
+function removeBlocks(flows: ActionFlow[], blockIds: string[]): { flows: ActionFlow[]; removed: boolean } {
+  let removed = false;
+  for (const blockId of blockIds) {
+    const removal = removeBlockFromFlows(flows, blockId);
+    flows = removal.flows;
+    removed ||= removal.removed;
+  }
+  return { flows, removed };
 }

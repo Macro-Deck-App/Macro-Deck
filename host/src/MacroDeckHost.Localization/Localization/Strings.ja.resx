@@ -216,6 +216,9 @@
   <data name="ActionBuilder.Frame.Off" xml:space="preserve">
     <value>オフ</value>
   </data>
+  <data name="ActionBuilder.Frame.SelectedAriaLabel" xml:space="preserve">
+    <value>選択済み</value>
+  </data>
   <data name="ActionBuilder.Frame.SkipTooltip" xml:space="preserve">
     <value>フローの実行時にこのアクションをスキップ</value>
   </data>
@@ -259,7 +262,7 @@
     <value>貼り付け</value>
   </data>
   <data name="ActionBuilder.PasteCopiedActionTooltip" xml:space="preserve">
-    <value>コピーしたアクションを貼り付け</value>
+    <value>コピーした内容を貼り付け</value>
   </data>
   <data name="ActionBuilder.Picker.AllSources" xml:space="preserve">
     <value>すべて</value>
@@ -612,7 +615,7 @@
     <value>オートメーションを読み込んでいます…</value>
   </data>
   <data name="Automations.MoveActionRemoveFailed" xml:space="preserve">
-    <value>移動したアクションを、切り取り元から削除できませんでした</value>
+    <value>移動した内容を切り取り元から削除できませんでした</value>
   </data>
   <data name="Automations.NameFieldLabel" xml:space="preserve">
     <value>名前</value>
@@ -16269,7 +16272,7 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
     <value>小文字の英字、数字、アンダースコア</value>
   </data>
   <data name="Scripts.MoveActionRemoveFailed" xml:space="preserve">
-    <value>移動するアクションを、切り取り元から削除できませんでした</value>
+    <value>移動した内容を切り取り元から削除できませんでした</value>
   </data>
   <data name="Scripts.NameFieldLabel" xml:space="preserve">
     <value>名前</value>
@@ -21583,7 +21586,7 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
     <value>変更はまだ選択したウィジェットに適用されていません。</value>
   </data>
   <data name="WidgetEditor.Page.CutMoveFailedToast" xml:space="preserve">
-    <value>切り取ったアクションを元の場所から削除できませんでした</value>
+    <value>移動した内容を切り取り元から削除できませんでした</value>
   </data>
   <data name="WidgetEditor.Page.DiscardChangesAction" xml:space="preserve">
     <value>変更を破棄</value>

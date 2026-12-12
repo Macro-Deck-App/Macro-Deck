@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { Subject } from 'rxjs';
 
 import { ActionBlock, ActionFlow } from '@macro-deck/runtime';
-import { ApiService } from '@shared';
+import { ApiService, ToastService } from '@shared';
 import { ActionClipboardService } from '../../../services/action-clipboard.service';
 import { defaultActionDefs } from '../default-action-defs';
 import { ActionFlowStore } from './action-flow.store';
@@ -465,7 +465,7 @@ describe('ActionFlowStore run', () => {
   });
 });
 
-describe('ActionFlowStore.duplicateBlock', () => {
+describe('ActionFlowStore.duplicateBlocks', () => {
   let store: ActionFlowStore;
   let emitted: ActionFlow[][];
   let cloneSecret: jasmine.Spy;
@@ -504,7 +504,7 @@ describe('ActionFlowStore.duplicateBlock', () => {
   it('inserts an independent copy with a fresh id directly after the original', async () => {
     setFlow(makeBlock(), makeBlock({ id: 'block-2', label: 'Other' }));
 
-    await store.duplicateBlock('block-1');
+    await store.duplicateBlocks(['block-1']);
 
     const children = store.flows()[0].children;
     expect(children.length).toBe(3);
@@ -518,7 +518,7 @@ describe('ActionFlowStore.duplicateBlock', () => {
   it('marks the copy expanded so it can be edited right away', async () => {
     setFlow(makeBlock());
 
-    await store.duplicateBlock('block-1');
+    await store.duplicateBlocks(['block-1']);
 
     expect(store.isExpanded(store.flows()[0].children[1].id)).toBeTrue();
   });
@@ -529,7 +529,7 @@ describe('ActionFlowStore.duplicateBlock', () => {
       parameters: [{ name: 'token', type: 'secret', label: 'Token', value: { $secret: 'secret-1' } }],
     }));
 
-    await store.duplicateBlock('block-1');
+    await store.duplicateBlocks(['block-1']);
 
     expect(cloneSecret).toHaveBeenCalledOnceWith('secret-1');
     const copy = store.flows()[0].children[1];
@@ -542,7 +542,7 @@ describe('ActionFlowStore.duplicateBlock', () => {
       parameters: [{ name: 'token', type: 'secret', label: 'Token', value: { $secret: 'secret-1' } }],
     }));
 
-    await store.duplicateBlock('block-1');
+    await store.duplicateBlocks(['block-1']);
 
     const copy = store.flows()[0].children[1];
     expect(copy.parameters![0].value).toBeNull();
@@ -551,7 +551,7 @@ describe('ActionFlowStore.duplicateBlock', () => {
   it('does nothing for an unknown block id', async () => {
     setFlow(makeBlock());
 
-    await store.duplicateBlock('missing');
+    await store.duplicateBlocks(['missing']);
 
     expect(store.flows()[0].children.length).toBe(1);
     expect(emitted.length).toBe(0);
@@ -560,7 +560,7 @@ describe('ActionFlowStore.duplicateBlock', () => {
   it('keeps the comment on the copy', async () => {
     setFlow(makeBlock({ comment: 'Do not remove' }));
 
-    await store.duplicateBlock('block-1');
+    await store.duplicateBlocks(['block-1']);
 
     expect(store.flows()[0].children[1].comment).toBe('Do not remove');
   });
@@ -833,7 +833,7 @@ describe('ActionFlowStore copy/cut/paste', () => {
 
   it('pastes an independent copy with fresh ids all the way down', async () => {
     setFlow(makeLoop('loop-1', [makeBlock({ id: 'inner-1' })]));
-    store.copyBlock('loop-1');
+    store.copyBlocks(['loop-1']);
 
     await store.pasteAfter('loop-1');
 
@@ -846,7 +846,7 @@ describe('ActionFlowStore copy/cut/paste', () => {
 
   it('pastes into a nested list', async () => {
     setFlow(makeBlock(), makeLoop('loop-1', []));
-    store.copyBlock('block-1');
+    store.copyBlocks(['block-1']);
 
     await store.pasteIntoList('children:loop-1');
 
@@ -866,7 +866,7 @@ describe('ActionFlowStore copy/cut/paste', () => {
       branches: [{ id: 'branch-1', kind: 'if' as const, children: [] }],
     };
     setFlow(makeBlock(), branch);
-    store.copyBlock('block-1');
+    store.copyBlocks(['block-1']);
 
     await store.pasteIntoList('branch:if-1:branch-1');
 
@@ -877,7 +877,7 @@ describe('ActionFlowStore copy/cut/paste', () => {
 
   it('does not insert anything for a list that does not exist', async () => {
     setFlow(makeBlock());
-    store.copyBlock('block-1');
+    store.copyBlocks(['block-1']);
 
     await store.pasteIntoList('children:nowhere');
 
@@ -886,7 +886,7 @@ describe('ActionFlowStore copy/cut/paste', () => {
 
   it('keeps the copy reusable, so the same action can be pasted onto several targets', async () => {
     setFlow(makeBlock());
-    store.copyBlock('block-1');
+    store.copyBlocks(['block-1']);
 
     await store.pasteAfter('block-1');
     await store.pasteAfter('block-1');
@@ -905,7 +905,7 @@ describe('ActionFlowStore copy/cut/paste', () => {
     setFlow(makeBlock({
       parameters: [{ name: 'token', type: 'secret', label: 'Token', value: { $secret: 'secret-1' } }],
     }));
-    store.copyBlock('block-1');
+    store.copyBlocks(['block-1']);
 
     await store.pasteAfter('block-1');
     await store.pasteAfter('block-1');
@@ -921,7 +921,7 @@ describe('ActionFlowStore copy/cut/paste', () => {
     setFlow(makeBlock({
       parameters: [{ name: 'token', type: 'secret', label: 'Token', value: { $secret: 'secret-1' } }],
     }));
-    store.copyBlock('block-1');
+    store.copyBlocks(['block-1']);
 
     await store.pasteAfter('block-1');
 
@@ -930,7 +930,7 @@ describe('ActionFlowStore copy/cut/paste', () => {
 
   it('materialises the selected trigger flow when pasting into an empty tab', async () => {
     setFlow(makeBlock());
-    store.copyBlock('block-1');
+    store.copyBlocks(['block-1']);
     store.selectedTriggerId.set('onLongPress');
 
     await store.pasteIntoList(store.rootListId());
@@ -943,7 +943,7 @@ describe('ActionFlowStore copy/cut/paste', () => {
 
   it('removes the source right away when a cut is pasted into the same record', async () => {
     setFlow(makeBlock(), makeBlock({ id: 'block-2', label: 'Other' }));
-    store.cutBlock('block-1');
+    store.cutBlocks(['block-1']);
     expect(store.isCutSource('block-1')).toBeTrue();
 
     await store.pasteAfter('block-2');
@@ -956,7 +956,7 @@ describe('ActionFlowStore copy/cut/paste', () => {
 
   it('leaves the source of a cross-record cut in place and defers it to that record saving', async () => {
     setFlow(makeBlock());
-    store.cutBlock('block-1');
+    store.cutBlocks(['block-1']);
 
     store.previewScopeRefId.set('widget-b');
     store.flows.set([{ triggerId: 'onShortPress', triggerType: 'onShortPress', children: [] }]);
@@ -964,14 +964,14 @@ describe('ActionFlowStore copy/cut/paste', () => {
 
     const pasted = store.flows()[0].children[0];
     expect(clipboard.entry()!.pendingPasteOwner).toEqual({ kind: 'widget', widgetId: 'widget-b' });
-    expect(clipboard.entry()!.pendingPasteBlockId).toBe(pasted.id);
+    expect(clipboard.entry()!.pendingPasteBlockIds).toEqual([pasted.id]);
   });
 
   it('degrades a cut to a copy when nothing names the record it came from', () => {
     store.previewScopeRefId.set(undefined);
     setFlow(makeBlock());
 
-    store.cutBlock('block-1');
+    store.cutBlocks(['block-1']);
 
     expect(clipboard.entry()!.isCut).toBeFalse();
     expect(store.isCutSource('block-1')).toBeFalse();
@@ -979,7 +979,7 @@ describe('ActionFlowStore copy/cut/paste', () => {
 
   it('calls off a cut that has not been pasted anywhere', () => {
     setFlow(makeBlock());
-    store.cutBlock('block-1');
+    store.cutBlocks(['block-1']);
 
     store.cancelCut();
 
@@ -991,7 +991,7 @@ describe('ActionFlowStore copy/cut/paste', () => {
     setFlow(makeBlock({
       parameters: [{ name: 'token', type: 'secret', label: 'Token', value: { $secret: 'secret-1' } }],
     }));
-    store.copyBlock('block-1');
+    store.copyBlocks(['block-1']);
 
     await store.pasteIntoList('children:nowhere');
 
@@ -1004,7 +1004,7 @@ describe('ActionFlowStore copy/cut/paste', () => {
     setFlow(makeBlock({
       parameters: [{ name: 'token', type: 'secret', label: 'Token', value: { $secret: 'secret-1' } }],
     }));
-    store.copyBlock('block-1');
+    store.copyBlocks(['block-1']);
 
     const paste = store.pasteAfter('block-1');
     store.previewScopeRefId.set('widget-b');
@@ -1078,5 +1078,217 @@ describe('ActionFlowStore switch blocks', () => {
     store.removeCase('sw', 'c1');
 
     expect(current().branches!.map(b => b.id)).toEqual(['c1', 'else']);
+  });
+});
+
+describe('ActionFlowStore multi-action selection', () => {
+  let store: ActionFlowStore;
+  let clipboard: ActionClipboardService;
+  let cloneSecret: jasmine.Spy;
+  let toast: jasmine.Spy;
+
+  function makeBlock(id: string, overrides: Partial<ActionBlock> = {}): ActionBlock {
+    return {
+      id,
+      type: 'action',
+      blockType: 'system.kill-process',
+      label: `Action ${id}`,
+      color: '#000',
+      parameters: [{ name: 'processName', type: 'string', label: 'Process', value: id }],
+      ...overrides,
+    };
+  }
+
+  function makeLoop(id: string, children: ActionBlock[]): ActionBlock {
+    return { id, type: 'loop', blockType: 'flow.repeat', label: 'Repeat', color: '#000', children };
+  }
+
+  function rootLabels(): string[] {
+    return store.flows()[0].children.map(c => c.label);
+  }
+
+  beforeEach(() => {
+    cloneSecret = jasmine.createSpy('cloneSecret');
+
+    TestBed.configureTestingModule({
+      providers: [
+        provideZonelessChangeDetection(),
+        ActionFlowStore,
+        { provide: ApiService, useValue: fakeApiService({ cloneSecret }) },
+      ],
+    });
+    store = TestBed.inject(ActionFlowStore);
+    clipboard = TestBed.inject(ActionClipboardService);
+    clipboard.clear();
+    toast = spyOn(TestBed.inject(ToastService), 'show');
+    store.connect(() => undefined);
+    store.previewScope.set('widget');
+    store.previewScopeRefId.set('widget-a');
+    store.selectedTriggerId.set('onShortPress');
+    store.flows.set([{
+      triggerId: 'onShortPress',
+      triggerType: 'onShortPress',
+      children: [
+        makeBlock('a'),
+        makeBlock('b'),
+        makeBlock('c'),
+        makeBlock('d'),
+        makeLoop('loop', [makeBlock('inner-1'), makeBlock('inner-2')]),
+      ],
+    }]);
+  });
+
+  it('adds and removes single actions with a toggle and reports them in list order', () => {
+    store.toggleSelection('c');
+    store.toggleSelection('a');
+    store.toggleSelection('d');
+    store.toggleSelection('c');
+
+    expect(store.selectedIds()).toEqual(['a', 'd']);
+    expect(store.isSelected('c')).toBeFalse();
+  });
+
+  it('starts a range from the action a plain click last landed on', () => {
+    store.anchorSelection('a');
+    expect(store.selectedIds()).toEqual([]);
+
+    store.selectRange('c');
+
+    expect(store.selectedIds()).toEqual(['a', 'b', 'c']);
+  });
+
+  it('selects the range between the last toggled action and a range click, in either direction', () => {
+    store.toggleSelection('d');
+    store.selectRange('b');
+
+    expect(store.selectedIds()).toEqual(['b', 'c', 'd']);
+  });
+
+  it('keeps the selection within one list: an action from another list starts over there', () => {
+    store.toggleSelection('a');
+    store.toggleSelection('b');
+
+    store.toggleSelection('inner-1');
+    expect(store.selectedIds()).toEqual(['inner-1']);
+
+    store.selectRange('c');
+    expect(store.selectedIds()).toEqual(['c']);
+  });
+
+  it('selects every action of a list at once', () => {
+    store.selectAllSiblings('inner-2');
+
+    expect(store.selectedIds()).toEqual(['inner-1', 'inner-2']);
+  });
+
+  it('applies a command to the whole selection only when the action is part of it', () => {
+    store.toggleSelection('a');
+    store.toggleSelection('c');
+
+    expect(store.commandTargets('c')).toEqual(['a', 'c']);
+    expect(store.commandTargets('b')).toEqual(['b']);
+  });
+
+  it('forgets selected actions that no longer exist', () => {
+    store.toggleSelection('a');
+    store.toggleSelection('b');
+
+    store.removeBlocks(['a']);
+
+    expect(store.selectedIds()).toEqual(['b']);
+  });
+
+  it('copies several actions and pastes all of them in order with fresh ids', async () => {
+    store.copyBlocks(['a', 'c']);
+
+    await store.pasteAfter('d');
+
+    expect(rootLabels()).toEqual(['Action a', 'Action b', 'Action c', 'Action d', 'Action a', 'Action c', 'Repeat']);
+    const ids = store.flows()[0].children.map(c => c.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it('pastes several actions at the end of a nested list', async () => {
+    store.copyBlocks(['a', 'b']);
+
+    await store.pasteIntoList('children:loop');
+
+    expect(store.flows()[0].children[4].children!.map(c => c.label))
+      .toEqual(['Action inner-1', 'Action inner-2', 'Action a', 'Action b']);
+  });
+
+  it('duplicates the selected actions in order right after the last one', async () => {
+    await store.duplicateBlocks(['a', 'b']);
+
+    expect(rootLabels()).toEqual(['Action a', 'Action b', 'Action a', 'Action b', 'Action c', 'Action d', 'Repeat']);
+  });
+
+  it('deletes every selected action', () => {
+    store.removeBlocks(['b', 'd']);
+
+    expect(rootLabels()).toEqual(['Action a', 'Action c', 'Repeat']);
+  });
+
+  it('moves every cut action when they are pasted into the same record', async () => {
+    store.cutBlocks(['a', 'b']);
+    expect(store.isCutSource('a') && store.isCutSource('b')).toBeTrue();
+
+    await store.pasteAfter('d');
+
+    expect(rootLabels()).toEqual(['Action c', 'Action d', 'Action a', 'Action b', 'Repeat']);
+    expect(clipboard.entry()).toBeNull();
+  });
+
+  it('defers removing every cut action until another record that received them saves', async () => {
+    store.cutBlocks(['a', 'b']);
+
+    store.previewScopeRefId.set('widget-b');
+    store.flows.set([{ triggerId: 'onShortPress', triggerType: 'onShortPress', children: [] }]);
+    await store.pasteIntoList(store.rootListId());
+
+    const pasted = store.flows()[0].children.map(c => c.id);
+    expect(pasted.length).toBe(2);
+    expect(clipboard.entry()!.origin!.blockIds).toEqual(['a', 'b']);
+    expect(clipboard.entry()!.pendingPasteBlockIds).toEqual(pasted);
+  });
+
+  it('refuses to paste a cut into a nested list of an action being moved', async () => {
+    store.cutBlocks(['loop']);
+
+    await store.pasteIntoList('children:loop');
+    await store.pasteAfter('inner-1');
+
+    expect(store.flows()[0].children[4].children!.map(c => c.id)).toEqual(['inner-1', 'inner-2']);
+    expect(clipboard.entry()!.isCut).toBeTrue();
+  });
+
+  it('still pastes a cut right after the action being moved', async () => {
+    store.cutBlocks(['loop']);
+
+    await store.pasteAfter('loop');
+
+    expect(store.flows()[0].children.map(c => c.label)).toEqual(['Action a', 'Action b', 'Action c', 'Action d', 'Repeat']);
+    expect(store.flows()[0].children[4].id).not.toBe('loop');
+  });
+
+  it('clones the secrets of every pasted action in one pass and reports a failure once', async () => {
+    cloneSecret.and.rejectWith(new Error('host unreachable'));
+    const secret = (id: string) => [{ name: 'token', type: 'secret' as const, label: 'Token', value: { $secret: id } }];
+    store.flows.set([{
+      triggerId: 'onShortPress',
+      triggerType: 'onShortPress',
+      children: [
+        makeBlock('s1', { parameters: secret('secret-1') }),
+        makeBlock('s2', { parameters: secret('secret-2') }),
+        makeBlock('s3', { parameters: secret('secret-1') }),
+      ],
+    }]);
+    store.copyBlocks(['s1', 's2', 's3']);
+
+    await store.pasteAfter('s3');
+
+    expect(cloneSecret).toHaveBeenCalledTimes(2);
+    expect(toast).toHaveBeenCalledTimes(1);
+    expect(store.flows()[0].children.slice(3).map(c => c.parameters![0].value as unknown)).toEqual([null, null, null]);
   });
 });

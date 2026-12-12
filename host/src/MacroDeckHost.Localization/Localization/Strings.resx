@@ -216,6 +216,9 @@
   <data name="ActionBuilder.Frame.Off" xml:space="preserve">
     <value>Off</value>
   </data>
+  <data name="ActionBuilder.Frame.SelectedAriaLabel" xml:space="preserve">
+    <value>Selected</value>
+  </data>
   <data name="ActionBuilder.Frame.SkipTooltip" xml:space="preserve">
     <value>Skip this action when the flow runs</value>
   </data>
@@ -259,7 +262,7 @@
     <value>Paste</value>
   </data>
   <data name="ActionBuilder.PasteCopiedActionTooltip" xml:space="preserve">
-    <value>Paste the copied action</value>
+    <value>Paste what you copied</value>
   </data>
   <data name="ActionBuilder.Picker.AllSources" xml:space="preserve">
     <value>All</value>
@@ -612,7 +615,7 @@
     <value>Loading automations…</value>
   </data>
   <data name="Automations.MoveActionRemoveFailed" xml:space="preserve">
-    <value>The moved action could not be removed from where it was cut</value>
+    <value>Could not remove what you moved from where it was cut</value>
   </data>
   <data name="Automations.NameFieldLabel" xml:space="preserve">
     <value>Name</value>
@@ -16272,7 +16275,7 @@ This portable copy does not update itself. Download the portable ZIP from the Ma
     <value>Lowercase letters, digits, underscores</value>
   </data>
   <data name="Scripts.MoveActionRemoveFailed" xml:space="preserve">
-    <value>The moved action could not be removed from where it was cut</value>
+    <value>Could not remove what you moved from where it was cut</value>
   </data>
   <data name="Scripts.NameFieldLabel" xml:space="preserve">
     <value>Name</value>
@@ -21588,7 +21591,7 @@ This portable copy does not update itself. Download the portable ZIP from the Ma
     <value>The changes have not been applied to the selected widgets yet.</value>
   </data>
   <data name="WidgetEditor.Page.CutMoveFailedToast" xml:space="preserve">
-    <value>The moved action could not be removed from where it was cut</value>
+    <value>Could not remove what you moved from where it was cut</value>
   </data>
   <data name="WidgetEditor.Page.DiscardChangesAction" xml:space="preserve">
     <value>Discard changes</value>

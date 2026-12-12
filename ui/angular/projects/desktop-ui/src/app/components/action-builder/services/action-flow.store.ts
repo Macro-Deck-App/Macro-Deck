@@ -1,7 +1,7 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { Subject } from 'rxjs';
 
-import { ActionBlock, ActionBlockDefinition, ActionBlockParameter, ActionBranch, ActionFlow, AppStrings, ComparisonOperator, ConditionExpression, EVENT_TRIGGER_TYPE, EventTriggerBinding, ParameterValue, cloneBlockWithNewIds, collectSecretIds, createBlockFromDefinition, createEmptyComparison, findBlock, generateBlockId, insertAfterBlock, insertBlockAt, isEventFlow, isInvalidNestedMove, isSameTriggerType, mapDescendants, mapSecretReferences, removeBlockAt, removeBlockFromFlows, resolveList } from '@macro-deck/runtime';
+import { ActionBlock, ActionBlockDefinition, ActionBlockParameter, ActionBranch, ActionFlow, AppStrings, ComparisonOperator, ConditionExpression, EVENT_TRIGGER_TYPE, EventTriggerBinding, ParameterValue, cloneBlockWithNewIds, collectSecretIds, containsBlock, createBlockFromDefinition, createEmptyComparison, findBlock, findContainingList, generateBlockId, insertAfterBlock, insertBlockAt, isEventFlow, isInvalidNestedMove, isSameTriggerType, mapDescendants, mapSecretReferences, removeBlockAt, removeBlockFromFlows, resolveList } from '@macro-deck/runtime';
 import { ApiService, LocalizationService, ToastService } from '@shared';
 import type { EventDefinition, RunActionFlowResponse, Variable, VariableScope } from '@macro-deck/runtime';
 import { ActionFlowValidationError, validateActionFlows } from '../../../domain/action-flow-validation.util';
@@ -121,7 +121,70 @@ export class ActionFlowStore {
   readonly canPaste = this.clipboard.hasContent;
 
   isCutSource(blockId: string): boolean {
-    return this.clipboard.cutBlockId() === blockId;
+    return this.clipboard.cutBlockIds().has(blockId);
+  }
+
+  private readonly selection = signal<{ listId: string; ids: string[]; anchorId: string } | null>(null);
+
+  readonly selectedIds = computed<string[]>(() => {
+    const selection = this.selection();
+    if (!selection) return [];
+    for (const id of selection.ids) {
+      const list = findContainingList(this.flows(), id);
+      if (list?.listId === selection.listId) return list.ids.filter(sibling => selection.ids.includes(sibling));
+    }
+    return [];
+  });
+
+  private readonly selectedIdSet = computed(() => new Set(this.selectedIds()));
+
+  readonly hasSelection = computed(() => this.selectedIds().length > 0);
+
+  isSelected(blockId: string): boolean {
+    return this.selectedIdSet().has(blockId);
+  }
+
+  toggleSelection(blockId: string): void {
+    const list = findContainingList(this.flows(), blockId);
+    if (!list) return;
+
+    const current = this.selection()?.listId === list.listId ? this.selectedIds() : [];
+    const ids = current.includes(blockId) ? current.filter(id => id !== blockId) : [...current, blockId];
+    this.selection.set({ listId: list.listId, ids, anchorId: blockId });
+  }
+
+  selectRange(blockId: string): void {
+    const list = findContainingList(this.flows(), blockId);
+    if (!list) return;
+
+    const selection = this.selection();
+    const anchorId = selection?.listId === list.listId && list.ids.includes(selection.anchorId)
+      ? selection.anchorId
+      : blockId;
+    const from = list.ids.indexOf(anchorId);
+    const to = list.ids.indexOf(blockId);
+    const ids = list.ids.slice(Math.min(from, to), Math.max(from, to) + 1);
+    this.selection.set({ listId: list.listId, ids, anchorId });
+  }
+
+  selectAllSiblings(blockId: string): void {
+    const list = findContainingList(this.flows(), blockId);
+    if (!list) return;
+    this.selection.set({ listId: list.listId, ids: list.ids, anchorId: blockId });
+  }
+
+  clearSelection(): void {
+    this.selection.set(null);
+  }
+
+  anchorSelection(blockId: string): void {
+    const list = findContainingList(this.flows(), blockId);
+    this.selection.set(list ? { listId: list.listId, ids: [], anchorId: blockId } : null);
+  }
+
+  commandTargets(blockId: string): string[] {
+    const selected = this.selectedIds();
+    return selected.length > 1 && selected.includes(blockId) ? selected : [blockId];
   }
 
   readonly validation = computed(() =>
@@ -230,31 +293,27 @@ export class ActionFlowStore {
     this.emit(flows);
   }
 
-  async duplicateBlock(blockId: string): Promise<void> {
-    const source = findBlock(this.flows(), blockId);
-    if (!source) return;
+  async duplicateBlocks(blockIds: string[]): Promise<void> {
+    const sources = this.blocksFor(blockIds);
+    if (sources.length === 0) return;
 
-    const clone = await this.withClonedSecrets(cloneBlockWithNewIds(source));
+    const clones = await this.withClonedSecrets(sources.map(source => cloneBlockWithNewIds(source)));
 
     const flows = structuredClone(this.flows());
-    if (!insertAfterBlock(flows, blockId, clone)) return;
-    this.markExpanded(clone.id);
+    if (!insertAfterBlocks(flows, sources[sources.length - 1].id, clones)) return;
+    this.markSingleExpanded(clones);
     this.emit(flows);
   }
 
-  copyBlock(blockId: string): void {
-    const source = findBlock(this.flows(), blockId);
-    if (!source) return;
-    this.clipboard.copy(source);
+  copyBlocks(blockIds: string[]): void {
+    this.clipboard.copy(this.blocksFor(blockIds));
   }
 
-  cutBlock(blockId: string): void {
-    const source = findBlock(this.flows(), blockId);
-    if (!source) return;
-
+  cutBlocks(blockIds: string[]): void {
+    const sources = this.blocksFor(blockIds);
     const owner = this.resolvedOwner();
-    if (owner) this.clipboard.cut(source, owner);
-    else this.clipboard.copy(source);
+    if (owner) this.clipboard.cut(sources, owner);
+    else this.clipboard.copy(sources);
   }
 
   cancelCut(): void {
@@ -262,31 +321,51 @@ export class ActionFlowStore {
   }
 
   async pasteAfter(blockId: string): Promise<void> {
-    await this.paste((flows, block) => insertAfterBlock(flows, blockId, block));
+    if (this.cutOriginsInHere().some(origin => origin.id !== blockId && containsBlock(origin, blockId))) return;
+    await this.paste((flows, blocks) => insertAfterBlocks(flows, blockId, blocks));
   }
 
   async pasteIntoList(listId: string): Promise<void> {
-    await this.paste((flows, block) => {
+    if (this.cutOriginsInHere().some(origin => isInvalidNestedMove(origin, listId))) return;
+    await this.paste((flows, blocks) => {
       this.ensureSelectedFlow(flows);
       const list = resolveList(flows, listId);
       if (!list) return false;
-      list.push(block);
+      list.push(...blocks);
       return true;
     });
   }
 
-  private async paste(insert: (flows: ActionFlow[], block: ActionBlock) => boolean): Promise<void> {
+  private blocksFor(blockIds: string[]): ActionBlock[] {
+    return blockIds
+      .map(id => findBlock(this.flows(), id))
+      .filter((block): block is ActionBlock => block !== null);
+  }
+
+  private markSingleExpanded(blocks: ActionBlock[]): void {
+    if (blocks.length === 1) this.markExpanded(blocks[0].id);
+  }
+
+  // Pasting inside a block that a same-owner cut is about to remove would delete the paste with it.
+  private cutOriginsInHere(): ActionBlock[] {
+    const entry = this.clipboard.entry();
+    if (!entry?.isCut || !entry.origin) return [];
+    if (!sameActionFlowOwner(entry.origin.owner, this.resolvedOwner())) return [];
+    return this.blocksFor(entry.origin.blockIds);
+  }
+
+  private async paste(insert: (flows: ActionFlow[], blocks: ActionBlock[]) => boolean): Promise<void> {
     const entry = this.clipboard.entry();
     if (!entry) return;
 
     const owner = this.resolvedOwner();
-    const clone = cloneBlockWithNewIds(entry.block);
+    const clones = entry.blocks.map(block => cloneBlockWithNewIds(block));
 
     // Rehearsed on a throwaway copy first: cloning the secrets of a paste that cannot land would
     // leave the copies orphaned on the host.
-    if (!insert(structuredClone(this.flows()), clone)) return;
+    if (!insert(structuredClone(this.flows()), clones)) return;
 
-    const block = await this.withClonedSecrets(clone);
+    const blocks = await this.withClonedSecrets(clones);
 
     // The store outlives what it edits - the scripts page keeps one builder across script switches,
     // and the widget editor re-binds its widget in place - so a paste whose secret round trip
@@ -294,16 +373,16 @@ export class ActionFlowStore {
     if (!this.ownerStillIs(owner)) return;
 
     const flows = structuredClone(this.flows());
-    if (!insert(flows, block)) return;
+    if (!insert(flows, blocks)) return;
 
-    this.markExpanded(block.id);
+    this.markSingleExpanded(blocks);
     this.emit(flows);
-    this.settleCut(entry, owner, block.id);
+    this.settleCut(entry, owner, blocks.map(block => block.id));
   }
 
-  private async withClonedSecrets(clone: ActionBlock): Promise<ActionBlock> {
-    const secretIds = [...new Set(collectSecretIds(clone))];
-    if (secretIds.length === 0) return clone;
+  private async withClonedSecrets(clones: ActionBlock[]): Promise<ActionBlock[]> {
+    const secretIds = [...new Set(collectSecretIds(clones))];
+    if (secretIds.length === 0) return clones;
 
     const map = new Map<string, string | null>();
     let dropped = false;
@@ -324,24 +403,30 @@ export class ActionFlowStore {
         detail: this.localization.translateKey(AppStrings.ActionBuilder.Store.ReEnterSecretsHint),
       });
     }
-    return mapSecretReferences(clone, map);
+    return mapSecretReferences(clones, map);
   }
 
   private settleCut(
     entry: ActionClipboardEntry,
     owner: ActionFlowOwner | null,
-    pastedBlockId: string,
+    pastedBlockIds: string[],
   ): void {
     if (!entry.isCut || !entry.origin || !owner) return;
 
     if (sameActionFlowOwner(entry.origin.owner, owner)) {
-      const removal = removeBlockFromFlows(this.flows(), entry.origin.blockId);
-      if (removal.removed) this.emit(removal.flows);
+      let flows = this.flows();
+      let removed = false;
+      for (const blockId of entry.origin.blockIds) {
+        const removal = removeBlockFromFlows(flows, blockId);
+        flows = removal.flows;
+        removed ||= removal.removed;
+      }
+      if (removed) this.emit(flows);
       this.clipboard.clear();
       return;
     }
 
-    this.clipboard.markPasted(owner, pastedBlockId);
+    this.clipboard.markPasted(owner, pastedBlockIds);
   }
 
   private ownerStillIs(owner: ActionFlowOwner | null): boolean {
@@ -377,7 +462,13 @@ export class ActionFlowStore {
   }
 
   removeBlock(blockId: string): void {
-    this.emit(removeBlockFromFlows(this.flows(), blockId).flows);
+    this.removeBlocks([blockId]);
+  }
+
+  removeBlocks(blockIds: string[]): void {
+    let flows = this.flows();
+    for (const blockId of blockIds) flows = removeBlockFromFlows(flows, blockId).flows;
+    this.emit(flows);
   }
 
   updateParam(blockId: string, paramName: string, value: ParameterValue, valueLabel?: string): void {
@@ -685,4 +776,13 @@ export class ActionFlowStore {
     this.flows.set(flows);
     this.emitFn(flows);
   }
+}
+
+function insertAfterBlocks(flows: ActionFlow[], afterBlockId: string, blocks: ActionBlock[]): boolean {
+  let anchorId = afterBlockId;
+  for (const block of blocks) {
+    if (!insertAfterBlock(flows, anchorId, block)) return false;
+    anchorId = block.id;
+  }
+  return true;
 }

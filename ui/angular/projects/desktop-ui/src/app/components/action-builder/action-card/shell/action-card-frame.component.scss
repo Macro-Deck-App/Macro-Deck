@@ -214,6 +214,20 @@ shared-action-card-frame {
   border-style: dashed;
 }
 
+.action-card.selected {
+  border-color: var(--color-border-accent);
+  background-color: color-mix(in srgb, var(--color-accent) 10%, var(--color-bg-secondary));
+}
+
+.action-card-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .action-card.disabled .action-title {
   color: var(--color-text-muted);
   text-decoration: line-through;

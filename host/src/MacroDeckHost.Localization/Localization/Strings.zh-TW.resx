@@ -216,6 +216,9 @@
   <data name="ActionBuilder.Frame.Off" xml:space="preserve">
     <value>關閉</value>
   </data>
+  <data name="ActionBuilder.Frame.SelectedAriaLabel" xml:space="preserve">
+    <value>已選取</value>
+  </data>
   <data name="ActionBuilder.Frame.SkipTooltip" xml:space="preserve">
     <value>執行流程時略過此動作</value>
   </data>
@@ -259,7 +262,7 @@
     <value>貼上</value>
   </data>
   <data name="ActionBuilder.PasteCopiedActionTooltip" xml:space="preserve">
-    <value>貼上已複製的動作</value>
+    <value>貼上已複製的內容</value>
   </data>
   <data name="ActionBuilder.Picker.AllSources" xml:space="preserve">
     <value>全部</value>
@@ -612,7 +615,7 @@
     <value>正在載入自動化…</value>
   </data>
   <data name="Automations.MoveActionRemoveFailed" xml:space="preserve">
-    <value>無法從剪下的位置移除已移動的動作</value>
+    <value>無法從剪下的位置移除已移動的內容</value>
   </data>
   <data name="Automations.NameFieldLabel" xml:space="preserve">
     <value>名稱</value>
@@ -16269,7 +16272,7 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
     <value>小寫字母、數字、底線</value>
   </data>
   <data name="Scripts.MoveActionRemoveFailed" xml:space="preserve">
-    <value>無法從剪下的位置移除已移動的動作</value>
+    <value>無法從剪下的位置移除已移動的內容</value>
   </data>
   <data name="Scripts.NameFieldLabel" xml:space="preserve">
     <value>名稱</value>
@@ -21583,7 +21586,7 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
     <value>變更尚未套用到選取的小工具。</value>
   </data>
   <data name="WidgetEditor.Page.CutMoveFailedToast" xml:space="preserve">
-    <value>無法從原位置移除已剪下的動作</value>
+    <value>無法從剪下的位置移除已移動的內容</value>
   </data>
   <data name="WidgetEditor.Page.DiscardChangesAction" xml:space="preserve">
     <value>捨棄變更</value>

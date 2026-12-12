@@ -94,6 +94,31 @@ function findBlockRecursive(block: ActionBlock, blockId: string): ActionBlock | 
   return null;
 }
 
+export function findContainingList(
+  flows: ActionFlow[],
+  blockId: string,
+): { listId: string; ids: string[] } | null {
+  const search = (listId: string, list: ActionBlock[]): { listId: string; ids: string[] } | null => {
+    if (list.some(block => block.id === blockId)) return { listId, ids: list.map(block => block.id) };
+    for (const block of list) {
+      const found = (block.children ? search(`children:${block.id}`, block.children) : null)
+        ?? block.branches?.reduce<{ listId: string; ids: string[] } | null>(
+          (hit, branch) => hit ?? search(`branch:${block.id}:${branch.id}`, branch.children),
+          null,
+        )
+        ?? null;
+      if (found) return found;
+    }
+    return null;
+  };
+
+  for (const flow of flows) {
+    const found = search(`flow:${flow.triggerId}`, flow.children);
+    if (found) return found;
+  }
+  return null;
+}
+
 export function containsBlock(block: ActionBlock, blockId: string): boolean {
   if (block.id === blockId) return true;
   for (const list of descendantLists(block)) {

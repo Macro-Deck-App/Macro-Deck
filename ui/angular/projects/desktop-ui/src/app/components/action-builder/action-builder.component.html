@@ -157,7 +157,7 @@
     <!-- Action list panel; the add affordance scrolls with the list, right under the last card.
          The panel, not the root list, carries the paste menu: an empty flow's list collapses to a
          few pixels, which would leave nowhere to right-click. -->
-    <div class="action-panel" (contextmenu)="onPanelContextMenu($event)">
+    <div class="action-panel" (contextmenu)="onPanelContextMenu($event)" (click)="onPanelClick($event)">
       @if (selectedEventFlow(); as eventFlow) {
         <!-- What the event trigger reacts to. Inside the scrolling panel so it shares the action
              cards' column; the actions it runs are the list below, exactly as for a press trigger -

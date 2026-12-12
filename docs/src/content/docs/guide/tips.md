@@ -222,6 +222,11 @@ to store a new random number in a variable each time the action runs. A template
 ## Actions
 
 - Copy and paste actions between flows with Ctrl/Cmd + C and V.
+- Select several actions to copy, cut, duplicate or delete them together: Ctrl-click (Cmd-click on macOS) adds or
+  removes one action, Shift-click selects everything from the last action you clicked, and Ctrl/Cmd + A selects every
+  action in the same list. A selection stays inside one list, for example one branch of an **If / Else**. Cut
+  actions and paste them into another button, script or automation to move them all there; they leave their old
+  place once you save where you pasted them. Esc or a click on empty space clears the selection.
 - Drag actions to reorder them.
 - **Run** in the editor runs the actions right away, without pressing the button.
 - Use **Switch** instead of several **If / Else** blocks when one value has many outcomes, for example a

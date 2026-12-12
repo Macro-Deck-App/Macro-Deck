@@ -217,6 +217,9 @@
   <data name="ActionBuilder.Frame.Off" xml:space="preserve">
     <value>Vypnuto</value>
   </data>
+  <data name="ActionBuilder.Frame.SelectedAriaLabel" xml:space="preserve">
+    <value>Vybráno</value>
+  </data>
   <data name="ActionBuilder.Frame.SkipTooltip" xml:space="preserve">
     <value>Přeskočit tuto akci při běhu postupu</value>
   </data>
@@ -260,7 +263,7 @@
     <value>Vložit</value>
   </data>
   <data name="ActionBuilder.PasteCopiedActionTooltip" xml:space="preserve">
-    <value>Vložit zkopírovanou akci</value>
+    <value>Vložit zkopírovaný obsah</value>
   </data>
   <data name="ActionBuilder.Picker.AllSources" xml:space="preserve">
     <value>Vše</value>
@@ -613,7 +616,7 @@
     <value>Načítání automatizací…</value>
   </data>
   <data name="Automations.MoveActionRemoveFailed" xml:space="preserve">
-    <value>Přesunutou akci se nepodařilo odebrat z místa, odkud byla vyjmuta</value>
+    <value>Přesunutý obsah se nepodařilo odebrat z místa, odkud byl vyjmut</value>
   </data>
   <data name="Automations.NameFieldLabel" xml:space="preserve">
     <value>Název</value>
@@ -16268,7 +16271,7 @@ Tato přenosná kopie se neaktualizuje sama. Stáhněte přenosný ZIP z webu Ma
     <value>Malá písmena, číslice, podtržítka</value>
   </data>
   <data name="Scripts.MoveActionRemoveFailed" xml:space="preserve">
-    <value>Přesunutou akci se nepodařilo odebrat z místa, odkud byla vyjmuta</value>
+    <value>Přesunutý obsah se nepodařilo odebrat z místa, odkud byl vyjmut</value>
   </data>
   <data name="Scripts.NameFieldLabel" xml:space="preserve">
     <value>Název</value>
@@ -21582,7 +21585,7 @@ Tato přenosná kopie se neaktualizuje sama. Stáhněte přenosný ZIP z webu Ma
     <value>Změny zatím nebyly na vybrané widgety použity.</value>
   </data>
   <data name="WidgetEditor.Page.CutMoveFailedToast" xml:space="preserve">
-    <value>Přesunutou akci se nepodařilo odebrat z místa, odkud byla vyjmuta</value>
+    <value>Přesunutý obsah se nepodařilo odebrat z místa, odkud byl vyjmut</value>
   </data>
   <data name="WidgetEditor.Page.DiscardChangesAction" xml:space="preserve">
     <value>Zahodit změny</value>

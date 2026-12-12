@@ -217,6 +217,9 @@
   <data name="ActionBuilder.Frame.Off" xml:space="preserve">
     <value>Disattiva</value>
   </data>
+  <data name="ActionBuilder.Frame.SelectedAriaLabel" xml:space="preserve">
+    <value>Selezionata</value>
+  </data>
   <data name="ActionBuilder.Frame.SkipTooltip" xml:space="preserve">
     <value>Salta questa azione quando il flusso viene eseguito</value>
   </data>
@@ -260,7 +263,7 @@
     <value>Incolla</value>
   </data>
   <data name="ActionBuilder.PasteCopiedActionTooltip" xml:space="preserve">
-    <value>Incolla l'azione copiata</value>
+    <value>Incolla il contenuto copiato</value>
   </data>
   <data name="ActionBuilder.Picker.AllSources" xml:space="preserve">
     <value>Tutte</value>
@@ -613,7 +616,7 @@
     <value>Caricamento automazioni…</value>
   </data>
   <data name="Automations.MoveActionRemoveFailed" xml:space="preserve">
-    <value>Non è stato possibile rimuovere l'azione spostata da dove era stata tagliata</value>
+    <value>Impossibile rimuovere il contenuto spostato dal punto in cui era stato tagliato</value>
   </data>
   <data name="Automations.NameFieldLabel" xml:space="preserve">
     <value>Nome</value>
@@ -16268,7 +16271,7 @@ Questa copia portatile non si aggiorna da sola. Scarica lo ZIP portatile dal sit
     <value>Lettere minuscole, cifre, trattini bassi</value>
   </data>
   <data name="Scripts.MoveActionRemoveFailed" xml:space="preserve">
-    <value>Impossibile rimuovere l'azione spostata dal punto in cui era stata tagliata</value>
+    <value>Impossibile rimuovere il contenuto spostato dal punto in cui era stato tagliato</value>
   </data>
   <data name="Scripts.NameFieldLabel" xml:space="preserve">
     <value>Nome</value>
@@ -21582,7 +21585,7 @@ Questa copia portatile non si aggiorna da sola. Scarica lo ZIP portatile dal sit
     <value>Le modifiche non sono ancora state applicate ai widget selezionati.</value>
   </data>
   <data name="WidgetEditor.Page.CutMoveFailedToast" xml:space="preserve">
-    <value>Non è stato possibile rimuovere l'azione spostata da dove era stata tagliata</value>
+    <value>Impossibile rimuovere il contenuto spostato dal punto in cui era stato tagliato</value>
   </data>
   <data name="WidgetEditor.Page.DiscardChangesAction" xml:space="preserve">
     <value>Scarta modifiche</value>

@@ -163,7 +163,7 @@ describe('ActionCardFrameComponent clipboard', () => {
 
     expect(menuItem('Paste after').disabled).toBeTrue();
 
-    clipboard.copy(block);
+    clipboard.copy([block]);
     fixture.detectChanges();
 
     expect(menuItem('Paste after').disabled).toBeFalse();
@@ -173,7 +173,7 @@ describe('ActionCardFrameComponent clipboard', () => {
     openMenu();
     menuItem('Copy').click();
 
-    expect(clipboard.entry()!.block.id).toBe('block-1');
+    expect(clipboard.entry()!.blocks.map(b => b.id)).toEqual(['block-1']);
     expect(clipboard.entry()!.isCut).toBeFalse();
   });
 
@@ -218,6 +218,183 @@ describe('ActionCardFrameComponent clipboard', () => {
 
     openMenu();
     expect(menuLabels()).toEqual(['Copy', 'Cut', 'Duplicate', 'Paste after', 'Delete']);
+  });
+});
+
+describe('ActionCardFrameComponent selection', () => {
+  let fixture: ComponentFixture<ActionCardFrameComponent>;
+  let store: ActionFlowStore;
+  let clipboard: ActionClipboardService;
+  let platform: jasmine.Spy;
+
+  function makeBlock(id: string): ActionBlock {
+    return { id, type: 'action', blockType: 'system.run', label: `Action ${id}`, color: '#000' };
+  }
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [ActionCardFrameComponent],
+      providers: [
+        provideZonelessChangeDetection(),
+        ActionFlowStore,
+        { provide: ApiService, useValue: fakeApiService() },
+      ],
+    }).compileComponents();
+
+    platform = spyOnProperty(Navigator.prototype, 'platform', 'get').and.returnValue('Win32');
+    store = TestBed.inject(ActionFlowStore);
+    clipboard = TestBed.inject(ActionClipboardService);
+    clipboard.clear();
+    store.previewScope.set('widget');
+    store.previewScopeRefId.set('widget-a');
+    store.flows.set([{ triggerId: 't', triggerType: 'onShortPress', children: ['a', 'b', 'c'].map(makeBlock) }]);
+
+    fixture = TestBed.createComponent(ActionCardFrameComponent);
+    fixture.componentRef.setInput('block', store.flows()[0].children[1]);
+    fixture.detectChanges();
+  });
+
+  function header(): HTMLElement {
+    return fixture.nativeElement.querySelector('.action-card-header') as HTMLElement;
+  }
+
+  function click(init: MouseEventInit = {}): void {
+    header().dispatchEvent(new MouseEvent('click', { bubbles: true, ...init }));
+    fixture.detectChanges();
+  }
+
+  function menuItem(label: string): HTMLButtonElement {
+    return Array.from(document.querySelectorAll<HTMLButtonElement>('.menu-item'))
+      .find(item => item.textContent!.trim() === label)!;
+  }
+
+  it('adds the card to the selection on Ctrl-click without expanding it', () => {
+    click({ ctrlKey: true });
+
+    expect(store.selectedIds()).toEqual(['b']);
+    expect(store.isExpanded('b')).toBeFalse();
+    expect(fixture.nativeElement.querySelector('.action-card.selected')).not.toBeNull();
+    expect(header().textContent).toContain('Selected');
+  });
+
+  it('uses Cmd-click on macOS, where Ctrl-click is the secondary click', () => {
+    platform.and.returnValue('MacIntel');
+
+    click({ metaKey: true });
+    expect(store.selectedIds()).toEqual(['b']);
+
+    click({ ctrlKey: true });
+    expect(store.selectedIds()).toEqual([]);
+  });
+
+  it('selects the range from the last toggled card on Shift-click', () => {
+    store.toggleSelection('a');
+
+    click({ shiftKey: true });
+
+    expect(store.selectedIds()).toEqual(['a', 'b']);
+    expect(store.isExpanded('b')).toBeFalse();
+  });
+
+  it('starts a Shift-click range at the card a plain click landed on', () => {
+    store.anchorSelection('a');
+
+    click({ shiftKey: true });
+
+    expect(store.selectedIds()).toEqual(['a', 'b']);
+  });
+
+  it('sends the keyboard commands to the selection right after a Shift-click', () => {
+    const other = document.createElement('button');
+    document.body.appendChild(other);
+    other.focus();
+    store.anchorSelection('a');
+
+    click({ shiftKey: true });
+    (document.activeElement as HTMLElement).dispatchEvent(new KeyboardEvent('keydown', { key: 'Delete', bubbles: true }));
+
+    expect(store.flows()[0].children.map(c => c.id)).toEqual(['c']);
+    other.remove();
+  });
+
+  it('keeps Shift-click from starting a text selection', () => {
+    const press = new PointerEvent('pointerdown', { bubbles: true, cancelable: true, shiftKey: true, button: 0 });
+
+    header().dispatchEvent(press);
+
+    expect(press.defaultPrevented).toBeTrue();
+  });
+
+  it('clears the selection on a plain click and expands as before', () => {
+    store.toggleSelection('a');
+    store.toggleSelection('c');
+
+    click();
+
+    expect(store.selectedIds()).toEqual([]);
+    expect(store.isExpanded('b')).toBeTrue();
+  });
+
+  it('copies every selected action through the menu of a selected card', () => {
+    store.toggleSelection('c');
+    store.toggleSelection('b');
+
+    header().dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, clientX: 10, clientY: 10 }));
+    fixture.detectChanges();
+    menuItem('Copy').click();
+
+    expect(clipboard.entry()!.blocks.map(b => b.id)).toEqual(['b', 'c']);
+  });
+
+  it('acts on the card alone when it is right-clicked outside the selection', () => {
+    store.toggleSelection('a');
+    store.toggleSelection('c');
+
+    header().dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, clientX: 10, clientY: 10 }));
+    fixture.detectChanges();
+    menuItem('Delete').click();
+
+    expect(store.flows()[0].children.map(c => c.id)).toEqual(['a', 'c']);
+    expect(store.selectedIds()).toEqual([]);
+  });
+
+  it('cuts and deletes the whole selection from the keyboard', () => {
+    store.toggleSelection('a');
+    store.toggleSelection('b');
+
+    header().dispatchEvent(new KeyboardEvent('keydown', { key: 'x', ctrlKey: true, bubbles: true }));
+    expect(clipboard.entry()!.origin!.blockIds).toEqual(['a', 'b']);
+
+    header().dispatchEvent(new KeyboardEvent('keydown', { key: 'Delete', bubbles: true }));
+    expect(store.flows()[0].children.map(c => c.id)).toEqual(['c']);
+  });
+
+  it('selects every card of the list with Ctrl/Cmd+A', () => {
+    header().dispatchEvent(new KeyboardEvent('keydown', { key: 'a', metaKey: true, bubbles: true }));
+
+    expect(store.selectedIds()).toEqual(['a', 'b', 'c']);
+  });
+
+  it('deletes only its own card from the trash button, whatever is selected', () => {
+    store.toggleSelection('a');
+    store.toggleSelection('b');
+
+    (fixture.nativeElement.querySelector('[aria-label="Delete action"]') as HTMLButtonElement).click();
+
+    expect(store.flows()[0].children.map(c => c.id)).toEqual(['a', 'c']);
+  });
+
+  it('takes Escape to clear a selection, and lets it through when nothing is selected', () => {
+    const outer = jasmine.createSpy('outer');
+    fixture.nativeElement.addEventListener('keydown', outer);
+    store.toggleSelection('b');
+
+    header().dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    expect(store.selectedIds()).toEqual([]);
+    expect(outer).not.toHaveBeenCalled();
+
+    header().dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    expect(outer).toHaveBeenCalledTimes(1);
   });
 });
 
