@@ -14618,6 +14618,12 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
   <data name="Integrations.Widgets.Actions.IconLabel" xml:space="preserve">
     <value>Pictogram</value>
   </data>
+  <data name="Integrations.Widgets.Actions.IconLayerDescription" xml:space="preserve">
+    <value>Of de actie het pictogram of het tweede pictogram wijzigt.</value>
+  </data>
+  <data name="Integrations.Widgets.Actions.IconLayerLabel" xml:space="preserve">
+    <value>Welk pictogram</value>
+  </data>
   <data name="Integrations.Widgets.Actions.IconOffsetXDescription" xml:space="preserve">
     <value>Verschuiving langs de breedte van de widget, in procent daarvan; 0 is gecentreerd.</value>
   </data>
@@ -14674,6 +14680,9 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
   </data>
   <data name="Integrations.Widgets.Actions.PositionTop" xml:space="preserve">
     <value>Boven</value>
+  </data>
+  <data name="Integrations.Widgets.Actions.SecondaryIconPlacementDescription" xml:space="preserve">
+    <value>Of het tweede pictogram voor of achter het pictogram wordt getekend.</value>
   </data>
   <data name="Integrations.Widgets.Actions.SetAccentColorDescription" xml:space="preserve">
     <value>Wijzigt de accentkleur van een widget, zoals een schuifregelaar of geschiedenisgrafiek. Heeft bij een schuifregelaar of geschiedenisgrafiek geen effect zolang de kleurdrempels aan staan.</value>
@@ -22373,6 +22382,12 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
   <data name="Widgets.Editor.Icon" xml:space="preserve">
     <value>Pictogram</value>
   </data>
+  <data name="Widgets.Editor.IconPickerPrimary" xml:space="preserve">
+    <value>Primair pictogram</value>
+  </data>
+  <data name="Widgets.Editor.IconPickerSecondary" xml:space="preserve">
+    <value>Secundair pictogram</value>
+  </data>
   <data name="Widgets.Editor.IconColor" xml:space="preserve">
     <value>Pictogramkleur</value>
   </data>
@@ -22495,6 +22510,24 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
   </data>
   <data name="Widgets.Editor.RestoreManualStatesMessage" xml:space="preserve">
     <value>De vorige handmatige statusconfiguratie wordt hersteld.</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIcon" xml:space="preserve">
+    <value>Tweede pictogram</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconColor" xml:space="preserve">
+    <value>Kleur van tweede pictogram</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconDisplay" xml:space="preserve">
+    <value>Weergave tweede pictogram</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconPlacement" xml:space="preserve">
+    <value>Laag</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconPlacementBehind" xml:space="preserve">
+    <value>Achter het pictogram</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconPlacementFront" xml:space="preserve">
+    <value>Voor het pictogram</value>
   </data>
   <data name="Widgets.Editor.SingleState" xml:space="preserve">
     <value>Enkele status</value>

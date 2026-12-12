@@ -69,6 +69,8 @@ const ASSERTED_KEYS = new Set([
   'background', 'backdropFit', 'backdropWidth', 'backdropOffsetX', 'backdropHeight', 'backdropOffsetY',
   'pressSurfaceWidth', 'pressSurfaceHeight',
   'backdropOpacity', 'ringStyle', 'ringColor', 'ringWidth', 'pressMinVisibleMs',
+  'secondaryBackdropFit', 'secondaryBackdropWidth', 'secondaryBackdropHeight', 'secondaryBackdropOffsetX',
+  'secondaryBackdropOffsetY', 'secondaryBackdropOpacity', 'secondaryPlacement',
   'fontSize', 'lines', 'textAlign', 'blockAlign',
   'geometry', 'centre', 'secondHand',
   'strokeWidth', 'line', 'area', 'draws', 'paintOrder', 'childBox', 'band',
@@ -691,6 +693,39 @@ describe('component-profile conformance fixtures: action-button tree', () => {
             const measured = contentSized.has(id);
             expectHeight(height * zoom, spec.backdropHeight as number, `${id}.backdropHeight`, measured);
             expectHeight((offsetYPct / 100) * height, spec.backdropOffsetY as number, `${id}.backdropOffsetY`, measured);
+          });
+        }
+
+        if ('secondaryBackdropFit' in spec) {
+          it(`resolves the second backdrop rect and its placement of ${id}`, () => {
+            const el = byId(id);
+            const image = el.querySelector('.widget-button-artwork-secondary') as HTMLImageElement;
+            expect(image).withContext(`${id} draws a second artwork`).not.toBeNull();
+            expect(image.classList.contains('widget-button-artwork')).withContext(`${id} keeps its own layer class`)
+              .toBeFalse();
+            expect(image.classList.contains(`widget-button-artwork-secondary-${spec.secondaryPlacement as string}`))
+              .withContext(`${id}.secondaryPlacement`).toBeTrue();
+            expect(image.style.objectFit).withContext(`${id}.secondaryBackdropFit`)
+              .toBe(spec.secondaryBackdropFit as string);
+            expect(image.getAttribute('data-object-fit')).withContext(`${id} data-object-fit`)
+              .toBe(spec.secondaryBackdropFit as string);
+            expect(num(image.style.opacity)).withContext(`${id}.secondaryBackdropOpacity`)
+              .toBeCloseTo(spec.secondaryBackdropOpacity as number, 2);
+
+            const match = /translate\(([-\d.]+)%,\s*([-\d.]+)%\)\s*scale\(([\d.]+)\)/.exec(image.style.transform);
+            if (match === null) throw new Error(`unparseable transform on ${id}: ${image.style.transform}`);
+            const [, offsetXPct, offsetYPct, zoom] = match.map(Number as unknown as (s: string) => number);
+
+            const ownWidth = num(el.style.width);
+            expect(ownWidth * zoom).withContext(`${id}.secondaryBackdropWidth`)
+              .toBeCloseTo(spec.secondaryBackdropWidth as number, 2);
+            expect((offsetXPct / 100) * ownWidth).withContext(`${id}.secondaryBackdropOffsetX`)
+              .toBeCloseTo(spec.secondaryBackdropOffsetX as number, 2);
+            const height = ownHeight('conformance-action-button-layout.json', testCase, id, contentSized);
+            const measured = contentSized.has(id);
+            expectHeight(height * zoom, spec.secondaryBackdropHeight as number, `${id}.secondaryBackdropHeight`, measured);
+            expectHeight((offsetYPct / 100) * height, spec.secondaryBackdropOffsetY as number,
+              `${id}.secondaryBackdropOffsetY`, measured);
           });
         }
 

@@ -14617,6 +14617,12 @@ Questa copia portatile non si aggiorna da sola. Scarica lo ZIP portatile dal sit
   <data name="Integrations.Widgets.Actions.IconLabel" xml:space="preserve">
     <value>Icona</value>
   </data>
+  <data name="Integrations.Widgets.Actions.IconLayerDescription" xml:space="preserve">
+    <value>Se l'azione modifica l'icona o la seconda icona.</value>
+  </data>
+  <data name="Integrations.Widgets.Actions.IconLayerLabel" xml:space="preserve">
+    <value>Quale icona</value>
+  </data>
   <data name="Integrations.Widgets.Actions.IconOffsetXDescription" xml:space="preserve">
     <value>Sposta lungo la larghezza del widget, in percentuale di essa; 0 è centrato.</value>
   </data>
@@ -14673,6 +14679,9 @@ Questa copia portatile non si aggiorna da sola. Scarica lo ZIP portatile dal sit
   </data>
   <data name="Integrations.Widgets.Actions.PositionTop" xml:space="preserve">
     <value>In alto</value>
+  </data>
+  <data name="Integrations.Widgets.Actions.SecondaryIconPlacementDescription" xml:space="preserve">
+    <value>Se la seconda icona viene disegnata davanti o dietro l'icona.</value>
   </data>
   <data name="Integrations.Widgets.Actions.SetAccentColorDescription" xml:space="preserve">
     <value>Cambia il colore accento di un widget, ad esempio un cursore o un grafico cronologico. Non ha effetto su un cursore o un grafico cronologico finché le sue soglie di colore sono attive.</value>
@@ -22354,6 +22363,12 @@ Questa copia portatile non si aggiorna da sola. Scarica lo ZIP portatile dal sit
   <data name="Widgets.Editor.Icon" xml:space="preserve">
     <value>Icona</value>
   </data>
+  <data name="Widgets.Editor.IconPickerPrimary" xml:space="preserve">
+    <value>Icona principale</value>
+  </data>
+  <data name="Widgets.Editor.IconPickerSecondary" xml:space="preserve">
+    <value>Icona secondaria</value>
+  </data>
   <data name="Widgets.Editor.IconColor" xml:space="preserve">
     <value>Colore icona</value>
   </data>
@@ -22475,6 +22490,24 @@ Questa copia portatile non si aggiorna da sola. Scarica lo ZIP portatile dal sit
   </data>
   <data name="Widgets.Editor.RestoreManualStatesMessage" xml:space="preserve">
     <value>La configurazione manuale degli stati precedente verrà ripristinata.</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIcon" xml:space="preserve">
+    <value>Seconda icona</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconColor" xml:space="preserve">
+    <value>Colore seconda icona</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconDisplay" xml:space="preserve">
+    <value>Visualizzazione seconda icona</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconPlacement" xml:space="preserve">
+    <value>Livello</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconPlacementBehind" xml:space="preserve">
+    <value>Dietro l'icona</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconPlacementFront" xml:space="preserve">
+    <value>Davanti all'icona</value>
   </data>
   <data name="Widgets.Editor.SingleState" xml:space="preserve">
     <value>Stato singolo</value>

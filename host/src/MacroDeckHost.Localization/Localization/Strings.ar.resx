@@ -14618,6 +14618,12 @@
   <data name="Integrations.Widgets.Actions.IconLabel" xml:space="preserve">
     <value>الأيقونة</value>
   </data>
+  <data name="Integrations.Widgets.Actions.IconLayerDescription" xml:space="preserve">
+    <value>ما إذا كان الإجراء يغيّر الأيقونة أو الأيقونة الثانية.</value>
+  </data>
+  <data name="Integrations.Widgets.Actions.IconLayerLabel" xml:space="preserve">
+    <value>أي أيقونة</value>
+  </data>
   <data name="Integrations.Widgets.Actions.IconOffsetXDescription" xml:space="preserve">
     <value>الإزاحة على عرض الأداة، بنسبة مئوية منه؛ 0 يعني في المنتصف.</value>
   </data>
@@ -14674,6 +14680,9 @@
   </data>
   <data name="Integrations.Widgets.Actions.PositionTop" xml:space="preserve">
     <value>أعلى</value>
+  </data>
+  <data name="Integrations.Widgets.Actions.SecondaryIconPlacementDescription" xml:space="preserve">
+    <value>هل تُرسم الأيقونة الثانية أمام الأيقونة أم خلفها.</value>
   </data>
   <data name="Integrations.Widgets.Actions.SetAccentColorDescription" xml:space="preserve">
     <value>يغيّر لون التمييز للأداة، مثل شريط التمرير أو مخطط السجل. لا تأثير له على شريط التمرير أو مخطط السجل عند تفعيل حدود الألوان.</value>
@@ -22373,6 +22382,12 @@
   <data name="Widgets.Editor.Icon" xml:space="preserve">
     <value>الأيقونة</value>
   </data>
+  <data name="Widgets.Editor.IconPickerPrimary" xml:space="preserve">
+    <value>الأيقونة الأساسية</value>
+  </data>
+  <data name="Widgets.Editor.IconPickerSecondary" xml:space="preserve">
+    <value>الأيقونة الثانوية</value>
+  </data>
   <data name="Widgets.Editor.IconColor" xml:space="preserve">
     <value>لون الأيقونة</value>
   </data>
@@ -22495,6 +22510,24 @@
   </data>
   <data name="Widgets.Editor.RestoreManualStatesMessage" xml:space="preserve">
     <value>ستُستعاد إعدادات الحالات اليدوية السابقة.</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIcon" xml:space="preserve">
+    <value>الأيقونة الثانية</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconColor" xml:space="preserve">
+    <value>لون الأيقونة الثانية</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconDisplay" xml:space="preserve">
+    <value>عرض الأيقونة الثانية</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconPlacement" xml:space="preserve">
+    <value>الطبقة</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconPlacementBehind" xml:space="preserve">
+    <value>خلف الأيقونة</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconPlacementFront" xml:space="preserve">
+    <value>أمام الأيقونة</value>
   </data>
   <data name="Widgets.Editor.SingleState" xml:space="preserve">
     <value>حالة واحدة</value>

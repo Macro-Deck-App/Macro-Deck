@@ -439,6 +439,23 @@ public class ComponentProfileConformanceFixtureTests
 			Assert.That(press.Properties.ContainsKey("opacity"), Is.False);
 			Assert.That(press.Properties.ContainsKey("source"), Is.True);
 
+			Assert.That(full.Properties["secondaryFit"].GetString(), Is.EqualTo(UiComponentImageFits.Cover));
+			Assert.That(full.Properties["secondaryZoom"].GetDouble(), Is.EqualTo(0.5));
+			Assert.That(full.Properties["secondaryOffsetX"].GetDouble(), Is.EqualTo(-0.2));
+			Assert.That(full.Properties["secondaryOffsetY"].GetDouble(), Is.EqualTo(0.25));
+			Assert.That(full.Properties["secondaryOpacity"].GetDouble(), Is.EqualTo(0.6));
+			Assert.That(full.Properties["secondaryTint"].GetString(), Is.EqualTo("#ffffff"));
+			Assert.That(full.Properties["secondaryPlacement"].GetString(),
+				Is.EqualTo(UiComponentArtworkPlacements.Behind));
+
+			Assert.That(press.Properties.ContainsKey("secondarySource"), Is.True);
+			Assert.That(press.Properties.ContainsKey("secondaryFit"), Is.False);
+			Assert.That(press.Properties.ContainsKey("secondaryZoom"), Is.False);
+			Assert.That(press.Properties.ContainsKey("secondaryOffsetX"), Is.False);
+			Assert.That(press.Properties.ContainsKey("secondaryOffsetY"), Is.False);
+			Assert.That(press.Properties.ContainsKey("secondaryOpacity"), Is.False);
+			Assert.That(press.Properties.ContainsKey("secondaryPlacement"), Is.False);
+
 			// No source at all - a label-only button, distinct from a backdrop resolved to defaults.
 			Assert.That(boundary.Properties.ContainsKey("source"), Is.False);
 
@@ -491,6 +508,7 @@ public class ComponentProfileConformanceFixtureTests
 			Assert.That(full.Fallback!.Properties.ContainsKey("events"), Is.False);
 			Assert.That(full.Fallback!.Properties.ContainsKey("source"), Is.False);
 			Assert.That(full.Fallback!.Properties.ContainsKey("fit"), Is.False);
+			Assert.That(full.Fallback!.Properties.ContainsKey("secondarySource"), Is.False);
 			Assert.That(full.Fallback!.Properties.ContainsKey("borderStyle"), Is.False);
 			Assert.That(full.Fallback!.Children, Has.Count.EqualTo(full.Children.Count));
 		});

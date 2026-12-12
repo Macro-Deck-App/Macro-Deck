@@ -45,5 +45,32 @@ public enum WidgetAppearanceProperty
 	/// Which appearance of the icon is shown - see <see cref="WidgetAppearancePatch.IconAppearance" />.
 	/// Clearing it returns the icon to automatic selection.
 	/// </summary>
-	IconAppearance = 10
+	IconAppearance = 10,
+
+	/// <summary>
+	/// An action button's second icon - see <see cref="WidgetAppearancePatch.SecondaryIconId" />. Clearing it
+	/// removes the second icon. A provider's widget type never receives it.
+	/// </summary>
+	SecondaryIcon = 11,
+
+	/// <summary>
+	/// How an action button's second icon is framed and layered - fit mode, zoom, position, opacity and
+	/// <see cref="WidgetAppearancePatch.SecondaryIconPlacement" />. Clearing it returns all of them to their
+	/// defaults. A provider's widget type never receives it.
+	/// </summary>
+	SecondaryIconDisplay = 12,
+
+	/// <summary>
+	/// The colour an action button draws its second icon in - see
+	/// <see cref="WidgetAppearancePatch.SecondaryIconColor" />. Clearing it returns the icon to its own
+	/// colours. A provider's widget type never receives it.
+	/// </summary>
+	SecondaryIconColor = 13,
+
+	/// <summary>
+	/// Which appearance of an action button's second icon is shown - see
+	/// <see cref="WidgetAppearancePatch.SecondaryIconAppearance" />. Clearing it returns the second icon to
+	/// automatic selection. A provider's widget type never receives it.
+	/// </summary>
+	SecondaryIconAppearance = 14
 }

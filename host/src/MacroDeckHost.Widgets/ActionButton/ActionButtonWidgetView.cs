@@ -107,6 +107,38 @@ internal static class ActionButtonWidgetView
 				Backdrop(config, activeState, iconResources, iconProvider, imageResource).Tint is { } tint
 					? UiValue.Of(tint)
 					: UiValue.None<string>()),
+			SecondarySource = UiValue.Optional(() => Secondary(config, activeState, iconResources) is { } secondary
+				? UiValue.Of(secondary.Resource)
+				: UiValue.None<UiResource>()),
+			SecondaryFit = UiValue.Optional(()
+				=> Secondary(config, activeState, iconResources) is
+					{ Icon.Display.Fit: ActionButtonIconDisplay.Cover }
+					? UiValue.Of(ActionButtonIconDisplay.Cover)
+					: UiValue.None<string>()),
+			SecondaryZoom = UiValue.Optional(() =>
+				Secondary(config, activeState, iconResources) is { } s && s.Icon.Display.Zoom != 100
+					? UiValue.Of(s.Icon.Display.Zoom / 100.0)
+					: UiValue.None<double>()),
+			SecondaryOffsetX = UiValue.Optional(() =>
+				Secondary(config, activeState, iconResources) is { } s && s.Icon.Display.OffsetX != 0
+					? UiValue.Of(s.Icon.Display.OffsetX / 100.0)
+					: UiValue.None<double>()),
+			SecondaryOffsetY = UiValue.Optional(() =>
+				Secondary(config, activeState, iconResources) is { } s && s.Icon.Display.OffsetY != 0
+					? UiValue.Of(s.Icon.Display.OffsetY / 100.0)
+					: UiValue.None<double>()),
+			SecondaryOpacity = UiValue.Optional(() =>
+				Secondary(config, activeState, iconResources) is { } s && s.Icon.Display.Opacity != 100
+					? UiValue.Of(s.Icon.Display.Opacity / 100.0)
+					: UiValue.None<double>()),
+			SecondaryTint = UiValue.Optional(() =>
+				Secondary(config, activeState, iconResources) is { Icon.Color: { } color }
+					? UiValue.Of(color)
+					: UiValue.None<string>()),
+			SecondaryPlacement = UiValue.Optional(() =>
+				Secondary(config, activeState, iconResources) is { Icon.Behind: true }
+					? UiValue.Of(UiComponentArtworkPlacements.Behind)
+					: UiValue.None<string>()),
 			BorderStyle = UiValue.Optional(() =>
 			{
 				var style = Appearance(config, activeState).Border?.Style;
@@ -346,6 +378,19 @@ internal static class ActionButtonWidgetView
 		}
 
 		return new ResolvedBackdrop(UiValue.None<UiResource>(), null);
+	}
+
+	private readonly record struct ResolvedSecondary(UiResource Resource, ActionButtonSecondaryIcon Icon);
+
+	private static ResolvedSecondary? Secondary(
+		UiState<ActionButtonWidgetData> config,
+		UiState<string?> activeState,
+		UiState<IReadOnlyDictionary<WidgetIconReference, UiResource>> iconResources)
+	{
+		return config.Value.ResolveSecondaryIcon(activeState.Value) is { } secondary
+			&& iconResources.Value.TryGetValue(secondary.Icon, out var resource)
+				? new ResolvedSecondary(resource, secondary)
+				: null;
 	}
 
 	private static ActionButtonIconDisplay? BackdropDisplay(

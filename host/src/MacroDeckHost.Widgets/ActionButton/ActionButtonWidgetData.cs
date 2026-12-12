@@ -69,6 +69,17 @@ public sealed record ActionButtonIconDisplay
 /// falls back between states or between a state and the root (issue #291).</summary>
 public sealed record ActionButtonIcon(WidgetIconReference Icon, ActionButtonIconDisplay Display, string? Color = null);
 
+public sealed record ActionButtonSecondaryIcon(
+	WidgetIconReference Icon,
+	ActionButtonIconDisplay Display,
+	string? Color,
+	bool Behind)
+{
+	public const string FrontPlacement = "front";
+
+	public const string BehindPlacement = "behind";
+}
+
 /// <summary>A resolved border ring, or <c>null</c> when none is configured for the active appearance.
 /// <see cref="Color" /> is only ever populated for the tinted styles - <c>hue-shift</c> and <c>rgb</c>
 /// ignore color entirely, matching the profile's <see cref="MacroDeck.Ui.Components.UiComponentBorderStyles" />
@@ -500,6 +511,19 @@ public sealed class ActionButtonWidgetData
 				WidgetColor.Normalize(ReadString(legacy, "iconColor")));
 	}
 
+	public ActionButtonSecondaryIcon? ResolveSecondaryIcon(string? stateId)
+	{
+		var appearance = StateMode ? _model.FindState(stateId)?.Appearance : _model.Data;
+		var reference = WidgetIconReference.Read(appearance?["secondaryIcon"], null);
+
+		return reference is null
+			? null
+			: new ActionButtonSecondaryIcon(reference.Value,
+				ActionButtonIconDisplay.Parse(appearance?["secondaryIconDisplay"] as JsonObject),
+				WidgetColor.Normalize(ReadString(appearance, "secondaryIconColor")),
+				ReadString(appearance, "secondaryIconPlacement") == ActionButtonSecondaryIcon.BehindPlacement);
+	}
+
 	/// <summary>Every distinct icon reference used anywhere in this button's data, so a session can
 	/// resolve them all up front rather than during a synchronous view build.</summary>
 	public IReadOnlyCollection<WidgetIconReference> AllIconReferences()
@@ -519,6 +543,21 @@ public sealed class ActionButtonWidgetData
 		else if (ResolveIcon(null) is { } icon)
 		{
 			references.Add(icon.Icon);
+		}
+
+		if (StateMode)
+		{
+			foreach (var state in States)
+			{
+				if (ResolveSecondaryIcon(state.Id) is { } secondary)
+				{
+					references.Add(secondary.Icon);
+				}
+			}
+		}
+		else if (ResolveSecondaryIcon(null) is { } secondary)
+		{
+			references.Add(secondary.Icon);
 		}
 
 		return references;

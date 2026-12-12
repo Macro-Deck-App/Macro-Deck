@@ -14617,6 +14617,12 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
   <data name="Integrations.Widgets.Actions.IconLabel" xml:space="preserve">
     <value>Ikona</value>
   </data>
+  <data name="Integrations.Widgets.Actions.IconLayerDescription" xml:space="preserve">
+    <value>Czy akcja zmienia ikonę, czy drugą ikonę.</value>
+  </data>
+  <data name="Integrations.Widgets.Actions.IconLayerLabel" xml:space="preserve">
+    <value>Która ikona</value>
+  </data>
   <data name="Integrations.Widgets.Actions.IconOffsetXDescription" xml:space="preserve">
     <value>Przesunięcie wzdłuż szerokości widżetu w procentach; 0 oznacza wyśrodkowanie.</value>
   </data>
@@ -14673,6 +14679,9 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
   </data>
   <data name="Integrations.Widgets.Actions.PositionTop" xml:space="preserve">
     <value>Na górze</value>
+  </data>
+  <data name="Integrations.Widgets.Actions.SecondaryIconPlacementDescription" xml:space="preserve">
+    <value>Czy druga ikona jest rysowana przed ikoną, czy za nią.</value>
   </data>
   <data name="Integrations.Widgets.Actions.SetAccentColorDescription" xml:space="preserve">
     <value>Zmienia kolor akcentu widżetu, na przykład suwaka lub wykresu historii. W przypadku suwaka i wykresu historii nie działa, gdy włączone są progi kolorów.</value>
@@ -22354,6 +22363,12 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
   <data name="Widgets.Editor.Icon" xml:space="preserve">
     <value>Ikona</value>
   </data>
+  <data name="Widgets.Editor.IconPickerPrimary" xml:space="preserve">
+    <value>Ikona główna</value>
+  </data>
+  <data name="Widgets.Editor.IconPickerSecondary" xml:space="preserve">
+    <value>Ikona dodatkowa</value>
+  </data>
   <data name="Widgets.Editor.IconColor" xml:space="preserve">
     <value>Kolor ikony</value>
   </data>
@@ -22475,6 +22490,24 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
   </data>
   <data name="Widgets.Editor.RestoreManualStatesMessage" xml:space="preserve">
     <value>Zostanie przywrócona poprzednia ręczna konfiguracja stanów.</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIcon" xml:space="preserve">
+    <value>Druga ikona</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconColor" xml:space="preserve">
+    <value>Kolor drugiej ikony</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconDisplay" xml:space="preserve">
+    <value>Wyświetlanie drugiej ikony</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconPlacement" xml:space="preserve">
+    <value>Warstwa</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconPlacementBehind" xml:space="preserve">
+    <value>Za ikoną</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconPlacementFront" xml:space="preserve">
+    <value>Przed ikoną</value>
   </data>
   <data name="Widgets.Editor.SingleState" xml:space="preserve">
     <value>Pojedynczy stan</value>

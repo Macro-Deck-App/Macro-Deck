@@ -103,6 +103,14 @@ internal static class DeviceSurfaceMapper
 							Y = label.Y
 						})
 					],
+					SecondaryIconId = appearance.SecondaryIconId,
+					SecondaryIconVersion = appearance.SecondaryIconVersion,
+					SecondaryIconFit = appearance.SecondaryIconFit,
+					SecondaryIconZoom = appearance.SecondaryIconZoom,
+					SecondaryIconOffsetX = appearance.SecondaryIconOffsetX,
+					SecondaryIconOffsetY = appearance.SecondaryIconOffsetY,
+					SecondaryIconOpacity = appearance.SecondaryIconOpacity,
+					SecondaryIconPlacement = appearance.SecondaryIconPlacement,
 					Extra = appearance.Extra
 				}
 				: null,

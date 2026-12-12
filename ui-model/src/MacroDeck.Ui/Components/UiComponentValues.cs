@@ -539,6 +539,24 @@ public static class UiComponentImageFits
 }
 
 /// <summary>
+/// Where a <see cref="UiButton" /> draws its second artwork relative to its first, carried in
+/// <see cref="UiComponentProperties.SecondaryPlacement" />. Both artworks stay behind the button's
+/// children either way.
+/// </summary>
+public static class UiComponentArtworkPlacements
+{
+	/// <summary>The second artwork is drawn over the first.</summary>
+	public const string Front = "front";
+
+	/// <summary>The second artwork is drawn under the first.</summary>
+	public const string Behind = "behind";
+
+	/// <summary>The placements this profile ships. A reader falls back to <see cref="Front" /> for one it
+	/// does not know, rather than failing the tree.</summary>
+	public static readonly IReadOnlyList<string> WellKnown = [Front, Behind];
+}
+
+/// <summary>
 /// How a button's ring is drawn. The first six are tinted in
 /// <see cref="UiComponentProperties.BorderColor" />; <see cref="HueShift" /> and <see cref="Rgb" /> cycle
 /// through colours of their own and ignore it.

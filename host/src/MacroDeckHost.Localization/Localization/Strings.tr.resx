@@ -14618,6 +14618,12 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
   <data name="Integrations.Widgets.Actions.IconLabel" xml:space="preserve">
     <value>Simge</value>
   </data>
+  <data name="Integrations.Widgets.Actions.IconLayerDescription" xml:space="preserve">
+    <value>Eylemin simgeyi mi yoksa ikinci simgeyi mi değiştireceği.</value>
+  </data>
+  <data name="Integrations.Widgets.Actions.IconLayerLabel" xml:space="preserve">
+    <value>Hangi simge</value>
+  </data>
   <data name="Integrations.Widgets.Actions.IconOffsetXDescription" xml:space="preserve">
     <value>Widget'ın genişliği boyunca yüzde olarak kaydırma; 0 ortadadır.</value>
   </data>
@@ -14674,6 +14680,9 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
   </data>
   <data name="Integrations.Widgets.Actions.PositionTop" xml:space="preserve">
     <value>Üst</value>
+  </data>
+  <data name="Integrations.Widgets.Actions.SecondaryIconPlacementDescription" xml:space="preserve">
+    <value>İkinci simgenin, simgenin önünde mi arkasında mı çizileceği.</value>
   </data>
   <data name="Integrations.Widgets.Actions.SetAccentColorDescription" xml:space="preserve">
     <value>Kaydırıcı veya geçmiş grafiği gibi bir widget'ın vurgu rengini değiştirir. Kaydırıcıda veya geçmiş grafiğinde renk eşikleri açıkken etkisi yoktur.</value>
@@ -22373,6 +22382,12 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
   <data name="Widgets.Editor.Icon" xml:space="preserve">
     <value>Simge</value>
   </data>
+  <data name="Widgets.Editor.IconPickerPrimary" xml:space="preserve">
+    <value>Birincil simge</value>
+  </data>
+  <data name="Widgets.Editor.IconPickerSecondary" xml:space="preserve">
+    <value>İkincil simge</value>
+  </data>
   <data name="Widgets.Editor.IconColor" xml:space="preserve">
     <value>Simge rengi</value>
   </data>
@@ -22495,6 +22510,24 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
   </data>
   <data name="Widgets.Editor.RestoreManualStatesMessage" xml:space="preserve">
     <value>Önceki el ile durum yapılandırması geri yüklenecek.</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIcon" xml:space="preserve">
+    <value>İkinci simge</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconColor" xml:space="preserve">
+    <value>İkinci simge rengi</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconDisplay" xml:space="preserve">
+    <value>İkinci simge görüntüleme</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconPlacement" xml:space="preserve">
+    <value>Katman</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconPlacementBehind" xml:space="preserve">
+    <value>Simgenin arkasında</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconPlacementFront" xml:space="preserve">
+    <value>Simgenin önünde</value>
   </data>
   <data name="Widgets.Editor.SingleState" xml:space="preserve">
     <value>Tek durum</value>

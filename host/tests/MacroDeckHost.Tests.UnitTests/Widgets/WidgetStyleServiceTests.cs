@@ -26,7 +26,10 @@ public class WidgetStyleServiceTests
 										"extraLabels":[{"id":"x","label":"Source extra"}],
 										"border":{"style":"static","color":"#abcdef"},
 										"icon":{"type":"pack","reference":"pack/source"},"iconColor":"#123456",
-										"iconDisplay":{"fit":"cover","zoom":150}}
+										"iconDisplay":{"fit":"cover","zoom":150},
+										"secondaryIcon":{"type":"pack","reference":"pack/badge"},
+										"secondaryIconColor":"#654321","secondaryIconPlacement":"behind",
+										"secondaryIconDisplay":{"zoom":50,"offsetX":30}}
 										""";
 
 	private static readonly string[] _buttonStyleKeys =
@@ -34,7 +37,7 @@ public class WidgetStyleServiceTests
 		"backgroundColor", "labelColor", "labelBoxColor", "labelShadow", "labelOutlineColor", "labelOutlineWidth",
 		"labelBoxBorderColor", "labelBoxBorderWidth", "fontFaceId", "fontSize", "textAlign", "labelPosition",
 		"labelX", "labelY", "border",
-		"iconColor", "iconDisplay"
+		"iconColor", "iconDisplay", "secondaryIconColor", "secondaryIconDisplay", "secondaryIconPlacement"
 	];
 
 	[Test]
@@ -61,7 +64,7 @@ public class WidgetStyleServiceTests
 				Assert.That(Json(result[key]), Is.EqualTo(Json(expected[key])), key);
 			}
 
-			foreach (var key in new[] { "label", "flows", "icon", "extraLabels" })
+			foreach (var key in new[] { "label", "flows", "icon", "secondaryIcon", "extraLabels" })
 			{
 				Assert.That(Json(result[key]), Is.EqualTo(Json(untouched[key])), key);
 			}
@@ -201,6 +204,25 @@ public class WidgetStyleServiceTests
 		{
 			Assert.That(values["iconColor"]!.GetValue<string>(), Is.EqualTo("#aaaaaa"));
 			Assert.That(values["iconDisplay"]!["zoom"]!.GetValue<int>(), Is.EqualTo(80));
+		});
+	}
+
+	[Test]
+	public void Copy_FromAButtonWithALegacyStateIcon_ReadsTheSecondIconLookFromTheRoot()
+	{
+		var source = Button(1,
+			"""
+			{"secondaryIcon":{"type":"pack","reference":"pack/badge"},"secondaryIconPlacement":"behind",
+			"states":[{"id":"off","label":"Off","appearance":{"iconId":"pack/legacy","iconColor":"#ff0000"}}]}
+			""");
+		var fixture = new Fixture(source);
+
+		var values = JsonNode.Parse(fixture.Service.Copy(source.Id)!)!["values"]!.AsObject();
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(values["iconColor"]!.GetValue<string>(), Is.EqualTo("#ff0000"));
+			Assert.That(values["secondaryIconPlacement"]!.GetValue<string>(), Is.EqualTo("behind"));
 		});
 	}
 

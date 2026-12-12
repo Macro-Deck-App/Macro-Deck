@@ -186,5 +186,29 @@ describe('icon-prefetch.util', () => {
       expect(targets.map(t => t.iconId)).toEqual(['icon-1']);
       expect(widgetIconZoomFactor(widget)).toBe(3);
     });
+
+    it('collects a momentary button\'s second icon and lets its zoom raise the bucket', () => {
+      const widget = momentaryButton('w1', 'icon-1');
+      const data = widget.data as ActionButtonData;
+      data.secondaryIcon = { type: 'icon-pack', reference: 'badge-1' };
+      data.secondaryIconDisplay = { zoom: 250 };
+
+      const targets = collectIconPrefetchTargets([makeFolder('f', [widget])], metrics());
+
+      expect(targets.map(t => t.iconId).sort()).toEqual(['badge-1', 'icon-1']);
+      expect(widgetIconZoomFactor(widget)).toBe(2.5);
+    });
+
+    it('collects each state\'s second icon and ignores the framing of a second icon that is not set', () => {
+      const widget = button('w1', 'icon-off', 'icon-on');
+      const states = (widget.data as ActionButtonData).states!;
+      states[0].appearance!.secondaryIcon = { type: 'icon-pack', reference: 'badge-off' };
+      states[1].appearance!.secondaryIconDisplay = { zoom: 400 };
+
+      const targets = collectIconPrefetchTargets([makeFolder('f', [widget])], metrics());
+
+      expect(targets.map(t => t.iconId).sort()).toEqual(['badge-off', 'icon-off', 'icon-on']);
+      expect(widgetIconZoomFactor(widget)).toBe(1);
+    });
   });
 });

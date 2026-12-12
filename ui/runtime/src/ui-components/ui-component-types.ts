@@ -99,6 +99,11 @@ export const UiComponentButtonCorners = { Tile: 'tile' } as const;
 export const UI_COMPONENT_BUTTON_CORNERS_WELL_KNOWN: readonly string[] =
   Object.values(UiComponentButtonCorners);
 
+export const UiComponentArtworkPlacements = { Front: 'front', Behind: 'behind' } as const;
+
+export const UI_COMPONENT_ARTWORK_PLACEMENTS_WELL_KNOWN: readonly string[] =
+  Object.values(UiComponentArtworkPlacements);
+
 export const UiComponentSliderInteractions = { Relative: 'relative' } as const;
 
 export const UI_COMPONENT_SLIDER_INTERACTIONS_WELL_KNOWN: readonly string[] =

@@ -33,9 +33,14 @@ export function widgetIconZoomFactor(widget: GridWidget): number {
   if (data.stateMode && data.states?.length) {
     return Math.max(
       ...data.states.map(state => resolveIconDisplay(state.appearance?.iconDisplay).zoom),
+      ...data.states
+        .filter(state => state.appearance?.secondaryIcon)
+        .map(state => resolveIconDisplay(state.appearance?.secondaryIconDisplay).zoom),
     ) / 100;
   }
-  return resolveIconDisplay(momentaryIcon(data).iconDisplay).zoom / 100;
+  const primary = resolveIconDisplay(momentaryIcon(data).iconDisplay).zoom;
+  const secondary = data.secondaryIcon ? resolveIconDisplay(data.secondaryIconDisplay).zoom : 0;
+  return Math.max(primary, secondary) / 100;
 }
 
 export interface IconPrefetchMetrics {
@@ -95,11 +100,16 @@ function widgetIconIds(widget: GridWidget): string[] {
       const data = widget.data as ActionButtonData;
       if (data.stateMode && data.states?.length) {
         return data.states
-          .map(state => iconPackReferenceOf(readWidgetIconRef(state.appearance?.icon, state.appearance?.iconId)))
+          .flatMap(state => [
+            iconPackReferenceOf(readWidgetIconRef(state.appearance?.icon, state.appearance?.iconId)),
+            iconPackReferenceOf(readWidgetIconRef(state.appearance?.secondaryIcon, undefined)),
+          ])
           .filter((id): id is string => !!id);
       }
-      const iconId = iconPackReferenceOf(momentaryIcon(data).icon);
-      return iconId ? [iconId] : [];
+      return [
+        iconPackReferenceOf(momentaryIcon(data).icon),
+        iconPackReferenceOf(readWidgetIconRef(data.secondaryIcon, undefined)),
+      ].filter((id): id is string => !!id);
     }
     case WidgetType.Slider: {
       const data = widget.data as SliderData;

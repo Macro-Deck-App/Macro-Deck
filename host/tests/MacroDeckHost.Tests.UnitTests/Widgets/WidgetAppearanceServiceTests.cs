@@ -484,6 +484,37 @@ public class WidgetAppearanceServiceTests
 		});
 	}
 
+	[Test]
+	public async Task The_second_icon_appearance_is_stored_under_its_canonical_key()
+	{
+		var fixture = new Fixture("""{"secondaryIcon":{"type":"icon-pack","reference":"badge"}}""");
+
+		var outcome = await fixture.Service.ApplyWithOutcomeAsync(Patch(new WidgetAppearancePatch
+			{ SecondaryIconAppearance = "motion=static;colorScheme=dark" }));
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(outcome, Is.EqualTo(WidgetAppearanceOutcome.Changed));
+			Assert.That(JsonNode.Parse(fixture.Widget.Data!)!["secondaryIcon"]!["appearance"]!.GetValue<string>(),
+				Is.EqualTo("colorScheme=dark;motion=static"));
+		});
+	}
+
+	[Test]
+	public async Task A_second_icon_appearance_that_is_not_an_appearance_key_is_rejected_and_not_written()
+	{
+		var fixture = new Fixture("""{"secondaryIcon":{"type":"icon-pack","reference":"badge"}}""");
+
+		var outcome = await fixture.Service.ApplyWithOutcomeAsync(Patch(new WidgetAppearancePatch
+			{ SecondaryIconAppearance = "dark" }));
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(outcome, Is.EqualTo(WidgetAppearanceOutcome.Rejected));
+			Assert.That(fixture.Widgets.Updated, Is.Empty);
+		});
+	}
+
 	[TestCase(0)]
 	[TestCase(5)]
 	public async Task A_label_number_the_button_cannot_have_is_rejected_and_not_written(int labelNumber)

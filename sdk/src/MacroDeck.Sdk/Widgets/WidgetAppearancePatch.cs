@@ -106,6 +106,51 @@ public sealed record WidgetAppearancePatch
 	/// </summary>
 	public int? LabelNumber { get; init; }
 
+	/// <summary>
+	/// Icon id of an action button's second icon, or an empty string to remove it. The second icon is drawn
+	/// in front of or behind the first one (see <see cref="SecondaryIconPlacement" />) and has its own
+	/// framing and colour. Like the first icon, a button in state mode keeps one per state and never falls
+	/// back to the button's own. Every other widget type, a provider's included, drops it. A host that
+	/// predates this property ignores it.
+	/// </summary>
+	public string? SecondaryIconId { get; init; }
+
+	/// <summary>How the second icon is fitted: "contain" or "cover", as <see cref="IconFit" />.</summary>
+	public string? SecondaryIconFit { get; init; }
+
+	/// <summary>Second icon zoom in percent, 100 being the plain fit.</summary>
+	public double? SecondaryIconZoom { get; init; }
+
+	/// <summary>Second icon shift along the widget's width, in percent of it; 0 is centered.</summary>
+	public double? SecondaryIconOffsetX { get; init; }
+
+	/// <summary>Second icon shift along the widget's height, in percent of it; 0 is centered.</summary>
+	public double? SecondaryIconOffsetY { get; init; }
+
+	/// <summary>Second icon opacity in percent.</summary>
+	public double? SecondaryIconOpacity { get; init; }
+
+	/// <summary>
+	/// The colour the second icon is drawn in, as <c>#rrggbb</c>, with the same rules as
+	/// <see cref="IconColor" />. An empty string returns it to its own colours.
+	/// </summary>
+	public string? SecondaryIconColor { get; init; }
+
+	/// <summary>
+	/// Whether the second icon is drawn in front of the first one (<c>front</c>, the default) or behind it
+	/// (<c>behind</c>). A value the host does not know draws in front. Clearing
+	/// <see cref="WidgetAppearanceProperty.SecondaryIconDisplay" /> returns it to <c>front</c>.
+	/// </summary>
+	public string? SecondaryIconPlacement { get; init; }
+
+	/// <summary>
+	/// Which appearance of the second icon to show, with the same keys and rules as
+	/// <see cref="IconAppearance" />. On a button without a second icon it changes nothing, and a new
+	/// <see cref="SecondaryIconId" /> drops the pin. An empty string, or clearing
+	/// <see cref="WidgetAppearanceProperty.SecondaryIconAppearance" />, returns to automatic selection.
+	/// </summary>
+	public string? SecondaryIconAppearance { get; init; }
+
 	public bool IsEmpty => Label is null
 		&& BackgroundColor is null
 		&& LabelColor is null
@@ -123,5 +168,14 @@ public sealed record WidgetAppearancePatch
 		&& LabelPosition is null
 		&& BorderStyle is null
 		&& BorderColor is null
-		&& AccentColor is null;
+		&& AccentColor is null
+		&& SecondaryIconId is null
+		&& SecondaryIconFit is null
+		&& SecondaryIconZoom is null
+		&& SecondaryIconOffsetX is null
+		&& SecondaryIconOffsetY is null
+		&& SecondaryIconOpacity is null
+		&& SecondaryIconColor is null
+		&& SecondaryIconPlacement is null
+		&& SecondaryIconAppearance is null;
 }
