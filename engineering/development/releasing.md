@@ -10,7 +10,12 @@ Every release covers Windows, Linux, and macOS. There is no platform selection: 
 
 Release artifacts always use the Production build identity. Beta is derived from the version; it is not a separate build channel.
 
-The generated release notes compare against the newest earlier tag of the same channel, a stable release against the last stable release and a beta against the last beta ([`ci/scripts/previous-release-tag.mjs`](../../ci/scripts/previous-release-tag.mjs)). Left to pick on its own, GitHub chooses by date, and a beta tagged after the last stable release made the 3.0.3 notes cover everything since 3.0.1.
+The release notes compare against the newest earlier release by version, never by date ([`ci/scripts/previous-release-tag.mjs`](../../ci/scripts/previous-release-tag.mjs)): a stable release against the last stable release, a beta against the last beta or stable release, whichever is newer. Left to pick on its own, GitHub chose by date, and a beta tagged after the last stable release made the 3.0.3 notes cover everything since 3.0.1.
+
+[`ci/scripts/release-notes.mjs`](../../ci/scripts/release-notes.mjs) writes the notes itself from the merged pull requests in that commit range, grouped by [`.github/release.yml`](../../.github/release.yml). Commit ancestry alone lists too much, so it also drops:
+
+- every pull request an earlier release already listed: for a stable release any earlier stable release, for a beta any earlier release. A rebuilt hotfix branch repeats its commits, and 3.1.0 listed twelve 3.0.3 fixes a second time.
+- on a beta, every pull request not merged into `main`. Hotfixes reach `main` through the production merge, so 27.1.0-beta.2 listed the .NET 10 security update next to the .NET 11 one. A beta that carries shipped hotfixes says so in one line that links those stable releases.
 
 ## Hotfixes and the production branch
 
