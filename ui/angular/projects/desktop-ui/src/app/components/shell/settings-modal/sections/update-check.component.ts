@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { AppStrings } from '@macro-deck/runtime';
-import { ButtonComponent, LocalizationService, SegmentedControlComponent, SegmentedOption, SettingsRowComponent, SettingsSectionComponent, ToggleSwitchComponent, TranslatePipe } from '@shared';
+import { ButtonComponent, ButtonGroupComponent, LocalizationService, SegmentedControlComponent, SegmentedOption, SettingsRowComponent, SettingsSectionComponent, ToggleSwitchComponent, TranslatePipe } from '@shared';
 import { ConfirmationModalComponent } from '../../../overlay/confirmation-modal/confirmation-modal.component';
 import { UpdateModalService } from '../../../../services/update-modal.service';
 import { UpdateService, installErrorMessage } from '../../../../services/update.service';
@@ -14,6 +14,7 @@ type UpdateModeValue = 'off' | 'notifyOnly' | 'automatic';
     SettingsSectionComponent,
     SettingsRowComponent,
     ButtonComponent,
+    ButtonGroupComponent,
     ConfirmationModalComponent,
     SegmentedControlComponent,
     ToggleSwitchComponent,

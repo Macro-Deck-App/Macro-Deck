@@ -155,6 +155,28 @@ describe('UpdateCheckComponent', () => {
     expect(text).toContain('View details');
   });
 
+  it('keeps a gap between "View details" and "Check for updates" when both are shown', async () => {
+    setShell({
+      getUpdateState: () => Promise.resolve(makeState({ phase: 'available', version: '3.1.0' })),
+      onUpdateState: () => Promise.resolve(() => {}),
+    });
+
+    const fixture = await createFixture();
+    (fixture.nativeElement as HTMLElement).style.display = 'block';
+    (fixture.nativeElement as HTMLElement).style.width = '800px';
+
+    const buttons = Array.from(fixture.nativeElement.querySelectorAll('shared-settings-row shared-button')) as HTMLElement[];
+    const details = buttons.find(button => button.textContent?.includes('View details'));
+    const check = buttons.find(button => button.textContent?.includes('Check for updates'));
+    expect(details).toBeDefined();
+    expect(check).toBeDefined();
+
+    const detailsBox = details!.getBoundingClientRect();
+    const checkBox = check!.getBoundingClientRect();
+    expect(checkBox.top).toBe(detailsBox.top);
+    expect(checkBox.left).toBeGreaterThan(detailsBox.right);
+  });
+
   it('says a downloaded update outside automatic mode is ready, not that it is installing', async () => {
     setShell({
       getUpdateState: () => Promise.resolve(makeState({ phase: 'downloaded', version: '3.1.0' })),
