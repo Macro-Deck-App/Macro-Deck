@@ -118,6 +118,7 @@
  * every engine honours; this is the WebKit-only extra beside it.
  */
 .widget-button-artwork,
+.widget-button-artwork-secondary,
 .widget-image img {
   -webkit-user-drag: none;
 }
@@ -151,10 +152,29 @@
   right: 0;
   bottom: 0;
   left: 0;
-  z-index: -1;
+  z-index: -2;
   width: 100%;
   height: 100%;
   transform-origin: center;
+}
+
+.widget-button-artwork-secondary {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: center;
+}
+
+.widget-button-artwork-secondary-front {
+  z-index: -1;
+}
+
+.widget-button-artwork-secondary-behind {
+  z-index: -3;
 }
 
 .widget-press-tint {

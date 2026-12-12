@@ -98,6 +98,26 @@ public sealed record WidgetAppearancePatchDto
 	/// <summary>Optional and additive: a host that predates it ignores the field and changes the primary
 	/// label. See the SDK's <c>WidgetAppearancePatch.LabelNumber</c>.</summary>
 	public int? LabelNumber { get; init; }
+
+	/// <summary>Optional and additive, like every SecondaryIcon field below: a host that predates them
+	/// ignores them. See the SDK's <c>WidgetAppearancePatch.SecondaryIconId</c>.</summary>
+	public string? SecondaryIconId { get; init; }
+
+	public string? SecondaryIconFit { get; init; }
+
+	public double? SecondaryIconZoom { get; init; }
+
+	public double? SecondaryIconOffsetX { get; init; }
+
+	public double? SecondaryIconOffsetY { get; init; }
+
+	public double? SecondaryIconOpacity { get; init; }
+
+	public string? SecondaryIconColor { get; init; }
+
+	public string? SecondaryIconPlacement { get; init; }
+
+	public string? SecondaryIconAppearance { get; init; }
 }
 
 /// <summary>

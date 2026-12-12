@@ -235,6 +235,18 @@ are listed in the descriptor's `capabilityKinds`:
   more labels of an Action Button. `textAlign` and `labelPosition` keep naming the third of the box the
   label sits in, so a provider that predates the fields ignores them and draws the primary label there.
   See [Devices](/features/devices/).
+- The `widgets` host API's appearance patch gained the optional `secondaryIconId`, `secondaryIconFit`,
+  `secondaryIconZoom`, `secondaryIconOffsetX`, `secondaryIconOffsetY`, `secondaryIconOpacity`,
+  `secondaryIconColor`, `secondaryIconPlacement` and `secondaryIconAppearance`
+  (`WidgetAppearancePatch.SecondaryIconId` and its siblings), and its `clearProperties` the values `11` to
+  `14` (`SecondaryIcon`, `SecondaryIconDisplay`, `SecondaryIconColor`, `SecondaryIconAppearance`),
+  additively in major `3`: an Action Button's second icon. A host that predates them
+  ignores the fields and the values. See [A second icon](/features/button-icons/#a-second-icon).
+- The `devices` surface appearance gained the optional `secondaryIconId`, `secondaryIconVersion`,
+  `secondaryIconFit`, `secondaryIconZoom`, `secondaryIconOffsetX`, `secondaryIconOffsetY`,
+  `secondaryIconOpacity` and `secondaryIconPlacement` (`DeviceSurfaceAppearance.SecondaryIconId` and its
+  siblings), additively in major `3` and within the capability's version. A provider that predates them
+  draws the first icon alone. See [Devices](/features/devices/#a-second-icon).
 - `device-provider` capability version `3` added host-rendered key images, additively in major `3`: the
   `layout-provider` grid's optional `keyImages`, the optional `keyImages` on `session.open`, the
   `session.key-images` operation and the `devices` host API's `key-image`. The host sends the new operation

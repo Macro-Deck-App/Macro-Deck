@@ -929,6 +929,187 @@ public class WidgetAppearanceJsonTests
 		});
 	}
 
+	[Test]
+	public void MomentaryButton_WritesTheSecondIconFlat_WithoutTouchingTheFirst()
+	{
+		var data = Parse("""{"icon":{"type":"icon-pack","reference":"first"},"iconDisplay":{"zoom":200}}""");
+
+		var changed = WidgetAppearanceJson.Apply(data,
+			WidgetTypeIds.ActionButton,
+			new WidgetAppearancePatch
+			{
+				SecondaryIconId = "badge",
+				SecondaryIconZoom = 50,
+				SecondaryIconOffsetX = 30,
+				SecondaryIconColor = "#ff0000",
+				SecondaryIconPlacement = "Behind"
+			},
+			_offOnly);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(changed, Is.True);
+			Assert.That(data["secondaryIcon"]!["reference"]!.GetValue<string>(), Is.EqualTo("badge"));
+			Assert.That(data["secondaryIconDisplay"]!["zoom"]!.GetValue<double>(), Is.EqualTo(50));
+			Assert.That(data["secondaryIconDisplay"]!["offsetX"]!.GetValue<double>(), Is.EqualTo(30));
+			Assert.That(data["secondaryIconColor"]!.GetValue<string>(), Is.EqualTo("#ff0000"));
+			Assert.That(data["secondaryIconPlacement"]!.GetValue<string>(), Is.EqualTo("behind"));
+			Assert.That(data["icon"]!["reference"]!.GetValue<string>(), Is.EqualTo("first"));
+			Assert.That(data["iconDisplay"]!["zoom"]!.GetValue<double>(), Is.EqualTo(200));
+			Assert.That(data["states"], Is.Null);
+		});
+	}
+
+	[Test]
+	public void ToggleButton_WritesTheSecondIconOntoTheSelectedStateOnly()
+	{
+		var data = Parse(
+			"""{"stateMode":true,"states":[{"id":"off","label":"Off","appearance":{}},{"id":"on","label":"On","appearance":{}}]}""");
+
+		WidgetAppearanceJson.Apply(data,
+			WidgetTypeIds.ActionButton,
+			new WidgetAppearancePatch { SecondaryIconId = "badge", SecondaryIconPlacement = "sideways" },
+			["on"]);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(Appearance(data, "on")!["secondaryIcon"]!["reference"]!.GetValue<string>(),
+				Is.EqualTo("badge"));
+			Assert.That(Appearance(data, "on")!["secondaryIconPlacement"]!.GetValue<string>(),
+				Is.EqualTo("front"),
+				"a placement the host does not know is stored as the default");
+			Assert.That(Appearance(data, "off")!["secondaryIcon"], Is.Null);
+			Assert.That(data["secondaryIcon"], Is.Null);
+		});
+	}
+
+	[Test]
+	public void TheSecondIcon_IsDroppedForATypeThatDoesNotRenderIt()
+	{
+		var data = Parse("""{"iconId":"icon-1"}""");
+
+		var changed = WidgetAppearanceJson.Apply(data,
+			WidgetTypeIds.Slider,
+			new WidgetAppearancePatch { SecondaryIconId = "badge", SecondaryIconColor = "#ff0000" },
+			_offOnly);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(changed, Is.False);
+			Assert.That(data["secondaryIcon"], Is.Null);
+			Assert.That(data["secondaryIconColor"], Is.Null);
+		});
+	}
+
+	[Test]
+	public void ClearingTheSecondIconProperties_RemovesOnlyWhatEachOneOwns()
+	{
+		var data = Parse("""
+						 {"icon":{"type":"icon-pack","reference":"first"},"iconColor":"#00ff00",
+						 "secondaryIcon":{"type":"icon-pack","reference":"badge"},"secondaryIconColor":"#ff0000",
+						 "secondaryIconPlacement":"behind","secondaryIconDisplay":{"zoom":50}}
+						 """);
+
+		var displayCleared = WidgetAppearanceJson.ClearProperty(data,
+			WidgetTypeIds.ActionButton,
+			WidgetAppearanceProperty.SecondaryIconDisplay,
+			"off");
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(displayCleared, Is.True);
+			Assert.That(data["secondaryIconDisplay"], Is.Null);
+			Assert.That(data["secondaryIconPlacement"], Is.Null, "the layer returns to its default with the framing");
+			Assert.That(data["secondaryIcon"], Is.Not.Null);
+		});
+
+		WidgetAppearanceJson.ClearProperty(data,
+			WidgetTypeIds.ActionButton,
+			WidgetAppearanceProperty.SecondaryIconColor,
+			"off");
+		WidgetAppearanceJson.ClearProperty(data,
+			WidgetTypeIds.ActionButton,
+			WidgetAppearanceProperty.SecondaryIcon,
+			"off");
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(data["secondaryIconColor"], Is.Null);
+			Assert.That(data["secondaryIcon"], Is.Null);
+			Assert.That(data["icon"], Is.Not.Null);
+			Assert.That(data["iconColor"]!.GetValue<string>(), Is.EqualTo("#00ff00"));
+		});
+	}
+
+	[Test]
+	public void The_second_icon_keeps_its_own_appearance_pin()
+	{
+		var data = Parse("""
+						 {"icon":{"type":"icon-pack","reference":"first","appearance":"variant=outlined"},
+						 "secondaryIcon":{"type":"icon-pack","reference":"badge"}}
+						 """);
+
+		var pinned = WidgetAppearanceJson.Apply(data,
+			WidgetTypeIds.ActionButton,
+			new WidgetAppearancePatch { SecondaryIconAppearance = "colorScheme=dark" },
+			_offOnly);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(pinned, Is.True);
+			Assert.That(data["secondaryIcon"]!["reference"]!.GetValue<string>(), Is.EqualTo("badge"));
+			Assert.That(data["secondaryIcon"]!["appearance"]!.GetValue<string>(), Is.EqualTo("colorScheme=dark"));
+			Assert.That(data["icon"]!["appearance"]!.GetValue<string>(), Is.EqualTo("variant=outlined"));
+		});
+
+		var cleared = WidgetAppearanceJson.ClearProperty(data,
+			WidgetTypeIds.ActionButton,
+			WidgetAppearanceProperty.SecondaryIconAppearance,
+			"off");
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(cleared, Is.True);
+			Assert.That(data["secondaryIcon"]!["appearance"], Is.Null);
+			Assert.That(data["secondaryIcon"]!["reference"]!.GetValue<string>(), Is.EqualTo("badge"));
+			Assert.That(data["icon"]!["appearance"]!.GetValue<string>(), Is.EqualTo("variant=outlined"));
+		});
+	}
+
+	[Test]
+	public void Pinning_the_appearance_of_a_missing_second_icon_changes_nothing()
+	{
+		var data = Parse("""{"icon":{"type":"icon-pack","reference":"first"}}""");
+
+		var changed = WidgetAppearanceJson.Apply(data,
+			WidgetTypeIds.ActionButton,
+			new WidgetAppearancePatch { SecondaryIconAppearance = "colorScheme=dark" },
+			_offOnly);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(changed, Is.False);
+			Assert.That(data["secondaryIcon"], Is.Null);
+		});
+	}
+
+	[Test]
+	public void EmptySecondIconId_RemovesTheSecondIcon()
+	{
+		var data = Parse("""{"secondaryIcon":{"type":"icon-pack","reference":"badge"}}""");
+
+		var changed = WidgetAppearanceJson.Apply(data,
+			WidgetTypeIds.ActionButton,
+			new WidgetAppearancePatch { SecondaryIconId = string.Empty },
+			_offOnly);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(changed, Is.True);
+			Assert.That(data.ContainsKey("secondaryIcon"), Is.False);
+		});
+	}
+
 	private static JsonObject ExtraLabel(JsonObject target, int index)
 	{
 		return target["extraLabels"]!.AsArray()[index]!.AsObject();

@@ -432,6 +432,14 @@ public sealed class DeviceSurfaceBuilder
 		var (iconId, iconVersion) = ResolveDeviceIcon(iconPackReference, iconContext);
 		var providerResource = providerIcon is { IsActive: true, Resource: { } resource } ? resource : null;
 
+		var secondary = !isActionButton ? null : model.StateMode ? state : root;
+		var secondaryReference = WidgetIconReference.Read(secondary?["secondaryIcon"], null) is
+			{ Type: WidgetIconReference.IconPackType } secondaryValue
+			? secondaryValue
+			: (WidgetIconReference?)null;
+		var (secondaryIconId, secondaryIconVersion) = ResolveDeviceIcon(secondaryReference, iconContext);
+		var secondaryDisplay = secondaryIconId is null ? null : secondary?["secondaryIconDisplay"] as JsonObject;
+
 		return new DeviceSurfaceAppearance
 		{
 			Label = label ?? Pick(state, root, "label"),
@@ -467,7 +475,19 @@ public sealed class DeviceSurfaceBuilder
 					X = ExtraX(extra),
 					Y = ExtraY(extra)
 				})
-			]
+			],
+			SecondaryIconId = secondaryIconId,
+			SecondaryIconVersion = secondaryIconVersion,
+			SecondaryIconFit = ReadString(secondaryDisplay, "fit"),
+			SecondaryIconZoom = ReadDouble(secondaryDisplay, "zoom"),
+			SecondaryIconOffsetX = ReadDouble(secondaryDisplay, "offsetX"),
+			SecondaryIconOffsetY = ReadDouble(secondaryDisplay, "offsetY"),
+			SecondaryIconOpacity = ReadDouble(secondaryDisplay, "opacity"),
+			SecondaryIconPlacement = secondaryIconId is null
+				? null
+				: ReadString(secondary, "secondaryIconPlacement") == "behind"
+					? "behind"
+					: "front"
 		};
 	}
 

@@ -275,6 +275,44 @@ describe('widget node renderer', () => {
         expect(filter('4f8cff')).toBeNull();
       });
 
+      it('tints the second artwork with its own filter and leaves the first one its own', () => {
+        const handle = mountTinted(node2('ui.button', {
+          source: { resourceId: 'a' }, tint: '#4f8cff',
+          secondarySource: { resourceId: 'b' }, secondaryTint: '#ff4040',
+        }));
+        const second = () => container.querySelector('img.widget-button-artwork-secondary') as HTMLImageElement;
+
+        expect(tintFilterOf(image())).toBe('url(#macro-deck-tint-4f8cff)');
+        expect(tintFilterOf(second())).toBe('url(#macro-deck-tint-ff4040)');
+
+        handle.update(node2('ui.button', { source: { resourceId: 'a' }, tint: '#4f8cff' }), { width: 120, height: 120 }, null);
+
+        expect(second()).toBeNull();
+        expect(filter('ff4040')).toBeNull();
+        expect(filter('4f8cff')).not.toBeNull();
+        expect(tintFilterOf(image())).toBe('url(#macro-deck-tint-4f8cff)');
+      });
+
+      it('keeps the first artwork tinted while the second shares and then drops its colour', () => {
+        const handle = mountTinted(node2('ui.button', {
+          source: { resourceId: 'a' }, tint: '#4f8cff',
+          secondarySource: { resourceId: 'b' }, secondaryTint: '#4f8cff',
+        }));
+
+        handle.update(node2('ui.button', {
+          source: { resourceId: 'a' }, tint: '#4f8cff', secondarySource: { resourceId: 'b' },
+        }), { width: 120, height: 120 }, null);
+
+        expect(filter('4f8cff')).not.toBeNull();
+        expect(tintFilterOf(image())).toBe('url(#macro-deck-tint-4f8cff)');
+      });
+
+      it('releases the second artwork\'s filter when the button goes', () => {
+        mount(node('ui.button', { secondarySource: { resourceId: 'b' }, secondaryTint: '#ff4040' })).destroy();
+
+        expect(filter('ff4040')).toBeNull();
+      });
+
       it('tints a ui.image the same way and releases it with the image', () => {
         const handle = mount(node('ui.image', { size: { basis: 0.5 }, source: { resourceId: 'abc' }, tint: '#4f8cff', opacity: 0.5 }));
         const plain = container.querySelector('.widget-image img') as HTMLImageElement;
@@ -344,6 +382,56 @@ describe('widget node renderer', () => {
 
         expect(tintLayer()).toBeNull();
         expect(image().style.opacity).toBe('1');
+      });
+
+      describe('on the second artwork', () => {
+        const second = () => container.querySelector('img.widget-button-artwork-secondary') as HTMLImageElement;
+        const layer = () => container.querySelector('div.widget-button-artwork-secondary') as HTMLElement | null;
+
+        it('draws a loaded second icon as a silhouette in its own tint colour, in its own layer', () => {
+          loaded = true;
+          mount(node('ui.button', {
+            source: { resourceId: 'a' },
+            secondarySource: { resourceId: 'b' }, secondaryTint: '#ff4040', secondaryOpacity: 0.5,
+            secondaryPlacement: 'behind',
+          }));
+
+          expect(layer()).not.toBeNull();
+          expect(layer()!.style.backgroundColor).toBe('rgb(255, 64, 64)');
+          expect(layer()!.style.getPropertyValue('mask-image')).toBe('url("/api/ui/resources/b")');
+          expect(layer()!.style.opacity).toBe('0.5');
+          expect(layer()!.classList).toContain('widget-button-artwork-secondary-behind');
+          expect(second().style.opacity).toBe('0');
+          expect(image().style.opacity).toBe('1');
+        });
+
+        it('keeps the untinted second icon until it has loaded, then tints it', () => {
+          mount(node('ui.button', { secondarySource: { resourceId: 'b' }, secondaryTint: '#ff4040' }));
+
+          expect(layer()).toBeNull();
+          expect(second().style.opacity).toBe('1');
+
+          loaded = true;
+          second().dispatchEvent(new Event('load'));
+
+          expect(layer()).not.toBeNull();
+          expect(second().style.opacity).toBe('0');
+        });
+
+        it('drops the silhouette with the tint and with the second icon', () => {
+          loaded = true;
+          const handle = mount(node2('ui.button', { secondarySource: { resourceId: 'b' }, secondaryTint: '#ff4040' }));
+          handle.update(node2('ui.button', { secondarySource: { resourceId: 'b' } }), { width: 120, height: 120 }, null);
+
+          expect(layer()).toBeNull();
+          expect(second().style.opacity).toBe('1');
+
+          handle.update(node2('ui.button', { secondarySource: { resourceId: 'b' }, secondaryTint: '#ff4040' }),
+            { width: 120, height: 120 }, null);
+          handle.update(node2('ui.button', {}), { width: 120, height: 120 }, null);
+
+          expect(layer()).toBeNull();
+        });
       });
 
       describe('on a ui.image', () => {
@@ -837,6 +925,66 @@ describe('widget node renderer', () => {
     const stack = container.querySelector('.widget-stack') as HTMLElement;
     expect(stack.style.width).toBe('120px');
     expect(stack.style.height).toBe('120px');
+  });
+
+  describe('second button artwork', () => {
+    const first = () => container.querySelector('img.widget-button-artwork') as HTMLImageElement | null;
+    const second = () => container.querySelector('img.widget-button-artwork-secondary') as HTMLImageElement | null;
+    const size = { width: 120, height: 120 };
+
+    it('draws nothing without a secondary source, whatever framing is declared', () => {
+      mount(node('ui.button', { source: { resourceId: 'a' }, secondaryZoom: 2, secondaryPlacement: 'behind' }));
+
+      expect(second()).toBeNull();
+    });
+
+    it('frames the second artwork from its own keys only', () => {
+      mount(node('ui.button', {
+        source: { resourceId: 'a' }, fit: 'cover', zoom: 3, offsetX: 0.5, opacity: 0.2, brightness: 0.5,
+        secondarySource: { resourceId: 'b' },
+      }));
+
+      const image = second()!;
+      expect(image.getAttribute('src')).toBe('/api/ui/resources/b');
+      expect(image.style.objectFit).toBe('contain');
+      expect(image.style.transform).toBe('translate(0%, 0%) scale(1)');
+      expect(image.style.opacity).toBe('1');
+      expect(image.style.filter).toBe('');
+      expect(image.getAttribute('draggable')).toBe('false');
+      expect(image.getAttribute('alt')).toBe('');
+    });
+
+    it('takes the placement from its own key, front when absent or unknown', () => {
+      const handle = mount(node2('ui.button', { secondarySource: { resourceId: 'b' } }));
+      expect(second()!.className).toBe('widget-button-artwork-secondary widget-button-artwork-secondary-front');
+
+      handle.update(node2('ui.button', { secondarySource: { resourceId: 'b' }, secondaryPlacement: 'behind' }), size, null);
+      expect(second()!.className).toBe('widget-button-artwork-secondary widget-button-artwork-secondary-behind');
+
+      handle.update(node2('ui.button', { secondarySource: { resourceId: 'b' }, secondaryPlacement: 'sideways' }), size, null);
+      expect(second()!.className).toBe('widget-button-artwork-secondary widget-button-artwork-secondary-front');
+    });
+
+    it('keeps each layer on its own class when the first artwork arrives after the second', () => {
+      const handle = mount(node2('ui.button', { secondarySource: { resourceId: 'b' } }));
+
+      handle.update(node2('ui.button', { source: { resourceId: 'a' }, secondarySource: { resourceId: 'b' } }), size, null);
+
+      expect(first()!.className).toBe('widget-button-artwork');
+      expect(second()!.className).toBe('widget-button-artwork-secondary widget-button-artwork-secondary-front');
+    });
+
+    it('keeps the second artwork when only the first changes, and drops it when its source goes', () => {
+      const handle = mount(node2('ui.button', { source: { resourceId: 'a' }, secondarySource: { resourceId: 'b' } }));
+      const drawn = second();
+
+      handle.update(node2('ui.button', { source: { resourceId: 'c' }, secondarySource: { resourceId: 'b' } }), size, null);
+      expect(second()).toBe(drawn);
+
+      handle.update(node2('ui.button', { source: { resourceId: 'c' } }), size, null);
+      expect(second()).toBeNull();
+      expect(first()).not.toBeNull();
+    });
   });
 
   describe('ui.text-field', () => {

@@ -65,7 +65,8 @@ public class UiComponentVocabularyTests
 		"endAngle",
 		"on", "selected",
 		"modifiers", "frame", "clip", "mask", "variants", "spans", "overflow", "anchor", "stream", "shadow",
-		"trackColor"
+		"trackColor", "secondarySource", "secondaryFit", "secondaryZoom", "secondaryOffsetX", "secondaryOffsetY",
+		"secondaryOpacity", "secondaryTint", "secondaryPlacement"
 	];
 
 	private static readonly string[] _expectedIconsVersion1 =
@@ -106,6 +107,8 @@ public class UiComponentVocabularyTests
 	private static readonly string[] _expectedVideoStreamKeys = ["stream", "fit", "fill"];
 
 	private static readonly string[] _expectedButtonCorners = ["tile"];
+
+	private static readonly string[] _expectedArtworkPlacements = ["front", "behind"];
 
 	private static readonly string[] _expectedSliderInteractions = ["relative"];
 
@@ -206,6 +209,12 @@ public class UiComponentVocabularyTests
 	public void The_button_corner_set_is_frozen()
 	{
 		Assert.That(UiComponentButtonCorners.WellKnown, Is.EqualTo(_expectedButtonCorners).AsCollection);
+	}
+
+	[Test]
+	public void The_artwork_placement_set_is_frozen()
+	{
+		Assert.That(UiComponentArtworkPlacements.WellKnown, Is.EqualTo(_expectedArtworkPlacements).AsCollection);
 	}
 
 	[Test]
@@ -508,6 +517,20 @@ public class UiComponentVocabularyTests
 					OffsetY = -0.05,
 					Opacity = 0.85,
 					Tint = "#f5c542",
+					SecondarySource = UiValue.Of(new UiResource
+					{
+						ResourceId = "app.macro-deck.button.badge",
+						ContentHash = "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+						MediaType = "image/svg+xml",
+						ByteLength = 512
+					}),
+					SecondaryFit = UiComponentImageFits.Cover,
+					SecondaryZoom = 0.5,
+					SecondaryOffsetX = -0.2,
+					SecondaryOffsetY = 0.25,
+					SecondaryOpacity = 0.6,
+					SecondaryTint = "#ffffff",
+					SecondaryPlacement = UiComponentArtworkPlacements.Behind,
 					BorderStyle = UiComponentBorderStyles.Static,
 					BorderColor = "#4f8cff",
 					Corner = UiComponentButtonCorners.Tile,

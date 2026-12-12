@@ -151,26 +151,31 @@ internal static class Layouts
 		return node.Number("digits") is > 0 and var digits ? digits : null;
 	}
 
-	public static string Fit(UiNode node)
+	public static string Fit(UiNode node, string key = "fit")
 	{
-		return node.String("fit") == "cover" ? "cover" : "contain";
+		return node.String(key) == "cover" ? "cover" : "contain";
 	}
 
-	public static double Zoom(UiNode node)
+	public static double Zoom(UiNode node, string key = "zoom")
 	{
-		return node.Number("zoom") is > 0 and var zoom ? zoom : 1;
+		return node.Number(key) is > 0 and var zoom ? zoom : 1;
 	}
 
-	public static double Opacity(UiNode node)
+	public static double Opacity(UiNode node, string key = "opacity")
 	{
-		return node.Number("opacity") is { } opacity ? ClampUnit(opacity) : 1;
+		return node.Number(key) is { } opacity ? ClampUnit(opacity) : 1;
 	}
 
 	public static string ArtworkTransform(UiNode node)
 	{
-		var x = (node.Number("offsetX") ?? 0) * 100;
-		var y = (node.Number("offsetY") ?? 0) * 100;
-		return $"translate({NodeScope.Num(x)}%, {NodeScope.Num(y)}%) scale({NodeScope.Num(Zoom(node))})";
+		return ArtworkTransform(node, "zoom", "offsetX", "offsetY");
+	}
+
+	public static string ArtworkTransform(UiNode node, string zoomKey, string offsetXKey, string offsetYKey)
+	{
+		var x = (node.Number(offsetXKey) ?? 0) * 100;
+		var y = (node.Number(offsetYKey) ?? 0) * 100;
+		return $"translate({NodeScope.Num(x)}%, {NodeScope.Num(y)}%) scale({NodeScope.Num(Zoom(node, zoomKey))})";
 	}
 
 	public static string? ArtworkFilter(UiNode node)

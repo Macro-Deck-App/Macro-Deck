@@ -77,6 +77,14 @@ export const UiComponentProperties = {
   Stream: 'stream',
   Shadow: 'shadow',
   TrackColor: 'trackColor',
+  SecondarySource: 'secondarySource',
+  SecondaryFit: 'secondaryFit',
+  SecondaryZoom: 'secondaryZoom',
+  SecondaryOffsetX: 'secondaryOffsetX',
+  SecondaryOffsetY: 'secondaryOffsetY',
+  SecondaryOpacity: 'secondaryOpacity',
+  SecondaryTint: 'secondaryTint',
+  SecondaryPlacement: 'secondaryPlacement',
 } as const;
 
 export const UI_COMPONENT_PROPERTIES_WELL_KNOWN: readonly string[] =

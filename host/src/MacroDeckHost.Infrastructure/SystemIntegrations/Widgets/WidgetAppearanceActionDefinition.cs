@@ -13,11 +13,11 @@ internal sealed class WidgetAppearanceActionDefinition : IDynamicOptionsActionDe
 	private static readonly ILogger _logger =
 		IntegrationLog.For<WidgetAppearanceActionDefinition>(WidgetIntegration.IntegrationId);
 
-	private readonly WidgetAppearanceProperty _property;
+	private readonly Func<ActionExecutionContext, WidgetAppearanceProperty> _property;
 	private readonly Func<IWidgetApi?> _widgets;
 	private readonly Func<ActionExecutionContext, WidgetAppearancePatch> _buildPatch;
 	private readonly Func<ActionExecutionContext, IReadOnlyCollection<WidgetAppearanceProperty>>? _buildClears;
-	private readonly Func<IWidgetApi, string, ActionResult?>? _onApplyFailed;
+	private readonly Func<ActionExecutionContext, IWidgetApi, string, ActionResult?>? _onApplyFailed;
 
 	public WidgetAppearanceActionDefinition(
 		string id,
@@ -28,12 +28,13 @@ internal sealed class WidgetAppearanceActionDefinition : IDynamicOptionsActionDe
 		Func<IWidgetApi?> widgets,
 		Func<ActionExecutionContext, WidgetAppearancePatch> buildPatch,
 		Func<ActionExecutionContext, IReadOnlyCollection<WidgetAppearanceProperty>>? buildClears = null,
-		Func<IWidgetApi, string, ActionResult?>? onApplyFailed = null)
+		Func<ActionExecutionContext, IWidgetApi, string, ActionResult?>? onApplyFailed = null,
+		Func<ActionExecutionContext, WidgetAppearanceProperty>? propertyOf = null)
 	{
 		Id = id;
 		Name = name;
 		Description = description;
-		_property = property;
+		_property = propertyOf ?? (_ => property);
 		_widgets = widgets;
 		_buildPatch = buildPatch;
 		_buildClears = buildClears;
@@ -66,18 +67,18 @@ internal sealed class WidgetAppearanceActionDefinition : IDynamicOptionsActionDe
 
 	private sealed class Executor : IActionExecutor
 	{
-		private readonly WidgetAppearanceProperty _property;
+		private readonly Func<ActionExecutionContext, WidgetAppearanceProperty> _property;
 		private readonly Func<IWidgetApi?> _widgets;
 		private readonly Func<ActionExecutionContext, WidgetAppearancePatch> _buildPatch;
 		private readonly Func<ActionExecutionContext, IReadOnlyCollection<WidgetAppearanceProperty>>? _buildClears;
-		private readonly Func<IWidgetApi, string, ActionResult?>? _onApplyFailed;
+		private readonly Func<ActionExecutionContext, IWidgetApi, string, ActionResult?>? _onApplyFailed;
 
 		public Executor(
-			WidgetAppearanceProperty property,
+			Func<ActionExecutionContext, WidgetAppearanceProperty> property,
 			Func<IWidgetApi?> widgets,
 			Func<ActionExecutionContext, WidgetAppearancePatch> buildPatch,
 			Func<ActionExecutionContext, IReadOnlyCollection<WidgetAppearanceProperty>>? buildClears,
-			Func<IWidgetApi, string, ActionResult?>? onApplyFailed)
+			Func<ActionExecutionContext, IWidgetApi, string, ActionResult?>? onApplyFailed)
 		{
 			_property = property;
 			_widgets = widgets;
@@ -124,7 +125,7 @@ internal sealed class WidgetAppearanceActionDefinition : IDynamicOptionsActionDe
 				return ActionResult.Success();
 			}
 
-			if (_onApplyFailed?.Invoke(widgets, widgetId) is { } classified)
+			if (_onApplyFailed?.Invoke(context, widgets, widgetId) is { } classified)
 			{
 				return classified;
 			}
@@ -149,7 +150,7 @@ internal sealed class WidgetAppearanceActionDefinition : IDynamicOptionsActionDe
 			}
 
 			// Unchanged on a supported property is a repeat run with nothing to change, not a failure.
-			return target.AppearanceProperties.Contains(_property)
+			return target.AppearanceProperties.Contains(_property(context))
 				? ActionResult.Success()
 				: ActionResult.Failed(ActionErrorCodes.InvalidParameter,
 					AppStrings.ActionBuilder.WidgetAppearance.Unsupported());

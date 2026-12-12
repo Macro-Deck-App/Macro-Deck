@@ -361,13 +361,30 @@ test('a text field keeps the callout the widget tree gives up', () => {
     '.widget-text-field must take the callout back');
 });
 
+test('a button stacks its second artwork behind or in front of the first by class, under its children', () => {
+  const source = readFileSync(path.join(HERE, 'styles', 'renderer.css'), 'utf8')
+    .replace(/\/\*[\s\S]*?\*\//g, '');
+  const zIndexOf = selector => {
+    const rule = topLevelRules(source).find(candidate => candidate.selectors.includes(selector)
+      && /z-index:/.test(candidate.body));
+    assert.ok(rule, `${selector} must declare its own z-index`);
+    return Number(/z-index:\s*(-?\d+)/.exec(rule.body)[1]);
+  };
+
+  const behind = zIndexOf('.widget-button-artwork-secondary-behind');
+  const primary = zIndexOf('.widget-button-artwork');
+  const front = zIndexOf('.widget-button-artwork-secondary-front');
+  assert.ok(behind < primary && primary < front && front < 0,
+    `expected behind < primary < front < 0, got ${behind}, ${primary}, ${front}`);
+});
+
 test('artwork is not draggable out of the widget it belongs to', () => {
   // A press-and-move over an image is a drag of the image by default, which is not the gesture the
   // node declared. The renderer's own `draggable="false"` is the half every engine honours.
   const source = readFileSync(path.join(HERE, 'styles', 'renderer.css'), 'utf8')
     .replace(/\/\*[\s\S]*?\*\//g, '');
 
-  for (const selector of ['.widget-button-artwork', '.widget-image img']) {
+  for (const selector of ['.widget-button-artwork', '.widget-button-artwork-secondary', '.widget-image img']) {
     assert.ok(declares(source, selector, /-webkit-user-drag:\s*none/),
       `${selector} must not be draggable`);
   }

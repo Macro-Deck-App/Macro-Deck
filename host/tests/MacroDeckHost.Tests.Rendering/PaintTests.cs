@@ -156,4 +156,85 @@ public sealed class PaintTests
 			Has.None.EqualTo(0u),
 			"every character found a covering face");
 	}
+
+	[TestCase("front", 0, 0, 255)]
+	[TestCase("behind", 255, 0, 0)]
+	[TestCase(null, 0, 0, 255)]
+	public async Task A_second_artwork_sits_in_front_of_or_behind_the_first_as_its_placement_says(
+		string? placement,
+		int red,
+		int green,
+		int blue)
+	{
+		var placementProperty = placement is null ? "" : $",\"secondaryPlacement\":\"{placement}\"";
+		var tree = Tree("{\"id\":\"b\",\"type\":\"ui.button\",\"properties\":{\"background\":\"#000000\","
+			+ "\"source\":{\"resourceId\":\"first\"},\"secondarySource\":{\"resourceId\":\"second\"}"
+			+ placementProperty
+			+ "}}");
+		var input = Fixtures.Input(tree, 120, 120, 120) with
+		{
+			Resources = new SolidResources(new Dictionary<string, SKColor>
+			{
+				["first"] = SKColors.Red,
+				["second"] = SKColors.Blue
+			})
+		};
+
+		var output = new TileRenderer(Fixtures.Fonts).Render(input);
+
+		await Assert.MultipleAsync(async () =>
+		{
+			Assert.That(output.MissingResources, Is.Empty);
+			Assert.That(Pixel(output, 60, 60), Is.EqualTo(((byte)red, (byte)green, (byte)blue, (byte)255)));
+			await Task.CompletedTask;
+		});
+	}
+
+	[Test]
+	public async Task A_second_artwork_is_framed_by_its_own_zoom_and_offset()
+	{
+		var tree = Tree("""
+						{"id":"b","type":"ui.button","properties":{"background":"#000000","source":{"resourceId":"first"},"zoom":4,"secondarySource":{"resourceId":"second"},"secondaryZoom":0.5,"secondaryOffsetX":-0.25,"secondaryOffsetY":-0.25}}
+						""");
+		var input = Fixtures.Input(tree, 120, 120, 120) with
+		{
+			Resources = new SolidResources(new Dictionary<string, SKColor>
+			{
+				["first"] = SKColors.Red,
+				["second"] = SKColors.Blue
+			})
+		};
+
+		var output = new TileRenderer(Fixtures.Fonts).Render(input);
+
+		await Assert.MultipleAsync(async () =>
+		{
+			Assert.That(Pixel(output, 30, 30),
+				Is.EqualTo(((byte)0, (byte)0, (byte)255, (byte)255)),
+				"inside the second");
+			Assert.That(Pixel(output, 90, 90), Is.EqualTo(((byte)255, (byte)0, (byte)0, (byte)255)), "first only");
+			await Task.CompletedTask;
+		});
+	}
+
+	private sealed class SolidResources : IRenderResources
+	{
+		private readonly Dictionary<string, RenderResource> _resources = new(StringComparer.Ordinal);
+
+		public SolidResources(IReadOnlyDictionary<string, SKColor> colors)
+		{
+			foreach (var (id, color) in colors)
+			{
+				using var bitmap = new SKBitmap(8, 8);
+				bitmap.Erase(color);
+				using var data = bitmap.Encode(SKEncodedImageFormat.Png, 100);
+				_resources[id] = new RenderResource(data.ToArray(), "image/png");
+			}
+		}
+
+		public RenderResource? TryGet(string resourceId, int? displayPx)
+		{
+			return _resources.GetValueOrDefault(resourceId);
+		}
+	}
 }

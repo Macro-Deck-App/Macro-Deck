@@ -14618,6 +14618,12 @@ Macro Deck установлен из репозитория APT, поэтому 
   <data name="Integrations.Widgets.Actions.IconLabel" xml:space="preserve">
     <value>Значок</value>
   </data>
+  <data name="Integrations.Widgets.Actions.IconLayerDescription" xml:space="preserve">
+    <value>Изменяет ли действие значок или второй значок.</value>
+  </data>
+  <data name="Integrations.Widgets.Actions.IconLayerLabel" xml:space="preserve">
+    <value>Какой значок</value>
+  </data>
   <data name="Integrations.Widgets.Actions.IconOffsetXDescription" xml:space="preserve">
     <value>Смещение по ширине виджета в процентах; 0 — по центру.</value>
   </data>
@@ -14674,6 +14680,9 @@ Macro Deck установлен из репозитория APT, поэтому 
   </data>
   <data name="Integrations.Widgets.Actions.PositionTop" xml:space="preserve">
     <value>Вверху</value>
+  </data>
+  <data name="Integrations.Widgets.Actions.SecondaryIconPlacementDescription" xml:space="preserve">
+    <value>Рисуется ли второй значок перед значком или за ним.</value>
   </data>
   <data name="Integrations.Widgets.Actions.SetAccentColorDescription" xml:space="preserve">
     <value>Меняет акцентный цвет виджета, например ползунка или графика истории. Для ползунка и графика истории не действует, пока включены пороговые цвета.</value>
@@ -22373,6 +22382,12 @@ Macro Deck установлен из репозитория APT, поэтому 
   <data name="Widgets.Editor.Icon" xml:space="preserve">
     <value>Значок</value>
   </data>
+  <data name="Widgets.Editor.IconPickerPrimary" xml:space="preserve">
+    <value>Основной значок</value>
+  </data>
+  <data name="Widgets.Editor.IconPickerSecondary" xml:space="preserve">
+    <value>Дополнительный значок</value>
+  </data>
   <data name="Widgets.Editor.IconColor" xml:space="preserve">
     <value>Цвет значка</value>
   </data>
@@ -22495,6 +22510,24 @@ Macro Deck установлен из репозитория APT, поэтому 
   </data>
   <data name="Widgets.Editor.RestoreManualStatesMessage" xml:space="preserve">
     <value>Предыдущая ручная настройка состояний будет восстановлена.</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIcon" xml:space="preserve">
+    <value>Второй значок</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconColor" xml:space="preserve">
+    <value>Цвет второго значка</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconDisplay" xml:space="preserve">
+    <value>Отображение второго значка</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconPlacement" xml:space="preserve">
+    <value>Слой</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconPlacementBehind" xml:space="preserve">
+    <value>За значком</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconPlacementFront" xml:space="preserve">
+    <value>Перед значком</value>
   </data>
   <data name="Widgets.Editor.SingleState" xml:space="preserve">
     <value>Одно состояние</value>

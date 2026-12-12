@@ -13,6 +13,12 @@ public sealed class WidgetIntegration : IIntegration, ISystemIntegration
 {
 	public const string IntegrationId = "app.macro-deck.widget";
 
+	private const string IconLayerParameter = "iconLayer";
+
+	private const string PrimaryIconLayer = "primary";
+
+	private const string SecondaryIconLayer = "secondary";
+
 	private static readonly IReadOnlyList<ActionParameterOption> _borderStyles =
 	[
 		new() { Value = "off", Label = AppStrings.Integrations.Widgets.Actions.BorderNone() },
@@ -31,6 +37,19 @@ public sealed class WidgetIntegration : IIntegration, ISystemIntegration
 		new() { Value = WidgetActionParameters.Unchanged, Label = AppStrings.Integrations.Widgets.Actions.Unchanged() },
 		new() { Value = "contain", Label = AppStrings.Integrations.Widgets.Actions.IconFitContain() },
 		new() { Value = "cover", Label = AppStrings.Integrations.Widgets.Actions.IconFitCover() }
+	];
+
+	private static readonly IReadOnlyList<ActionParameterOption> _secondaryIconPlacements =
+	[
+		new() { Value = WidgetActionParameters.Unchanged, Label = AppStrings.Integrations.Widgets.Actions.Unchanged() },
+		new() { Value = "front", Label = AppStrings.Widgets.Editor.SecondaryIconPlacementFront() },
+		new() { Value = "behind", Label = AppStrings.Widgets.Editor.SecondaryIconPlacementBehind() }
+	];
+
+	private static readonly IReadOnlyList<ActionParameterOption> _iconLayers =
+	[
+		new() { Value = PrimaryIconLayer, Label = AppStrings.Widgets.Editor.IconPickerPrimary() },
+		new() { Value = SecondaryIconLayer, Label = AppStrings.Widgets.Editor.IconPickerSecondary() }
 	];
 
 	private static readonly IReadOnlyList<ActionParameterOption> _textAlignments =
@@ -170,34 +189,62 @@ public sealed class WidgetIntegration : IIntegration, ISystemIntegration
 				: []);
 	}
 
+	private static ActionParameter IconLayer()
+	{
+		return ActionParameter.Choice(IconLayerParameter,
+			_iconLayers,
+			AppStrings.Integrations.Widgets.Actions.IconLayerLabel(),
+			AppStrings.Integrations.Widgets.Actions.IconLayerDescription(),
+			PrimaryIconLayer);
+	}
+
+	private static bool IsSecondary(ActionExecutionContext context)
+	{
+		return WidgetActionParameters.ReadOptional(context, IconLayerParameter) == SecondaryIconLayer;
+	}
+
+	private static Func<ActionExecutionContext, WidgetAppearanceProperty> PropertyFor(
+		WidgetAppearanceProperty primary,
+		WidgetAppearanceProperty secondary)
+	{
+		return context => IsSecondary(context) ? secondary : primary;
+	}
+
 	private WidgetAppearanceActionDefinition SetIconColor()
 	{
+		var property = PropertyFor(WidgetAppearanceProperty.IconColor, WidgetAppearanceProperty.SecondaryIconColor);
 		return new WidgetAppearanceActionDefinition("set-icon-color",
 			AppStrings.Integrations.Widgets.Actions.SetIconColorName(),
 			AppStrings.Integrations.Widgets.Actions.SetIconColorDescription(),
 			WidgetAppearanceProperty.IconColor,
 			[
+				IconLayer(),
 				AlphaColor(AppStrings.Integrations.Widgets.Actions.ColorLabel())
 			],
 			() => _widgets,
-			context => new WidgetAppearancePatch
+			context =>
 			{
-				IconColor = WidgetActionParameters.IsReset(context, "color")
+				var color = WidgetActionParameters.IsReset(context, "color")
 					? null
-					: WidgetActionParameters.ReadOptional(context, "color")
+					: WidgetActionParameters.ReadOptional(context, "color");
+				return IsSecondary(context)
+					? new WidgetAppearancePatch { SecondaryIconColor = color }
+					: new WidgetAppearancePatch { IconColor = color };
 			},
-			context => WidgetActionParameters.IsReset(context, "color")
-				? [WidgetAppearanceProperty.IconColor]
-				: []);
+			context => WidgetActionParameters.IsReset(context, "color") ? [property(context)] : [],
+			propertyOf: property);
 	}
 
 	private WidgetAppearanceActionDefinition SetIconAppearance()
 	{
+		var property = PropertyFor(WidgetAppearanceProperty.IconAppearance,
+			WidgetAppearanceProperty.SecondaryIconAppearance);
 		return new WidgetAppearanceActionDefinition("set-icon-appearance",
 			AppStrings.Integrations.Widgets.Actions.SetIconAppearanceName(),
 			AppStrings.Integrations.Widgets.Actions.SetIconAppearanceDescription(),
 			WidgetAppearanceProperty.IconAppearance,
 			[
+				IconLayer(),
 				new ActionParameter
 				{
 					Name = "iconAppearance",
@@ -211,24 +258,30 @@ public sealed class WidgetIntegration : IIntegration, ISystemIntegration
 				}
 			],
 			() => _widgets,
-			context => new WidgetAppearancePatch
+			context =>
 			{
-				IconAppearance = WidgetActionParameters.IsReset(context, "iconAppearance")
+				var appearance = WidgetActionParameters.IsReset(context, "iconAppearance")
 					? null
-					: WidgetActionParameters.ReadOptional(context, "iconAppearance")
+					: WidgetActionParameters.ReadOptional(context, "iconAppearance");
+				return IsSecondary(context)
+					? new WidgetAppearancePatch { SecondaryIconAppearance = appearance }
+					: new WidgetAppearancePatch { IconAppearance = appearance };
 			},
-			context => WidgetActionParameters.IsReset(context, "iconAppearance")
-				? [WidgetAppearanceProperty.IconAppearance]
-				: [],
-			IconControlledByProvider);
+			context => WidgetActionParameters.IsReset(context, "iconAppearance") ? [property(context)] : [],
+			IconControlledByProvider,
+			property);
 	}
 
-	private static ActionResult? IconControlledByProvider(IWidgetApi widgets, string widgetId)
+	private static ActionResult? IconControlledByProvider(
+		ActionExecutionContext context,
+		IWidgetApi widgets,
+		string widgetId)
 	{
-		return widgets.GetWidgets().FirstOrDefault(w => w.Id == widgetId) is { HasActiveIconProvider: true }
-			? ActionResult.Failed(ActionErrorCodes.PermissionDenied,
-				AppStrings.Integrations.Widgets.Errors.IconControlledByProvider())
-			: null;
+		return !IsSecondary(context)
+			&& widgets.GetWidgets().FirstOrDefault(w => w.Id == widgetId) is { HasActiveIconProvider: true }
+				? ActionResult.Failed(ActionErrorCodes.PermissionDenied,
+					AppStrings.Integrations.Widgets.Errors.IconControlledByProvider())
+				: null;
 	}
 
 	private WidgetAppearanceActionDefinition SetIcon()
@@ -238,22 +291,29 @@ public sealed class WidgetIntegration : IIntegration, ISystemIntegration
 			AppStrings.Integrations.Widgets.Actions.SetIconDescription(),
 			WidgetAppearanceProperty.Icon,
 			[
+				IconLayer(),
 				ActionParameter.Icon("iconId",
 					AppStrings.Integrations.Widgets.Actions.IconLabel(),
 					AppStrings.Integrations.Widgets.Actions.IconDescription())
 			],
 			() => _widgets,
-			context => new WidgetAppearancePatch { IconId = ReadText(context, "iconId") },
-			onApplyFailed: IconControlledByProvider);
+			context => IsSecondary(context)
+				? new WidgetAppearancePatch { SecondaryIconId = ReadText(context, "iconId") }
+				: new WidgetAppearancePatch { IconId = ReadText(context, "iconId") },
+			onApplyFailed: IconControlledByProvider,
+			propertyOf: PropertyFor(WidgetAppearanceProperty.Icon, WidgetAppearanceProperty.SecondaryIcon));
 	}
 
 	private WidgetAppearanceActionDefinition SetIconDisplay()
 	{
+		var property = PropertyFor(WidgetAppearanceProperty.IconDisplay,
+			WidgetAppearanceProperty.SecondaryIconDisplay);
 		return new WidgetAppearanceActionDefinition("set-icon-display",
 			AppStrings.Integrations.Widgets.Actions.SetIconDisplayName(),
 			AppStrings.Integrations.Widgets.Actions.SetIconDisplayDescription(),
 			WidgetAppearanceProperty.IconDisplay,
 			[
+				IconLayer(),
 				ActionParameter.Choice("iconFit",
 					_iconFits,
 					AppStrings.Integrations.Widgets.Actions.IconFitDisplayLabel(),
@@ -278,22 +338,47 @@ public sealed class WidgetIntegration : IIntegration, ISystemIntegration
 					AppStrings.Integrations.Widgets.Actions.IconOpacityLabel(),
 					AppStrings.Integrations.Widgets.Actions.IconOpacityDescription(),
 					0,
-					100)
+					100),
+				ActionParameter.Choice("placement",
+					_secondaryIconPlacements,
+					AppStrings.Widgets.Editor.SecondaryIconPlacement(),
+					AppStrings.Integrations.Widgets.Actions.SecondaryIconPlacementDescription(),
+					WidgetActionParameters.Unchanged)
 			],
 			() => _widgets,
-			context => WidgetActionParameters.IsReset(context, "iconFit")
-				? new WidgetAppearancePatch()
-				: new WidgetAppearancePatch
+			context =>
+			{
+				if (WidgetActionParameters.IsReset(context, "iconFit"))
 				{
-					IconFit = WidgetActionParameters.ReadOptional(context, "iconFit"),
-					IconZoom = WidgetActionParameters.ReadNumber(context, "iconZoom"),
-					IconOffsetX = WidgetActionParameters.ReadNumber(context, "iconOffsetX"),
-					IconOffsetY = WidgetActionParameters.ReadNumber(context, "iconOffsetY"),
-					IconOpacity = WidgetActionParameters.ReadNumber(context, "iconOpacity")
-				},
-			context => WidgetActionParameters.IsReset(context, "iconFit")
-				? [WidgetAppearanceProperty.IconDisplay]
-				: []);
+					return new WidgetAppearancePatch();
+				}
+
+				var fit = WidgetActionParameters.ReadOptional(context, "iconFit");
+				var zoom = WidgetActionParameters.ReadNumber(context, "iconZoom");
+				var offsetX = WidgetActionParameters.ReadNumber(context, "iconOffsetX");
+				var offsetY = WidgetActionParameters.ReadNumber(context, "iconOffsetY");
+				var opacity = WidgetActionParameters.ReadNumber(context, "iconOpacity");
+				return IsSecondary(context)
+					? new WidgetAppearancePatch
+					{
+						SecondaryIconFit = fit,
+						SecondaryIconZoom = zoom,
+						SecondaryIconOffsetX = offsetX,
+						SecondaryIconOffsetY = offsetY,
+						SecondaryIconOpacity = opacity,
+						SecondaryIconPlacement = WidgetActionParameters.ReadOptional(context, "placement")
+					}
+					: new WidgetAppearancePatch
+					{
+						IconFit = fit,
+						IconZoom = zoom,
+						IconOffsetX = offsetX,
+						IconOffsetY = offsetY,
+						IconOpacity = opacity
+					};
+			},
+			context => WidgetActionParameters.IsReset(context, "iconFit") ? [property(context)] : [],
+			propertyOf: property);
 	}
 
 	private static ActionParameter UnfilledNumber(

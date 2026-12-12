@@ -21,7 +21,8 @@ Unlock the deck to edit it, lock it to press buttons.
 - **Give several widgets the same look:** right-click the widget that looks right and choose
   **Copy Style**, then select the others, right-click one of them and choose **Paste Style**. Only the
   look is copied: colors, font and label styling, border, and an Action Button's icon color, zoom and
-  position. Labels, icons, actions and variables stay as they are.
+  position, and its second icon's color, display and layer. Labels, icons, actions and variables stay as
+  they are.
   - A button with several states passes on the look it is showing right now, and the buttons you paste
     onto take it for all of their states.
   - Between different widget types only what both have is copied, such as the background color and
@@ -31,11 +32,12 @@ Unlock the deck to edit it, lock it to press buttons.
   **Edit N widgets**. The editor opens with the values of the top-left widget of the selection. Change
   what you want and choose **Apply to N widgets**: only the fields you changed are written, to every
   selected widget. Everything else stays as each widget had it.
-  - On Action Buttons a changed color, font, label style, border, icon color or icon display goes into
-    every state of every button. Actions you add are appended to each button under the same trigger.
+  - On Action Buttons a changed color, font, label style, border, icon color, icon display or a second
+    icon's color, display or layer goes into every state of every button. Actions you add are appended to
+    each button under the same trigger.
   - Some things are still edited per widget: states, existing actions, additional labels and lists such
-    as the gauges of a Gauges widget or thresholds. An icon or label text is applied to buttons with a
-    single state only; buttons with several states keep theirs. Giving two states different values
+    as the gauges of a Gauges widget or thresholds. An icon, a second icon or label text is applied to
+    buttons with a single state only; buttons with several states keep theirs. Giving two states different values
     for the same setting works per button only. Macro Deck tells you when part of a change was left out.
   - A value the top-left widget already has counts as unchanged. To give it to the others, use
     **Copy Style** and **Paste Style**, or apply a different value first and the wanted one in a second

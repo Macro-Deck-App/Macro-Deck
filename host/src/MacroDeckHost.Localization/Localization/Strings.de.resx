@@ -14615,6 +14615,12 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
   <data name="Integrations.Widgets.Actions.IconLabel" xml:space="preserve">
     <value>Symbol</value>
   </data>
+  <data name="Integrations.Widgets.Actions.IconLayerDescription" xml:space="preserve">
+    <value>Ob die Aktion das Symbol oder das zweite Symbol ändert.</value>
+  </data>
+  <data name="Integrations.Widgets.Actions.IconLayerLabel" xml:space="preserve">
+    <value>Welches Symbol</value>
+  </data>
   <data name="Integrations.Widgets.Actions.IconOffsetXDescription" xml:space="preserve">
     <value>Verschiebung entlang der Breite des Widgets, in Prozent davon; 0 ist zentriert.</value>
   </data>
@@ -14671,6 +14677,9 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
   </data>
   <data name="Integrations.Widgets.Actions.PositionTop" xml:space="preserve">
     <value>Oben</value>
+  </data>
+  <data name="Integrations.Widgets.Actions.SecondaryIconPlacementDescription" xml:space="preserve">
+    <value>Ob das zweite Symbol vor oder hinter dem Symbol gezeichnet wird.</value>
   </data>
   <data name="Integrations.Widgets.Actions.SetAccentColorDescription" xml:space="preserve">
     <value>Ändert die Akzentfarbe eines Widgets, etwa eines Schiebereglers oder Verlaufsdiagramms. Wirkt bei einem Schieberegler oder Verlaufsdiagramm nicht, solange seine Farbschwellen aktiv sind.</value>
@@ -22352,6 +22361,12 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
   <data name="Widgets.Editor.Icon" xml:space="preserve">
     <value>Symbol</value>
   </data>
+  <data name="Widgets.Editor.IconPickerPrimary" xml:space="preserve">
+    <value>Primäres Symbol</value>
+  </data>
+  <data name="Widgets.Editor.IconPickerSecondary" xml:space="preserve">
+    <value>Sekundäres Symbol</value>
+  </data>
   <data name="Widgets.Editor.IconColor" xml:space="preserve">
     <value>Symbolfarbe</value>
   </data>
@@ -22473,6 +22488,24 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
   </data>
   <data name="Widgets.Editor.RestoreManualStatesMessage" xml:space="preserve">
     <value>Die vorherige manuelle Statuskonfiguration wird wiederhergestellt.</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIcon" xml:space="preserve">
+    <value>Zweites Symbol</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconColor" xml:space="preserve">
+    <value>Farbe des zweiten Symbols</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconDisplay" xml:space="preserve">
+    <value>Anzeige des zweiten Symbols</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconPlacement" xml:space="preserve">
+    <value>Ebene</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconPlacementBehind" xml:space="preserve">
+    <value>Hinter dem Symbol</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconPlacementFront" xml:space="preserve">
+    <value>Vor dem Symbol</value>
   </data>
   <data name="Widgets.Editor.SingleState" xml:space="preserve">
     <value>Einzelstatus</value>

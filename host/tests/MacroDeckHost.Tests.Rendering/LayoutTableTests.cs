@@ -543,6 +543,27 @@ public sealed partial class LayoutTableTests
 			case "backdropWidth" or "backdropHeight" or "backdropOffsetX" or "backdropOffsetY":
 				CheckBackdrop(element, key, value, checks);
 				break;
+			case "secondaryBackdropFit":
+				checks.Text(key,
+					value.GetString(),
+					Part(element, "widget-button-artwork-secondary").Style.GetValueOrDefault("object-fit"));
+				break;
+			case "secondaryBackdropOpacity":
+				checks.Number(key, value, StylePx(Part(element, "widget-button-artwork-secondary"), "opacity"));
+				break;
+			case "secondaryBackdropWidth"
+				or "secondaryBackdropHeight"
+				or "secondaryBackdropOffsetX"
+				or "secondaryBackdropOffsetY":
+				CheckSecondaryBackdrop(element, key, value, checks);
+				break;
+			case "secondaryPlacement":
+				checks.Flag(key,
+					true,
+					Part(element, "widget-button-artwork-secondary")
+						.Classes
+						.Contains($"widget-button-artwork-secondary-{value.GetString()}"));
+				break;
 			case "ringStyle":
 				var ring = Find(element, "widget-button-ring");
 				checks.Text(key,
@@ -936,6 +957,30 @@ public sealed partial class LayoutTableTests
 				"backdropWidth" => width * zoom,
 				"backdropHeight" => height * zoom,
 				"backdropOffsetX" => Parse(match.Groups["x"].Value) / 100 * width,
+				_ => Parse(match.Groups["y"].Value) / 100 * height
+			});
+	}
+
+	private static void CheckSecondaryBackdrop(Element element, string key, JsonElement value, Checks checks)
+	{
+		var image = Part(element, "widget-button-artwork-secondary");
+		var match = ArtworkTransform().Match(image.Style.GetValueOrDefault("transform") ?? "");
+		if (!match.Success)
+		{
+			checks.Fail(key, $"unreadable second artwork transform {image.Style.GetValueOrDefault("transform")}");
+			return;
+		}
+
+		var width = Own(element, "width");
+		var height = Own(element, "height");
+		var zoom = Parse(match.Groups["zoom"].Value);
+		checks.Number(key,
+			value,
+			key switch
+			{
+				"secondaryBackdropWidth" => width * zoom,
+				"secondaryBackdropHeight" => height * zoom,
+				"secondaryBackdropOffsetX" => Parse(match.Groups["x"].Value) / 100 * width,
 				_ => Parse(match.Groups["y"].Value) / 100 * height
 			});
 	}

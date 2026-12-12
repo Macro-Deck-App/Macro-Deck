@@ -16,6 +16,8 @@ import { ActionFlowStore } from '../../services/action-flow.store';
 type AppearanceKind = 'label' | 'background' | 'labelColor' | 'accentColor' | 'icon' | 'iconDisplay' | 'iconColor'
   | 'iconAppearance' | 'font' | 'border';
 
+const SECONDARY_ICON_LAYER = 'secondary';
+
 @Component({
   selector: 'shared-widget-appearance-action-fields',
   standalone: true,
@@ -28,6 +30,11 @@ type AppearanceKind = 'label' | 'background' | 'labelColor' | 'accentColor' | 'i
         <div class="form-group form-group--dense"><label>{{ labelNumber.label }}</label><shared-select
           [ariaLabel]="labelNumber.label" [options]="labelNumberOptions" [ngModel]="stringValue('labelNumber') || '1'"
           (ngModelChange)="write('labelNumber', $event)" /></div>
+      }
+      @if (iconLayerParameter(); as iconLayer) {
+        <div class="form-group form-group--dense"><label>{{ iconLayer.label }}</label><shared-select
+          [ariaLabel]="iconLayer.label" [options]="iconLayerOptions" [ngModel]="stringValue('iconLayer') || 'primary'"
+          (ngModelChange)="write('iconLayer', $event)" /></div>
       }
       @switch (kind) {
         @case ('label') {
@@ -75,6 +82,11 @@ type AppearanceKind = 'label' | 'background' | 'labelColor' | 'accentColor' | 'i
           <shared-widget-icon-display-control [actionMode]="true" [display]="iconDisplay"
             [resetActive]="framingReset" (displayChange)="onIconDisplayChange($event)"
             (resetRequested)="onIconDisplayReset()" />
+          @if (secondaryLayer && !framingReset && parameter('placement'); as placement) {
+            <div class="form-group form-group--dense"><label>{{ placement.label }}</label><shared-select
+              [ariaLabel]="placement.label" [options]="placementOptions" [ngModel]="stringValue('placement')"
+              (ngModelChange)="write('placement', $event)" /></div>
+          }
         }
         @case ('font') {
           <shared-widget-font-appearance-control [actionMode]="true" [fontFaceId]="stringValue('fontFaceId')"
@@ -132,6 +144,18 @@ export class WidgetAppearanceActionFieldsComponent implements OnInit, OnChanges 
     const current = this.stringValue('iconAppearance');
     if (current === '' || options.some(option => option.value === current)) return options;
     return [{ value: current, label: iconAppearanceVariantName(current) ?? current }, ...options];
+  }
+
+  protected get placementOptions(): SelectOption[] {
+    return (this.parameter('placement')?.options ?? []).map(option => ({ value: `${option.value}`, label: option.label }));
+  }
+
+  protected get iconLayerOptions(): SelectOption[] {
+    return (this.parameter('iconLayer')?.options ?? []).map(option => ({ value: `${option.value}`, label: option.label }));
+  }
+
+  protected get secondaryLayer(): boolean {
+    return this.stringValue('iconLayer') === SECONDARY_ICON_LAYER;
   }
 
   protected get labelNumberOptions(): SelectOption[] {
@@ -211,6 +235,7 @@ export class WidgetAppearanceActionFieldsComponent implements OnInit, OnChanges 
     this.write('iconOffsetX', '');
     this.write('iconOffsetY', '');
     this.write('iconOpacity', '');
+    if (this.parameter('placement')) this.write('placement', '');
   }
 
   protected onFontAppearanceChange(change: WidgetFontAppearanceChange): void {
@@ -219,12 +244,20 @@ export class WidgetAppearanceActionFieldsComponent implements OnInit, OnChanges 
 
   protected isSupported(): boolean {
     const supported = this.supportedProperties();
-    return supported === null || supported.has(WidgetAppearanceActionFieldsComponent.propertyFor(this.kind));
+    return supported === null
+      || supported.has(WidgetAppearanceActionFieldsComponent.propertyFor(this.kind, this.secondaryLayer));
   }
 
   protected labelNumberParameter(): ActionBlockParameter | undefined {
     const type = this.targetType();
     return type === null || type === WidgetType.ActionButton ? this.parameter('labelNumber') : undefined;
+  }
+
+  protected iconLayerParameter(): ActionBlockParameter | undefined {
+    const type = this.targetType();
+    return type === null || type === WidgetType.ActionButton || this.secondaryLayer
+      ? this.parameter('iconLayer')
+      : undefined;
   }
 
   protected parameter(name: string): ActionBlockParameter | undefined {
@@ -279,15 +312,16 @@ export class WidgetAppearanceActionFieldsComponent implements OnInit, OnChanges 
     }
   }
 
-  private static propertyFor(kind: AppearanceKind): string {
+  private static propertyFor(kind: AppearanceKind, secondary: boolean): string {
+    const icon = secondary ? 'SecondaryIcon' : 'Icon';
     switch (kind) {
       case 'background': return 'BackgroundColor';
       case 'labelColor': return 'LabelColor';
       case 'accentColor': return 'AccentColor';
-      case 'icon': return 'Icon';
-      case 'iconDisplay': return 'IconDisplay';
-      case 'iconColor': return 'IconColor';
-      case 'iconAppearance': return 'IconAppearance';
+      case 'icon': return icon;
+      case 'iconDisplay': return `${icon}Display`;
+      case 'iconColor': return `${icon}Color`;
+      case 'iconAppearance': return `${icon}Appearance`;
       case 'font': return 'Font';
       case 'border': return 'Border';
       default: return 'Label';

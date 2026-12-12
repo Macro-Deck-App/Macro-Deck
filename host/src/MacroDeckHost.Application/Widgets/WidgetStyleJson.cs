@@ -28,11 +28,22 @@ public static class WidgetStyleJson
 
 	private const string IconDisplay = "iconDisplay";
 
+	private const string SecondaryIconColor = "secondaryIconColor";
+
+	private const string SecondaryIconDisplay = "secondaryIconDisplay";
+
+	private const string SecondaryIconPlacement = "secondaryIconPlacement";
+
 	private const int MaxKeys = 64;
 
-	private static readonly string[] _iconKeys = [IconColor, IconDisplay];
+	private static readonly string[] _primaryIconKeys = [IconColor, IconDisplay];
 
-	private static readonly string[] _objectKeys = [Border, IconDisplay];
+	private static readonly string[] _secondaryIconKeys =
+		[SecondaryIconColor, SecondaryIconDisplay, SecondaryIconPlacement];
+
+	private static readonly string[] _iconKeys = [.. _primaryIconKeys, .. _secondaryIconKeys];
+
+	private static readonly string[] _objectKeys = [Border, IconDisplay, SecondaryIconDisplay];
 
 	private static readonly string[] _defaultBuiltInKeys = [BackgroundColor, Border];
 
@@ -58,7 +69,10 @@ public static class WidgetStyleJson
 			ActionButtonLabelJson.YKey,
 			Border,
 			IconColor,
-			IconDisplay
+			IconDisplay,
+			SecondaryIconColor,
+			SecondaryIconDisplay,
+			SecondaryIconPlacement
 		],
 		[WidgetTypeIds.Slider] = ["color", "labelColor", "fontFaceId", "textSize", BackgroundColor, IconColor, Border],
 		[WidgetTypeIds.HistoryGraph] = _accentKeys,
@@ -146,7 +160,11 @@ public static class WidgetStyleJson
 		foreach (var key in keys)
 		{
 			JsonNode? value;
-			if (isButton && _iconKeys.Contains(key))
+			if (isButton && _secondaryIconKeys.Contains(key))
+			{
+				value = stateMode ? shownState?[key] : data[key];
+			}
+			else if (isButton && _iconKeys.Contains(key))
 			{
 				value = iconSource?[key];
 			}
@@ -174,7 +192,7 @@ public static class WidgetStyleJson
 
 		var stateMode = ActionButtonStateModel.Read(data).StateMode;
 		var changed = !stateMode
-			&& keys.Exists(_iconKeys.Contains)
+			&& keys.Exists(_primaryIconKeys.Contains)
 			&& WidgetAppearanceJson.HoistLegacyMomentaryIcon(data);
 
 		var lookKeys = keys.Where(key => !_iconKeys.Contains(key)).ToList();

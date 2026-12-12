@@ -43,7 +43,7 @@ public static class WidgetBatchEditJson
 		ExtraLabels
 	];
 
-	private static readonly string[] _buttonContentKeys = ["label", "icon", "iconId"];
+	private static readonly string[] _buttonContentKeys = ["label", "icon", "iconId", "secondaryIcon"];
 
 	public static WidgetBatchChange Diff(string type, JsonObject baseline, JsonObject edited)
 	{

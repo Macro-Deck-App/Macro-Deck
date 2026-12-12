@@ -14620,6 +14620,12 @@ This portable copy does not update itself. Download the portable ZIP from the Ma
   <data name="Integrations.Widgets.Actions.IconLabel" xml:space="preserve">
     <value>Icon</value>
   </data>
+  <data name="Integrations.Widgets.Actions.IconLayerDescription" xml:space="preserve">
+    <value>Whether the action changes the icon or the second icon.</value>
+  </data>
+  <data name="Integrations.Widgets.Actions.IconLayerLabel" xml:space="preserve">
+    <value>Which icon</value>
+  </data>
   <data name="Integrations.Widgets.Actions.IconOffsetXDescription" xml:space="preserve">
     <value>Shift along the widget's width, in percent of it; 0 is centered.</value>
   </data>
@@ -14676,6 +14682,9 @@ This portable copy does not update itself. Download the portable ZIP from the Ma
   </data>
   <data name="Integrations.Widgets.Actions.PositionTop" xml:space="preserve">
     <value>Top</value>
+  </data>
+  <data name="Integrations.Widgets.Actions.SecondaryIconPlacementDescription" xml:space="preserve">
+    <value>Whether the second icon is drawn in front of or behind the icon.</value>
   </data>
   <data name="Integrations.Widgets.Actions.SetAccentColorDescription" xml:space="preserve">
     <value>Changes the accent color of a widget, such as a slider or history graph. Has no effect on a slider or history graph while its color thresholds are on.</value>
@@ -22379,6 +22388,12 @@ This portable copy does not update itself. Download the portable ZIP from the Ma
   <data name="Widgets.Editor.Icon" xml:space="preserve">
     <value>Icon</value>
   </data>
+  <data name="Widgets.Editor.IconPickerPrimary" xml:space="preserve">
+    <value>Primary Icon</value>
+  </data>
+  <data name="Widgets.Editor.IconPickerSecondary" xml:space="preserve">
+    <value>Secondary Icon</value>
+  </data>
   <data name="Widgets.Editor.IconColor" xml:space="preserve">
     <value>Icon Color</value>
   </data>
@@ -22501,6 +22516,24 @@ This portable copy does not update itself. Download the portable ZIP from the Ma
   </data>
   <data name="Widgets.Editor.RestoreManualStatesMessage" xml:space="preserve">
     <value>The previous manual state configuration will be restored.</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIcon" xml:space="preserve">
+    <value>Second Icon</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconColor" xml:space="preserve">
+    <value>Second Icon Color</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconDisplay" xml:space="preserve">
+    <value>Second Icon Display</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconPlacement" xml:space="preserve">
+    <value>Layer</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconPlacementBehind" xml:space="preserve">
+    <value>Behind the Icon</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconPlacementFront" xml:space="preserve">
+    <value>In Front of the Icon</value>
   </data>
   <data name="Widgets.Editor.SingleState" xml:space="preserve">
     <value>Single state</value>

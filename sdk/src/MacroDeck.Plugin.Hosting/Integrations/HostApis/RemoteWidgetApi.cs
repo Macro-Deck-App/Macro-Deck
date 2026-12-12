@@ -316,7 +316,16 @@ internal sealed class RemoteWidgetApi : IWidgetApi, IDisposable
 			BorderColor = patch.BorderColor,
 			AccentColor = patch.AccentColor,
 			IconAppearance = patch.IconAppearance,
-			LabelNumber = patch.LabelNumber
+			LabelNumber = patch.LabelNumber,
+			SecondaryIconId = patch.SecondaryIconId,
+			SecondaryIconFit = patch.SecondaryIconFit,
+			SecondaryIconZoom = patch.SecondaryIconZoom,
+			SecondaryIconOffsetX = patch.SecondaryIconOffsetX,
+			SecondaryIconOffsetY = patch.SecondaryIconOffsetY,
+			SecondaryIconOpacity = patch.SecondaryIconOpacity,
+			SecondaryIconColor = patch.SecondaryIconColor,
+			SecondaryIconPlacement = patch.SecondaryIconPlacement,
+			SecondaryIconAppearance = patch.SecondaryIconAppearance
 		};
 	}
 

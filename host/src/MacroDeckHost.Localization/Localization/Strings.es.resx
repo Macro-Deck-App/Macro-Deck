@@ -14617,6 +14617,12 @@ Esta copia portátil no se actualiza sola. Descarga el ZIP portátil desde el si
   <data name="Integrations.Widgets.Actions.IconLabel" xml:space="preserve">
     <value>Icono</value>
   </data>
+  <data name="Integrations.Widgets.Actions.IconLayerDescription" xml:space="preserve">
+    <value>Si la acción cambia el icono o el segundo icono.</value>
+  </data>
+  <data name="Integrations.Widgets.Actions.IconLayerLabel" xml:space="preserve">
+    <value>Qué icono</value>
+  </data>
   <data name="Integrations.Widgets.Actions.IconOffsetXDescription" xml:space="preserve">
     <value>Desplazamiento a lo largo del ancho del widget, en porcentaje de este; 0 está centrado.</value>
   </data>
@@ -14673,6 +14679,9 @@ Esta copia portátil no se actualiza sola. Descarga el ZIP portátil desde el si
   </data>
   <data name="Integrations.Widgets.Actions.PositionTop" xml:space="preserve">
     <value>Arriba</value>
+  </data>
+  <data name="Integrations.Widgets.Actions.SecondaryIconPlacementDescription" xml:space="preserve">
+    <value>Si el segundo icono se dibuja delante o detrás del icono.</value>
   </data>
   <data name="Integrations.Widgets.Actions.SetAccentColorDescription" xml:space="preserve">
     <value>Cambia el color de acento de un widget, como un control deslizante o un gráfico histórico. No tiene efecto en un control deslizante o un gráfico histórico mientras sus umbrales de color estén activados.</value>
@@ -22354,6 +22363,12 @@ Esta copia portátil no se actualiza sola. Descarga el ZIP portátil desde el si
   <data name="Widgets.Editor.Icon" xml:space="preserve">
     <value>Icono</value>
   </data>
+  <data name="Widgets.Editor.IconPickerPrimary" xml:space="preserve">
+    <value>Icono principal</value>
+  </data>
+  <data name="Widgets.Editor.IconPickerSecondary" xml:space="preserve">
+    <value>Icono secundario</value>
+  </data>
   <data name="Widgets.Editor.IconColor" xml:space="preserve">
     <value>Color del icono</value>
   </data>
@@ -22475,6 +22490,24 @@ Esta copia portátil no se actualiza sola. Descarga el ZIP portátil desde el si
   </data>
   <data name="Widgets.Editor.RestoreManualStatesMessage" xml:space="preserve">
     <value>Se restaurará la configuración de estados manual anterior.</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIcon" xml:space="preserve">
+    <value>Segundo icono</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconColor" xml:space="preserve">
+    <value>Color del segundo icono</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconDisplay" xml:space="preserve">
+    <value>Visualización del segundo icono</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconPlacement" xml:space="preserve">
+    <value>Capa</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconPlacementBehind" xml:space="preserve">
+    <value>Detrás del icono</value>
+  </data>
+  <data name="Widgets.Editor.SecondaryIconPlacementFront" xml:space="preserve">
+    <value>Delante del icono</value>
   </data>
   <data name="Widgets.Editor.SingleState" xml:space="preserve">
     <value>Estado único</value>
