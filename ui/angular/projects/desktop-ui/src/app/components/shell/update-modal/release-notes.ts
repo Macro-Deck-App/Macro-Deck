@@ -4,6 +4,7 @@ const RELEASE_REPO = 'Macro-Deck-App/Macro-Deck';
 const WHATS_CHANGED = /^what['’]s changed$/i;
 const GITHUB_REFERENCE = /^https:\/\/github\.com\/([\w.-]+\/[\w.-]+)\/(?:pull|issues)\/(\d+)\/?$/;
 const GITHUB_COMPARE = /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/compare\/([^/?#]+)$/;
+const DISCLOSURE_MARKUP = /^[ \t]*(?:<\/?details>|<summary>.*<\/summary>)[ \t]*$/gim;
 const MENTION = /(^|[^\w@/.])@([A-Za-z0-9][A-Za-z0-9-]{0,38})/g;
 
 function plainText(inlines: MarkdownInline[]): string {
@@ -85,7 +86,8 @@ function githubBlock(block: MarkdownBlock): MarkdownBlock {
 }
 
 export function releaseNoteSections(text: string): MarkdownBlock[][] {
-  const blocks = parseMarkdown(text);
+  // GitHub collapses long categories in details; the dialog already shows each category as its own card.
+  const blocks = parseMarkdown(text.replace(DISCLOSURE_MARKUP, ''));
   const first = blocks[0];
   if (first?.kind === 'heading' && WHATS_CHANGED.test(plainText(first.inlines))) {
     blocks.shift();

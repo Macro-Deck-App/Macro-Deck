@@ -157,6 +157,19 @@ test('notes group pull requests by their first category and keep the format the 
   ]);
 });
 
+test('a collapsed category ends before the next heading so GitHub renders that heading', () => {
+  const notes = renderReleaseNotes({
+    repository,
+    version: '27.1.0-beta.3',
+    previousTag: 'v27.1.0-beta.2',
+    config,
+    pullRequests: [pull(2061, 'main', ['area:sdk']), pull(2063, 'main', ['dependencies'])]
+  });
+
+  assert.match(notes, /<\/details>\n\n### ⬆️ Dependencies\n/);
+  assert.match(notes, /<\/details>\n\n\*\*Full Changelog\*\*/);
+});
+
 test('the highlights open the notes and the Discord announcement uses them without asking Claude again', async () => {
   const notes = renderReleaseNotes({
     repository,
