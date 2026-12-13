@@ -42,6 +42,24 @@ folder when a game starts. See [Application variables](/guide/variables/#applica
 Other events: a device connects, a variable changes, OBS reports **Streaming Started**, a song
 starts playing.
 
+## Move actions into a script
+
+Right-click an action, for example a whole **If / Else** with everything inside it, and choose **Move to
+script…**. Select several actions first to move them together. Type a name for a new script, or pick one of
+your scripts to add the actions at its end; while you type, scripts with a similar name are listed so you
+do not create the same script twice. The actions go into the script right away and a **Run Script** action
+takes their place. Save the button, script or automation to keep that change there.
+
+A new script made from a widget's actions, or from the actions of a script that runs on a widget, runs on a
+widget too, so **This widget** still means the widget that ran it. One made from an automation's actions, or
+from a script that does not run on a widget, does not, so other devices can list and run it. Moving into an
+existing script leaves that setting as it is: when widget actions go into a script that does not run on a
+widget, Macro Deck warns you first.
+
+A **Break** only moves together with its loop, and the action that provides a widget's state or icon stays on
+the widget. Values of the event that started the actions, and the inputs and variables of the script or
+automation they come from, are not available in the script: Macro Deck warns you before you move such actions.
+
 Scripts and automations can keep variables of their own, for example a counter only one script uses:
 choose **Variables** in the editor's toolbar. A script that runs on a widget also sees that widget's
 variables. See [Variables of a widget, script or automation](/guide/variables/#variables-of-a-widget-script-or-automation).

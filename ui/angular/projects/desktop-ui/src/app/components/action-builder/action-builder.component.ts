@@ -28,6 +28,7 @@ import { TabBarComponent } from '../tab-bar/tab-bar.component';
 import type { TabItem } from '../tab-bar/tab-bar.model';
 import { NestedActionListComponent } from './action-card/nested-action-list.component';
 import { ActionPickerComponent } from './action-picker/action-picker.component';
+import { MoveToScriptDialogComponent } from './move-to-script/move-to-script-dialog.component';
 import { ActionFlowOwner } from '../../services/action-clipboard.service';
 import { EventCatalogService } from '../../services/event-catalog.service';
 import { EventTriggerEditorComponent } from './event-trigger/event-trigger-editor.component';
@@ -57,6 +58,7 @@ export { comparisonOperatorOptions } from './default-action-defs';
     ConfirmationModalComponent,
     SelectCaretComponent,
     VariableBrowserModalComponent,
+    MoveToScriptDialogComponent,
     TranslatePipe,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -210,6 +210,54 @@
   <data name="ActionBuilder.Frame.MenuDuplicate" xml:space="preserve">
     <value>复制一份</value>
   </data>
+  <data name="ActionBuilder.MoveToScript.Menu" xml:space="preserve">
+    <value>移动到脚本…</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.Title" xml:space="preserve">
+    <value>移动到脚本</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.ExistingScripts" xml:space="preserve">
+    <value>现有脚本</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.SameName" xml:space="preserve">
+    <value>同名</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.CreateAndMove" xml:space="preserve">
+    <value>创建脚本并移动</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.Move" xml:space="preserve">
+    <value>移动</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.NoMatches" xml:space="preserve">
+    <value>没有匹配的脚本</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.Moved" xml:space="preserve">
+    <value>已移动到脚本“{name}”。保存后此处的更改才会保留。</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.MovedEditorUnchanged" xml:space="preserve">
+    <value>脚本“{name}”已保存，但由于已切换到其他位置，此编辑器未更改。</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.SecretsNotCopied" xml:space="preserve">
+    <value>无法将密钥复制到脚本中，因此未移动任何内容。</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.BlockedBreak" xml:space="preserve">
+    <value>“中断”只能与其循环一起移动。请改为选择该循环。</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.BlockedProvider" xml:space="preserve">
+    <value>此操作提供小组件的状态或图标，因此必须保留在小组件上。</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.WarningHeading" xml:space="preserve">
+    <value>并非所有内容都能在脚本中使用</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.WarningNotOnWidget" xml:space="preserve">
+    <value>此脚本不在组件上运行，因此“此组件”在移动的操作中不起作用。</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.WarningEventValues" xml:space="preserve">
+    <value>脚本运行时，启动这些操作的事件的值为空。</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.WarningVariables" xml:space="preserve">
+    <value>以下变量在脚本中不可用：{names}</value>
+  </data>
   <data name="ActionBuilder.Frame.MenuPasteAfter" xml:space="preserve">
     <value>粘贴到其后</value>
   </data>

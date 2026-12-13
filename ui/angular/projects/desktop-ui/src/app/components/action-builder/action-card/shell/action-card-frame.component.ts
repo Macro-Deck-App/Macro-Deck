@@ -79,6 +79,12 @@ export class ActionCardFrameComponent {
         : { id: 'cut', label: t(F.MenuCut), icon: 'icon-scissors' },
       { id: 'duplicate', label: t(F.MenuDuplicate), icon: 'icon-copy' },
       {
+        id: 'move-to-script',
+        label: t(AppStrings.ActionBuilder.MoveToScript.Menu),
+        icon: 'icon-list-play',
+        disabled: !this.store.canMoveToScript(),
+      },
+      {
         id: 'paste',
         label: t(F.MenuPasteAfter),
         icon: 'icon-clipboard',
@@ -209,6 +215,9 @@ export class ActionCardFrameComponent {
         break;
       case 'duplicate':
         void this.store.duplicateBlocks(targets);
+        break;
+      case 'move-to-script':
+        this.store.requestMoveToScript(targets);
         break;
       case 'paste':
         void this.store.pasteAfter(this.block.id);

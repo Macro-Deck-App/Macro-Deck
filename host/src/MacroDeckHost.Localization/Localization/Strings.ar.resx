@@ -210,6 +210,54 @@
   <data name="ActionBuilder.Frame.MenuDuplicate" xml:space="preserve">
     <value>تكرار</value>
   </data>
+  <data name="ActionBuilder.MoveToScript.Menu" xml:space="preserve">
+    <value>نقل إلى برنامج نصي…</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.Title" xml:space="preserve">
+    <value>نقل إلى برنامج نصي</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.ExistingScripts" xml:space="preserve">
+    <value>البرامج النصية الموجودة</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.SameName" xml:space="preserve">
+    <value>الاسم نفسه</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.CreateAndMove" xml:space="preserve">
+    <value>إنشاء برنامج نصي ونقل</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.Move" xml:space="preserve">
+    <value>نقل</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.NoMatches" xml:space="preserve">
+    <value>لا توجد برامج نصية مطابقة</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.Moved" xml:space="preserve">
+    <value>تم النقل إلى البرنامج النصي "{name}". احفظ للإبقاء على التغيير هنا.</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.MovedEditorUnchanged" xml:space="preserve">
+    <value>تم حفظ البرنامج النصي "{name}"، لكن هذا المحرر لم يتغير بسبب الانتقال إلى مكان آخر.</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.SecretsNotCopied" xml:space="preserve">
+    <value>لم يُنقل أي شيء لأنه تعذّر نسخ سر إلى البرنامج النصي.</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.BlockedBreak" xml:space="preserve">
+    <value>لا يمكن نقل "إيقاف" إلا مع الحلقة التابعة له. اختر الحلقة بدلًا من ذلك.</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.BlockedProvider" xml:space="preserve">
+    <value>يوفر هذا الإجراء حالة الأداة أو أيقونتها، لذا يجب أن يبقى في الأداة.</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.WarningHeading" xml:space="preserve">
+    <value>ليس كل شيء متاحًا في البرنامج النصي</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.WarningNotOnWidget" xml:space="preserve">
+    <value>لا يعمل هذا النص البرمجي على أداة، لذا لا تعمل “هذه الأداة” في الإجراءات المنقولة.</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.WarningEventValues" xml:space="preserve">
+    <value>تكون قيم الحدث الذي بدأ هذه الإجراءات فارغة عند تشغيل البرنامج النصي.</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.WarningVariables" xml:space="preserve">
+    <value>هذه المتغيرات غير متاحة في البرنامج النصي: {names}</value>
+  </data>
   <data name="ActionBuilder.Frame.MenuPasteAfter" xml:space="preserve">
     <value>لصق بعد</value>
   </data>

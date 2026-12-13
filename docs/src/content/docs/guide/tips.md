@@ -227,6 +227,8 @@ to store a new random number in a variable each time the action runs. A template
   action in the same list. A selection stays inside one list, for example one branch of an **If / Else**. Cut
   actions and paste them into another button, script or automation to move them all there; they leave their old
   place once you save where you pasted them. Esc or a click on empty space clears the selection.
+- Right-click actions and choose **Move to script…** to turn them into a script that a **Run Script** action then
+  runs. See [Move actions into a script](/guide/automations/#move-actions-into-a-script).
 - Drag actions to reorder them.
 - **Run** in the editor runs the actions right away, without pressing the button.
 - Use **Switch** instead of several **If / Else** blocks when one value has many outcomes, for example a

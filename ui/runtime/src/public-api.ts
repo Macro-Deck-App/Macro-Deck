@@ -38,6 +38,7 @@ export {
 } from './domain/action-builder.interface';
 export {
   cloneBlockWithNewIds,
+  collectContextReferences,
   collectListIds,
   collectSecretIds,
   containsBlock,
@@ -58,6 +59,7 @@ export {
   removeBlockAt,
   removeBlockFromFlows,
   resolveList,
+  type ContextReferences,
 } from './domain/action-flow.util';
 export {
   BACKUP_COMPONENT_GROUP_IDS,

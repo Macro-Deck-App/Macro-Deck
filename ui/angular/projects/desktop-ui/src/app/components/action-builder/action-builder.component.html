@@ -246,3 +246,7 @@
     [scopeRefId]="store.previewScopeRefId()"
     (close)="variablesOpen.set(false)" />
 }
+
+@if (store.moveToScriptRequest(); as request) {
+  <app-move-to-script-dialog [blockIds]="request.blockIds" />
+}

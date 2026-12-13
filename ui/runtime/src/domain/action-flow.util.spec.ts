@@ -1,6 +1,7 @@
 import { ActionBlock, ActionBlockDefinition, ActionBlockParameter, ActionFlow } from './action-builder.interface';
 import {
   cloneBlockWithNewIds,
+  collectContextReferences,
   createBlockFromDefinition,
   findContainingList,
   collectSecretIds,
@@ -475,5 +476,43 @@ describe('switch blocks', () => {
 
     expect(hydrated.children[0].subject as unknown).toBe('x');
     expect(hydrated.children[0].branches![0].value as unknown).toBe('y');
+  });
+});
+
+describe('collectContextReferences', () => {
+  it('finds event and variable references in parameters, conditions and branches', () => {
+    const block: ActionBlock = {
+      id: 'if',
+      type: 'condition',
+      blockType: 'ifElse',
+      label: 'If',
+      color: '',
+      branches: [
+        {
+          id: 'b1',
+          kind: 'if',
+          condition: { kind: 'compare', id: 'c1', left: { $var: 'counter' }, operator: '==', right: { $event: 'value' } },
+          children: [
+            {
+              id: 'a',
+              type: 'action',
+              blockType: 'action',
+              label: 'Notify',
+              color: '',
+              parameters: [{ name: 'text', type: 'string', label: 'Text', value: 'Hi {{ vars.user }} {{event.title}}' }],
+            },
+          ],
+        },
+      ],
+    };
+
+    const refs = collectContextReferences([block]);
+
+    expect(refs.eventNames.sort()).toEqual(['title', 'value']);
+    expect(refs.variableNames.sort()).toEqual(['counter', 'user']);
+  });
+
+  it('reports nothing for plain values and secrets', () => {
+    expect(collectContextReferences({ a: 'plain', b: { $secret: 's1' }, c: 3 })).toEqual({ eventNames: [], variableNames: [] });
   });
 });

@@ -33,6 +33,7 @@ export interface CreateScriptRequest {
   description?: string;
   flows?: string;
   inputs?: ScriptInput[];
+  runsOnWidget?: boolean;
 }
 
 export interface CreateScriptResponse extends ResultResponse {

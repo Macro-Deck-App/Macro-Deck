@@ -357,6 +357,65 @@ describe('ParamListComponent conditional rows', () => {
   });
 });
 
+describe('ParamListComponent Run Script', () => {
+  let fixture: ComponentFixture<ParamListComponent>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [ParamListComponent],
+      providers: [
+        provideZonelessChangeDetection(),
+        {
+          provide: ActionOptionsService,
+          useValue: jasmine.createSpyObj<ActionOptionsService>('ActionOptionsService', ['getOptions']),
+        },
+        {
+          provide: ActionFlowStore,
+          useValue: {
+            actionRole: () => 'run-script',
+            previewScopeRefId: () => undefined,
+            previewOwnerWidgetId: () => undefined,
+            hasOwnerWidget: () => true,
+            previewScopeHasOnOffStates: () => undefined,
+            providesButtonState: () => false,
+          },
+        },
+        { provide: HOST_URL_RESOLVER, useValue: async () => 'http://host' },
+      ],
+    })
+      .overrideComponent(ParamListComponent, { set: { imports: [], schemas: [CUSTOM_ELEMENTS_SCHEMA] } })
+      .compileComponents();
+
+    fixture = TestBed.createComponent(ParamListComponent);
+  });
+
+  it('leaves the inputs and the widget of a script that runs on a widget to the script fields, so each shows once', async () => {
+    fixture.componentRef.setInput('block', {
+      id: 'run-1',
+      type: 'action',
+      blockType: 'app.macro-deck.scripts.run-script',
+      label: 'Run Script',
+      color: '',
+      integrationId: 'app.macro-deck.scripts',
+      actionId: 'run-script',
+      parameters: [
+        { name: 'scriptId', type: 'choice', label: 'Script', value: 's-1' },
+        { name: 'input:scene', type: 'string', label: 'Scene', value: '' },
+        { name: 'widget', type: 'widget-target', label: 'Widget', value: '$self' },
+      ],
+    } as ActionBlock);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const element = fixture.nativeElement as HTMLElement;
+    const listRows = Array.from(element.querySelectorAll('.action-params > shared-param-row'))
+      .map(row => (row as unknown as { param: { name: string } }).param.name);
+    expect(listRows).toEqual(['scriptId']);
+    expect(element.querySelector('shared-run-script-input-fields')).not.toBeNull();
+  });
+});
+
 describe('ParamListComponent config tree', () => {
   let fixture: ComponentFixture<ParamListComponent>;
   let options: jasmine.SpyObj<ActionOptionsService>;

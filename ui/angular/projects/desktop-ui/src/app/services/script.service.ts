@@ -36,9 +36,14 @@ export class ScriptService {
     }
   }
 
-  async createScript(name: string, description?: string, flows?: ActionFlow[]): Promise<Result<Script>> {
+  async createScript(
+    name: string,
+    description?: string,
+    flows?: ActionFlow[],
+    runsOnWidget?: boolean,
+  ): Promise<Result<Script>> {
     return this.mutate(
-      () => this.api.createScript({ name, description, flows: serializeFlows(flows ?? []) }),
+      () => this.api.createScript({ name, description, flows: serializeFlows(flows ?? []), runsOnWidget }),
       this.localization.translateKey(AppStrings.Errors.Script.CreateFailed),
     );
   }

@@ -1,0 +1,64 @@
+<shared-modal [heading]="strings.Title | translate" maxWidth="460px" [showFooter]="false" (close)="store.closeMoveToScript()">
+  <form class="move-form" (submit)="$event.preventDefault(); submit()">
+    @if (hasWarnings()) {
+      <div class="move-warning" role="note">
+        <span class="icon icon-alert-triangle icon-sm" aria-hidden="true"></span>
+        <div class="move-warning-text">
+          <strong>{{ strings.WarningHeading | translate }}</strong>
+          @if (warnings().eventValues) {
+            <span>{{ strings.WarningEventValues | translate }}</span>
+          }
+          @if (warnings().variableNames.length > 0) {
+            <span>{{ strings.WarningVariables | translate: { names: warnings().variableNames.join(', ') } }}</span>
+          }
+          @if (notOnWidget()) {
+            <span>{{ strings.WarningNotOnWidget | translate }}</span>
+          }
+        </div>
+      </div>
+    }
+
+    <label class="field">
+      <span class="label">{{ 'macrodeck.app:Scripts.NameFieldLabel' | translate }}</span>
+      <shared-input
+        [autofocus]="true"
+        [placeholder]="'macrodeck.app:Scripts.NameFieldPlaceholder' | translate"
+        [ngModel]="name()"
+        (ngModelChange)="onNameChange($event)"
+        [ngModelOptions]="{ standalone: true }" />
+    </label>
+
+    <div class="field">
+      <span class="label" id="move-to-script-existing">{{ strings.ExistingScripts | translate }}</span>
+      <div class="script-list" role="listbox" aria-labelledby="move-to-script-existing">
+        @if (scripts.isLoading() && scripts.scripts().length === 0) {
+          <span class="script-list-empty">{{ 'macrodeck.app:Scripts.LoadingScripts' | translate }}</span>
+        } @else {
+          @for (script of matches(); track script.id) {
+            <button
+              type="button"
+              role="option"
+              class="script-option"
+              [class.script-option--selected]="selectedId() === script.id"
+              [attr.aria-selected]="selectedId() === script.id"
+              (click)="select(script.id)">
+              <span class="script-option-name">{{ script.name }}</span>
+              @if (isSameName(script.name)) {
+                <span class="script-option-badge">{{ strings.SameName | translate }}</span>
+              }
+            </button>
+          } @empty {
+            <span class="script-list-empty">{{ strings.NoMatches | translate }}</span>
+          }
+        }
+      </div>
+    </div>
+
+    <shared-button-group class="actions" align="end">
+      <shared-button variant="secondary" (click)="cancel()">{{ 'macrodeck:Common.Cancel' | translate }}</shared-button>
+      <shared-button variant="primary" type="submit" [disabled]="!canSubmit()">
+        {{ (selectedId() ? strings.Move : strings.CreateAndMove) | translate }}
+      </shared-button>
+    </shared-button-group>
+  </form>
+</shared-modal>
