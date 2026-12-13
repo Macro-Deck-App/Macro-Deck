@@ -12277,6 +12277,24 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
   <data name="Integrations.System.Variables.FocusedAppWindowState" xml:space="preserve">
     <value>Fensterzustand der fokussierten Anwendung</value>
   </data>
+  <data name="Integrations.System.WindowStates.NotRunning" xml:space="preserve">
+    <value>Läuft nicht</value>
+  </data>
+  <data name="Integrations.System.WindowStates.NoWindow" xml:space="preserve">
+    <value>Kein Fenster</value>
+  </data>
+  <data name="Integrations.System.WindowStates.Minimized" xml:space="preserve">
+    <value>Minimiert</value>
+  </data>
+  <data name="Integrations.System.WindowStates.Normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="Integrations.System.WindowStates.Maximized" xml:space="preserve">
+    <value>Maximiert</value>
+  </data>
+  <data name="Integrations.System.WindowStates.Fullscreen" xml:space="preserve">
+    <value>Vollbild</value>
+  </data>
   <data name="Integrations.System.Variables.FocusedAppInstances" xml:space="preserve">
     <value>Prozesse der fokussierten Anwendung</value>
   </data>

@@ -12279,6 +12279,24 @@ Esta copia portátil no se actualiza sola. Descarga el ZIP portátil desde el si
   <data name="Integrations.System.Variables.FocusedAppWindowState" xml:space="preserve">
     <value>Estado de la ventana de la aplicación en primer plano</value>
   </data>
+  <data name="Integrations.System.WindowStates.NotRunning" xml:space="preserve">
+    <value>No se está ejecutando</value>
+  </data>
+  <data name="Integrations.System.WindowStates.NoWindow" xml:space="preserve">
+    <value>Sin ventana</value>
+  </data>
+  <data name="Integrations.System.WindowStates.Minimized" xml:space="preserve">
+    <value>Minimizada</value>
+  </data>
+  <data name="Integrations.System.WindowStates.Normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="Integrations.System.WindowStates.Maximized" xml:space="preserve">
+    <value>Maximizada</value>
+  </data>
+  <data name="Integrations.System.WindowStates.Fullscreen" xml:space="preserve">
+    <value>Pantalla completa</value>
+  </data>
   <data name="Integrations.System.Variables.FocusedAppInstances" xml:space="preserve">
     <value>Procesos de la aplicación en primer plano</value>
   </data>

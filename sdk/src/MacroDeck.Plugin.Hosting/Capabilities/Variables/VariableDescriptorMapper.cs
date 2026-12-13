@@ -1,4 +1,7 @@
+using MacroDeck.Plugin.Hosting.Localization;
+using MacroDeck.Plugin.Protocol.Capabilities.Actions;
 using MacroDeck.Plugin.Protocol.Capabilities.Variables;
+using MacroDeck.Sdk.Actions;
 using MacroDeck.Sdk.Variables;
 
 namespace MacroDeck.Plugin.Hosting.Capabilities.Variables;
@@ -34,8 +37,17 @@ internal static class VariableDescriptorMapper
 			ConfigurationName = definition.Configuration?.Name,
 			Write = definition.Write is null
 				? null
-				: new VariableWriteCapabilityDto { CommitOnRelease = definition.Write.CommitOnRelease }
+				: new VariableWriteCapabilityDto { CommitOnRelease = definition.Write.CommitOnRelease },
+			ValueOptions = definition.ValueOptions?.Select(ToDto).ToList(),
+			ValueOptionsSourceId = definition.ValueOptionsSourceId,
+			HasDynamicValueOptions = definition.HasDynamicValueOptions
 		};
+	}
+
+	public static ActionParameterOptionDto ToDto(ActionParameterOption option)
+	{
+		return new ActionParameterOptionDto
+			{ Value = option.Value, Label = PluginText.ToWireOrNull(option.Label), Metadata = option.Metadata };
 	}
 
 	/// <summary>

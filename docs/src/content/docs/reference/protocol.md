@@ -319,6 +319,12 @@ next to `ownerWidgetId`, additively in major `3`, behind `IUserVariableApi.Apply
 older plugin never sends them. `create` can answer the new statuses `UnknownScript` and `UnknownAutomation`.
 See [Scopes](/features/variables/#scopes).
 
+`variables` later gained `options`, additively in major `3`, behind
+`IVariableProvider.GetValueOptionsAsync`, and a definition gained the optional `valueOptions`,
+`valueOptionsSourceId` and `hasDynamicValueOptions`. The host invokes `options` only for a definition that
+declared `hasDynamicValueOptions`, so an older plugin is never asked. A host that predates them ignores the
+new fields and offers no suggestions. See [Suggested values](/features/variables/#suggested-values).
+
 `user-variables` later gained `read`, additively in major `3`, behind `IUserVariableApi.ReadInContextAsync`.
 It reads a variable the way `{{ vars.<name> }}` resolves it for a flow in the given context: script local,
 then automation local, then widget local, then global; integration and widget variables by name; script

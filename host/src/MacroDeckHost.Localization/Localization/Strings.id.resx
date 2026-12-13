@@ -12280,6 +12280,24 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
   <data name="Integrations.System.Variables.FocusedAppWindowState" xml:space="preserve">
     <value>Status jendela aplikasi yang difokuskan</value>
   </data>
+  <data name="Integrations.System.WindowStates.NotRunning" xml:space="preserve">
+    <value>Tidak berjalan</value>
+  </data>
+  <data name="Integrations.System.WindowStates.NoWindow" xml:space="preserve">
+    <value>Tanpa jendela</value>
+  </data>
+  <data name="Integrations.System.WindowStates.Minimized" xml:space="preserve">
+    <value>Diminimalkan</value>
+  </data>
+  <data name="Integrations.System.WindowStates.Normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="Integrations.System.WindowStates.Maximized" xml:space="preserve">
+    <value>Dimaksimalkan</value>
+  </data>
+  <data name="Integrations.System.WindowStates.Fullscreen" xml:space="preserve">
+    <value>Layar penuh</value>
+  </data>
   <data name="Integrations.System.Variables.FocusedAppInstances" xml:space="preserve">
     <value>Proses aplikasi yang difokuskan</value>
   </data>

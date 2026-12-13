@@ -128,6 +128,7 @@ using MacroDeckHost.Infrastructure.Rendering;
 using MacroDeckHost.Application.Secrets;
 using MacroDeckHost.Application.Secrets.Approvals;
 using MacroDeckHost.Infrastructure.Integrations;
+using MacroDeckHost.Domain.Enums;
 using MacroDeckHost.Infrastructure.OptionsSources;
 using MacroDeckHost.Infrastructure.Triggers;
 using MacroDeck.Sdk.Actions;
@@ -1042,6 +1043,7 @@ public class Startup
 		services.AddSingleton<HostLockState>();
 		services.AddSingleton<IHostLockState>(sp => sp.GetRequiredService<HostLockState>());
 		services.AddSingleton<IRunningApplicationCatalog, RunningApplicationCatalog>();
+		services.AddSingleton<IRecentApplicationsTracker, RecentApplicationsTracker>();
 		services.AddSingleton<IMusicPlayerRegistry, MusicPlayerRegistry>();
 		services.AddSingleton<IMusicPlayerStateCache, MusicPlayerStateCache>();
 		services.AddSingleton<IMusicPlayerPollNudge, MusicPlayerPollNudge>();
@@ -1162,6 +1164,12 @@ public class Startup
 		services.AddScoped<IBackupRecoveryKeyService, BackupRecoveryKeyService>();
 
 		services.AddSingleton<IHostOptionsSource, ProcessesOptionsSource>();
+		services.AddSingleton<IHostOptionsSource>(provider => FocusedApplicationOptionsSource.Create(provider,
+			ApplicationIdentityKind.ProcessName));
+		services.AddSingleton<IHostOptionsSource>(provider => FocusedApplicationOptionsSource.Create(provider,
+			ApplicationIdentityKind.ExecutablePath));
+		services.AddSingleton<IHostOptionsSource>(provider => FocusedApplicationOptionsSource.Create(provider,
+			ApplicationIdentityKind.BundleId));
 		services.AddSingleton<IHostOptionsSource, AudioDevicesOptionsSource>();
 		services.AddSingleton<IHostOptionsSource, VariablesOptionsSource>();
 		services.AddSingleton<IHostOptionsSource, EventVariablesOptionsSource>();

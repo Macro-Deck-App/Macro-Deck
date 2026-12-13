@@ -1,4 +1,5 @@
 import type { LocalizedText } from '../localization/localized-text';
+import type { ActionParameterOption } from '../protocol/messages/action';
 
 export type VariableScope = 'global' | 'widget' | 'script' | 'automation';
 
@@ -44,6 +45,8 @@ export interface Variable {
   attributes?: Record<string, string>;
   canWrite?: boolean;
   commitOnRelease?: boolean;
+  valueOptions?: ActionParameterOption[];
+  hasDynamicValueOptions?: boolean;
   shared?: boolean;
   isShareable?: boolean;
   fileSource?: VariableFileSource | null;

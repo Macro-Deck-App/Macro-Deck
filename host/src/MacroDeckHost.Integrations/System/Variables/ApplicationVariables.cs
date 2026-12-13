@@ -43,7 +43,8 @@ internal static class ApplicationVariables
 				{
 					DisplayName = slot.Label(),
 					Id = IdOf(entryId, slot.Name),
-					Configuration = new VariableConfiguration(entryId.ToString("N"), title)
+					Configuration = new VariableConfiguration(entryId.ToString("N"), title),
+					ValueOptions = slot.Name == WindowState ? WindowStateOptions.All : null
 				})
 		];
 	}

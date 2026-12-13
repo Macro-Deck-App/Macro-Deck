@@ -87,8 +87,13 @@ public static class CapabilityOperations
 		/// <summary>Declares the complete set of catalog resources the host currently cares about.</summary>
 		public const string Subscribe = "subscribe";
 
+		/// <summary>Suggests values for one variable. Only ever invoked for a definition that declared
+		/// <c>hasDynamicValueOptions</c>, so a plugin built before it existed never receives it. Additive
+		/// within <c>variables</c> v2.</summary>
+		public const string Options = "options";
+
 		public static readonly IReadOnlyList<string> All =
-			[Describe, Get, Set, Discover, Resolve, Subscribe];
+			[Describe, Get, Set, Discover, Resolve, Subscribe, Options];
 	}
 
 	public static class Events

@@ -1,5 +1,6 @@
 using System.Text.Json.Serialization;
 using MacroDeck.Localization;
+using MacroDeck.Plugin.Protocol.Capabilities.Actions;
 
 namespace MacroDeck.Plugin.Protocol.Capabilities.Variables;
 
@@ -75,6 +76,17 @@ public sealed record VariableDefinitionDto
 	/// <summary>Non-null when the owner accepts <c>set</c> for this variable. Presence alone is what a
 	/// client keys on when deciding whether to offer an editing control.</summary>
 	public VariableWriteCapabilityDto? Write { get; init; }
+
+	/// <summary>Mirrors <c>VariableDefinition.ValueOptions</c>. Null when the provider declares no fixed
+	/// values, or was built before this existed.</summary>
+	public IReadOnlyList<ActionParameterOptionDto>? ValueOptions { get; init; }
+
+	/// <summary>Mirrors <c>VariableDefinition.ValueOptionsSourceId</c>. Null when absent.</summary>
+	public string? ValueOptionsSourceId { get; init; }
+
+	/// <summary>Mirrors <c>VariableDefinition.HasDynamicValueOptions</c>. Absent means <c>false</c>, so
+	/// the host never invokes <c>options</c> on a plugin built before this existed.</summary>
+	public bool HasDynamicValueOptions { get; init; }
 }
 
 /// <summary>The <c>materialization</c> vocabulary of <see cref="VariableDefinitionDto" />.</summary>
@@ -247,4 +259,12 @@ public sealed record VariableSubscribeArguments
 public sealed record VariableSubscribeResult
 {
 	public required IReadOnlyList<VariableIdValueDto> Values { get; init; }
+}
+
+/// <summary>Arguments for the <c>options</c> operation, mirroring the SDK's
+/// <c>VariableValueOptionsContext</c>. The variable is addressed by the invoke payload's <c>localId</c>,
+/// like <c>get</c>; the result is a <see cref="DynamicOptionsResultDto" />.</summary>
+public sealed record VariableValueOptionsArguments
+{
+	public string? Filter { get; init; }
 }

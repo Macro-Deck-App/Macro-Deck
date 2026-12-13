@@ -2,6 +2,7 @@ using System.Runtime.CompilerServices;
 using System.Text.Json;
 using System.Threading.Channels;
 using MacroDeck.Sdk;
+using MacroDeck.Sdk.Actions;
 using MacroDeck.Sdk.ConfigFlow;
 using MacroDeck.Sdk.Decks;
 using MacroDeck.Sdk.Events;
@@ -14,6 +15,7 @@ using MacroDeckHost.Integrations;
 using MacroDeckHost.Integrations.System;
 using MacroDeckHost.Integrations.System.Configuration;
 using MacroDeckHost.Integrations.System.Metrics;
+using MacroDeckHost.Integrations.System.Variables;
 using MacroDeckHost.Integrations.System.Volume;
 using MacroDeckHost.Platform.Applications;
 using MacroDeckHost.Platform.Focus;
@@ -24,6 +26,9 @@ namespace MacroDeckHost.Tests.UnitTests.System;
 public class SystemIntegrationApplicationTests
 {
 	private const string GamePath = "/games/game";
+
+	private static readonly string[] _windowStates =
+		["not_running", "no_window", "minimized", "normal", "maximized", "fullscreen"];
 
 	private readonly List<SystemIntegration> _started = [];
 
@@ -272,6 +277,65 @@ public class SystemIntegrationApplicationTests
 
 		var state = await api.GetByNameAsync("system_focused_app_window_state");
 		Assert.That(state?.Value, Is.EqualTo(string.Empty));
+	}
+
+	[Test]
+	public async Task The_focused_app_variables_declare_where_their_value_suggestions_come_from()
+	{
+		var processes = new FakeProcessSnapshots();
+		processes.Running.Add(new RunningProcess(10, "game", GamePath));
+		var focus = new FakeWatcher();
+		var (_, api) = await StartAsync(processes, new FakeWindowReader(), focus: focus);
+		var written = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+		api.OnSetValue = (name, _) =>
+		{
+			if (name == "system_focused_app_instances")
+			{
+				written.TrySetResult();
+			}
+		};
+
+		focus.Publish(new FocusedAppInfo(10, GamePath, "game", null));
+		await written.Task.WaitAsync(TimeSpan.FromSeconds(5));
+
+		Dictionary<string, VariableDefinition> declared;
+		lock (api.CreatedDeclarations)
+		{
+			declared = api.CreatedDeclarations.ToDictionary(definition => definition.Name!);
+		}
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(declared["system_focused_app"].ValueOptionsSourceId,
+				Is.EqualTo(HostOptionsSources.ApplicationNames));
+			Assert.That(declared["system_focused_app_path"].ValueOptionsSourceId,
+				Is.EqualTo(HostOptionsSources.ApplicationPaths));
+			Assert.That(declared["system_focused_app_bundle_id"].ValueOptionsSourceId,
+				Is.EqualTo(HostOptionsSources.ApplicationBundleIds));
+			Assert.That(declared["system_focused_app_window_state"].ValueOptions!.Select(option => option.Value),
+				Is.EqualTo(_windowStates));
+			Assert.That(declared["system_focused_app_instances"].ValueOptions, Is.Null);
+		});
+	}
+
+	[Test]
+	public void A_watched_application_offers_the_same_window_states_and_only_for_its_window_state()
+	{
+		var declared = ApplicationVariables.Declare("game", Guid.NewGuid());
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(declared.Single(definition => definition.Name == "system_app_game_window_state")
+					.ValueOptions!
+					.Select(option => option.Value),
+				Is.EqualTo(_windowStates));
+			Assert.That(declared.Where(definition => definition.Name != "system_app_game_window_state"),
+				Has.All.Property(nameof(VariableDefinition.ValueOptions)).Null);
+			Assert.That(declared.Single(definition => definition.Name == "system_app_game_window_state")
+					.ValueOptions!
+					.All(option => !option.Label.IsEmpty),
+				Is.True);
+		});
 	}
 
 	[Test]

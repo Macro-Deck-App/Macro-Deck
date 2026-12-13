@@ -11,13 +11,14 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
-import { ActionBlockParameter, AppStrings, ComparisonExpression, ComparisonOperator, ConditionExpression, EventDefinition, LogicalExpression, ParameterValue, appendComparison, flipConnectiveAt, isComparisonExpression, isEventReference, isLogicalExpression, isStateOperator, isVariableReference, removeOperand, replaceOperand, resolveEventPayloadParameter, soleVariableToken, variableTokenLabel, variableTokenText } from '@macro-deck/runtime';
+import { ActionBlockParameter, AppStrings, ComparisonExpression, ComparisonOperator, ConditionExpression, EventDefinition, LogicalExpression, ParameterValue, appendComparison, flipConnectiveAt, hasVariableToken, isComparisonExpression, isEventReference, isLogicalExpression, isStateOperator, isVariableReference, removeOperand, replaceOperand, resolveEventPayloadParameter, resolveLocalizedText, soleVariableToken, variableTokenLabel, variableTokenText } from '@macro-deck/runtime';
 import { ButtonComponent, LocalizationService, OverlayPanelComponent } from '@shared';
 import type { Variable, VariableScope, VariableType } from '@macro-deck/runtime';
 import { VariablePickerComponent } from '../variable-picker/variable-picker.component';
 import { VariableTextInputComponent } from '../forms/variable-text-input/variable-text-input.component';
 import { SelectCaretComponent } from '../forms/select-caret/select-caret.component';
 import { ConditionOperandInputComponent, TYPED_CONTROL_TYPES } from './condition-operand-input/condition-operand-input.component';
+import { VariableValueParameterCache, referencedVariableName } from './variable-value-parameter';
 
 const BOOLEAN_VARIABLE_OPERAND_PARAMETER: Omit<ActionBlockParameter, 'value'> = {
   name: '',
@@ -66,6 +67,7 @@ export class ConditionBuilderComponent {
   @Output() expressionChange = new EventEmitter<ConditionExpression>();
 
   private readonly localization = inject(LocalizationService);
+  private readonly valueParameters = new VariableValueParameterCache();
 
   readonly openPopover = signal<string | null>(null);
 
@@ -115,15 +117,8 @@ export class ConditionBuilderComponent {
   // boolean-operand dropdown would stop appearing the moment a reference is typed rather than picked
   // (issue #97).
   private resolveVariable(value: ParameterValue | undefined): Variable | undefined {
-    const name = this.referencedVariableName(value);
+    const name = referencedVariableName(value);
     return name === null ? undefined : this.variables.find(v => v.name === name);
-  }
-
-  private referencedVariableName(value: ParameterValue | undefined): string | null {
-    if (isVariableReference(value)) return value.$var;
-    if (typeof value !== 'string') return null;
-    const token = soleVariableToken(value);
-    return token?.kind === 'variable' ? token.name : null;
   }
 
   isBooleanOperand(comp: ComparisonExpression, side: 'left' | 'right'): boolean {
@@ -133,7 +128,28 @@ export class ConditionBuilderComponent {
 
   operandParameter(comp: ComparisonExpression, side: 'left' | 'right'): Omit<ActionBlockParameter, 'value'> | undefined {
     if (this.isBooleanOperand(comp, side)) return BOOLEAN_VARIABLE_OPERAND_PARAMETER;
-    return this.payloadParameterFor(comp, side);
+    return this.payloadParameterFor(comp, side) ?? this.variableSuggestionsFor(comp, side)?.parameter;
+  }
+
+  operandOptionsVariableId(comp: ComparisonExpression, side: 'left' | 'right'): string | undefined {
+    if (this.isBooleanOperand(comp, side) || this.payloadParameterFor(comp, side)) return undefined;
+    return this.variableSuggestionsFor(comp, side)?.variable.id;
+  }
+
+  private variableSuggestionsFor(
+    comp: ComparisonExpression,
+    side: 'left' | 'right',
+  ): { variable: Variable; parameter: Omit<ActionBlockParameter, 'value'> } | undefined {
+    const own = side === 'left' ? comp.left : comp.right;
+    if (typeof own === 'string' && hasVariableToken(own)) return undefined;
+    const variable = this.resolveVariable(side === 'left' ? comp.right : comp.left);
+    const stamp = `${this.localization.culture()}|${this.localization.catalogVersion()}`;
+    const parameter = this.valueParameters.get(
+      variable,
+      stamp,
+      label => resolveLocalizedText(label, this.localization),
+    );
+    return variable && parameter ? { variable, parameter } : undefined;
   }
 
   private payloadParameterFor(

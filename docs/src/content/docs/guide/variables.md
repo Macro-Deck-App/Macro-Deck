@@ -153,6 +153,9 @@ example to show other buttons while a game is in fullscreen or only while an app
 The application in front gets two variables of its own: `system_focused_app_window_state` and
 `system_focused_app_instances`, next to `system_focused_app`.
 
+In an **If / Else** condition or a **Switch** case, a window state variable offers its values as a list, so
+you pick **Full screen** or **Minimized** instead of typing `fullscreen` or `minimized`.
+
 To watch an application whether it is in front or not, open **Integrations**, choose **System** and
 add a configuration: give it a **Configuration name**, for example `Game`, and pick the **Application**
 from the running processes, or enter its process name or the path to the program. You can watch up to 16

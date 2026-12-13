@@ -12280,6 +12280,24 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
   <data name="Integrations.System.Variables.FocusedAppWindowState" xml:space="preserve">
     <value>फ़ोकस वाले एप्लिकेशन की विंडो स्थिति</value>
   </data>
+  <data name="Integrations.System.WindowStates.NotRunning" xml:space="preserve">
+    <value>चल नहीं रहा</value>
+  </data>
+  <data name="Integrations.System.WindowStates.NoWindow" xml:space="preserve">
+    <value>कोई विंडो नहीं</value>
+  </data>
+  <data name="Integrations.System.WindowStates.Minimized" xml:space="preserve">
+    <value>छोटा किया गया</value>
+  </data>
+  <data name="Integrations.System.WindowStates.Normal" xml:space="preserve">
+    <value>सामान्य</value>
+  </data>
+  <data name="Integrations.System.WindowStates.Maximized" xml:space="preserve">
+    <value>बड़ा किया गया</value>
+  </data>
+  <data name="Integrations.System.WindowStates.Fullscreen" xml:space="preserve">
+    <value>पूर्ण स्क्रीन</value>
+  </data>
   <data name="Integrations.System.Variables.FocusedAppInstances" xml:space="preserve">
     <value>फ़ोकस वाले एप्लिकेशन की प्रक्रियाएँ</value>
   </data>

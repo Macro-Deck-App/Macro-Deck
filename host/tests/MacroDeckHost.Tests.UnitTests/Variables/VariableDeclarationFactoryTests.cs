@@ -1,4 +1,5 @@
 using MacroDeck.Localization;
+using MacroDeck.Sdk.Actions;
 using MacroDeck.Sdk.Variables;
 using MacroDeckHost.Application.Variables;
 
@@ -87,6 +88,48 @@ public class VariableDeclarationFactoryTests
 			Assert.That(declaration.Attributes, Has.Count.EqualTo(VariableLimits.MaxAttributeEntries));
 			Assert.That(declaration.Attributes, Does.Not.ContainKey("Bad-Key"));
 			Assert.That(declaration.Attributes, Does.Not.ContainKey("too_long"));
+		});
+	}
+
+	[Test]
+	public void Value_options_beyond_the_limits_are_dropped()
+	{
+		var tooLong = new string('x', VariableLimits.MaxValueOptionLength + 1);
+		var declared = VariableDefinition.Eager("obs_current_scene", VariableType.Text) with
+		{
+			ValueOptions =
+			[
+				new ActionParameterOption { Value = tooLong },
+				.. Enumerable.Range(0, VariableLimits.MaxValueOptions + 10)
+					.Select(index => new ActionParameterOption { Value = $"scene {index}" })
+			]
+		};
+
+		var options = VariableDeclarationFactory.From(declared).ValueOptions!;
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(options, Has.Count.EqualTo(VariableLimits.MaxValueOptions));
+			Assert.That(options[0].Value, Is.EqualTo("scene 0"));
+			Assert.That(options.Select(option => option.Value), Does.Not.Contain(tooLong));
+		});
+	}
+
+	[Test]
+	public void The_value_suggestion_declarations_are_carried_into_the_declaration()
+	{
+		var declared = VariableDefinition.Eager("obs_current_scene", VariableType.Text) with
+		{
+			ValueOptionsSourceId = "  macrodeck.application-names ", HasDynamicValueOptions = true
+		};
+
+		var declaration = VariableDeclarationFactory.From(declared);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(declaration.ValueOptions, Is.Null);
+			Assert.That(declaration.ValueOptionsSourceId, Is.EqualTo("macrodeck.application-names"));
+			Assert.That(declaration.HasDynamicValueOptions, Is.True);
 		});
 	}
 }

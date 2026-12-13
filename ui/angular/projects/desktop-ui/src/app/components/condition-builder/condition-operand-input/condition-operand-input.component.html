@@ -3,6 +3,7 @@
     class="cb-literal-select"
     [value]="stringValue"
     [placeholder]="placeholder"
+    [ariaLabel]="ariaLabel || null"
     [options]="choiceOptions"
     [clearable]="false"
     [pickOnly]="true"
@@ -11,6 +12,7 @@
   <shared-select
     class="cb-literal-select"
     [placeholder]="placeholder"
+    [ariaLabel]="ariaLabel"
     [options]="choiceOptions"
     [ngModel]="stringValue"
     (ngModelChange)="emit($event)">
@@ -29,6 +31,7 @@
     [value]="stringValue"
     [displayLabel]="displayLabel"
     [placeholder]="placeholder"
+    [ariaLabel]="ariaLabel || null"
     [options]="effectiveOptions"
     [loading]="dynLoading()"
     [filterLocally]="!isDynamic"
@@ -40,6 +43,7 @@
   <shared-select
     class="cb-literal-select"
     [placeholder]="placeholder"
+    [ariaLabel]="ariaLabel"
     [options]="booleanOptions()"
     [ngModel]="booleanValue"
     (ngModelChange)="emit($event)">
@@ -66,6 +70,7 @@
     class="cb-literal-input"
     [placeholder]="placeholder"
     [value]="stringValue"
+    [ariaLabel]="ariaLabel"
     [variables]="variables"
     (valueChange)="emit($event)" />
 }

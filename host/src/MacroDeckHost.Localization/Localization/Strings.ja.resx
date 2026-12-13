@@ -12280,6 +12280,24 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
   <data name="Integrations.System.Variables.FocusedAppWindowState" xml:space="preserve">
     <value>フォーカス中のアプリケーションのウィンドウの状態</value>
   </data>
+  <data name="Integrations.System.WindowStates.NotRunning" xml:space="preserve">
+    <value>実行されていません</value>
+  </data>
+  <data name="Integrations.System.WindowStates.NoWindow" xml:space="preserve">
+    <value>ウィンドウなし</value>
+  </data>
+  <data name="Integrations.System.WindowStates.Minimized" xml:space="preserve">
+    <value>最小化</value>
+  </data>
+  <data name="Integrations.System.WindowStates.Normal" xml:space="preserve">
+    <value>通常</value>
+  </data>
+  <data name="Integrations.System.WindowStates.Maximized" xml:space="preserve">
+    <value>最大化</value>
+  </data>
+  <data name="Integrations.System.WindowStates.Fullscreen" xml:space="preserve">
+    <value>全画面</value>
+  </data>
   <data name="Integrations.System.Variables.FocusedAppInstances" xml:space="preserve">
     <value>フォーカス中のアプリケーションのプロセス</value>
   </data>

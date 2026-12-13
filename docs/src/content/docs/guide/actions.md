@@ -73,6 +73,11 @@ actions to run for it. The cases are checked from top to bottom and only the fir
 runs when no case matches or the variable you picked has no value. Matching works like **If / Else** with *is*: text must match exactly, so
 `all` does not match `All`, while numbers compare by value.
 
+Some variables suggest values when you compare them, in a condition and in a **Case** alike. The window
+state variables offer their states as a list to pick from. The app in front (`system_focused_app` and its
+path and bundle ID) suggests apps while you type, and you can still type any other app. Plugins can suggest
+values for their own variables too.
+
 Conditions read a number the same way on every computer, with a dot as the decimal separator, whatever
 language Windows, macOS or Linux runs in. A **Numeric** variable with the value `12.5` therefore equals `12.5`
 but not `12,5`, and *contains* `.5`. Conditions that compare such a variable with a comma number stopped matching

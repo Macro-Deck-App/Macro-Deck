@@ -6,9 +6,12 @@ using MacroDeckHost.Application.Triggers;
 using MacroDeckHost.Application.Ui.Transport;
 using MacroDeckHost.Application.Ui.Transport.Messages;
 using MacroDeckHost.Application.Ui.Transport.Messages.Actions;
+using MacroDeckHost.Application.Variables;
+using MacroDeckHost.Domain.Entities;
 using MacroDeck.Sdk.Actions;
 using MacroDeck.Sdk.Events;
 using MacroDeck.Sdk.Identity;
+using MacroDeck.Sdk.Variables;
 using Serilog;
 using MacroDeckHost.Localization;
 
@@ -22,16 +25,22 @@ public class GetActionParameterOptionsRequestMessageHandler
 	private readonly IIntegrationRegistry _integrationRegistry;
 	private readonly IEventRegistry _eventRegistry;
 	private readonly Dictionary<string, IHostOptionsSource> _hostOptionsSources;
+	private readonly VariableRegistry _variables;
+	private readonly VariableCatalogProviders _variableProviders;
 	private readonly ILogger _logger;
 
 	public GetActionParameterOptionsRequestMessageHandler(
 		IIntegrationRegistry integrationRegistry,
 		IEventRegistry eventRegistry,
 		IEnumerable<IHostOptionsSource> hostOptionsSources,
+		VariableRegistry variables,
+		VariableCatalogProviders variableProviders,
 		ILogger logger)
 	{
 		_integrationRegistry = integrationRegistry;
 		_eventRegistry = eventRegistry;
+		_variables = variables;
+		_variableProviders = variableProviders;
 		_logger = logger.ForContext<GetActionParameterOptionsRequestMessageHandler>();
 
 		_hostOptionsSources = new Dictionary<string, IHostOptionsSource>(StringComparer.OrdinalIgnoreCase);
@@ -50,6 +59,11 @@ public class GetActionParameterOptionsRequestMessageHandler
 		GetActionParameterOptionsRequest request,
 		CancellationToken cancellationToken)
 	{
+		if (!string.IsNullOrWhiteSpace(request.VariableId))
+		{
+			return await HandleVariable(request.VariableId, request.Filter, cancellationToken);
+		}
+
 		if (!string.IsNullOrWhiteSpace(request.EventId))
 		{
 			return await HandleEventParameter(request, cancellationToken);
@@ -110,6 +124,66 @@ public class GetActionParameterOptionsRequestMessageHandler
 			return ErrorResponse("OPTIONS_FAILED", ex.Message);
 		}
 	}
+
+	private async ValueTask<GetActionParameterOptionsResponse> HandleVariable(
+		string variableId,
+		string? filter,
+		CancellationToken cancellationToken)
+	{
+		var entity = Guid.TryParse(variableId, out var id) ? _variables.GetById(id) : null;
+		if (entity?.ValueOptions is { } fixedOptions)
+		{
+			return Map(new DynamicOptionsResult { Options = fixedOptions });
+		}
+
+		using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+		timeoutCts.CancelAfter(_providerTimeout);
+
+		try
+		{
+			var result = await ResolveVariableOptions(entity, filter, timeoutCts.Token);
+			if (!result.Error.IsEmpty)
+			{
+				return ErrorResponse("OPTIONS_UNAVAILABLE", result.Error);
+			}
+
+			return Map(result);
+		}
+		catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
+		{
+			return Map(NoSuggestions);
+		}
+		catch (Exception ex)
+		{
+			_logger.Error(ex, "Value suggestions for variable {VariableId} failed", variableId);
+			return Map(NoSuggestions);
+		}
+	}
+
+	private async Task<DynamicOptionsResult> ResolveVariableOptions(
+		VariableEntity? entity,
+		string? filter,
+		CancellationToken cancellationToken)
+	{
+		if (entity?.ValueOptionsSourceId is { } sourceId)
+		{
+			return _hostOptionsSources.TryGetValue(sourceId, out var source)
+				? await source.GetOptionsAsync(filter, cancellationToken)
+				: NoSuggestions;
+		}
+
+		if (entity is { HasDynamicValueOptions: true, OwnerIntegrationId: { } owner, DefinitionId: { } localId }
+			&& _variableProviders.ResolveOwner(owner) is { } provider)
+		{
+			return await provider.GetValueOptionsAsync(
+				new VariableValueOptionsContext { LocalId = localId, Filter = filter },
+				cancellationToken);
+		}
+
+		return NoSuggestions;
+	}
+
+	private static DynamicOptionsResult NoSuggestions => new() { Options = [], AllowsCustomValue = true };
 
 	private async ValueTask<GetActionParameterOptionsResponse> HandleHostOptionsSource(
 		GetActionParameterOptionsRequest request,

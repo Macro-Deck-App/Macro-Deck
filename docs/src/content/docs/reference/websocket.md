@@ -239,8 +239,9 @@ The only kind that is **item-shaped and provider-shaped at once**. The eager hal
 | `discover` | `parentId`, `search`, `continuationToken`, `pageSize` | `items`, `continuationToken` | One page of browsable catalog resources (`pageSize` ≤ 200). |
 | `resolve` | `id` | `definition` (nullable) | Resolves any catalog id, including one never returned by `discover`; `null` means invalid, not unavailable. |
 | `subscribe` | `ids` (array) | `values` (array) | Replaces the catalog working set wholesale (empty is "watch nothing", ≤ 1024 ids) and returns current values. |
+| `options` | `filter` (nullable) | `options`, `allowsCustomValue`, `cacheSeconds` | Suggested values for one variable while a user types a condition or Switch case value; only invoked for a definition that declared `hasDynamicValueOptions`. Added within the `variables` capability without a version bump. |
 
-`get` and `set` address the variable through the invoke's own `localId`; `describe` and the catalog operations ignore it. A definition's `materialization` (`eager` or `on-demand`) is validated against the operation it arrived on. See [Variables](/features/variables/).
+`get`, `set` and `options` address the variable through the invoke's own `localId`; `describe` and the catalog operations ignore it. A definition's `materialization` (`eager` or `on-demand`) is validated against the operation it arrived on. See [Variables](/features/variables/).
 
 #### `calendar`
 

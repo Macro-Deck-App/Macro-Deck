@@ -186,7 +186,11 @@ internal sealed class ApplicationFocusBackgroundServiceTests
 		IApplicationFocusWatcher watcher,
 		IApplicationFocusCoordinator coordinator)
 	{
-		return new ApplicationFocusBackgroundService(new StartedHostLifetime(), watcher, coordinator, Log.Logger);
+		return new ApplicationFocusBackgroundService(new StartedHostLifetime(),
+			watcher,
+			coordinator,
+			new FakeRecentApplicationsTracker(),
+			Log.Logger);
 	}
 
 	private static ApplicationFocusBackgroundService CreateService(
@@ -197,6 +201,7 @@ internal sealed class ApplicationFocusBackgroundServiceTests
 		return new ApplicationFocusBackgroundService(new StartedHostLifetime(),
 			watcher,
 			coordinator,
+			new FakeRecentApplicationsTracker(),
 			Log.Logger,
 			retryDelay);
 	}

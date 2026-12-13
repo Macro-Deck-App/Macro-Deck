@@ -5,6 +5,7 @@ using MacroDeckHost.Application.Triggers.Providers;
 using MacroDeck.Sdk.Events;
 using MacroDeckHost.Application.Ui.Handlers;
 using MacroDeckHost.Application.Ui.Transport.Messages.Actions;
+using MacroDeckHost.Application.Variables;
 using MacroDeck.Sdk.Actions;
 using Serilog;
 using ActionParameter = MacroDeck.Sdk.Actions.ActionParameter;
@@ -251,6 +252,8 @@ public class GetActionParameterOptionsRequestMessageHandlerTests
 		return new GetActionParameterOptionsRequestMessageHandler(registry,
 			new EventRegistry(registry, [new CoreEventProvider(), provider], _logger),
 			[new DeviceLikeOptionsSource(), new SentinelOptionsSource()],
+			new VariableRegistry(),
+			new VariableCatalogProviders(registry),
 			_logger);
 	}
 
@@ -263,6 +266,8 @@ public class GetActionParameterOptionsRequestMessageHandlerTests
 		return new GetActionParameterOptionsRequestMessageHandler(registry,
 			new EventRegistry(registry, [], _logger),
 			[new TestOptionsSource(), new WidgetLikeOptionsSource()],
+			new VariableRegistry(),
+			new VariableCatalogProviders(registry),
 			_logger);
 	}
 
@@ -419,6 +424,8 @@ public class GetActionParameterOptionsRequestMessageHandlerTests
 		var handler = new GetActionParameterOptionsRequestMessageHandler(registry,
 			new EventRegistry(registry, [], _logger),
 			[],
+			new VariableRegistry(),
+			new VariableCatalogProviders(registry),
 			_logger);
 
 		var response = await handler.Handle(new GetActionParameterOptionsRequest
@@ -564,6 +571,8 @@ public class GetActionParameterOptionsRequestMessageHandlerTests
 		var handler = new GetActionParameterOptionsRequestMessageHandler(registry,
 			new EventRegistry(registry, [], _logger),
 			[],
+			new VariableRegistry(),
+			new VariableCatalogProviders(registry),
 			_logger);
 
 		var response = await handler.Handle(new GetActionParameterOptionsRequest
@@ -590,6 +599,8 @@ public class GetActionParameterOptionsRequestMessageHandlerTests
 		var handler = new GetActionParameterOptionsRequestMessageHandler(registry,
 			new EventRegistry(registry, [provider], _logger),
 			[],
+			new VariableRegistry(),
+			new VariableCatalogProviders(registry),
 			_logger);
 
 		var response = await handler.Handle(new GetActionParameterOptionsRequest

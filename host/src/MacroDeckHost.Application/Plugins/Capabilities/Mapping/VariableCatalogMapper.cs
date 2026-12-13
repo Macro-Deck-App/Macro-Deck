@@ -1,4 +1,6 @@
+using MacroDeck.Plugin.Protocol.Capabilities.Actions;
 using MacroDeck.Plugin.Protocol.Capabilities.Variables;
+using MacroDeck.Sdk.Actions;
 using MacroDeck.Sdk.Variables;
 
 namespace MacroDeckHost.Application.Plugins.Capabilities.Mapping;
@@ -47,7 +49,15 @@ public static class VariableCatalogMapper
 				: null,
 			Write = dto.Write is null
 				? null
-				: new VariableWriteCapability { CommitOnRelease = dto.Write.CommitOnRelease }
+				: new VariableWriteCapability { CommitOnRelease = dto.Write.CommitOnRelease },
+			ValueOptions = dto.ValueOptions?
+				.Select(option => new ActionParameterOption
+				{
+					Value = option.Value, Label = option.Label ?? default, Metadata = option.Metadata
+				})
+				.ToList(),
+			ValueOptionsSourceId = dto.ValueOptionsSourceId,
+			HasDynamicValueOptions = dto.HasDynamicValueOptions
 		};
 	}
 
@@ -77,7 +87,15 @@ public static class VariableCatalogMapper
 			ConfigurationName = definition.Configuration?.Name,
 			Write = definition.Write is null
 				? null
-				: new VariableWriteCapabilityDto { CommitOnRelease = definition.Write.CommitOnRelease }
+				: new VariableWriteCapabilityDto { CommitOnRelease = definition.Write.CommitOnRelease },
+			ValueOptions = definition.ValueOptions?
+				.Select(option => new ActionParameterOptionDto
+				{
+					Value = option.Value, Label = option.Label, Metadata = option.Metadata
+				})
+				.ToList(),
+			ValueOptionsSourceId = definition.ValueOptionsSourceId,
+			HasDynamicValueOptions = definition.HasDynamicValueOptions
 		};
 	}
 

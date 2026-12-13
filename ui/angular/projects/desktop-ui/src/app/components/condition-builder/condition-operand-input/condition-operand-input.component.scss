@@ -1,9 +1,11 @@
-/*
- * No box of its own: the condition builder's `.cb-literal-wrap` flex row sizes whichever control
- * this renders directly (via the `cb-literal-select` / `cb-literal-input` class each one already
- * carries, from `condition-builder.component.scss`'s unencapsulated styles) - wrapping that in a
- * second flex item here would need its own sizing rules just to pass the space through.
- */
+// No box of its own: the parent's flex row sizes the control this renders directly, so the switch
+// card can use it without the condition builder's unencapsulated styles being loaded.
 :host {
   display: contents;
+}
+
+.cb-literal-select {
+  flex: 1 1 0;
+  min-width: 7ch;
+  font-family: var(--font-mono);
 }

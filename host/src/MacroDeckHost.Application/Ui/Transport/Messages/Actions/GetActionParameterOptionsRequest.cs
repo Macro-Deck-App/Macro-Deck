@@ -31,6 +31,8 @@ public class GetActionParameterOptionsRequest
 	/// </summary>
 	public string? EventParameterKind { get; set; }
 
+	public string? VariableId { get; set; }
+
 	public string ParameterName { get; set; } = string.Empty;
 
 	public string? Filter { get; set; }

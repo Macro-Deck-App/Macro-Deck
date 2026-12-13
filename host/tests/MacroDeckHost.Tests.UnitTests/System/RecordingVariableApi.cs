@@ -13,6 +13,8 @@ internal sealed class RecordingVariableApi : IVariableApi
 
 	public int CreateCount { get; private set; }
 
+	public List<VariableDefinition> CreatedDeclarations { get; } = [];
+
 	public int RefreshRequests => Volatile.Read(ref _refreshRequests);
 
 	public int DeclarationChanges => Volatile.Read(ref _declarationChanges);
@@ -90,6 +92,20 @@ internal sealed class RecordingVariableApi : IVariableApi
 		_byId[handle.Id] = handle;
 		_byName[name] = handle.Id;
 		return Task.FromResult(handle);
+	}
+
+	public Task<VariableHandle> CreateAsync(VariableDefinition declaration, object? initialValue = null)
+	{
+		lock (CreatedDeclarations)
+		{
+			CreatedDeclarations.Add(declaration);
+		}
+
+		return CreateAsync(declaration.Name ?? string.Empty,
+			declaration.Type,
+			initialValue,
+			declaration.DecimalPlaces,
+			declaration.Id);
 	}
 
 	public Task SetValueAsync(Guid variableId, object? value)

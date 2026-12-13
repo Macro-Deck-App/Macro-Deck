@@ -1,4 +1,5 @@
 using MacroDeck.Localization;
+using MacroDeckHost.Application.Ui.Transport.Messages.Actions;
 
 namespace MacroDeckHost.Application.Ui.Transport.Messages.Variables;
 
@@ -61,6 +62,10 @@ public class Variable
 	/// <summary>Whether a continuous control should send the value once the user lets go instead of
 	/// streaming intermediate values while dragging.</summary>
 	public bool CommitOnRelease { get; set; }
+
+	public IReadOnlyList<ActionParameterOptionDto>? ValueOptions { get; set; }
+
+	public bool HasDynamicValueOptions { get; set; }
 
 	public bool Available { get; set; } = true;
 

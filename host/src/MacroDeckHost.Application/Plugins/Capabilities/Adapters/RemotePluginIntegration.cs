@@ -165,6 +165,44 @@ public abstract partial class RemotePluginIntegration :
 		}
 	}
 
+	public async ValueTask<DynamicOptionsResult> GetValueOptionsAsync(
+		VariableValueOptionsContext context,
+		CancellationToken cancellationToken)
+	{
+		try
+		{
+			var data = await _invoker.InvokeAsync(Id,
+					new CapabilityInvokeRequest
+					{
+						Kind = CapabilityKinds.Variables,
+						LocalId = context.LocalId,
+						Operation = CapabilityOperations.Variables.Options,
+						Arguments = new VariableValueOptionsArguments { Filter = context.Filter }
+					},
+					cancellationToken)
+				.ConfigureAwait(false);
+
+			var result = data?.Deserialize<DynamicOptionsResultDto>(PluginProtocolJson.Options);
+
+			return new DynamicOptionsResult
+			{
+				Options = result?.Options.Select(option => new ActionParameterOption
+						{
+							Value = option.Value, Label = option.Label ?? default, Metadata = option.Metadata
+						})
+						.ToList()
+					?? [],
+				AllowsCustomValue = result?.AllowsCustomValue ?? true,
+				CacheSeconds = result?.CacheSeconds,
+				Error = result?.Error ?? default
+			};
+		}
+		catch (RemoteCapabilityException)
+		{
+			return new DynamicOptionsResult { Options = [], AllowsCustomValue = true };
+		}
+	}
+
 	// The one member of this class that does not degrade to an empty answer. Every read here may safely
 	// report "nothing right now" because the host asks again on the next poll, but a write happens once:
 	// swallowing its failure would tell the user their slider moved when the plugin never applied it. A

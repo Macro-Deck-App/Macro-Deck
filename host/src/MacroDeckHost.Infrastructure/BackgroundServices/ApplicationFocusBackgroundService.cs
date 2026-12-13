@@ -10,6 +10,7 @@ public sealed class ApplicationFocusBackgroundService : HostReadyBackgroundServi
 
 	private readonly IApplicationFocusWatcher _watcher;
 	private readonly IApplicationFocusCoordinator _coordinator;
+	private readonly IRecentApplicationsTracker _recentApplications;
 	private readonly ILogger _logger;
 	private readonly TimeSpan _retryDelay;
 
@@ -19,8 +20,9 @@ public sealed class ApplicationFocusBackgroundService : HostReadyBackgroundServi
 		IHostApplicationLifetime lifetime,
 		IApplicationFocusWatcher watcher,
 		IApplicationFocusCoordinator coordinator,
+		IRecentApplicationsTracker recentApplications,
 		ILogger logger)
-		: this(lifetime, watcher, coordinator, logger, _defaultRetryDelay)
+		: this(lifetime, watcher, coordinator, recentApplications, logger, _defaultRetryDelay)
 	{
 	}
 
@@ -30,12 +32,14 @@ public sealed class ApplicationFocusBackgroundService : HostReadyBackgroundServi
 		IHostApplicationLifetime lifetime,
 		IApplicationFocusWatcher watcher,
 		IApplicationFocusCoordinator coordinator,
+		IRecentApplicationsTracker recentApplications,
 		ILogger logger,
 		TimeSpan retryDelay)
 		: base(lifetime)
 	{
 		_watcher = watcher;
 		_coordinator = coordinator;
+		_recentApplications = recentApplications;
 		_logger = logger.ForContext<ApplicationFocusBackgroundService>();
 		_retryDelay = retryDelay;
 	}
@@ -110,6 +114,19 @@ public sealed class ApplicationFocusBackgroundService : HostReadyBackgroundServi
 		catch (Exception ex)
 		{
 			_logger.Error(ex, "Application-focus coordinator failed for pid {ProcessId}", app.ProcessId);
+		}
+
+		try
+		{
+			await _recentApplications.RecordAsync(app, stoppingToken);
+		}
+		catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
+		{
+			throw;
+		}
+		catch (Exception ex)
+		{
+			_logger.Error(ex, "Could not record pid {ProcessId} as a recently focused application", app.ProcessId);
 		}
 	}
 }

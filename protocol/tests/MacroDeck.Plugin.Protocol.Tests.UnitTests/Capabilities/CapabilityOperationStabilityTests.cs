@@ -16,7 +16,7 @@ public class CapabilityOperationStabilityTests
 		= new Dictionary<string, string[]>(StringComparer.Ordinal)
 		{
 			[CapabilityKinds.Actions] = ["describe", "execute", "options", "state", "icon", "icon.content"],
-			[CapabilityKinds.Variables] = ["describe", "get", "set", "discover", "resolve", "subscribe"],
+			[CapabilityKinds.Variables] = ["describe", "get", "set", "discover", "resolve", "subscribe", "options"],
 			[CapabilityKinds.Events] = ["describe", "options"],
 			[CapabilityKinds.Icons] = ["describe"],
 			[CapabilityKinds.Migration] = ["describe", "migrate-action", "migrate-configuration"],

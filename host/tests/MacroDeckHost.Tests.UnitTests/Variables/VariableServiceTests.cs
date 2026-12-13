@@ -1,3 +1,4 @@
+using MacroDeck.Sdk.Actions;
 using MacroDeckHost.Application.Events;
 using MacroDeckHost.Domain.Common;
 using MacroDeckHost.Application.Persistence;
@@ -233,6 +234,30 @@ public class VariableServiceTests
 			Assert.That(revised.Data.CanWrite, Is.True);
 			Assert.That(Count<VariableUpdatedNotification>(), Is.EqualTo(1));
 		});
+	}
+
+	[Test]
+	public async Task Re_registering_equal_value_options_in_a_new_list_is_not_a_change()
+	{
+		await Register(new VariableDeclaration { ValueOptions = WindowStates("minimized", "normal") });
+		_mediator.Published.Clear();
+
+		await Register(new VariableDeclaration { ValueOptions = WindowStates("minimized", "normal") });
+		var publishedAfterNoChange = _mediator.Published.Count;
+
+		var revised = await Register(new VariableDeclaration { ValueOptions = WindowStates("minimized") });
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(publishedAfterNoChange, Is.Zero);
+			Assert.That(revised.Data!.ValueOptions!.Select(option => option.Value), Is.EqualTo(["minimized"]));
+			Assert.That(Count<VariableUpdatedNotification>(), Is.EqualTo(1));
+		});
+	}
+
+	private static List<ActionParameterOption> WindowStates(params string[] values)
+	{
+		return [.. values.Select(value => new ActionParameterOption { Value = value, Label = value })];
 	}
 
 	private Task<Result<VariableEntity, VariableError>> Register(VariableDeclaration declaration)

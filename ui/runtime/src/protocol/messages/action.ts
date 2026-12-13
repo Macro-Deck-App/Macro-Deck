@@ -174,6 +174,7 @@ export interface GetActionParameterOptionsRequest {
   actionId: string;
   eventId?: string;
   eventParameterKind?: 'configuration' | 'payload';
+  variableId?: string;
   optionsSourceId?: string;
   widgetTypes?: string[];
   parameterName: string;
