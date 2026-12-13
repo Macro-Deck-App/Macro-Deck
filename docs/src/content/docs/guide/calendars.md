@@ -3,8 +3,8 @@ title: Calendars
 description: Show your meetings on the deck, join them with one press and run actions before they start.
 ---
 
-Connect Google Calendar or Outlook Calendar and Macro Deck shows your next meetings, joins them with one
-press and runs actions around them.
+Connect Google Calendar, Outlook Calendar or Home Assistant and Macro Deck shows your next meetings, joins
+them with one press and runs actions around them.
 
 ## Examples
 
@@ -91,6 +91,16 @@ with that account. If you connect an
 account that is already connected, **Integrations** shows **Microsoft account connected twice**: remove the
 older configuration. When Microsoft asks you to sign in again, see
 [Troubleshooting](/guide/troubleshooting/#outlook-calendar-asks-you-to-sign-in-again).
+
+## Use Home Assistant calendars
+
+Once [Home Assistant](/guide/home-assistant/) is connected and has at least one calendar, its calendars show
+up as the **Home Assistant** account, with nothing else to set up: your local calendars and every calendar
+Home Assistant itself reads, such as CalDAV or a Google calendar added there. Recurring events show each
+occurrence. When an event's **Location** is a web link, it is the meeting link for **Join Meeting**.
+
+To add events to a Home Assistant calendar from a button, use the action
+[Create Calendar Event](/guide/home-assistant/#actions).
 
 ## Calendar widget
 

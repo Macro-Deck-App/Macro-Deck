@@ -144,7 +144,8 @@ internal sealed class HomeAssistantActionsTests
 	[Test]
 	public async Task Every_executor_fails_with_NotConnected_when_there_is_no_live_connection()
 	{
-		var definitions = HomeAssistantActions.Create(() => null, new HomeAssistantVariableAccessor());
+		var definitions
+			= HomeAssistantActions.Create(() => null, new HomeAssistantVariableAccessor(), TimeProvider.System);
 
 		await Assert.MultipleAsync(async () =>
 		{
@@ -727,7 +728,8 @@ internal sealed class HomeAssistantActionsTests
 	[Test]
 	public void Every_action_parameter_uses_a_defined_parameter_type()
 	{
-		var definitions = HomeAssistantActions.Create(() => null, new HomeAssistantVariableAccessor());
+		var definitions
+			= HomeAssistantActions.Create(() => null, new HomeAssistantVariableAccessor(), TimeProvider.System);
 
 		Assert.Multiple(() =>
 		{
@@ -852,7 +854,7 @@ internal sealed class HomeAssistantActionsTests
 	private IStateProviderActionDefinition Provider(string actionId)
 	{
 		return (IStateProviderActionDefinition)HomeAssistantActions
-			.Create(() => _connection, new HomeAssistantVariableAccessor())
+			.Create(() => _connection, new HomeAssistantVariableAccessor(), TimeProvider.System)
 			.Single(action => action.Id == actionId);
 	}
 

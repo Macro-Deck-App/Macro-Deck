@@ -7610,6 +7610,48 @@ Macro Deck 是通过 APT 软件源安装的，因此新版本在那里发布后�
   <data name="Integrations.GoogleCalendar.Issues.SignInExpiredTitle" xml:space="preserve">
     <value>{account} 的 Google 登录已过期</value>
   </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.AllDayDescription" xml:space="preserve">
+    <value>在事件开始的那一天创建全天事件。</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.AllDayLabel" xml:space="preserve">
+    <value>全天</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.CalendarLabel" xml:space="preserve">
+    <value>日历</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.Description" xml:space="preserve">
+    <value>向 Home Assistant 日历添加一个事件，在操作运行时或延迟后开始。</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.DescriptionLabel" xml:space="preserve">
+    <value>描述</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.DurationDescription" xml:space="preserve">
+    <value>事件持续多久。全天事件会向上取整为整天。</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.DurationLabel" xml:space="preserve">
+    <value>时长</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.LocationLabel" xml:space="preserve">
+    <value>地点</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.Name" xml:space="preserve">
+    <value>创建日历事件</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.StartsInDescription" xml:space="preserve">
+    <value>操作运行后多久开始该事件。保留为 0 则立即开始。</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.StartsInLabel" xml:space="preserve">
+    <value>多久后开始</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.TitleLabel" xml:space="preserve">
+    <value>标题</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Errors.CalendarEventDurationInvalid" xml:space="preserve">
+    <value>事件时长必须大于零。</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Errors.CalendarEventTitleMissing" xml:space="preserve">
+    <value>请输入事件标题。</value>
+  </data>
   <data name="Integrations.Http.Actions.AppendJsonArrayItemDescription" xml:space="preserve">
     <value>在 JSON 中某个路径上的数组末尾添加一项，并将结果保存到变量。数组不存在时会被创建。</value>
   </data>

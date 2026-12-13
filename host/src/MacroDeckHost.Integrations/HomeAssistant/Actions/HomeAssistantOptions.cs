@@ -14,7 +14,8 @@ internal static class HomeAssistantOptions
 	public static DynamicOptionsResult Entities(
 		HomeAssistantConnection? connection,
 		string? filter,
-		string? domain = null)
+		string? domain = null,
+		Func<HomeAssistantEntityState, bool>? include = null)
 	{
 		var catalog = connection?.Catalog ?? HomeAssistantCatalog.Empty;
 		var options = new List<ActionParameterOption>();
@@ -22,6 +23,11 @@ internal static class HomeAssistantOptions
 		foreach (var state in catalog.Entities.Values)
 		{
 			if (domain is { Length: > 0 } && !string.Equals(state.Domain, domain, StringComparison.Ordinal))
+			{
+				continue;
+			}
+
+			if (include is not null && !include(state))
 			{
 				continue;
 			}

@@ -95,8 +95,12 @@ See [Variables](/guide/variables/) for more on unbound variables and templates.
 | Activate Scene | Activates a scene. |
 | Run Script | Runs a script, optionally with **Variables** as a JSON object. |
 | Control Automation | Triggers, enables, disables or toggles a Home Assistant automation. **Ignore conditions** runs its actions even when its own conditions do not hold. The button can follow whether it is enabled. |
+| Create Calendar Event | Adds an event to a calendar that accepts new events, such as a local calendar. It starts when the action runs, or after **Starts in**, and lasts **Length** (1 hour unless set). **All-day** makes it an all-day event on the day it starts, as many days long as **Length** covers. |
 | Get Entity State | Reads an entity's state, or one of its attributes, into a Macro Deck variable under **Save to variable**. |
 | Call Service | Calls any Home Assistant service. Pick a **Domain** and a **Service**, the targets under **Entities**, **Devices** or **Areas**, and the service fields as JSON under **Data**. |
+
+Your Home Assistant calendars also work with the Calendar widget, the calendar triggers and **Join Meeting**,
+see [Calendars](/guide/calendars/#use-home-assistant-calendars).
 
 ## Variables
 

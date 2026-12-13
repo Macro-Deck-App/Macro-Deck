@@ -7610,6 +7610,48 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
   <data name="Integrations.GoogleCalendar.Issues.SignInExpiredTitle" xml:space="preserve">
     <value>{account} के लिए Google साइन-इन समाप्त हो गया</value>
   </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.AllDayDescription" xml:space="preserve">
+    <value>शुरू होने वाले दिन पर पूरे दिन का इवेंट बनाता है।</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.AllDayLabel" xml:space="preserve">
+    <value>पूरा दिन</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.CalendarLabel" xml:space="preserve">
+    <value>कैलेंडर</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.Description" xml:space="preserve">
+    <value>Home Assistant कैलेंडर में एक इवेंट जोड़ता है, जो एक्शन चलने पर या देरी के बाद शुरू होता है।</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.DescriptionLabel" xml:space="preserve">
+    <value>विवरण</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.DurationDescription" xml:space="preserve">
+    <value>इवेंट कितनी देर चलेगा। पूरे दिन का इवेंट पूरे दिनों तक बढ़ाया जाता है।</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.DurationLabel" xml:space="preserve">
+    <value>अवधि</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.LocationLabel" xml:space="preserve">
+    <value>स्थान</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.Name" xml:space="preserve">
+    <value>कैलेंडर इवेंट बनाएं</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.StartsInDescription" xml:space="preserve">
+    <value>एक्शन चलने के कितने समय बाद इवेंट शुरू होगा। तुरंत शुरू करने के लिए 0 रहने दें।</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.StartsInLabel" xml:space="preserve">
+    <value>इतने समय बाद शुरू</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.TitleLabel" xml:space="preserve">
+    <value>शीर्षक</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Errors.CalendarEventDurationInvalid" xml:space="preserve">
+    <value>इवेंट की अवधि शून्य से अधिक होनी चाहिए।</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Errors.CalendarEventTitleMissing" xml:space="preserve">
+    <value>इवेंट के लिए शीर्षक दर्ज करें।</value>
+  </data>
   <data name="Integrations.Http.Actions.AppendJsonArrayItemDescription" xml:space="preserve">
     <value>JSON में किसी पथ पर ऐरे के अंत में आइटम जोड़ता है और परिणाम को वेरिएबल में सहेजता है। गायब ऐरे बनाया जाता है।</value>
   </data>

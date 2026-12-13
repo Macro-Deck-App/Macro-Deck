@@ -9,6 +9,7 @@ using MacroDeck.Localization;
 using MacroDeck.Sdk;
 using MacroDeck.Sdk.Actions;
 using MacroDeck.Sdk.Batteries;
+using MacroDeck.Sdk.Calendar;
 using MacroDeck.Sdk.ConfigFlow;
 using MacroDeck.Sdk.Events;
 using MacroDeck.Sdk.Identity;
@@ -35,9 +36,12 @@ public sealed class HomeAssistantIntegration
 		IMigrationProvider,
 		IConfigEntryLifecycle,
 		IBatteryProvider,
+		ICalendarProvider,
 		IDisposable
 {
 	public const string IntegrationId = "app.macro-deck.homeassistant";
+
+	internal const string BrandName = "Home Assistant";
 
 	internal const string AuthInvalidIssueId = "auth-invalid";
 	internal const string CertificateIssueId = "certificate-untrusted";
@@ -54,6 +58,7 @@ public sealed class HomeAssistantIntegration
 	private readonly HomeAssistantVariableCatalog _dynamicVariables;
 	private readonly HomeAssistantBatteryProvider _batteries;
 	private readonly Func<IHomeAssistantClient> _clientFactory;
+	private readonly HomeAssistantCalendars _calendars;
 
 	private HomeAssistantConnection? _connection;
 	private HomeAssistantEventEmitter? _events;
@@ -61,15 +66,24 @@ public sealed class HomeAssistantIntegration
 	private IIntegrationContext? _context;
 
 	public HomeAssistantIntegration()
-		: this(() => new HomeAssistantClient())
+		: this(() => new HomeAssistantClient(), new HomeAssistantCalendarApi(), TimeProvider.System)
 	{
 	}
 
 	internal HomeAssistantIntegration(Func<IHomeAssistantClient> clientFactory)
+		: this(clientFactory, new HomeAssistantCalendarApi(), TimeProvider.System)
+	{
+	}
+
+	internal HomeAssistantIntegration(
+		Func<IHomeAssistantClient> clientFactory,
+		HomeAssistantCalendarApi calendarApi,
+		TimeProvider time)
 	{
 		_clientFactory = clientFactory;
+		_calendars = new HomeAssistantCalendars(calendarApi, ConnectionSeesCalendars, RememberCalendarsAsync);
 		_batteries = new HomeAssistantBatteryProvider(() => _connection);
-		Actions = HomeAssistantActions.Create(() => _connection, _variableAccessor);
+		Actions = HomeAssistantActions.Create(() => _connection, _variableAccessor, time);
 		_dynamicVariables = new HomeAssistantVariableCatalog(() => _connection?.Catalog ?? HomeAssistantCatalog.Empty,
 			entityIds => _connection?.UpdateWatchedEntities(entityIds),
 			() => _connection);
@@ -77,7 +91,7 @@ public sealed class HomeAssistantIntegration
 
 	public string Id => IntegrationId;
 
-	public LocalizedText Name => "Home Assistant";
+	public LocalizedText Name => BrandName;
 
 	public string Version => "1.0.0";
 
@@ -257,6 +271,7 @@ public sealed class HomeAssistantIntegration
 
 	public Task ShutdownAsync()
 	{
+		_calendars.Use(null, null, null, false);
 		ReplaceConnection(null);
 
 		IsInitialized = false;
@@ -268,6 +283,34 @@ public sealed class HomeAssistantIntegration
 		_connection?.Dispose();
 		_connection = null;
 		_batteries.Dispose();
+		_calendars.Dispose();
+	}
+
+	public IReadOnlyList<CalendarAccount> GetAccounts()
+	{
+		return _calendars.Accounts;
+	}
+
+	public Task<IReadOnlyList<CalendarInfo>> GetCalendarsAsync(string accountId, CancellationToken cancellationToken)
+	{
+		return _calendars.GetCalendarsAsync(accountId, cancellationToken);
+	}
+
+	public Task<IReadOnlyList<CalendarEvent>> GetEventsAsync(
+		string accountId,
+		CalendarEventQuery query,
+		CancellationToken cancellationToken)
+	{
+		return _calendars.GetEventsAsync(accountId, query, cancellationToken);
+	}
+
+	public Task<CalendarEvent?> GetEventAsync(
+		string accountId,
+		string calendarId,
+		string eventId,
+		CancellationToken cancellationToken)
+	{
+		return _calendars.GetEventAsync(accountId, calendarId, eventId, cancellationToken);
 	}
 
 	// An eager id is "homeassistant-<slot>" and a catalog id is "entity/<entity_id>/<child>", so the two
@@ -444,6 +487,7 @@ public sealed class HomeAssistantIntegration
 		if (entry is null)
 		{
 			_logger.Information("Home Assistant not configured; skipping connection");
+			_calendars.Use(null, null, null, false);
 			ReplaceConnection(null);
 			await _batteries.UpdateSelectionAsync([], cancellationToken);
 			return;
@@ -468,8 +512,51 @@ public sealed class HomeAssistantIntegration
 			settings = new ConnectionSettings(uri, token, watchedEntities);
 		}
 
+		var calendarBase = settings is null ? null : HomeAssistantEndpoint.HttpBase(settings.Uri);
+		var hasCalendars = calendarBase is not null
+			&& await HasCalendarsAsync(context.Config, entry.Id, calendarBase, settings!.Token, cancellationToken);
+		_calendars.Use(entry.Id.ToString("D"), calendarBase, settings?.Token, hasCalendars);
 		ReplaceConnection(settings);
 		await _batteries.UpdateSelectionAsync(batteryEntities, cancellationToken);
+	}
+
+	private async Task<bool> HasCalendarsAsync(
+		IIntegrationConfig config,
+		Guid entryId,
+		Uri calendarBase,
+		string token,
+		CancellationToken cancellationToken)
+	{
+		var remembered = await config.GetStringAsync(entryId, HomeAssistantConfigKeys.HasCalendars, cancellationToken);
+		var stored = string.Equals(remembered, "true", StringComparison.Ordinal);
+		if (await _calendars.ProbeAsync(calendarBase, token, cancellationToken) is not { } found)
+		{
+			return stored;
+		}
+
+		var answer = found ? "true" : "false";
+		if (!string.Equals(remembered, answer, StringComparison.Ordinal))
+		{
+			await config.SetStringAsync(entryId, HomeAssistantConfigKeys.HasCalendars, answer, cancellationToken);
+		}
+
+		return found;
+	}
+
+	private async Task RememberCalendarsAsync(string accountId, CancellationToken cancellationToken)
+	{
+		if (_context is { } context && Guid.TryParse(accountId, out var entryId))
+		{
+			await context.Config.SetStringAsync(entryId,
+				HomeAssistantConfigKeys.HasCalendars,
+				"true",
+				cancellationToken);
+		}
+	}
+
+	private bool ConnectionSeesCalendars()
+	{
+		return _connection?.Catalog.Entities.Values.Any(state => state.Domain == "calendar") == true;
 	}
 
 	private void ReplaceConnection(ConnectionSettings? settings)

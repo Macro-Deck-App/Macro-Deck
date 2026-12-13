@@ -10,6 +10,8 @@ internal static class HomeAssistantConfigKeys
 
 	public const string BatteryEntities = "batteryEntities";
 
+	public const string HasCalendars = "hasCalendars";
+
 	// The four keys below are compatibility-only: they were written by the config-flow watched-entity
 	// step that HomeAssistantWatchedEntityMigration now migrates away from. Nothing writes them anymore,
 	// but an existing install's stored config still carries them until that migration runs, so the keys

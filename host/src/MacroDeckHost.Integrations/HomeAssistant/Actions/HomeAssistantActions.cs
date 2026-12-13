@@ -9,7 +9,8 @@ internal static class HomeAssistantActions
 {
 	public static IReadOnlyList<IActionDefinition> Create(
 		Func<HomeAssistantConnection?> resolver,
-		HomeAssistantVariableAccessor variables)
+		HomeAssistantVariableAccessor variables,
+		TimeProvider time)
 	{
 		return
 		[
@@ -36,7 +37,8 @@ internal static class HomeAssistantActions
 			new SceneActionDefinition(resolver),
 			new ScriptActionDefinition(resolver),
 			new AutomationActionDefinition(resolver),
-			new GetEntityStateActionDefinition(resolver, variables)
+			new GetEntityStateActionDefinition(resolver, variables),
+			new CalendarEventActionDefinition(resolver, time)
 		];
 	}
 }
