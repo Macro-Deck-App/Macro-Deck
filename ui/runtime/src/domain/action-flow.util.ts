@@ -4,9 +4,12 @@ import {
   ActionBlockParameter,
   ActionFlow,
   ParameterValue,
+  isEventReference,
   isSecretReference,
+  isVariableReference,
 } from './action-builder.interface';
 import { createEmptyComparison } from './condition-expression.util';
+import { variableTokenPattern } from './variable-token.util';
 
 export function generateBlockId(): string {
   if (typeof crypto !== 'undefined' && crypto.randomUUID) return crypto.randomUUID();
@@ -297,6 +300,33 @@ export function collectSecretIds(value: unknown, ids: string[] = []): string[] {
     Object.values(value).forEach(item => collectSecretIds(item, ids));
   }
   return ids;
+}
+
+export interface ContextReferences {
+  eventNames: string[];
+  variableNames: string[];
+}
+
+export function collectContextReferences(value: unknown): ContextReferences {
+  const eventNames = new Set<string>();
+  const variableNames = new Set<string>();
+  const visit = (item: unknown): void => {
+    if (isEventReference(item)) {
+      eventNames.add(item.$event);
+    } else if (isVariableReference(item)) {
+      variableNames.add(item.$var);
+    } else if (typeof item === 'string') {
+      for (const match of item.matchAll(variableTokenPattern())) {
+        (match[1] === 'event' ? eventNames : variableNames).add(match[2]);
+      }
+    } else if (Array.isArray(item)) {
+      item.forEach(visit);
+    } else if (typeof item === 'object' && item !== null) {
+      Object.values(item).forEach(visit);
+    }
+  };
+  visit(value);
+  return { eventNames: [...eventNames], variableNames: [...variableNames] };
 }
 
 export function mapSecretReferences<T>(value: T, map: ReadonlyMap<string, string | null>): T {

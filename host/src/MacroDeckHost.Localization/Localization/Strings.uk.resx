@@ -210,6 +210,54 @@
   <data name="ActionBuilder.Frame.MenuDuplicate" xml:space="preserve">
     <value>Дублювати</value>
   </data>
+  <data name="ActionBuilder.MoveToScript.Menu" xml:space="preserve">
+    <value>Перемістити до скрипту…</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.Title" xml:space="preserve">
+    <value>Перемістити до скрипту</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.ExistingScripts" xml:space="preserve">
+    <value>Наявні скрипти</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.SameName" xml:space="preserve">
+    <value>Та сама назва</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.CreateAndMove" xml:space="preserve">
+    <value>Створити скрипт і перемістити</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.Move" xml:space="preserve">
+    <value>Перемістити</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.NoMatches" xml:space="preserve">
+    <value>Відповідних скриптів немає</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.Moved" xml:space="preserve">
+    <value>Переміщено до скрипту «{name}». Збережіть, щоб зміна тут залишилася.</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.MovedEditorUnchanged" xml:space="preserve">
+    <value>Скрипт «{name}» збережено, але цей редактор не змінено, оскільки було виконано перехід в інше місце.</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.SecretsNotCopied" xml:space="preserve">
+    <value>Нічого не переміщено: не вдалося скопіювати секрет до скрипту.</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.BlockedBreak" xml:space="preserve">
+    <value>«Перервати» можна перемістити лише разом із його циклом. Виберіть цикл.</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.BlockedProvider" xml:space="preserve">
+    <value>Ця дія задає стан або значок віджета, тому вона має залишитися у віджеті.</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.WarningHeading" xml:space="preserve">
+    <value>У скрипті доступне не все</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.WarningNotOnWidget" xml:space="preserve">
+    <value>Цей скрипт не виконується на віджеті, тому «Цей віджет» не працює в перенесених діях.</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.WarningEventValues" xml:space="preserve">
+    <value>Значення події, яка запустила ці дії, під час виконання скрипту порожні.</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.WarningVariables" xml:space="preserve">
+    <value>Ці змінні недоступні у скрипті: {names}</value>
+  </data>
   <data name="ActionBuilder.Frame.MenuPasteAfter" xml:space="preserve">
     <value>Вставити після</value>
   </data>

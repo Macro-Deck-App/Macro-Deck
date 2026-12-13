@@ -210,6 +210,54 @@
   <data name="ActionBuilder.Frame.MenuDuplicate" xml:space="preserve">
     <value>डुप्लिकेट बनाएं</value>
   </data>
+  <data name="ActionBuilder.MoveToScript.Menu" xml:space="preserve">
+    <value>स्क्रिप्ट में ले जाएँ…</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.Title" xml:space="preserve">
+    <value>स्क्रिप्ट में ले जाएँ</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.ExistingScripts" xml:space="preserve">
+    <value>मौजूदा स्क्रिप्ट</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.SameName" xml:space="preserve">
+    <value>समान नाम</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.CreateAndMove" xml:space="preserve">
+    <value>स्क्रिप्ट बनाएँ और ले जाएँ</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.Move" xml:space="preserve">
+    <value>ले जाएँ</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.NoMatches" xml:space="preserve">
+    <value>कोई मिलती-जुलती स्क्रिप्ट नहीं</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.Moved" xml:space="preserve">
+    <value>स्क्रिप्ट "{name}" में ले जाया गया। यहाँ बदलाव रखने के लिए सहेजें।</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.MovedEditorUnchanged" xml:space="preserve">
+    <value>स्क्रिप्ट "{name}" सहेजी गई, लेकिन कहीं और जाने के कारण यह एडिटर नहीं बदला।</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.SecretsNotCopied" xml:space="preserve">
+    <value>कुछ भी नहीं ले जाया गया क्योंकि एक सीक्रेट स्क्रिप्ट में कॉपी नहीं हो सका।</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.BlockedBreak" xml:space="preserve">
+    <value>"ब्रेक" को केवल उसके लूप के साथ ले जाया जा सकता है। इसके बजाय लूप चुनें।</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.BlockedProvider" xml:space="preserve">
+    <value>यह कार्रवाई विजेट की स्थिति या आइकन देती है, इसलिए इसे विजेट पर ही रहना होगा।</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.WarningHeading" xml:space="preserve">
+    <value>स्क्रिप्ट में सब कुछ उपलब्ध नहीं है</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.WarningNotOnWidget" xml:space="preserve">
+    <value>यह स्क्रिप्ट किसी विजेट पर नहीं चलती, इसलिए ले जाई गई क्रियाओं में "यह विजेट" काम नहीं करता।</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.WarningEventValues" xml:space="preserve">
+    <value>स्क्रिप्ट चलने पर इन कार्रवाइयों को शुरू करने वाले इवेंट के मान खाली होते हैं।</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.WarningVariables" xml:space="preserve">
+    <value>ये वेरिएबल स्क्रिप्ट में उपलब्ध नहीं हैं: {names}</value>
+  </data>
   <data name="ActionBuilder.Frame.MenuPasteAfter" xml:space="preserve">
     <value>इसके बाद चिपकाएं</value>
   </data>

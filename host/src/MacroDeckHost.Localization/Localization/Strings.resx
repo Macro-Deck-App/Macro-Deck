@@ -210,6 +210,54 @@
   <data name="ActionBuilder.Frame.MenuDuplicate" xml:space="preserve">
     <value>Duplicate</value>
   </data>
+  <data name="ActionBuilder.MoveToScript.Menu" xml:space="preserve">
+    <value>Move to script…</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.Title" xml:space="preserve">
+    <value>Move to script</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.ExistingScripts" xml:space="preserve">
+    <value>Existing scripts</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.SameName" xml:space="preserve">
+    <value>Same name</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.CreateAndMove" xml:space="preserve">
+    <value>Create script and move</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.Move" xml:space="preserve">
+    <value>Move</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.NoMatches" xml:space="preserve">
+    <value>No matching scripts</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.Moved" xml:space="preserve">
+    <value>Moved to the script "{name}". Save to keep the change here.</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.MovedEditorUnchanged" xml:space="preserve">
+    <value>The script "{name}" was saved, but this editor stayed unchanged because you switched away.</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.SecretsNotCopied" xml:space="preserve">
+    <value>Nothing was moved because a secret could not be copied into the script.</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.BlockedBreak" xml:space="preserve">
+    <value>A Break can only move together with its loop. Select the loop instead.</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.BlockedProvider" xml:space="preserve">
+    <value>This action provides the widget's state or icon, so it has to stay on the widget.</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.WarningHeading" xml:space="preserve">
+    <value>Not everything is available in a script</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.WarningNotOnWidget" xml:space="preserve">
+    <value>This script does not run on a widget, so "This widget" does not work in the moved actions.</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.WarningEventValues" xml:space="preserve">
+    <value>Values from the event that started these actions are empty when the script runs.</value>
+  </data>
+  <data name="ActionBuilder.MoveToScript.WarningVariables" xml:space="preserve">
+    <value>These variables are not available in the script: {names}</value>
+  </data>
   <data name="ActionBuilder.Frame.MenuPasteAfter" xml:space="preserve">
     <value>Paste after</value>
   </data>

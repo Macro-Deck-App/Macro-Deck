@@ -155,7 +155,7 @@ describe('ActionCardFrameComponent clipboard', () => {
   it('offers the clipboard actions on right-click', () => {
     openMenu();
 
-    expect(menuLabels()).toEqual(['Copy', 'Cut', 'Duplicate', 'Paste after', 'Delete']);
+    expect(menuLabels()).toEqual(['Copy', 'Cut', 'Duplicate', 'Move to script…', 'Paste after', 'Delete']);
   });
 
   it('disables Paste while the clipboard is empty', () => {
@@ -217,7 +217,7 @@ describe('ActionCardFrameComponent clipboard', () => {
     expect(fixture.nativeElement.querySelector('[aria-label="Duplicate action"]')).toBeNull();
 
     openMenu();
-    expect(menuLabels()).toEqual(['Copy', 'Cut', 'Duplicate', 'Paste after', 'Delete']);
+    expect(menuLabels()).toEqual(['Copy', 'Cut', 'Duplicate', 'Move to script…', 'Paste after', 'Delete']);
   });
 });
 
@@ -395,6 +395,28 @@ describe('ActionCardFrameComponent selection', () => {
 
     header().dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
     expect(outer).toHaveBeenCalledTimes(1);
+  });
+
+  it('opens Move to script for the whole selection from the menu of a selected card', () => {
+    store.availableBlocks.set([{
+      blockType: 'action', type: 'action', label: 'Run Script', color: '#000', category: 'Scripts',
+      integrationId: 'app.macro-deck.scripts', actionId: 'run-script', role: 'run-script',
+    } as ActionBlockDefinition]);
+    store.toggleSelection('a');
+    store.toggleSelection('b');
+
+    header().dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, clientX: 10, clientY: 10 }));
+    fixture.detectChanges();
+    menuItem('Move to script…').click();
+
+    expect(store.moveToScriptRequest()).toEqual({ blockIds: ['a', 'b'] });
+  });
+
+  it('greys out Move to script where Run Script is not available', () => {
+    header().dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, clientX: 10, clientY: 10 }));
+    fixture.detectChanges();
+
+    expect(menuItem('Move to script…').disabled).toBeTrue();
   });
 });
 

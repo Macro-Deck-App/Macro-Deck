@@ -2,9 +2,10 @@ import { provideZonelessChangeDetection, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Subject } from 'rxjs';
 
-import { ActionBlock, ActionFlow } from '@macro-deck/runtime';
-import { ApiService, ToastService } from '@shared';
+import { ActionBlock, ActionBlockDefinition, ActionFlow, AppStrings, Script, Variable } from '@macro-deck/runtime';
+import { ApiService, LocalizationService, ToastService } from '@shared';
 import { ActionClipboardService } from '../../../services/action-clipboard.service';
+import { ScriptService } from '../../../services/script.service';
 import { defaultActionDefs } from '../default-action-defs';
 import { ActionFlowStore } from './action-flow.store';
 
@@ -1290,5 +1291,287 @@ describe('ActionFlowStore multi-action selection', () => {
     expect(cloneSecret).toHaveBeenCalledTimes(2);
     expect(toast).toHaveBeenCalledTimes(1);
     expect(store.flows()[0].children.slice(3).map(c => c.parameters![0].value as unknown)).toEqual([null, null, null]);
+  });
+});
+
+describe('ActionFlowStore move to script', () => {
+  let store: ActionFlowStore;
+  let clipboard: ActionClipboardService;
+  let cloneSecret: jasmine.Spy;
+  let toast: jasmine.Spy;
+  let scripts: {
+    scripts: ReturnType<typeof signal<Script[]>>;
+    loadScripts: jasmine.Spy;
+    createScript: jasmine.Spy;
+    updateScript: jasmine.Spy;
+  };
+
+  const runScriptDef: ActionBlockDefinition = {
+    blockType: 'action',
+    type: 'action',
+    label: 'Run Script',
+    color: '#000',
+    category: 'Scripts',
+    integrationId: 'app.macro-deck.scripts',
+    actionId: 'run-script',
+    role: 'run-script',
+    parameters: [{ name: 'scriptId', type: 'dynamic-choice', label: 'Script' }],
+  };
+
+  function makeBlock(id: string, overrides: Partial<ActionBlock> = {}): ActionBlock {
+    return { id, type: 'action', blockType: 'action', label: `Action ${id}`, color: '#000', ...overrides };
+  }
+
+  function makeScript(id: string, name: string, children: ActionBlock[] = []): Script {
+    return {
+      id,
+      name,
+      description: '',
+      flows: [{ triggerId: 'onRun', triggerType: 'onRun', children }],
+      inputs: [],
+      runsOnWidget: false,
+      createdAt: '',
+      updatedAt: '',
+    } as Script;
+  }
+
+  function root(): ActionBlock[] {
+    return store.flows()[0].children;
+  }
+
+  function writtenBlocks(spy: jasmine.Spy, flowsArg: number): ActionBlock[] {
+    const flows = spy.calls.mostRecent().args[flowsArg] as ActionFlow[];
+    return flows.find(flow => flow.triggerType === 'onRun')!.children;
+  }
+
+  beforeEach(() => {
+    cloneSecret = jasmine.createSpy('cloneSecret');
+    scripts = {
+      scripts: signal<Script[]>([]),
+      loadScripts: jasmine.createSpy('loadScripts').and.resolveTo(),
+      createScript: jasmine.createSpy('createScript'),
+      updateScript: jasmine.createSpy('updateScript'),
+    };
+    scripts.createScript.and.callFake(async (name: string) =>
+      ({ success: true, data: makeScript('new-script', name) }));
+    scripts.updateScript.and.callFake(async (id: string) =>
+      ({ success: true, data: scripts.scripts().find(s => s.id === id) }));
+
+    TestBed.configureTestingModule({
+      providers: [
+        provideZonelessChangeDetection(),
+        ActionFlowStore,
+        { provide: ApiService, useValue: fakeApiService({ cloneSecret }) },
+        { provide: ScriptService, useValue: scripts },
+      ],
+    });
+    store = TestBed.inject(ActionFlowStore);
+    clipboard = TestBed.inject(ActionClipboardService);
+    clipboard.clear();
+    toast = spyOn(TestBed.inject(ToastService), 'show');
+    store.connect(() => undefined);
+    store.availableBlocks.set([runScriptDef]);
+    store.ownerWidgetId.set('widget-a');
+    store.selectedTriggerId.set('onShortPress');
+    store.flows.set([{
+      triggerId: 'onShortPress',
+      triggerType: 'onShortPress',
+      children: [
+        makeBlock('a'),
+        makeBlock('if', {
+          type: 'condition',
+          blockType: 'ifElse',
+          branches: [{ id: 'b1', kind: 'if', children: [makeBlock('nested')] }],
+        }),
+        makeBlock('c'),
+        makeBlock('d'),
+      ],
+    }]);
+  });
+
+  it('creates a new script from an If/Else with everything nested in it and leaves a Run Script in its place', async () => {
+    const done = await store.moveBlocksToScript(['if'], { name: '  Lights  ' });
+
+    expect(done).toBeTrue();
+    expect(scripts.createScript).toHaveBeenCalledOnceWith('Lights', undefined, jasmine.any(Array), true);
+    const moved = writtenBlocks(scripts.createScript, 2);
+    expect(moved.length).toBe(1);
+    expect(moved[0].id).not.toBe('if');
+    expect(moved[0].branches![0].children[0].label).toBe('Action nested');
+
+    expect(root().map(b => b.label)).toEqual(['Action a', 'Run Script', 'Action c', 'Action d']);
+    const runScript = root()[1];
+    expect(runScript.parameters![0].value as string).toBe('new-script');
+    expect(runScript.parameters![0].valueLabel).toBe('Lights');
+    expect(store.isExpanded(runScript.id)).toBeTrue();
+  });
+
+  it('keeps the list order of a selection and puts the Run Script where the first selected action was', async () => {
+    await store.moveBlocksToScript(['d', 'a'], { name: 'Two' });
+
+    expect(writtenBlocks(scripts.createScript, 2).map(b => b.label)).toEqual(['Action a', 'Action d']);
+    expect(root().map(b => b.label)).toEqual(['Run Script', 'Action if', 'Action c']);
+  });
+
+  it('does not make a script that runs on a widget from automation actions', async () => {
+    store.ownerWidgetId.set(undefined);
+    store.flowOwner.set({ kind: 'automation', automationId: 'auto-1' });
+
+    await store.moveBlocksToScript(['a'], { name: 'From automation' });
+
+    expect(scripts.createScript.calls.mostRecent().args[3]).toBeFalse();
+  });
+
+  it('makes the new script run on a widget only when the source script does', async () => {
+    store.ownerWidgetId.set(undefined);
+    for (const [scriptRunsOnWidget, blockId] of [[true, 'c'], [false, 'd']] as const) {
+      store.flowOwner.set({ kind: 'script', scriptId: 'source' });
+      store.scriptRunsOnWidget.set(scriptRunsOnWidget);
+
+      expect(await store.moveBlocksToScript([blockId], { name: 'From script' })).toBeTrue();
+
+      expect(scripts.createScript.calls.mostRecent().args[3])
+        .withContext(`scriptRunsOnWidget=${scriptRunsOnWidget}`)
+        .toBe(scriptRunsOnWidget);
+    }
+  });
+
+  it('appends to an existing script after its own actions, reading it fresh from the host', async () => {
+    scripts.loadScripts.and.callFake(async () => {
+      scripts.scripts.set([makeScript('s1', 'Go live', [makeBlock('existing')])]);
+    });
+
+    await store.moveBlocksToScript(['c'], { scriptId: 's1' });
+
+    expect(scripts.loadScripts).toHaveBeenCalled();
+    expect(scripts.updateScript.calls.mostRecent().args[0]).toBe('s1');
+    const flows = scripts.updateScript.calls.mostRecent().args[1].flows as ActionFlow[];
+    expect(flows[0].children.map(b => b.label)).toEqual(['Action existing', 'Action c']);
+    expect(root()[2].parameters![0].value as string).toBe('s1');
+  });
+
+  it('leaves the actions in place when the script cannot be written', async () => {
+    scripts.createScript.and.resolveTo({ success: false, error: { code: 'X', message: 'Could not create' } });
+    const before = store.flows();
+
+    const done = await store.moveBlocksToScript(['a'], { name: 'Broken' });
+
+    expect(done).toBeFalse();
+    expect(store.flows()).toBe(before);
+    expect(toast).toHaveBeenCalledWith('Could not create', { variant: 'error' });
+  });
+
+  it('writes nothing when a secret cannot be copied into the script', async () => {
+    store.flows.update(flows => [{
+      ...flows[0],
+      children: [makeBlock('secret', { parameters: [{ name: 'token', type: 'secret', label: 'Token', value: { $secret: 's-1' } }] })],
+    }]);
+    cloneSecret.and.rejectWith(new Error('host unreachable'));
+
+    const done = await store.moveBlocksToScript(['secret'], { name: 'With secret' });
+
+    expect(done).toBeFalse();
+    expect(scripts.createScript).not.toHaveBeenCalled();
+    expect(root().map(b => b.id)).toEqual(['secret']);
+  });
+
+  it('tells the user and keeps this editor unchanged when it was switched to another widget meanwhile', async () => {
+    scripts.createScript.and.callFake(async (name: string) => {
+      store.ownerWidgetId.set('widget-b');
+      return { success: true, data: makeScript('new-script', name) };
+    });
+    const before = store.flows();
+
+    const done = await store.moveBlocksToScript(['a'], { name: 'Late' });
+
+    expect(done).toBeTrue();
+    expect(store.flows()).toBe(before);
+    expect(toast).toHaveBeenCalledWith(TestBed.inject(LocalizationService)
+      .translateKey(AppStrings.ActionBuilder.MoveToScript.MovedEditorUnchanged, { name: 'Late' }));
+  });
+
+  it('drops a pending cut of the moved actions so they cannot be pasted a second time', async () => {
+    store.cutBlocks(['a']);
+
+    await store.moveBlocksToScript(['a'], { name: 'Cut' });
+
+    expect(clipboard.entry()).toBeNull();
+  });
+
+  it('blocks a Break whose loop is not moved with it, but not a loop that brings its Break along', () => {
+    store.flows.set([{
+      triggerId: 'onShortPress',
+      triggerType: 'onShortPress',
+      children: [makeBlock('loop', {
+        type: 'loop',
+        blockType: 'whileLoop',
+        children: [makeBlock('if', {
+          type: 'condition',
+          blockType: 'ifElse',
+          branches: [{ id: 'b1', kind: 'if', children: [makeBlock('break', { type: 'flow-control', blockType: 'break' })] }],
+        })],
+      })],
+    }]);
+
+    expect(store.moveToScriptBlocker(['if'])).toBe(AppStrings.ActionBuilder.MoveToScript.BlockedBreak);
+    expect(store.moveToScriptBlocker(['loop'])).toBeNull();
+
+    store.requestMoveToScript(['if']);
+    expect(store.moveToScriptRequest()).toBeNull();
+    expect(toast).toHaveBeenCalledWith(
+      TestBed.inject(LocalizationService).translateKey(AppStrings.ActionBuilder.MoveToScript.BlockedBreak),
+      { variant: 'error' },
+    );
+  });
+
+  it('blocks the action that provides the widget state or icon, also when it is nested', () => {
+    store.stateProviderBlockId.set('nested');
+    expect(store.moveToScriptBlocker(['if'])).toBe(AppStrings.ActionBuilder.MoveToScript.BlockedProvider);
+
+    store.stateProviderBlockId.set(undefined);
+    store.iconProviderBlockId.set('c');
+    expect(store.moveToScriptBlocker(['c'])).toBe(AppStrings.ActionBuilder.MoveToScript.BlockedProvider);
+    expect(store.moveToScriptBlocker(['a'])).toBeNull();
+  });
+
+  it('warns about event values and variables that only exist where the actions are now', () => {
+    store.variables.set([
+      { id: 'input:count', name: 'count', scope: 'global', type: 'numeric', classification: 'user', value: '', origin: 'input' },
+      { id: 'v1', name: 'mode', scope: 'automation', type: 'text', classification: 'user', value: '' },
+      { id: 'v2', name: 'theme', scope: 'global', type: 'text', classification: 'user', value: '' },
+    ] as Variable[]);
+    store.flows.set([{
+      triggerId: 'onShortPress',
+      triggerType: 'onShortPress',
+      children: [makeBlock('x', {
+        parameters: [
+          { name: 'text', type: 'string', label: 'Text', value: '{{ event.title }} {{ vars.count }} {{ vars.theme }}' },
+          { name: 'other', type: 'string', label: 'Other', value: { $var: 'mode' } },
+        ],
+      })],
+    }]);
+
+    expect(store.moveToScriptWarnings(['x'])).toEqual({ eventValues: true, variableNames: ['count', 'mode'] });
+  });
+
+  it('leaves out the script being edited and scripts a moved Run Script starts', () => {
+    store.flowOwner.set({ kind: 'script', scriptId: 'self' });
+    store.flows.set([{
+      triggerId: 'onRun',
+      triggerType: 'onRun',
+      children: [makeBlock('run', {
+        integrationId: 'app.macro-deck.scripts',
+        actionId: 'run-script',
+        parameters: [{ name: 'scriptId', type: 'dynamic-choice', label: 'Script', value: 'other' }],
+      })],
+    }]);
+
+    expect(store.moveToScriptExcludedIds(['run']).sort()).toEqual(['other', 'self']);
+  });
+
+  it('is only offered when Run Script is available', () => {
+    expect(store.canMoveToScript()).toBeTrue();
+    store.availableBlocks.set([]);
+    expect(store.canMoveToScript()).toBeFalse();
   });
 });

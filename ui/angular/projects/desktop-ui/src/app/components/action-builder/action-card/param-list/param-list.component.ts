@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, Input, OnChanges, forwardRef, inject, signal } from '@angular/core';
 
-import { UiConfigEvents, WIDGET_INTEGRATION_ID, WIDGET_TARGET_SELF, isRunScriptActionRole, isScriptInputParam, isWidgetAppearanceActionId } from '@macro-deck/runtime';
+import { RUN_SCRIPT_WIDGET_PARAM, UiConfigEvents, WIDGET_INTEGRATION_ID, WIDGET_TARGET_SELF, isRunScriptActionRole, isScriptInputParam, isWidgetAppearanceActionId } from '@macro-deck/runtime';
 import type { ActionBlock, ActionBlockParameter, ParameterValue, UiNode, UiNodeEvent } from '@macro-deck/runtime';
 import type { UiSessionHandle } from '@shared';
 import { ActionOptionsService } from '../../../../services/action-options.service';
@@ -36,7 +36,7 @@ const SET_VARIABLE_ACTION_ID = 'set-variable';
       <div class="action-params">
         @for (param of block.parameters; track param.name) {
           @if (!isAppearanceParameter(param.name) && !isHiddenStateParameter(param.name)
-            && !isTypedVariableParameter(param.name) && !isScriptInputParameter(param.name)
+            && !isTypedVariableParameter(param.name) && !isRunScriptFieldParameter(param.name)
             && isVisible(param)) {
             <shared-param-row [blockId]="block.id" [block]="block" [param]="param" />
           }
@@ -104,8 +104,8 @@ export class ParamListComponent implements OnChanges {
     return isRunScriptActionRole(this.store.actionRole(this.block.integrationId, this.block.actionId));
   }
 
-  protected isScriptInputParameter(name: string): boolean {
-    return this.isRunScriptAction && isScriptInputParam(name);
+  protected isRunScriptFieldParameter(name: string): boolean {
+    return this.isRunScriptAction && (isScriptInputParam(name) || name === RUN_SCRIPT_WIDGET_PARAM);
   }
 
   protected isTypedVariableParameter(name: string): boolean {

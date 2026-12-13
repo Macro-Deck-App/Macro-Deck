@@ -1,11 +1,12 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { Subject } from 'rxjs';
 
-import { ActionBlock, ActionBlockDefinition, ActionBlockParameter, ActionBranch, ActionFlow, AppStrings, ComparisonOperator, ConditionExpression, EVENT_TRIGGER_TYPE, EventTriggerBinding, ParameterValue, cloneBlockWithNewIds, collectSecretIds, containsBlock, createBlockFromDefinition, createEmptyComparison, findBlock, findContainingList, generateBlockId, insertAfterBlock, insertBlockAt, isEventFlow, isInvalidNestedMove, isSameTriggerType, mapDescendants, mapSecretReferences, removeBlockAt, removeBlockFromFlows, resolveList } from '@macro-deck/runtime';
+import { ActionBlock, ActionBlockDefinition, ActionBlockParameter, ActionBranch, ActionFlow, AppStrings, ComparisonOperator, ConditionExpression, EVENT_TRIGGER_TYPE, EventTriggerBinding, ParameterValue, RUN_SCRIPT_ACTION_ROLE, Result, SCRIPT_TRIGGER_TYPE, Script, cloneBlockWithNewIds, collectContextReferences, collectSecretIds, containsBlock, createBlockFromDefinition, createEmptyComparison, descendantLists, findBlock, findContainingList, generateBlockId, insertAfterBlock, insertBlockAt, isEventFlow, isInvalidNestedMove, isSameTriggerType, mapDescendants, mapSecretReferences, removeBlockAt, removeBlockFromFlows, resolveList, scriptFlow } from '@macro-deck/runtime';
 import { ApiService, LocalizationService, ToastService } from '@shared';
 import type { EventDefinition, RunActionFlowResponse, Variable, VariableScope } from '@macro-deck/runtime';
 import { ActionFlowValidationError, validateActionFlows } from '../../../domain/action-flow-validation.util';
 import { ActionClipboardEntry, ActionClipboardService, ActionFlowOwner, sameActionFlowOwner } from '../../../services/action-clipboard.service';
+import { ScriptService } from '../../../services/script.service';
 import { DEFAULT_TRIGGER_TYPE, comparisonOperatorOptions } from '../default-action-defs';
 
 export interface StateProviderToggleRequest {
@@ -14,6 +15,13 @@ export interface StateProviderToggleRequest {
   actionId: string;
   actionLabel?: string;
   checked: boolean;
+}
+
+export type MoveToScriptTarget = { scriptId: string } | { name: string };
+
+export interface MoveToScriptWarnings {
+  eventValues: boolean;
+  variableNames: string[];
 }
 
 export interface IconProviderToggleRequest {
@@ -105,6 +113,7 @@ export class ActionFlowStore {
   private readonly api = inject(ApiService);
   private readonly clipboard = inject(ActionClipboardService);
   private readonly toasts = inject(ToastService);
+  private readonly scripts = inject(ScriptService);
 
   readonly hasOwnerWidget = computed(() =>
     !!this.previewOwnerWidgetId() || this.scriptRunsOnWidget());
@@ -381,8 +390,19 @@ export class ActionFlowStore {
   }
 
   private async withClonedSecrets(clones: ActionBlock[]): Promise<ActionBlock[]> {
+    const { blocks, dropped } = await this.cloneSecrets(clones);
+    if (dropped) {
+      this.toasts.show(this.localization.translateKey(AppStrings.ActionBuilder.Store.SecretsNotCopied), {
+        variant: 'error',
+        detail: this.localization.translateKey(AppStrings.ActionBuilder.Store.ReEnterSecretsHint),
+      });
+    }
+    return blocks;
+  }
+
+  private async cloneSecrets(clones: ActionBlock[]): Promise<{ blocks: ActionBlock[]; dropped: boolean }> {
     const secretIds = [...new Set(collectSecretIds(clones))];
-    if (secretIds.length === 0) return clones;
+    if (secretIds.length === 0) return { blocks: clones, dropped: false };
 
     const map = new Map<string, string | null>();
     let dropped = false;
@@ -396,14 +416,154 @@ export class ActionFlowStore {
         dropped = true;
       }
     }
+    return { blocks: mapSecretReferences(clones, map), dropped };
+  }
 
-    if (dropped) {
-      this.toasts.show(this.localization.translateKey(AppStrings.ActionBuilder.Store.SecretsNotCopied), {
-        variant: 'error',
-        detail: this.localization.translateKey(AppStrings.ActionBuilder.Store.ReEnterSecretsHint),
-      });
+  private readonly runScriptDefinition = computed(() =>
+    this.availableBlocks().find(def => def.role === RUN_SCRIPT_ACTION_ROLE));
+
+  readonly canMoveToScript = computed(() => !!this.runScriptDefinition());
+
+  readonly moveToScriptRequest = signal<{ blockIds: string[] } | null>(null);
+
+  requestMoveToScript(blockIds: string[]): void {
+    const blocker = this.moveToScriptBlocker(blockIds);
+    if (blocker) {
+      this.toasts.show(this.localization.translateKey(blocker), { variant: 'error' });
+      return;
     }
-    return mapSecretReferences(clones, map);
+    if (this.blocksFor(blockIds).length === 0) return;
+    this.moveToScriptRequest.set({ blockIds });
+  }
+
+  closeMoveToScript(): void {
+    this.moveToScriptRequest.set(null);
+  }
+
+  moveToScriptBlocker(blockIds: string[]): string | null {
+    const sources = this.blocksFor(blockIds);
+    const hasLooseBreak = (block: ActionBlock, insideLoop: boolean): boolean => {
+      if (block.blockType === 'break' && !insideLoop) return true;
+      const loop = insideLoop || block.type === 'loop';
+      return descendantLists(block).some(list => list.some(child => hasLooseBreak(child, loop)));
+    };
+    if (sources.some(block => hasLooseBreak(block, false))) return AppStrings.ActionBuilder.MoveToScript.BlockedBreak;
+
+    const providerIds = [this.stateProviderBlockId(), this.iconProviderBlockId()]
+      .filter((id): id is string => !!id);
+    if (sources.some(block => providerIds.some(id => containsBlock(block, id)))) {
+      return AppStrings.ActionBuilder.MoveToScript.BlockedProvider;
+    }
+    return null;
+  }
+
+  moveToScriptWarnings(blockIds: string[]): MoveToScriptWarnings {
+    const references = collectContextReferences(this.blocksFor(blockIds));
+    const contextNames = new Set(this.variables()
+      .filter(variable => variable.origin === 'input' || variable.scope === 'script' || variable.scope === 'automation')
+      .map(variable => variable.name));
+    return {
+      eventValues: references.eventNames.length > 0,
+      variableNames: references.variableNames.filter(name => contextNames.has(name)),
+    };
+  }
+
+  moveToScriptExcludedIds(blockIds: string[]): string[] {
+    const owner = this.flowOwner();
+    const excluded = new Set<string>(owner?.kind === 'script' ? [owner.scriptId] : []);
+    const definition = this.runScriptDefinition();
+    const collect = (block: ActionBlock): void => {
+      if (definition && block.integrationId === definition.integrationId && block.actionId === definition.actionId) {
+        const value = block.parameters?.find(param => param.name === 'scriptId')?.value;
+        if (typeof value === 'string' && value) excluded.add(value);
+      }
+      descendantLists(block).forEach(list => list.forEach(collect));
+    };
+    this.blocksFor(blockIds).forEach(collect);
+    return [...excluded];
+  }
+
+  async moveBlocksToScript(blockIds: string[], target: MoveToScriptTarget): Promise<boolean> {
+    const definition = this.runScriptDefinition();
+    const list = blockIds.length > 0 ? findContainingList(this.flows(), blockIds[0]) : null;
+    if (!definition || !list || this.moveToScriptBlocker(blockIds)) return false;
+
+    const ordered = list.ids.filter(id => blockIds.includes(id));
+    const sources = this.blocksFor(ordered);
+    const owner = this.resolvedOwner();
+
+    const cloned = await this.cloneSecrets(sources.map(source => cloneBlockWithNewIds(source)));
+    if (cloned.dropped) {
+      this.toasts.show(this.localization.translateKey(AppStrings.ActionBuilder.MoveToScript.SecretsNotCopied), {
+        variant: 'error',
+      });
+      return false;
+    }
+
+    const written = await this.writeToScript(target, cloned.blocks);
+    if (!written.success || !written.data) {
+      this.toasts.show(
+        written.error?.message ?? this.localization.translateKey(AppStrings.Errors.Script.UpdateFailed),
+        { variant: 'error' },
+      );
+      return false;
+    }
+    const script = written.data;
+
+    const current = findContainingList(this.flows(), ordered[0]);
+    if (!this.ownerStillIs(owner) || !current) {
+      this.toasts.show(this.localization.translateKey(
+        AppStrings.ActionBuilder.MoveToScript.MovedEditorUnchanged,
+        { name: script.name },
+      ));
+      return true;
+    }
+
+    const runBlock = createBlockFromDefinition(definition);
+    runBlock.parameters = runBlock.parameters?.map(param =>
+      param.name === 'scriptId' ? { ...param, value: script.id, valueLabel: script.name } : param);
+
+    const index = current.ids.indexOf(ordered[0]);
+    let flows = this.flows();
+    for (const id of ordered) flows = removeBlockFromFlows(flows, id).flows;
+    flows = structuredClone(flows);
+    insertBlockAt(flows, current.listId, index, runBlock);
+
+    this.markExpanded(runBlock.id);
+    this.clearSelection();
+    this.releaseCutOf(sources);
+    this.emit(flows);
+    this.toasts.show(this.localization.translateKey(AppStrings.ActionBuilder.MoveToScript.Moved, { name: script.name }));
+    return true;
+  }
+
+  private async writeToScript(target: MoveToScriptTarget, blocks: ActionBlock[]): Promise<Result<Script>> {
+    if ('name' in target) {
+      const flow: ActionFlow = { triggerId: SCRIPT_TRIGGER_TYPE, triggerType: SCRIPT_TRIGGER_TYPE, children: blocks };
+      return this.scripts.createScript(target.name.trim(), undefined, [flow], this.hasOwnerWidget());
+    }
+
+    await this.scripts.loadScripts();
+    const script = this.scripts.scripts().find(candidate => candidate.id === target.scriptId);
+    if (!script) {
+      return {
+        success: false,
+        error: { code: 'NOT_FOUND', message: this.localization.translateKey(AppStrings.Errors.Script.UpdateFailed) },
+      };
+    }
+
+    const flows = structuredClone(script.flows);
+    const existing = scriptFlow({ flows });
+    if (existing) existing.children.push(...blocks);
+    else flows.push({ triggerId: SCRIPT_TRIGGER_TYPE, triggerType: SCRIPT_TRIGGER_TYPE, children: blocks });
+    return this.scripts.updateScript(script.id, { flows });
+  }
+
+  private releaseCutOf(moved: ActionBlock[]): void {
+    const entry = this.clipboard.entry();
+    if (!entry?.isCut || !entry.origin) return;
+    if (!sameActionFlowOwner(entry.origin.owner, this.resolvedOwner())) return;
+    if (entry.origin.blockIds.some(id => moved.some(block => containsBlock(block, id)))) this.clipboard.clear();
   }
 
   private settleCut(
