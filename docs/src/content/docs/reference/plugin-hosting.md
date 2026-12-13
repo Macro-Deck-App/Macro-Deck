@@ -206,6 +206,15 @@ Out of process the value comes from the host's `http` `host.state` push, so it i
 `MacroDeck/` and the SDK version, until the first push arrives, and always on a Macro Deck that predates the
 push. In process it is the live setting. `IHostHttp` is also registered for dependency injection.
 
+### The keyboard layout
+
+`context.KeyboardLayout` answers the keysyms of the Linux keyboard layout Macro Deck reads, so a keyboard hook
+names letters by their label, see [The active layout on Linux](/features/events/#the-active-layout-on-linux). Out of
+process it comes from the revisioned `keyboard-layout` `host.state` push, sent on registration and on every layout
+switch, so it knows no layout until the first push arrives, and never on a Macro Deck that predates the push. It is
+the layout of the computer Macro Deck runs on, not of the one the plugin runs on. `IKeyboardLayoutApi` is also
+registered for dependency injection.
+
 ### Pacing calls to Macro Deck
 
 Macro Deck refuses calls past a per-plugin budget with `RATE_LIMITED`, which the SDK surfaces as the

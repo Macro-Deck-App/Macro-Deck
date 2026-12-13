@@ -31,6 +31,7 @@ using MacroDeckHost.Infrastructure.Connect;
 using MacroDeckHost.Application.Deck;
 using MacroDeckHost.Application.Devices;
 using MacroDeck.Sdk.Http;
+using MacroDeck.Sdk.Input;
 using MacroDeck.Sdk.Locale;
 using MacroDeck.Sdk.ScreenSavers;
 using MacroDeckHost.Application.FolderViews;
@@ -48,6 +49,9 @@ using MacroDeckHost.Application.Integrations;
 using MacroDeckHost.Application.Network.Http;
 using MacroDeckHost.Application.Integrations.ConfigFlow;
 using MacroDeckHost.Application.Licensing;
+using MacroDeckHost.Application.Keyboard;
+using MacroDeckHost.Infrastructure.Keyboard;
+using MacroDeckHost.Platform.Keyboard;
 using MacroDeckHost.Application.Lifecycle;
 using MacroDeckHost.Application.Mcp;
 using MacroDeckHost.Infrastructure.Licensing;
@@ -946,6 +950,11 @@ public class Startup
 		services.AddScoped<TimeFormatResolver>();
 		services.AddSingleton<HostLocaleApi>();
 		services.AddSingleton<ILocaleApi>(provider => provider.GetRequiredService<HostLocaleApi>());
+		services.AddSingleton(_ => new ActiveKeyboardLayoutSource(KeyboardLayoutWatcherFactory.Create()));
+		services.AddSingleton<IActiveKeyboardLayoutSource>(provider
+			=> provider.GetRequiredService<ActiveKeyboardLayoutSource>());
+		services.AddSingleton<IKeyboardLayoutApi>(provider
+			=> new HostKeyboardLayoutApi(provider.GetRequiredService<IActiveKeyboardLayoutSource>()));
 		services.AddSingleton<IntegrationStorageProvider>();
 		services.AddSingleton(AutostartRegistrarFactory.Create());
 		services.AddSingleton<IAutostartService, AutostartService>();

@@ -8,6 +8,7 @@ using MacroDeck.Sdk.ConfigFlow;
 using MacroDeck.Sdk.Decks;
 using MacroDeck.Sdk.Events;
 using MacroDeck.Sdk.Http;
+using MacroDeck.Sdk.Input;
 using MacroDeck.Sdk.Limits;
 using MacroDeck.Sdk.Links;
 using MacroDeck.Sdk.Locale;
@@ -51,7 +52,8 @@ public class IntegrationContext : IIntegrationContext
 		ICompanionDeviceApi? companionDevices = null,
 		IMusicPlayerApi? musicPlayers = null,
 		IDesktopNotifier? desktopNotifications = null,
-		IHostBrowser? browser = null)
+		IHostBrowser? browser = null,
+		IKeyboardLayoutApi? keyboardLayout = null)
 	{
 		DesktopNotifications = desktopNotifications ?? UnsupportedDesktopNotifier.Instance;
 		Browser = browser ?? UnsupportedHostBrowser.Instance;
@@ -61,6 +63,7 @@ public class IntegrationContext : IIntegrationContext
 		Storage = storage ?? UnavailableIntegrationStorage.Instance;
 		Locale = locale ?? LocalLocaleApi.Instance;
 		Http = http ?? DefaultHostHttp.Instance;
+		KeyboardLayout = keyboardLayout ?? UnavailableKeyboardLayout.Instance;
 		UiResources = uiResources ?? NoUiResources.Instance;
 		Colors = colors;
 		Batteries = batteries ?? UnsupportedBatteryApi.Instance;
@@ -138,6 +141,8 @@ public class IntegrationContext : IIntegrationContext
 	public ILocaleApi Locale { get; }
 
 	public IHostHttp Http { get; }
+
+	public IKeyboardLayoutApi KeyboardLayout { get; }
 
 	public ICompanionDeviceApi CompanionDevices { get; }
 

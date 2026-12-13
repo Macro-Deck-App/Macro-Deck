@@ -323,6 +323,11 @@ What did **not** need a major:
   `NativeKeys` members `IsPositional`, `TryGetWindowsScanCode`, `TryGetMacOsKeyCode` and
   `TryFromWindowsScanCode` are new SDK helpers. They need no host support: the option source ids are the
   values every Macro Deck already answers, and the name rules are the ones every Macro Deck already applies.
+- `NativeKeys.FromLinux(evdevCode, keysym)` is a new overload: it names a letter by the keysym the caller passes and
+  needs no host support. `FromLinux(evdevCode)` is unchanged. `IIntegrationContext` gained `KeyboardLayout`, a
+  default interface member answering `UnavailableKeyboardLayout.Instance` (no layout known), so an existing
+  implementation keeps compiling. Its values come from the push-only `keyboard-layout` host API; an older host
+  pushes nothing and an older SDK ignores the push.
 - `IIntegrationContext` gained `Storage`, `Locale` and `Http`, and `IConfigFlowContext` gained `Http`, each a
   default interface member: `UnavailableIntegrationStorage.Instance` (every key missing, a write throws
   `InvalidOperationException`), `LocalLocaleApi.Instance` (the current culture with a 24-hour clock) and

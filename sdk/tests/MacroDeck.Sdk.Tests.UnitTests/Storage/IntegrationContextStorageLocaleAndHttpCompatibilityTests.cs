@@ -53,6 +53,14 @@ public class IntegrationContextStorageLocaleAndHttpCompatibilityTests
 	}
 
 	[Test]
+	public void A_context_written_before_the_keyboard_layout_existed_knows_no_layout()
+	{
+		IIntegrationContext context = new ContextWrittenBeforeStorage();
+
+		Assert.That(context.KeyboardLayout.TryGetLinuxKeysym(21, out _), Is.False);
+	}
+
+	[Test]
 	public void A_config_flow_context_written_before_http_existed_answers_the_sdk_default_user_agent()
 	{
 		IConfigFlowContext context = new ConfigFlowContextWrittenBeforeHttp();

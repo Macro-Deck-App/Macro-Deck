@@ -117,6 +117,7 @@ x-macrodeck-host-operations:
   music-players: [album-color]
   desktop-notifications: [show]
   browser: [open]
+  keyboard-layout: []
 
 # Drift anchor: MacroDeck.Plugin.Protocol.Assets.AssetKinds.All - the kind values an asset.begin may carry.
 x-macrodeck-asset-kinds:
@@ -813,7 +814,7 @@ components:
             api an AdbStateDto, for the http api an HttpStateDto, for the companion-devices api a
             CompanionDevicesStateDto, for the music-players api a MusicPlayersStateDto, for the
             desktop-notifications api a DesktopNotificationsStateDto, for the locale api a LocaleStateDto,
-            for the browser api a BrowserStateDto.
+            for the browser api a BrowserStateDto, for the keyboard-layout api a KeyboardLayoutStateDto.
 
     ColorsResolveArguments:
       type: object
@@ -1141,6 +1142,40 @@ components:
           format: int64
         culture:
           type: string
+
+    KeyboardLayoutStateDto:
+      type: object
+      description: >-
+        Mirrors MacroDeck.Plugin.Protocol.Callbacks.KeyboardLayoutStateDto, the data of a keyboard-layout
+        host.state, the same for every plugin, sent on registration and whenever the layout changes, only by
+        a host that can read a Linux layout: the keysyms level 0 of the active layout puts on the letter,
+        digit and punctuation keys, by evdev code. An empty linuxKeys means the host knows no layout now. A
+        push whose revision is at or below the last one applied in the same session is stale. A host that
+        predates it pushes nothing, and an SDK that predates it ignores the push.
+      required: [revision, linuxKeys]
+      properties:
+        revision:
+          type: integer
+          format: int64
+        linuxKeys:
+          type: array
+          items:
+            $ref: "#/components/schemas/KeyboardLayoutKeyDto"
+
+    KeyboardLayoutKeyDto:
+      type: object
+      description: >-
+        Mirrors MacroDeck.Plugin.Protocol.Callbacks.KeyboardLayoutKeyDto: a Linux evdev code and the keysym
+        level 0 of the active layout puts on that key.
+      required: [evdevCode, keysym]
+      properties:
+        evdevCode:
+          type: integer
+          format: int32
+        keysym:
+          type: integer
+          format: int64
+          minimum: 0
 
     HttpStateDto:
       type: object

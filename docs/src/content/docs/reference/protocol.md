@@ -363,7 +363,10 @@ plugin's current culture with a 24-hour clock; a host that predates `http` pushe
 its default User-Agent. Integration storage is not a host API: the SDK keeps it in the plugin's own data
 directory. `locale` later gained `language` and a revisioned `locale` `host.state` push of the language the
 same way; a host that predates them answers `CAPABILITY_UNSUPPORTED`, which the SDK turns into the plugin's
-current UI culture, and pushes nothing.
+current UI culture, and pushes nothing. The push-only `keyboard-layout` host API was added the same way: a
+revisioned `host.state` of the keysyms of the active Linux layout by evdev code, empty when the host knows no
+layout now, sent only by a host that can read one. A host that predates it pushes nothing, so the SDK knows no
+layout.
 
 The `deck` snapshot carries `folders`, `profiles`, `clients` and `revision`. Each entry in `folders` has
 `id` and `label`, plus `profileId`, `parentId` (absent for a top-level folder) and `order`, its sort key among

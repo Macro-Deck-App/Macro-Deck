@@ -16,6 +16,7 @@ using MacroDeck.Sdk.Batteries;
 using MacroDeck.Sdk.Companion;
 using MacroDeck.Sdk.Notifications;
 using MacroDeck.Sdk.Http;
+using MacroDeck.Sdk.Input;
 using MacroDeck.Sdk.Links;
 using MacroDeck.Sdk.Storage;
 using MacroDeck.Sdk.Messaging;
@@ -214,6 +215,7 @@ public sealed class PluginTestHarness : IAsyncDisposable, ICapabilityInvoker
 			services.AddSingleton<IBatteryProviderContext>(context.BatteryProvider);
 			services.AddSingleton<IIntegrationStorage>(context.Storage);
 			services.AddSingleton<IHostHttp>(context.Http);
+			services.AddSingleton<IKeyboardLayoutApi>(context.KeyboardLayout);
 			services.AddSingleton<IDesktopNotifier>(context.DesktopNotifications);
 			services.AddSingleton<IHostBrowser>(context.Browser);
 			if (services.LastOrDefault(descriptor => descriptor.ServiceType == typeof(ICompanionDeviceApi)) is not

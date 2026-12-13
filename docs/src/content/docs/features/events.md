@@ -199,7 +199,7 @@ table of its own:
 ```csharp
 using MacroDeck.Sdk.Input;
 
-KeyCode key = NativeKeys.FromWindows(virtualKey, scanCode, isExtended); // or FromMacOs(code), FromLinux(code)
+KeyCode key = NativeKeys.FromWindows(virtualKey, scanCode, isExtended); // or FromMacOs(code), FromLinux(code, keysym)
 
 if (KeyNames.TryGetModifier(key, out var modifier))
 {
@@ -228,10 +228,32 @@ as different modifiers, so a trigger bound as `Ctrl` does not fire for `RightCtr
 | --- | --- | --- |
 | Windows | `NativeKeys.FromWindows(virtualKey, scanCode, isExtended)` | Pass the extended flag: it tells `NumpadEnter` from `Enter` and a navigation key from the numpad key that reports the same virtual key while NumLock is off. The scan code (without the extended prefix) names a punctuation key's position exactly. The overload without it reads the foreground window's layout instead. |
 | macOS | `NativeKeys.FromMacOs(keyCode)` | Letters are resolved through the active input source, so key code 6 is `Y` on German. A letter position whose key types no Latin letter (Cyrillic) keeps its US letter. Key code 10 is `IntlBackslash` and 50 is `Backquote`, as Safari and the combo editor report them; on ISO Apple keyboards those two are swapped relative to the key's position. Function keys above `F20`, the Fn key and media keys have no key code and return `None`. |
-| Linux | `NativeKeys.FromLinux(evdevCode)` | An evdev code is a position, so letters follow US positions on every layout: the Z-labeled key of a German layout is `Y`. |
+| Linux | `NativeKeys.FromLinux(evdevCode, keysym)` | An evdev code is a position, so pass the keysym the active layout puts on the key to name letters by their label: evdev code 21 with keysym `z` is `Z` on German. A keysym that is no Latin letter (Cyrillic, Dvorak punctuation, `0`) keeps the US position. `FromLinux(evdevCode)` without a keysym names every letter by its US position. See [The active layout on Linux](#the-active-layout-on-linux). |
 
 `FromMacOs` reads the input source with the Text Input Sources API, which Apple documents for the main thread. It
 has been exercised from a thread-pool thread, not from an event tap callback.
+
+#### The active layout on Linux
+
+The SDK does not read the Linux keyboard layout itself, so `FromLinux` takes the keysym from you. Take it from
+level 0 of the active layout, never from a state that tracks Shift or AltGr: on French AZERTY, AltGr on the key
+labeled A types no letter, so the key would fall back to its US position `Q`. The XKB keycode of a key is its evdev
+code plus 8.
+
+Macro Deck reads the layout of the computer it runs on and hands it to your integration as
+`context.KeyboardLayout` (`IKeyboardLayoutApi`, also registered for dependency injection):
+
+```csharp
+uint keysym = context.KeyboardLayout.TryGetLinuxKeysym(evdevCode, out var active) ? active : 0;
+KeyCode key = NativeKeys.FromLinux(evdevCode, keysym);
+```
+
+It knows a layout only on Linux with an X server. On X11 it is exact and follows every layout switch. On a Wayland
+session it is what XWayland exposes, which the compositor may update late or only while an X11 window has focus.
+`TryGetLinuxKeysym` answers `false` when Macro Deck knows no layout: not Linux, no X server, a Macro Deck that does
+not report one, or before it has. Then use a keysym from your own keymap, for example with libxkbcommon
+(`xkb_state_key_get_layout` and `xkb_keymap_key_get_syms_by_level` at level 0), or `0` for the US position. A plugin
+connected to Macro Deck on another computer gets that computer's layout.
 
 To send a key the other way, from a `KeyCode` to the native code a synthetic key event needs, the letter,
 digit and punctuation keys of the main block have their US position on each platform:

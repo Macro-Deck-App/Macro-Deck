@@ -26,6 +26,7 @@ public class HostApiStabilityTests
 		"folder-views",
 		"http",
 		"icon-packs",
+		"keyboard-layout",
 		"layouts",
 		"locale",
 		"messaging",
@@ -93,7 +94,8 @@ public class HostApiStabilityTests
 			[HostApis.CompanionDevices] = ["wait", "send", "request", "screenshot"],
 			[HostApis.MusicPlayers] = ["album-color"],
 			[HostApis.DesktopNotifications] = ["show"],
-			[HostApis.Browser] = ["open"]
+			[HostApis.Browser] = ["open"],
+			[HostApis.KeyboardLayout] = []
 		};
 
 	[Test]

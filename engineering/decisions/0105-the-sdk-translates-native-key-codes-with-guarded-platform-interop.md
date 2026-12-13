@@ -33,3 +33,13 @@ active keyboard layout, which is an operating system call.
 ## References
 
 - Issue #1281
+
+## Amendment (2026-12-12): Linux letters by the active layout
+
+- `NativeKeys.FromLinux(evdevCode, keysym)` names a letter by the keysym the caller passes, with the same letter rule
+  as `FromMacOs`. The SDK still calls no X11 or XKB library: it only interprets the number.
+- The host reads the active layout over X11 (XWayland on a Wayland session) in `MacroDeckHost.Platform` and hands
+  it to integrations as `IIntegrationContext.KeyboardLayout`, to plugins through the push-only `keyboard-layout`
+  host API. Without an X server, Macro Deck knows no layout and letters keep their US position unless the plugin
+  reads the layout itself.
+- Issue #2031
