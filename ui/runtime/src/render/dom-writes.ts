@@ -12,6 +12,9 @@ const PREFIXED_AT_FLOOR: { [property: string]: string } = {
   'mask-size': '-webkit-mask-size',
   'mask-position': '-webkit-mask-position',
   'mask-repeat': '-webkit-mask-repeat',
+  'animation-name': '-webkit-animation-name',
+  'animation-duration': '-webkit-animation-duration',
+  'animation-timing-function': '-webkit-animation-timing-function',
 };
 
 function styleCacheOf(element: HTMLElement | SVGElement): StyleCache {

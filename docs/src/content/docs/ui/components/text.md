@@ -159,6 +159,7 @@ A localization reference resolves in each reader's own active language.
 | `Shadow` (`shadow`) | `bool` | The reader decides | `false` turns off the legibility shadow a reader draws behind text, such as Macro Deck's shadow behind text on a button. |
 | `StrokeColor` (`strokeColor`) | `#rrggbb` | No outline | The colour of an outline around the glyphs. |
 | `StrokeWidth` (`strokeWidth`) | `UiSize` length | No outline | How far the outline reaches outside each glyph. Drawn only with `StrokeColor` and a width above zero. |
+| `Transition` (`transition`) | `UiTransition`: `{"duration","easing"}` | Colour changes jump | Draws a change of the run's colour, from `Color` or `Role`, over the duration. A span's own colour still changes at once - see [Transitions](/ui/concepts/transitions/). |
 | `MainSize` (`mainSize`), `Fill` (`fill`) | See [Sizing](/ui/concepts/sizing/) | Sized by the reader | The run's extent along the parent stack's main axis. |
 
 `Size` is the font, `MainSize` is the extent along the parent's main axis; setting one does not imply the

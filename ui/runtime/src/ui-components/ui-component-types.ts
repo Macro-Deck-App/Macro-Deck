@@ -94,6 +94,12 @@ export const UiComponentImageTransitions = { Crossfade: 'crossfade' } as const;
 export const UI_COMPONENT_IMAGE_TRANSITIONS_WELL_KNOWN: readonly string[] =
   Object.values(UiComponentImageTransitions);
 
+export const UiComponentEasings = {
+  Linear: 'linear', EaseIn: 'easeIn', EaseOut: 'easeOut', EaseInOut: 'easeInOut',
+} as const;
+
+export const UI_COMPONENT_EASINGS_WELL_KNOWN: readonly string[] = Object.values(UiComponentEasings);
+
 export const UiComponentButtonCorners = { Tile: 'tile' } as const;
 
 export const UI_COMPONENT_BUTTON_CORNERS_WELL_KNOWN: readonly string[] =

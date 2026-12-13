@@ -94,7 +94,10 @@ public static class UiComponentProperties
 	/// <summary>How a change of <see cref="Source" /> is drawn - see <see cref="UiComponentImageTransitions" />.
 	/// Absent means the new artwork simply replaces the old one, which is also what a reader that does not
 	/// implement the key does. That is the harmless failure, and the reason this is a property rather than a
-	/// type: ignoring it still draws the right picture, only without the movement.</summary>
+	/// type: ignoring it still draws the right picture, only without the movement. On a
+	/// <see cref="UiComponents.Transform" />, a <see cref="UiComponents.Modifier" /> and a
+	/// <see cref="UiComponents.Text" /> the same key carries a <see cref="UiTransition" /> object instead, how a
+	/// change of their animatable values is drawn.</summary>
 	public const string Transition = "transition";
 
 	/// <summary>How a button's artwork or a video stream fills its box - see <see cref="UiComponentImageFits" />.

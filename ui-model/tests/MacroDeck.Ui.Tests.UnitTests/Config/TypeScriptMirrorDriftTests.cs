@@ -104,6 +104,12 @@ public class TypeScriptMirrorDriftTests
 	}
 
 	[Test]
+	public void The_client_mirrors_the_easings_in_declaration_order()
+	{
+		AssertMirrors(ComponentTypesPath, "UiComponentEasings", UiComponentEasings.WellKnown);
+	}
+
+	[Test]
 	public void The_client_mirrors_the_list_anchors_in_declaration_order()
 	{
 		AssertMirrors(ComponentTypesPath, "UiComponentListAnchors", UiComponentListAnchors.WellKnown);

@@ -332,6 +332,7 @@ export default defineConfig({
 												'ui/concepts/state-and-bindings',
 												'ui/concepts/events',
 												'ui/concepts/reactive-updates',
+												'ui/concepts/transitions',
 												'ui/concepts/sizing',
 												'ui/concepts/theming',
 											],

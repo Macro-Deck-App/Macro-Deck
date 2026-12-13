@@ -16,6 +16,7 @@ import { px } from './px.util';
 import { forgetTextSpans, paintTextSpans, textSpansSignature, UiTextSpanRun } from './text-spans';
 import { textOutlineFilterId } from './text-outline';
 import { hideClampOverflow } from './text-clamp';
+import { transitionCss, VALUE_EASED_CLASS, valueTransitionOf } from './value-transition';
 
 const MAX_OUTLINE_OF_BASIS = 0.1;
 
@@ -40,7 +41,10 @@ export function paintTextCommon<TState>(
     : null;
   const shadowOff = nodeBoolean(node, UiComponentProperties.Shadow) === false;
 
-  ctx.setClassName(element, extraClass === null ? 'widget-text' : `widget-text ${extraClass}`);
+  const transition = valueTransitionOf(node);
+  const base = extraClass === null ? 'widget-text' : `widget-text ${extraClass}`;
+  ctx.setClassName(element, transition === null ? base : `${base} ${VALUE_EASED_CLASS}`);
+  ctx.setStyle(element, 'transition', transitionCss(transition, ['color']));
   ctx.setClass(element, 'widget-text-clamp', maxLines > 1);
   ctx.setClass(element, 'widget-text-tabular', digits !== null);
   ctx.setClass(element, 'widget-text-no-shadow', shadowOff);
