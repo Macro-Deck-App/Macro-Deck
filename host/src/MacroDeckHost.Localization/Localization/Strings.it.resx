@@ -7609,6 +7609,48 @@ Questa copia portatile non si aggiorna da sola. Scarica lo ZIP portatile dal sit
   <data name="Integrations.GoogleCalendar.Issues.SignInExpiredTitle" xml:space="preserve">
     <value>Accesso a Google scaduto per {account}</value>
   </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.AllDayDescription" xml:space="preserve">
+    <value>Crea un evento di un giorno intero nel giorno in cui inizia.</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.AllDayLabel" xml:space="preserve">
+    <value>Giornata intera</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.CalendarLabel" xml:space="preserve">
+    <value>Calendario</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.Description" xml:space="preserve">
+    <value>Aggiunge un evento a un calendario di Home Assistant, che inizia quando l'azione viene eseguita o dopo un ritardo.</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.DescriptionLabel" xml:space="preserve">
+    <value>Descrizione</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.DurationDescription" xml:space="preserve">
+    <value>Quanto dura l'evento. Un evento di un giorno intero viene arrotondato a giorni interi.</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.DurationLabel" xml:space="preserve">
+    <value>Durata</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.LocationLabel" xml:space="preserve">
+    <value>Luogo</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.Name" xml:space="preserve">
+    <value>Crea evento del calendario</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.StartsInDescription" xml:space="preserve">
+    <value>Quanto tempo dopo l'esecuzione dell'azione inizia l'evento. Lascia 0 per farlo iniziare subito.</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.StartsInLabel" xml:space="preserve">
+    <value>Inizia tra</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.TitleLabel" xml:space="preserve">
+    <value>Titolo</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Errors.CalendarEventDurationInvalid" xml:space="preserve">
+    <value>La durata dell'evento deve essere maggiore di zero.</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Errors.CalendarEventTitleMissing" xml:space="preserve">
+    <value>Inserisci un titolo per l'evento.</value>
+  </data>
   <data name="Integrations.Http.Actions.AppendJsonArrayItemDescription" xml:space="preserve">
     <value>Aggiunge un elemento alla fine di un array in un percorso del JSON e salva il risultato in una variabile. Un array mancante viene creato.</value>
   </data>

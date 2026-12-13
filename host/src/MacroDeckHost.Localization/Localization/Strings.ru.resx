@@ -7610,6 +7610,48 @@ Macro Deck установлен из репозитория APT, поэтому 
   <data name="Integrations.GoogleCalendar.Issues.SignInExpiredTitle" xml:space="preserve">
     <value>Срок входа в Google истёк для {account}</value>
   </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.AllDayDescription" xml:space="preserve">
+    <value>Создаёт событие на весь день в день его начала.</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.AllDayLabel" xml:space="preserve">
+    <value>Весь день</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.CalendarLabel" xml:space="preserve">
+    <value>Календарь</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.Description" xml:space="preserve">
+    <value>Добавляет событие в календарь Home Assistant, которое начинается при запуске действия или после задержки.</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.DescriptionLabel" xml:space="preserve">
+    <value>Описание</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.DurationDescription" xml:space="preserve">
+    <value>Сколько длится событие. Событие на весь день округляется до целых дней.</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.DurationLabel" xml:space="preserve">
+    <value>Длительность</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.LocationLabel" xml:space="preserve">
+    <value>Место</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.Name" xml:space="preserve">
+    <value>Создать событие календаря</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.StartsInDescription" xml:space="preserve">
+    <value>Через какое время после запуска действия начнётся событие. Оставьте 0, чтобы оно началось сразу.</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.StartsInLabel" xml:space="preserve">
+    <value>Начало через</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.TitleLabel" xml:space="preserve">
+    <value>Название</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Errors.CalendarEventDurationInvalid" xml:space="preserve">
+    <value>Длительность события должна быть больше нуля.</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Errors.CalendarEventTitleMissing" xml:space="preserve">
+    <value>Введите название события.</value>
+  </data>
   <data name="Integrations.Http.Actions.AppendJsonArrayItemDescription" xml:space="preserve">
     <value>Добавляет элемент в конец массива по пути в JSON и сохраняет результат в переменную. Отсутствующий массив создаётся.</value>
   </data>

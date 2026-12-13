@@ -7610,6 +7610,48 @@ Macro Deck 웹사이트에서 다운로드한 후 설치한 AppImage, DEB 또는
   <data name="Integrations.GoogleCalendar.Issues.SignInExpiredTitle" xml:space="preserve">
     <value>{account} Google 로그인이 만료됨</value>
   </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.AllDayDescription" xml:space="preserve">
+    <value>시작하는 날에 종일 일정을 만듭니다.</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.AllDayLabel" xml:space="preserve">
+    <value>종일</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.CalendarLabel" xml:space="preserve">
+    <value>캘린더</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.Description" xml:space="preserve">
+    <value>Home Assistant 캘린더에 일정을 추가합니다. 일정은 작업이 실행될 때 또는 지정한 시간 후에 시작됩니다.</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.DescriptionLabel" xml:space="preserve">
+    <value>설명</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.DurationDescription" xml:space="preserve">
+    <value>일정이 지속되는 시간입니다. 종일 일정은 일 단위로 올림됩니다.</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.DurationLabel" xml:space="preserve">
+    <value>길이</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.LocationLabel" xml:space="preserve">
+    <value>위치</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.Name" xml:space="preserve">
+    <value>캘린더 일정 만들기</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.StartsInDescription" xml:space="preserve">
+    <value>작업이 실행된 후 일정이 시작될 때까지의 시간입니다. 바로 시작하려면 0으로 두세요.</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.StartsInLabel" xml:space="preserve">
+    <value>시작까지</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Actions.CalendarEvent.TitleLabel" xml:space="preserve">
+    <value>제목</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Errors.CalendarEventDurationInvalid" xml:space="preserve">
+    <value>일정 길이는 0보다 커야 합니다.</value>
+  </data>
+  <data name="Integrations.HomeAssistant.Errors.CalendarEventTitleMissing" xml:space="preserve">
+    <value>일정 제목을 입력하세요.</value>
+  </data>
   <data name="Integrations.Http.Actions.AppendJsonArrayItemDescription" xml:space="preserve">
     <value>JSON의 경로에 있는 배열 끝에 항목을 추가하고 결과를 변수에 저장합니다. 배열이 없으면 생성됩니다.</value>
   </data>

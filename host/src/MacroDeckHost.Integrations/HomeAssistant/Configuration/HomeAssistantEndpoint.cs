@@ -59,6 +59,19 @@ internal static class HomeAssistantEndpoint
 		return builder.Uri;
 	}
 
+	public static Uri HttpBase(Uri webSocketUri)
+	{
+		var path = webSocketUri.AbsolutePath;
+		if (path.EndsWith(WebSocketPath, StringComparison.Ordinal))
+		{
+			path = path[..^WebSocketPath.Length];
+		}
+
+		var scheme = webSocketUri.Scheme == "wss" ? Uri.UriSchemeHttps : Uri.UriSchemeHttp;
+		var port = webSocketUri.IsDefaultPort ? -1 : webSocketUri.Port;
+		return new UriBuilder(scheme, webSocketUri.Host, port, path.TrimEnd('/') + "/").Uri;
+	}
+
 	private static string HostOf(string value)
 	{
 		var slash = value.IndexOf('/', StringComparison.Ordinal);

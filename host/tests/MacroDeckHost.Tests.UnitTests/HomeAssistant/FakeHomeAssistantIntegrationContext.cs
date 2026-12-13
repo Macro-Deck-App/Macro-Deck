@@ -109,6 +109,11 @@ internal sealed class FakeHomeAssistantIntegrationConfig : IIntegrationConfig
 		return entryId;
 	}
 
+	public string? Stored(string key)
+	{
+		return _strings.GetValueOrDefault((_entries[0].Id, key));
+	}
+
 	public Task<IReadOnlyList<ConfigEntrySnapshot>> GetEntriesAsync(CancellationToken cancellationToken = default)
 	{
 		return Task.FromResult<IReadOnlyList<ConfigEntrySnapshot>>(_entries.ToList());
