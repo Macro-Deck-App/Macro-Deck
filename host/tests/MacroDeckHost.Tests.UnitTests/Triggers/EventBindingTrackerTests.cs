@@ -133,7 +133,8 @@ public class EventBindingTrackerTests
 	[Test]
 	public async Task A_listener_that_throws_does_not_stop_delivery_to_the_others()
 	{
-		using var tracker = EventBindingTrackers.Create(_index);
+		var index = new EventSubscriptionIndex(new StubFolderCache(), new StubAutomationCache());
+		using var tracker = EventBindingTrackers.Create(index);
 		var reached = new List<string>();
 		tracker.Subscribe((_, _) => throw new InvalidOperationException("listener failure"));
 		tracker.Subscribe((providerId, _) =>
@@ -142,10 +143,35 @@ public class EventBindingTrackerTests
 			return Task.CompletedTask;
 		});
 
-		_index.ReindexAutomation(Guid.NewGuid(), Flows("com.hotkeys", "hotkey-pressed", Combo("F3")), true);
+		index.ReindexAutomation(Guid.NewGuid(), Flows("com.hotkeys", "hotkey-pressed", Combo("F3")), true);
 		await tracker.FlushAsync();
 
 		Assert.That(reached, Is.EqualTo(new[] { "com.hotkeys" }));
+	}
+
+	[Test]
+	public async Task A_disposed_tracker_stops_delivering_what_was_still_pending()
+	{
+		var index = new EventSubscriptionIndex(new StubFolderCache(), new StubAutomationCache());
+		var tracker = EventBindingTrackers.Create(index);
+		var firstDelivery = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+		var release = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+		var reached = new List<string>();
+		tracker.Subscribe(async (providerId, _) =>
+		{
+			reached.Add(providerId);
+			firstDelivery.TrySetResult();
+			await release.Task;
+		});
+
+		index.ReindexAutomation(Guid.NewGuid(), Flows("com.first", "first-event", Combo("F3")), true);
+		index.ReindexAutomation(Guid.NewGuid(), Flows("com.second", "second-event", Combo("F4")), true);
+		await firstDelivery.Task;
+		tracker.Dispose();
+		release.SetResult();
+		await tracker.FlushAsync();
+
+		Assert.That(reached, Has.Count.EqualTo(1));
 	}
 
 	private Task Record(string providerId, IReadOnlyList<EventBindingDto> bindings)

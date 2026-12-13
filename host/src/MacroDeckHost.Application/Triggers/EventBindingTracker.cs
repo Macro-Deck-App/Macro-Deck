@@ -31,6 +31,7 @@ public sealed class EventBindingTracker : IEventBindingTracker, IDisposable
 	private HashSet<string> _referencedNames = new(StringComparer.Ordinal);
 	private bool _pending;
 	private bool _running;
+	private bool _disposed;
 	private Task _drain = Task.CompletedTask;
 
 	public EventBindingTracker(
@@ -80,6 +81,11 @@ public sealed class EventBindingTracker : IEventBindingTracker, IDisposable
 	{
 		_index.Changed -= OnIndexChanged;
 		_variables.Changed -= OnVariableChanged;
+		lock (_gate)
+		{
+			_disposed = true;
+			_listeners = [];
+		}
 	}
 
 	// Raised under the index's write lock, so nothing but the wake-up happens here.
@@ -120,7 +126,7 @@ public sealed class EventBindingTracker : IEventBindingTracker, IDisposable
 		{
 			lock (_gate)
 			{
-				if (!_pending)
+				if (!_pending || _disposed)
 				{
 					_running = false;
 					return;
@@ -185,6 +191,14 @@ public sealed class EventBindingTracker : IEventBindingTracker, IDisposable
 
 			foreach (var listener in listeners)
 			{
+				lock (_gate)
+				{
+					if (_disposed)
+					{
+						return;
+					}
+				}
+
 				try
 				{
 					await listener(providerId, bindings).ConfigureAwait(false);
