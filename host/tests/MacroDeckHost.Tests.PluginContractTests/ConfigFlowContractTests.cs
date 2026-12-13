@@ -140,6 +140,83 @@ internal sealed class ConfigFlowContractTests : CapabilityContractFixture
 	}
 
 	[Test]
+	public async Task A_step_action_reaches_the_plugin_side_instance_and_its_rebuilt_step_comes_back()
+	{
+		var scans = 0;
+
+		ConfigFlowStep PickStep()
+		{
+			scans++;
+			return new ConfigFlowStep
+			{
+				StepId = "pick",
+				Fields = [],
+				Actions = [new ConfigFlowStepAction { Id = "rescan", Label = "Search again" }]
+			};
+		}
+
+		var pluginFlow = new TestConfigFlow
+		{
+			StartOverride = (_, _) => Task.FromResult(ConfigFlowResult.Step(PickStep())),
+			ActionOverride = (_, _, _) => Task.FromResult(ConfigFlowResult.Step(PickStep()))
+		};
+		var integration = await ConnectAsync([
+				new ConfigFlowCapabilityHandler([new TestConfigFlowIntegration(() => pluginFlow)],
+					new PluginConfigFlowSessions(TimeProvider.System))
+			],
+			[Provider()],
+			[CapabilityKinds.ConfigFlow]);
+		var flow = ((IConfigFlowProvider)integration).CreateConfigFlow();
+		var context = new TestConfigFlowContext();
+
+		var start = await flow.StartAsync(context, CancellationToken.None);
+		var rebuilt = await flow.RunActionAsync("pick",
+			"rescan",
+			new Dictionary<string, object?> { ["host"] = "lab" },
+			context,
+			CancellationToken.None);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(start.NextStep!.Actions.Single().Id, Is.EqualTo("rescan"));
+			Assert.That(start.NextStep.Actions.Single().Label.Literal, Is.EqualTo("Search again"));
+			Assert.That(rebuilt.Kind, Is.EqualTo(ConfigFlowResultKind.Step));
+			Assert.That(rebuilt.NextStep!.Actions.Single().Id, Is.EqualTo("rescan"));
+			Assert.That(pluginFlow.Calls, Is.EqualTo(new[] { "start", "action:pick:rescan" }));
+			Assert.That(pluginFlow.LastInput!["host"], Is.EqualTo("lab"));
+			Assert.That(scans, Is.EqualTo(2));
+		});
+	}
+
+	[Test]
+	public async Task A_step_action_on_a_flow_written_before_actions_existed_fails_as_an_internal_error()
+	{
+		var integration = await ConnectAsync([
+				new ConfigFlowCapabilityHandler([
+						new TestConfigFlowIntegration(() => new StartAndSubmitOnlyTestConfigFlow())
+					],
+					new PluginConfigFlowSessions(TimeProvider.System))
+			],
+			[Provider()],
+			[CapabilityKinds.ConfigFlow]);
+		var flow = ((IConfigFlowProvider)integration).CreateConfigFlow();
+		var context = new TestConfigFlowContext();
+		var start = await flow.StartAsync(context, CancellationToken.None);
+
+		var exception = Assert.CatchAsync<RemoteCapabilityException>(async () => await flow.RunActionAsync("step",
+			"rescan",
+			new Dictionary<string, object?>(),
+			context,
+			CancellationToken.None));
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(start.NextStep!.Actions, Is.Empty);
+			Assert.That(exception!.Code, Is.EqualTo(ProtocolErrorCodes.InternalError));
+		});
+	}
+
+	[Test]
 	public async Task Step_result_survives_the_round_trip()
 	{
 		var step = new ConfigFlowStep { StepId = "step-id", Title = "Title", Fields = [] };

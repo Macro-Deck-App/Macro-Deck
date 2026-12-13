@@ -292,6 +292,8 @@ Provider-shaped: one capability at the local id `provider`. The host invokes it 
 
 A `Complete` result of the `config-flow` operation `flow.submit` may carry `withoutEntry: true` for `ConfigFlowResult.CompleteWithoutEntry()`: the host closes the flow and stores nothing. A host that predates the field reads a plain `Complete` without a title and stores an entry from the collected values.
 
+A `config-flow` step may carry `actions`, each an `id` and a `label`. A click on one invokes `flow.action` with the arguments of `flow.submit` plus `actionId`, and the result has the shape of a `flow.submit` result. A host that predates the field ignores it and shows no buttons. See [Step actions](/features/setup-flows/#step-actions).
+
 A failed or timed-out invoke counts as the default: the entry is stored as the flow completed it, the entry reads `Ready` and usable, and the integration is re-initialized. See [Taking part in storing an entry](/features/setup-flows/#taking-part-in-storing-an-entry) and `MacroDeck.Plugin.Protocol.Capabilities.ConfigEntries`.
 
 ### Host callbacks

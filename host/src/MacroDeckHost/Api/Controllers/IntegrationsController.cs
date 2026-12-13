@@ -20,6 +20,9 @@ public class IntegrationsController : ControllerBase
 	private readonly IUiTransportMessageHandler<SubmitConfigFlowStepRequest, SubmitConfigFlowStepResponse>
 		_submitConfigFlowStep;
 
+	private readonly IUiTransportMessageHandler<RunConfigFlowActionRequest, SubmitConfigFlowStepResponse>
+		_runConfigFlowAction;
+
 	private readonly IUiTransportMessageHandler<GetConfigEntriesRequest, GetConfigEntriesResponse> _getConfigEntries;
 	private readonly IUiTransportMessageHandler<DeleteConfigEntryRequest, DeleteConfigEntryResponse> _deleteConfigEntry;
 	private readonly IUiTransportMessageHandler<RenameConfigEntryRequest, RenameConfigEntryResponse> _renameConfigEntry;
@@ -48,6 +51,7 @@ public class IntegrationsController : ControllerBase
 		IUiTransportMessageHandler<SetIntegrationEnabledRequest, SetIntegrationEnabledResponse> setIntegrationEnabled,
 		IUiTransportMessageHandler<StartConfigFlowRequest, StartConfigFlowResponse> startConfigFlow,
 		IUiTransportMessageHandler<SubmitConfigFlowStepRequest, SubmitConfigFlowStepResponse> submitConfigFlowStep,
+		IUiTransportMessageHandler<RunConfigFlowActionRequest, SubmitConfigFlowStepResponse> runConfigFlowAction,
 		IUiTransportMessageHandler<GetConfigEntriesRequest, GetConfigEntriesResponse> getConfigEntries,
 		IUiTransportMessageHandler<DeleteConfigEntryRequest, DeleteConfigEntryResponse> deleteConfigEntry,
 		IUiTransportMessageHandler<RenameConfigEntryRequest, RenameConfigEntryResponse> renameConfigEntry,
@@ -66,6 +70,7 @@ public class IntegrationsController : ControllerBase
 		_setIntegrationEnabled = setIntegrationEnabled;
 		_startConfigFlow = startConfigFlow;
 		_submitConfigFlowStep = submitConfigFlowStep;
+		_runConfigFlowAction = runConfigFlowAction;
 		_getConfigEntries = getConfigEntries;
 		_deleteConfigEntry = deleteConfigEntry;
 		_renameConfigEntry = renameConfigEntry;
@@ -125,6 +130,15 @@ public class IntegrationsController : ControllerBase
 		CancellationToken ct)
 	{
 		return _submitConfigFlowStep.Handle(body, ct).AsTask();
+	}
+
+	[HttpPost("{id}/config-flow/action")]
+	public Task<SubmitConfigFlowStepResponse> RunConfigFlowAction(
+		string id,
+		RunConfigFlowActionRequest body,
+		CancellationToken ct)
+	{
+		return _runConfigFlowAction.Handle(body, ct).AsTask();
 	}
 
 	[HttpPost("{id}/config-flow/{flowId:guid}/abandon")]

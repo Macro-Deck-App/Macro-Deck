@@ -21,6 +21,11 @@ public static class ConfigFlowResultMapper
 		return new ConfigFlowLink { Label = dto.Label, Url = dto.Url };
 	}
 
+	public static ConfigFlowStepAction ToDomain(ConfigFlowStepActionDto dto)
+	{
+		return new ConfigFlowStepAction { Id = dto.Id, Label = dto.Label };
+	}
+
 	public static ConfigFlowStep ToDomain(ConfigFlowStepDto dto)
 	{
 		return new ConfigFlowStep
@@ -32,7 +37,8 @@ public static class ConfigFlowResultMapper
 			Instructions = [.. dto.Instructions.Select(ToDomain)],
 			Links = [.. dto.Links.Select(ToDomain)],
 			Fields = [.. dto.Fields.Select(ActionParameterMapper.ToDomain)],
-			AdvancedFields = [.. dto.AdvancedFields.Select(ActionParameterMapper.ToDomain)]
+			AdvancedFields = [.. dto.AdvancedFields.Select(ActionParameterMapper.ToDomain)],
+			Actions = [.. dto.Actions.Select(ToDomain)]
 		};
 	}
 

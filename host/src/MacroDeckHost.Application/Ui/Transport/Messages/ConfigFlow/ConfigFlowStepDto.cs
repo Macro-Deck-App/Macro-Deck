@@ -20,4 +20,6 @@ public class ConfigFlowStepDto
 	public List<ActionParameterDef> Fields { get; set; } = new();
 
 	public List<ActionParameterDef> AdvancedFields { get; set; } = new();
+
+	public List<ConfigFlowStepActionDto> Actions { get; set; } = new();
 }

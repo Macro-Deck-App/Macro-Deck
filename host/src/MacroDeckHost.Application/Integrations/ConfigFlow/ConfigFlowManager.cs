@@ -296,13 +296,53 @@ public class ConfigFlowManager : IConfigFlowManager
 			cancellationToken);
 	}
 
-	public async Task<ConfigFlowSubmitOutcome> SubmitAsync(
+	public Task<ConfigFlowSubmitOutcome> SubmitAsync(
 		Guid flowId,
 		string stepId,
 		IReadOnlyDictionary<string, JsonElement> values,
 		IReadOnlyCollection<string> clearedSecretFields,
 		int? stepIndex,
 		SecretApprovalMode writer,
+		CancellationToken cancellationToken)
+	{
+		return RunStepAsync(flowId,
+			values,
+			clearedSecretFields,
+			stepIndex,
+			writer,
+			true,
+			(flow, input, context) => flow.SubmitAsync(stepId, input, context, cancellationToken),
+			cancellationToken);
+	}
+
+	public Task<ConfigFlowSubmitOutcome> RunActionAsync(
+		Guid flowId,
+		string stepId,
+		string actionId,
+		IReadOnlyDictionary<string, JsonElement> values,
+		IReadOnlyCollection<string> clearedSecretFields,
+		int? stepIndex,
+		SecretApprovalMode writer,
+		CancellationToken cancellationToken)
+	{
+		return RunStepAsync(flowId,
+			values,
+			clearedSecretFields,
+			stepIndex,
+			writer,
+			false,
+			(flow, input, context) => flow.RunActionAsync(stepId, actionId, input, context, cancellationToken),
+			cancellationToken);
+	}
+
+	private async Task<ConfigFlowSubmitOutcome> RunStepAsync(
+		Guid flowId,
+		IReadOnlyDictionary<string, JsonElement> values,
+		IReadOnlyCollection<string> clearedSecretFields,
+		int? stepIndex,
+		SecretApprovalMode writer,
+		bool advancesHistory,
+		Func<IConfigFlow, IReadOnlyDictionary<string, object?>, IConfigFlowContext, Task<ConfigFlowResult>> run,
 		CancellationToken cancellationToken)
 	{
 		if (!_flows.TryGetValue(flowId, out var active))
@@ -387,7 +427,7 @@ public class ConfigFlowManager : IConfigFlowManager
 		try
 		{
 			var input = await ResolveInput(active.Values, secretService);
-			result = await active.Flow.SubmitAsync(stepId, input, active.Context, cancellationToken);
+			result = await run(active.Flow, input, active.Context);
 		}
 		catch (PublicListenerUnavailableException ex)
 		{
@@ -405,8 +445,17 @@ public class ConfigFlowManager : IConfigFlowManager
 		switch (result.Kind)
 		{
 			case ConfigFlowResultKind.Step:
-				active.History.Add(snapshot);
-				active.PendingSnapshot = null;
+				if (advancesHistory)
+				{
+					active.History.Add(snapshot);
+					active.PendingSnapshot = null;
+				}
+				else
+				{
+					// The dialog resends what it kept after an action, so the host keeps none of it.
+					RollBackSubmittedValues();
+				}
+
 				return new ConfigFlowSubmitOutcome(true, result.Kind, result.NextStep, null, null, null);
 
 			case ConfigFlowResultKind.Error:

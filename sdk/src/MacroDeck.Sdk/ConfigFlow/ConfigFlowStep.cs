@@ -48,4 +48,14 @@ public sealed class ConfigFlowStep
 	/// something the user typed.
 	/// </summary>
 	public IReadOnlyList<ActionParameter> AdvancedFields { get; init; } = [];
+
+	/// <summary>
+	/// Commands the dialog shows as secondary buttons next to Back and Continue, for example "Search again"
+	/// to rebuild a list of discovered devices. A click calls <see cref="IConfigFlow.RunActionAsync" /> with
+	/// the step's current values, without checking required fields. Empty by default.
+	///
+	/// A Macro Deck that predates this property, and a flow served as a UI tree, show no buttons, so a step
+	/// must still be completable without its actions.
+	/// </summary>
+	public IReadOnlyList<ConfigFlowStepAction> Actions { get; init; } = [];
 }

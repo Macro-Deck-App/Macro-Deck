@@ -861,6 +861,175 @@ public class ConfigFlowManagerTests
 		Assert.That(_store.Created.Single().Values.Keys, Is.EquivalentTo(new[] { "brand", "aKey", "bName" }));
 	}
 
+	[Test]
+	public async Task A_step_action_gets_the_unvalidated_step_values_and_shows_the_rebuilt_step()
+	{
+		var integration = new ScanConfigFlowIntegration();
+		var manager = CreateManager(integration, _listenerState);
+		var flowId = (await manager.StartAsync("cf-scan", CancellationToken.None)).FlowId;
+		await manager.SubmitAsync(flowId, "kind", Values(("kind", JsonValue("phone"))), [], 0, CancellationToken.None);
+
+		var outcome = await RunAction(manager, flowId, "rescan", Values(("host", JsonValue("lab"))), 1);
+
+		await Assert.MultipleAsync(async () =>
+		{
+			Assert.That(outcome.Kind, Is.EqualTo(ConfigFlowResultKind.Step));
+			Assert.That(outcome.Step!.StepId, Is.EqualTo("pick"));
+			Assert.That(outcome.Step.Actions.Single().Id, Is.EqualTo("rescan"));
+			Assert.That(integration.Flow.Scans, Is.EqualTo(2));
+			Assert.That(integration.Flow.LastActionInput!["host"], Is.EqualTo("lab"));
+			Assert.That(integration.Flow.LastActionInput.ContainsKey("device"), Is.False);
+			Assert.That(integration.Flow.LastActionInput["kind"], Is.EqualTo("phone"));
+			await Task.CompletedTask;
+		});
+	}
+
+	[Test]
+	public async Task Going_back_to_a_step_after_an_action_drops_what_was_entered_on_it()
+	{
+		var manager = CreateManager(new ScanConfigFlowIntegration(), _listenerState);
+		var flowId = (await manager.StartAsync("cf-scan", CancellationToken.None)).FlowId;
+		await manager.SubmitAsync(flowId, "kind", Values(("kind", JsonValue("phone"))), [], 0, CancellationToken.None);
+		await RunAction(manager, flowId, "rescan", Values(("host", JsonValue("lab"))), 1);
+		await manager.SubmitAsync(flowId, "pick", Values(("device", JsonValue("a"))), [], 1, CancellationToken.None);
+
+		var back = await manager.SubmitAsync(flowId,
+			"pick",
+			Values(("device", JsonValue("b"))),
+			[],
+			1,
+			CancellationToken.None);
+		var done = await manager.SubmitAsync(flowId, "confirm", Values(), [], 2, CancellationToken.None);
+
+		await Assert.MultipleAsync(async () =>
+		{
+			Assert.That(back.Step!.StepId, Is.EqualTo("confirm"));
+			Assert.That(done.Kind, Is.EqualTo(ConfigFlowResultKind.Complete));
+			Assert.That(_store.Created.Single().Values.Keys, Is.EquivalentTo(new[] { "kind", "device" }));
+			await Task.CompletedTask;
+		});
+	}
+
+	[Test]
+	public async Task Values_the_dialog_kept_after_an_action_reach_the_flow_on_the_next_submit()
+	{
+		var integration = new ScanConfigFlowIntegration();
+		var manager = CreateManager(integration, _listenerState);
+		var flowId = (await manager.StartAsync("cf-scan", CancellationToken.None)).FlowId;
+		await manager.SubmitAsync(flowId, "kind", Values(("kind", JsonValue("phone"))), [], 0, CancellationToken.None);
+		var typed = Values(("host", JsonValue("lab")), ("token", JsonValue("typed-secret")));
+		await RunAction(manager, flowId, "rescan", typed, 1);
+
+		await manager.SubmitAsync(flowId,
+			"pick",
+			Values(("device", JsonValue("a")), ("host", JsonValue("lab")), ("token", JsonValue("typed-secret"))),
+			[],
+			1,
+			CancellationToken.None);
+		await manager.SubmitAsync(flowId, "confirm", Values(), [], 2, CancellationToken.None);
+
+		var stored = _store.Created.Single().Values;
+		await Assert.MultipleAsync(async () =>
+		{
+			Assert.That(integration.Flow.LastSubmitInput!["host"], Is.EqualTo("lab"));
+			Assert.That(integration.Flow.LastSubmitInput["token"], Is.EqualTo("typed-secret"));
+			Assert.That(SecretReferenceJson.TryGet(stored["token"], out _), Is.True);
+			await Task.CompletedTask;
+		});
+	}
+
+	[Test]
+	public async Task Values_sent_with_an_action_that_leads_to_another_step_are_not_stored()
+	{
+		var integration = new ScanConfigFlowIntegration();
+		var manager = CreateManager(integration, _listenerState);
+		var flowId = (await manager.StartAsync("cf-scan", CancellationToken.None)).FlowId;
+		await manager.SubmitAsync(flowId, "kind", Values(("kind", JsonValue("phone"))), [], 0, CancellationToken.None);
+		var typed = Values(("host", JsonValue("lab")), ("token", JsonValue("typed-secret")));
+		var outcome = await RunAction(manager, flowId, "manual", typed, 1);
+
+		await manager.SubmitAsync(flowId,
+			"manual",
+			Values(("address", JsonValue("10.0.0.2"))),
+			[],
+			1,
+			CancellationToken.None);
+
+		await Assert.MultipleAsync(async () =>
+		{
+			Assert.That(outcome.Step!.StepId, Is.EqualTo("manual"));
+			Assert.That(integration.Flow.LastSubmitInput!.ContainsKey("token"), Is.False);
+			Assert.That(_store.Created.Single().Values.Keys, Is.EquivalentTo(new[] { "kind", "address" }));
+			await Task.CompletedTask;
+		});
+	}
+
+	[Test]
+	public async Task An_action_that_fails_validation_keeps_none_of_the_values_it_carried()
+	{
+		var integration = new ScanConfigFlowIntegration();
+		var manager = CreateManager(integration, _listenerState);
+		var flowId = (await manager.StartAsync("cf-scan", CancellationToken.None)).FlowId;
+		await manager.SubmitAsync(flowId, "kind", Values(("kind", JsonValue("phone"))), [], 0, CancellationToken.None);
+
+		var outcome = await RunAction(manager, flowId, "test", Values(("host", JsonValue("lab"))), 1);
+		await manager.SubmitAsync(flowId, "pick", Values(("device", JsonValue("a"))), [], 1, CancellationToken.None);
+
+		await Assert.MultipleAsync(async () =>
+		{
+			Assert.That(outcome.Kind, Is.EqualTo(ConfigFlowResultKind.Error));
+			Assert.That(TestLocalization.Resolve(outcome.Message), Is.EqualTo("Unreachable"));
+			Assert.That(integration.Flow.LastSubmitInput!.ContainsKey("host"), Is.False);
+			await Task.CompletedTask;
+		});
+	}
+
+	[Test]
+	public async Task An_action_that_completes_the_flow_stores_the_entry()
+	{
+		var manager = CreateManager(new ScanConfigFlowIntegration(), _listenerState);
+		var flowId = (await manager.StartAsync("cf-scan", CancellationToken.None)).FlowId;
+		await manager.SubmitAsync(flowId, "kind", Values(("kind", JsonValue("phone"))), [], 0, CancellationToken.None);
+
+		var outcome = await RunAction(manager, flowId, "finish", Values(("device", JsonValue("a"))), 1);
+
+		await Assert.MultipleAsync(async () =>
+		{
+			Assert.That(outcome.Kind, Is.EqualTo(ConfigFlowResultKind.Complete));
+			Assert.That(_store.Created.Single().Values.Keys, Is.EquivalentTo(new[] { "kind", "device" }));
+			await Task.CompletedTask;
+		});
+	}
+
+	[Test]
+	public async Task An_action_on_a_flow_without_actions_fails_and_keeps_none_of_its_values()
+	{
+		var flowId = (await _manager.StartAsync("cf", CancellationToken.None)).FlowId;
+
+		Assert.ThrowsAsync<NotSupportedException>(() =>
+			RunAction(_manager, flowId, "rescan", Values(("apiKey", JsonValue("super-secret-key"))), 0));
+		var submit = await _manager.SubmitAsync(flowId, "connection", Values(), [], 0, CancellationToken.None);
+
+		Assert.That(submit.Kind, Is.EqualTo(ConfigFlowResultKind.Error));
+	}
+
+	private static Task<ConfigFlowSubmitOutcome> RunAction(
+		ConfigFlowManager manager,
+		Guid flowId,
+		string actionId,
+		Dictionary<string, JsonElement> values,
+		int stepIndex)
+	{
+		return manager.RunActionAsync(flowId,
+			stepIndex == 0 ? "connection" : "pick",
+			actionId,
+			values,
+			[],
+			stepIndex,
+			SecretApprovalMode.Preserve,
+			CancellationToken.None);
+	}
+
 	private async Task<ConfigFlowSubmitOutcome> CompleteFlow(Guid? flowId = null)
 	{
 		if (flowId is null)
@@ -1134,6 +1303,96 @@ public class ConfigFlowManagerTests
 		private static ConfigFlowStep BrandStep()
 		{
 			return new ConfigFlowStep { StepId = "brand", Fields = [ActionParameter.Text("brand")] };
+		}
+	}
+
+	private sealed class ScanConfigFlowIntegration : IIntegration, IConfigFlowProvider
+	{
+		public ScanConfigFlow Flow { get; } = new();
+
+		public string Id => "cf-scan";
+		public LocalizedText Name => "Scanning Config Flow Integration";
+		public string Version => "1.0.0";
+		public IReadOnlyList<IActionDefinition> Actions => [];
+
+		public Task InitializeAsync(IIntegrationContext context)
+		{
+			return Task.CompletedTask;
+		}
+
+		public Task ShutdownAsync()
+		{
+			return Task.CompletedTask;
+		}
+
+		public IConfigFlow CreateConfigFlow()
+		{
+			return Flow;
+		}
+
+		public bool IsInitialized => true;
+	}
+
+	private sealed class ScanConfigFlow : IConfigFlow
+	{
+		public int Scans { get; private set; }
+
+		public IReadOnlyDictionary<string, object?>? LastActionInput { get; private set; }
+
+		public IReadOnlyDictionary<string, object?>? LastSubmitInput { get; private set; }
+
+		public Task<ConfigFlowResult> StartAsync(IConfigFlowContext context, CancellationToken cancellationToken)
+		{
+			return Task.FromResult(ConfigFlowResult.Step(new ConfigFlowStep
+				{ StepId = "kind", Fields = [ActionParameter.Text("kind")] }));
+		}
+
+		public Task<ConfigFlowResult> SubmitAsync(
+			string stepId,
+			IReadOnlyDictionary<string, object?> input,
+			IConfigFlowContext context,
+			CancellationToken cancellationToken)
+		{
+			LastSubmitInput = input;
+			return Task.FromResult(stepId switch
+			{
+				"kind" => ConfigFlowResult.Step(PickStep()),
+				"pick" => ConfigFlowResult.Step(new ConfigFlowStep { StepId = "confirm", Fields = [] }),
+				_ => ConfigFlowResult.Complete("Scanned")
+			});
+		}
+
+		public Task<ConfigFlowResult> RunActionAsync(
+			string stepId,
+			string actionId,
+			IReadOnlyDictionary<string, object?> input,
+			IConfigFlowContext context,
+			CancellationToken cancellationToken)
+		{
+			LastActionInput = input;
+			return Task.FromResult(actionId switch
+			{
+				"rescan" => ConfigFlowResult.Step(PickStep()),
+				"test" => ConfigFlowResult.Error(PickStep(), "Unreachable"),
+				"manual" => ConfigFlowResult.Step(new ConfigFlowStep
+					{ StepId = "manual", Fields = [ActionParameter.Text("address")] }),
+				_ => ConfigFlowResult.Complete("Scanned")
+			});
+		}
+
+		private ConfigFlowStep PickStep()
+		{
+			Scans++;
+			return new ConfigFlowStep
+			{
+				StepId = "pick",
+				Fields =
+				[
+					ActionParameter.Text("device", required: true), ActionParameter.Text("host"),
+					ActionParameter.Password("token")
+				],
+				Actions = [new ConfigFlowStepAction { Id = "rescan", Label = "Search again" }]
+			};
 		}
 	}
 

@@ -46,7 +46,7 @@ internal sealed class RemoteConfigFlow(string pluginId, IPluginCapabilityInvoker
 		return MapResult(data);
 	}
 
-	public async Task<ConfigFlowResult> SubmitAsync(
+	public Task<ConfigFlowResult> SubmitAsync(
 		string stepId,
 		IReadOnlyDictionary<string, object?> input,
 		IConfigFlowContext context,
@@ -54,18 +54,45 @@ internal sealed class RemoteConfigFlow(string pluginId, IPluginCapabilityInvoker
 	{
 		ArgumentNullException.ThrowIfNull(context);
 
+		return InvokeStepAsync(CapabilityOperations.ConfigFlow.FlowSubmit,
+			new FlowSubmitArguments
+			{
+				SessionId = _sessionId, StepId = stepId, Input = ToWireInput(input), OAuth = ToDto(context.OAuth),
+				EntryTitle = (context as IConfigFlowEntryContext)?.EntryTitle
+			},
+			cancellationToken);
+	}
+
+	public Task<ConfigFlowResult> RunActionAsync(
+		string stepId,
+		string actionId,
+		IReadOnlyDictionary<string, object?> input,
+		IConfigFlowContext context,
+		CancellationToken cancellationToken)
+	{
+		ArgumentNullException.ThrowIfNull(context);
+
+		return InvokeStepAsync(CapabilityOperations.ConfigFlow.FlowAction,
+			new FlowActionArguments
+			{
+				SessionId = _sessionId, StepId = stepId, ActionId = actionId, Input = ToWireInput(input),
+				OAuth = ToDto(context.OAuth), EntryTitle = (context as IConfigFlowEntryContext)?.EntryTitle
+			},
+			cancellationToken);
+	}
+
+	private async Task<ConfigFlowResult> InvokeStepAsync(
+		string operation,
+		object arguments,
+		CancellationToken cancellationToken)
+	{
 		var data = await invoker.InvokeAsync(pluginId,
 				new CapabilityInvokeRequest
 				{
 					Kind = CapabilityKinds.ConfigFlow,
 					LocalId = ProviderCapabilityId.LocalId,
-					Operation = CapabilityOperations.ConfigFlow.FlowSubmit,
-					Arguments = new FlowSubmitArguments
-					{
-						SessionId = _sessionId, StepId = stepId, Input = ToWireInput(input),
-						OAuth = ToDto(context.OAuth),
-						EntryTitle = (context as IConfigFlowEntryContext)?.EntryTitle
-					}
+					Operation = operation,
+					Arguments = arguments
 				},
 				cancellationToken)
 			.ConfigureAwait(false);

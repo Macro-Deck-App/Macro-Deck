@@ -284,6 +284,71 @@ public class ConfigFlowCapabilityHandlerTests
 	}
 
 	[Test]
+	public async Task A_step_action_runs_on_the_session_instance_and_returns_its_step_with_the_actions()
+	{
+		var flow = new TestConfigFlow
+		{
+			ResultToReturn = ConfigFlowResult.Step(new ConfigFlowStep
+			{
+				StepId = "pick",
+				Fields = [],
+				Actions = [new ConfigFlowStepAction { Id = "rescan", Label = "Search again" }]
+			})
+		};
+		var createCount = 0;
+		var handler = new ConfigFlowCapabilityHandler([
+				new TestConfigFlowIntegration(() =>
+				{
+					createCount++;
+					return flow;
+				})
+			],
+			new PluginConfigFlowSessions(TimeProvider.System));
+		await handler.InvokeAsync(Invocation(ProviderCapabilityId.LocalId,
+				CapabilityOperations.ConfigFlow.FlowStart,
+				new FlowStartArguments { SessionId = "session-1", OAuth = Oauth() }),
+			CancellationToken.None);
+
+		var result = await handler.InvokeAsync(Invocation(ProviderCapabilityId.LocalId,
+				CapabilityOperations.ConfigFlow.FlowAction,
+				new FlowActionArguments
+				{
+					SessionId = "session-1", StepId = "pick", ActionId = "rescan",
+					Input = new Dictionary<string, JsonElement> { ["host"] = JsonSerializer.SerializeToElement("lab") },
+					OAuth = Oauth()
+				}),
+			CancellationToken.None);
+		var dto = result.Data!.Value.Deserialize<ConfigFlowResultDto>(PluginProtocolJson.Options)!;
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(createCount, Is.EqualTo(1));
+			Assert.That(flow.Calls, Is.EqualTo(new[] { "start", "action:pick:rescan" }));
+			Assert.That(flow.LastInput!["host"], Is.EqualTo("lab"));
+			Assert.That(dto.NextStep!.Actions.Single().Id, Is.EqualTo("rescan"));
+			Assert.That(dto.NextStep.Actions.Single().Label.Literal, Is.EqualTo("Search again"));
+		});
+	}
+
+	[Test]
+	public async Task Running_an_action_in_an_unknown_session_is_unavailable()
+	{
+		var handler = new ConfigFlowCapabilityHandler([new TestConfigFlowIntegration(() => new TestConfigFlow())],
+			new PluginConfigFlowSessions(TimeProvider.System));
+
+		var result = await handler.InvokeAsync(Invocation(ProviderCapabilityId.LocalId,
+				CapabilityOperations.ConfigFlow.FlowAction,
+				new FlowActionArguments
+				{
+					SessionId = "gone", StepId = "one", ActionId = "rescan",
+					Input = new Dictionary<string, JsonElement>(), OAuth = Oauth()
+				}),
+			CancellationToken.None);
+
+		Assert.That(result.Error!.Code, Is.EqualTo(ProtocolErrorCodes.CapabilityUnavailable));
+	}
+
+	[Test]
 	public async Task Abandoning_a_session_disposes_and_releases_the_instance()
 	{
 		var flow = new DisposableTestConfigFlow();

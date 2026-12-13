@@ -55,6 +55,14 @@ public sealed record ConfigFlowLinkDto
 	public required string Url { get; init; }
 }
 
+/// <summary>Mirrors the SDK's <c>ConfigFlowStepAction</c>.</summary>
+public sealed record ConfigFlowStepActionDto
+{
+	public required string Id { get; init; }
+
+	public required LocalizedText Label { get; init; }
+}
+
 /// <summary>Mirrors the SDK's <c>ConfigFlowStep</c>. <see cref="Fields" />/<see cref="AdvancedFields" />
 /// reuse <see cref="ActionParameterDto" /> exactly as the SDK type reuses <c>ActionParameter</c>.</summary>
 public sealed record ConfigFlowStepDto
@@ -74,6 +82,10 @@ public sealed record ConfigFlowStepDto
 	public required IReadOnlyList<ActionParameterDto> Fields { get; init; }
 
 	public IReadOnlyList<ActionParameterDto> AdvancedFields { get; init; } = [];
+
+	/// <summary>The step's actions, each run through <c>flow.action</c>. Additive within protocol v1: absent
+	/// reads as none, and a host that predates it ignores the field and shows no action buttons.</summary>
+	public IReadOnlyList<ConfigFlowStepActionDto> Actions { get; init; } = [];
 }
 
 /// <summary>Mirrors the SDK's <c>ConfigFlowValue</c>.</summary>
@@ -171,6 +183,27 @@ public sealed record FlowSubmitArguments
 	public required string SessionId { get; init; }
 
 	public required string StepId { get; init; }
+
+	public required IReadOnlyDictionary<string, JsonElement> Input { get; init; }
+
+	public required ConfigFlowOAuthContextDto OAuth { get; init; }
+
+	/// <inheritdoc cref="FlowStartArguments.EntryTitle"/>
+	public string? EntryTitle { get; init; }
+}
+
+/// <summary>
+/// Arguments for the <c>flow.action</c> operation: runs <see cref="ActionId" /> of step <see cref="StepId" />
+/// through <c>IConfigFlow.RunActionAsync</c>. <see cref="Input" /> is resolved exactly as for
+/// <c>flow.submit</c>. Additive within protocol v1: a host only sends it for a step that declared actions.
+/// </summary>
+public sealed record FlowActionArguments
+{
+	public required string SessionId { get; init; }
+
+	public required string StepId { get; init; }
+
+	public required string ActionId { get; init; }
 
 	public required IReadOnlyDictionary<string, JsonElement> Input { get; init; }
 
