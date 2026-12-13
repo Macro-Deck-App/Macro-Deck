@@ -105,6 +105,18 @@
   <data name="Connection.Reconnecting" xml:space="preserve">
     <value>Повторне під'єднання…</value>
   </data>
+  <data name="MusicPlayer.LaunchAndPlay" xml:space="preserve">
+    <value>Запустити й відтворити</value>
+  </data>
+  <data name="MusicPlayer.LaunchAndPlayDescription" xml:space="preserve">
+    <value>Запускає програвач, якщо його закрито, а потім починає відтворення.</value>
+  </data>
+  <data name="MusicPlayer.LaunchFailed" xml:space="preserve">
+    <value>Не вдалося запустити програвач.</value>
+  </data>
+  <data name="MusicPlayer.PlayerNotFound" xml:space="preserve">
+    <value>Цей програвач недоступний.</value>
+  </data>
   <data name="Settings.About" xml:space="preserve">
     <value>Про програму</value>
   </data>

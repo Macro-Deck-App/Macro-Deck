@@ -105,6 +105,18 @@
   <data name="Connection.Reconnecting" xml:space="preserve">
     <value>جارٍ إعادة الاتصال…</value>
   </data>
+  <data name="MusicPlayer.LaunchAndPlay" xml:space="preserve">
+    <value>فتح المشغّل والتشغيل</value>
+  </data>
+  <data name="MusicPlayer.LaunchAndPlayDescription" xml:space="preserve">
+    <value>يفتح المشغّل إذا كان مغلقًا، ثم يبدأ التشغيل.</value>
+  </data>
+  <data name="MusicPlayer.LaunchFailed" xml:space="preserve">
+    <value>تعذّر فتح المشغّل.</value>
+  </data>
+  <data name="MusicPlayer.PlayerNotFound" xml:space="preserve">
+    <value>هذا المشغّل غير متاح.</value>
+  </data>
   <data name="Settings.About" xml:space="preserve">
     <value>حول</value>
   </data>

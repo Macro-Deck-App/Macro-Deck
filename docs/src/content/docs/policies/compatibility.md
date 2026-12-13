@@ -233,6 +233,12 @@ What did **not** need a major:
   an older plugin on a newer host now gets a partial list and `WidgetsChanged` on a very large deck instead of
   a stale list and no event. `FakeWidgetApi` answers `GetOwnedWidgetsAsync` from the widgets seeded with
   `SeedData` and gained `RemoveData`.
+- Music players gained the optional `ILaunchableMusicPlayer` and `MusicPlayerActions.LaunchAndPlay`, a
+  Start and play action (`launch-and-play`, `ActionRiskCategory.Programs`) a provider adds next to the
+  standard set. `IMusicPlayer` and the standard set are unchanged, and the action runs in the plugin, so
+  nothing on the wire changed. An older Macro Deck shows the action's name and description as raw keys.
+  Text from the SDK's own strings that a plugin sends as plain text, such as an action's error message, is
+  now resolved in the plugin's default language instead of arriving as a raw key or empty.
 - A provider's widget type can declare `WidgetAppearanceProperty.IconColor` in `AppearanceProperties`, and
   `UiWidgetAppearanceKeys`, `UiWidgetAppearanceValues` and `UiWidgetAppearanceFields` gained `IconColor`.
   Nothing on the wire changed: the declaration is a list of numbers and the patch already carried

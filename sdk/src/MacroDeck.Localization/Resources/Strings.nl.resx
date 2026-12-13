@@ -105,6 +105,18 @@
   <data name="Connection.Reconnecting" xml:space="preserve">
     <value>Opnieuw verbinden…</value>
   </data>
+  <data name="MusicPlayer.LaunchAndPlay" xml:space="preserve">
+    <value>Starten en afspelen</value>
+  </data>
+  <data name="MusicPlayer.LaunchAndPlayDescription" xml:space="preserve">
+    <value>Start de speler als die gesloten is en speelt daarna af.</value>
+  </data>
+  <data name="MusicPlayer.LaunchFailed" xml:space="preserve">
+    <value>De speler kon niet worden gestart.</value>
+  </data>
+  <data name="MusicPlayer.PlayerNotFound" xml:space="preserve">
+    <value>Deze speler is niet beschikbaar.</value>
+  </data>
   <data name="Settings.About" xml:space="preserve">
     <value>Info</value>
   </data>

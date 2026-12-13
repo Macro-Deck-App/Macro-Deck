@@ -43,6 +43,12 @@ export const Strings = {
 		Disconnected: 'macrodeck:Connection.Disconnected',
 		Reconnecting: 'macrodeck:Connection.Reconnecting',
 	},
+	MusicPlayer: {
+		LaunchAndPlay: 'macrodeck:MusicPlayer.LaunchAndPlay',
+		LaunchAndPlayDescription: 'macrodeck:MusicPlayer.LaunchAndPlayDescription',
+		LaunchFailed: 'macrodeck:MusicPlayer.LaunchFailed',
+		PlayerNotFound: 'macrodeck:MusicPlayer.PlayerNotFound',
+	},
 	Settings: {
 		About: 'macrodeck:Settings.About',
 		Adb: 'macrodeck:Settings.Adb',
@@ -177,6 +183,10 @@ export const StringsDefaults: Readonly<Record<string, string>> = {
 	'macrodeck:Connection.Connecting': 'Connecting…',
 	'macrodeck:Connection.Disconnected': 'Disconnected',
 	'macrodeck:Connection.Reconnecting': 'Reconnecting…',
+	'macrodeck:MusicPlayer.LaunchAndPlay': 'Start and play',
+	'macrodeck:MusicPlayer.LaunchAndPlayDescription': 'Starts the player if it is closed, then plays.',
+	'macrodeck:MusicPlayer.LaunchFailed': 'The player could not be started.',
+	'macrodeck:MusicPlayer.PlayerNotFound': 'This player is not available.',
 	'macrodeck:Settings.About': 'About',
 	'macrodeck:Settings.Adb': 'ADB',
 	'macrodeck:Settings.Advanced': 'Advanced',

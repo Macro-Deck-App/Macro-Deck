@@ -105,6 +105,18 @@
   <data name="Connection.Reconnecting" xml:space="preserve">
     <value>再接続中…</value>
   </data>
+  <data name="MusicPlayer.LaunchAndPlay" xml:space="preserve">
+    <value>起動して再生</value>
+  </data>
+  <data name="MusicPlayer.LaunchAndPlayDescription" xml:space="preserve">
+    <value>プレーヤーが閉じている場合は起動してから再生します。</value>
+  </data>
+  <data name="MusicPlayer.LaunchFailed" xml:space="preserve">
+    <value>プレーヤーを起動できませんでした。</value>
+  </data>
+  <data name="MusicPlayer.PlayerNotFound" xml:space="preserve">
+    <value>このプレーヤーは利用できません。</value>
+  </data>
   <data name="Settings.About" xml:space="preserve">
     <value>情報</value>
   </data>

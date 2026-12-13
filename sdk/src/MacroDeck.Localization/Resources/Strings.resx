@@ -105,6 +105,22 @@
   <data name="Connection.Reconnecting" xml:space="preserve">
     <value>Reconnecting…</value>
   </data>
+  <data name="MusicPlayer.LaunchAndPlay" xml:space="preserve">
+    <value>Start and play</value>
+    <comment>Music player action name: start the player app if it is closed, then play.</comment>
+  </data>
+  <data name="MusicPlayer.LaunchAndPlayDescription" xml:space="preserve">
+    <value>Starts the player if it is closed, then plays.</value>
+    <comment>Description of the Start and play music player action.</comment>
+  </data>
+  <data name="MusicPlayer.LaunchFailed" xml:space="preserve">
+    <value>The player could not be started.</value>
+    <comment>Error when a music player app could not be started.</comment>
+  </data>
+  <data name="MusicPlayer.PlayerNotFound" xml:space="preserve">
+    <value>This player is not available.</value>
+    <comment>Error when the configured music player instance cannot be found.</comment>
+  </data>
   <data name="Settings.About" xml:space="preserve">
     <value>About</value>
   </data>

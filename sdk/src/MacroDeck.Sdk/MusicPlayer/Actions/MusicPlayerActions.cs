@@ -148,6 +148,25 @@ public static class MusicPlayerActions
 	}
 
 	/// <summary>
+	/// Start and play (id <c>launch-and-play</c>): starts a closed player through
+	/// <see cref="ILaunchableMusicPlayer.LaunchAsync"/>, then sends Play, never a toggle. A player that is not an
+	/// <see cref="ILaunchableMusicPlayer"/> only gets Play. Declares <see cref="ActionRiskCategory.Programs"/>.
+	/// </summary>
+	/// <remarks>
+	/// A configured instance that <paramref name="resolver"/> does not resolve fails instead of falling back to
+	/// another player, so a provider keeps a closed instance it can start in its instance list and resolvable.
+	/// Presses for an instance while its start is still running wait for that run and report its result instead
+	/// of starting or playing again; that state lives on the returned definition, so create it once, not on
+	/// every read of <see cref="IIntegration.Actions"/>.
+	/// </remarks>
+	public static IActionDefinition LaunchAndPlay(
+		MusicPlayerResolver resolver,
+		Func<IReadOnlyList<MusicPlayerInstance>> getInstances)
+	{
+		return new MusicPlayerLaunchActionDefinition(resolver, getInstances, "launch-and-play");
+	}
+
+	/// <summary>
 	/// Play a specific track. With no track selected, the triggering client is asked to pick one at
 	/// run time.
 	/// </summary>

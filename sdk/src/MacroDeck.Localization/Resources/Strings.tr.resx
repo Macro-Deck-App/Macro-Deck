@@ -105,6 +105,18 @@
   <data name="Connection.Reconnecting" xml:space="preserve">
     <value>Yeniden bağlanıyor…</value>
   </data>
+  <data name="MusicPlayer.LaunchAndPlay" xml:space="preserve">
+    <value>Başlat ve oynat</value>
+  </data>
+  <data name="MusicPlayer.LaunchAndPlayDescription" xml:space="preserve">
+    <value>Oynatıcı kapalıysa başlatır, ardından oynatır.</value>
+  </data>
+  <data name="MusicPlayer.LaunchFailed" xml:space="preserve">
+    <value>Oynatıcı başlatılamadı.</value>
+  </data>
+  <data name="MusicPlayer.PlayerNotFound" xml:space="preserve">
+    <value>Bu oynatıcı kullanılamıyor.</value>
+  </data>
   <data name="Settings.About" xml:space="preserve">
     <value>Hakkında</value>
   </data>

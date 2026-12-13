@@ -33,6 +33,21 @@ internal sealed class MusicPlayerCapabilityShapeTests
 		});
 	}
 
+	[Test]
+	public void A_player_written_before_starting_existed_declares_no_launch_and_is_not_launchable()
+	{
+		IMusicPlayer player = new MinimalPlayer();
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(typeof(IMusicPlayer).GetMethod("LaunchAsync"), Is.Null);
+			Assert.That(player is ILaunchableMusicPlayer, Is.False);
+			Assert.That(typeof(IMusicPlayer).IsAssignableFrom(typeof(ILaunchableMusicPlayer)), Is.True);
+			Assert.That(typeof(ILaunchableMusicPlayer).IsPublic, Is.True);
+			Assert.That(typeof(ILaunchableMusicPlayer).Namespace, Is.EqualTo("MacroDeck.Sdk.MusicPlayer"));
+		});
+	}
+
 	private sealed class MinimalPlayer : IMusicPlayer
 	{
 		public Task<MusicPlayerState> GetStateAsync(CancellationToken cancellationToken = default)
