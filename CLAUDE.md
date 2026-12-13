@@ -276,6 +276,24 @@ Package-local `README.md` files are NuGet `PackageReadmeFile` assets. Do not rem
 or move them during documentation cleanup unless you update package metadata and verify the
 resulting `.nupkg` readme.
 
+### Translated READMEs
+
+The root [`README.md`](README.md) is English and canonical. Every language the app ships (one
+`Strings.<locale>.resx` in `host/src/MacroDeckHost.Localization/Localization/`) has a full translation
+in `docs/README.<locale>.md`, named with the same locale identifier.
+
+- A change to `README.md` updates every `docs/README.<locale>.md` in the same change: same sections,
+  order, badges, images and links, with relative paths prefixed `../`. Translate it the way the
+  Localization section above describes (meaning over wording, the app's own terminology and each
+  language's register); keep commands, code, product names and URLs unchanged.
+- A new shipped language gets its `docs/README.<locale>.md` in the same change, and its entry in the
+  language selector at the top of **every** README, English included. The selector lists English
+  first, then the other languages by locale identifier, each by its native name; the current one is
+  bold and not a link. Every README carries the same list.
+- Community improvements to a translation are welcome. When updating a translated README, edit only
+  the passages the English change affects and keep the rest of the existing wording.
+- When a translation and the English README disagree, the English README is right: fix the translation.
+
 ## Common commands
 
 ```bash

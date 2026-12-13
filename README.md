@@ -2,6 +2,28 @@
   <img src="https://assets.macro-deck.app/branding/Macro%20Deck%20Icon.svg" alt="Macro Deck" width="180" />
 </p>
 
+<p align="center">
+  <b>English</b> ·
+  <a href="docs/README.ar.md">العربية</a> ·
+  <a href="docs/README.cs.md">Čeština</a> ·
+  <a href="docs/README.de.md">Deutsch</a> ·
+  <a href="docs/README.es.md">Español</a> ·
+  <a href="docs/README.fr.md">Français</a> ·
+  <a href="docs/README.hi.md">हिन्दी</a> ·
+  <a href="docs/README.id.md">Bahasa Indonesia</a> ·
+  <a href="docs/README.it.md">Italiano</a> ·
+  <a href="docs/README.ja.md">日本語</a> ·
+  <a href="docs/README.ko.md">한국어</a> ·
+  <a href="docs/README.nl.md">Nederlands</a> ·
+  <a href="docs/README.pl.md">Polski</a> ·
+  <a href="docs/README.pt-BR.md">Português (Brasil)</a> ·
+  <a href="docs/README.ru.md">Русский</a> ·
+  <a href="docs/README.tr.md">Türkçe</a> ·
+  <a href="docs/README.uk.md">Українська</a> ·
+  <a href="docs/README.zh.md">简体中文</a> ·
+  <a href="docs/README.zh-TW.md">繁體中文</a>
+</p>
+
 # Macro Deck
 
 [![CI](https://github.com/Macro-Deck-App/Macro-Deck/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Macro-Deck-App/Macro-Deck/actions/workflows/ci.yml)
