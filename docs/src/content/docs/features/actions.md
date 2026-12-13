@@ -379,9 +379,13 @@ ActionParameter.Autocomplete("variable",
 | `HostOptionsSources.UserVariables` | the user's own variables, a typed name allowed | the canonical name |
 | `HostOptionsSources.Devices` | the devices paired with Macro Deck | the device id |
 | `HostOptionsSources.AndroidDevices` | the connected Android devices, after an empty "default device" option | the serial |
+| `HostOptionsSources.ApplicationNames` | running, recently focused and folder-rule applications, a typed name allowed | the process name |
+| `HostOptionsSources.ApplicationPaths` | the same applications, a typed path allowed | the full program path |
+| `HostOptionsSources.ApplicationBundleIds` | the same applications (running ones on macOS only), a typed id allowed | the bundle id |
 
-The ids are the strings Macro Deck has always answered, so a parameter declared with them works on every
-Macro Deck version; a version that does not know an id offers no options for it. Widget pickers use
+The first four ids are the strings Macro Deck has always answered, so a parameter declared with them works on
+every Macro Deck version. The application ids are newer: a version that does not know an id offers no options
+for it. Widget pickers use
 `WidgetOptionsSources` the same way.
 
 ## Configuring with a UI tree

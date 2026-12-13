@@ -1,4 +1,5 @@
 using System.Globalization;
+using MacroDeckHost.Application.Ui.Transport.Messages.Actions;
 using MacroDeckHost.Application.Ui.Transport.Messages.Variables;
 using MacroDeckHost.Application.Variables;
 using MacroDeckHost.Domain.Entities;
@@ -46,6 +47,11 @@ internal static class VariableDtoMapper
 			Step = entity.Step,
 			CanWrite = entity.CanWrite,
 			CommitOnRelease = entity.CommitOnRelease,
+			ValueOptions = entity.ValueOptions?
+				.Select(option => new ActionParameterOptionDto { Value = option.Value, Label = option.Label })
+				.ToList(),
+			HasDynamicValueOptions = entity.ValueOptions is null
+				&& (entity.ValueOptionsSourceId is not null || entity.HasDynamicValueOptions),
 			Available = available,
 			DynamicResourceId = dynamicResourceId,
 			Shared = shared

@@ -12280,6 +12280,24 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
   <data name="Integrations.System.Variables.FocusedAppWindowState" xml:space="preserve">
     <value>Ön plandaki uygulamanın pencere durumu</value>
   </data>
+  <data name="Integrations.System.WindowStates.NotRunning" xml:space="preserve">
+    <value>Çalışmıyor</value>
+  </data>
+  <data name="Integrations.System.WindowStates.NoWindow" xml:space="preserve">
+    <value>Pencere yok</value>
+  </data>
+  <data name="Integrations.System.WindowStates.Minimized" xml:space="preserve">
+    <value>Simge durumunda</value>
+  </data>
+  <data name="Integrations.System.WindowStates.Normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="Integrations.System.WindowStates.Maximized" xml:space="preserve">
+    <value>Ekranı kaplamış</value>
+  </data>
+  <data name="Integrations.System.WindowStates.Fullscreen" xml:space="preserve">
+    <value>Tam ekran</value>
+  </data>
   <data name="Integrations.System.Variables.FocusedAppInstances" xml:space="preserve">
     <value>Ön plandaki uygulamanın işlemleri</value>
   </data>

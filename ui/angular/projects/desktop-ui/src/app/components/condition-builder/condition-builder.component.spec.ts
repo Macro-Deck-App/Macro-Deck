@@ -3,7 +3,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { Subject } from 'rxjs';
 
-import { ApiService } from '@shared';
+import { ApiService, LocalizationService } from '@shared';
 import type { ComparisonExpression, ComparisonOperator, ConditionExpression, EventDefinition, Variable } from '@macro-deck/runtime';
 import { ComboboxComponent } from '../forms/combobox/combobox.component';
 import { SelectComponent } from '../forms/select/select.component';
@@ -585,5 +585,149 @@ describe('ConditionBuilderComponent event payload operand (issue #768)', () => {
     expect(operatorLabels(comp))
       .withContext('narrowing follows a declared payload parameter, never a variable, so this list is untouched')
       .toEqual(ALL_OPERATORS.map(o => o.value));
+  });
+});
+
+describe('ConditionBuilderComponent variable value suggestions (issue #2047)', () => {
+  let fixture: ComponentFixture<ConditionBuilderComponent>;
+  let component: ConditionBuilderComponent;
+  let apiSpy: jasmine.SpyObj<ApiService>;
+
+  const windowState = variable({
+    id: 'var-window-state',
+    name: 'system_focused_app_window_state',
+    valueOptions: [
+      { value: 'maximized', label: { $localized: { scope: 'test.scope', key: 'WindowState.Maximized' } } },
+      { value: 'minimized', label: 'Minimised' },
+      { value: 'fullscreen' },
+    ],
+  });
+  const focusedApp = variable({ id: 'var-focused-app', name: 'system_focused_app', hasDynamicValueOptions: true });
+  const focusedAppPath = variable({ id: 'var-focused-app-path', name: 'system_focused_app_path', hasDynamicValueOptions: true });
+  const plainText = variable({ id: 'var-title', name: 'title' });
+
+  beforeEach(() => {
+    apiSpy = jasmine.createSpyObj<ApiService>('ApiService', [
+      'getVariables',
+      'getIntegrations',
+      'onNotification',
+      'getActionParameterOptions',
+    ]);
+    apiSpy.getVariables.and.resolveTo({ variables: [] });
+    apiSpy.getIntegrations.and.resolveTo({ integrations: [] });
+    apiSpy.onNotification.and.callFake(() => new Subject());
+    apiSpy.getActionParameterOptions.and.resolveTo({ options: [], allowsCustomValue: true });
+
+    TestBed.configureTestingModule({
+      imports: [ConditionBuilderComponent],
+      providers: [provideZonelessChangeDetection(), { provide: ApiService, useValue: apiSpy }],
+    });
+
+    const translate = spyOn(TestBed.inject(LocalizationService), 'translate').and.callThrough();
+    translate.withArgs('test.scope', 'WindowState.Maximized', undefined).and.returnValue('Maximised');
+
+    fixture = TestBed.createComponent(ConditionBuilderComponent);
+    component = fixture.componentInstance;
+    fixture.componentRef.setInput('variables', [windowState, focusedApp, focusedAppPath, plainText]);
+    fixture.componentRef.setInput('comparisonOperators', ALL_OPERATORS);
+  });
+
+  async function render(expression: ConditionExpression): Promise<void> {
+    fixture.componentRef.setInput('expression', expression);
+    fixture.detectChanges();
+    await fixture.whenStable();
+  }
+
+  function operandAt(index: 0 | 1) {
+    return fixture.debugElement.queryAll(By.css('.cb-operand'))[index];
+  }
+
+  function operatorLabels(comp: ComparisonExpression): string[] {
+    component.toggleOperatorPopover(comp, new Event('click'));
+    fixture.detectChanges();
+    const labels = Array.from(fixture.nativeElement.querySelectorAll('.cb-operator-option'))
+      .map(el => (el as HTMLElement).textContent!.trim());
+    component.closeOperatorPopover();
+    fixture.detectChanges();
+    return labels;
+  }
+
+  it('offers the declared values with their resolved labels as a closed pick list', async () => {
+    await render(compare({ left: { $var: 'system_focused_app_window_state' }, operator: '==', right: '' }));
+
+    const combobox = operandAt(1).query(By.directive(ComboboxComponent));
+    expect(combobox).not.toBeNull();
+    const instance = combobox!.componentInstance as ComboboxComponent;
+    expect(instance.pickOnly).withContext('a fixed list admits no other value').toBeTrue();
+    expect(instance.options).toEqual([
+      { value: 'maximized', label: 'Maximised' },
+      { value: 'minimized', label: 'Minimised' },
+      { value: 'fullscreen', label: 'fullscreen' },
+    ]);
+    expect(operandAt(1).query(By.directive(VariableTextInputComponent))).toBeNull();
+    expect(apiSpy.getActionParameterOptions).not.toHaveBeenCalled();
+  });
+
+  it('works the same with the variable on the right', async () => {
+    await render(compare({ left: '', operator: '==', right: '{{ vars.system_focused_app_window_state }}' }));
+
+    expect(operandAt(0).query(By.directive(ComboboxComponent))).not.toBeNull();
+    expect(operandAt(1).query(By.directive(ComboboxComponent))).toBeNull();
+  });
+
+  it('offers typeable suggestions requested for the variable when it declares dynamic ones', async () => {
+    apiSpy.getActionParameterOptions.and.resolveTo({
+      options: [{ value: 'Safari', label: 'Safari' }],
+      allowsCustomValue: true,
+    });
+    await render(compare({ left: { $var: 'system_focused_app' }, operator: '==', right: '' }));
+
+    const combobox = operandAt(1).query(By.directive(ComboboxComponent))!.componentInstance as ComboboxComponent;
+    expect(combobox.pickOnly).withContext('free text stays allowed').toBeFalse();
+
+    combobox.open();
+    await fixture.whenStable();
+
+    expect(apiSpy.getActionParameterOptions).toHaveBeenCalledTimes(1);
+    const request = apiSpy.getActionParameterOptions.calls.mostRecent().args[0];
+    expect(request.variableId).toBe('var-focused-app');
+    expect(request.eventId).toBeUndefined();
+    expect(request.eventParameterKind).toBeUndefined();
+    expect(combobox.options.map(o => o.value)).toEqual(['Safari']);
+  });
+
+  it('still offers every comparison operator for a variable with suggestions', async () => {
+    for (const name of ['system_focused_app', 'system_focused_app_window_state']) {
+      const comp = compare({ left: { $var: name }, operator: '==', right: '' });
+      await render(comp);
+      expect(operatorLabels(comp)).withContext(name).toEqual(ALL_OPERATORS.map(o => o.value));
+    }
+  });
+
+  it('asks for the new variable\'s suggestions after the compared variable changes', async () => {
+    await render(compare({ left: { $var: 'system_focused_app' }, operator: '==', right: 'Safari' }));
+    await render(compare({ left: { $var: 'system_focused_app_path' }, operator: '==', right: 'Safari' }));
+
+    const requested = apiSpy.getActionParameterOptions.calls.allArgs().map(([r]) => r.variableId);
+    expect(requested).toEqual(['var-focused-app', 'var-focused-app-path']);
+  });
+
+  it('keeps the free-text input for a variable without suggestions and for a referenced value', async () => {
+    await render(compare({ left: { $var: 'title' }, operator: '==', right: 'song' }));
+    expect(operandAt(1).query(By.directive(ComboboxComponent))).toBeNull();
+    expect((operandAt(1).query(By.directive(VariableTextInputComponent))!.componentInstance as VariableTextInputComponent).value)
+      .toBe('song');
+
+    await render(compare({ left: { $var: 'system_focused_app' }, operator: '==', right: { $var: 'title' } }));
+    expect(operandAt(1).query(By.directive(ComboboxComponent))).toBeNull();
+    expect(operandAt(1).query(By.css('.cb-chip'))).not.toBeNull();
+  });
+
+  it('keeps the free-text input for a value with an embedded variable token, as a Switch case does', async () => {
+    for (const name of ['system_focused_app', 'system_focused_app_window_state']) {
+      await render(compare({ left: { $var: name }, operator: '==', right: '{{ vars.title }}64' }));
+      expect(operandAt(1).query(By.directive(ComboboxComponent))).withContext(name).toBeNull();
+      expect(operandAt(1).query(By.directive(VariableTextInputComponent))).withContext(name).not.toBeNull();
+    }
   });
 });

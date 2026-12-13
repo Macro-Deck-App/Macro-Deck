@@ -1,4 +1,5 @@
 using MacroDeck.Localization;
+using MacroDeck.Sdk.Actions;
 
 namespace MacroDeck.Sdk.Variables;
 
@@ -202,6 +203,36 @@ public sealed record VariableDefinition
 	/// this is the single place "this can be set" is stated.
 	/// </summary>
 	public VariableWriteCapability? Write { get; init; }
+
+	/// <summary>
+	/// The values this variable can take, offered as a closed pick list wherever a user compares the
+	/// variable to a value - an If condition, a Switch case. Each option's <see cref="ActionParameterOption.Value"/>
+	/// is the exact value the variable reports, and its label what the user sees. Optional.
+	///
+	/// <para>
+	/// A suggestion, never a constraint: the host does not validate readings or writes against it. Takes
+	/// precedence over <see cref="ValueOptionsSourceId"/> and <see cref="HasDynamicValueOptions"/>. Bounded
+	/// by <see cref="VariableLimits.MaxValueOptions"/> and <see cref="VariableLimits.MaxValueOptionLength"/>;
+	/// for a longer or changing set, use <see cref="HasDynamicValueOptions"/>.
+	/// </para>
+	/// </summary>
+	public IReadOnlyList<ActionParameterOption>? ValueOptions { get; init; }
+
+	/// <summary>
+	/// An option source the host answers itself, offered as typeable suggestions for the variable's value,
+	/// such as one of <see cref="HostOptionsSources.ApplicationNames"/>. A host that does not know the id offers
+	/// nothing, and the user can still type a value. Ignored when <see cref="ValueOptions"/> is set. Optional.
+	/// </summary>
+	public string? ValueOptionsSourceId { get; init; }
+
+	/// <summary>
+	/// Whether the owning provider answers <see cref="IVariableProvider.GetValueOptionsAsync"/> for this
+	/// variable with suggestions computed at the time - OBS scene names, connected devices. They are
+	/// typeable suggestions: the user may still enter a value that is not among them. Ignored when
+	/// <see cref="ValueOptions"/> or <see cref="ValueOptionsSourceId"/> is set. Defaults to <c>false</c>,
+	/// and the host then never asks.
+	/// </summary>
+	public bool HasDynamicValueOptions { get; init; }
 
 	/// <summary>Whether this variable declares a write capability.</summary>
 	public bool CanWrite => Write is not null;

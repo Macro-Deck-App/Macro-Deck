@@ -12280,6 +12280,24 @@ Macro Deck 웹사이트에서 다운로드한 후 설치한 AppImage, DEB 또는
   <data name="Integrations.System.Variables.FocusedAppWindowState" xml:space="preserve">
     <value>포커스된 앱 창 상태</value>
   </data>
+  <data name="Integrations.System.WindowStates.NotRunning" xml:space="preserve">
+    <value>실행 중이 아님</value>
+  </data>
+  <data name="Integrations.System.WindowStates.NoWindow" xml:space="preserve">
+    <value>창 없음</value>
+  </data>
+  <data name="Integrations.System.WindowStates.Minimized" xml:space="preserve">
+    <value>최소화</value>
+  </data>
+  <data name="Integrations.System.WindowStates.Normal" xml:space="preserve">
+    <value>보통</value>
+  </data>
+  <data name="Integrations.System.WindowStates.Maximized" xml:space="preserve">
+    <value>최대화</value>
+  </data>
+  <data name="Integrations.System.WindowStates.Fullscreen" xml:space="preserve">
+    <value>전체 화면</value>
+  </data>
   <data name="Integrations.System.Variables.FocusedAppInstances" xml:space="preserve">
     <value>포커스된 앱 프로세스</value>
   </data>

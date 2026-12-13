@@ -8,6 +8,7 @@ using MacroDeckHost.Application.Variables.Templates;
 using MacroDeckHost.Domain.Common;
 using MacroDeckHost.Domain.Entities;
 using MacroDeckHost.Domain.Enums;
+using MacroDeck.Sdk.Actions;
 using MacroDeck.Sdk.Identity;
 using Mediator;
 using ILogger = Serilog.ILogger;
@@ -1019,6 +1020,9 @@ public class VariableService : IVariableService
 			IsShareable = declaration?.IsShareable ?? true,
 			Attributes = declaration?.Attributes,
 			Write = declaration?.Write,
+			ValueOptions = declaration?.ValueOptions,
+			ValueOptionsSourceId = declaration?.ValueOptionsSourceId,
+			HasDynamicValueOptions = declaration?.HasDynamicValueOptions ?? false,
 			Value = value,
 			UpdateMode = updateMode,
 			DecimalPlaces = type == VariableType.Numeric ? decimalPlaces : null,
@@ -1041,7 +1045,10 @@ public class VariableService : IVariableService
 			|| !string.Equals(entity.SemanticKind, declaration?.SemanticKind, StringComparison.Ordinal)
 			|| entity.IsShareable != (declaration?.IsShareable ?? true)
 			|| !AttributesEqual(entity.Attributes, declaration?.Attributes)
-			|| !Equals(entity.Write, declaration?.Write);
+			|| !Equals(entity.Write, declaration?.Write)
+			|| !ValueOptionsEqual(entity.ValueOptions, declaration?.ValueOptions)
+			|| !string.Equals(entity.ValueOptionsSourceId, declaration?.ValueOptionsSourceId, StringComparison.Ordinal)
+			|| entity.HasDynamicValueOptions != (declaration?.HasDynamicValueOptions ?? false);
 
 		entity.Presentation = declaration?.Presentation;
 		entity.DecimalPlaces = declaredPrecision;
@@ -1050,8 +1057,26 @@ public class VariableService : IVariableService
 		entity.IsShareable = declaration?.IsShareable ?? true;
 		entity.Attributes = declaration?.Attributes;
 		entity.Write = declaration?.Write;
+		entity.ValueOptions = declaration?.ValueOptions;
+		entity.ValueOptionsSourceId = declaration?.ValueOptionsSourceId;
+		entity.HasDynamicValueOptions = declaration?.HasDynamicValueOptions ?? false;
 
 		return changed;
+	}
+
+	private static bool ValueOptionsEqual(
+		IReadOnlyList<ActionParameterOption>? left,
+		IReadOnlyList<ActionParameterOption>? right)
+	{
+		if (left is null || right is null)
+		{
+			return ReferenceEquals(left, right);
+		}
+
+		return left.Count == right.Count
+			&& left.Zip(right)
+				.All(pair => string.Equals(pair.First.Value, pair.Second.Value, StringComparison.Ordinal)
+					&& pair.First.Label.Equals(pair.Second.Label));
 	}
 
 	private static bool AttributesEqual(

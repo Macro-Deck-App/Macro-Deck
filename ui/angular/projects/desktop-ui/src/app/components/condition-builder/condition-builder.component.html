@@ -185,6 +185,7 @@
           [variables]="variables"
           [eventId]="eventDefinition?.id"
           [currentParameters]="eventConfiguration"
+          [optionsVariableId]="operandOptionsVariableId(comp, side)"
           (valueChange)="changeComparisonField(comp, side, $event, change)" />
       }
       <!--

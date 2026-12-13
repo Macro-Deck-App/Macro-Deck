@@ -12280,6 +12280,24 @@ Macro Deck встановлено з репозиторію APT, тож післ
   <data name="Integrations.System.Variables.FocusedAppWindowState" xml:space="preserve">
     <value>Стан вікна застосунку у фокусі</value>
   </data>
+  <data name="Integrations.System.WindowStates.NotRunning" xml:space="preserve">
+    <value>Не запущено</value>
+  </data>
+  <data name="Integrations.System.WindowStates.NoWindow" xml:space="preserve">
+    <value>Немає вікна</value>
+  </data>
+  <data name="Integrations.System.WindowStates.Minimized" xml:space="preserve">
+    <value>Згорнуто</value>
+  </data>
+  <data name="Integrations.System.WindowStates.Normal" xml:space="preserve">
+    <value>Звичайне</value>
+  </data>
+  <data name="Integrations.System.WindowStates.Maximized" xml:space="preserve">
+    <value>Розгорнуто</value>
+  </data>
+  <data name="Integrations.System.WindowStates.Fullscreen" xml:space="preserve">
+    <value>Повноекранний режим</value>
+  </data>
   <data name="Integrations.System.Variables.FocusedAppInstances" xml:space="preserve">
     <value>Процеси застосунку у фокусі</value>
   </data>

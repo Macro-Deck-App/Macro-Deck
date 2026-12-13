@@ -10,6 +10,7 @@ using MacroDeckHost.Application.Plugins.Capabilities;
 using MacroDeckHost.Application.Triggers;
 using MacroDeckHost.Application.Ui.Handlers;
 using MacroDeckHost.Application.Ui.Transport.Messages.Actions;
+using MacroDeckHost.Application.Variables;
 using Serilog;
 using MacroDeckHost.Tests.PluginContractTests.Harness;
 using MacroDeck.Sdk.Actions;
@@ -87,6 +88,8 @@ internal sealed class EventsContractTests : CapabilityContractFixture
 		var handler = new GetActionParameterOptionsRequestMessageHandler(IntegrationRegistry,
 			new EventRegistry(IntegrationRegistry, [], logger),
 			[],
+			new VariableRegistry(),
+			new VariableCatalogProviders(IntegrationRegistry),
 			logger);
 
 		var response = await handler.Handle(new GetActionParameterOptionsRequest

@@ -1,8 +1,10 @@
 import { ChangeDetectionStrategy, Component, Input, computed, forwardRef, inject } from '@angular/core';
 
-import { AppStrings, isEventReference, isVariableReference, variableTokenText } from '@macro-deck/runtime';
-import type { ActionBlock, ParameterValue } from '@macro-deck/runtime';
+import { AppStrings, hasVariableToken, isEventReference, isVariableReference, resolveLocalizedText, variableTokenText } from '@macro-deck/runtime';
+import type { ActionBlock, ActionBlockParameter, ParameterValue, Variable } from '@macro-deck/runtime';
 import { LocalizationService } from '@shared';
+import { ConditionOperandInputComponent } from '../../../condition-builder/condition-operand-input/condition-operand-input.component';
+import { VariableValueParameterCache, referencedVariableName } from '../../../condition-builder/variable-value-parameter';
 import { VariablePickerComponent } from '../../../variable-picker/variable-picker.component';
 import { VariableTextInputComponent } from '../../../forms/variable-text-input/variable-text-input.component';
 import { ActionFlowStore } from '../../services/action-flow.store';
@@ -16,6 +18,7 @@ import { ActionCardFrameComponent } from '../shell/action-card-frame.component';
     ActionCardFrameComponent,
     VariablePickerComponent,
     VariableTextInputComponent,
+    ConditionOperandInputComponent,
     forwardRef(() => NestedActionListComponent),
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -46,12 +49,23 @@ import { ActionCardFrameComponent } from '../shell/action-card-frame.component';
             <div class="block-section block-section-condition">
               <h4 class="block-section-label">{{ caseLabel() }}:</h4>
               <div class="block-section-content switch-operand">
-                <shared-variable-text-input
-                  class="switch-operand-input"
-                  [value]="operandText(branch.value)"
-                  [variables]="store.pickerVariables()"
-                  [ariaLabel]="caseValueAriaLabel()"
-                  (valueChange)="store.updateCaseValue(block.id, branch.id, $event)" />
+                @if (caseValueParameter(branch.value); as suggestions) {
+                  <shared-condition-operand-input
+                    class="switch-operand-input"
+                    [parameter]="suggestions.parameter"
+                    [optionsVariableId]="suggestions.variableId"
+                    [value]="caseLiteral(branch.value)"
+                    [variables]="store.pickerVariables()"
+                    [ariaLabel]="caseValueAriaLabel()"
+                    (valueChange)="store.updateCaseValue(block.id, branch.id, $event)" />
+                } @else {
+                  <shared-variable-text-input
+                    class="switch-operand-input"
+                    [value]="operandText(branch.value)"
+                    [variables]="store.pickerVariables()"
+                    [ariaLabel]="caseValueAriaLabel()"
+                    (valueChange)="store.updateCaseValue(block.id, branch.id, $event)" />
+                }
                 <shared-variable-picker
                   class="switch-operand-picker"
                   [variables]="store.pickerVariables()"
@@ -113,6 +127,7 @@ export class SwitchCardComponent {
 
   protected readonly store = inject(ActionFlowStore);
   private readonly localization = inject(LocalizationService);
+  private readonly valueParameters = new VariableValueParameterCache();
 
   private t(key: string): string {
     return this.localization.translateKey(key);
@@ -140,6 +155,31 @@ export class SwitchCardComponent {
 
   listId(branchId: string): string {
     return `branch:${this.block.id}:${branchId}`;
+  }
+
+  caseValueParameter(
+    value: ParameterValue | undefined,
+  ): { parameter: Omit<ActionBlockParameter, 'value'>; variableId: string } | undefined {
+    if (isVariableReference(value) || isEventReference(value)) return undefined;
+    if (typeof value === 'string' && hasVariableToken(value)) return undefined;
+
+    const variable = this.subjectVariable();
+    const stamp = `${this.localization.culture()}|${this.localization.catalogVersion()}`;
+    const parameter = this.valueParameters.get(
+      variable,
+      stamp,
+      label => resolveLocalizedText(label, this.localization),
+    );
+    return variable && parameter ? { parameter, variableId: variable.id } : undefined;
+  }
+
+  caseLiteral(value: ParameterValue | undefined): string | number | boolean | null {
+    return typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean' ? value : null;
+  }
+
+  private subjectVariable(): Variable | undefined {
+    const name = referencedVariableName(this.block.subject);
+    return name === null ? undefined : this.store.pickerVariables().find(v => v.name === name);
   }
 
   operandText(value: ParameterValue | undefined): string {

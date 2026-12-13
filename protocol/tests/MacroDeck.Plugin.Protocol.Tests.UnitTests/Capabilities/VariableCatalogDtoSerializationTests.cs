@@ -1,4 +1,5 @@
 using System.Text.Json;
+using MacroDeck.Plugin.Protocol.Capabilities.Actions;
 using MacroDeck.Plugin.Protocol.Capabilities.Variables;
 using MacroDeck.Plugin.Protocol.Serialization;
 
@@ -11,6 +12,8 @@ namespace MacroDeck.Plugin.Protocol.Tests.UnitTests.Capabilities;
 [TestFixture]
 public class VariableCatalogDtoSerializationTests
 {
+	private static readonly string[] _windowStates = ["maximized", "minimized"];
+
 	[Test]
 	public void Catalog_payload_round_trips_the_catalog_capability_flags()
 	{
@@ -114,6 +117,79 @@ public class VariableCatalogDtoSerializationTests
 		var actual = JsonSerializer.Deserialize<VariableDefinitionDto>(json, PluginProtocolJson.Options);
 
 		Assert.That(actual!.IsShareable, Is.False);
+	}
+
+	[Test]
+	public void Definition_round_trips_its_value_suggestion_fields()
+	{
+		var dto = new VariableDefinitionDto
+		{
+			Id = "window-state",
+			Name = "window_state",
+			Type = "Text",
+			ValueOptions =
+			[
+				new ActionParameterOptionDto
+				{
+					Value = "maximized",
+					Label = "Maximized",
+					Metadata = new Dictionary<string, string> { ["icon"] = "maximize" }
+				},
+				new ActionParameterOptionDto { Value = "minimized" }
+			],
+			ValueOptionsSourceId = "host.focused-applications",
+			HasDynamicValueOptions = true
+		};
+
+		var json = JsonSerializer.Serialize(dto, PluginProtocolJson.Options);
+		var actual = JsonSerializer.Deserialize<VariableDefinitionDto>(InjectUnknownField(json),
+			PluginProtocolJson.Options);
+
+		Assert.That(actual, Is.Not.Null);
+		Assert.Multiple(() =>
+		{
+			Assert.That(actual!.ValueOptions?.Select(option => option.Value),
+				Is.EqualTo(_windowStates));
+			Assert.That(actual.ValueOptions?[0].Label?.Literal, Is.EqualTo("Maximized"));
+			Assert.That(actual.ValueOptions?[0].Metadata?["icon"], Is.EqualTo("maximize"));
+			Assert.That(actual.ValueOptions?[1].Label, Is.Null);
+			Assert.That(actual.ValueOptionsSourceId, Is.EqualTo("host.focused-applications"));
+			Assert.That(actual.HasDynamicValueOptions, Is.True);
+		});
+	}
+
+	[Test]
+	public void Definition_from_a_producer_that_predates_value_suggestions_offers_none()
+	{
+		const string json = """{"id":"cpu-temp","name":"cpu_temp","type":"Numeric"}""";
+
+		var actual = JsonSerializer.Deserialize<VariableDefinitionDto>(json, PluginProtocolJson.Options);
+
+		Assert.That(actual, Is.Not.Null);
+		Assert.Multiple(() =>
+		{
+			Assert.That(actual!.ValueOptions, Is.Null);
+			Assert.That(actual.ValueOptionsSourceId, Is.Null);
+			Assert.That(actual.HasDynamicValueOptions, Is.False);
+		});
+	}
+
+	[Test]
+	public void Value_options_arguments_round_trip_and_tolerate_unknown_fields()
+	{
+		var arguments = new VariableValueOptionsArguments { Filter = "chr" };
+
+		var json = JsonSerializer.Serialize(arguments, PluginProtocolJson.Options);
+		var actual = JsonSerializer.Deserialize<VariableValueOptionsArguments>(InjectUnknownField(json),
+			PluginProtocolJson.Options);
+		var withoutFilter = JsonSerializer.Deserialize<VariableValueOptionsArguments>("{}",
+			PluginProtocolJson.Options);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(actual!.Filter, Is.EqualTo("chr"));
+			Assert.That(withoutFilter!.Filter, Is.Null);
+		});
 	}
 
 	[Test]

@@ -6595,6 +6595,14 @@ export const AppStrings = {
 				UnixTimestamp: 'macrodeck.app:Integrations.System.Variables.UnixTimestamp',
 				Volume: 'macrodeck.app:Integrations.System.Variables.Volume',
 			},
+			WindowStates: {
+				Fullscreen: 'macrodeck.app:Integrations.System.WindowStates.Fullscreen',
+				Maximized: 'macrodeck.app:Integrations.System.WindowStates.Maximized',
+				Minimized: 'macrodeck.app:Integrations.System.WindowStates.Minimized',
+				NoWindow: 'macrodeck.app:Integrations.System.WindowStates.NoWindow',
+				Normal: 'macrodeck.app:Integrations.System.WindowStates.Normal',
+				NotRunning: 'macrodeck.app:Integrations.System.WindowStates.NotRunning',
+			},
 		},
 		Twitch: {
 			Actions: {
@@ -17482,6 +17490,12 @@ export const AppStringsDefaults: Readonly<Record<string, string>> = {
 	'macrodeck.app:Integrations.System.Variables.Time': 'Time',
 	'macrodeck.app:Integrations.System.Variables.UnixTimestamp': 'Unix Timestamp',
 	'macrodeck.app:Integrations.System.Variables.Volume': 'Volume',
+	'macrodeck.app:Integrations.System.WindowStates.Fullscreen': 'Full screen',
+	'macrodeck.app:Integrations.System.WindowStates.Maximized': 'Maximized',
+	'macrodeck.app:Integrations.System.WindowStates.Minimized': 'Minimized',
+	'macrodeck.app:Integrations.System.WindowStates.NoWindow': 'No window',
+	'macrodeck.app:Integrations.System.WindowStates.Normal': 'Normal',
+	'macrodeck.app:Integrations.System.WindowStates.NotRunning': 'Not running',
 	'macrodeck.app:Integrations.Twitch.Actions.AccountDescription': 'Which connected Twitch account to act as.',
 	'macrodeck.app:Integrations.Twitch.Actions.AccountLabel': 'Account',
 	'macrodeck.app:Integrations.Twitch.Actions.BanUser.Description': 'Bans a viewer, or times them out when a duration is given.',

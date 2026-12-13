@@ -22,4 +22,13 @@ public static class VariableLimits
 	/// <summary>How long one attribute value may be. Attribute maps are broadcast to every connected
 	/// client alongside the value, so they are bounded well below one message.</summary>
 	public const int MaxAttributeValueLength = 256;
+
+	/// <summary>How many entries of <see cref="VariableDefinition.ValueOptions"/> the host keeps, in
+	/// declaration order. A provider with more values to suggest answers them through
+	/// <see cref="VariableDefinition.HasDynamicValueOptions"/> instead.</summary>
+	public const int MaxValueOptions = 64;
+
+	/// <summary>How long the value of one <see cref="VariableDefinition.ValueOptions"/> entry may be. An
+	/// entry with a longer value is dropped.</summary>
+	public const int MaxValueOptionLength = 256;
 }

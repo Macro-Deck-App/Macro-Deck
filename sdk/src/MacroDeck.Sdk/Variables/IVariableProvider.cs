@@ -1,3 +1,5 @@
+using MacroDeck.Sdk.Actions;
+
 namespace MacroDeck.Sdk.Variables;
 
 /// <summary>
@@ -228,6 +230,23 @@ public interface IVariableProvider
 		CancellationToken cancellationToken = default)
 	{
 		return ValueTask.FromResult<IReadOnlyList<VariableValue>>([]);
+	}
+
+	/// <summary>
+	/// Suggests values for a variable that declares <see cref="VariableDefinition.HasDynamicValueOptions"/>,
+	/// shown where a user compares it to a value. Called only for such a variable, whenever the user opens
+	/// or filters the suggestion list, so it should answer from what the provider already knows.
+	/// </summary>
+	/// <returns>
+	/// The suggestions. The default answers none. Return an empty list rather than throwing when nothing can
+	/// be suggested right now; the user can still type a value. <see cref="DynamicOptionsResult.Error"/>
+	/// explains a missing prerequisite.
+	/// </returns>
+	ValueTask<DynamicOptionsResult> GetValueOptionsAsync(
+		VariableValueOptionsContext context,
+		CancellationToken cancellationToken = default)
+	{
+		return ValueTask.FromResult(new DynamicOptionsResult { Options = [], AllowsCustomValue = true });
 	}
 
 	/// <summary>

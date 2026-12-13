@@ -59,6 +59,27 @@ describe('ActionOptionsService', () => {
     expect(payloadAgain.options[0].value).toBe('payload-1');
   });
 
+  it('answers two variables from their own suggestions, never from the other\'s cached answer', async () => {
+    apiSpy.getActionParameterOptions.and.callFake((request: GetActionParameterOptionsRequest) =>
+      Promise.resolve<GetActionParameterOptionsResponse>({
+        options: [{ value: `${request.variableId}-suggestion` }],
+        allowsCustomValue: true,
+        cacheSeconds: 60,
+      }));
+    const request = (variableId: string): GetActionParameterOptionsRequest =>
+      ({ integrationId: '', actionId: '', parameterName: 'value', variableId });
+
+    const app = await service.getOptions(request('focused-app'));
+    const path = await service.getOptions(request('focused-app-path'));
+    const appAgain = await service.getOptions(request('focused-app'));
+
+    expect(app.options[0].value).toBe('focused-app-suggestion');
+    expect(path.options[0].value).toBe('focused-app-path-suggestion');
+    expect(appAgain.options[0].value).toBe('focused-app-suggestion');
+    expect(apiSpy.getActionParameterOptions.calls.allArgs().map(([r]) => r.variableId))
+      .toEqual(['focused-app', 'focused-app-path']);
+  });
+
   it('invalidates a single parameter of an action without clearing its siblings', async () => {
     apiSpy.getActionParameterOptions.and.callFake((request: GetActionParameterOptionsRequest) =>
       Promise.resolve({

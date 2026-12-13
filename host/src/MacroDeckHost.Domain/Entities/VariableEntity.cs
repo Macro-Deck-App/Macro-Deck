@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using MacroDeck.Sdk.Actions;
 using MacroDeckHost.Domain.Enums;
 using VariableWriteCapability = MacroDeck.Sdk.Variables.VariableWriteCapability;
 
@@ -59,6 +60,15 @@ public class VariableEntity : BaseEntity
 
 	[JsonIgnore]
 	public VariableWriteCapability? Write { get; set; }
+
+	[JsonIgnore]
+	public IReadOnlyList<ActionParameterOption>? ValueOptions { get; set; }
+
+	[JsonIgnore]
+	public string? ValueOptionsSourceId { get; set; }
+
+	[JsonIgnore]
+	public bool HasDynamicValueOptions { get; set; }
 
 	[JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
 	public VariableFileSource? FileSource { get; set; }

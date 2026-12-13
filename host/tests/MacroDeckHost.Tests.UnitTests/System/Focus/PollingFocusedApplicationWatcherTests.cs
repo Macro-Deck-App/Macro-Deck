@@ -133,6 +133,7 @@ public class PollingFocusedApplicationWatcherTests
 		var service = new ApplicationFocusBackgroundService(new StartedHostLifetime(),
 			watcher,
 			coordinator,
+			new FakeRecentApplicationsTracker(),
 			Log.Logger);
 
 		await service.StartAsync(CancellationToken.None);

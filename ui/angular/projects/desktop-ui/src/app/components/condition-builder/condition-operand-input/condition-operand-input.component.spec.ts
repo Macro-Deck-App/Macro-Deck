@@ -136,4 +136,48 @@ describe('ConditionOperandInputComponent', () => {
       .withContext('no free-text fallback for a fixed choice').toBeNull();
     expect(apiSpy.getActionParameterOptions).not.toHaveBeenCalled();
   });
+  describe('suggestions a variable declares (issue #2047)', () => {
+    const suggestionParam: Param = { name: 'value', type: 'autocomplete', label: '', dynamicOptions: true };
+
+    async function renderForVariable(variableId: string, value: string): Promise<void> {
+      fixture.componentRef.setInput('parameter', suggestionParam);
+      fixture.componentRef.setInput('value', value);
+      fixture.componentRef.setInput('optionsVariableId', variableId);
+      fixture.detectChanges();
+      await fixture.whenStable();
+    }
+
+    it('never shows the previous variable\'s list after the variable changes', async () => {
+      let resolveFirst!: (response: GetActionParameterOptionsResponse) => void;
+      apiSpy.getActionParameterOptions.and.callFake(request => request.variableId === 'focused-app'
+        ? new Promise(resolve => (resolveFirst = resolve))
+        : Promise.resolve({ options: [{ value: '/Applications/Safari.app' }], allowsCustomValue: true }));
+
+      await renderForVariable('focused-app', 'Safari');
+      fixture.componentRef.setInput('optionsVariableId', 'focused-app-path');
+      fixture.detectChanges();
+      await fixture.whenStable();
+      await new Promise(resolve => setTimeout(resolve));
+
+      resolveFirst({ options: [{ value: 'Safari' }], allowsCustomValue: true });
+      await new Promise(resolve => setTimeout(resolve));
+      fixture.detectChanges();
+
+      const requested = apiSpy.getActionParameterOptions.calls.allArgs().map(([r]) => r.variableId);
+      expect(requested).toEqual(['focused-app', 'focused-app-path']);
+      const combobox = fixture.debugElement.query(By.directive(ComboboxComponent)).componentInstance as ComboboxComponent;
+      expect(combobox.options.map(o => o.value)).toEqual(['/Applications/Safari.app']);
+    });
+
+    it('accepts a value that is not among the suggestions', async () => {
+      apiSpy.getActionParameterOptions.and.resolveTo({ options: [{ value: 'Safari' }], allowsCustomValue: true });
+      await renderForVariable('focused-app', '');
+
+      let emitted: unknown;
+      fixture.componentInstance.valueChange.subscribe(v => (emitted = v));
+      typeInto(inputElement(), 'Some App');
+
+      expect(emitted).toBe('Some App');
+    });
+  });
 });

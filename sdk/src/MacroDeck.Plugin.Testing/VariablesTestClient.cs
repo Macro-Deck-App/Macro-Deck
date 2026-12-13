@@ -68,6 +68,21 @@ public sealed class VariablesTestClient
 			options);
 	}
 
+	/// <summary>Asks for value suggestions for the variable addressed by <paramref name="localId" /> - see
+	/// <c>IVariableProvider.GetValueOptionsAsync</c>. The outcome carries a
+	/// <c>DynamicOptionsResultDto</c>.</summary>
+	public Task<CapabilityInvocationOutcome> GetValueOptionsAsync(
+		string localId,
+		string? filter = null,
+		CapabilityInvokeOptions? options = null)
+	{
+		return _invoker.InvokeAsync(CapabilityKinds.Variables,
+			localId,
+			CapabilityOperations.Variables.Options,
+			new VariableValueOptionsArguments { Filter = filter },
+			options);
+	}
+
 	/// <summary>Browses one page of the provider's on-demand catalog - see
 	/// <see cref="VariableCatalogPageResult" />.</summary>
 	public Task<CapabilityInvocationOutcome> DiscoverAsync(

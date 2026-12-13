@@ -110,6 +110,12 @@ The action fails when the command ends with an exit code other than 0.
 | `system_focused_app_path` | The program path of the app in front |
 | `system_focused_app_bundle_id` | The bundle ID of the app in front |
 
+When an **If / Else** condition or a **Switch** case compares one of these three variables, the value field
+suggests apps while you type: apps that run right now, the last 20 apps you had in front and the apps your
+folders switch on. You can still type any other value. Macro Deck keeps the list of recent apps on this
+computer only, and it is part of your backups. The **bundle ID** suggestions for running apps exist on macOS
+only.
+
 The [Variables](/guide/variables/) page explains the rest in detail:
 
 - a volume and mute variable for every speaker and microphone, and variables for every disk,

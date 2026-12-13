@@ -3,6 +3,7 @@ using MacroDeck.Plugin.Protocol.Handshake;
 using MacroDeckHost.Application.Plugins.Capabilities;
 using MacroDeckHost.Infrastructure.Plugins;
 using MacroDeckHost.Tests.UnitTests.TestSupport;
+using MacroDeck.Sdk.Actions;
 using MacroDeck.Sdk.Calendar;
 using MacroDeck.Sdk.Email;
 using MacroDeck.Sdk.Events;
@@ -273,6 +274,58 @@ internal sealed class RemotePluginSnapshotStoreTests
 			Assert.That(reloaded.EventProviderName, Is.EqualTo("OBS Studio"));
 			Assert.That(eventIds, Is.EqualTo(expectedEventIds));
 			Assert.That(reloaded.HasDynamicEventOptions, Is.True);
+		});
+	}
+
+	[Test]
+	public async Task Value_suggestion_fields_of_a_variable_round_trip_through_a_fresh_store()
+	{
+		var store = new RemotePluginSnapshotStore(_paths, Log.Logger);
+
+		await store.SaveAsync(RemotePluginCapabilitySnapshot.Empty("com.example.plugin") with
+		{
+			Variables =
+			[
+				VariableDefinition.Eager("window_state", VariableType.Text) with
+				{
+					Id = "window-state",
+					ValueOptions =
+					[
+						new ActionParameterOption
+						{
+							Value = "maximized",
+							Label = "Maximized",
+							Metadata = new Dictionary<string, string> { ["icon"] = "maximize" }
+						},
+						new ActionParameterOption { Value = "minimized" }
+					]
+				},
+				VariableDefinition.Eager("focused_app", VariableType.Text) with
+				{
+					Id = "focused-app", ValueOptionsSourceId = "host.applications"
+				},
+				VariableDefinition.Eager("scene", VariableType.Text) with
+				{
+					Id = "scene", HasDynamicValueOptions = true
+				}
+			]
+		});
+
+		var reloaded = new RemotePluginSnapshotStore(_paths, Log.Logger).GetSnapshot("com.example.plugin");
+		var windowState = reloaded.Variables.Single(v => v.ResolvedId == "window-state");
+		var focusedApp = reloaded.Variables.Single(v => v.ResolvedId == "focused-app");
+		var scene = reloaded.Variables.Single(v => v.ResolvedId == "scene");
+		string[] expectedValues = ["maximized", "minimized"];
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(windowState.ValueOptions!.Select(o => o.Value), Is.EqualTo(expectedValues));
+			Assert.That(windowState.ValueOptions![0].Label.Literal, Is.EqualTo("Maximized"));
+			Assert.That(windowState.ValueOptions![0].Metadata!["icon"], Is.EqualTo("maximize"));
+			Assert.That(windowState.HasDynamicValueOptions, Is.False);
+			Assert.That(focusedApp.ValueOptionsSourceId, Is.EqualTo("host.applications"));
+			Assert.That(scene.HasDynamicValueOptions, Is.True);
+			Assert.That(scene.ValueOptions, Is.Null);
 		});
 	}
 

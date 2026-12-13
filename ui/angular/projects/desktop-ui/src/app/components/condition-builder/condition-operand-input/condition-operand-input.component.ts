@@ -14,7 +14,7 @@ import {
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
-import { ActionBlockParameter, AppStrings, ParameterValue } from '@macro-deck/runtime';
+import { ActionBlockParameter, AppStrings, GetActionParameterOptionsRequest, ParameterValue } from '@macro-deck/runtime';
 import { InputComponent, LocalizationService } from '@shared';
 import type { Variable } from '@macro-deck/runtime';
 import { ActionOptionsService } from '../../../services/action-options.service';
@@ -44,6 +44,8 @@ export class ConditionOperandInputComponent implements OnInit, OnChanges, OnDest
   @Input() variables: Variable[] = [];
   @Input() eventId?: string;
   @Input() currentParameters?: Record<string, unknown>;
+  @Input() optionsVariableId?: string;
+  @Input() ariaLabel = '';
 
   @Output() readonly valueChange = new EventEmitter<ParameterValue>();
 
@@ -54,6 +56,8 @@ export class ConditionOperandInputComponent implements OnInit, OnChanges, OnDest
   readonly dynLoading = signal(false);
 
   private filterDebounce: ReturnType<typeof setTimeout> | null = null;
+  private initialized = false;
+  private loadGeneration = 0;
 
   readonly booleanOptions = computed<SelectOption[]>(() => [
     { value: 'true', label: this.localization.translateKey(AppStrings.ConditionBuilder.True) },
@@ -99,20 +103,29 @@ export class ConditionOperandInputComponent implements OnInit, OnChanges, OnDest
   }
 
   ngOnInit(): void {
+    this.initialized = true;
     if (this.isDynamic && this.stringValue) {
       this.loadDynamicOptions();
     }
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    const change = changes['parameter'];
-    if (!change || change.isFirstChange()) return;
+    const parameterChange = changes['parameter'];
+    const variableChange = changes['optionsVariableId'];
+    if (!this.initialized || (!parameterChange && !variableChange)) return;
 
-    const previous = change.previousValue as Omit<ActionBlockParameter, 'value'> | undefined;
-    if (previous?.name === this.parameter?.name && previous?.optionsSourceId === this.parameter?.optionsSourceId) {
+    const previous = (parameterChange ? parameterChange.previousValue : this.parameter) as
+      Omit<ActionBlockParameter, 'value'> | undefined;
+    const previousVariableId = variableChange ? variableChange.previousValue as string | undefined : this.optionsVariableId;
+    if (previous?.name === this.parameter?.name
+      && previous?.optionsSourceId === this.parameter?.optionsSourceId
+      && previous?.type === this.parameter?.type
+      && previousVariableId === this.optionsVariableId) {
       return;
     }
 
+    this.loadGeneration++;
+    this.dynLoading.set(false);
     this.dynOptions.set(null);
     if (this.isDynamic && this.stringValue) {
       this.loadDynamicOptions();
@@ -140,9 +153,16 @@ export class ConditionOperandInputComponent implements OnInit, OnChanges, OnDest
     const parameter = this.parameter;
     if (!parameter) return;
 
-    this.dynLoading.set(true);
-    void this.optionsService
-      .loadLabeledOptions({
+    const generation = ++this.loadGeneration;
+    const request: GetActionParameterOptionsRequest = this.optionsVariableId
+      ? {
+        integrationId: '',
+        actionId: '',
+        variableId: this.optionsVariableId,
+        parameterName: parameter.name,
+        filter: filter || undefined,
+      }
+      : {
         integrationId: '',
         actionId: '',
         eventId: this.eventId,
@@ -151,9 +171,17 @@ export class ConditionOperandInputComponent implements OnInit, OnChanges, OnDest
         parameterName: parameter.name,
         filter: filter || undefined,
         currentParameters: this.currentParameters,
+      };
+
+    this.dynLoading.set(true);
+    void this.optionsService
+      .loadLabeledOptions(request)
+      .then(({ options }) => {
+        if (generation === this.loadGeneration) this.dynOptions.set(options);
       })
-      .then(({ options }) => this.dynOptions.set(options))
-      .finally(() => this.dynLoading.set(false));
+      .finally(() => {
+        if (generation === this.loadGeneration) this.dynLoading.set(false);
+      });
   }
 
   onDynamicFilterChange(filter: string): void {

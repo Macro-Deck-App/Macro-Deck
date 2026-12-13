@@ -1,6 +1,7 @@
 using System.Text.Json;
 using MacroDeck.Plugin.Hosting.Localization;
 using MacroDeck.Plugin.Protocol.Capabilities;
+using MacroDeck.Plugin.Protocol.Capabilities.Actions;
 using MacroDeck.Plugin.Protocol.Capabilities.Variables;
 using MacroDeck.Plugin.Protocol.Errors;
 using MacroDeck.Plugin.Protocol.Handshake;
@@ -91,6 +92,7 @@ internal sealed class VariablesCapabilityHandler : ICapabilityHandler
 			CapabilityOperations.Variables.Discover => DiscoverAsync(invocation, cancellationToken),
 			CapabilityOperations.Variables.Resolve => ResolveAsync(invocation, cancellationToken),
 			CapabilityOperations.Variables.Subscribe => SubscribeAsync(invocation, cancellationToken),
+			CapabilityOperations.Variables.Options => ValueOptionsAsync(invocation, cancellationToken),
 			_ => Task.FromResult(CapabilityInvocationResult.Failed(ProtocolErrorCodes.CapabilityUnsupported,
 				$"The variables capability has no operation '{invocation.Operation}'."))
 		};
@@ -206,6 +208,30 @@ internal sealed class VariablesCapabilityHandler : ICapabilityHandler
 			.ConfigureAwait(false);
 
 		return Written(result);
+	}
+
+	private async Task<CapabilityInvocationResult> ValueOptionsAsync(
+		CapabilityInvocation invocation,
+		CancellationToken cancellationToken)
+	{
+		var arguments = Arguments<VariableValueOptionsArguments>(invocation);
+		var provider = OwnerOf(invocation.LocalId);
+		if (provider is null)
+		{
+			return CapabilityInvocationResult.Failed(ProtocolErrorCodes.CapabilityUnavailable,
+				$"No variable '{invocation.LocalId}' is registered in this plugin.");
+		}
+
+		var context = new VariableValueOptionsContext { LocalId = invocation.LocalId, Filter = arguments?.Filter };
+		var result = await provider.GetValueOptionsAsync(context, cancellationToken).ConfigureAwait(false);
+
+		return CapabilityInvocationResult.Ok(new DynamicOptionsResultDto
+		{
+			Options = [.. result.Options.Select(VariableDescriptorMapper.ToDto)],
+			AllowsCustomValue = result.AllowsCustomValue,
+			CacheSeconds = result.CacheSeconds,
+			Error = PluginText.ToWireOrNull(result.Error)
+		});
 	}
 
 	private async Task<CapabilityInvocationResult> DiscoverAsync(

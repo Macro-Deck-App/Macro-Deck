@@ -14,6 +14,9 @@ public class HostOptionsSourcesTests
 			Assert.That(HostOptionsSources.UserVariables, Is.EqualTo("macrodeck.user-variables"));
 			Assert.That(HostOptionsSources.Devices, Is.EqualTo("macrodeck.devices"));
 			Assert.That(HostOptionsSources.AndroidDevices, Is.EqualTo("macrodeck.adb-devices"));
+			Assert.That(HostOptionsSources.ApplicationNames, Is.EqualTo("macrodeck.application-names"));
+			Assert.That(HostOptionsSources.ApplicationPaths, Is.EqualTo("macrodeck.application-paths"));
+			Assert.That(HostOptionsSources.ApplicationBundleIds, Is.EqualTo("macrodeck.application-bundle-ids"));
 		});
 	}
 }

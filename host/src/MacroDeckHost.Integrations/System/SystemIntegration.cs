@@ -76,28 +76,32 @@ public sealed partial class SystemIntegration
 		VariableDefinition.Eager("system_focused_app", VariableType.Text)
 			with
 			{
-				DisplayName = AppStrings.Integrations.System.Variables.FocusedApp()
+				DisplayName = AppStrings.Integrations.System.Variables.FocusedApp(),
+				ValueOptionsSourceId = HostOptionsSources.ApplicationNames
 			};
 
 	private static readonly VariableDefinition _focusedAppPathVariable =
 		VariableDefinition.Eager("system_focused_app_path", VariableType.Text)
 			with
 			{
-				DisplayName = AppStrings.Integrations.System.Variables.FocusedAppPath()
+				DisplayName = AppStrings.Integrations.System.Variables.FocusedAppPath(),
+				ValueOptionsSourceId = HostOptionsSources.ApplicationPaths
 			};
 
 	private static readonly VariableDefinition _focusedAppBundleIdVariable =
 		VariableDefinition.Eager("system_focused_app_bundle_id", VariableType.Text)
 			with
 			{
-				DisplayName = AppStrings.Integrations.System.Variables.FocusedAppBundleId()
+				DisplayName = AppStrings.Integrations.System.Variables.FocusedAppBundleId(),
+				ValueOptionsSourceId = HostOptionsSources.ApplicationBundleIds
 			};
 
 	private static readonly VariableDefinition _focusedAppWindowStateVariable =
 		VariableDefinition.Eager("system_focused_app_window_state", VariableType.Text)
 			with
 			{
-				DisplayName = AppStrings.Integrations.System.Variables.FocusedAppWindowState()
+				DisplayName = AppStrings.Integrations.System.Variables.FocusedAppWindowState(),
+				ValueOptions = WindowStateOptions.All
 			};
 
 	private static readonly VariableDefinition _focusedAppInstancesVariable =

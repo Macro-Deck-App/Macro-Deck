@@ -1,3 +1,4 @@
+using MacroDeck.Sdk.Actions;
 using MacroDeck.Sdk.Variables;
 using MacroDeckHost.Domain.Entities;
 
@@ -37,7 +38,10 @@ public static class VariableDeclarationFactory
 			SemanticKind = Trimmed(definition.SemanticKind),
 			IsShareable = definition.IsShareable,
 			Attributes = Clamp(definition.Attributes),
-			Write = definition.Write
+			Write = definition.Write,
+			ValueOptions = ClampValueOptions(definition.ValueOptions),
+			ValueOptionsSourceId = Trimmed(definition.ValueOptionsSourceId),
+			HasDynamicValueOptions = definition.HasDynamicValueOptions
 		};
 	}
 
@@ -84,6 +88,22 @@ public static class VariableDeclarationFactory
 
 			clamped[entry.Key] = entry.Value;
 		}
+
+		return clamped.Count == 0 ? null : clamped;
+	}
+
+	private static List<ActionParameterOption>? ClampValueOptions(IReadOnlyList<ActionParameterOption>? options)
+	{
+		if (options is null || options.Count == 0)
+		{
+			return null;
+		}
+
+		var clamped = options
+			.Where(option => option is { Value: not null }
+				&& option.Value.Length <= VariableLimits.MaxValueOptionLength)
+			.Take(VariableLimits.MaxValueOptions)
+			.ToList();
 
 		return clamped.Count == 0 ? null : clamped;
 	}

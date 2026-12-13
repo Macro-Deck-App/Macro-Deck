@@ -70,6 +70,7 @@ anything else with `with { ... }`.
 | `Attributes` | Free-form strings, readable as `vars.x.<key>`. Not interpreted by the host. | `new Dictionary<string, string> { ["room"] = "office" }` |
 | `Configuration` | Groups the variable under one configured instance (two OBS connections). | `new VariableConfiguration(entryId, "Studio PC")` |
 | `IsShareable` | `false` keeps the variable on this Macro Deck: the user cannot share it with other Macro Decks, and one shared earlier is no longer served. Defaults to `true`. | `false` for a variable that mirrors another Macro Deck |
+| `ValueOptions`, `HasDynamicValueOptions` | Values the editor suggests when a condition or Switch case compares this variable - see [Suggested values](#suggested-values). | `[new ActionParameterOption { Value = "open" }]` |
 
 `SemanticKind` tells the host how to render a number; `Unit` is what it shows next to it:
 
@@ -88,6 +89,52 @@ declared. Use
 
 A provider may declare at most `VariableLimits.MaxEagerVariablesPerProvider` (256) eager variables; the
 host keeps the first 256 and logs an error. More than that belongs in [the catalog](#the-variable-catalog).
+
+## Suggested values
+
+When a user compares a variable to a value in an If condition or a Switch case, the editor can suggest
+values for it. A definition offers them in one of two ways:
+
+- `ValueOptions`: a fixed list of `ActionParameterOption`s (value plus optional localized label). The value
+  field becomes a pick list. Use it for a closed set such as a state.
+- `HasDynamicValueOptions = true`: the host calls `IVariableProvider.GetValueOptionsAsync` with a
+  `VariableValueOptionsContext` (the local id and what the user typed so far, in `Filter`) and shows the
+  answer while the user types. Use it for values that change, such as OBS scene names.
+
+```csharp
+public ValueTask<DynamicOptionsResult> GetValueOptionsAsync(
+	VariableValueOptionsContext context,
+	CancellationToken cancellationToken = default)
+{
+	var scenes = _scenes.Where(scene => context.Filter is null || scene.Contains(context.Filter));
+	return ValueTask.FromResult(new DynamicOptionsResult
+	{
+		Options = [.. scenes.Select(scene => new ActionParameterOption { Value = scene })],
+		AllowsCustomValue = true
+	});
+}
+```
+
+`ValueOptions` wins when a definition sets both. Suggestions only help the user pick: they are never used
+to validate a value, every comparison operator stays available, and a value outside the list still works.
+The default `GetValueOptionsAsync` answers no suggestions, and the host asks only definitions that set
+`HasDynamicValueOptions`. If the call fails or takes longer than about ten seconds the user just gets no
+suggestions. `ValueOptions` holds at most `VariableLimits.MaxValueOptions` (64) entries, and an entry whose
+value is longer than `VariableLimits.MaxValueOptionLength` (256) is dropped.
+
+A variable that holds an application can let Macro Deck answer instead: set `ValueOptionsSourceId` to one of
+the application ids in `HostOptionsSources` (`MacroDeck.Sdk.Actions`). Each suggests the applications running now, the ones recently in front
+and the ones the user's folders switch on, in the form the focused-application variables report them:
+
+| Id | Suggests |
+| --- | --- |
+| `HostOptionsSources.ApplicationNames` | Process names, like `system_focused_app` |
+| `HostOptionsSources.ApplicationPaths` | Full program paths, like `system_focused_app_path` |
+| `HostOptionsSources.ApplicationBundleIds` | Bundle ids, like `system_focused_app_bundle_id`; running apps on macOS only |
+
+The same ids work as an action parameter's `optionsSourceId`, see
+[Options Macro Deck answers](/features/actions/#options-macro-deck-answers). A Macro Deck that predates them
+offers no suggestions.
 
 ## Color variables
 
@@ -304,6 +351,9 @@ Assert.That(written!.Status, Is.EqualTo("Applied"));
 `GetAsync` and `SetAsync` take the local id, not the name. The
 [sample plugins](/introduction/samples-and-template/) test every variable they declare this way.
 
+`harness.Variables.GetValueOptionsAsync(localId, filter)` asks for suggested values the way the host does;
+the outcome carries a `DynamicOptionsResultDto`.
+
 `FakeIntegrationContext.Variables` counts `RequestRefreshAsync` and `NotifyDeclarationsChangedAsync` calls in
 `RefreshRequests` and `DeclarationChanges`, lists the ids of each `RequestDefinitionRefreshAsync` call in
 `DefinitionRefreshRequests`, and keeps what `BindAsync` recorded in `Bindings`. `RecordSample` adds a sample to every history window open on a
@@ -486,7 +536,7 @@ they travel in the operation arguments, which keeps a large catalog under `MaxDe
 provider with only a catalog or only on-demand variables therefore declares nothing; Macro Deck asks it for
 `describe` when it connects and offers its variables from then on, so it needs no announcement. See
 [the WebSocket reference](/reference/websocket/#capabilities) for the
-`describe`/`get`/`set`/`discover`/`resolve`/`subscribe` operations, the `variables`/`refresh` host operation
+`describe`/`get`/`set`/`discover`/`resolve`/`subscribe`/`options` operations, the `variables`/`refresh` host operation
 behind `RequestRefreshAsync` and `RequestDefinitionRefreshAsync` (with an optional `definitionIds` list), the
 `variables`/`bind` operation behind `BindAsync`, the `variables`/`history.open`, `history.read` and `history.close` operations
 behind `OpenHistoryAsync` (a plugin's window reads its samples once per second and ends with the

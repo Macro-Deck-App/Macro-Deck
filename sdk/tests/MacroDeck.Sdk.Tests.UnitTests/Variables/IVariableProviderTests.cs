@@ -57,6 +57,34 @@ public class VariableProviderTests
 	}
 
 	[Test]
+	public void A_declaration_that_mentions_no_value_suggestions_offers_none()
+	{
+		var declared = VariableDefinition.Eager("window_state", VariableType.Text);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(declared.ValueOptions, Is.Null);
+			Assert.That(declared.ValueOptionsSourceId, Is.Null);
+			Assert.That(declared.HasDynamicValueOptions, Is.False);
+		});
+	}
+
+	[Test]
+	public async Task GetValueOptionsAsync_defaults_to_no_suggestions_and_a_typeable_value()
+	{
+		IVariableProvider provider = new Plain([]);
+
+		var result = await provider.GetValueOptionsAsync(new VariableValueOptionsContext { LocalId = "cpu" });
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(result.Options, Is.Empty);
+			Assert.That(result.AllowsCustomValue, Is.True);
+			Assert.That(result.Error.IsEmpty, Is.True);
+		});
+	}
+
+	[Test]
 	public void VariablesDependOnConfiguration_defaults_to_false()
 	{
 		IVariableProvider provider = new Plain([]);

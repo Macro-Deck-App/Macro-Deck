@@ -1,3 +1,4 @@
+using MacroDeck.Sdk.Actions;
 using VariableWriteCapability = MacroDeck.Sdk.Variables.VariableWriteCapability;
 
 namespace MacroDeckHost.Domain.Entities;
@@ -24,4 +25,10 @@ public sealed record VariableDeclaration
 	public IReadOnlyDictionary<string, string>? Attributes { get; init; }
 
 	public VariableWriteCapability? Write { get; init; }
+
+	public IReadOnlyList<ActionParameterOption>? ValueOptions { get; init; }
+
+	public string? ValueOptionsSourceId { get; init; }
+
+	public bool HasDynamicValueOptions { get; init; }
 }

@@ -3,11 +3,13 @@ using MacroDeck.Plugin.Hosting.Capabilities;
 using MacroDeck.Plugin.Hosting.Capabilities.Variables;
 using MacroDeck.Plugin.Hosting.Tests.UnitTests.Support;
 using MacroDeck.Plugin.Protocol.Capabilities;
+using MacroDeck.Plugin.Protocol.Capabilities.Actions;
 using MacroDeck.Plugin.Protocol.Capabilities.Variables;
 using MacroDeck.Plugin.Protocol.Errors;
 using MacroDeck.Plugin.Protocol.Handshake;
 using MacroDeck.Plugin.Protocol.Serialization;
 using MacroDeck.Sdk;
+using MacroDeck.Sdk.Actions;
 using MacroDeck.Sdk.Variables;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -18,6 +20,8 @@ namespace MacroDeck.Plugin.Hosting.Tests.UnitTests;
 [TestFixture]
 public class VariablesCapabilityHandlerTests
 {
+	private static readonly string[] _windowStates = ["maximized", "minimized"];
+
 	private static ServiceProvider _services = null!;
 
 	[OneTimeSetUp]
@@ -60,6 +64,18 @@ public class VariablesCapabilityHandlerTests
 		return new VariableDefinition
 		{
 			Id = id, Name = name, Type = VariableType.Numeric, Materialization = VariableMaterialization.Eager
+		};
+	}
+
+	private static VariableDefinition Scene()
+	{
+		return new VariableDefinition
+		{
+			Id = "scene",
+			Name = "scene",
+			Type = VariableType.Text,
+			Materialization = VariableMaterialization.Eager,
+			HasDynamicValueOptions = true
 		};
 	}
 
@@ -177,6 +193,147 @@ public class VariablesCapabilityHandlerTests
 			Assert.That(payload.Variables[0].DecimalPlaces, Is.EqualTo(1));
 			Assert.That(payload.Variables[0].Write?.CommitOnRelease, Is.True);
 		});
+	}
+
+	[Test]
+	public async Task Describe_carries_the_value_suggestion_fields()
+	{
+		var integration = new TestVariableIntegration([
+			new VariableDefinition
+			{
+				Id = "window-state",
+				Name = "window_state",
+				Type = VariableType.Text,
+				Materialization = VariableMaterialization.Eager,
+				ValueOptions =
+				[
+					new ActionParameterOption { Value = "maximized", Label = "Maximized" },
+					new ActionParameterOption { Value = "minimized", Label = "Minimized" }
+				]
+			},
+			new VariableDefinition
+			{
+				Id = "focused-app",
+				Name = "focused_app",
+				Type = VariableType.Text,
+				Materialization = VariableMaterialization.Eager,
+				ValueOptionsSourceId = "host.applications"
+			},
+			new VariableDefinition
+			{
+				Id = "scene",
+				Name = "scene",
+				Type = VariableType.Text,
+				Materialization = VariableMaterialization.Eager,
+				HasDynamicValueOptions = true
+			},
+			Numeric("cpu_temp", "cpu-temp")
+		]);
+
+		var result = await Handler(integration).InvokeAsync(Invocation("*", "describe"), CancellationToken.None);
+		var variables = result.Data!.Value.Deserialize<VariableCatalogPayload>(PluginProtocolJson.Options)!
+			.Variables
+			.ToDictionary(variable => variable.Id!);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(variables["window-state"].ValueOptions?.Select(option => option.Value),
+				Is.EqualTo(_windowStates));
+			Assert.That(variables["window-state"].ValueOptions?[0].Label?.Literal, Is.EqualTo("Maximized"));
+			Assert.That(variables["focused-app"].ValueOptionsSourceId, Is.EqualTo("host.applications"));
+			Assert.That(variables["scene"].HasDynamicValueOptions, Is.True);
+			Assert.That(variables["cpu-temp"].ValueOptions, Is.Null);
+			Assert.That(variables["cpu-temp"].ValueOptionsSourceId, Is.Null);
+			Assert.That(variables["cpu-temp"].HasDynamicValueOptions, Is.False);
+		});
+	}
+
+	[Test]
+	public async Task Options_asks_the_owning_provider_and_answers_its_suggestions()
+	{
+		var integration = new SuggestingVariableIntegration([Scene()],
+			_ => new DynamicOptionsResult
+			{
+				Options =
+				[
+					new ActionParameterOption
+					{
+						Value = "Gaming",
+						Label = "Gaming scene",
+						Metadata = new Dictionary<string, string> { ["active"] = "true" }
+					}
+				],
+				AllowsCustomValue = false,
+				CacheSeconds = 15,
+				Error = "Connect to OBS first."
+			});
+
+		var result = await Handler(integration)
+			.InvokeAsync(Invocation("scene",
+					CapabilityOperations.Variables.Options,
+					new VariableValueOptionsArguments { Filter = "gam" }),
+				CancellationToken.None);
+
+		Assert.That(result.IsFailure, Is.False);
+		var options = result.Data!.Value.Deserialize<DynamicOptionsResultDto>(PluginProtocolJson.Options);
+		Assert.Multiple(() =>
+		{
+			Assert.That(integration.LastContext?.LocalId, Is.EqualTo("scene"));
+			Assert.That(integration.LastContext?.Filter, Is.EqualTo("gam"));
+			Assert.That(options!.Options, Has.Count.EqualTo(1));
+			Assert.That(options.Options[0].Value, Is.EqualTo("Gaming"));
+			Assert.That(options.Options[0].Label?.Literal, Is.EqualTo("Gaming scene"));
+			Assert.That(options.Options[0].Metadata?["active"], Is.EqualTo("true"));
+			Assert.That(options.AllowsCustomValue, Is.False);
+			Assert.That(options.CacheSeconds, Is.EqualTo(15));
+			Assert.That(options.Error?.Literal, Is.EqualTo("Connect to OBS first."));
+		});
+	}
+
+	[Test]
+	public async Task Options_without_arguments_asks_with_no_filter()
+	{
+		var integration = new SuggestingVariableIntegration([Scene()],
+			_ => new DynamicOptionsResult { Options = [], AllowsCustomValue = true });
+
+		var result = await Handler(integration)
+			.InvokeAsync(Invocation("scene", CapabilityOperations.Variables.Options), CancellationToken.None);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(result.IsFailure, Is.False);
+			Assert.That(integration.LastContext?.LocalId, Is.EqualTo("scene"));
+			Assert.That(integration.LastContext?.Filter, Is.Null);
+		});
+	}
+
+	[Test]
+	public async Task Options_of_a_provider_that_suggests_nothing_answers_an_empty_list_that_allows_custom_values()
+	{
+		var integration = new TestVariableIntegration([Numeric("cpu_temp", "cpu-temp")]);
+
+		var result = await Handler(integration)
+			.InvokeAsync(Invocation("cpu-temp", CapabilityOperations.Variables.Options), CancellationToken.None);
+
+		Assert.That(result.IsFailure, Is.False);
+		var options = result.Data!.Value.Deserialize<DynamicOptionsResultDto>(PluginProtocolJson.Options);
+		Assert.Multiple(() =>
+		{
+			Assert.That(options!.Options, Is.Empty);
+			Assert.That(options.AllowsCustomValue, Is.True);
+			Assert.That(options.Error, Is.Null);
+		});
+	}
+
+	[Test]
+	public async Task Options_of_an_unknown_local_id_is_unavailable()
+	{
+		var handler = Handler(new TestVariableIntegration([Numeric("cpu_temp", "cpu-temp")]));
+
+		var result = await handler.InvokeAsync(Invocation("nope", CapabilityOperations.Variables.Options),
+			CancellationToken.None);
+
+		Assert.That(result.Error!.Code, Is.EqualTo(ProtocolErrorCodes.CapabilityUnavailable));
 	}
 
 	[Test]
@@ -317,5 +474,47 @@ public class VariablesCapabilityHandlerTests
 		var written = result.Data!.Value.Deserialize<VariableSetResult>(PluginProtocolJson.Options);
 
 		Assert.That(written!.Status, Is.EqualTo(nameof(VariableWriteStatus.NotFound)));
+	}
+
+	private sealed class SuggestingVariableIntegration : IPluginIntegration, IVariableProvider
+	{
+		private readonly Func<VariableValueOptionsContext, DynamicOptionsResult> _suggest;
+
+		public SuggestingVariableIntegration(
+			IReadOnlyList<VariableDefinition> variables,
+			Func<VariableValueOptionsContext, DynamicOptionsResult> suggest)
+		{
+			Variables = variables;
+			_suggest = suggest;
+		}
+
+		public VariableValueOptionsContext? LastContext { get; private set; }
+
+		public IReadOnlyList<IActionDefinition> Actions { get; } = [];
+
+		public IReadOnlyList<VariableDefinition> Variables { get; }
+
+		public Task InitializeAsync(IIntegrationContext context)
+		{
+			return Task.CompletedTask;
+		}
+
+		public Task ShutdownAsync()
+		{
+			return Task.CompletedTask;
+		}
+
+		public ValueTask<VariableReading> ReadAsync(string localId, CancellationToken cancellationToken = default)
+		{
+			return ValueTask.FromResult(VariableReading.Unavailable);
+		}
+
+		public ValueTask<DynamicOptionsResult> GetValueOptionsAsync(
+			VariableValueOptionsContext context,
+			CancellationToken cancellationToken = default)
+		{
+			LastContext = context;
+			return ValueTask.FromResult(_suggest(context));
+		}
 	}
 }

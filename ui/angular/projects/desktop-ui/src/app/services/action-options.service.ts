@@ -146,6 +146,7 @@ export class ActionOptionsService {
       request.parameterName,
       request.eventId ?? '',
       request.eventParameterKind ?? '',
+      request.variableId ?? '',
       request.optionsSourceId ?? '',
       (request.widgetTypes ?? []).join(','),
       request.filter ?? '',

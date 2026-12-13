@@ -116,9 +116,9 @@ between. See [Keyboard and mouse](/guide/keyboard-and-mouse/).
 
 ### How do I do something only when a certain app is in front?
 
-Check the variable `system_focused_app`. Open the app once, read the value in [Variables](/guide/variables/)
-and compare against it in an **If / Else** block of your button, see [Actions](/guide/actions/) and
-[System](/guide/system/).
+Check the variable `system_focused_app` in an **If / Else** block of your button. The value field suggests the
+apps that run, the ones you had in front lately and the ones your folders switch on, so you can pick the app
+from the list, see [Actions](/guide/actions/) and [System](/guide/system/).
 
 ### How do I press a hotkey in a game or another app?
 
