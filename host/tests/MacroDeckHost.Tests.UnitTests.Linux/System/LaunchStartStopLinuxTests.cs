@@ -3,6 +3,7 @@ using System.Globalization;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 using MacroDeckHost.Platform.Applications;
+using MacroDeckHost.Platform.Native;
 using MacroDeckHost.Platform.Processes;
 
 namespace MacroDeckHost.Tests.UnitTests.Linux.System;
@@ -219,7 +220,7 @@ public class LaunchStartStopLinuxTests
 	{
 		var launcher = WriteBrowserLauncher("vivaldi");
 		var running = StartOutside(launcher);
-		await WaitForStarted(1);
+		await WaitForApplication(running);
 
 		await Press(launcher);
 
@@ -234,7 +235,7 @@ public class LaunchStartStopLinuxTests
 		var link = Path.Combine(_root, "vivaldi-stable");
 		File.CreateSymbolicLink(link, launcher);
 		var running = StartOutside(link);
-		await WaitForStarted(1);
+		await WaitForApplication(running);
 
 		await Press(launcher, "--profile-directory=Default --app-id=abcdefgh");
 
@@ -362,6 +363,20 @@ public class LaunchStartStopLinuxTests
 		var started = Started();
 		Assert.That(started, Has.Count.EqualTo(count), "the application was not started");
 		return started;
+	}
+
+	// The launcher writes its marker before it execs, and until then the process is still the shell.
+	private async Task WaitForApplication(int pid)
+	{
+		var application = PosixSpawn.CanonicalPath(_application);
+		for (var attempt = 0; attempt < 100 && LinuxProcesses.TryReadExecutable(pid) != application; attempt++)
+		{
+			await Task.Delay(50);
+		}
+
+		Assert.That(LinuxProcesses.TryReadExecutable(pid),
+			Is.EqualTo(application),
+			"the launcher never ran the application");
 	}
 
 	private static async Task WaitForFile(string file)
