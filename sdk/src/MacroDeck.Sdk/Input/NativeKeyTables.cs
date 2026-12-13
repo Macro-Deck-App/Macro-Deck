@@ -185,22 +185,45 @@ internal static class NativeKeyTables
 			return fixedKey;
 		}
 
-		if (translate((ushort)keyCode) is [var character]
-			&& char.ToUpperInvariant(character) is >= 'A' and <= 'Z' and var upper)
+		if (translate((ushort)keyCode) is [var character] && TryGetLetter(character, out var letter))
 		{
-			return KeyCode.A + (upper - 'A');
+			return letter;
 		}
 
 		return _byMacKeyCode.GetValueOrDefault(keyCode);
 	}
 
-	public static KeyCode FromLinux(int evdevCode)
+	public static KeyCode FromLinux(int evdevCode, uint keysym)
 	{
-		return evdevCode is >= 183 and <= 194
-			? KeyCode.F13 + (evdevCode - 183)
-			: _linuxKeys.TryGetValue(evdevCode, out var key)
-				? key
-				: _byScan.GetValueOrDefault(evdevCode);
+		if (evdevCode is >= 183 and <= 194)
+		{
+			return KeyCode.F13 + (evdevCode - 183);
+		}
+
+		if (_linuxKeys.TryGetValue(evdevCode, out var key))
+		{
+			return key;
+		}
+
+		if (!_byScan.TryGetValue(evdevCode, out var position))
+		{
+			return KeyCode.None;
+		}
+
+		// Latin letter keysyms equal their ASCII code.
+		return keysym <= 0x7F && TryGetLetter((char)keysym, out var letter) ? letter : position;
+	}
+
+	private static bool TryGetLetter(char character, out KeyCode letter)
+	{
+		if (char.ToUpperInvariant(character) is >= 'A' and <= 'Z' and var upper)
+		{
+			letter = KeyCode.A + (upper - 'A');
+			return true;
+		}
+
+		letter = KeyCode.None;
+		return false;
 	}
 
 	private static KeyCode FromWindowsPunctuation(int virtualKey, int scanCode, Func<int, int> scanCodeOf)

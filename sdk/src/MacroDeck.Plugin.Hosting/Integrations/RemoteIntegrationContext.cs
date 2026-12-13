@@ -9,6 +9,7 @@ using MacroDeck.Sdk.ConfigFlow;
 using MacroDeck.Sdk.Decks;
 using MacroDeck.Sdk.Events;
 using MacroDeck.Sdk.Http;
+using MacroDeck.Sdk.Input;
 using MacroDeck.Sdk.Limits;
 using MacroDeck.Sdk.Links;
 using MacroDeck.Sdk.Locale;
@@ -55,7 +56,8 @@ internal sealed class RemoteIntegrationContext(
 	RemoteMusicPlayerApi? musicPlayers = null,
 	RemoteDesktopNotifier? desktopNotifications = null,
 	PluginConnectionState? connectionState = null,
-	RemoteHostBrowser? browser = null) : IIntegrationContext
+	RemoteHostBrowser? browser = null,
+	RemoteKeyboardLayout? keyboardLayout = null) : IIntegrationContext
 {
 	public IVariableApi Variables { get; } = variables;
 
@@ -103,6 +105,9 @@ internal sealed class RemoteIntegrationContext(
 		desktopNotifications ?? (IDesktopNotifier)UnsupportedDesktopNotifier.Instance;
 
 	public IHostBrowser Browser { get; } = browser ?? (IHostBrowser)UnsupportedHostBrowser.Instance;
+
+	public IKeyboardLayoutApi KeyboardLayout { get; } =
+		keyboardLayout ?? (IKeyboardLayoutApi)UnavailableKeyboardLayout.Instance;
 
 	public HostRateLimits RateLimits => connectionState?.Limits?.ToHostRateLimits() ?? HostRateLimits.Unknown;
 }

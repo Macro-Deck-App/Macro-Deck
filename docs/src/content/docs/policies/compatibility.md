@@ -328,6 +328,11 @@ What did **not** need a major:
   `NativeKeys` members `IsPositional`, `TryGetWindowsScanCode`, `TryGetMacOsKeyCode` and
   `TryFromWindowsScanCode` are new SDK helpers. They need no host support: the option source ids are the
   values every Macro Deck already answers, and the name rules are the ones every Macro Deck already applies.
+- `NativeKeys.FromLinux(evdevCode, keysym)` is a new overload: it names a letter by the keysym the caller passes and
+  needs no host support. `FromLinux(evdevCode)` is unchanged. `IIntegrationContext` gained `KeyboardLayout`, a
+  default interface member answering `UnavailableKeyboardLayout.Instance` (no layout known), so an existing
+  implementation keeps compiling. Its values come from the push-only `keyboard-layout` host API; an older host
+  pushes nothing and an older SDK ignores the push.
 - `XkbNames` (`MacroDeck.Sdk.Input`) is a new SDK helper that needs no host support. Its keysym names,
   including the `U` form for a Unicode keysym without a name, and its trigger format are part of the
   contract: a name it returns for a key or keysym does not change.

@@ -508,6 +508,12 @@ public static class HostOperations
 		public static readonly IReadOnlyList<string> All = [];
 	}
 
+	/// <summary>The <c>keyboard-layout</c> host api is push-only, so it declares no operations.</summary>
+	public static class KeyboardLayout
+	{
+		public static readonly IReadOnlyList<string> All = [];
+	}
+
 	/// <summary>The <c>companion-devices</c> host api. Every operation is refused with
 	/// <c>COMPANION_DEVICES_NOT_ALLOWED</c> while the plugin's access is not <c>available</c>.</summary>
 	public static class CompanionDevices
@@ -606,7 +612,8 @@ public static class HostOperations
 			[HostApis.CompanionDevices] = CompanionDevices.All,
 			[HostApis.MusicPlayers] = MusicPlayers.All,
 			[HostApis.DesktopNotifications] = DesktopNotifications.All,
-			[HostApis.Browser] = Browser.All
+			[HostApis.Browser] = Browser.All,
+			[HostApis.KeyboardLayout] = KeyboardLayout.All
 		};
 
 	public static IReadOnlyList<string> For(string api)

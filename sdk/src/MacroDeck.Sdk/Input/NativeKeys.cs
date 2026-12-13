@@ -56,11 +56,29 @@ public static class NativeKeys
 	/// <summary>
 	/// Translates a Linux evdev code (<c>KEY_*</c> from <c>input-event-codes.h</c>). An evdev code names a
 	/// position, so letters follow US positions on every layout: on a German layout the Z-labeled key is
-	/// <see cref="KeyCode.Y" /> here.
+	/// <see cref="KeyCode.Y" /> here. Use <see cref="FromLinux(int, uint)" /> to name letters by the active layout.
 	/// </summary>
 	public static KeyCode FromLinux(int evdevCode)
 	{
-		return NativeKeyTables.FromLinux(evdevCode);
+		return NativeKeyTables.FromLinux(evdevCode, 0);
+	}
+
+	/// <summary>
+	/// Translates a Linux evdev code with the keysym the active layout produces for that key without modifiers, so
+	/// a letter names the key labeled with it: on a German layout evdev code 21 with keysym <c>z</c> is
+	/// <see cref="KeyCode.Z" />. A keysym that is no Latin letter (Cyrillic, Dvorak punctuation, <c>NoSymbol</c>)
+	/// keeps the US position, as <see cref="FromMacOs" /> does. Keys outside the letter, digit and punctuation block
+	/// ignore the keysym.
+	/// </summary>
+	/// <remarks>
+	/// Take the keysym from level 0 of the active layout, never from a state that tracks Shift or AltGr: with
+	/// libxkbcommon, <c>xkb_state_key_get_layout</c> and <c>xkb_keymap_key_get_syms_by_level</c> at level 0. The XKB
+	/// keycode is the evdev code plus 8. <see cref="IIntegrationContext.KeyboardLayout" /> answers it from the layout
+	/// Macro Deck reads, when it has one.
+	/// </remarks>
+	public static KeyCode FromLinux(int evdevCode, uint keysym)
+	{
+		return NativeKeyTables.FromLinux(evdevCode, keysym);
 	}
 
 	/// <summary>

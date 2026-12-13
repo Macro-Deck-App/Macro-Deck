@@ -273,6 +273,8 @@ which follows that culture until set. `harness.Context.Locale.ChangeLanguage(cul
 raises `LanguageChanged`, as Macro Deck does when the user picks another one - see
 [Reading the language](/features/localization/#reading-the-language). `harness.Context.Http.UserAgent` sets
 the User-Agent `IIntegrationContext.Http` and an injected `IHostHttp` report.
+`harness.Context.KeyboardLayout.LinuxKeysyms` sets the keysym per evdev code that `IIntegrationContext.KeyboardLayout`
+and an injected `IKeyboardLayoutApi` answer; it starts empty, like a Macro Deck that knows no layout.
 `harness.Context.RateLimits` is what `IIntegrationContext.RateLimits` reports, by default the budgets a real
 Macro Deck advertises; set it to test how your integration paces itself, see
 [Pacing calls to Macro Deck](/reference/plugin-hosting/#pacing-calls-to-macro-deck).

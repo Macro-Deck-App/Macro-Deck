@@ -20,6 +20,7 @@ using MacroDeck.Sdk.Android;
 using MacroDeck.Sdk.Batteries;
 using MacroDeck.Sdk.Devices;
 using MacroDeck.Sdk.Http;
+using MacroDeck.Sdk.Input;
 using MacroDeck.Sdk.Links;
 using MacroDeck.Sdk.Storage;
 using MacroDeck.Sdk.Identity;
@@ -534,6 +535,8 @@ public sealed class PluginHostBuilder
 		Services.TryAddSingleton<RemoteLocaleApi>();
 		Services.TryAddSingleton<RemoteHostHttp>();
 		Services.TryAddSingleton<IHostHttp>(provider => provider.GetRequiredService<RemoteHostHttp>());
+		Services.TryAddSingleton<RemoteKeyboardLayout>();
+		Services.TryAddSingleton<IKeyboardLayoutApi>(provider => provider.GetRequiredService<RemoteKeyboardLayout>());
 		Services.TryAddSingleton<RemoteCompanionDeviceApi>();
 		Services.TryAddSingleton<ICompanionDeviceApi>(provider
 			=> provider.GetRequiredService<RemoteCompanionDeviceApi>());

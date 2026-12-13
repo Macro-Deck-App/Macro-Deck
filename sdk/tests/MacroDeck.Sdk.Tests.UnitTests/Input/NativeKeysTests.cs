@@ -278,6 +278,42 @@ public class NativeKeysTests
 		Assert.That(NativeKeys.FromLinux(evdevCode), Is.EqualTo(KeyCode.None));
 	}
 
+	[TestCase(21, 0x7Au, KeyCode.Z, TestName = "German: the key labeled Z")]
+	[TestCase(44, 0x79u, KeyCode.Y, TestName = "German: the key labeled Y")]
+	[TestCase(16, 0x61u, KeyCode.A, TestName = "French: the key labeled A")]
+	[TestCase(30, 0x71u, KeyCode.Q, TestName = "French: the key labeled Q")]
+	[TestCase(17, 0x7Au, KeyCode.Z, TestName = "French: the key labeled Z")]
+	[TestCase(44, 0x77u, KeyCode.W, TestName = "French: the key labeled W")]
+	[TestCase(39, 0x6Du, KeyCode.M, TestName = "French: the key labeled M on the US semicolon position")]
+	[TestCase(21, 0x5Au, KeyCode.Z, TestName = "An uppercase keysym names the same letter")]
+	public void A_linux_letter_names_the_key_labeled_with_it(int evdevCode, uint keysym, KeyCode expected)
+	{
+		Assert.That(NativeKeys.FromLinux(evdevCode, keysym), Is.EqualTo(expected));
+	}
+
+	[TestCase(21, 0u, KeyCode.Y, TestName = "No keysym keeps the US position")]
+	[TestCase(16, 0x6CAu, KeyCode.Q, TestName = "Russian Cyrillic_shorti keeps the US position")]
+	[TestCase(16, 0x27u, KeyCode.Q, TestName = "Dvorak apostrophe keeps the US position")]
+	[TestCase(3, 0xE9u, KeyCode.D2, TestName = "French eacute on the digit row keeps the digit")]
+	[TestCase(2, 0x26u, KeyCode.D1, TestName = "French ampersand on the digit row keeps the digit")]
+	public void A_linux_key_that_types_no_latin_letter_keeps_its_us_position(
+		int evdevCode,
+		uint keysym,
+		KeyCode expected)
+	{
+		Assert.That(NativeKeys.FromLinux(evdevCode, keysym), Is.EqualTo(expected));
+	}
+
+	[TestCase(29, KeyCode.LeftControl)]
+	[TestCase(183, KeyCode.F13)]
+	[TestCase(59, KeyCode.F1)]
+	[TestCase(0, KeyCode.None)]
+	[TestCase(-1, KeyCode.None)]
+	public void A_linux_key_outside_the_main_block_ignores_the_keysym(int evdevCode, KeyCode expected)
+	{
+		Assert.That(NativeKeys.FromLinux(evdevCode, 0x61), Is.EqualTo(expected));
+	}
+
 	private static KeyCode Mac(int keyCode, Dictionary<ushort, string>? layout = null)
 	{
 		return NativeKeyTables.FromMacOs(keyCode, code => layout?.GetValueOrDefault(code));

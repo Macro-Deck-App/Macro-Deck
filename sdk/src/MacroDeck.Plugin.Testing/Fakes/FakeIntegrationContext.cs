@@ -8,6 +8,7 @@ using MacroDeck.Sdk.ConfigFlow;
 using MacroDeck.Sdk.Decks;
 using MacroDeck.Sdk.Events;
 using MacroDeck.Sdk.Http;
+using MacroDeck.Sdk.Input;
 using MacroDeck.Sdk.Limits;
 using MacroDeck.Sdk.Links;
 using MacroDeck.Sdk.Locale;
@@ -70,6 +71,7 @@ public sealed class FakeIntegrationContext : IIntegrationContext
 		Storage = new FakeIntegrationStorage();
 		Locale = new FakeLocaleApi();
 		Http = new FakeHostHttp();
+		KeyboardLayout = new FakeKeyboardLayout();
 		CompanionDevices = new FakeCompanionDeviceApi();
 		MusicPlayers = new FakeMusicPlayerApi();
 		DesktopNotifications = new FakeDesktopNotifier();
@@ -233,6 +235,12 @@ public sealed class FakeIntegrationContext : IIntegrationContext
 
 	/// <inheritdoc />
 	IHostHttp IIntegrationContext.Http => Http;
+
+	/// <summary>The Linux keyboard layout Macro Deck reports - see <see cref="FakeKeyboardLayout" />.</summary>
+	public FakeKeyboardLayout KeyboardLayout { get; }
+
+	/// <inheritdoc />
+	IKeyboardLayoutApi IIntegrationContext.KeyboardLayout => KeyboardLayout;
 
 	/// <summary>
 	/// The call budgets <see cref="IIntegrationContext.RateLimits" /> reports. Starts with the budgets a real

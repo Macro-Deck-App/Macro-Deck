@@ -62,6 +62,8 @@ internal sealed class HostStateCache
 
 	public event Action? LocaleChanged;
 
+	public event Action? KeyboardLayoutChanged;
+
 	public event Action? WidgetsChanged;
 
 	/// <summary>Applies one <c>host.state</c> push, replacing whatever was cached for its API.</summary>
@@ -128,6 +130,16 @@ internal sealed class HostStateCache
 			if (ApplyRevisioned(api, payload.Data))
 			{
 				LocaleChanged?.Invoke();
+			}
+
+			return;
+		}
+
+		if (string.Equals(api, Protocol.Callbacks.HostApis.KeyboardLayout, StringComparison.Ordinal))
+		{
+			if (ApplyRevisioned(api, payload.Data))
+			{
+				KeyboardLayoutChanged?.Invoke();
 			}
 
 			return;

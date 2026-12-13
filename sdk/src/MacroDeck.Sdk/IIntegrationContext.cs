@@ -6,6 +6,7 @@ using MacroDeck.Sdk.ConfigFlow;
 using MacroDeck.Sdk.Decks;
 using MacroDeck.Sdk.Events;
 using MacroDeck.Sdk.Http;
+using MacroDeck.Sdk.Input;
 using MacroDeck.Sdk.Limits;
 using MacroDeck.Sdk.Links;
 using MacroDeck.Sdk.Locale;
@@ -125,6 +126,13 @@ public interface IIntegrationContext
 	/// member, answer <see cref="DefaultHostHttp" />.
 	/// </summary>
 	IHostHttp Http => DefaultHostHttp.Instance;
+
+	/// <summary>
+	/// The keyboard layout Macro Deck reads on Linux, see <see cref="IKeyboardLayoutApi" />. A context from a Macro
+	/// Deck that does not report it, and any implementation that does not override this member, answer
+	/// <see cref="UnavailableKeyboardLayout" />.
+	/// </summary>
+	IKeyboardLayoutApi KeyboardLayout => UnavailableKeyboardLayout.Instance;
 
 	/// <summary>
 	/// The phones and tablets connected through the Companion app, see <see cref="ICompanionDeviceApi" />. In a plugin

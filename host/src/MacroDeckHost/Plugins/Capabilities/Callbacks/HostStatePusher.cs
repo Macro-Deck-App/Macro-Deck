@@ -6,6 +6,7 @@ using MacroDeckHost.Application.Adb;
 using MacroDeckHost.Application.Batteries;
 using MacroDeckHost.Application.Deck;
 using MacroDeckHost.Application.Events;
+using MacroDeckHost.Application.Keyboard;
 using MacroDeckHost.Application.MusicPlayer;
 using MacroDeckHost.Application.Network.Http;
 using MacroDeckHost.Application.Plugins;
@@ -41,7 +42,8 @@ public sealed class HostStatePusher(
 	PluginDesktopNotificationCallbacks? desktopNotifications = null,
 	IShellNotificationBridge? shellNotifications = null,
 	ILocaleApi? locale = null,
-	PluginBrowserCallbacks? browser = null) :
+	PluginBrowserCallbacks? browser = null,
+	IActiveKeyboardLayoutSource? keyboardLayout = null) :
 	INotificationHandler<FolderCreatedNotification>,
 	INotificationHandler<FolderUpdatedNotification>,
 	INotificationHandler<FolderDeletedNotification>,
@@ -88,6 +90,8 @@ public sealed class HostStatePusher(
 	private readonly Dictionary<string, bool> _desktopNotificationsPushed = new(StringComparer.Ordinal);
 	private readonly SemaphoreSlim _localePush = new(1, 1);
 	private long _localeRevision;
+	private readonly SemaphoreSlim _keyboardLayoutPush = new(1, 1);
+	private long _keyboardLayoutRevision;
 
 	public void Dispose()
 	{
@@ -99,6 +103,7 @@ public sealed class HostStatePusher(
 		_musicPlayersPush.Dispose();
 		_desktopNotificationsPush.Dispose();
 		_localePush.Dispose();
+		_keyboardLayoutPush.Dispose();
 		if (Volatile.Read(ref _subscribedToBindings) == 1)
 		{
 			if (shellNotifications is not null)
@@ -135,6 +140,11 @@ public sealed class HostStatePusher(
 			{
 				locale.LanguageChanged -= OnLanguageChanged;
 			}
+
+			if (keyboardLayout is not null)
+			{
+				keyboardLayout.Changed -= OnKeyboardLayoutChanged;
+			}
 		}
 	}
 
@@ -159,6 +169,11 @@ public sealed class HostStatePusher(
 			if (locale is not null)
 			{
 				locale.LanguageChanged += OnLanguageChanged;
+			}
+
+			if (keyboardLayout is not null)
+			{
+				keyboardLayout.Changed += OnKeyboardLayoutChanged;
 			}
 
 			if (companionDevices is not null)
@@ -193,7 +208,8 @@ public sealed class HostStatePusher(
 			PushMusicPlayersAsync(pluginId, cancellationToken),
 			PushDesktopNotificationsAsync(pluginId, true, cancellationToken),
 			PushLocaleAsync([pluginId], cancellationToken),
-			PushBrowserAsync(pluginId, cancellationToken));
+			PushBrowserAsync(pluginId, cancellationToken),
+			PushKeyboardLayoutAsync([pluginId], cancellationToken));
 	}
 
 	public ValueTask Handle(AdbSettingsChangedNotification notification, CancellationToken cancellationToken)
@@ -1002,6 +1018,66 @@ public sealed class HostStatePusher(
 		finally
 		{
 			_localePush.Release();
+		}
+	}
+
+	private void OnKeyboardLayoutChanged()
+	{
+		_ = BroadcastKeyboardLayoutAsync();
+	}
+
+	private async Task BroadcastKeyboardLayoutAsync()
+	{
+		try
+		{
+			var pluginIds = sessionRegistry.Snapshot()
+				.Where(session => session.State == PluginSessionState.Connected)
+				.Select(session => session.PluginId)
+				.Distinct(StringComparer.Ordinal)
+				.ToList();
+
+			await PushKeyboardLayoutAsync(pluginIds, CancellationToken.None);
+		}
+		catch (Exception exception) when (exception is not OutOfMemoryException)
+		{
+			logger.ForContext<HostStatePusher>().Error(exception, "Failed to push the keyboard layout to plugins");
+		}
+	}
+
+	// Same gate as the locale push: a push read before a layout switch never carries a higher revision than the
+	// one read after it.
+	private async Task<bool> PushKeyboardLayoutAsync(
+		IReadOnlyList<string> pluginIds,
+		CancellationToken cancellationToken)
+	{
+		if (keyboardLayout is not { IsSupported: true })
+		{
+			return false;
+		}
+
+		await _keyboardLayoutPush.WaitAsync(cancellationToken);
+		try
+		{
+			var keys = keyboardLayout.Current?
+					.OrderBy(entry => entry.Key)
+					.Select(entry => new KeyboardLayoutKeyDto { EvdevCode = entry.Key, Keysym = entry.Value })
+					.ToList()
+				?? [];
+			var envelope = BuildEnvelope(HostApis.KeyboardLayout,
+				new KeyboardLayoutStateDto { Revision = ++_keyboardLayoutRevision, LinuxKeys = keys });
+			var sent = false;
+			foreach (var pluginId in pluginIds)
+			{
+				sent |= await sessionRegistry.SendToPlugin(pluginId,
+					envelope with { Id = Guid.CreateVersion7().ToString() },
+					cancellationToken);
+			}
+
+			return sent;
+		}
+		finally
+		{
+			_keyboardLayoutPush.Release();
 		}
 	}
 

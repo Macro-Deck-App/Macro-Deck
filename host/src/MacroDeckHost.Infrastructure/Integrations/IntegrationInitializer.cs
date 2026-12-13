@@ -25,6 +25,7 @@ using MacroDeck.Sdk;
 using MacroDeck.Sdk.Companion;
 using MacroDeck.Sdk.Decks;
 using MacroDeck.Sdk.Http;
+using MacroDeck.Sdk.Input;
 using MacroDeck.Sdk.Locale;
 using MacroDeck.Sdk.Notifications;
 using MacroDeck.Sdk.Scripts;
@@ -91,6 +92,7 @@ public sealed class IntegrationInitializer
 	private readonly ICompanionDeviceApi? _companionDevices;
 	private readonly IDesktopNotifier? _desktopNotifications;
 	private readonly HostBrowserService? _browser;
+	private readonly IKeyboardLayoutApi? _keyboardLayout;
 
 	private readonly ConcurrentDictionary<string, byte> _attempted = new(StringComparer.Ordinal);
 
@@ -156,9 +158,11 @@ public sealed class IntegrationInitializer
 		IDesktopNotifier? desktopNotifications = null,
 		IWidgetDataWriter? widgetDataWriter = null,
 		ISvgUiResourceRasterizer? svgRasterizer = null,
-		HostBrowserService? browser = null)
+		HostBrowserService? browser = null,
+		IKeyboardLayoutApi? keyboardLayout = null)
 	{
 		_browser = browser;
+		_keyboardLayout = keyboardLayout;
 		_widgetDataWriter = widgetDataWriter;
 		_svgRasterizer = svgRasterizer;
 		_desktopNotifications = desktopNotifications;
@@ -264,7 +268,8 @@ public sealed class IntegrationInitializer
 			_companionDevices,
 			RenewMusicPlayerApi(integration.Id),
 			_desktopNotifications,
-			_browser?.ForIntegration(integration.Id));
+			_browser?.ForIntegration(integration.Id),
+			_keyboardLayout);
 
 		// IIntegration.IsInitialized has no setter, so it is the SDK's own word on whether initialization
 		// finished, not on whether it was attempted. Shutdown needs the latter to avoid leaking whatever a

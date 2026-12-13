@@ -142,12 +142,17 @@ public static class HostApis
 	/// </summary>
 	public const string Browser = "browser";
 
+	/// <summary>Push-only: the keyboard layout Macro Deck reads on Linux, as <see cref="KeyboardLayoutStateDto" />,
+	/// a revisioned <c>host.state</c> sent on registration and whenever the layout changes, only by a host that can
+	/// read one. It has no <c>host.invoke</c> operations. A host that predates it pushes nothing.</summary>
+	public const string KeyboardLayout = "keyboard-layout";
+
 	public static readonly IReadOnlyList<string> All =
 	[
 		Variables, UserVariables, Config, Deck, Scripts, Widgets, Notifications, ActionInteractions, Ui,
 		Devices, VariableValues, Layouts, FolderViews, WidgetTypes, EventBindings, ScreenSavers, Adb, Messaging,
 		IconPacks, VideoStreams, Colors, Batteries, Weather, Locale, Http, CompanionDevices, MusicPlayers,
-		DesktopNotifications, Browser
+		DesktopNotifications, Browser, KeyboardLayout
 	];
 
 	private static readonly HashSet<string> _known = new(All, StringComparer.Ordinal);
