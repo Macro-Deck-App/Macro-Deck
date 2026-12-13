@@ -69,4 +69,29 @@ describe('releaseNoteSections', () => {
   it('returns no sections for notes that are only a comment', () => {
     expect(shape('<!-- generated -->\n')).toEqual([]);
   });
+
+  it('lists the entries of a category GitHub collapses without showing its markup', () => {
+    const notes = [
+      '### 🧩 Plugin SDK and Protocol',
+      '<details>',
+      '<summary>2 pull requests</summary>',
+      '',
+      '* a',
+      '* b',
+      '',
+      '</details>',
+      '### ⬆️ Dependencies',
+      '<details>',
+      '<summary>1 pull request</summary>',
+      '',
+      '* c',
+      '',
+      '</details>',
+      '',
+      '**Full Changelog**: https://github.com/Macro-Deck-App/Macro-Deck/compare/v1...v2',
+    ].join('\n');
+
+    expect(shape(notes)).toEqual([['heading', 'list'], ['heading', 'list'], ['paragraph']]);
+    expect(JSON.stringify(releaseNoteSections(notes))).not.toMatch(/details|summary|pull request/);
+  });
 });

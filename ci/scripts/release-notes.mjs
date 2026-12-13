@@ -120,6 +120,10 @@ function entryLine({ number, title, url, author, credited }) {
   return `* ${title} ([#${number}](${url}))${credited ? ` by @${author}` : ''}`;
 }
 
+function blankLine(lines) {
+  return lines.at(-1) === '' ? [] : [''];
+}
+
 export function renderReleaseNotes({
   repository,
   version,
@@ -151,7 +155,8 @@ export function renderReleaseNotes({
     const entries = section.entries.map(entryLine);
     if (CollapsedCategories.test(section.title)) {
       const count = entries.length === 1 ? '1 pull request' : `${entries.length} pull requests`;
-      lines.push('<details>', `<summary>${count}</summary>`, '', ...entries, '', '</details>');
+      // An HTML block runs until a blank line, so without one the next heading is swallowed as raw text.
+      lines.push('<details>', `<summary>${count}</summary>`, '', ...entries, '', '</details>', '');
     } else {
       lines.push(...entries);
     }
@@ -159,13 +164,13 @@ export function renderReleaseNotes({
 
   if (carriedReleases.length > 0) {
     const links = carriedReleases.map((release) => `[${release}](https://github.com/${repository}/releases/tag/v${release})`);
-    lines.push('', `Also includes every change from ${joinWithAnd(links)}.`);
+    lines.push(...blankLine(lines), `Also includes every change from ${joinWithAnd(links)}.`);
   }
 
   const changelog = previousTag
     ? `https://github.com/${repository}/compare/${previousTag}...v${version}`
     : `https://github.com/${repository}/commits/v${version}`;
-  lines.push('', `**Full Changelog**: ${changelog}`);
+  lines.push(...blankLine(lines), `**Full Changelog**: ${changelog}`);
   return `${lines.join('\n')}\n`;
 }
 
