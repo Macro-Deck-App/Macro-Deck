@@ -276,6 +276,12 @@ public sealed record UiTextRun : UiComponentLeaf
 	/// box or its fit. Absent or zero draws no outline.</summary>
 	public UiSize StrokeWidth { get; init; }
 
+	/// <summary>How a change of the run's colour, from <see cref="Color" /> or <see cref="Role" />, is drawn -
+	/// see <see cref="UiTransition" />. A theme switch moves a role's colour the same way. Absent means the
+	/// new colour replaces the old one. Every other property, a span's own colour included, changes at
+	/// once.</summary>
+	public UiValue<UiTransition> Transition { get; init; }
+
 	/// <inheritdoc />
 	public override string Type => UiComponents.Text;
 
@@ -301,6 +307,7 @@ public sealed record UiTextRun : UiComponentLeaf
 		properties.Set(UiComponentProperties.Shadow, Shadow);
 		properties.Set(UiComponentProperties.StrokeColor, StrokeColor);
 		properties.Set(UiComponentProperties.StrokeWidth, StrokeWidth.Value);
+		properties.Set(UiComponentProperties.Transition, Transition);
 	}
 }
 
@@ -1219,12 +1226,18 @@ public sealed record UiTransform : UiComponentContainer
 	/// <summary>The same down the element's own height. Absent means <c>0</c>.</summary>
 	public UiValue<double> OffsetY { get; init; }
 
+	/// <summary>How a change of <see cref="Rotation" />, <see cref="Zoom" />, <see cref="OffsetX" /> or
+	/// <see cref="OffsetY" /> is drawn - see <see cref="UiTransition" />. Absent means the content jumps to
+	/// the new values. The pivot changes at once.</summary>
+	public UiValue<UiTransition> Transition { get; init; }
+
 	/// <inheritdoc />
 	protected internal override void DeclareProperties(UiPropertyDeclaration properties)
 	{
 		ArgumentNullException.ThrowIfNull(properties);
 
 		base.DeclareProperties(properties);
+		properties.Set(UiComponentProperties.Transition, Transition);
 		properties.Set(UiComponentProperties.Rotation, Rotation);
 		properties.Set(UiComponentProperties.OriginX, OriginX);
 		properties.Set(UiComponentProperties.OriginY, OriginY);

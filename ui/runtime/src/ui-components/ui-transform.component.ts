@@ -4,6 +4,7 @@ import { nodeNumber } from '../ui-framework/node-properties.util';
 import type { UiComponentDefinition } from '../ui-framework/component-registry';
 import type { UiNode } from '../ui-framework/ui-node.interface';
 import { bindPressGesture, createPressGestureState, PressGestureState, releasePressGesture } from './press-gesture';
+import { transitionCss, VALUE_EASED_CLASS, valueTransitionOf } from './value-transition';
 
 export interface UiTransformState {
   press: PressGestureState | null;
@@ -14,13 +15,14 @@ function finiteNumber(node: UiNode, key: string): number | undefined {
   return value !== undefined && Number.isFinite(value) ? value : undefined;
 }
 
-function transformOf(node: UiNode): { transform: string; origin: string } | null {
+function transformOf(node: UiNode, eased: boolean): { transform: string; origin: string } | null {
   const rotation = finiteNumber(node, UiComponentProperties.Rotation) ?? 0;
   const requestedZoom = finiteNumber(node, UiComponentProperties.Zoom);
   const zoom = requestedZoom !== undefined && requestedZoom > 0 ? requestedZoom : 1;
   const offsetX = finiteNumber(node, UiComponentProperties.OffsetX) ?? 0;
   const offsetY = finiteNumber(node, UiComponentProperties.OffsetY) ?? 0;
-  if (rotation === 0 && zoom === 1 && offsetX === 0 && offsetY === 0) return null;
+  // An eased transform writes identity too, so the way back keeps its pivot and interpolates function by function.
+  if (!eased && rotation === 0 && zoom === 1 && offsetX === 0 && offsetY === 0) return null;
 
   const originX = finiteNumber(node, UiComponentProperties.OriginX) ?? 0.5;
   const originY = finiteNumber(node, UiComponentProperties.OriginY) ?? 0.5;
@@ -49,10 +51,12 @@ export const uiTransformComponent: UiComponentDefinition<UiTransformState> = {
 
   paint(node, ctx) {
     const element = ctx.element as HTMLElement;
-    ctx.setClassName(element, 'widget-transform');
+    const transition = valueTransitionOf(node);
+    ctx.setClassName(element, transition === null ? 'widget-transform' : `widget-transform ${VALUE_EASED_CLASS}`);
     ctx.sizeTo(element, ctx.box);
+    ctx.setStyle(element, 'transition', transitionCss(transition, ['transform', '-webkit-transform']));
 
-    const transform = transformOf(node);
+    const transform = transformOf(node, transition !== null);
     // The web client's browser floor (Chrome 30, Android 4.4) only knows the prefixed names.
     for (const prefix of ['', '-webkit-']) {
       ctx.setStyle(element, `${prefix}transform`, transform?.transform ?? null);

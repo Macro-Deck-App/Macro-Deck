@@ -26,8 +26,9 @@ namespace MacroDeck.Ui.Components;
 ///
 /// <para>
 /// <b>Any wrapper member assigned</b> (<see cref="Padding" />, <see cref="Opacity" />, <see cref="Clip" />,
-/// <see cref="Mask" />, <see cref="Frame" />): a <see cref="UiComponents.Modifier" /> node is emitted with its
-/// own id from <see cref="UiElement.Key" />, carrying the wrapper properties, the node modifiers as its own
+/// <see cref="Mask" />, <see cref="Frame" />, <see cref="Transition" />): a
+/// <see cref="UiComponents.Modifier" /> node is emitted with its own id from <see cref="UiElement.Key" />,
+/// carrying the wrapper properties, the node modifiers as its own
 /// <see cref="UiComponentProperties.Modifiers" /> and the handlers. Its child must not set
 /// <see cref="UiComponentContainer.MainSize" />, <see cref="UiComponentContainer.Fill" />,
 /// <see cref="UiComponentContainer.ColumnSpan" /> or <see cref="UiComponentContainer.RowSpan" />, since a
@@ -92,11 +93,21 @@ public sealed record UiModifier : UiComponentContainer
 	/// <summary>Size constraints on the wrapper. A wrapper member.</summary>
 	public UiValue<UiFrame> Frame { get; init; }
 
+	/// <summary>How a change of <see cref="Opacity" />, the dimming of <see cref="Disabled" /> included, is
+	/// drawn, and how the wrapper appears and leaves - see <see cref="UiTransition" />. A wrapper member, so
+	/// assigning it alone wraps any element in a node that fades in and out. Absent means changes jump.</summary>
+	public UiValue<UiTransition> Transition { get; init; }
+
 	/// <inheritdoc />
 	public override string Type => UiComponents.Modifier;
 
 	internal bool IsWrapper
-		=> Padding.IsDeclared || Opacity.IsDeclared || Clip.IsDeclared || Mask.IsDeclared || Frame.IsDeclared;
+		=> Padding.IsDeclared
+			|| Opacity.IsDeclared
+			|| Clip.IsDeclared
+			|| Mask.IsDeclared
+			|| Frame.IsDeclared
+			|| Transition.IsDeclared;
 
 	/// <inheritdoc />
 	protected internal override void DeclareProperties(UiPropertyDeclaration properties)
@@ -110,6 +121,7 @@ public sealed record UiModifier : UiComponentContainer
 		properties.Set(UiComponentProperties.Clip, Clip);
 		properties.Set(UiComponentProperties.Mask, Mask);
 		properties.Set(UiComponentProperties.Frame, Frame);
+		properties.Set(UiComponentProperties.Transition, Transition);
 	}
 
 	internal void CollectSafeMembers(List<UiModifierMember> into)

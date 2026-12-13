@@ -783,10 +783,31 @@
   border-radius: 4px;
 }
 
+@keyframes widget-enter {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes widget-exit {
+  to {
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .widget-image-incoming,
   .widget-artwork-incoming {
     animation: none;
+  }
+
+  .widget-value-eased {
+    transition: none !important;
+  }
+
+  [data-ui-entering],
+  [data-ui-leaving] {
+    animation: none !important;
   }
 
   .widget-button,

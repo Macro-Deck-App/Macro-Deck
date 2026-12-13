@@ -48,6 +48,7 @@ profile's rule decides which of the two a new feature is. [Modifiers](/ui/compon
 | `interaction` on `ui.slider` (`relative`) | A property | Ignores it and keeps the absolute drag: a press jumps the level to the pointer, and a tap sends `change`. |
 | `origin` on `ui.slider` | A property | Ignores it and fills from the track's start, without the origin tick. The level and events are the same either way. |
 | `ui.modifier` (padding, opacity, clip, mask, frame), component version 1 | A type | Draws the node's explicit `fallback`; without one, none of the wrapped content (Macro Deck's renderer shows a faint placeholder box). No fallback is invented for you. |
+| `transition` on `ui.transform`, `ui.modifier` and `ui.text` (`{"duration","easing"}`) | A property | Ignores it and jumps to each new value; a node appears and leaves at once. A reader that draws still pictures, such as a hardware key, draws the new value. See [Transitions](/ui/concepts/transitions/). |
 | `trackColor` on `ui.gauge` | A property | Ignores it and draws the theme's track colour, so the ring still reads. |
 | `shadow`, `strokeColor` and `strokeWidth` on `ui.text` | Properties | Ignores them: keeps its own legibility shadow and draws no outline, so the text still reads. |
 | `spans` on `ui.text` | A property | Ignores it and draws `text`, which the producer keeps the plain equivalent of the spans: the same words, each image as its alt text, on one font and colour. |

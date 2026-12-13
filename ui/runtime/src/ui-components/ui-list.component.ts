@@ -42,7 +42,7 @@ function lastRevealedIndex(element: HTMLElement, horizontal: boolean, skip: Elem
   let index = 0;
   for (let at = 0; at < element.children.length; at++) {
     const child = element.children[at] as HTMLElement;
-    if (child === skip) continue;
+    if (child === skip || !child.hasAttribute('data-node-id')) continue;
     if ((horizontal ? child.offsetLeft : child.offsetTop) <= end) last = index;
     index++;
   }

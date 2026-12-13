@@ -8,7 +8,7 @@ which members you set, because the two halves degrade differently on an older re
 
 - **The `modifiers` property** carries the members that change no geometry. It sits on the wrapped node
   itself, and a reader that does not know it ignores it and draws the node plainer.
-- **The `ui.modifier` type** carries padding, opacity, clip, mask and frame. Ignoring any of them would
+- **The `ui.modifier` type** carries padding, opacity, clip, mask, frame and transition. Ignoring any of them would
   draw something wrong or move its siblings, so they are a negotiated type: an older reader draws your
   explicit `Fallback`, and there is no default one. Without a fallback, an older reader draws none of the
   wrapped content (Macro Deck's own renderer shows a faint placeholder box in its place) - see
@@ -260,7 +260,12 @@ stack, button or list, `background` and `radius` replace the component's own bac
 | `Clip` (`clip`) | `bounds`, `circle`, `capsule` | Nothing is clipped |
 | `Mask` (`mask`) | a linear or radial gradient of `{"offset","opacity"}` stops | No mask |
 | `Frame` (`frame`) | `width`, `height`, `minWidth`, `maxWidth`, `minHeight`, `maxHeight` lengths, `aspectRatio` greater than `0` | The box the parent hands it |
+| `Transition` (`transition`) | `UiTransition`: `{"duration","easing"}` | Changes jump |
 | `MainSize` (`mainSize`), `Fill` (`fill`), `Answer` (`answer`) | - | Shared with every container - see [Stack and layer](/ui/components/stack-and-layer/#shared-with-every-container). |
+
+`Transition` draws a change of `opacity`, the dimming of `disabled` included, over its duration, and fades
+the wrapper in and out as it appears and leaves. Set alone, it wraps any element in a node that fades. See
+[Transitions](/ui/concepts/transitions/).
 
 The wrapper node may also carry `modifiers` and `events`. Enum values live in `UiComponentClips` and
 `UiComponentBorderLines`.

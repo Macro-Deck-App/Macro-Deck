@@ -28,6 +28,7 @@ import { MODIFIER_BORDER_PART, planNodeModifiers, UiModifierPlan } from './node-
 import { bindNodeGestures } from './node-gesture-recognizer';
 import { bindNodePointers } from './node-pointer-tracker';
 import { UiComponents } from '../ui-components/ui-component-types';
+import { prefersReducedMotion, UiValueTransition, valueTransitionOf } from '../ui-components/value-transition';
 
 export interface UiNodeRenderHandle {
   element(): Element | null;
@@ -50,6 +51,53 @@ export interface UiNodeRenderOptions {
   registry?: UiComponentRegistry;
 
   timers?: UiRenderTimers;
+}
+
+interface ScopedRenderHandle extends UiNodeRenderHandle {
+  node(): UiNode;
+  enter(transition: UiValueTransition): void;
+}
+
+interface LeavingChild {
+  key: string;
+  finish: () => void;
+}
+
+const ENTER_ANIMATION = 'widget-enter';
+const EXIT_ANIMATION = 'widget-exit';
+const LEAVING_ATTRIBUTE = 'data-ui-leaving';
+const ENTERING_ATTRIBUTE = 'data-ui-entering';
+const ANIMATION_END_EVENTS = ['animationend', 'webkitAnimationEnd'];
+const ANIMATION_BACKSTOP_MS = 100;
+const FOCUSABLE = 'a[href], button, input, select, textarea, [tabindex], [contenteditable]';
+
+function isLeaving(node: Node | null): boolean {
+  return node !== null && node.nodeType === 1 && (node as Element).hasAttribute(LEAVING_ATTRIBUTE);
+}
+
+function nextLive(node: Node | null): Node | null {
+  let current = node;
+  while (isLeaving(current)) current = current!.nextSibling;
+  return current;
+}
+
+function writeAnimation(element: HTMLElement, name: string, transition: UiValueTransition, fill: string | null): void {
+  for (const prefix of ['', '-webkit-']) {
+    element.style.setProperty(`${prefix}animation-name`, name);
+    element.style.setProperty(`${prefix}animation-duration`, `${transition.durationMs}ms`);
+    element.style.setProperty(`${prefix}animation-timing-function`, transition.curve);
+    if (fill !== null) element.style.setProperty(`${prefix}animation-fill-mode`, fill);
+  }
+}
+
+function onOwnAnimationEnd(element: Element, name: string, done: () => void): () => void {
+  const listener = (event: Event) => {
+    if (event.target === element && (event as AnimationEvent).animationName === name) done();
+  };
+  for (const type of ANIMATION_END_EVENTS) element.addEventListener(type, listener);
+  return () => {
+    for (const type of ANIMATION_END_EVENTS) element.removeEventListener(type, listener);
+  };
 }
 
 function px(value: number | null | undefined): string {
@@ -88,7 +136,7 @@ function renderInScope(
   parentDisabled: () => boolean,
   parentInsideButton: () => boolean,
   inheritedTreeRoot: boolean | undefined,
-): UiNodeRenderHandle {
+): ScopedRenderHandle {
   function setStyle(element: HTMLElement | SVGElement, name: string, value: string | null): void {
     if (writeStyle(element, name, value)) scope.markDirty();
   }
@@ -114,8 +162,11 @@ function renderInScope(
   const isTreeRoot = inheritedTreeRoot ?? (typeof container.closest !== 'function'
     || container.closest('[data-node-id]') === null);
   let root: HTMLElement | SVGElement | null = null;
-  let children: UiNodeRenderHandle[] = [];
+  let children: ScopedRenderHandle[] = [];
   let childKeys: string[] = [];
+  let painted = false;
+  let leaving: LeavingChild[] = [];
+  let endEnter: (() => void) | null = null;
   const parts: { [name: string]: HTMLElement | SVGElement } = {};
 
   let renderNode: UiNode = node;
@@ -150,6 +201,79 @@ function renderInScope(
     for (let index = 0; index < children.length; index++) children[index].destroy();
     children = [];
     childKeys = [];
+    while (leaving.length > 0) leaving[0].finish();
+  }
+
+  function enter(transition: UiValueTransition): void {
+    if (root === null || prefersReducedMotion()) return;
+    const element = root as HTMLElement;
+    if (endEnter !== null) endEnter();
+    setAttribute(element, ENTERING_ATTRIBUTE, '');
+    setStyle(element, 'animation-name', ENTER_ANIMATION);
+    setStyle(element, 'animation-duration', `${transition.durationMs}ms`);
+    setStyle(element, 'animation-timing-function', transition.curve);
+    let timer: unknown = null;
+    let unlisten: (() => void) | null = null;
+    const done = () => {
+      if (endEnter !== done) return;
+      endEnter = null;
+      timers.clear(timer);
+      if (unlisten !== null) unlisten();
+      setAttribute(element, ENTERING_ATTRIBUTE, null);
+      setStyle(element, 'animation-name', null);
+      setStyle(element, 'animation-duration', null);
+      setStyle(element, 'animation-timing-function', null);
+    };
+    endEnter = done;
+    unlisten = onOwnAnimationEnd(element, ENTER_ANIMATION, done);
+    timer = timers.set(done, transition.durationMs + ANIMATION_BACKSTOP_MS);
+  }
+
+  function leave(child: ScopedRenderHandle, key: string, parent: Element): void {
+    const transition = valueTransitionOf(child.node());
+    const element = child.element() as HTMLElement | null;
+    // Measured against the parent, so a ghost is only drawn where absolute offsets mean the same box.
+    if (transition === null || element === null || element.parentNode !== parent
+      || element.offsetParent !== parent || prefersReducedMotion()) return;
+
+    const ghost = element.cloneNode(true) as HTMLElement;
+    const stripped = ([ghost] as Element[]).concat(Array.prototype.slice.call(ghost.querySelectorAll('[data-node-id]')));
+    for (const node of stripped) {
+      node.removeAttribute('data-node-id');
+      node.removeAttribute('data-node-type');
+    }
+    const focusable = Array.prototype.slice.call(ghost.querySelectorAll(FOCUSABLE)) as Element[];
+    for (const node of focusable) node.setAttribute('tabindex', '-1');
+    ghost.setAttribute(LEAVING_ATTRIBUTE, '');
+    ghost.setAttribute('aria-hidden', 'true');
+    ghost.setAttribute('inert', '');
+    ghost.removeAttribute(ENTERING_ATTRIBUTE);
+    const style = ghost.style;
+    style.setProperty('position', 'absolute');
+    style.setProperty('left', px(element.offsetLeft));
+    style.setProperty('top', px(element.offsetTop));
+    style.setProperty('right', 'auto');
+    style.setProperty('bottom', 'auto');
+    style.setProperty('width', px(element.offsetWidth));
+    style.setProperty('height', px(element.offsetHeight));
+    style.setProperty('margin', '0');
+    style.setProperty('pointer-events', 'none');
+    writeAnimation(ghost, EXIT_ANIMATION, transition, 'forwards');
+    parent.insertBefore(ghost, element);
+
+    let timer: unknown = null;
+    const entry: LeavingChild = { key, finish: () => undefined };
+    const unlisten = onOwnAnimationEnd(ghost, EXIT_ANIMATION, () => entry.finish());
+    entry.finish = () => {
+      const at = leaving.indexOf(entry);
+      if (at < 0) return;
+      leaving.splice(at, 1);
+      timers.clear(timer);
+      unlisten();
+      if (ghost.parentNode) ghost.parentNode.removeChild(ghost);
+    };
+    timer = timers.set(() => entry.finish(), transition.durationMs + ANIMATION_BACKSTOP_MS);
+    leaving.push(entry);
   }
 
   function clearTimeTick(): void {
@@ -169,6 +293,7 @@ function renderInScope(
     releaseChildren();
     clearTimeTick();
     dropFit();
+    if (endEnter !== null) endEnter();
     if (activeDefinition?.release) activeDefinition.release(ctx);
     if (releaseGestures !== null) releaseGestures();
     releaseGestures = null;
@@ -180,6 +305,7 @@ function renderInScope(
     }
     if (root !== null && root.parentNode) root.parentNode.removeChild(root);
     root = null;
+    painted = false;
     activeDefinition = undefined;
     componentState = undefined;
   }
@@ -248,9 +374,10 @@ function renderInScope(
     // Where this run of children starts, so new ones land among them rather than after whatever the
     // node paints around them - a button's artwork sits before its children, its tint after them.
     const first = children.length > 0 ? children[0].element() : null;
-    const before = first === null ? null : first.previousSibling;
+    let before = first === null ? null : first.previousSibling;
+    while (isLeaving(before)) before = before!.previousSibling;
 
-    const reusable: { [key: string]: UiNodeRenderHandle } = {};
+    const reusable: { [key: string]: ScopedRenderHandle } = {};
     for (let index = 0; index < children.length; index++) {
       // A duplicate key would shadow the first holder, which then never gets destroyed below.
       if (!Object.prototype.hasOwnProperty.call(reusable, childKeys[index])) {
@@ -261,13 +388,18 @@ function renderInScope(
     const wanted: { [key: string]: true } = {};
     for (let index = 0; index < keys.length; index++) wanted[keys[index]] = true;
 
+    for (let index = leaving.length - 1; index >= 0; index--) {
+      if (wanted[leaving[index].key]) leaving[index].finish();
+    }
+
     for (let index = 0; index < children.length; index++) {
       if (!wanted[childKeys[index]] || reusable[childKeys[index]] !== children[index]) {
+        if (painted && !wanted[childKeys[index]]) leave(children[index], childKeys[index], parent);
         children[index].destroy();
       }
     }
 
-    const next: UiNodeRenderHandle[] = [];
+    const next: ScopedRenderHandle[] = [];
     for (let index = 0; index < entries.length; index++) {
       const entry = entries[index];
       const existing = reusable[keys[index]];
@@ -279,9 +411,12 @@ function renderInScope(
         continue;
       }
 
-      next.push(renderInScope(
+      const created = renderInScope(
         parent, entry.child, entry.box, entry.crossExtent, basis, containerOf(entry), host, registry, timers, scope, isDisabled,
-        insideButton, activeDefinition?.transparentRoot ? isTreeRoot : undefined));
+        insideButton, activeDefinition?.transparentRoot ? isTreeRoot : undefined);
+      const transition = painted ? valueTransitionOf(created.node()) : null;
+      if (transition !== null) created.enter(transition);
+      next.push(created);
     }
 
     let cursor: Node | null = before;
@@ -289,7 +424,7 @@ function renderInScope(
       const element = next[index].element();
       if (element === null) continue;
 
-      const expected = cursor === null ? parent.firstChild : cursor.nextSibling;
+      const expected = nextLive(cursor === null ? parent.firstChild : cursor.nextSibling);
       // Moving an element that is already where it belongs would take it out of the document and put it
       // back, which is exactly what this exists to avoid.
       if (element !== expected) parent.insertBefore(element, expected);
@@ -439,6 +574,7 @@ function renderInScope(
 
     paintWithFits(current, definition, type);
     scheduleTimeTick(current, definition);
+    painted = true;
   }
 
   render(node, box, crossExtent);
@@ -447,6 +583,12 @@ function renderInScope(
     element(): Element | null {
       return root;
     },
+
+    node(): UiNode {
+      return renderNode;
+    },
+
+    enter,
 
     update(
       nextNode: UiNode,

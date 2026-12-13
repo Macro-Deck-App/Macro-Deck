@@ -465,6 +465,36 @@ public static class UiComponentImageTransitions
 }
 
 /// <summary>
+/// The curve a <see cref="UiTransition" /> follows from the value shown to the new one.
+///
+/// <para>
+/// <b>The curves are normative</b>, for the reason <see cref="UiComponentImageTransitions.Crossfade" />'s
+/// timing is: two readers that disagree on them animate visibly differently. Each is a cubic Bezier from
+/// <c>(0, 0)</c> to <c>(1, 1)</c> with the two control points given below, the same curves CSS names
+/// <c>linear</c>, <c>ease-in</c>, <c>ease-out</c> and <c>ease-in-out</c>. A reader draws an easing it does not
+/// know as <see cref="Linear" />.
+/// </para>
+/// </summary>
+public static class UiComponentEasings
+{
+	/// <summary>Constant speed: control points <c>(0, 0)</c> and <c>(1, 1)</c>.</summary>
+	public const string Linear = "linear";
+
+	/// <summary>Starts slowly and ends at full speed: <c>(0.42, 0)</c> and <c>(1, 1)</c>.</summary>
+	public const string EaseIn = "easeIn";
+
+	/// <summary>Starts at full speed and settles: <c>(0, 0)</c> and <c>(0.58, 1)</c>. The default of
+	/// <see cref="UiTransition.Of" />.</summary>
+	public const string EaseOut = "easeOut";
+
+	/// <summary>Starts and ends slowly: <c>(0.42, 0)</c> and <c>(0.58, 1)</c>.</summary>
+	public const string EaseInOut = "easeInOut";
+
+	/// <summary>The easings this profile ships.</summary>
+	public static readonly IReadOnlyList<string> WellKnown = [Linear, EaseIn, EaseOut, EaseInOut];
+}
+
+/// <summary>
 /// How round a button draws its own corners.
 ///
 /// <para>

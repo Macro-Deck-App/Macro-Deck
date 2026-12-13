@@ -63,6 +63,22 @@ unrotated axes. These are the same keys a [button](/ui/components/button/) frame
 button the artwork scales about its own centre within the ranges listed there, here it scales about the
 pivot and any finite value is allowed.
 
+## Animating a change
+
+```csharp
+new UiTransform
+{
+    Key = "line",
+    OffsetY = UiValue.From(() => slot.Value),
+    Transition = UiTransition.Of(TimeSpan.FromMilliseconds(600), UiComponentEasings.EaseOut),
+    Children = [words],
+}
+```
+
+With `Transition`, the reader moves the content to a new `OffsetY` over 600 ms itself, so one patch per
+change is enough. Rotation, zoom and both offsets are animated; the pivot changes at once. See
+[Transitions](/ui/concepts/transitions/).
+
 ## Nesting
 
 ```csharp
@@ -81,6 +97,7 @@ Nested transforms compose.
 | `Zoom` (`zoom`) | `double`, multiplier | `1` | Scales the content about the pivot; a value not greater than `0` means `1`. |
 | `OffsetX` (`offsetX`) | `double`, fraction of own width | `0` | Shifts the content across, after zoom and rotation. |
 | `OffsetY` (`offsetY`) | `double`, fraction of own height | `0` | Shifts the content down, after zoom and rotation. |
+| `Transition` (`transition`) | `UiTransition`: `{"duration","easing"}` | Changes jump | Draws a change of rotation, zoom or offset over the duration - see [Transitions](/ui/concepts/transitions/). |
 | `MainSize` (`mainSize`), `Fill` (`fill`), `Answer` (`answer`) | - | - | Shared with every container - see [Stack and layer](/ui/components/stack-and-layer/). |
 
 ## Events
@@ -104,6 +121,8 @@ laid out as if it were absent, and text inside it is fitted to its untransformed
 - Treat a `zoom` not greater than `0` as `1`; accept any finite value otherwise.
 - Lay out and fit text as if the transform were absent.
 - Clip nothing; an ancestor that clips, such as a tile or a button, still does.
+- With a `transition`, draw a change of `rotation`, `zoom`, `offsetX` or `offsetY` over its duration and
+  curve, from the value shown - see [Transitions](/ui/concepts/transitions/).
 - Presses hit the drawn shape. A `ui.slider` under a non-zero `rotation` has no defined pointer mapping.
 - A reader that does not know `ui.transform` draws the node's `fallback`, so a gauge should carry one that
   still shows its reading:
@@ -123,3 +142,4 @@ laid out as if it were absent, and text inside it is fitted to its untransformed
 - [Button](/ui/components/button/) - `zoom` and offsets on artwork
 - [Slider](/ui/components/slider/)
 - [Sizing](/ui/concepts/sizing/)
+- [Transitions](/ui/concepts/transitions/)

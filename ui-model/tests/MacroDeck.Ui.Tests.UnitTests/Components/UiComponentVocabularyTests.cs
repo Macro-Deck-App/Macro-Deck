@@ -102,6 +102,8 @@ public class UiComponentVocabularyTests
 
 	private static readonly string[] _expectedImageTransitions = ["crossfade"];
 
+	private static readonly string[] _expectedEasings = ["linear", "easeIn", "easeOut", "easeInOut"];
+
 	private static readonly string[] _expectedImageFits = ["contain", "cover"];
 
 	private static readonly string[] _expectedVideoStreamKeys = ["stream", "fit", "fill"];
@@ -197,6 +199,12 @@ public class UiComponentVocabularyTests
 	public void The_image_transition_set_is_frozen()
 	{
 		Assert.That(UiComponentImageTransitions.WellKnown, Is.EqualTo(_expectedImageTransitions).AsCollection);
+	}
+
+	[Test]
+	public void The_easing_set_is_frozen()
+	{
+		Assert.That(UiComponentEasings.WellKnown, Is.EqualTo(_expectedEasings).AsCollection);
 	}
 
 	[Test]

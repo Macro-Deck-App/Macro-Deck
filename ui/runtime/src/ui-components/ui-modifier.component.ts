@@ -9,6 +9,7 @@ import { gradientCss, UiModifierInputs } from '../render/node-modifiers';
 import type { UiComponentDefinition } from '../ui-framework/component-registry';
 import { bindPressGesture, createPressGestureState, PressGestureState, releasePressGesture } from './press-gesture';
 import { px } from './px.util';
+import { transitionCss, VALUE_EASED_CLASS, valueTransitionOf } from './value-transition';
 
 export interface UiModifierState {
   press: PressGestureState | null;
@@ -56,9 +57,12 @@ export const uiModifierComponent: UiComponentDefinition<UiModifierState> = {
     const element = ctx.element as HTMLElement;
     const frame = resolveFrame(node, ctx.box, ctx);
     const face = frame.box;
+    const transition = valueTransitionOf(node);
     ctx.setClassName(element, 'widget-modifier'
       + (face.width === null ? ' widget-modifier-fill-width' : '')
-      + (face.height === null ? ' widget-modifier-fill-height' : ''));
+      + (face.height === null ? ' widget-modifier-fill-height' : '')
+      + (transition === null ? '' : ` ${VALUE_EASED_CLASS}`));
+    ctx.setStyle(element, 'transition', transitionCss(transition, ['opacity']));
     ctx.sizeTo(element, face);
     ctx.setStyle(element, 'min-width', face.width === null ? px(frame.minWidth) : null);
     ctx.setStyle(element, 'max-width', face.width === null ? px(frame.maxWidth) : null);
