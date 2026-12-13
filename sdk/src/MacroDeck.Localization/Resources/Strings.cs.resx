@@ -106,6 +106,18 @@
   <data name="Connection.Reconnecting" xml:space="preserve">
     <value>Obnovování připojení…</value>
   </data>
+  <data name="MusicPlayer.LaunchAndPlay" xml:space="preserve">
+    <value>Spustit a přehrát</value>
+  </data>
+  <data name="MusicPlayer.LaunchAndPlayDescription" xml:space="preserve">
+    <value>Spustí přehrávač, pokud je zavřený, a poté spustí přehrávání.</value>
+  </data>
+  <data name="MusicPlayer.LaunchFailed" xml:space="preserve">
+    <value>Přehrávač se nepodařilo spustit.</value>
+  </data>
+  <data name="MusicPlayer.PlayerNotFound" xml:space="preserve">
+    <value>Tento přehrávač není k dispozici.</value>
+  </data>
   <data name="Settings.About" xml:space="preserve">
     <value>O aplikaci</value>
   </data>

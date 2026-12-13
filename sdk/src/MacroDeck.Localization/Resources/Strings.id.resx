@@ -105,6 +105,18 @@
   <data name="Connection.Reconnecting" xml:space="preserve">
     <value>Menghubungkan ulang…</value>
   </data>
+  <data name="MusicPlayer.LaunchAndPlay" xml:space="preserve">
+    <value>Mulai dan putar</value>
+  </data>
+  <data name="MusicPlayer.LaunchAndPlayDescription" xml:space="preserve">
+    <value>Memulai pemutar jika sedang tertutup, lalu memutar.</value>
+  </data>
+  <data name="MusicPlayer.LaunchFailed" xml:space="preserve">
+    <value>Pemutar tidak dapat dimulai.</value>
+  </data>
+  <data name="MusicPlayer.PlayerNotFound" xml:space="preserve">
+    <value>Pemutar ini tidak tersedia.</value>
+  </data>
   <data name="Settings.About" xml:space="preserve">
     <value>Tentang</value>
   </data>

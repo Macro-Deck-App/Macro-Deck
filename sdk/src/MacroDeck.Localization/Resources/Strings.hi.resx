@@ -105,6 +105,18 @@
   <data name="Connection.Reconnecting" xml:space="preserve">
     <value>फिर से कनेक्ट हो रहा है…</value>
   </data>
+  <data name="MusicPlayer.LaunchAndPlay" xml:space="preserve">
+    <value>शुरू करें और चलाएं</value>
+  </data>
+  <data name="MusicPlayer.LaunchAndPlayDescription" xml:space="preserve">
+    <value>प्लेयर बंद होने पर उसे शुरू करता है, फिर चलाता है।</value>
+  </data>
+  <data name="MusicPlayer.LaunchFailed" xml:space="preserve">
+    <value>प्लेयर शुरू नहीं किया जा सका।</value>
+  </data>
+  <data name="MusicPlayer.PlayerNotFound" xml:space="preserve">
+    <value>यह प्लेयर उपलब्ध नहीं है।</value>
+  </data>
   <data name="Settings.About" xml:space="preserve">
     <value>परिचय</value>
   </data>

@@ -105,6 +105,18 @@
   <data name="Connection.Reconnecting" xml:space="preserve">
     <value>다시 연결 중…</value>
   </data>
+  <data name="MusicPlayer.LaunchAndPlay" xml:space="preserve">
+    <value>시작 후 재생</value>
+  </data>
+  <data name="MusicPlayer.LaunchAndPlayDescription" xml:space="preserve">
+    <value>플레이어가 닫혀 있으면 시작한 후 재생합니다.</value>
+  </data>
+  <data name="MusicPlayer.LaunchFailed" xml:space="preserve">
+    <value>플레이어를 시작할 수 없습니다.</value>
+  </data>
+  <data name="MusicPlayer.PlayerNotFound" xml:space="preserve">
+    <value>이 플레이어를 사용할 수 없습니다.</value>
+  </data>
   <data name="Settings.About" xml:space="preserve">
     <value>정보</value>
   </data>

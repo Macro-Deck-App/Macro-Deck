@@ -28,17 +28,14 @@ namespace MacroDeck.Plugin.Hosting.Localization;
 /// </remarks>
 internal static class PluginText
 {
-	private static LocalizationResolver? _resolver;
+	private static LocalizationResolver _resolver = CreateResolver(null);
 	private static string? _culture;
 	private static int _negotiatedVersion = ProtocolVersions.Minimum;
 
 	/// <summary>Adopts the catalog the plugin registered, so references resolve in its own language.</summary>
 	internal static void Use(ILocalizationCatalog catalog)
 	{
-		var registry = new LocalizationCatalogRegistry();
-		registry.Register(catalog);
-
-		_resolver = new LocalizationResolver(registry);
+		_resolver = CreateResolver(catalog);
 		_culture = catalog.DefaultCulture;
 	}
 
@@ -56,7 +53,7 @@ internal static class PluginText
 			return text;
 		}
 
-		return LocalizedText.FromLiteral(_resolver?.Resolve(text, _culture) ?? string.Empty);
+		return LocalizedText.FromLiteral(_resolver.Resolve(text, _culture) ?? string.Empty);
 	}
 
 	/// <summary>The text a nullable descriptor field carries, keeping "unset" distinct from "empty".</summary>
@@ -78,6 +75,20 @@ internal static class PluginText
 	/// </summary>
 	public static string ToLiteral(LocalizedText text)
 	{
-		return text.IsLocalized ? _resolver?.Resolve(text, _culture) ?? string.Empty : text.Literal ?? string.Empty;
+		return text.IsLocalized ? _resolver.Resolve(text, _culture) ?? string.Empty : text.Literal ?? string.Empty;
+	}
+
+	// SDK helpers such as the music player actions emit text from the SDK catalog, which a plugin never
+	// registers itself; without it a flattened error or older-host name would read as a raw key.
+	private static LocalizationResolver CreateResolver(ILocalizationCatalog? pluginCatalog)
+	{
+		var registry = new LocalizationCatalogRegistry();
+		registry.Register(MacroDeckStrings.LocalizationCatalog);
+		if (pluginCatalog is not null)
+		{
+			registry.Register(pluginCatalog);
+		}
+
+		return new LocalizationResolver(registry);
 	}
 }

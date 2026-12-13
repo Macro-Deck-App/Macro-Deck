@@ -106,6 +106,18 @@
   <data name="Connection.Reconnecting" xml:space="preserve">
     <value>Ponowne łączenie…</value>
   </data>
+  <data name="MusicPlayer.LaunchAndPlay" xml:space="preserve">
+    <value>Uruchom i odtwórz</value>
+  </data>
+  <data name="MusicPlayer.LaunchAndPlayDescription" xml:space="preserve">
+    <value>Uruchamia odtwarzacz, jeśli jest zamknięty, a następnie rozpoczyna odtwarzanie.</value>
+  </data>
+  <data name="MusicPlayer.LaunchFailed" xml:space="preserve">
+    <value>Nie udało się uruchomić odtwarzacza.</value>
+  </data>
+  <data name="MusicPlayer.PlayerNotFound" xml:space="preserve">
+    <value>Ten odtwarzacz jest niedostępny.</value>
+  </data>
   <data name="Settings.About" xml:space="preserve">
     <value>O programie</value>
   </data>

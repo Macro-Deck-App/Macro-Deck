@@ -276,6 +276,55 @@ command throws, the action reports a failed result and the rest of the flow keep
 [`manifest.json`](/reference/manifest/). The item and device actions use it to build the qualified
 instance id when they ask the triggering client to pick a track, playlist or device at run time.
 
+### Starting a closed player
+
+A player whose app the provider can start, such as a desktop app it knows by its id, implements
+`ILaunchableMusicPlayer` and opts into the **Start and play** action:
+
+```csharp
+internal sealed class DesktopPlayer(DesktopApp app) : ILaunchableMusicPlayer
+{
+	public async Task LaunchAsync(CancellationToken cancellationToken = default)
+	{
+		if (!app.IsRunning)
+		{
+			await app.StartAndWaitUntilReadyAsync(cancellationToken);
+		}
+	}
+
+	// GetStateAsync, PlayAsync and the other IMusicPlayer members as usual.
+}
+
+// Build the list once: presses join a running start through state kept on the action.
+Actions =
+[
+	.. MusicPlayerActions.Common(ResolvePlayer, GetInstances),
+	MusicPlayerActions.LaunchAndPlay(ResolvePlayer, GetInstances)
+];
+```
+
+- **`LaunchAsync`** starts the app if it is closed and returns once the player accepts commands, at once
+  when it already does. Throw when the app could not start or did not get ready; the action then fails and
+  sends no Play.
+- **Start and play** (`launch-and-play`) calls `LaunchAsync`, then `PlayAsync`, never a toggle. A player
+  that is not an `ILaunchableMusicPlayer` only gets Play. Presses for the same instance while a start is
+  running wait for it and report its result instead of starting or playing again.
+- **Keep the closed instance.** A player the user picked that your resolver does not return fails the
+  action; it does not fall back to another player. So list a closed instance you can start in
+  `GetInstances` and keep returning a player for it from `GetPlayer`.
+- **Start only from `LaunchAsync`.** Play, Toggle Play/Pause and the widget's buttons call `PlayAsync` and
+  `TogglePlayPauseAsync` without any check, so never start an app from there.
+- **It is a Programs action.** The action declares `ActionRiskCategory.Programs`, like the built-in
+  Launch application action, so the user sees why Macro Deck asks before an
+  [AI client](/reference/mcp/) runs it. A plugin's actions are asked about anyway; the user's per-provider
+  setting applies to Play and Start and play alike.
+- **Time budget.** Out of process, an action has the 30-second capability invoke window for the start
+  and the Play together; Start and play gives up on its own after 30 seconds too.
+- **The name needs a current Macro Deck.** The action's name and description come from the SDK's own
+  strings, which Macro Deck resolves. A Macro Deck release from before this action shows raw keys there,
+  so set `compatibility.macroDeck` in [`manifest.json`](/reference/manifest/) to at least the SDK version
+  you build against. Its error messages are resolved in your plugin, in your default language.
+
 ## Browsing and playing the library
 
 ```csharp
@@ -507,7 +556,8 @@ player answers `Unavailable`. See [Writable variables](/features/variables/#writ
 ## Edge cases
 
 - **An instance disappears.** Drop it from `GetInstances` and return `null` from `GetPlayer`. Widgets
-  pointing at it show as disconnected, and they come back if the id returns.
+  pointing at it show as disconnected, and they come back if the id returns. A closed player you can
+  start is not gone: keep it, see [Starting a closed player](#starting-a-closed-player).
 - **Invalid or duplicate ids** from `GetInstances` are skipped and logged.
 - **`ProviderName`** is optional. Leave it out and the integration's name (the manifest name for a plugin)
   is used.
