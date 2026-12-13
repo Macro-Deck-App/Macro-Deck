@@ -337,6 +337,19 @@ assets:
     paths:
       - host/src/MacroDeckHost.Integrations/WebNowPlaying/Icons/webnowplaying-icon.png
 
+  - name: X Window System keysym names (keysymdef.h, XF86keysym.h)
+    url: https://gitlab.freedesktop.org/xorg/proto/xorgproto
+    license: MIT-open-group AND HPND-DEC
+    copyright: Copyright 1987, 1994, 1998 The Open Group; Copyright 1987 Digital Equipment Corporation
+    licenseFile: third-party/licenses/X11-keysyms.txt
+    reviewed: >-
+      Permissive X11-style notices from keysymdef.h that only require the notice in copies; accepted for
+      the keysym name table generated from libxkbcommon's xkbcommon-keysyms.h, which also ships with this
+      notice in the MacroDeck.Sdk package.
+    note: The MacroDeck.Sdk keysym name table for GlobalShortcuts portal triggers.
+    paths:
+      - sdk/src/MacroDeck.Sdk/Input/XkbKeysymTable.cs
+
   - name: .NET runtime and ASP.NET Core runtime
     url: https://github.com/dotnet/dotnet
     license: MIT

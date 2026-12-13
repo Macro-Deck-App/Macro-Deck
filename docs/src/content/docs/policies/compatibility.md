@@ -328,6 +328,9 @@ What did **not** need a major:
   `NativeKeys` members `IsPositional`, `TryGetWindowsScanCode`, `TryGetMacOsKeyCode` and
   `TryFromWindowsScanCode` are new SDK helpers. They need no host support: the option source ids are the
   values every Macro Deck already answers, and the name rules are the ones every Macro Deck already applies.
+- `XkbNames` (`MacroDeck.Sdk.Input`) is a new SDK helper that needs no host support. Its keysym names,
+  including the `U` form for a Unicode keysym without a name, and its trigger format are part of the
+  contract: a name it returns for a key or keysym does not change.
 - `IIntegrationContext` gained `Storage`, `Locale` and `Http`, and `IConfigFlowContext` gained `Http`, each a
   default interface member: `UnavailableIntegrationStorage.Instance` (every key missing, a write throws
   `InvalidOperationException`), `LocalLocaleApi.Instance` (the current culture with a 24-hour clock) and
