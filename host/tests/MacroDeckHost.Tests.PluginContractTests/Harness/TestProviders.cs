@@ -478,6 +478,9 @@ internal sealed class TestConfigFlow : IConfigFlow
 	public Func<string, IReadOnlyDictionary<string, object?>, IConfigFlowContext, CancellationToken,
 		Task<ConfigFlowResult>>? SubmitOverride { get; set; }
 
+	public Func<string, string, IReadOnlyDictionary<string, object?>,
+		Task<ConfigFlowResult>>? ActionOverride { get; set; }
+
 	public List<string> Calls { get; } = [];
 
 	public IReadOnlyDictionary<string, object?>? LastInput { get; private set; }
@@ -497,6 +500,35 @@ internal sealed class TestConfigFlow : IConfigFlow
 		Calls.Add($"submit:{stepId}");
 		LastInput = input;
 		return SubmitOverride?.Invoke(stepId, input, context, cancellationToken) ?? Task.FromResult(ResultToReturn);
+	}
+
+	public Task<ConfigFlowResult> RunActionAsync(
+		string stepId,
+		string actionId,
+		IReadOnlyDictionary<string, object?> input,
+		IConfigFlowContext context,
+		CancellationToken cancellationToken)
+	{
+		Calls.Add($"action:{stepId}:{actionId}");
+		LastInput = input;
+		return ActionOverride?.Invoke(stepId, actionId, input) ?? Task.FromResult(ResultToReturn);
+	}
+}
+
+internal sealed class StartAndSubmitOnlyTestConfigFlow : IConfigFlow
+{
+	public Task<ConfigFlowResult> StartAsync(IConfigFlowContext context, CancellationToken cancellationToken)
+	{
+		return Task.FromResult(ConfigFlowResult.Step(new ConfigFlowStep { StepId = "step", Fields = [] }));
+	}
+
+	public Task<ConfigFlowResult> SubmitAsync(
+		string stepId,
+		IReadOnlyDictionary<string, object?> input,
+		IConfigFlowContext context,
+		CancellationToken cancellationToken)
+	{
+		return Task.FromResult(ConfigFlowResult.Complete("Done"));
 	}
 }
 

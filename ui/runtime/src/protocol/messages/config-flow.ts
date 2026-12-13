@@ -16,6 +16,11 @@ export interface ConfigFlowInstructionDto {
   values?: ConfigFlowCopyValueDto[];
 }
 
+export interface ConfigFlowStepActionDto {
+  id: string;
+  label: LocalizedText;
+}
+
 export interface ConfigFlowStepDto {
   stepId: string;
   title?: LocalizedText;
@@ -25,6 +30,7 @@ export interface ConfigFlowStepDto {
   links?: ConfigFlowLinkDto[];
   fields: ActionParameterDef[];
   advancedFields?: ActionParameterDef[];
+  actions?: ConfigFlowStepActionDto[];
 }
 
 export interface StartConfigFlowResponse {
@@ -43,6 +49,15 @@ export type ConfigFlowOutcomeKind = 'Step' | 'Error' | 'Complete' | 'External';
 export interface SubmitConfigFlowStepRequest {
   flowId: string;
   stepId: string;
+  values: Record<string, unknown>;
+  clearedSecretFields?: string[];
+  stepIndex?: number;
+}
+
+export interface RunConfigFlowActionRequest {
+  flowId: string;
+  stepId: string;
+  actionId: string;
   values: Record<string, unknown>;
   clearedSecretFields?: string[];
   stepIndex?: number;

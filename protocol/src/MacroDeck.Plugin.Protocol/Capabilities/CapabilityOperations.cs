@@ -131,7 +131,9 @@ public static class CapabilityOperations
 
 		public const string FlowAbandon = "flow.abandon";
 
-		public static readonly IReadOnlyList<string> All = [Describe, FlowStart, FlowSubmit, FlowAbandon];
+		public const string FlowAction = "flow.action";
+
+		public static readonly IReadOnlyList<string> All = [Describe, FlowStart, FlowSubmit, FlowAbandon, FlowAction];
 	}
 
 	public static class MusicPlayer
