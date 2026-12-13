@@ -95,6 +95,7 @@ internal sealed class ConfigFlowCapabilityHandler : ICapabilityHandler
 		{
 			CapabilityOperations.ConfigFlow.FlowStart => FlowStartAsync(invocation, cancellationToken),
 			CapabilityOperations.ConfigFlow.FlowSubmit => FlowSubmitAsync(invocation, cancellationToken),
+			CapabilityOperations.ConfigFlow.FlowAction => FlowActionAsync(invocation, cancellationToken),
 			CapabilityOperations.ConfigFlow.FlowAbandon => FlowAbandon(invocation),
 			_ => Task.FromResult(CapabilityInvocationResult.Failed(ProtocolErrorCodes.CapabilityUnsupported,
 				$"The config-flow capability has no operation '{invocation.Operation}'."))
@@ -148,23 +149,60 @@ internal sealed class ConfigFlowCapabilityHandler : ICapabilityHandler
 				"The flow.submit operation requires arguments.");
 		}
 
-		if (!_sessions.TryGetFlow(arguments.SessionId, out var flow))
+		return await RunInSessionAsync(arguments.SessionId,
+				arguments.Input,
+				arguments.OAuth,
+				arguments.EntryTitle,
+				(flow, input, context) => flow.SubmitAsync(arguments.StepId, input, context, cancellationToken))
+			.ConfigureAwait(false);
+	}
+
+	private async Task<CapabilityInvocationResult> FlowActionAsync(
+		CapabilityInvocation invocation,
+		CancellationToken cancellationToken)
+	{
+		var arguments = invocation.Arguments?.Deserialize<FlowActionArguments>(PluginProtocolJson.Options);
+		if (arguments is null)
+		{
+			return CapabilityInvocationResult.Failed(ProtocolErrorCodes.InvalidPayload,
+				"The flow.action operation requires arguments.");
+		}
+
+		return await RunInSessionAsync(arguments.SessionId,
+				arguments.Input,
+				arguments.OAuth,
+				arguments.EntryTitle,
+				(flow, input, context) => flow.RunActionAsync(arguments.StepId,
+					arguments.ActionId,
+					input,
+					context,
+					cancellationToken))
+			.ConfigureAwait(false);
+	}
+
+	private async Task<CapabilityInvocationResult> RunInSessionAsync(
+		string sessionId,
+		IReadOnlyDictionary<string, JsonElement> wireInput,
+		ConfigFlowOAuthContextDto oauth,
+		string? entryTitle,
+		Func<IConfigFlow, IReadOnlyDictionary<string, object?>, IConfigFlowContext, Task<ConfigFlowResult>> run)
+	{
+		if (!_sessions.TryGetFlow(sessionId, out var flow))
 		{
 			return CapabilityInvocationResult.Failed(ProtocolErrorCodes.CapabilityUnavailable,
 				"This config flow session has expired or was never started. Please restart setup.");
 		}
 
-		_sessions.Touch(arguments.SessionId);
+		_sessions.Touch(sessionId);
 
-		var context = new RemoteConfigFlowContext(arguments.OAuth, arguments.EntryTitle, _http);
-		var input = arguments.Input.ToDictionary(pair => pair.Key,
+		var context = new RemoteConfigFlowContext(oauth, entryTitle, _http);
+		var input = wireInput.ToDictionary(pair => pair.Key,
 			pair => ToClrValue(pair.Value),
 			StringComparer.Ordinal);
 
-		var result = await flow.SubmitAsync(arguments.StepId, input, context, cancellationToken)
-			.ConfigureAwait(false);
+		var result = await run(flow, input, context).ConfigureAwait(false);
 
-		if (result.Kind == ConfigFlowResultKind.Complete && _sessions.TryRemove(arguments.SessionId, out var completed))
+		if (result.Kind == ConfigFlowResultKind.Complete && _sessions.TryRemove(sessionId, out var completed))
 		{
 			await DisposeFlowAsync(completed).ConfigureAwait(false);
 		}

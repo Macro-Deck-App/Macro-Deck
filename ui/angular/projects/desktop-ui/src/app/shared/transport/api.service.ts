@@ -347,6 +347,7 @@ import {
   StoreReportResponse,
   StoreReviewSortOrder,
   SubmitConfigFlowStepRequest,
+  RunConfigFlowActionRequest,
   SubmitConfigFlowStepResponse,
   TerminatePluginSessionResponse,
   TokenResponse,
@@ -1935,6 +1936,10 @@ export class ApiService {
 
   submitConfigFlowStep(integrationId: string, request: SubmitConfigFlowStepRequest): Promise<SubmitConfigFlowStepResponse> {
     return this.http('POST', `/api/integrations/${encodeURIComponent(integrationId)}/config-flow/submit`, request);
+  }
+
+  runConfigFlowAction(integrationId: string, request: RunConfigFlowActionRequest): Promise<SubmitConfigFlowStepResponse> {
+    return this.http('POST', `/api/integrations/${encodeURIComponent(integrationId)}/config-flow/action`, request);
   }
 
   abandonConfigFlow(integrationId: string, flowId: string): Promise<void> {

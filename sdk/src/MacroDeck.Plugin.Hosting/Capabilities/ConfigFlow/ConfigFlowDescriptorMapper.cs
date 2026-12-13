@@ -30,6 +30,11 @@ internal static class ConfigFlowDescriptorMapper
 		return new ConfigFlowLinkDto { Label = PluginText.ToWire(link.Label), Url = link.Url };
 	}
 
+	public static ConfigFlowStepActionDto ToDto(ConfigFlowStepAction action)
+	{
+		return new ConfigFlowStepActionDto { Id = action.Id, Label = PluginText.ToWire(action.Label) };
+	}
+
 	public static ConfigFlowStepDto ToDto(ConfigFlowStep step)
 	{
 		return new ConfigFlowStepDto
@@ -41,7 +46,8 @@ internal static class ConfigFlowDescriptorMapper
 			Instructions = [.. step.Instructions.Select(ToDto)],
 			Links = [.. step.Links.Select(ToDto)],
 			Fields = [.. step.Fields.Select(ActionParameterMapper.ToDto)],
-			AdvancedFields = [.. step.AdvancedFields.Select(ActionParameterMapper.ToDto)]
+			AdvancedFields = [.. step.AdvancedFields.Select(ActionParameterMapper.ToDto)],
+			Actions = [.. step.Actions.Select(ToDto)]
 		};
 	}
 

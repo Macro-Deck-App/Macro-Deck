@@ -157,6 +157,17 @@ const COPY_FALLBACK_Z_INDEX = 1100;
         } @else if (flow.waitingForAuth()) {
           <shared-button variant="secondary" (click)="onClose()">{{ 'macrodeck:Common.Cancel' | translate }}</shared-button>
         } @else {
+          @if (!root) {
+            @for (action of flow.step()?.actions ?? []; track action.id) {
+              <shared-button
+                variant="secondary"
+                [disabled]="flow.submitting()"
+                [loading]="flow.runningAction() === action.id"
+                (click)="onAction(action.id)">
+                {{ action.label | localizedText }}
+              </shared-button>
+            }
+          }
           @if (!root && flow.canGoBack()) {
             <shared-button variant="secondary" [disabled]="flow.submitting()" (click)="flow.back()">{{ 'macrodeck:Common.Back' | translate }}</shared-button>
           }
@@ -164,7 +175,7 @@ const COPY_FALLBACK_Z_INDEX = 1100;
           <shared-button
             variant="primary"
             [disabled]="!canContinue() || flow.submitting()"
-            [loading]="flow.submitting()"
+            [loading]="flow.submitting() && !flow.runningAction()"
             (click)="onSubmit()">
             {{ submitLabel }}
           </shared-button>
@@ -269,6 +280,11 @@ export class ConfigFlowDialogComponent implements OnChanges {
       }
     }
     await this.flow.submit();
+  }
+
+  async onAction(actionId: string): Promise<void> {
+    await this.flusher.flushAll();
+    await this.flow.runAction(actionId);
   }
 
   // Read from the renderer, not from the flow: a keystroke reaches the tree's overlay before any

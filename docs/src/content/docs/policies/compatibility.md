@@ -279,6 +279,11 @@ What did **not** need a major:
   carried as the optional `withoutEntry` on a `flow.submit` `Complete` result. An older host does not know
   the flag and stores an entry from the collected values under the integration's name, as for
   `Complete` without a title.
+- `ConfigFlowStep` gained `Actions` (empty by default) with the new `ConfigFlowStepAction`, and `IConfigFlow`
+  gained `RunActionAsync` as a default interface member that throws `NotSupportedException`, so a flow
+  written before it builds and runs unchanged. They are carried as the optional `actions` on a step and the
+  new `config-flow` operation `flow.action`, within capability version `1`. An older host ignores `actions`
+  and shows no action buttons; a host only sends `flow.action` for a step that declared actions.
 - [Email inboxes](/features/email-inboxes/) added the `IEmailInboxProvider` interface, a capability kind,
   `email-inbox`, at capability version `1`, with its own operations, DTOs and reply limits, all within major
   `3`. `state.update` gained a meaning for this kind only: a `localId` names an inbox whose content or status

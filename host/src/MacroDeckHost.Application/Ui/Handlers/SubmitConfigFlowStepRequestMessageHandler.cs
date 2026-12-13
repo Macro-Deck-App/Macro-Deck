@@ -10,7 +10,8 @@ using MacroDeck.Sdk.ConfigFlow;
 namespace MacroDeckHost.Application.Ui.Handlers;
 
 public class SubmitConfigFlowStepRequestMessageHandler
-	: IUiTransportMessageHandler<SubmitConfigFlowStepRequest, SubmitConfigFlowStepResponse>
+	: IUiTransportMessageHandler<SubmitConfigFlowStepRequest, SubmitConfigFlowStepResponse>,
+		IUiTransportMessageHandler<RunConfigFlowActionRequest, SubmitConfigFlowStepResponse>
 {
 	private readonly IConfigFlowManager _manager;
 	private readonly SecretWriteAuthority? _writeAuthority;
@@ -40,6 +41,32 @@ public class SubmitConfigFlowStepRequestMessageHandler
 			_writeAuthority?.Mode ?? SecretApprovalMode.Preserve,
 			cancellationToken);
 
+		return ToResponse(outcome);
+	}
+
+	public async ValueTask<SubmitConfigFlowStepResponse> Handle(
+		RunConfigFlowActionRequest request,
+		CancellationToken cancellationToken)
+	{
+		if (!Guid.TryParse(request.FlowId, out var flowId))
+		{
+			return FlowNotFound();
+		}
+
+		var outcome = await _manager.RunActionAsync(flowId,
+			request.StepId,
+			request.ActionId,
+			request.Values,
+			request.ClearedSecretFields,
+			request.StepIndex,
+			_writeAuthority?.Mode ?? SecretApprovalMode.Preserve,
+			cancellationToken);
+
+		return ToResponse(outcome);
+	}
+
+	private static SubmitConfigFlowStepResponse ToResponse(ConfigFlowSubmitOutcome outcome)
+	{
 		if (!outcome.FlowFound)
 		{
 			return FlowNotFound();

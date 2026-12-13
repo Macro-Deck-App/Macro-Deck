@@ -1,7 +1,7 @@
 import { provideZonelessChangeDetection, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Subject } from 'rxjs';
-import { ActionParameterType, ConfigFlowAuthorizedNotification, StartConfigFlowResponse, SubmitConfigFlowStepRequest, SubmitConfigFlowStepResponse, UiConfigEvents, UiNode, UiNodeEvent } from '@macro-deck/runtime';
+import { ActionParameterType, ConfigFlowAuthorizedNotification, ConfigFlowStepDto, RunConfigFlowActionRequest, StartConfigFlowResponse, SubmitConfigFlowStepRequest, SubmitConfigFlowStepResponse, UiConfigEvents, UiNode, UiNodeEvent } from '@macro-deck/runtime';
 import { ApiService, UiSessionHandle, UiSessionRejection, UiSessionService } from '@shared';
 import { ConfigFlowService } from './config-flow.service';
 import { ExternalLinkService } from './external-link.service';
@@ -12,6 +12,8 @@ describe('ConfigFlowService', () => {
   let service: ConfigFlowService;
   let openedLinks: string[];
   let submitted: SubmitConfigFlowStepRequest[];
+  let actions: RunConfigFlowActionRequest[];
+  let actionResponses: SubmitConfigFlowStepResponse[];
   let submitResponses: SubmitConfigFlowStepResponse[];
   let notifications: Subject<ConfigFlowAuthorizedNotification>;
   let editResponse: StartConfigFlowResponse;
@@ -21,6 +23,8 @@ describe('ConfigFlowService', () => {
     abandoned = [];
     openedLinks = [];
     submitted = [];
+    actions = [];
+    actionResponses = [];
     submitResponses = [];
     notifications = new Subject<ConfigFlowAuthorizedNotification>();
     editResponse = {
@@ -49,6 +53,10 @@ describe('ConfigFlowService', () => {
       submitConfigFlowStep: (_integrationId: string, request: SubmitConfigFlowStepRequest) => {
         submitted.push(request);
         return Promise.resolve(submitResponses.shift() ?? { kind: 'Complete' as const });
+      },
+      runConfigFlowAction: (_integrationId: string, request: RunConfigFlowActionRequest) => {
+        actions.push(request);
+        return Promise.resolve(actionResponses.shift() ?? { kind: 'Complete' as const });
       },
       abandonConfigFlow: (integrationId: string, flowId: string): Promise<void> => {
         abandoned.push({ integrationId, flowId });
@@ -355,6 +363,84 @@ describe('ConfigFlowService', () => {
 
     expect(submitted[0].values).toEqual({ host: 'studio.local' });
     expect(submitted[0].clearedSecretFields).toEqual([]);
+  });
+
+  const pickStep = (extra: ConfigFlowStepDto['fields'] = []): ConfigFlowStepDto => ({
+    stepId: 'pick',
+    fields: [
+      { name: 'device', type: ActionParameterType.String, description: '', required: true },
+      { name: 'host', type: ActionParameterType.String, description: '' },
+      { name: 'token', type: ActionParameterType.Password, description: '' },
+      ...extra,
+    ],
+    actions: [{ id: 'rescan', label: 'Search again' }],
+  });
+
+  async function reachPickStep(): Promise<void> {
+    submitResponses.push({ kind: 'Step', step: pickStep() });
+    await service.start('spotify');
+    await service.submit();
+  }
+
+  it('runs a step action with the values entered so far, even when a required field is empty', async () => {
+    await reachPickStep();
+    service.setValue('host', 'lab');
+    expect(service.canSubmit()).toBeFalse();
+
+    actionResponses.push({ kind: 'Step', step: pickStep() });
+    await service.runAction('rescan');
+
+    expect(actions).toEqual([
+      { flowId: 'flow-1', stepId: 'pick', actionId: 'rescan', values: { host: 'lab' }, clearedSecretFields: [], stepIndex: 1 },
+    ]);
+  });
+
+  it('keeps what the user entered when an action rebuilds the same step, and fills only new fields', async () => {
+    await reachPickStep();
+    service.setValue('host', 'lab');
+    service.setValue('token', 'typed-secret');
+
+    actionResponses.push({
+      kind: 'Step',
+      step: pickStep([{ name: 'port', type: ActionParameterType.Number, description: '', defaultValue: 8080 }]),
+    });
+    await service.runAction('rescan');
+
+    expect(service.values()).toEqual({ host: 'lab', token: 'typed-secret', port: 8080 });
+  });
+
+  it('shows a different step returned by an action with its own defaults', async () => {
+    await reachPickStep();
+    service.setValue('host', 'lab');
+
+    actionResponses.push({ kind: 'Step', step: workspaceStep });
+    await service.runAction('rescan');
+
+    expect(service.step()?.stepId).toBe('workspace');
+    expect(service.values()).toEqual({});
+  });
+
+  it('adds no Back entry for an action, so Back still leads to the step before', async () => {
+    await reachPickStep();
+    actionResponses.push({ kind: 'Step', step: pickStep() });
+    await service.runAction('rescan');
+
+    service.back();
+
+    expect(service.step()?.stepId).toBe('credentials');
+    expect(service.canGoBack()).toBeFalse();
+  });
+
+  it('shows the errors of an action on the step without losing the entered values', async () => {
+    await reachPickStep();
+    service.setValue('host', 'lab');
+    actionResponses.push({ kind: 'Error', step: pickStep(), fieldErrors: { host: 'Unreachable' } });
+
+    await service.runAction('rescan');
+
+    expect(service.fieldErrors()).toEqual({ host: 'Unreachable' });
+    expect(service.values()).toEqual({ host: 'lab' });
+    expect(service.runningAction()).toBeNull();
   });
 
   it('sends clearing a stored password as a distinct intent', async () => {

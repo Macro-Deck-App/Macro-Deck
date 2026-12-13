@@ -54,6 +54,18 @@ public sealed class ConfigFlowTestClient
 			options);
 	}
 
+	/// <summary>Runs one of a step's actions, as the dialog does when its button is clicked.</summary>
+	public Task<CapabilityInvocationOutcome> RunActionAsync(
+		FlowActionArguments arguments,
+		CapabilityInvokeOptions? options = null)
+	{
+		return _invoker.InvokeAsync(CapabilityKinds.ConfigFlow,
+			ProviderCapabilityId.LocalId,
+			CapabilityOperations.ConfigFlow.FlowAction,
+			arguments,
+			options);
+	}
+
 	/// <summary>Abandons a flow instance the user did not complete.</summary>
 	public Task<CapabilityInvocationOutcome> AbandonAsync(
 		FlowAbandonArguments arguments,

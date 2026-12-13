@@ -510,6 +510,19 @@ internal class TestConfigFlow : IConfigFlow
 		LastContext = context;
 		return SubmitOverride?.Invoke(stepId, input, cancellationToken) ?? Task.FromResult(ResultToReturn);
 	}
+
+	public Task<ConfigFlowResult> RunActionAsync(
+		string stepId,
+		string actionId,
+		IReadOnlyDictionary<string, object?> input,
+		IConfigFlowContext context,
+		CancellationToken cancellationToken)
+	{
+		Calls.Add($"action:{stepId}:{actionId}");
+		LastInput = input;
+		LastContext = context;
+		return Task.FromResult(ResultToReturn);
+	}
 }
 
 /// <summary>A <see cref="TestConfigFlow"/> that also tracks disposal, for the abandon/idle-timeout
