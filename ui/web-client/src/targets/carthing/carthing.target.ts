@@ -33,6 +33,8 @@ export const CAR_THING_TARGET: WebClientTarget = {
     serviceWorker: false,
     // The screen is the whole point of the device and its firmware already keeps it lit.
     wakeLock: false,
+    // Its hardware Back key is Escape, which would leave full screen on every press.
+    fullscreen: false,
     clientSettings: true,
     // Reached over plain HTTP through the ADB tunnel, so there is no certificate to trust and the
     // banner would ask the user to fix something that is not broken - on a screen with no keyboard.

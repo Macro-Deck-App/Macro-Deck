@@ -21332,6 +21332,21 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
   <data name="WebClient.DeviceSetup.WhyHeading" xml:space="preserve">
     <value>Neden gerekli</value>
   </data>
+  <data name="WebClient.Fullscreen.AwaitingTap" xml:space="preserve">
+    <value>Tam ekrana dönmek için herhangi bir yere dokunun.</value>
+  </data>
+  <data name="WebClient.Fullscreen.Denied" xml:space="preserve">
+    <value>Tarayıcı tam ekrana izin vermedi.</value>
+  </data>
+  <data name="WebClient.Fullscreen.Description" xml:space="preserve">
+    <value>Tarayıcının adres çubuğunu ve araç çubuklarını gizler. Sayfa yeniden yüklendikten sonra herhangi bir yere ilk dokunuş tam ekranı geri getirir.</value>
+  </data>
+  <data name="WebClient.Fullscreen.Label" xml:space="preserve">
+    <value>Tam ekran</value>
+  </data>
+  <data name="WebClient.Fullscreen.Unsupported" xml:space="preserve">
+    <value>Bu tarayıcı tam ekranı desteklemiyor.</value>
+  </data>
   <data name="WebClient.IconResolution.Automatic" xml:space="preserve">
     <value>Otomatik</value>
   </data>

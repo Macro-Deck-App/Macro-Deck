@@ -3,6 +3,7 @@ import { HardwareInputMap } from '../client-input/hardware-input-map';
 export interface WebClientTargetCapabilities {
   readonly serviceWorker: boolean;
   readonly wakeLock: boolean;
+  readonly fullscreen: boolean;
   readonly clientSettings: boolean;
   readonly deviceSetupPrompts: boolean;
 }
@@ -28,6 +29,7 @@ export const DEFAULT_WEB_CLIENT_TARGET: WebClientTarget = {
   capabilities: {
     serviceWorker: true,
     wakeLock: true,
+    fullscreen: true,
     clientSettings: true,
     deviceSetupPrompts: true,
   },

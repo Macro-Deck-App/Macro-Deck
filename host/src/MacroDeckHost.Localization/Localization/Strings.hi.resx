@@ -21332,6 +21332,21 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
   <data name="WebClient.DeviceSetup.WhyHeading" xml:space="preserve">
     <value>इसकी ज़रूरत क्यों है</value>
   </data>
+  <data name="WebClient.Fullscreen.AwaitingTap" xml:space="preserve">
+    <value>पूरी स्क्रीन पर लौटने के लिए कहीं भी टैप करें।</value>
+  </data>
+  <data name="WebClient.Fullscreen.Denied" xml:space="preserve">
+    <value>ब्राउज़र ने पूरी स्क्रीन की अनुमति नहीं दी।</value>
+  </data>
+  <data name="WebClient.Fullscreen.Description" xml:space="preserve">
+    <value>ब्राउज़र का पता बार और टूलबार छिपाता है। पेज फिर से लोड होने के बाद, कहीं भी पहला टैप पूरी स्क्रीन वापस ले आता है।</value>
+  </data>
+  <data name="WebClient.Fullscreen.Label" xml:space="preserve">
+    <value>पूरी स्क्रीन</value>
+  </data>
+  <data name="WebClient.Fullscreen.Unsupported" xml:space="preserve">
+    <value>यह ब्राउज़र पूरी स्क्रीन का समर्थन नहीं करता।</value>
+  </data>
   <data name="WebClient.IconResolution.Automatic" xml:space="preserve">
     <value>स्वचालित</value>
   </data>

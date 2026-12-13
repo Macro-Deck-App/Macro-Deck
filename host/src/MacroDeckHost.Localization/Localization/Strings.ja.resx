@@ -21332,6 +21332,21 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
   <data name="WebClient.DeviceSetup.WhyHeading" xml:space="preserve">
     <value>必要な理由</value>
   </data>
+  <data name="WebClient.Fullscreen.AwaitingTap" xml:space="preserve">
+    <value>全画面に戻るには、画面のどこかをタップしてください。</value>
+  </data>
+  <data name="WebClient.Fullscreen.Denied" xml:space="preserve">
+    <value>ブラウザーが全画面表示を許可しませんでした。</value>
+  </data>
+  <data name="WebClient.Fullscreen.Description" xml:space="preserve">
+    <value>ブラウザーのアドレスバーとツールバーを非表示にします。再読み込み後は、画面のどこかを最初にタップすると全画面に戻ります。</value>
+  </data>
+  <data name="WebClient.Fullscreen.Label" xml:space="preserve">
+    <value>全画面</value>
+  </data>
+  <data name="WebClient.Fullscreen.Unsupported" xml:space="preserve">
+    <value>このブラウザーは全画面表示に対応していません。</value>
+  </data>
   <data name="WebClient.IconResolution.Automatic" xml:space="preserve">
     <value>自動</value>
   </data>

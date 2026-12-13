@@ -21332,6 +21332,21 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
   <data name="WebClient.DeviceSetup.WhyHeading" xml:space="preserve">
     <value>Mengapa ini diperlukan</value>
   </data>
+  <data name="WebClient.Fullscreen.AwaitingTap" xml:space="preserve">
+    <value>Ketuk di mana saja untuk kembali ke layar penuh.</value>
+  </data>
+  <data name="WebClient.Fullscreen.Denied" xml:space="preserve">
+    <value>Browser tidak mengizinkan layar penuh.</value>
+  </data>
+  <data name="WebClient.Fullscreen.Description" xml:space="preserve">
+    <value>Menyembunyikan bilah alamat dan bilah alat browser. Setelah dimuat ulang, ketukan pertama di mana saja mengembalikan layar penuh.</value>
+  </data>
+  <data name="WebClient.Fullscreen.Label" xml:space="preserve">
+    <value>Layar penuh</value>
+  </data>
+  <data name="WebClient.Fullscreen.Unsupported" xml:space="preserve">
+    <value>Browser ini tidak mendukung layar penuh.</value>
+  </data>
   <data name="WebClient.IconResolution.Automatic" xml:space="preserve">
     <value>Otomatis</value>
   </data>

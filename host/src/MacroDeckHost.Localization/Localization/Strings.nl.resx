@@ -21332,6 +21332,21 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
   <data name="WebClient.DeviceSetup.WhyHeading" xml:space="preserve">
     <value>Waarom dit nodig is</value>
   </data>
+  <data name="WebClient.Fullscreen.AwaitingTap" xml:space="preserve">
+    <value>Tik ergens om terug te gaan naar volledig scherm.</value>
+  </data>
+  <data name="WebClient.Fullscreen.Denied" xml:space="preserve">
+    <value>De browser stond volledig scherm niet toe.</value>
+  </data>
+  <data name="WebClient.Fullscreen.Description" xml:space="preserve">
+    <value>Verbergt de adresbalk en werkbalken van de browser. Na het herladen brengt de eerste tik ergens het volledige scherm terug.</value>
+  </data>
+  <data name="WebClient.Fullscreen.Label" xml:space="preserve">
+    <value>Volledig scherm</value>
+  </data>
+  <data name="WebClient.Fullscreen.Unsupported" xml:space="preserve">
+    <value>Deze browser ondersteunt geen volledig scherm.</value>
+  </data>
   <data name="WebClient.IconResolution.Automatic" xml:space="preserve">
     <value>Automatisch</value>
   </data>

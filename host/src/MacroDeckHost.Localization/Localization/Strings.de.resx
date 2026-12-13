@@ -21329,6 +21329,21 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
   <data name="WebClient.DeviceSetup.WhyHeading" xml:space="preserve">
     <value>Warum das nötig ist</value>
   </data>
+  <data name="WebClient.Fullscreen.AwaitingTap" xml:space="preserve">
+    <value>Tippe irgendwo, um zum Vollbild zurückzukehren.</value>
+  </data>
+  <data name="WebClient.Fullscreen.Denied" xml:space="preserve">
+    <value>Der Browser hat das Vollbild nicht zugelassen.</value>
+  </data>
+  <data name="WebClient.Fullscreen.Description" xml:space="preserve">
+    <value>Blendet die Adressleiste und die Symbolleisten des Browsers aus. Nach dem Neuladen holt das erste Tippen irgendwo das Vollbild zurück.</value>
+  </data>
+  <data name="WebClient.Fullscreen.Label" xml:space="preserve">
+    <value>Vollbild</value>
+  </data>
+  <data name="WebClient.Fullscreen.Unsupported" xml:space="preserve">
+    <value>Dieser Browser unterstützt kein Vollbild.</value>
+  </data>
   <data name="WebClient.IconResolution.Automatic" xml:space="preserve">
     <value>Automatisch</value>
   </data>
