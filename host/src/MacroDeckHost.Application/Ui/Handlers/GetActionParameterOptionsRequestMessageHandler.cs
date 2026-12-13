@@ -155,7 +155,7 @@ public class GetActionParameterOptionsRequestMessageHandler
 		}
 		catch (Exception ex)
 		{
-			_logger.Error(ex, "Value suggestions for variable {VariableId} failed", variableId);
+			_logger.Error(ex, "Value suggestions for variable {VariableId} failed", entity?.Id);
 			return Map(NoSuggestions);
 		}
 	}
