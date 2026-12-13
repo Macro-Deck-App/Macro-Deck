@@ -26,6 +26,7 @@ import { BlockedLinkBanner } from './link-opener';
 import { RenderingModeStore } from './rendering-mode';
 import { IconResolutionStore } from './icon-resolution';
 import { ServerClock } from './server-clock';
+import { Fullscreen } from './fullscreen';
 import { WakeLock } from './wake-lock';
 import { createLoginForm } from './login';
 import {
@@ -58,6 +59,7 @@ export interface ShellServices {
   rendering: RenderingModeStore;
   iconResolution?: IconResolutionStore;
   wakeLock: WakeLock;
+  fullscreen?: Fullscreen;
   pwa: Pwa;
   clock: ServerClock;
   schedule?(callback: () => void): void;
@@ -202,6 +204,7 @@ export class Shell {
       iconResolution: services.iconResolution && iconResolutionSurface(services.iconResolution,
         () => this.client.deck.displayedWidgets.map(widget => widget.id)),
       wakeLock: services.wakeLock,
+      fullscreen: services.fullscreen,
       settingsButton: {
         offered: () => {
           const screen = client.app.screen.get();

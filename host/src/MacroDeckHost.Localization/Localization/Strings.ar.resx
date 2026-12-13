@@ -21314,6 +21314,21 @@
   <data name="WebClient.DeviceSetup.WhyHeading" xml:space="preserve">
     <value>لماذا يلزم هذا</value>
   </data>
+  <data name="WebClient.Fullscreen.AwaitingTap" xml:space="preserve">
+    <value>انقر في أي مكان للعودة إلى وضع ملء الشاشة.</value>
+  </data>
+  <data name="WebClient.Fullscreen.Denied" xml:space="preserve">
+    <value>لم يسمح المتصفح بوضع ملء الشاشة.</value>
+  </data>
+  <data name="WebClient.Fullscreen.Description" xml:space="preserve">
+    <value>يُخفي شريط العنوان وأشرطة الأدوات في المتصفح. بعد إعادة التحميل، تُعيد أول نقرة في أي مكان وضع ملء الشاشة.</value>
+  </data>
+  <data name="WebClient.Fullscreen.Label" xml:space="preserve">
+    <value>ملء الشاشة</value>
+  </data>
+  <data name="WebClient.Fullscreen.Unsupported" xml:space="preserve">
+    <value>هذا المتصفح لا يدعم وضع ملء الشاشة.</value>
+  </data>
   <data name="WebClient.IconResolution.Automatic" xml:space="preserve">
     <value>تلقائي</value>
   </data>

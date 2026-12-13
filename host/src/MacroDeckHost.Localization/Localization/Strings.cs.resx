@@ -21313,6 +21313,21 @@ Tato přenosná kopie se neaktualizuje sama. Stáhněte přenosný ZIP z webu Ma
   <data name="WebClient.DeviceSetup.WhyHeading" xml:space="preserve">
     <value>Proč je to potřeba</value>
   </data>
+  <data name="WebClient.Fullscreen.AwaitingTap" xml:space="preserve">
+    <value>Klepnutím kamkoli se vrátíte do režimu celé obrazovky.</value>
+  </data>
+  <data name="WebClient.Fullscreen.Denied" xml:space="preserve">
+    <value>Prohlížeč režim celé obrazovky nepovolil.</value>
+  </data>
+  <data name="WebClient.Fullscreen.Description" xml:space="preserve">
+    <value>Skryje adresní řádek a panely nástrojů prohlížeče. Po opětovném načtení obnoví režim celé obrazovky první klepnutí kamkoli.</value>
+  </data>
+  <data name="WebClient.Fullscreen.Label" xml:space="preserve">
+    <value>Celá obrazovka</value>
+  </data>
+  <data name="WebClient.Fullscreen.Unsupported" xml:space="preserve">
+    <value>Tento prohlížeč nepodporuje režim celé obrazovky.</value>
+  </data>
   <data name="WebClient.IconResolution.Automatic" xml:space="preserve">
     <value>Automaticky</value>
   </data>

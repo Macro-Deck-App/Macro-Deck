@@ -21319,6 +21319,21 @@ This portable copy does not update itself. Download the portable ZIP from the Ma
   <data name="WebClient.DeviceSetup.WhyHeading" xml:space="preserve">
     <value>Why this is needed</value>
   </data>
+  <data name="WebClient.Fullscreen.AwaitingTap" xml:space="preserve">
+    <value>Tap anywhere to go back to full screen.</value>
+  </data>
+  <data name="WebClient.Fullscreen.Denied" xml:space="preserve">
+    <value>The browser didn't allow full screen.</value>
+  </data>
+  <data name="WebClient.Fullscreen.Description" xml:space="preserve">
+    <value>Hides the browser's address bar and toolbars. After a reload, the first tap anywhere brings full screen back.</value>
+  </data>
+  <data name="WebClient.Fullscreen.Label" xml:space="preserve">
+    <value>Full screen</value>
+  </data>
+  <data name="WebClient.Fullscreen.Unsupported" xml:space="preserve">
+    <value>This browser does not support full screen.</value>
+  </data>
   <data name="WebClient.IconResolution.Automatic" xml:space="preserve">
     <value>Automatic</value>
   </data>

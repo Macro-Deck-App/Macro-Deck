@@ -84,6 +84,19 @@ browser, it keeps the display awake by playing a tiny silent video in a loop ins
 Battery saver can refuse to keep the display awake, and the browser pauses it while the screen is
 off.
 
+### Full screen
+
+Turn on **Full screen** under **Display** in the deck's own settings to hide the browser's address
+bar and toolbars. This helps on devices that cannot add the web client to their home screen.
+
+- The browser remembers the setting. After the page is reloaded, the browser only lets the deck go
+  back to full screen after a tap: the setting then says **Tap anywhere to go back to full screen**,
+  and the first tap anywhere on the deck brings it back.
+- Leaving full screen yourself, with Esc, the browser's close button or the back gesture, turns the
+  setting off. Switching to another app or turning the screen off does not.
+- Safari on an iPhone does not support full screen for web pages, so the setting only explains that
+  there. Add the web client to the home screen instead.
+
 ### USB connections
 
 Android devices can connect over USB with ADB, with the companion app or with the web client at

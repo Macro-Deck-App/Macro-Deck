@@ -21314,6 +21314,21 @@ Esta cópia portátil não se atualiza sozinha. Baixe o ZIP portátil no site do
   <data name="WebClient.DeviceSetup.WhyHeading" xml:space="preserve">
     <value>Por que isto é necessário</value>
   </data>
+  <data name="WebClient.Fullscreen.AwaitingTap" xml:space="preserve">
+    <value>Toque em qualquer lugar para voltar à tela cheia.</value>
+  </data>
+  <data name="WebClient.Fullscreen.Denied" xml:space="preserve">
+    <value>O navegador não permitiu a tela cheia.</value>
+  </data>
+  <data name="WebClient.Fullscreen.Description" xml:space="preserve">
+    <value>Oculta a barra de endereço e as barras de ferramentas do navegador. Depois de recarregar, o primeiro toque em qualquer lugar volta para a tela cheia.</value>
+  </data>
+  <data name="WebClient.Fullscreen.Label" xml:space="preserve">
+    <value>Tela cheia</value>
+  </data>
+  <data name="WebClient.Fullscreen.Unsupported" xml:space="preserve">
+    <value>Este navegador não oferece suporte a tela cheia.</value>
+  </data>
   <data name="WebClient.IconResolution.Automatic" xml:space="preserve">
     <value>Automático</value>
   </data>

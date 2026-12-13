@@ -28,6 +28,7 @@ import {
 } from '../pwa';
 import { type RenderingMode } from '../rendering-mode';
 import { ICON_RESOLUTIONS, type IconResolution, type IconSizeRange } from '../icon-resolution';
+import { type FullscreenStatus } from '../fullscreen';
 import { type WakeLockStatus } from '../wake-lock';
 
 const INSTALL_DISMISSED_HINT_MS = 4000;
@@ -70,6 +71,13 @@ export interface WakeLockSurface {
   onChange(listener: () => void): () => void;
 }
 
+export interface FullscreenSurface {
+  currentStatus(): FullscreenStatus;
+  enabled(): boolean;
+  setEnabled(on: boolean): void;
+  onChange(listener: () => void): () => void;
+}
+
 export interface SettingsButtonSurface {
   offered(): boolean;
   connected(): boolean;
@@ -107,6 +115,7 @@ export interface ClientSettingsOptions {
   renderingMode: RenderingModeSurface;
   iconResolution?: IconResolutionSurface;
   wakeLock: WakeLockSurface;
+  fullscreen?: FullscreenSurface;
   settingsButton?: SettingsButtonSurface;
   update: AppUpdateSurface;
   install: PwaInstallSurface;
@@ -193,6 +202,15 @@ function wakeLockStatusKey(status: WakeLockStatus): string | null {
   }
 }
 
+function fullscreenStatusKey(status: FullscreenStatus): string | null {
+  switch (status) {
+    case 'awaitingGesture': return ClientAppStrings.WebClient.Fullscreen.AwaitingTap;
+    case 'denied': return ClientAppStrings.WebClient.Fullscreen.Denied;
+    case 'unsupported': return ClientAppStrings.WebClient.Fullscreen.Unsupported;
+    default: return null;
+  }
+}
+
 type Localize = (paint: () => void) => void;
 
 interface LicensesViewer {
@@ -220,6 +238,9 @@ interface OpenModal {
   wakeLockControl: HTMLElement;
   wakeLockToggle: ToggleHandle | null;
   wakeLockStatus: HTMLElement;
+  fullscreenControl: HTMLElement;
+  fullscreenToggle: ToggleHandle | null;
+  fullscreenStatus: HTMLElement;
   settingsButtonToggle: ToggleHandle | null;
   settingsButtonStatus: HTMLElement;
   installDescription: HTMLElement | null;
@@ -562,6 +583,17 @@ export function createClientSettings(options: ClientSettingsOptions): ClientSett
         () => text(ClientAppStrings.WebClient.KeepAwake.Description)));
     }
 
+    const fullscreenControl = element('div', 'wc-client-settings-control');
+    const fullscreenStatus = paragraph('wc-client-settings-status', '');
+    const fullscreenOffered = options.capabilities.fullscreen && options.fullscreen !== undefined;
+    if (fullscreenOffered) {
+      displayRows.push(localizedRow(
+        localized,
+        ClientAppStrings.WebClient.Fullscreen.Label,
+        fullscreenControl,
+        () => text(ClientAppStrings.WebClient.Fullscreen.Description)));
+    }
+
     const settingsButton = options.settingsButton;
     const settingsButtonStatus = paragraph('wc-client-settings-status', '');
     let settingsButtonToggle: ToggleHandle | null = null;
@@ -584,6 +616,7 @@ export function createClientSettings(options: ClientSettingsOptions): ClientSett
 
     const display = localizedSection(localized, ClientAppStrings.WebClient.Settings.DisplaySection, displayRows);
     if (keepAwakeOffered) display.body.appendChild(wakeLockStatus);
+    if (fullscreenOffered) display.body.appendChild(fullscreenStatus);
     if (settingsButtonToggle !== null) display.body.appendChild(settingsButtonStatus);
     body.appendChild(display.element);
 
@@ -641,6 +674,9 @@ export function createClientSettings(options: ClientSettingsOptions): ClientSett
       wakeLockControl: wakeLockControl,
       wakeLockToggle: null,
       wakeLockStatus: wakeLockStatus,
+      fullscreenControl: fullscreenControl,
+      fullscreenToggle: null,
+      fullscreenStatus: fullscreenStatus,
       settingsButtonToggle: settingsButtonToggle,
       settingsButtonStatus: settingsButtonStatus,
       installDescription: description(installRow),
@@ -684,6 +720,32 @@ export function createClientSettings(options: ClientSettingsOptions): ClientSett
     const key = wakeLockStatusKey(status);
     modal.wakeLockStatus.textContent = key === null ? '' : text(key);
     show(modal.wakeLockStatus, key !== null);
+  }
+
+  function renderFullscreen(modal: OpenModal): void {
+    const surface = options.fullscreen;
+    if (surface === undefined || !options.capabilities.fullscreen) return;
+    const status = surface.currentStatus();
+
+    if (status === 'unsupported') {
+      clear(modal.fullscreenControl);
+      modal.fullscreenToggle = null;
+    } else if (modal.fullscreenToggle === null) {
+      const toggle = createToggle({
+        ariaLabel: text(ClientAppStrings.WebClient.Fullscreen.Label),
+        checked: surface.enabled(),
+        onChange: on => surface.setEnabled(on),
+      });
+      modal.fullscreenControl.appendChild(toggle.element);
+      modal.fullscreenToggle = toggle;
+    } else {
+      modal.fullscreenToggle.setAriaLabel(text(ClientAppStrings.WebClient.Fullscreen.Label));
+      modal.fullscreenToggle.setChecked(surface.enabled());
+    }
+
+    const key = fullscreenStatusKey(status);
+    modal.fullscreenStatus.textContent = key === null ? '' : text(key);
+    show(modal.fullscreenStatus, key !== null);
   }
 
   function renderSettingsButton(modal: OpenModal): void {
@@ -805,6 +867,7 @@ export function createClientSettings(options: ClientSettingsOptions): ClientSett
     }
     modal.themeMode.setValue(options.appearance.themeMode());
     renderWakeLock(modal);
+    renderFullscreen(modal);
     renderSettingsButton(modal);
     renderInstall(modal);
     renderUpdate(modal);
@@ -916,6 +979,7 @@ export function createClientSettings(options: ClientSettingsOptions): ClientSett
   const unsubscribeRendering = options.renderingMode.onChange(() => render());
   const unsubscribeWakeLock = options.wakeLock.onChange(() => render());
   const unsubscribeIconResolution = options.iconResolution?.onChange(() => render());
+  const unsubscribeFullscreen = options.fullscreen?.onChange(() => render());
   const unsubscribeSettingsButton = options.settingsButton === undefined
     ? () => undefined
     : options.settingsButton.onChange(() => render());
@@ -939,6 +1003,7 @@ export function createClientSettings(options: ClientSettingsOptions): ClientSett
       unsubscribeRendering();
       unsubscribeWakeLock();
       if (unsubscribeIconResolution !== undefined) unsubscribeIconResolution();
+      if (unsubscribeFullscreen !== undefined) unsubscribeFullscreen();
       unsubscribeSettingsButton();
       if (trigger.parentNode !== null) trigger.parentNode.removeChild(trigger);
     },

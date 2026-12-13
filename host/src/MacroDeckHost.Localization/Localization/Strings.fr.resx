@@ -21313,6 +21313,21 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
   <data name="WebClient.DeviceSetup.WhyHeading" xml:space="preserve">
     <value>Pourquoi c'est nécessaire</value>
   </data>
+  <data name="WebClient.Fullscreen.AwaitingTap" xml:space="preserve">
+    <value>Touche n'importe où pour revenir en plein écran.</value>
+  </data>
+  <data name="WebClient.Fullscreen.Denied" xml:space="preserve">
+    <value>Le navigateur n'a pas autorisé le plein écran.</value>
+  </data>
+  <data name="WebClient.Fullscreen.Description" xml:space="preserve">
+    <value>Masque la barre d'adresse et les barres d'outils du navigateur. Après un rechargement, le premier toucher n'importe où rétablit le plein écran.</value>
+  </data>
+  <data name="WebClient.Fullscreen.Label" xml:space="preserve">
+    <value>Plein écran</value>
+  </data>
+  <data name="WebClient.Fullscreen.Unsupported" xml:space="preserve">
+    <value>Ce navigateur ne prend pas en charge le plein écran.</value>
+  </data>
   <data name="WebClient.IconResolution.Automatic" xml:space="preserve">
     <value>Automatique</value>
   </data>

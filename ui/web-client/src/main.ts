@@ -24,6 +24,7 @@ import { IconResolutionStore } from './icon-resolution';
 import { MotionPreference } from './motion-preference';
 import { ServerClock } from './server-clock';
 import { Shell } from './shell';
+import { Fullscreen } from './fullscreen';
 import { WakeLock } from './wake-lock';
 import { setupPwa } from './pwa';
 import { startNetworkWatch } from './network-watch';
@@ -95,6 +96,7 @@ export function start(root: HTMLElement, target: WebClientTarget = ACTIVE_TARGET
   const iconResolution = new IconResolutionStore();
   const motion = new MotionPreference();
   const wakeLock = new WakeLock(CLIENT_TYPE, target.capabilities.wakeLock ? undefined : null);
+  const fullscreen = new Fullscreen(CLIENT_TYPE, target.capabilities.fullscreen ? undefined : null);
   const pwa = setupPwa(target.capabilities.serviceWorker ? {} : { devMode: true });
   const videoStreams = new VideoStreamClient(uiConnectionVideoStreamPort(client.connection));
 
@@ -129,6 +131,7 @@ export function start(root: HTMLElement, target: WebClientTarget = ACTIVE_TARGET
     rendering,
     iconResolution,
     wakeLock,
+    fullscreen,
     pwa,
     clock,
   });

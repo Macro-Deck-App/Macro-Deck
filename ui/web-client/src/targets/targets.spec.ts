@@ -34,6 +34,7 @@ describe('web client targets', () => {
     expect(capabilities.deviceSetupPrompts).toBeFalse();
     // The firmware already keeps the screen lit; it is the whole point of the device.
     expect(capabilities.wakeLock).toBeFalse();
+    expect(capabilities.fullscreen).toBeFalse();
     expect(capabilities.clientSettings).toBeTrue();
   });
 

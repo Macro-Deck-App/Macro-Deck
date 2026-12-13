@@ -21314,6 +21314,21 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
   <data name="WebClient.DeviceSetup.WhyHeading" xml:space="preserve">
     <value>為何需要這樣做</value>
   </data>
+  <data name="WebClient.Fullscreen.AwaitingTap" xml:space="preserve">
+    <value>輕觸任意位置以返回全螢幕。</value>
+  </data>
+  <data name="WebClient.Fullscreen.Denied" xml:space="preserve">
+    <value>瀏覽器不允許全螢幕。</value>
+  </data>
+  <data name="WebClient.Fullscreen.Description" xml:space="preserve">
+    <value>隱藏瀏覽器的網址列和工具列。重新載入後，輕觸任意位置即可恢復全螢幕。</value>
+  </data>
+  <data name="WebClient.Fullscreen.Label" xml:space="preserve">
+    <value>全螢幕</value>
+  </data>
+  <data name="WebClient.Fullscreen.Unsupported" xml:space="preserve">
+    <value>此瀏覽器不支援全螢幕。</value>
+  </data>
   <data name="WebClient.IconResolution.Automatic" xml:space="preserve">
     <value>自動</value>
   </data>

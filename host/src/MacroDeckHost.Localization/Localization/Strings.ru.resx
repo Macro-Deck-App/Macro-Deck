@@ -21314,6 +21314,21 @@ Macro Deck установлен из репозитория APT, поэтому 
   <data name="WebClient.DeviceSetup.WhyHeading" xml:space="preserve">
     <value>Зачем это нужно</value>
   </data>
+  <data name="WebClient.Fullscreen.AwaitingTap" xml:space="preserve">
+    <value>Коснитесь экрана в любом месте, чтобы вернуться в полноэкранный режим.</value>
+  </data>
+  <data name="WebClient.Fullscreen.Denied" xml:space="preserve">
+    <value>Браузер не разрешил полноэкранный режим.</value>
+  </data>
+  <data name="WebClient.Fullscreen.Description" xml:space="preserve">
+    <value>Скрывает адресную строку и панели инструментов браузера. После перезагрузки страницы первое касание в любом месте снова включает полноэкранный режим.</value>
+  </data>
+  <data name="WebClient.Fullscreen.Label" xml:space="preserve">
+    <value>Весь экран</value>
+  </data>
+  <data name="WebClient.Fullscreen.Unsupported" xml:space="preserve">
+    <value>Этот браузер не поддерживает полноэкранный режим.</value>
+  </data>
   <data name="WebClient.IconResolution.Automatic" xml:space="preserve">
     <value>Автоматически</value>
   </data>

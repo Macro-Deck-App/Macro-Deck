@@ -8,6 +8,7 @@ import {
 import { type AppUpdatePhase, type PwaAvailability, type PwaInstallOutcome } from '../pwa';
 import { type RenderingMode } from '../rendering-mode';
 import { type IconResolution, type IconSizeRange } from '../icon-resolution';
+import { type FullscreenStatus } from '../fullscreen';
 import { type WakeLockStatus } from '../wake-lock';
 import {
   createClientSettings,
@@ -66,6 +67,26 @@ function renderingMode(mode: RenderingMode = 'standard') {
 }
 
 function wakeLock(status: WakeLockStatus = 'off', on = false) {
+  const listeners: Array<() => void> = [];
+  return {
+    status: status,
+    on: on,
+    setEnabled: jasmine.createSpy('setEnabled'),
+    currentStatus() {
+      return this.status;
+    },
+    enabled() {
+      return this.on;
+    },
+    onChange: (listener: () => void) => {
+      listeners.push(listener);
+      return () => undefined;
+    },
+    notify: () => listeners.forEach(listener => listener()),
+  };
+}
+
+function fullscreen(status: FullscreenStatus = 'off', on = false) {
   const listeners: Array<() => void> = [];
   return {
     status: status,
@@ -161,6 +182,7 @@ function capabilities(overrides?: Partial<WebClientTargetCapabilities>): WebClie
   return {
     serviceWorker: true,
     wakeLock: true,
+    fullscreen: true,
     clientSettings: true,
     deviceSetupPrompts: true,
     ...(overrides === undefined ? {} : overrides),
@@ -251,6 +273,15 @@ function buttonLabelled(label: string): HTMLButtonElement | null {
 
 function wakeLockToggle(): HTMLInputElement | null {
   return dialog().querySelector<HTMLInputElement>('.wc-toggle-input');
+}
+
+function rowLabelled(label: string): HTMLElement | null {
+  const rows = dialog().querySelectorAll<HTMLElement>('.wc-settings-row');
+  for (let index = 0; index < rows.length; index++) {
+    const name = rows[index].querySelector('.wc-settings-row-label');
+    if (name !== null && name.textContent === label) return rows[index];
+  }
+  return null;
 }
 
 function statusLines(): string[] {
@@ -976,5 +1007,56 @@ describe('client settings', () => {
     fixture.handle.open();
 
     expect(dialog().textContent).toContain(english(ClientAppStrings.WebClient.KeepAwake.Label));
+  });
+  describe('full screen', () => {
+    const label = (): string => english(ClientAppStrings.WebClient.Fullscreen.Label);
+    const toggle = (): HTMLInputElement | null => {
+      const row = rowLabelled(label());
+      return row === null ? null : row.querySelector<HTMLInputElement>('.wc-toggle-input');
+    };
+
+    it('enters full screen straight from the switch', () => {
+      const surface = fullscreen();
+      create({ fullscreen: surface }).handle.open();
+
+      (toggle() as HTMLInputElement).click();
+
+      expect(surface.setEnabled).toHaveBeenCalledOnceWith(true);
+    });
+
+    it('shows the remembered choice and asks for a tap after a reload', () => {
+      create({ fullscreen: fullscreen('awaitingGesture', true) }).handle.open();
+
+      expect((toggle() as HTMLInputElement).checked).toBeTrue();
+      expect(statusLines()).toContain(english(ClientAppStrings.WebClient.Fullscreen.AwaitingTap));
+    });
+
+    it('says the browser refused instead of leaving the switch on', () => {
+      const surface = fullscreen();
+      create({ fullscreen: surface }).handle.open();
+
+      surface.status = 'denied';
+      surface.notify();
+
+      expect((toggle() as HTMLInputElement).checked).toBeFalse();
+      expect(statusLines()).toContain(english(ClientAppStrings.WebClient.Fullscreen.Denied));
+    });
+
+    it('explains a browser without full screen instead of offering a switch', () => {
+      create({ fullscreen: fullscreen('unsupported') }).handle.open();
+
+      expect(rowLabelled(label())).not.toBeNull();
+      expect(toggle()).toBeNull();
+      expect(statusLines()).toContain(english(ClientAppStrings.WebClient.Fullscreen.Unsupported));
+    });
+
+    it('offers nothing on a device that already owns its whole screen', () => {
+      create({
+        fullscreen: fullscreen(),
+        capabilities: capabilities({ fullscreen: false }),
+      }).handle.open();
+
+      expect(rowLabelled(label())).toBeNull();
+    });
   });
 });

@@ -21313,6 +21313,21 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
   <data name="WebClient.DeviceSetup.WhyHeading" xml:space="preserve">
     <value>Dlaczego jest to potrzebne</value>
   </data>
+  <data name="WebClient.Fullscreen.AwaitingTap" xml:space="preserve">
+    <value>Dotknij dowolnego miejsca, aby wrócić do trybu pełnoekranowego.</value>
+  </data>
+  <data name="WebClient.Fullscreen.Denied" xml:space="preserve">
+    <value>Przeglądarka nie zezwoliła na tryb pełnoekranowy.</value>
+  </data>
+  <data name="WebClient.Fullscreen.Description" xml:space="preserve">
+    <value>Ukrywa pasek adresu i paski narzędzi przeglądarki. Po ponownym załadowaniu pierwsze dotknięcie w dowolnym miejscu przywraca tryb pełnoekranowy.</value>
+  </data>
+  <data name="WebClient.Fullscreen.Label" xml:space="preserve">
+    <value>Cały ekran</value>
+  </data>
+  <data name="WebClient.Fullscreen.Unsupported" xml:space="preserve">
+    <value>Ta przeglądarka nie obsługuje trybu pełnoekranowego.</value>
+  </data>
   <data name="WebClient.IconResolution.Automatic" xml:space="preserve">
     <value>Automatycznie</value>
   </data>

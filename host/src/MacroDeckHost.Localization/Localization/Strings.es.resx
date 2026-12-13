@@ -21313,6 +21313,21 @@ Esta copia portátil no se actualiza sola. Descarga el ZIP portátil desde el si
   <data name="WebClient.DeviceSetup.WhyHeading" xml:space="preserve">
     <value>Por qué hace falta</value>
   </data>
+  <data name="WebClient.Fullscreen.AwaitingTap" xml:space="preserve">
+    <value>Toca en cualquier lugar para volver a la pantalla completa.</value>
+  </data>
+  <data name="WebClient.Fullscreen.Denied" xml:space="preserve">
+    <value>El navegador no ha permitido la pantalla completa.</value>
+  </data>
+  <data name="WebClient.Fullscreen.Description" xml:space="preserve">
+    <value>Oculta la barra de direcciones y las barras de herramientas del navegador. Tras recargar, el primer toque en cualquier lugar vuelve a activar la pantalla completa.</value>
+  </data>
+  <data name="WebClient.Fullscreen.Label" xml:space="preserve">
+    <value>Pantalla completa</value>
+  </data>
+  <data name="WebClient.Fullscreen.Unsupported" xml:space="preserve">
+    <value>Este navegador no admite la pantalla completa.</value>
+  </data>
   <data name="WebClient.IconResolution.Automatic" xml:space="preserve">
     <value>Automática</value>
   </data>

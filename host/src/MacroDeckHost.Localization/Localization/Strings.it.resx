@@ -21313,6 +21313,21 @@ Questa copia portatile non si aggiorna da sola. Scarica lo ZIP portatile dal sit
   <data name="WebClient.DeviceSetup.WhyHeading" xml:space="preserve">
     <value>Perché serve</value>
   </data>
+  <data name="WebClient.Fullscreen.AwaitingTap" xml:space="preserve">
+    <value>Tocca in un punto qualsiasi per tornare allo schermo intero.</value>
+  </data>
+  <data name="WebClient.Fullscreen.Denied" xml:space="preserve">
+    <value>Il browser non ha consentito lo schermo intero.</value>
+  </data>
+  <data name="WebClient.Fullscreen.Description" xml:space="preserve">
+    <value>Nasconde la barra degli indirizzi e le barre degli strumenti del browser. Dopo un ricaricamento, il primo tocco in un punto qualsiasi ripristina lo schermo intero.</value>
+  </data>
+  <data name="WebClient.Fullscreen.Label" xml:space="preserve">
+    <value>Schermo intero</value>
+  </data>
+  <data name="WebClient.Fullscreen.Unsupported" xml:space="preserve">
+    <value>Questo browser non supporta lo schermo intero.</value>
+  </data>
   <data name="WebClient.IconResolution.Automatic" xml:space="preserve">
     <value>Automatica</value>
   </data>
