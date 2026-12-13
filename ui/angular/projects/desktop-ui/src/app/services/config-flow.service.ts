@@ -1,6 +1,6 @@
 import { Injectable, computed, effect, inject, signal, untracked } from '@angular/core';
 import { filter, take } from 'rxjs';
-import { ActionParameterType, AppStrings, ConfigFlowAuthorizedNotification, ConfigFlowStepDto, LocalizedText, UiConfigEntryPoints, UiConfigEvents, resolveLocalizedText } from '@macro-deck/runtime';
+import { ActionParameterType, AppStrings, ConfigFlowAuthorizedNotification, ConfigFlowStepDto, LocalizedText, SubmitConfigFlowStepResponse, UiConfigEntryPoints, UiConfigEvents, resolveLocalizedText } from '@macro-deck/runtime';
 import { ApiService, LocalizationService, UiSessionHandle, UiSessionService } from '@shared';
 import type { UiNode, UiNodeEvent } from '@macro-deck/runtime';
 import { isFieldVisible } from '../domain/parameter-visibility.util';
@@ -38,6 +38,7 @@ export class ConfigFlowService {
 
   readonly starting = signal(false);
   readonly submitting = signal(false);
+  readonly runningAction = signal<string | null>(null);
   readonly notSupported = signal(false);
   readonly done = signal(false);
 
@@ -170,6 +171,29 @@ export class ConfigFlowService {
     await this.submitStep(step.stepId, this.values());
   }
 
+  async runAction(actionId: string): Promise<void> {
+    const step = this.step();
+    const flowId = this.flowId();
+    const integrationId = this.integrationId();
+    if (!step || !flowId || !integrationId || this.submitting()) return;
+
+    this.runningAction.set(actionId);
+    try {
+      await this.send(false, () =>
+        this.api.runConfigFlowAction(integrationId, {
+          flowId,
+          stepId: step.stepId,
+          actionId,
+          values: this.values(),
+          clearedSecretFields: [...this.clearedSecretFields()],
+          stepIndex: this.history().length,
+        }),
+      );
+    } finally {
+      this.runningAction.set(null);
+    }
+  }
+
   back(): void {
     const snapshot = this.history().at(-1);
     if (!snapshot || this.submitting()) return;
@@ -188,19 +212,25 @@ export class ConfigFlowService {
     const integrationId = this.integrationId();
     if (!flowId || !integrationId) return;
 
+    await this.send(true, () =>
+      this.api.submitConfigFlowStep(integrationId, {
+        flowId,
+        stepId,
+        values,
+        clearedSecretFields: [...this.clearedSecretFields()],
+        stepIndex: this.history().length,
+      }),
+    );
+  }
+
+  private async send(advances: boolean, request: () => Promise<SubmitConfigFlowStepResponse>): Promise<void> {
     const previous = this.snapshot();
     this.submitting.set(true);
     this.message.set(null);
     this.fieldErrors.set({});
 
     try {
-      const response = await this.api.submitConfigFlowStep(integrationId, {
-        flowId,
-        stepId,
-        values,
-        clearedSecretFields: [...this.clearedSecretFields()],
-        stepIndex: this.history().length,
-      });
+      const response = await request();
 
       if (response.error) {
         this.message.set(this.resolveMessage(response.error.message));
@@ -209,8 +239,13 @@ export class ConfigFlowService {
 
       switch (response.kind) {
         case 'Step':
-          if (response.step) {
+          if (!response.step) break;
+          if (advances) {
             if (previous) this.history.update(current => [...current, previous]);
+            this.applyStep(response.step);
+          } else if (response.step.stepId === previous?.step.stepId) {
+            this.reapplyStep(response.step);
+          } else {
             this.applyStep(response.step);
           }
           break;
@@ -279,6 +314,7 @@ export class ConfigFlowService {
     this.history.set([]);
     this.starting.set(false);
     this.submitting.set(false);
+    this.runningAction.set(null);
     this.notSupported.set(false);
     this.done.set(false);
     this.waitingForAuth.set(false);
@@ -323,6 +359,18 @@ export class ConfigFlowService {
     this.step.set(step);
     this.values.set({ ...defaultValuesFor(step), ...initialValues });
     this.touched = new Set();
+    this.fieldErrors.set({});
+    this.message.set(null);
+  }
+
+  private reapplyStep(step: ConfigFlowStepDto): void {
+    const current = this.values();
+    const kept: Record<string, unknown> = {};
+    for (const field of [...step.fields, ...(step.advancedFields ?? [])]) {
+      if (field.name in current) kept[field.name] = current[field.name];
+    }
+    this.step.set(step);
+    this.values.set({ ...defaultValuesFor(step), ...kept });
     this.fieldErrors.set({});
     this.message.set(null);
   }

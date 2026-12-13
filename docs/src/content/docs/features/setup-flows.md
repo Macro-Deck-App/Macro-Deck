@@ -159,6 +159,7 @@ new ConfigFlowStep
 | `Links` | Labelled links, such as a developer portal. |
 | `Fields` | The form. |
 | `AdvancedFields` | Hidden behind an "Advanced configuration" switch. Never `Required`. |
+| `Actions` | Secondary buttons next to Back and Continue, such as "Search again". See [Step actions](#step-actions). |
 
 Fields are `ActionParameter`s, so they render with the same controls as action parameters: `Text`, `Url`,
 `Number`, `Choice`, `Toggle`, `Secret` and the rest. Keep `AdvancedFields` for escape hatches - an own
@@ -188,6 +189,45 @@ decides, not the presence of a value. Hosts up to 3.0.0-beta.4 ignore `OnlyWhen`
 `ActionParameter.WidgetTarget` works here too, with the same picker actions use. A flow belongs to an
 integration rather than a widget, so "This widget" (`$self`) is not offered and the field yields a
 concrete widget id. Pass `WidgetTargetOptions` with `WidgetTypes` to limit the choice.
+
+## Step actions
+
+A step can offer commands of its own next to Back and Continue: "Search again" for a list of discovered
+devices, "Test connection" before the user moves on. Declare them in `Actions` and handle them in
+`RunActionAsync`:
+
+```csharp
+private async Task<ConfigFlowStep> DeviceStepAsync(CancellationToken cancellationToken) => new()
+{
+	StepId = "device",
+	Fields =
+	[
+		ActionParameter.Choice("device", await DiscoverAsync(cancellationToken), label: Strings.Setup.Device(),
+			required: true),
+		ActionParameter.Text("name", label: Strings.Setup.Name())
+	],
+	Actions = [new ConfigFlowStepAction { Id = "rescan", Label = Strings.Setup.SearchAgain() }]
+};
+
+public async Task<ConfigFlowResult> RunActionAsync(string stepId, string actionId,
+	IReadOnlyDictionary<string, object?> input, IConfigFlowContext context, CancellationToken cancellationToken)
+	=> ConfigFlowResult.Step(await DeviceStepAsync(cancellationToken));
+```
+
+A click sends the step's current values without checking required fields, so `input` may lack a value
+Continue would insist on. The result is handled like one of `SubmitAsync`: `Step` shows the step,
+`Error` shows it with its messages and keeps none of the values the action carried, and `Complete`
+finishes the flow.
+
+An action is meant to rebuild or re-show the step it belongs to; Continue is the way on. A `Step`
+result adds nothing to the Back history, so Back still leads to the step before. When the returned step
+has the same `StepId`, the dialog keeps what the user entered in every field the step still has, secrets
+included, and fills only new fields from their default values. A step with another id is shown fresh,
+and Back from it skips the step where the action was clicked.
+
+The default `RunActionAsync` throws `NotSupportedException`, so a flow that declares no actions needs
+nothing. Flows served as a [UI tree](#rendering-the-flow-as-a-ui-tree) show no action buttons, and
+neither does a Macro Deck that predates them: keep every step completable through Continue alone.
 
 ## Secrets
 
@@ -499,11 +539,13 @@ which of its values are secret - return those as `ConfigFlowValue.Secret` on com
 
 ## Over the plugin protocol
 
-A config flow is one `config-flow` capability, driven by `flow.start`, `flow.submit` and `flow.abandon`.
+A config flow is one `config-flow` capability, driven by `flow.start`, `flow.submit`, `flow.action` and
+`flow.abandon`.
 Its `describe` result carries `allowsMultipleConfigurations`, `servesConfigUiTree` and
 `requiresConfiguration`; a plugin that sends no `requiresConfiguration` has a required flow.
 `MacroDeck.Plugin.Hosting` keeps one `IConfigFlow` per host-minted session id, resolves secrets to
-plaintext before `flow.submit`, and forwards OAuth state and `EntryTitle`. `PluginTestHarness.ConfigFlow`
+plaintext before `flow.submit` and `flow.action`, and forwards OAuth state and `EntryTitle`. A step's
+`actions` and the `flow.action` operation are additive within capability version `1`. `PluginTestHarness.ConfigFlow`
 drives the same operations in tests - see [Testing](/features/testing/) and
 [the WebSocket reference](/reference/websocket/#capabilities).
 

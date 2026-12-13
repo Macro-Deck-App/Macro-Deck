@@ -63,6 +63,26 @@ public class ConfigFlowStepMapperTests
 	}
 
 	[Test]
+	public void Map_KeepsTheStepActionsInOrder()
+	{
+		var step = new ConfigFlowStep
+		{
+			StepId = "pick",
+			Fields = [],
+			Actions =
+			[
+				new ConfigFlowStepAction { Id = "rescan", Label = "Search again" },
+				new ConfigFlowStepAction { Id = "test", Label = "Test connection" }
+			]
+		};
+
+		var dto = ConfigFlowStepMapper.Map(step);
+
+		Assert.That(dto.Actions.Select(action => (action.Id, action.Label.Literal)),
+			Is.EqualTo(new[] { ("rescan", "Search again"), ("test", "Test connection") }));
+	}
+
+	[Test]
 	public void Map_WithoutLinks_ProducesEmptyLinkList()
 	{
 		var step = new ConfigFlowStep { StepId = "connection", Fields = [ActionParameter.Text("host")] };

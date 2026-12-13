@@ -212,7 +212,9 @@ are listed in the descriptor's `capabilityKinds`:
   [WebSocket reference](/reference/websocket/#config-entries). Its `prepare` later gained the optional
   `rejectedVariableNames` argument and `retryOnConflict` result field, and a `config-flow` `Complete` result
   the optional `withoutEntry` flag, all within capability version `1`: a peer that predates them leaves them
-  out and the other side behaves as before.
+  out and the other side behaves as before. A `config-flow` step later gained the optional `actions` and the
+  kind the `flow.action` operation, also within capability version `1`: an older host ignores `actions`, and
+  only a step that declared actions is ever sent `flow.action`.
 - `battery-provider` was added as a new kind at capability version `1`, additively in major `3`, together
   with the `batteries` host API. Its only operation is `describe`; devices travel the other way - see
   [`batteries`](/reference/websocket/#batteries) and [Batteries](/features/batteries/).

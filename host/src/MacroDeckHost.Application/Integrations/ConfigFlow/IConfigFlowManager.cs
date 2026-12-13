@@ -78,4 +78,17 @@ public interface IConfigFlowManager
 	{
 		return SubmitAsync(flowId, stepId, values, clearedSecretFields, stepIndex, cancellationToken);
 	}
+
+	Task<ConfigFlowSubmitOutcome> RunActionAsync(
+		Guid flowId,
+		string stepId,
+		string actionId,
+		IReadOnlyDictionary<string, JsonElement> values,
+		IReadOnlyCollection<string> clearedSecretFields,
+		int? stepIndex,
+		SecretApprovalMode writer,
+		CancellationToken cancellationToken)
+	{
+		return Task.FromResult(new ConfigFlowSubmitOutcome(false, ConfigFlowResultKind.Error, null, null, null, null));
+	}
 }

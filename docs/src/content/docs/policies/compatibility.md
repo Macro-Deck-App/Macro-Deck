@@ -285,6 +285,11 @@ What did **not** need a major:
   carried as the optional `withoutEntry` on a `flow.submit` `Complete` result. An older host does not know
   the flag and stores an entry from the collected values under the integration's name, as for
   `Complete` without a title.
+- `ConfigFlowStep` gained `Actions` (empty by default) with the new `ConfigFlowStepAction`, and `IConfigFlow`
+  gained `RunActionAsync` as a default interface member that throws `NotSupportedException`, so a flow
+  written before it builds and runs unchanged. They are carried as the optional `actions` on a step and the
+  new `config-flow` operation `flow.action`, within capability version `1`. An older host ignores `actions`
+  and shows no action buttons; a host only sends `flow.action` for a step that declared actions.
 - [Email inboxes](/features/email-inboxes/) added the `IEmailInboxProvider` interface, a capability kind,
   `email-inbox`, at capability version `1`, with its own operations, DTOs and reply limits, all within major
   `3`. `state.update` gained a meaning for this kind only: a `localId` names an inbox whose content or status
@@ -329,6 +334,9 @@ What did **not** need a major:
   `NativeKeys` members `IsPositional`, `TryGetWindowsScanCode`, `TryGetMacOsKeyCode` and
   `TryFromWindowsScanCode` are new SDK helpers. They need no host support: the option source ids are the
   values every Macro Deck already answers, and the name rules are the ones every Macro Deck already applies.
+- `XkbNames` (`MacroDeck.Sdk.Input`) is a new SDK helper that needs no host support. Its keysym names,
+  including the `U` form for a Unicode keysym without a name, and its trigger format are part of the
+  contract: a name it returns for a key or keysym does not change.
 - `IIntegrationContext` gained `Storage`, `Locale` and `Http`, and `IConfigFlowContext` gained `Http`, each a
   default interface member: `UnavailableIntegrationStorage.Instance` (every key missing, a write throws
   `InvalidOperationException`), `LocalLocaleApi.Instance` (the current culture with a 24-hour clock) and

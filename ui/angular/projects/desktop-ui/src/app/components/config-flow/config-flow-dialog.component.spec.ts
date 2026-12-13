@@ -4,6 +4,7 @@ import { ConfigFlowStepDto } from '@macro-deck/runtime';
 import { HOST_URL_RESOLVER } from '@shared';
 import type { UiNode } from '@macro-deck/runtime';
 import { ConfigFlowService } from '../../services/config-flow.service';
+import { ActionConfigSessionFlusher } from '../action-builder/services/action-config-session-flusher.service';
 import { ExternalLinkService } from '../../services/external-link.service';
 import { ConfigFlowDialogComponent } from './config-flow-dialog.component';
 
@@ -27,6 +28,8 @@ function makeFlowStub(step: ConfigFlowStepDto | null) {
     done: signal(false),
     waitingForAuth: signal(false),
     submitting: signal(false),
+    runningAction: signal<string | null>(null),
+    runAction: jasmine.createSpy('runAction').and.resolveTo(),
     step: signal(step),
     message: signal<string | null>(null),
     values,
@@ -199,6 +202,34 @@ describe('ConfigFlowDialogComponent', () => {
       b => b.textContent?.trim() === 'Back',
     );
     expect(back).toBeUndefined();
+  });
+
+  it('offers each step action as a button and runs it only after pending edits are flushed', async () => {
+    const fixture = await renderWith(stepWith([], {
+      actions: [{ id: 'rescan', label: 'Search again' }, { id: 'test', label: 'Test connection' }],
+    }));
+    const flow = TestBed.inject(ConfigFlowService) as unknown as ReturnType<typeof makeFlowStub>;
+    const order: string[] = [];
+    spyOn(TestBed.inject(ActionConfigSessionFlusher), 'flushAll').and.callFake(async () => { order.push('flush'); });
+    flow.runAction.and.callFake(async (id: string) => { order.push(`run:${id}`); });
+    const buttons = Array.from(fixture.nativeElement.querySelectorAll('shared-button') as NodeListOf<HTMLElement>);
+    const labels = buttons.map(b => b.textContent?.trim());
+
+    buttons.find(b => b.textContent?.trim() === 'Search again')!.querySelector('button')!.click();
+    await fixture.whenStable();
+
+    expect(labels).toContain('Search again');
+    expect(labels).toContain('Test connection');
+    expect(order).toEqual(['flush', 'run:rescan']);
+  });
+
+  it('offers no step action on the UI-tree path', async () => {
+    const root: UiNode = { id: 'flow', type: 'flow', properties: { events: ['submit', 'cancel'] }, children: [] };
+    const { fixture } = await renderWithRoot(stepWith([], { actions: [{ id: 'rescan', label: 'Search again' }] }), root);
+
+    const labels = Array.from(fixture.nativeElement.querySelectorAll('shared-button') as NodeListOf<HTMLElement>)
+      .map(b => b.textContent?.trim());
+    expect(labels).not.toContain('Search again');
   });
 
   it('renders one link per config-flow link using its own label', async () => {

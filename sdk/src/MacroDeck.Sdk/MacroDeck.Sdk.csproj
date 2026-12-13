@@ -17,6 +17,10 @@
     </ItemGroup>
 
     <ItemGroup>
+        <None Include="..\..\..\third-party\licenses\X11-keysyms.txt" Pack="true" PackagePath="THIRD-PARTY-NOTICES.txt" />
+    </ItemGroup>
+
+    <ItemGroup>
         <PackageReference Include="Serilog" />
         <ProjectReference Include="..\..\..\ui-model\src\MacroDeck.Ui.Model\MacroDeck.Ui.Model.csproj" />
         <ProjectReference Include="..\MacroDeck.Localization\MacroDeck.Localization.csproj" />

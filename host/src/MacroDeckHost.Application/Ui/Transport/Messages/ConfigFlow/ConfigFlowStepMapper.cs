@@ -30,7 +30,10 @@ public static class ConfigFlowStepMapper
 				.ToList(),
 			Links = step.Links.Select(link => new ConfigFlowLinkDto { Label = link.Label, Url = link.Url }).ToList(),
 			Fields = step.Fields.Select(MapField).ToList(),
-			AdvancedFields = step.AdvancedFields.Select(MapField).ToList()
+			AdvancedFields = step.AdvancedFields.Select(MapField).ToList(),
+			Actions = step.Actions
+				.Select(action => new ConfigFlowStepActionDto { Id = action.Id, Label = action.Label })
+				.ToList()
 		};
 	}
 

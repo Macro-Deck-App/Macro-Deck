@@ -20,7 +20,7 @@ public class CapabilityOperationStabilityTests
 			[CapabilityKinds.Events] = ["describe", "options"],
 			[CapabilityKinds.Icons] = ["describe"],
 			[CapabilityKinds.Migration] = ["describe", "migrate-action", "migrate-configuration"],
-			[CapabilityKinds.ConfigFlow] = ["describe", "flow.start", "flow.submit", "flow.abandon"],
+			[CapabilityKinds.ConfigFlow] = ["describe", "flow.start", "flow.submit", "flow.abandon", "flow.action"],
 			[CapabilityKinds.MusicPlayer] =
 			[
 				"describe", "instances", "state", "artwork", "play", "play-item", "pause", "toggle", "next",

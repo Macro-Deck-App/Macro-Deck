@@ -256,6 +256,49 @@ keys), which a hook sends by their virtual key or key code instead.
 `GetBindings()` returns values exactly as the editor stored them, so a hook that swallows bound combos has
 to accept the older spellings too, not only the names in the table.
 
+### Suppressing a hotkey on Wayland
+
+A Wayland compositor gives no client a global keyboard hook that can swallow a key. A plugin that has to keep
+a combo from reaching other apps registers it with the `org.freedesktop.portal.GlobalShortcuts` portal
+instead, whose `preferred_trigger` takes the
+[shortcuts specification](https://specifications.freedesktop.org/shortcuts-spec/latest/)'s format:
+xkbcommon keysym names after the modifier tokens `CTRL`, `ALT`, `SHIFT` and `LOGO`, joined by `+`.
+`XkbNames` writes that format:
+
+```csharp
+using MacroDeck.Sdk.Input;
+
+XkbNames.TryGetTrigger(KeyModifier.Control | KeyModifier.Shift, KeyCode.F3, out var trigger); // "CTRL+SHIFT+F3"
+XkbNames.TryGetTrigger(KeyModifier.Meta, KeyCode.Z, out trigger);                             // "LOGO+z"
+XkbNames.TryGetKeysymName(KeyCode.MediaPlayPause, out var name);                              // "XF86AudioPlay"
+
+// The keysym the active layout puts on the key, for example from xkb_keymap_key_get_syms_by_level at level 0
+XkbNames.TryGetKeysymTrigger(KeyModifier.Control, keysym, out trigger);                       // "CTRL+odiaeresis"
+```
+
+| Method | Answers |
+| --- | --- |
+| `XkbNames.TryGetKeysymName(key, out name)` | The keysym the key carries without modifiers on a US keyboard, as xkeyboard-config's evdev keymap defines it |
+| `XkbNames.TryGetTrigger(modifiers, key, out trigger)` | The modifier tokens and that name, for example `CTRL+SHIFT+F3` |
+| `XkbNames.TryGetName(keysym, out name)` | The name `xkb_keysym_get_name` gives a keysym value: `odiaeresis` for `0xF6`, `U0436` for a Unicode keysym without a name |
+| `XkbNames.TryGetKeysymTrigger(modifiers, keysym, out trigger)` | The modifier tokens and the name of that keysym value |
+
+- The desktop resolves the name against the active layout. Letters, function, navigation and media keys
+  bind the right key from the `KeyCode` alone. A digit or punctuation key names a position: on a German
+  layout `semicolon` binds the key that types `;` (Shift+comma), not the `ö` key at the US `;` position.
+  For those keys, read the keysym the layout gives the key without modifiers and pass it to
+  `TryGetKeysymTrigger`.
+- The names are the base level, so the numpad keys are `KP_Home`, `KP_Insert` and the like, the keys
+  without NumLock. `F13` to `F18` and `F20` to `F23` carry `XF86Tools`, `XF86Launch5` and their neighbours
+  there, which is what the methods return.
+- A right-hand modifier uses the same token as the left one, and `NUM` is never written. Where the layout
+  makes Right Alt AltGr (`ISO_Level3_Shift`, most European layouts), it is no Alt key, so a combo recorded
+  with `RightAlt` binds Left Alt there.
+- A keysym that has no name (`NoSymbol`, `VoidSymbol`, a vendor keysym) or a key without a `KeyCode`
+  returns `false`. The methods never throw and can be called from any thread.
+- The portal treats the trigger as a preference: the desktop may ask the user or choose another one, so
+  read the trigger it reports back.
+
 ## Reading what is bound
 
 A hotkey plugin that wants to swallow a bound combo, or an integration that only subscribes upstream to
