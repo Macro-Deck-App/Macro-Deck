@@ -1,5 +1,6 @@
 import { UiNode } from './ui-node.interface';
 import { nodeRaw } from './node-properties.util';
+import { webpSupported } from './webp-support';
 
 export interface UiResource {
   resourceId: string;
@@ -73,5 +74,6 @@ export function uiResourceUrl(
   if (resource.contentHash) query.push(`v=${encodeURIComponent(resource.contentHash)}`);
   if (size !== undefined) query.push(`size=${size}`);
   if (context !== undefined && hasIconAppearances(resource)) query.push(iconAppearanceQuery(context));
+  if (!webpSupported()) query.push('format=legacy');
   return query.length > 0 ? `${path}?${query.join('&')}` : path;
 }

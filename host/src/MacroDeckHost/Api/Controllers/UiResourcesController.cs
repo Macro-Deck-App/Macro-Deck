@@ -13,18 +13,23 @@ namespace MacroDeckHost.Api.Controllers;
 [Route("api/ui/resources")]
 public class UiResourcesController : ControllerBase
 {
+	private const string LegacyFormat = "legacy";
+
 	private readonly IUiResourceStore _resources;
 	private readonly IPluginIconUiResources? _pluginIcons;
 	private readonly IIconUiResourceRenditions? _sizedIcons;
+	private readonly IUiResourceImageFallback? _imageFallback;
 
 	public UiResourcesController(
 		IUiResourceStore resources,
 		IPluginIconUiResources? pluginIcons = null,
-		IIconUiResourceRenditions? sizedIcons = null)
+		IIconUiResourceRenditions? sizedIcons = null,
+		IUiResourceImageFallback? imageFallback = null)
 	{
 		_resources = resources;
 		_pluginIcons = pluginIcons;
 		_sizedIcons = sizedIcons;
+		_imageFallback = imageFallback;
 	}
 
 	[HttpGet("{resourceId}")]
@@ -33,6 +38,7 @@ public class UiResourcesController : ControllerBase
 		string resourceId,
 		[FromQuery(Name = "v")] string? version = null,
 		[FromQuery(Name = "size")] string? size = null,
+		[FromQuery(Name = "format")] string? format = null,
 		CancellationToken cancellationToken = default)
 	{
 		if (await Find(resourceId, cancellationToken) is not { } resource)
@@ -50,16 +56,18 @@ public class UiResourcesController : ControllerBase
 			return ServeSized(sized, resource, version);
 		}
 
+		var served = await InRequestedFormat(resource, format, cancellationToken);
+
 		// A resource registered again under its name keeps its id, so a URL naming an older version must not
 		// cache the current bytes as that version.
 		if (version is not null && !string.Equals(version, resource.ContentHash, StringComparison.Ordinal))
 		{
 			Response.Headers.CacheControl = "no-store";
 
-			return File(resource.Content.ToArray(), ContentTypeOf(resource.MediaType));
+			return File(served.Content.ToArray(), ContentTypeOf(served.MediaType));
 		}
 
-		var etag = $"\"{resource.ContentHash}\"";
+		var etag = $"\"{served.ContentHash}\"";
 
 		if (Request.Headers.IfNoneMatch.Any(value =>
 			value is not null && value.Contains(etag, StringComparison.Ordinal)))
@@ -72,7 +80,22 @@ public class UiResourcesController : ControllerBase
 		Response.Headers.CacheControl = "private, max-age=31536000, immutable";
 		Response.Headers.ETag = etag;
 
-		return File(resource.Content.ToArray(), ContentTypeOf(resource.MediaType));
+		return File(served.Content.ToArray(), ContentTypeOf(served.MediaType));
+	}
+
+	private async Task<UiResourceContent> InRequestedFormat(
+		UiResourceContent resource,
+		string? format,
+		CancellationToken cancellationToken)
+	{
+		if (_imageFallback is null
+			|| !string.Equals(format, LegacyFormat, StringComparison.Ordinal)
+			|| !string.Equals(resource.MediaType, "image/webp", StringComparison.OrdinalIgnoreCase))
+		{
+			return resource;
+		}
+
+		return await _imageFallback.GetAsync(resource, cancellationToken) ?? resource;
 	}
 
 	// Text is only ever code input content; naming the charset keeps a browser from guessing one.
