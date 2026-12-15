@@ -102,6 +102,55 @@ internal sealed class MusicPlayerStateBroadcastBackgroundServiceTests
 	}
 
 	[Test]
+	public async Task Widgets_told_about_a_pause_already_find_focus_on_the_player_still_playing()
+	{
+		var registry = new FakeMusicPlayerRegistry();
+		var paused = registry.Add("spotify::a", "Spotify");
+		paused.State = Playing("Song");
+		registry.Add("webnowplaying::b", "WebNowPlaying").State = Playing("Video");
+		var cache = new MusicPlayerStateCache();
+		var notifier = new MusicPlayerStateNotifier();
+		var service = CreateService(registry, new RecordingUiTransport(), cache, notifier: notifier);
+		await service.Tick(CancellationToken.None);
+		var focusBefore = cache.ActiveInstanceId;
+		string? focusWhenTold = null;
+		notifier.StateChanged += (_, args) =>
+		{
+			if (args.InstanceId == "spotify::a")
+			{
+				focusWhenTold = cache.ActiveInstanceId;
+			}
+		};
+
+		paused.State = Playing("Song") with { PlaybackState = PlaybackState.Paused };
+		await service.Tick(CancellationToken.None);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(focusBefore, Is.EqualTo("spotify::a"));
+			Assert.That(focusWhenTold, Is.EqualTo("webnowplaying::b"));
+		});
+	}
+
+	[Test]
+	public async Task A_paused_player_keeps_focus_when_the_other_one_disappears_in_the_same_tick()
+	{
+		var registry = new FakeMusicPlayerRegistry();
+		registry.Add("spotify::a", "Spotify").State = Playing("Song");
+		registry.Add("webnowplaying::b", "WebNowPlaying").State = Playing("Video");
+		var cache = new MusicPlayerStateCache();
+		var service = CreateService(registry, new RecordingUiTransport(), cache);
+		await service.Tick(CancellationToken.None);
+
+		registry.Clear();
+		registry.Add("spotify::a", "Spotify").State =
+			Playing("Song") with { PlaybackState = PlaybackState.Paused };
+		await service.Tick(CancellationToken.None);
+
+		Assert.That(cache.ActiveInstanceId, Is.EqualTo("spotify::a"));
+	}
+
+	[Test]
 	public async Task Tick_does_not_re_send_an_unchanged_instance_list()
 	{
 		var registry = new FakeMusicPlayerRegistry();

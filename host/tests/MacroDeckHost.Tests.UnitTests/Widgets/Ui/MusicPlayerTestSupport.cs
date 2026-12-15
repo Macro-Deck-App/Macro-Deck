@@ -4,6 +4,7 @@ using MacroDeckHost.Application.MusicPlayer;
 using MacroDeckHost.Application.Ui.Resources;
 using MacroDeckHost.Application.Ui.Transport.Messages.MusicPlayer;
 using MacroDeckHost.Tests.UnitTests.Delegation;
+using MacroDeckHost.Tests.UnitTests.MusicPlayer;
 using MacroDeckHost.Widgets.MusicPlayer;
 using Serilog;
 
@@ -141,9 +142,12 @@ internal sealed class StubStateCache : IMusicPlayerStateCache
 
 	public string? ActiveInstanceId { get; set; }
 
-	public void Record(string instanceId, MusicPlayerStatePayload payload)
+	public void Record(IReadOnlyList<(string InstanceId, MusicPlayerStatePayload Payload)> poll)
 	{
-		_states[instanceId] = payload;
+		foreach (var (instanceId, payload) in poll)
+		{
+			_states[instanceId] = payload;
+		}
 	}
 
 	public void Forget(IReadOnlySet<string> keep)

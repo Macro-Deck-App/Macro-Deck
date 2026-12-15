@@ -21,7 +21,7 @@ Macro Deck works with these players:
 1. Connect at least one player. See the section for your player below.
 2. Add a **Music Player** widget to your deck.
 3. Under **Music player**, choose the player. **Active player** follows whichever player started playing
-   last.
+   last, and moves to another one that is still playing when that player is paused.
 4. Add a **Short Press** action to the widget, for example **Toggle Play/Pause**, so a press on the widget
    pauses the music.
 
@@ -34,6 +34,7 @@ Until a player is connected, the widget says **Set up a music provider**.
 1. Add a **Music Player** widget and choose **Active player** under **Music player**.
 2. Start music in Spotify, then in YouTube Music Desktop App. The widget switches to the player that started
    last.
+3. Pause YouTube Music Desktop App while Spotify keeps playing. The widget goes back to Spotify.
 
 ### Show a big cover
 
@@ -67,7 +68,7 @@ Until a player is connected, the widget says **Set up a music provider**.
 
 | Setting | What it does |
 | --- | --- |
-| **Music player** | The player the widget shows. **Active player** follows the player that started playing last |
+| **Music player** | The player the widget shows. **Active player** follows the player that started playing last. When it is paused, the widget moves to another player that is still playing, or stays if there is none |
 | **Style** | **Small cover** shows the cover with the details below it. **Full cover** fills the tile with the cover and puts the text on top |
 | **Header (provider)** | Shows the player's icon and name |
 | **Source**, **Title**, **Artist**, **Album**, **Timeline** | Shows or hides each line. **Album** is only there with **Small cover** |

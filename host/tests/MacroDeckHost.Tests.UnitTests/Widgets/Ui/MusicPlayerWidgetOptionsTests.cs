@@ -4,6 +4,7 @@ using MacroDeck.Sdk.MusicPlayer;
 using MacroDeckHost.Application.MusicPlayer;
 using MacroDeckHost.Application.Ui.Resources;
 using MacroDeckHost.Application.Ui.Transport.Messages.MusicPlayer;
+using MacroDeckHost.Tests.UnitTests.MusicPlayer;
 using MacroDeckHost.Widgets.MusicPlayer;
 using Serilog;
 

@@ -8,8 +8,8 @@ public sealed class MusicPlayerStateCache : IMusicPlayerStateCache
 	private readonly ConcurrentDictionary<string, MusicPlayerStatePayload> _states =
 		new(StringComparer.Ordinal);
 
-	// Written only by the broadcast tick, which records instances one after another; readers are
-	// widget sessions on other threads, for which an atomic reference write is enough.
+	// Written only by the broadcast tick; readers are widget sessions on other threads, for which an
+	// atomic reference write is enough.
 	private string? _activeInstanceId;
 
 	public MusicPlayerStatePayload? GetState(string instanceId)
@@ -24,19 +24,22 @@ public sealed class MusicPlayerStateCache : IMusicPlayerStateCache
 
 	public string? ActiveInstanceId => _activeInstanceId;
 
-	public void Record(string instanceId, MusicPlayerStatePayload payload)
+	public void Record(IReadOnlyList<(string InstanceId, MusicPlayerStatePayload Payload)> poll)
 	{
-		_states.TryGetValue(instanceId, out var previous);
-		_states[instanceId] = payload;
+		var active = _activeInstanceId;
+		foreach (var (instanceId, payload) in poll)
+		{
+			_states.TryGetValue(instanceId, out var previous);
+			_states[instanceId] = payload;
 
-		if (ClaimsFocus(previous, payload))
-		{
-			_activeInstanceId = instanceId;
+			if (ClaimsFocus(previous, payload, active))
+			{
+				active = instanceId;
+			}
 		}
-		else if (!payload.IsConnected && string.Equals(_activeInstanceId, instanceId, StringComparison.Ordinal))
-		{
-			_activeInstanceId = AnotherPlaying(instanceId);
-		}
+
+		// Only after the whole poll is stored: players that stop together must not hand focus to each other.
+		_activeInstanceId = HandOff(active);
 	}
 
 	public void Forget(IReadOnlySet<string> keep)
@@ -46,21 +49,28 @@ public sealed class MusicPlayerStateCache : IMusicPlayerStateCache
 			_states.TryRemove(instanceId, out _);
 		}
 
-		if (_activeInstanceId is { } active && !keep.Contains(active))
-		{
-			_activeInstanceId = AnotherPlaying(active);
-		}
+		_activeInstanceId = HandOff(_activeInstanceId);
 	}
 
-	private string? AnotherPlaying(string released)
+	private string? HandOff(string? active)
 	{
-		return _states.FirstOrDefault(pair
-				=> pair.Value is { IsConnected: true, IsPlaying: true }
-				&& !string.Equals(pair.Key, released, StringComparison.Ordinal))
-			.Key;
+		if (active is null || IsPlaying(active))
+		{
+			return active;
+		}
+
+		return _states.Keys.FirstOrDefault(IsPlaying) ?? (GetState(active) is { IsConnected: true } ? active : null);
 	}
 
-	private bool ClaimsFocus(MusicPlayerStatePayload? previous, MusicPlayerStatePayload current)
+	private bool IsPlaying(string instanceId)
+	{
+		return GetState(instanceId) is { IsConnected: true, IsPlaying: true };
+	}
+
+	private bool ClaimsFocus(
+		MusicPlayerStatePayload? previous,
+		MusicPlayerStatePayload current,
+		string? active)
 	{
 		if (current is not { IsConnected: true, IsPlaying: true })
 		{
@@ -69,8 +79,7 @@ public sealed class MusicPlayerStateCache : IMusicPlayerStateCache
 
 		if (previous is null)
 		{
-			return _activeInstanceId is null
-				|| _states.GetValueOrDefault(_activeInstanceId) is not { IsConnected: true, IsPlaying: true };
+			return active is null || !IsPlaying(active);
 		}
 
 		if (!previous.IsPlaying)
