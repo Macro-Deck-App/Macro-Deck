@@ -21176,6 +21176,15 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
   <data name="Variables.Manager.TemplateResult" xml:space="preserve">
     <value>變數值</value>
   </data>
+  <data name="Variables.Manager.TemplateStaticHint" xml:space="preserve">
+    <value>此範本未讀取任何變數，因此其值不會自動更新。</value>
+  </data>
+  <data name="Variables.Manager.TemplateRefreshHint" xml:space="preserve">
+    <value>若要取得新值，請執行「{action}」動作，例如在設有排程的自動化中執行。</value>
+  </data>
+  <data name="Variables.Manager.TemplateSampleHint" xml:space="preserve">
+    <value>此處顯示的值僅為範例，變數的實際值可能不同。</value>
+  </data>
   <data name="Variables.Manager.TemplateErrors.RenderFailed" xml:space="preserve">
     <value>無法算繪範本：{details}</value>
   </data>

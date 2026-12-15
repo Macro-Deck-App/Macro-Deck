@@ -21175,6 +21175,15 @@ Esta copia portátil no se actualiza sola. Descarga el ZIP portátil desde el si
   <data name="Variables.Manager.TemplateResult" xml:space="preserve">
     <value>Valor de la variable</value>
   </data>
+  <data name="Variables.Manager.TemplateStaticHint" xml:space="preserve">
+    <value>Esta plantilla no lee ninguna variable, así que su valor no se actualiza por sí solo.</value>
+  </data>
+  <data name="Variables.Manager.TemplateRefreshHint" xml:space="preserve">
+    <value>Para obtener un valor nuevo, ejecuta la acción «{action}», por ejemplo en una automatización con programación.</value>
+  </data>
+  <data name="Variables.Manager.TemplateSampleHint" xml:space="preserve">
+    <value>El valor que se muestra aquí es solo un ejemplo. La variable puede tener otro valor.</value>
+  </data>
   <data name="Variables.Manager.TemplateErrors.RenderFailed" xml:space="preserve">
     <value>No se puede renderizar la plantilla: {details}</value>
   </data>

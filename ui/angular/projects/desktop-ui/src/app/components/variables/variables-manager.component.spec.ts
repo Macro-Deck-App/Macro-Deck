@@ -1536,6 +1536,51 @@ describe('VariablesManagerComponent', () => {
       expect(options).toEqual({ resultType: 'numeric', decimalPlaces: 2, variableName: 'cpu_value' });
     });
 
+    function hints(): string {
+      return Array.from(document.querySelectorAll('shared-template-preview-hints'))
+        .map(hint => hint.textContent?.trim() ?? '')
+        .join(' ');
+    }
+
+    it('says in the new variable dialog that a random template does not update and is only previewed', async () => {
+      previewTemplateVariable.and.resolveTo(
+        { rendered: '57', value: '57', error: null, followsChanges: false, isRandom: true });
+      const dialog = await openDialog();
+      dialog.setFormSource('template');
+      dialog.setFormTemplate('{{ math.random 1 101 }}');
+
+      expect(await previewLine()).toBe('57');
+      expect(hints()).toContain('does not update by itself');
+      expect(hints()).toContain('Refresh Template Variable');
+      expect(hints()).toContain('only a sample');
+
+      dialog.setFormTemplate('');
+      fixture.detectChanges();
+      await fixture.whenStable();
+
+      expect(hints()).toBe('');
+    });
+
+    it('says in the settings dialog that fixed text does not update, without offering a refresh', async () => {
+      previewTemplateVariable.and.resolveTo(
+        { rendered: '12', value: '12.00', error: null, followsChanges: false, isRandom: false });
+      component.openTemplateSettings(broken);
+
+      expect(await previewLine()).toBe('12.00');
+      expect(hints()).toContain('does not update by itself');
+      expect(hints()).not.toContain('Refresh Template Variable');
+      expect(hints()).not.toContain('only a sample');
+    });
+
+    it('shows no hint for a template that follows variables', async () => {
+      previewTemplateVariable.and.resolveTo(
+        { rendered: '12', value: '12.00', error: null, followsChanges: true, isRandom: false });
+      component.openTemplateSettings(broken);
+
+      expect(await previewLine()).toBe('12.00');
+      expect(hints()).toBe('');
+    });
+
     it('explains in the settings dialog why the edited template does not fit the type', async () => {
       previewTemplateVariable.and.resolveTo(
         { rendered: 'CPU 12', value: null, error: { code: 'NotNumeric', detail: 'CPU 12' } });

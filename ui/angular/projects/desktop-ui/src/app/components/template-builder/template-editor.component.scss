@@ -23,6 +23,7 @@
   gap: var(--space-3);
   min-height: 0;
   padding: var(--space-3);
+  overflow-y: auto;
 }
 
 .tb-editor-host {
@@ -37,7 +38,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
-  min-height: 0;
+  min-height: min-content;
 }
 
 .tb-preview-label {
@@ -55,7 +56,7 @@
   color: var(--color-text-primary);
   white-space: pre-wrap;
   word-break: break-word;
-  flex: 1 1 auto;
+  flex: 1 1 4rem;
   min-height: 4rem;
   overflow-y: auto;
 

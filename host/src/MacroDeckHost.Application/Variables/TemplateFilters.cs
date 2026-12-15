@@ -105,6 +105,7 @@ internal static class TemplateFilters
 	{
 		var math = new ScriptObject();
 		new MathFunctions().CopyTo(math);
+		math.Import(typeof(TemplateRandomFunctions));
 		foreach (var function in _lenientMath)
 		{
 			math.SetValue(function.Key, function.Value, true);

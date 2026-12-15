@@ -21176,6 +21176,15 @@ Esta cópia portátil não se atualiza sozinha. Baixe o ZIP portátil no site do
   <data name="Variables.Manager.TemplateResult" xml:space="preserve">
     <value>Valor da variável</value>
   </data>
+  <data name="Variables.Manager.TemplateStaticHint" xml:space="preserve">
+    <value>Este modelo não lê nenhuma variável, portanto seu valor não é atualizado sozinho.</value>
+  </data>
+  <data name="Variables.Manager.TemplateRefreshHint" xml:space="preserve">
+    <value>Para obter um novo valor, execute a ação “{action}”, por exemplo em uma automação com agendamento.</value>
+  </data>
+  <data name="Variables.Manager.TemplateSampleHint" xml:space="preserve">
+    <value>O valor mostrado aqui é apenas um exemplo. A variável pode ter outro valor.</value>
+  </data>
   <data name="Variables.Manager.TemplateErrors.RenderFailed" xml:space="preserve">
     <value>Não é possível gerar o modelo: {details}</value>
   </data>

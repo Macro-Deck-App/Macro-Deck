@@ -21176,6 +21176,15 @@ Macro Deck 웹사이트에서 다운로드한 후 설치한 AppImage, DEB 또는
   <data name="Variables.Manager.TemplateResult" xml:space="preserve">
     <value>변수 값</value>
   </data>
+  <data name="Variables.Manager.TemplateStaticHint" xml:space="preserve">
+    <value>이 템플릿은 변수를 읽지 않으므로 값이 자동으로 업데이트되지 않습니다.</value>
+  </data>
+  <data name="Variables.Manager.TemplateRefreshHint" xml:space="preserve">
+    <value>새 값을 얻으려면 “{action}” 액션을 실행하세요. 예를 들어 일정이 있는 자동화에서 실행할 수 있습니다.</value>
+  </data>
+  <data name="Variables.Manager.TemplateSampleHint" xml:space="preserve">
+    <value>여기에 표시된 값은 예시일 뿐입니다. 변수의 실제 값은 다를 수 있습니다.</value>
+  </data>
   <data name="Variables.Manager.TemplateErrors.RenderFailed" xml:space="preserve">
     <value>템플릿을 렌더링할 수 없습니다: {details}</value>
   </data>

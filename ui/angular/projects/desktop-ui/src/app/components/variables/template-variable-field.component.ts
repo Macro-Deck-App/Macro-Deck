@@ -52,6 +52,7 @@ export class TemplateVariableFieldComponent implements AfterViewInit {
           inputBinding('scopeRefId', this.scopeRefId),
           inputBinding('resultType', this.resultType),
           inputBinding('resultOptions', this.resultOptions),
+          inputBinding('templateVariable', () => true),
           inputBinding('ariaLabel', this.ariaLabel),
           outputBinding<string>('valueChange', value => this.valueChange.emit(value)),
         ],

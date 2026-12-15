@@ -21176,6 +21176,15 @@ Macro Deck установлен из репозитория APT, поэтому 
   <data name="Variables.Manager.TemplateResult" xml:space="preserve">
     <value>Значение переменной</value>
   </data>
+  <data name="Variables.Manager.TemplateStaticHint" xml:space="preserve">
+    <value>Этот шаблон не читает ни одной переменной, поэтому его значение не обновляется само.</value>
+  </data>
+  <data name="Variables.Manager.TemplateRefreshHint" xml:space="preserve">
+    <value>Чтобы получить новое значение, запустите действие «{action}», например в автоматизации с расписанием.</value>
+  </data>
+  <data name="Variables.Manager.TemplateSampleHint" xml:space="preserve">
+    <value>Показанное здесь значение является лишь примером. Значение переменной может быть другим.</value>
+  </data>
   <data name="Variables.Manager.TemplateErrors.RenderFailed" xml:space="preserve">
     <value>Шаблон не может быть отображён: {details}</value>
   </data>

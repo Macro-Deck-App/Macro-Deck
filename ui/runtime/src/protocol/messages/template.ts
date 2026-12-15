@@ -15,6 +15,8 @@ export interface RenderTemplateResponse extends ResultResponse {
   rendered: string;
   value?: string | null;
   templateError?: VariableTemplateError | null;
+  followsChanges?: boolean | null;
+  isRandom?: boolean | null;
 }
 
 export interface ConditionSidePayload {

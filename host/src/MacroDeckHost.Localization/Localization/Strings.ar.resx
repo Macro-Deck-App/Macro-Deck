@@ -21176,6 +21176,15 @@
   <data name="Variables.Manager.TemplateResult" xml:space="preserve">
     <value>قيمة المتغير</value>
   </data>
+  <data name="Variables.Manager.TemplateStaticHint" xml:space="preserve">
+    <value>لا يقرأ هذا القالب أي متغير، لذلك لا تتحدّث قيمته تلقائيًا.</value>
+  </data>
+  <data name="Variables.Manager.TemplateRefreshHint" xml:space="preserve">
+    <value>للحصول على قيمة جديدة، شغّل الإجراء “{action}”، مثلًا في أتمتة ذات جدول زمني.</value>
+  </data>
+  <data name="Variables.Manager.TemplateSampleHint" xml:space="preserve">
+    <value>القيمة المعروضة هنا مجرد مثال. قد تكون للمتغير قيمة مختلفة.</value>
+  </data>
   <data name="Variables.Manager.TemplateErrors.RenderFailed" xml:space="preserve">
     <value>تعذّر عرض القالب: {details}</value>
   </data>

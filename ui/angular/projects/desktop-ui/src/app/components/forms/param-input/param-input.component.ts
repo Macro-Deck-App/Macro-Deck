@@ -81,6 +81,7 @@ import { VariableTextInputComponent } from '../variable-text-input/variable-text
           [scopeRefId]="scopeRefId"
           [resultType]="resultType"
           [resultOptions]="resultOptions"
+          [templateVariable]="templateVariable"
           [disabled]="disabledState()"
           [value]="valueState()"
           (apply$)="onTemplateApply($event)">
@@ -114,6 +115,7 @@ export class ParamInputComponent implements ControlValueAccessor {
 
   @Input() resultType?: VariableType;
   @Input() resultOptions?: Omit<TemplateVariablePreviewOptions, 'resultType'>;
+  @Input() templateVariable = false;
 
   @Output() valueChange = new EventEmitter<string>();
   @Output() valueBlur = new EventEmitter<string>();

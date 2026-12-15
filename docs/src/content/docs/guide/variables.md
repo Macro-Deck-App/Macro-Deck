@@ -269,6 +269,12 @@ temperature updates both. A template variable announces a change, for example to
 only when its value really changes. **Template settings** in the variable's menu changes the template or
 the decimal places later; to change the type, create the variable again.
 
+A template that reads no variable and not the time, such as `{{ math.random 1 7 }}`, has nothing to follow.
+Its value stays the same until Macro Deck starts again, you change the template or its decimal places, or
+**Refresh Template Variable** runs. The dialogs and the template editor say so when you write such a
+template. They also tell you when the value they show is only a sample: a random template gives a new
+result every time it is previewed, so the variable usually holds a different one.
+
 To get a new value on demand, for example a new random number from `{{ math.random 1 7 }}` on every
 press, add the **Refresh Template Variable** action of the **Variables** integration to a button or an
 automation. Its picker lists only template variables. Like **Set Variable**, it picks the button's,
@@ -276,6 +282,9 @@ automation's or script's own variable before a global one of the same name. The 
 as soon as the action finishes, and variables that read it follow shortly after. **Variable Changed** fires
 only when the value really changed. The action fails when the variable does not exist, is not a template
 variable, or its template gives no value it can hold.
+
+To get a new value at fixed times, put **Refresh Template Variable** in an automation with a **Schedule**
+event. A normal variable that **Set Variable** writes on the same event works too.
 
 The type is checked: a **Numeric** variable needs a number with a dot as the decimal separator, a
 **Boolean** variable needs `true`, `false`, `1` or `0`, a **Color** variable a color such as `#FF8800`. While the template produces something else or

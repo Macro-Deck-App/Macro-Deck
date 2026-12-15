@@ -444,5 +444,6 @@
         <span class="hint">{{ templateResultLabel() }}: <span class="vars-template-value">{{ result.value }}</span></span>
       }
     </span>
+    <shared-template-preview-hints [followsChanges]="result.followsChanges" [isRandom]="result.isRandom" />
   }
 </ng-template>

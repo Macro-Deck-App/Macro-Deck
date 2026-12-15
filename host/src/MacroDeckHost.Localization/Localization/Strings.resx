@@ -21181,6 +21181,15 @@ This portable copy does not update itself. Download the portable ZIP from the Ma
   <data name="Variables.Manager.TemplateResult" xml:space="preserve">
     <value>Variable value</value>
   </data>
+  <data name="Variables.Manager.TemplateStaticHint" xml:space="preserve">
+    <value>This template reads no variable, so its value does not update by itself.</value>
+  </data>
+  <data name="Variables.Manager.TemplateRefreshHint" xml:space="preserve">
+    <value>To get a new value, run the “{action}” action, for example in an automation with a schedule.</value>
+  </data>
+  <data name="Variables.Manager.TemplateSampleHint" xml:space="preserve">
+    <value>The value shown here is only a sample. The variable can have a different value.</value>
+  </data>
   <data name="Variables.Manager.TemplateErrors.RenderFailed" xml:space="preserve">
     <value>The template can’t be rendered: {details}</value>
   </data>

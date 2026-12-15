@@ -46,6 +46,7 @@ import { TemplateEditorComponent } from './template-editor.component';
           [scopeRefId]="scopeRefId"
           [resultType]="resultType"
           [resultOptions]="resultOptions"
+          [templateVariable]="templateVariable"
           [value]="draft()"
           (valueChange)="draft.set($event)" />
 
@@ -76,6 +77,7 @@ export class TemplateBuilderComponent {
 
   @Input() resultType?: VariableType;
   @Input() resultOptions?: Omit<TemplateVariablePreviewOptions, 'resultType'>;
+  @Input() templateVariable = false;
 
   @Output() apply$ = new EventEmitter<string>();
 

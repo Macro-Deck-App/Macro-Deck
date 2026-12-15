@@ -27,9 +27,10 @@ import { EmptyStateComponent } from '../feedback/empty-state/empty-state.compone
 import { SelectComponent, SelectOption } from '../forms/select/select.component';
 import { ColorPickerComponent } from '../forms/color-picker/color-picker.component';
 import { FilePathInputComponent } from '../forms/file-path-input/file-path-input.component';
+import { TemplatePreviewHintsComponent } from './template-preview-hints.component';
 import { TemplateVariableFieldComponent } from './template-variable-field.component';
 import { TEMPLATE_PREVIEW_SERVICE } from '../../domain/template-preview.interface';
-import type { TemplateVariablePreviewOptions } from '../../domain/template-preview.interface';
+import type { TemplatePreviewResult, TemplateVariablePreviewOptions } from '../../domain/template-preview.interface';
 import { templateVariableErrorMessage } from '../../domain/template-variable-error.util';
 import { VariableCatalogService } from '../../services/variable-catalog.service';
 import { IntegrationService } from '../../services/integration.service';
@@ -91,6 +92,7 @@ const CLASSIFICATION_LABEL_KEYS: Record<VariableClassification, string> = {
     InputComponent,
     SelectComponent,
     NgTemplateOutlet,
+    TemplatePreviewHintsComponent,
     TemplateVariableFieldComponent,
     ToggleSwitchComponent,
     TranslatePipe,
@@ -573,7 +575,7 @@ export class VariablesManagerComponent implements OnInit {
     });
   }
 
-  readonly templateResult = signal<{ value: string | null; error: string | null } | null>(null);
+  readonly templateResult = signal<TemplatePreviewResult | null>(null);
 
   private readonly templatePreview = inject(TEMPLATE_PREVIEW_SERVICE, { optional: true });
   private templatePreviewHandle: ReturnType<typeof setTimeout> | null = null;
@@ -613,7 +615,7 @@ export class VariablesManagerComponent implements OnInit {
         if (seq !== this.templatePreviewSeq) return;
         this.templateResult.set(result.error
           ? { value: null, error: templateVariableErrorMessage(this.localization, result.error) }
-          : { value: result.value, error: null });
+          : { value: result.value, error: null, followsChanges: result.followsChanges, isRandom: result.isRandom });
       } catch (err) {
         if (seq !== this.templatePreviewSeq) return;
         this.templateResult.set({ value: null, error: err instanceof Error ? err.message : String(err) });

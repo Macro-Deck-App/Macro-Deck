@@ -21176,6 +21176,15 @@ Macro Deck встановлено з репозиторію APT, тож післ
   <data name="Variables.Manager.TemplateResult" xml:space="preserve">
     <value>Значення змінної</value>
   </data>
+  <data name="Variables.Manager.TemplateStaticHint" xml:space="preserve">
+    <value>Цей шаблон не читає жодної змінної, тому його значення не оновлюється саме.</value>
+  </data>
+  <data name="Variables.Manager.TemplateRefreshHint" xml:space="preserve">
+    <value>Щоб отримати нове значення, запустіть дію “{action}”, наприклад в автоматизації з розкладом.</value>
+  </data>
+  <data name="Variables.Manager.TemplateSampleHint" xml:space="preserve">
+    <value>Показане тут значення є лише прикладом. Змінна може мати інше значення.</value>
+  </data>
   <data name="Variables.Manager.TemplateErrors.RenderFailed" xml:space="preserve">
     <value>Шаблон не можна відобразити: {details}</value>
   </data>

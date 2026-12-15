@@ -21176,6 +21176,15 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
   <data name="Variables.Manager.TemplateResult" xml:space="preserve">
     <value>Değişken değeri</value>
   </data>
+  <data name="Variables.Manager.TemplateStaticHint" xml:space="preserve">
+    <value>Bu şablon hiçbir değişken okumaz, bu nedenle değeri kendiliğinden güncellenmez.</value>
+  </data>
+  <data name="Variables.Manager.TemplateRefreshHint" xml:space="preserve">
+    <value>Yeni bir değer almak için “{action}” eylemini çalıştırın, örneğin zamanlaması olan bir otomasyonda.</value>
+  </data>
+  <data name="Variables.Manager.TemplateSampleHint" xml:space="preserve">
+    <value>Burada gösterilen değer yalnızca bir örnektir. Değişkenin değeri farklı olabilir.</value>
+  </data>
   <data name="Variables.Manager.TemplateErrors.RenderFailed" xml:space="preserve">
     <value>Şablon işlenemiyor: {details}</value>
   </data>
