@@ -93,6 +93,10 @@ tap switches to the next one.
 
 ![The widget editor of the Mic button: Multi state with the states Live and Muted](../../../assets/guide/widget-editor-mic.png)
 
+The **⋮** menu next to the list of states renames or deletes the selected state, and **Move up** and
+**Move down** change its place in the list. Taps and the **Cycle Button State** action go through the states
+in this order. Moving a state keeps its look and everything that refers to it.
+
 With **State mapping**, the state follows a variable instead, for example Discord's **Self Muted**.
 The button then shows the truth even when you mute in Discord itself.
 
