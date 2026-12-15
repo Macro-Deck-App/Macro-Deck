@@ -7,7 +7,7 @@
           [blockId]="block.id"
           [branchId]="branch.id"
           [expression]="branch.condition"
-          [removable]="branch.kind !== 'if'" />
+          [removable]="branch.kind !== 'if' || canRemoveIf" />
       }
       <div class="block-section">
         <h4 class="block-section-label">{{ thenLabel() }}:</h4>

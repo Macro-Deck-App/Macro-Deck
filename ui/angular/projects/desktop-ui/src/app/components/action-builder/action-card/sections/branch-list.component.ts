@@ -51,6 +51,10 @@ export class BranchListComponent {
     }
   }
 
+  get canRemoveIf(): boolean {
+    return this.block.branches?.[1]?.kind === 'elseif';
+  }
+
   get hasElseBranch(): boolean {
     return this.block.branches?.some(b => b.kind === 'else') ?? false;
   }

@@ -38,10 +38,9 @@
 /*
  * Condition sections put the label inline with the content.
  * Three columns: label | content | remove-button. The third column is
- * `auto` so it collapses when no remove button is rendered (the
- * If-branch case), while reserving dedicated space for the × on
- * Else-if so it doesn't overlap the condition-builder's right-edge
- * variable picker.
+ * `auto` so it collapses when no remove button is rendered, while
+ * reserving dedicated space for the × otherwise so it doesn't overlap
+ * the condition-builder's right-edge variable picker.
  */
 .block-section-condition {
   display: grid;

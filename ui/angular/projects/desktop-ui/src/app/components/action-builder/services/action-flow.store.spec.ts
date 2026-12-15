@@ -2,7 +2,7 @@ import { provideZonelessChangeDetection, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Subject } from 'rxjs';
 
-import { ActionBlock, ActionBlockDefinition, ActionFlow, AppStrings, Script, Variable } from '@macro-deck/runtime';
+import { ActionBlock, ActionBlockDefinition, ActionBranch, ActionFlow, AppStrings, Script, Variable } from '@macro-deck/runtime';
 import { ApiService, LocalizationService, ToastService } from '@shared';
 import { ActionClipboardService } from '../../../services/action-clipboard.service';
 import { ScriptService } from '../../../services/script.service';
@@ -1079,6 +1079,78 @@ describe('ActionFlowStore switch blocks', () => {
     store.removeCase('sw', 'c1');
 
     expect(current().branches!.map(b => b.id)).toEqual(['c1', 'else']);
+  });
+
+  it('removes the default', () => {
+    store.removeBranch('sw', 'else');
+
+    expect(current().branches!.map(b => b.id)).toEqual(['c1']);
+  });
+});
+
+describe('ActionFlowStore if / else branches', () => {
+  let store: ActionFlowStore;
+
+  const branch = (id: string, kind: ActionBranch['kind']): ActionBranch => ({
+    id,
+    kind,
+    ...(kind === 'else'
+      ? {}
+      : { condition: { kind: 'compare', id: `condition-${id}`, left: id, operator: '==', right: '1' } }),
+    children: [{ id: `action-${id}`, type: 'action', blockType: 'test', label: id, color: '#000' }],
+  });
+
+  const first = branch('first', 'if');
+  const second = branch('second', 'elseif');
+  const third = branch('third', 'elseif');
+  const otherwise = branch('otherwise', 'else');
+
+  function setBranches(...branches: ActionBranch[]): void {
+    store.flows.set([{
+      triggerId: 't',
+      triggerType: 'onShortPress',
+      children: [{ id: 'cond', type: 'condition', blockType: 'ifElse', label: 'If / Else', color: '#000', branches }],
+    }]);
+  }
+
+  const savedBranches = (): unknown => JSON.parse(JSON.stringify(store.flows()[0].children[0].branches));
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      providers: [
+        provideZonelessChangeDetection(),
+        ActionFlowStore,
+        { provide: ApiService, useValue: fakeApiService() },
+      ],
+    });
+    store = TestBed.inject(ActionFlowStore);
+    setBranches(first, second, third, otherwise);
+  });
+
+  it('turns the next Else if into the If each time the If is removed', () => {
+    store.removeBranch('cond', 'first');
+    expect(savedBranches()).toEqual([{ ...second, kind: 'if' }, third, otherwise]);
+
+    store.removeBranch('cond', 'second');
+    expect(savedBranches()).toEqual([{ ...third, kind: 'if' }, otherwise]);
+  });
+
+  it('keeps the If when no Else if is left to replace it', () => {
+    setBranches(first, otherwise);
+    store.removeBranch('cond', 'first');
+    expect(savedBranches()).toEqual([first, otherwise]);
+
+    setBranches(first);
+    store.removeBranch('cond', 'first');
+    expect(savedBranches()).toEqual([first]);
+  });
+
+  it('removes an Else if or the Otherwise without touching the other branches', () => {
+    store.removeBranch('cond', 'second');
+    expect(savedBranches()).toEqual([first, third, otherwise]);
+
+    store.removeBranch('cond', 'otherwise');
+    expect(savedBranches()).toEqual([first, third]);
   });
 });
 
