@@ -659,6 +659,7 @@ public class Startup
 		services.AddSingleton<IPluginHostAssetSender, PluginHostAssetSender>();
 		services.AddSingleton<HostCallbackThrottle>();
 		services.AddSingleton<ISvgUiResourceRasterizer, SvgUiResourceRasterizer>();
+		services.AddSingleton<IUiResourceImageFallback, UiResourceImageFallback>();
 		services.AddSingleton<IPluginUiResources, PluginUiResources>();
 		services.AddSingleton<UiResourceCallbackThrottle>();
 		services.AddSingleton<MusicPlayerArtworkCallbackThrottle>();

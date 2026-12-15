@@ -1,5 +1,6 @@
 import {
   ClientAppStrings,
+  detectWebpSupport,
   disablePageZoom,
   iconAppearanceContext,
   randomToken,
@@ -205,4 +206,5 @@ function syncDocumentLanguage(client: Client): void {
 }
 
 const mount = document.getElementById('app');
-if (mount) start(mount);
+// Before the first render, so a browser that cannot draw WebP never asks for one.
+if (mount) void detectWebpSupport().then(() => start(mount));

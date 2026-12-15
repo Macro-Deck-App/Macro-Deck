@@ -1683,6 +1683,7 @@ export { UiSessionStore } from './deck/ui-session-store';
 export { folderFromWire, foldersFromWire, widgetFromWire } from './protocol/folder-mapping';
 export { rootNodeOf } from './ui-framework/ui-tree-document';
 export { uiResourceUrl } from './ui-framework/ui-resource';
+export { detectWebpSupport } from './ui-framework/webp-support';
 export {
   WIDGET_FIELD_BORDER_PX,
   WIDGET_FIELD_LINE_HEIGHT,

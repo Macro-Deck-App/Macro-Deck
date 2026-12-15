@@ -109,7 +109,8 @@ cannot. See [Connect over USB](/guide/usb-connection/) for the full setup.
 
 On the older systems marked 🟡 above, the web client runs in a reduced mode: some visual effects,
 such as animated widget borders, are missing. Up to iOS 12, clocks use the device's time zone, and
-dates and times are shown as digits.
+dates and times are shown as digits. Where the browser cannot show WebP pictures, such as Safari before
+iOS 14, Macro Deck converts them: animated ones play with fewer colours and without soft transparency.
 
 ### Computer requirements
 

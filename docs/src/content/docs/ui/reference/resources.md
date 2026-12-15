@@ -62,6 +62,13 @@ display rather than this timeline: after a stall it carries on rather than catch
 [`ui-model/fixtures/animated-images`](https://github.com/Macro-Deck-App/Macro-Deck/tree/main/ui-model/fixtures/animated-images)
 pin these rules, with every frame composited.
 
+A web reader in a browser that cannot draw WebP (Safari before 14, for example) is sent another format
+instead: a still WebP as PNG, or as JPEG when it has no transparency, and an animated WebP as a GIF. A GIF
+has 256 colours, no partial transparency and no frame shorter than 20 ms, so there the timeline above holds
+only approximately. An animation too large to convert is shown as its first frame, and a picture that
+cannot be converted at all (a frame above 32 megapixels, a result above 8 MiB or damaged bytes) is sent as
+it is and stays blank there.
+
 ## Registering your own images
 
 ```csharp
@@ -84,7 +91,8 @@ one you build yourself: it carries the `contentHash` that makes clients fetch ne
   Registering the same bytes under the same name again costs no upload.
 - **Media types** are `image/png`, `image/jpeg`, `image/webp` and `image/gif`, plus `text/plain` (UTF-8)
   for the text of a [code input](/ui/views/configuration/#code-input), and `image/svg+xml`, which Macro Deck
-  draws into a PNG (see [SVG images](#svg-images)). PNG and JPEG are the safe choice for photos. Text is served as
+  draws into a PNG (see [SVG images](#svg-images)). WebP is converted for a browser that
+  cannot draw it, at reduced fidelity (see [Animated pictures](#animated-pictures)). Text is served as
   `text/plain; charset=utf-8` under the same `nosniff` and sandbox rules as every resource, so a browser
   never runs it. A Macro Deck release from before text resources refuses the upload, and the
   registration throws `UiResourceException` with `Failed`; a plugin built against an SDK from before them
