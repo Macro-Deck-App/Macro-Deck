@@ -22,6 +22,7 @@ import {
   DismissibleHintService,
   LocalizationService,
   NoticeModalComponent,
+  OverlayPanelComponent,
   TranslatePipe,
   WidgetContextMenuAction,
   WidgetContextMenuComponent,
@@ -381,15 +382,20 @@ export class DeckEditorGridComponent implements OnChanges, OnDestroy {
 
   // --- grid-level pointer handling ---------------------------------------------------------------
 
-  // Bound on this host rather than the runtime grid's container: only a press landing on the container
-  // or an empty cell qualifies, so a press inside a tile - handled by the chrome and not re-raised -
-  // never reaches here. That is what keeps this and DeckDragService mutually exclusive.
+  // Only a press landing on the space around the grid, its container or an empty cell qualifies, never
+  // one inside a tile. That is what keeps this and DeckDragService mutually exclusive.
   @HostListener('pointerdown', ['$event'])
   onGridPointerDown(event: PointerEvent): void {
     if (!this.editMode || event.button !== 0) return;
     const target = event.target as HTMLElement;
     const container = this.gridRef?.gridContainer?.nativeElement;
-    if (!container || (target !== container && !target.classList.contains('empty-cell'))) return;
+    if (!container) return;
+
+    const besideCells = target === container || target === this.gridRef.wrapper.nativeElement;
+    if (!besideCells && !target.classList.contains('empty-cell')) return;
+
+    // The mousedown after this press closes an open menu, so by the release it is too late to ask.
+    const closesMenu = OverlayPanelComponent.isAnyOpen();
 
     this.gridRef.remeasure();
     this.marquee.press(event, {
@@ -397,7 +403,14 @@ export class DeckEditorGridComponent implements OnChanges, OnDestroy {
       cell: this.gridRef.cellDimensions,
       cols: this.cols,
       rows: this.rows,
+      onClick: besideCells && !closesMenu ? release => this.onClickBesideCells(release) : undefined,
     });
+  }
+
+  private onClickBesideCells(event: PointerEvent): void {
+    if (this.selectedWidgetIds.size > 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
+      this.selectionClear.emit();
+    }
   }
 
   @HostListener('contextmenu', ['$event'])

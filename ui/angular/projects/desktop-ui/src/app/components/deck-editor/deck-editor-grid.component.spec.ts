@@ -8,6 +8,7 @@ import {
   PinScope,
   WidgetData,
   WidgetType,
+  rectsOverlap,
 } from '@macro-deck/runtime';
 import {
   DECK_DRAG_THRESHOLD_PX,
@@ -95,6 +96,7 @@ describe('DeckEditorGridComponent', () => {
     cols?: number;
     rows?: number;
     gridPx?: number;
+    spacing?: number;
     borderRadius?: number;
   }
 
@@ -102,10 +104,11 @@ describe('DeckEditorGridComponent', () => {
     const cols = options.cols ?? COLS;
     const rows = options.rows ?? ROWS;
     const gridPx = options.gridPx ?? GRID_SIZE_PX;
+    const spacing = options.spacing ?? 0;
     fixture.componentRef.setInput('cols', cols);
     fixture.componentRef.setInput('rows', rows);
     if (options.borderRadius !== undefined) fixture.componentRef.setInput('borderRadius', options.borderRadius);
-    fixture.componentRef.setInput('spacing', 0);
+    fixture.componentRef.setInput('spacing', spacing);
     fixture.componentRef.setInput('outerMargin', 0);
     fixture.componentRef.setInput('editMode', options.editMode ?? true);
     fixture.componentRef.setInput('selectedWidgetIds', options.selectedWidgetIds ?? new Set<string>());
@@ -122,7 +125,7 @@ describe('DeckEditorGridComponent', () => {
     } as DOMRect;
     spyOn(grid().wrapper.nativeElement, 'getBoundingClientRect').and.returnValue(box);
     spyOn(grid().gridContainer.nativeElement, 'getBoundingClientRect').and.returnValue(box);
-    grid().metrics.configure({ cols, rows, spacing: 0, outerMargin: 0 });
+    grid().metrics.configure({ cols, rows, spacing, outerMargin: 0 });
     grid().metrics.measure(gridPx, gridPx);
     fixture.detectChanges();
   }
@@ -673,6 +676,151 @@ describe('DeckEditorGridComponent', () => {
       pointer(document, 'pointerup', CELL_PX * 1.5, CELL_PX * 1.5);
 
       expect(marquees).toEqual([]);
+    });
+  });
+
+  describe('box selection beside the cells', () => {
+    const EVERY_CELL = Array.from({ length: COLS * ROWS }, (_, index) =>
+      gridWidget({ id: `${index % COLS},${Math.floor(index / COLS)}`, x: index % COLS, y: Math.floor(index / COLS) }));
+
+    function boxSelect(widgets: GridWidget[], from: [number, number], to: [number, number]): string[] {
+      const events = collect<{ rect: GridRect; additive: boolean }>(component.marqueeSelect);
+      pointer(grid().wrapper.nativeElement, 'pointerdown', ...from);
+      pointer(document, 'pointermove', ...to);
+      pointer(document, 'pointerup', ...to);
+      expect(events.length).toBe(1);
+      return widgets.filter(widget => rectsOverlap(widget, events[0].rect)).map(widget => widget.id);
+    }
+
+    const outside = GRID_SIZE_PX + 50;
+    const cases: { name: string; from: [number, number]; to: [number, number]; ids: string[] }[] = [
+      { name: 'top left', from: [-50, -50], to: [CELL_PX * 1.5, CELL_PX * 0.5], ids: ['0,0', '1,0'] },
+      { name: 'bottom right', from: [outside, outside], to: [CELL_PX * 2.5, CELL_PX * 3.5], ids: ['2,3', '3,3'] },
+      { name: 'left', from: [-50, CELL_PX * 1.2], to: [CELL_PX * 0.5, CELL_PX * 1.8], ids: ['0,1'] },
+    ];
+    for (const { name, from, to, ids } of cases) {
+      it(`selects the widgets a box from the ${name} covers`, () => {
+        render(EVERY_CELL);
+        expect(boxSelect(EVERY_CELL, from, to)).toEqual(ids);
+      });
+    }
+
+    for (const [side, x] of [['left', -50], ['right', outside]] as const) {
+      it(`selects nothing with a box that stays on the ${side} of the grid`, () => {
+        render(EVERY_CELL);
+        expect(boxSelect(EVERY_CELL, [x, -50], [x + 20, outside])).toEqual([]);
+      });
+    }
+
+    it('selects only a widget spanning the gap the box stays in', () => {
+      const tall = gridWidget({ id: 'tall', h: 2 });
+      const widgets = [tall, gridWidget({ id: 'above', x: 1 }), gridWidget({ id: 'below', x: 1, y: 1 })];
+      render(widgets, { spacing: 12 });
+      const { padding, cellHeight, gap } = grid().cellDimensions;
+      expect(gap).toBeGreaterThan(2);
+      const inGap = padding + cellHeight + gap / 2;
+
+      expect(boxSelect(widgets, [-50, inGap], [outside, inGap + 1])).toEqual(['tall']);
+    });
+
+    it('leaves out the widget before the gap the box starts in', () => {
+      render(EVERY_CELL, { spacing: 12 });
+      const { padding, cellWidth, gap } = grid().cellDimensions;
+      const inGap = padding + cellWidth + gap / 2;
+
+      expect(boxSelect(EVERY_CELL, [inGap, -50], [inGap + cellWidth / 2, padding + 5])).toEqual(['1,0']);
+    });
+
+    it('starts no box on a locked deck', () => {
+      render(EVERY_CELL, { editMode: false });
+      const marquees = collect(component.marqueeSelect);
+      pointer(grid().wrapper.nativeElement, 'pointerdown', -50, -50);
+      pointer(document, 'pointermove', CELL_PX, CELL_PX);
+      pointer(document, 'pointerup', CELL_PX, CELL_PX);
+      expect(marquees).toEqual([]);
+    });
+  });
+
+  describe('clicking beside the cells while a selection is active', () => {
+    let cleared: number;
+
+    function renderSelected(selected = ['w1'], editMode = true): void {
+      render([gridWidget()], { selectedWidgetIds: new Set(selected), editMode });
+      cleared = 0;
+      component.selectionClear.subscribe(() => cleared++);
+    }
+
+    function press(target: HTMLElement, init: PointerEventInit = {}): void {
+      pointer(target, 'pointerdown', -50, -50, init);
+      pointer(target, 'pointerup', -50, -50, init);
+      mouse(target, 'click', init);
+    }
+
+    it('clears the selection on a click around the grid', () => {
+      renderSelected();
+      press(grid().wrapper.nativeElement);
+      expect(cleared).toBe(1);
+    });
+
+    it('clears the selection on a click between the cells', () => {
+      renderSelected();
+      press(grid().gridContainer.nativeElement);
+      expect(cleared).toBe(1);
+    });
+
+    for (const modifier of ['ctrlKey', 'metaKey', 'shiftKey'] as const) {
+      it(`keeps the selection when ${modifier} is held`, () => {
+        renderSelected();
+        press(grid().wrapper.nativeElement, { [modifier]: true });
+        expect(cleared).toBe(0);
+      });
+    }
+
+    it('keeps the selection when the press only closes an open menu', () => {
+      renderSelected();
+      mouse(chrome(), 'contextmenu', { clientX: 10, clientY: 10 });
+      fixture.detectChanges();
+      expect(contextMenu()!.isOpen()).toBeTrue();
+
+      const wrapper = grid().wrapper.nativeElement;
+      pointer(wrapper, 'pointerdown', -50, -50);
+      mouse(wrapper, 'mousedown');
+      fixture.detectChanges();
+      pointer(wrapper, 'pointerup', -50, -50);
+      expect(contextMenu()!.isOpen()).toBeFalse();
+      expect(cleared).toBe(0);
+
+      press(wrapper);
+      expect(cleared).toBe(1);
+    });
+
+    it('keeps the selection when the browser cancels the press', () => {
+      renderSelected();
+      pointer(grid().wrapper.nativeElement, 'pointerdown', -50, -50);
+      pointer(document, 'pointercancel', -50, -50);
+      expect(cleared).toBe(0);
+    });
+
+    it('keeps the selection when a press on a widget is released around the grid', () => {
+      renderSelected();
+      pointer(chrome(), 'pointerdown', 10, 10);
+      pointer(document, 'pointerup', -50, -50);
+      mouse(grid().wrapper.nativeElement, 'click');
+      expect(cleared).toBe(0);
+    });
+
+    it('does nothing on a locked deck', () => {
+      renderSelected(['w1'], false);
+      press(grid().wrapper.nativeElement);
+      expect(cleared).toBe(0);
+    });
+
+    it('clears once and adds no widget on a full press of an empty cell', () => {
+      renderSelected();
+      const cells = collect(component.cellClick);
+      press(host().querySelectorAll<HTMLElement>('.empty-cell')[1]);
+      expect(cleared).toBe(1);
+      expect(cells).toEqual([]);
     });
   });
 

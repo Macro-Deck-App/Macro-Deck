@@ -1,7 +1,7 @@
 import { Injectable, NgZone, OnDestroy, inject, signal } from '@angular/core';
 import { Subject } from 'rxjs';
 
-import { CellDimensions, clampRectToGrid, GridRect } from '@macro-deck/runtime';
+import { CellDimensions, GridRect } from '@macro-deck/runtime';
 import { DECK_DRAG_THRESHOLD_PX } from './deck-drag.service';
 
 export interface DeckMarqueeConfig {
@@ -9,6 +9,7 @@ export interface DeckMarqueeConfig {
   cell: CellDimensions;
   cols: number;
   rows: number;
+  onClick?: (event: PointerEvent) => void;
 }
 
 interface DeckMarqueeSession {
@@ -158,13 +159,11 @@ export class DeckMarqueeService implements OnDestroy {
     const { cell, cols, rows } = session.config;
     const xRange = DeckMarqueeService.axisRange(box.left, box.left + box.width, cell.padding, cell.cellWidth, cell.gap, cols);
     const yRange = DeckMarqueeService.axisRange(box.top, box.top + box.height, cell.padding, cell.cellHeight, cell.gap, rows);
-    return clampRectToGrid(
-      { x: xRange.start, y: yRange.start, w: xRange.length, h: yRange.length },
-      cols,
-      rows,
-    );
+    return { x: xRange.start, y: yRange.start, w: xRange.length, h: yRange.length };
   }
 
+  // A box beside the grid or inside a gap gets length 0. rectsOverlap then matches only a widget
+  // that spans across that line.
   private static axisRange(
     startPx: number,
     endPx: number,
@@ -178,10 +177,10 @@ export class DeckMarqueeService implements OnDestroy {
       return { start: 0, length: Math.max(1, count) };
     }
 
-    const clampIndex = (value: number) => Math.max(0, Math.min(count - 1, value));
-    const startIndex = clampIndex(Math.floor((startPx - padding) / stride));
-    const endIndex = clampIndex(Math.floor((endPx - padding) / stride));
-    return { start: startIndex, length: endIndex - startIndex + 1 };
+    const clampToCount = (value: number) => Math.max(0, Math.min(count, value));
+    const start = clampToCount(Math.floor((startPx - padding + gap) / stride));
+    const end = clampToCount(Math.floor((endPx - padding) / stride) + 1);
+    return { start, length: end - start };
   }
 
   private handleUp(event: PointerEvent): void {
@@ -192,6 +191,7 @@ export class DeckMarqueeService implements OnDestroy {
     if (!session.active) {
       this.stopListening();
       this.session = null;
+      this.zone.run(() => session.config.onClick?.(event));
       return;
     }
 

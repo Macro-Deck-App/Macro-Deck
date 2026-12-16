@@ -16,7 +16,9 @@ Unlock the deck to edit it, lock it to press buttons.
 | Esc | Clear the selection |
 | Shift + click on Save | Save and close the widget editor |
 
-- **Select several widgets** by dragging a box around them. Hold Ctrl/Cmd to add to the selection.
+- **Select several widgets** by dragging a box around them. The box can start in the empty space around the
+  grid, which helps when the grid is full. Hold Ctrl/Cmd to add to the selection.
+- **Clear the selection** by clicking the empty space around the grid or an empty cell.
 - **Paste somewhere specific:** right-click a free cell.
 - **Give several widgets the same look:** right-click the widget that looks right and choose
   **Copy Style**, then select the others, right-click one of them and choose **Paste Style**. Only the
