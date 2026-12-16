@@ -8,6 +8,7 @@ using MacroDeckHost.Integrations.GitHub.State;
 using MacroDeckHost.Integrations.GitHub.Widgets;
 using MacroDeckHost.Tests.UnitTests.Calendar;
 using MacroDeckHost.Tests.UnitTests.Jira;
+using MacroDeckHost.Tests.UnitTests.Widgets;
 
 namespace MacroDeckHost.Tests.UnitTests.GitHub;
 
@@ -226,6 +227,21 @@ internal sealed class GitHubCommitsWidgetTests
 			Login = "octocat",
 			Connection = GitHubConnection.Connected
 		};
+	}
+
+	[Test]
+	public async Task Every_commit_in_the_list_shows_its_message_at_the_same_size()
+	{
+		await using var session = await OpenAsync(new { account = WorkId, repository = Repository });
+		var now = DateTimeOffset.UtcNow;
+		PublishCommits(Commit("a1", "Fix", now.AddHours(-1)),
+			Commit("b2", "Move the whole settings page over to the new configuration tree", now.AddHours(-2)),
+			Commit("c3", "Docs", now.AddHours(-3)),
+			Commit("d4", "Speed up startup by loading integrations in parallel where possible", now.AddHours(-4)));
+		PublishActivity(Activity(false, 50, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12));
+		var large = CalendarTree.Get(Root(session), "large");
+
+		ListRowText.AssertOneSize(ListRowText.Runs(large, "title"), 2);
 	}
 
 	private static GitHubCommit Commit(string sha, string message, DateTimeOffset date)

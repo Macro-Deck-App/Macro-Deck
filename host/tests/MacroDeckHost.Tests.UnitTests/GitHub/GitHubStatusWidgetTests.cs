@@ -7,6 +7,7 @@ using MacroDeckHost.Integrations.GitHub.State;
 using MacroDeckHost.Integrations.GitHub.Widgets;
 using MacroDeckHost.Tests.UnitTests.Calendar;
 using MacroDeckHost.Tests.UnitTests.Jira;
+using MacroDeckHost.Tests.UnitTests.Widgets;
 
 namespace MacroDeckHost.Tests.UnitTests.GitHub;
 
@@ -163,6 +164,32 @@ internal sealed class GitHubStatusWidgetTests
 		await using var session = await OpenAsync(new { }, true);
 
 		Assert.That(CalendarTree.Texts(Root(session)), Does.Contain("Delays in Actions runs"));
+	}
+
+	[Test]
+	public async Task Every_incident_in_the_list_shows_its_title_at_the_same_size()
+	{
+		await using var session = await OpenAsync(new { });
+
+		Publish(new GitHubStatusSummary
+		{
+			Indicator = "major",
+			Components = [new GitHubStatusComponent("actions", "Actions", "major_outage")],
+			Incidents =
+			[
+				new GitHubStatusIncident { Id = "inc1", Name = "Outage", Status = "identified", Impact = "major" },
+				new GitHubStatusIncident
+				{
+					Id = "inc2",
+					Name = "Delays in Actions runs and Pages deployments for some customers in Europe",
+					Status = "investigating",
+					Impact = "minor"
+				}
+			]
+		});
+		var large = CalendarTree.Get(Root(session), "large");
+
+		ListRowText.AssertOneSize(ListRowText.Runs(large, "title"), 2);
 	}
 
 	private static async Task WaitForAsync(Func<bool> condition)

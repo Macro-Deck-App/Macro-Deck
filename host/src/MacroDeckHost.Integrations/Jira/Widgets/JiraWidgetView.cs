@@ -452,7 +452,6 @@ internal static class JiraWidgetView
 				Key = "summary",
 				Text = UiText.Optional(() => Find(issueKey)?.Summary ?? default),
 				Size = UiSize.FromBasis(layout.Text, RowTextOfCross),
-				MinSize = UiSize.FromBasis(layout.Text * 0.8),
 				Role = UiComponentTextRoles.Primary,
 				MaxLines = 1
 			};

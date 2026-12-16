@@ -230,7 +230,6 @@ internal static class GitHubActionsView
 								Key = "name",
 								Text = UiText.From(() => Name(target)),
 								Size = GitHubWidgetStyle.Text,
-								MinSize = GitHubWidgetStyle.SmallText,
 								Role = UiComponentTextRoles.Primary,
 								MaxLines = 1
 							},

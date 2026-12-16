@@ -209,7 +209,6 @@ internal static class GitHubWidgetParts
 							Key = "title",
 							Text = UiText.From(() => Find()?.Title),
 							Size = GitHubWidgetStyle.Text,
-							MinSize = GitHubWidgetStyle.SmallText,
 							Role = UiComponentTextRoles.Primary,
 							MaxLines = 1
 						},

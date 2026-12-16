@@ -12,6 +12,7 @@ using MacroDeckHost.Integrations.GitHub.State;
 using MacroDeckHost.Integrations.GitHub.Widgets;
 using MacroDeckHost.Tests.UnitTests.Calendar;
 using MacroDeckHost.Tests.UnitTests.Delegation;
+using MacroDeckHost.Tests.UnitTests.Widgets;
 
 namespace MacroDeckHost.Tests.UnitTests.GitHub;
 
@@ -220,6 +221,25 @@ internal sealed class GitHubIssuesWidgetTests
 			await integration.ShutdownAsync();
 			integration.Dispose();
 		}
+	}
+
+	[Test]
+	public async Task Every_issue_in_the_list_shows_its_title_at_the_same_size()
+	{
+		_hub.Replace([Connected()]);
+		await using var session = await OpenAsync(new { account = WorkId });
+
+		Publish(new GitHubDemandResult
+		{
+			Data = Search(4,
+				Issue(1, "Bug"),
+				Issue(2, "The deck stays blank after the phone wakes up from a long sleep"),
+				Issue(3, "Docs"),
+				Issue(4, "Widgets with long titles draw them smaller than their short neighbours"))
+		});
+		var large = CalendarTree.Get(Root(session), "large");
+
+		ListRowText.AssertOneSize(ListRowText.Runs(large, "title"), 2);
 	}
 
 	private static GitHubAccountSnapshot Connected()

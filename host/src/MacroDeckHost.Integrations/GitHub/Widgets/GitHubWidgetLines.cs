@@ -139,7 +139,6 @@ internal static class GitHubWidgetLines
 							Key = "title",
 							Text = UiText.Optional(() => Find() is { } line ? line.Title : UiText.None()),
 							Size = GitHubWidgetStyle.Text,
-							MinSize = GitHubWidgetStyle.SmallText,
 							Role = UiComponentTextRoles.Primary,
 							MaxLines = 1
 						},

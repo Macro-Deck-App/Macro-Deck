@@ -3,6 +3,7 @@ using MacroDeck.Sdk.Ui;
 using MacroDeckHost.Integrations.GitHub.State;
 using MacroDeckHost.Integrations.GitHub.Widgets;
 using MacroDeckHost.Tests.UnitTests.Calendar;
+using MacroDeckHost.Tests.UnitTests.Widgets;
 
 namespace MacroDeckHost.Tests.UnitTests.GitHub;
 
@@ -143,6 +144,22 @@ internal sealed class GitHubPullRequestsWidgetTests
 
 		Assert.That(_bench.Browser.Opened.Single().AbsoluteUri,
 			Is.EqualTo("https://github.com/octocat/hello-world/pull/12"));
+	}
+
+	[Test]
+	public async Task Every_pull_request_in_the_list_shows_its_title_at_the_same_size()
+	{
+		await using var session = await OpenAsync();
+
+		_bench.Publish(_bench.Demand(),
+			Search(4,
+				PullRequest(1, "Fix"),
+				PullRequest(2, "Move the whole settings page over to the new configuration tree"),
+				PullRequest(3, "Docs"),
+				PullRequest(4, "Speed up startup by loading integrations in parallel where possible")));
+		var large = CalendarTree.Get(GitHubWidgetBench.Root(session), "large");
+
+		ListRowText.AssertOneSize(ListRowText.Runs(large, "title"), 2);
 	}
 
 	private static GitHubIssueSearch Search(long total, params GitHubIssueItem[] items)

@@ -14,6 +14,7 @@ using MacroDeckHost.Integrations.Jira.State;
 using MacroDeckHost.Integrations.Jira.Widgets;
 using MacroDeckHost.Tests.UnitTests.Calendar;
 using MacroDeckHost.Tests.UnitTests.Delegation;
+using MacroDeckHost.Tests.UnitTests.Widgets;
 
 namespace MacroDeckHost.Tests.UnitTests.Jira;
 
@@ -291,6 +292,33 @@ internal sealed class JiraWidgetTests
 				("3/3", ["PROJ-9", "PROJ-10"]),
 				("1/3", ["PROJ-1", "PROJ-2", "PROJ-3", "PROJ-4"])
 			}));
+	}
+
+	[TestCase("wide", 2)]
+	[TestCase("tall", 4)]
+	[TestCase("large", 4)]
+	public async Task Every_issue_in_a_list_shows_its_summary_at_the_same_size(string layout, int rows)
+	{
+		string[] summaries =
+		[
+			"ZITADEL",
+			"Secret Management for every environment and every team",
+			"New OPS dashboard for the on-call rotation",
+			"Exporting reports as PDF fails for large projects",
+			"Hi",
+			"A rather long summary of an issue with a lot of text in it",
+			"Docs",
+			"Another long summary that will not fit into a single row"
+		];
+		var issues = summaries.Select((summary, n) => Issue($"PROJ-{n + 1}", summary, "new")).ToArray();
+		_hub.Replace([Connected(WorkId, "Work", Result(JiraDemand.Assigned, issues.Length, issues))]);
+
+		await using var session = await OpenAsync(new { instance = WorkId });
+		var first = ListRowText.Runs(CalendarTree.Get(Shape(session, layout), "rows"), "summary");
+		CalendarTree.Press(session, CalendarTree.Get(Shape(session, layout), "page"));
+		var second = ListRowText.Runs(CalendarTree.Get(Shape(session, layout), "rows"), "summary");
+
+		ListRowText.AssertOneSize([.. first, .. second], rows * 2);
 	}
 
 	[TestCase("large")]
