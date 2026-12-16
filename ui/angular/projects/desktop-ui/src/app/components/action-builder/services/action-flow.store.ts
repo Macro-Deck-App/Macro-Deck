@@ -756,9 +756,11 @@ export class ActionFlowStore {
   }
 
   removeBranch(blockId: string, branchId: string): void {
-    this.mutateBranches(blockId, branches =>
-      branches.filter((b, i) => !(b.id === branchId && i !== 0)),
-    );
+    this.mutateBranches(blockId, branches => {
+      const [first, next, ...rest] = branches;
+      if (first?.id !== branchId) return branches.filter(b => b.id !== branchId);
+      return next?.kind === 'elseif' ? [{ ...next, kind: 'if' }, ...rest] : branches;
+    });
   }
 
   removeCase(blockId: string, branchId: string): void {

@@ -63,6 +63,11 @@ recognised.
 Actions run top to bottom. **If / Else**, **Switch**, **Repeat** and **Wait** build longer flows, for example:
 *mute the mic, wait 3 seconds, switch the scene*. **Run** tries them out right away.
 
+An **If / Else** can check more than one condition: **+ else if** adds another, and the first one that applies
+runs. The **X** next to a condition removes it together with its actions. If you remove the first one, the next
+**Else if** becomes the **If** and keeps its condition and actions. The **If** has no **X** while there is no
+**Else if** to take its place.
+
 Each action starts with the icon of the integration it comes from, so two actions with the same name, such
 as **Start Recording** from OBS Studio and from Meld Studio, are easy to tell apart. Point at the icon to see the
 integration's name.
