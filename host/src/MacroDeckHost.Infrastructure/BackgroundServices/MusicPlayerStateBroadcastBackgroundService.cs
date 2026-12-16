@@ -163,14 +163,17 @@ public sealed class MusicPlayerStateBroadcastBackgroundService : HostReadyBackgr
 
 		var payloads = await PollStates(instances, ct);
 
+		// Focus settles before the first broadcast, because that is what makes the widgets read it.
+		var seen = instances.Select(i => i.InstanceId).ToHashSet(StringComparer.Ordinal);
+		_stateCache.Forget(seen);
+		_stateCache.Record(payloads);
+
 		foreach (var (instanceId, payload) in payloads)
 		{
 			_events.Observe(payload);
-			_stateCache.Record(instanceId, payload);
 			await BroadcastIfChanged(instanceId, payload, resync, ct);
 		}
 
-		var seen = instances.Select(i => i.InstanceId).ToHashSet(StringComparer.Ordinal);
 		foreach (var goneId in _lastByInstance.Keys.Where(id => !seen.Contains(id)).ToList())
 		{
 			var gone = MusicPlayerStatePayload.Disconnected(goneId);
@@ -182,7 +185,6 @@ public sealed class MusicPlayerStateBroadcastBackgroundService : HostReadyBackgr
 		}
 
 		_events.Forget(seen);
-		_stateCache.Forget(seen);
 
 		await PollVariants(seen, ct);
 	}

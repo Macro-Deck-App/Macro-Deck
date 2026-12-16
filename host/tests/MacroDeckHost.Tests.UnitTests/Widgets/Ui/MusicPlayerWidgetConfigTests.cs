@@ -255,7 +255,7 @@ public class MusicPlayerWidgetConfigTests
 
 		public string? ActiveInstanceId => null;
 
-		public void Record(string instanceId, MusicPlayerStatePayload payload)
+		public void Record(IReadOnlyList<(string InstanceId, MusicPlayerStatePayload Payload)> poll)
 		{
 		}
 

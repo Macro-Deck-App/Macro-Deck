@@ -12,6 +12,7 @@ using MacroDeckHost.Application.MusicPlayer;
 using MacroDeckHost.Application.ScreenSavers;
 using MacroDeckHost.Application.Ui.Resources;
 using MacroDeckHost.Application.Ui.Transport.Messages.MusicPlayer;
+using MacroDeckHost.Tests.UnitTests.MusicPlayer;
 using MacroDeckHost.Tests.UnitTests.TestSupport;
 using MacroDeckHost.Widgets.ScreenSavers;
 

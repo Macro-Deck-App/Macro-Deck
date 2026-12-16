@@ -10,7 +10,7 @@ public interface IMusicPlayerStateCache
 
 	string? ActiveInstanceId { get; }
 
-	void Record(string instanceId, MusicPlayerStatePayload payload);
+	void Record(IReadOnlyList<(string InstanceId, MusicPlayerStatePayload Payload)> poll);
 
 	void Forget(IReadOnlySet<string> keep);
 }
