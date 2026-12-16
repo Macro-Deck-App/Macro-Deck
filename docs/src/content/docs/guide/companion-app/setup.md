@@ -147,5 +147,10 @@ Which profile a device opens with, and its screensaver, are set per device in Ma
 ## If it does not connect
 
 When a computer cannot be reached, the app shows **Cannot reach this computer** and goes through the usual
-causes one at a time: both devices in the same network, Macro Deck running, the firewall, Wi-Fi isolation and
-VPNs. See also [Troubleshooting](/guide/troubleshooting/).
+causes one at a time: both devices in the same network, Macro Deck running, the connection check on the
+computer, the firewall, Wi-Fi isolation and VPNs. See also [Troubleshooting](/guide/troubleshooting/).
+
+The connection check is in Macro Deck 27.1 and later, under **Settings > Network > Connection check** on the
+computer. It shows whether Macro Deck is listening on its port, which addresses devices get and whether the
+firewall lets them in. **Learn more** on that step opens
+[Check the network in Macro Deck](/guide/troubleshooting/#check-the-network-in-macro-deck).
