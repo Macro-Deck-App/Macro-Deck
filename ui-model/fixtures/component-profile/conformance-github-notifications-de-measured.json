@@ -1,0 +1,1724 @@
+{
+  "tree": "conformance-github-notifications-de-tree.json",
+  "font": {
+    "file": "docs/public/fonts/Anta-Regular.ttf",
+    "sha256": "41f90e2186aa835a104001e994471164fac015738bdf3f45b608b3154e0e8016"
+  },
+  "timeZone": "UTC",
+  "chrome": "Chrome/151.0.7922.138",
+  "cases": [
+    {
+      "tile": {
+        "width": 384,
+        "height": 384
+      },
+      "basis": 120,
+      "nodes": {
+        "github": {
+          "type": "ui.stack",
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 384,
+            "height": 384
+          }
+        },
+        "github.header": {
+          "type": "ui.stack",
+          "box": {
+            "x": 12,
+            "y": 12,
+            "width": 360,
+            "height": 14
+          }
+        },
+        "github.header.logo": {
+          "type": "ui.image",
+          "box": {
+            "x": 12,
+            "y": 19,
+            "width": 19,
+            "height": 0
+          }
+        },
+        "github.header.title": {
+          "type": "ui.text",
+          "box": {
+            "x": 35,
+            "y": 9.2,
+            "width": 337,
+            "height": 19.59
+          },
+          "texts": [
+            {
+              "text": "GitHub-Benachrichtigungen",
+              "naturalWidth": 181.7,
+              "givenWidth": 337,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        },
+        "github.notifications": {
+          "type": "ui.responsive",
+          "box": {
+            "x": 12,
+            "y": 35.59,
+            "width": 360,
+            "height": 331.39
+          }
+        },
+        "github.notifications.large": {
+          "type": "ui.stack",
+          "box": {
+            "x": 12,
+            "y": 35.59,
+            "width": 360,
+            "height": 331.39
+          }
+        },
+        "github.notifications.large.large": {
+          "type": "ui.stack",
+          "box": {
+            "x": 12,
+            "y": 35.59,
+            "width": 360,
+            "height": 331.39
+          }
+        },
+        "github.notifications.large.large.top": {
+          "type": "ui.first-fit",
+          "box": {
+            "x": 12,
+            "y": 35.59,
+            "width": 360,
+            "height": 29.5
+          }
+        },
+        "github.notifications.large.large.top.beside": {
+          "type": "ui.stack",
+          "box": {
+            "x": 12,
+            "y": 35.59,
+            "width": 360,
+            "height": 29.5
+          }
+        },
+        "github.notifications.large.large.top.beside.summary": {
+          "type": "ui.text",
+          "box": {
+            "x": 12,
+            "y": 42.38,
+            "width": 182.86,
+            "height": 15.94
+          },
+          "texts": [
+            {
+              "text": "3 ungelesene Benachrichtigungen",
+              "naturalWidth": 182.86,
+              "givenWidth": 182.86,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        },
+        "github.notifications.large.large.top.beside.markAll": {
+          "type": "ui.stack",
+          "box": {
+            "x": 240.16,
+            "y": 35.59,
+            "width": 131.84,
+            "height": 29.5
+          }
+        },
+        "github.notifications.large.large.top.beside.markAll.icon": {
+          "type": "ui.icon",
+          "box": {
+            "x": 240.16,
+            "y": 35.59,
+            "width": 14,
+            "height": 29.5
+          }
+        },
+        "github.notifications.large.large.top.beside.markAll.label": {
+          "type": "ui.text",
+          "box": {
+            "x": 255.59,
+            "y": 43.7,
+            "width": 116.41,
+            "height": 13.28
+          },
+          "texts": [
+            {
+              "text": "Alle als gelesen markieren",
+              "naturalWidth": 116.41,
+              "givenWidth": 116.41,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        },
+        "github.notifications.large.large.top.below": {
+          "type": "ui.stack",
+          "box": {
+            "x": 12,
+            "y": 35.59,
+            "width": 360,
+            "height": 29.5
+          }
+        },
+        "github.notifications.large.large.top.below.summary": {
+          "type": "ui.text",
+          "box": {
+            "x": 12,
+            "y": 33.38,
+            "width": 360,
+            "height": 15.94
+          },
+          "texts": [
+            {
+              "text": "3 ungelesene Benachrichtigungen",
+              "naturalWidth": 182.86,
+              "givenWidth": 360,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        },
+        "github.notifications.large.large.top.below.markAllRow": {
+          "type": "ui.stack",
+          "box": {
+            "x": 12,
+            "y": 51.05,
+            "width": 360,
+            "height": 14
+          }
+        },
+        "github.notifications.large.large.top.below.markAllRow.markAll": {
+          "type": "ui.stack",
+          "box": {
+            "x": 12,
+            "y": 51.05,
+            "width": 131.84,
+            "height": 14
+          }
+        },
+        "github.notifications.large.large.top.below.markAllRow.markAll.icon": {
+          "type": "ui.icon",
+          "box": {
+            "x": 12,
+            "y": 51.05,
+            "width": 14,
+            "height": 14
+          }
+        },
+        "github.notifications.large.large.top.below.markAllRow.markAll.label": {
+          "type": "ui.text",
+          "box": {
+            "x": 27.44,
+            "y": 51.41,
+            "width": 116.41,
+            "height": 13.28
+          },
+          "texts": [
+            {
+              "text": "Alle als gelesen markieren",
+              "naturalWidth": 116.41,
+              "givenWidth": 116.41,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        },
+        "github.notifications.large.large.top.compact": {
+          "type": "ui.stack",
+          "box": {
+            "x": 12,
+            "y": 35.59,
+            "width": 360,
+            "height": 29.5
+          }
+        },
+        "github.notifications.large.large.top.compact.summary": {
+          "type": "ui.text",
+          "box": {
+            "x": 12,
+            "y": 42.38,
+            "width": 342,
+            "height": 15.94
+          },
+          "texts": [
+            {
+              "text": "3 ungelesene Benachrichtigungen",
+              "naturalWidth": 182.86,
+              "givenWidth": 342,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        },
+        "github.notifications.large.large.top.compact.markAll": {
+          "type": "ui.stack",
+          "box": {
+            "x": 358,
+            "y": 35.59,
+            "width": 14,
+            "height": 29.5
+          }
+        },
+        "github.notifications.large.large.top.compact.markAll.icon": {
+          "type": "ui.icon",
+          "box": {
+            "x": 358,
+            "y": 35.59,
+            "width": 14,
+            "height": 29.5
+          }
+        },
+        "github.notifications.large.large.rows": {
+          "type": "ui.stack",
+          "box": {
+            "x": 12,
+            "y": 74.69,
+            "width": 360,
+            "height": 292.3
+          }
+        },
+        "github.notifications.large.large.rows.k1": {
+          "type": "ui.stack",
+          "box": {
+            "x": 12,
+            "y": 74.69,
+            "width": 360,
+            "height": 20.91
+          }
+        },
+        "github.notifications.large.large.rows.k1.dot": {
+          "type": "ui.modifier",
+          "box": {
+            "x": 12,
+            "y": 81.64,
+            "width": 7,
+            "height": 7
+          }
+        },
+        "github.notifications.large.large.rows.k1.dot.shape": {
+          "type": "ui.shape",
+          "box": {
+            "x": 12,
+            "y": 81.64,
+            "width": 7,
+            "height": 7
+          }
+        },
+        "github.notifications.large.large.rows.k1.content": {
+          "type": "ui.stack",
+          "box": {
+            "x": 23,
+            "y": 74.69,
+            "width": 349,
+            "height": 20.91
+          }
+        },
+        "github.notifications.large.large.rows.k1.content.title": {
+          "type": "ui.text",
+          "box": {
+            "x": 23,
+            "y": 72.42,
+            "width": 349,
+            "height": 15.94
+          },
+          "texts": [
+            {
+              "text": "Einstellungsseite beschleunigen",
+              "naturalWidth": 173.36,
+              "givenWidth": 349,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        },
+        "github.notifications.large.large.rows.k1.content.badges": {
+          "type": "ui.stack",
+          "box": {
+            "x": 23,
+            "y": 86.09,
+            "width": 349,
+            "height": 9.5
+          }
+        },
+        "github.notifications.large.large.rows.k1.content.badges.repository": {
+          "type": "ui.text",
+          "box": {
+            "x": 23,
+            "y": 84.2,
+            "width": 89.52,
+            "height": 13.28
+          },
+          "texts": [
+            {
+              "text": "octocat/hello-world",
+              "naturalWidth": 89.52,
+              "givenWidth": 89.52,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        },
+        "github.notifications.large.large.rows.k1.content.badges.reason": {
+          "type": "ui.text",
+          "box": {
+            "x": 116.52,
+            "y": 84.2,
+            "width": 85.83,
+            "height": 13.28
+          },
+          "texts": [
+            {
+              "text": "Review angefordert",
+              "naturalWidth": 85.83,
+              "givenWidth": 85.83,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        },
+        "github.notifications.large.large.rows.k2": {
+          "type": "ui.stack",
+          "box": {
+            "x": 12,
+            "y": 102.19,
+            "width": 360,
+            "height": 20.91
+          }
+        },
+        "github.notifications.large.large.rows.k2.dot": {
+          "type": "ui.modifier",
+          "box": {
+            "x": 12,
+            "y": 109.14,
+            "width": 7,
+            "height": 7
+          }
+        },
+        "github.notifications.large.large.rows.k2.dot.shape": {
+          "type": "ui.shape",
+          "box": {
+            "x": 12,
+            "y": 109.14,
+            "width": 7,
+            "height": 7
+          }
+        },
+        "github.notifications.large.large.rows.k2.content": {
+          "type": "ui.stack",
+          "box": {
+            "x": 23,
+            "y": 102.19,
+            "width": 349,
+            "height": 20.91
+          }
+        },
+        "github.notifications.large.large.rows.k2.content.title": {
+          "type": "ui.text",
+          "box": {
+            "x": 23,
+            "y": 99.92,
+            "width": 349,
+            "height": 15.94
+          },
+          "texts": [
+            {
+              "text": "Absturz bei leerer Konfigurationsdatei",
+              "naturalWidth": 202.66,
+              "givenWidth": 349,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        },
+        "github.notifications.large.large.rows.k2.content.badges": {
+          "type": "ui.stack",
+          "box": {
+            "x": 23,
+            "y": 113.59,
+            "width": 349,
+            "height": 9.5
+          }
+        },
+        "github.notifications.large.large.rows.k2.content.badges.repository": {
+          "type": "ui.text",
+          "box": {
+            "x": 23,
+            "y": 111.7,
+            "width": 89.52,
+            "height": 13.28
+          },
+          "texts": [
+            {
+              "text": "octocat/hello-world",
+              "naturalWidth": 89.52,
+              "givenWidth": 89.52,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        },
+        "github.notifications.large.large.rows.k2.content.badges.reason": {
+          "type": "ui.text",
+          "box": {
+            "x": 116.52,
+            "y": 111.7,
+            "width": 49.55,
+            "height": 13.28
+          },
+          "texts": [
+            {
+              "text": "Erwähnung",
+              "naturalWidth": 49.55,
+              "givenWidth": 49.55,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        },
+        "github.notifications.large.large.rows.k3": {
+          "type": "ui.stack",
+          "box": {
+            "x": 12,
+            "y": 129.69,
+            "width": 360,
+            "height": 20.91
+          }
+        },
+        "github.notifications.large.large.rows.k3.dot": {
+          "type": "ui.modifier",
+          "box": {
+            "x": 12,
+            "y": 136.64,
+            "width": 7,
+            "height": 7
+          }
+        },
+        "github.notifications.large.large.rows.k3.dot.shape": {
+          "type": "ui.shape",
+          "box": {
+            "x": 12,
+            "y": 136.64,
+            "width": 7,
+            "height": 7
+          }
+        },
+        "github.notifications.large.large.rows.k3.content": {
+          "type": "ui.stack",
+          "box": {
+            "x": 23,
+            "y": 129.69,
+            "width": 349,
+            "height": 20.91
+          }
+        },
+        "github.notifications.large.large.rows.k3.content.title": {
+          "type": "ui.text",
+          "box": {
+            "x": 23,
+            "y": 127.42,
+            "width": 349,
+            "height": 15.94
+          },
+          "texts": [
+            {
+              "text": "v3.2.0",
+              "naturalWidth": 33.8,
+              "givenWidth": 349,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        },
+        "github.notifications.large.large.rows.k3.content.badges": {
+          "type": "ui.stack",
+          "box": {
+            "x": 23,
+            "y": 141.09,
+            "width": 349,
+            "height": 9.5
+          }
+        },
+        "github.notifications.large.large.rows.k3.content.badges.repository": {
+          "type": "ui.text",
+          "box": {
+            "x": 23,
+            "y": 139.2,
+            "width": 89.52,
+            "height": 13.28
+          },
+          "texts": [
+            {
+              "text": "octocat/hello-world",
+              "naturalWidth": 89.52,
+              "givenWidth": 89.52,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        },
+        "github.notifications.large.large.rows.k3.content.badges.reason": {
+          "type": "ui.text",
+          "box": {
+            "x": 116.52,
+            "y": 139.2,
+            "width": 52.39,
+            "height": 13.28
+          },
+          "texts": [
+            {
+              "text": "Beobachtet",
+              "naturalWidth": 52.39,
+              "givenWidth": 52.39,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tile": {
+        "width": 252,
+        "height": 384
+      },
+      "basis": 120,
+      "nodes": {
+        "github": {
+          "type": "ui.stack",
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 252,
+            "height": 384
+          }
+        },
+        "github.header": {
+          "type": "ui.stack",
+          "box": {
+            "x": 12,
+            "y": 12,
+            "width": 228,
+            "height": 14
+          }
+        },
+        "github.header.logo": {
+          "type": "ui.image",
+          "box": {
+            "x": 12,
+            "y": 19,
+            "width": 19,
+            "height": 0
+          }
+        },
+        "github.header.title": {
+          "type": "ui.text",
+          "box": {
+            "x": 35,
+            "y": 9.2,
+            "width": 205,
+            "height": 19.59
+          },
+          "texts": [
+            {
+              "text": "GitHub-Benachrichtigungen",
+              "naturalWidth": 181.7,
+              "givenWidth": 205,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        },
+        "github.notifications": {
+          "type": "ui.responsive",
+          "box": {
+            "x": 12,
+            "y": 35.59,
+            "width": 228,
+            "height": 331.39
+          }
+        },
+        "github.notifications.large": {
+          "type": "ui.stack",
+          "box": {
+            "x": 12,
+            "y": 35.59,
+            "width": 228,
+            "height": 331.39
+          }
+        },
+        "github.notifications.large.large": {
+          "type": "ui.stack",
+          "box": {
+            "x": 12,
+            "y": 35.59,
+            "width": 228,
+            "height": 331.39
+          }
+        },
+        "github.notifications.large.large.top": {
+          "type": "ui.first-fit",
+          "box": {
+            "x": 12,
+            "y": 35.59,
+            "width": 228,
+            "height": 29.5
+          }
+        },
+        "github.notifications.large.large.top.beside": {
+          "type": "ui.stack",
+          "box": {
+            "x": 12,
+            "y": 35.59,
+            "width": 228,
+            "height": 29.5
+          }
+        },
+        "github.notifications.large.large.top.beside.summary": {
+          "type": "ui.text",
+          "box": {
+            "x": 12,
+            "y": 42.38,
+            "width": 130.16,
+            "height": 15.94
+          },
+          "texts": [
+            {
+              "text": "3 ungelesene Benachrichtigungen",
+              "naturalWidth": 182.86,
+              "givenWidth": 130.16,
+              "truncated": {
+                "x": true,
+                "y": false
+              }
+            }
+          ]
+        },
+        "github.notifications.large.large.top.beside.markAll": {
+          "type": "ui.stack",
+          "box": {
+            "x": 146.16,
+            "y": 35.59,
+            "width": 93.84,
+            "height": 29.5
+          }
+        },
+        "github.notifications.large.large.top.beside.markAll.icon": {
+          "type": "ui.icon",
+          "box": {
+            "x": 146.16,
+            "y": 35.59,
+            "width": 9.92,
+            "height": 29.5
+          }
+        },
+        "github.notifications.large.large.top.beside.markAll.label": {
+          "type": "ui.text",
+          "box": {
+            "x": 157.52,
+            "y": 43.7,
+            "width": 82.48,
+            "height": 13.28
+          },
+          "texts": [
+            {
+              "text": "Alle als gelesen markieren",
+              "naturalWidth": 116.41,
+              "givenWidth": 82.48,
+              "truncated": {
+                "x": true,
+                "y": false
+              }
+            }
+          ]
+        },
+        "github.notifications.large.large.top.below": {
+          "type": "ui.stack",
+          "box": {
+            "x": 12,
+            "y": 35.59,
+            "width": 228,
+            "height": 29.5
+          }
+        },
+        "github.notifications.large.large.top.below.summary": {
+          "type": "ui.text",
+          "box": {
+            "x": 12,
+            "y": 33.38,
+            "width": 228,
+            "height": 15.94
+          },
+          "texts": [
+            {
+              "text": "3 ungelesene Benachrichtigungen",
+              "naturalWidth": 182.86,
+              "givenWidth": 228,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        },
+        "github.notifications.large.large.top.below.markAllRow": {
+          "type": "ui.stack",
+          "box": {
+            "x": 12,
+            "y": 51.05,
+            "width": 228,
+            "height": 14
+          }
+        },
+        "github.notifications.large.large.top.below.markAllRow.markAll": {
+          "type": "ui.stack",
+          "box": {
+            "x": 12,
+            "y": 51.05,
+            "width": 131.84,
+            "height": 14
+          }
+        },
+        "github.notifications.large.large.top.below.markAllRow.markAll.icon": {
+          "type": "ui.icon",
+          "box": {
+            "x": 12,
+            "y": 51.05,
+            "width": 14,
+            "height": 14
+          }
+        },
+        "github.notifications.large.large.top.below.markAllRow.markAll.label": {
+          "type": "ui.text",
+          "box": {
+            "x": 27.44,
+            "y": 51.41,
+            "width": 116.41,
+            "height": 13.28
+          },
+          "texts": [
+            {
+              "text": "Alle als gelesen markieren",
+              "naturalWidth": 116.41,
+              "givenWidth": 116.41,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        },
+        "github.notifications.large.large.top.compact": {
+          "type": "ui.stack",
+          "box": {
+            "x": 12,
+            "y": 35.59,
+            "width": 228,
+            "height": 29.5
+          }
+        },
+        "github.notifications.large.large.top.compact.summary": {
+          "type": "ui.text",
+          "box": {
+            "x": 12,
+            "y": 42.38,
+            "width": 210,
+            "height": 15.94
+          },
+          "texts": [
+            {
+              "text": "3 ungelesene Benachrichtigungen",
+              "naturalWidth": 182.86,
+              "givenWidth": 210,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        },
+        "github.notifications.large.large.top.compact.markAll": {
+          "type": "ui.stack",
+          "box": {
+            "x": 226,
+            "y": 35.59,
+            "width": 14,
+            "height": 29.5
+          }
+        },
+        "github.notifications.large.large.top.compact.markAll.icon": {
+          "type": "ui.icon",
+          "box": {
+            "x": 226,
+            "y": 35.59,
+            "width": 14,
+            "height": 29.5
+          }
+        },
+        "github.notifications.large.large.rows": {
+          "type": "ui.stack",
+          "box": {
+            "x": 12,
+            "y": 74.69,
+            "width": 228,
+            "height": 292.3
+          }
+        },
+        "github.notifications.large.large.rows.k1": {
+          "type": "ui.stack",
+          "box": {
+            "x": 12,
+            "y": 74.69,
+            "width": 228,
+            "height": 20.91
+          }
+        },
+        "github.notifications.large.large.rows.k1.dot": {
+          "type": "ui.modifier",
+          "box": {
+            "x": 12,
+            "y": 81.64,
+            "width": 7,
+            "height": 7
+          }
+        },
+        "github.notifications.large.large.rows.k1.dot.shape": {
+          "type": "ui.shape",
+          "box": {
+            "x": 12,
+            "y": 81.64,
+            "width": 7,
+            "height": 7
+          }
+        },
+        "github.notifications.large.large.rows.k1.content": {
+          "type": "ui.stack",
+          "box": {
+            "x": 23,
+            "y": 74.69,
+            "width": 217,
+            "height": 20.91
+          }
+        },
+        "github.notifications.large.large.rows.k1.content.title": {
+          "type": "ui.text",
+          "box": {
+            "x": 23,
+            "y": 72.42,
+            "width": 217,
+            "height": 15.94
+          },
+          "texts": [
+            {
+              "text": "Einstellungsseite beschleunigen",
+              "naturalWidth": 173.36,
+              "givenWidth": 217,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        },
+        "github.notifications.large.large.rows.k1.content.badges": {
+          "type": "ui.stack",
+          "box": {
+            "x": 23,
+            "y": 86.09,
+            "width": 217,
+            "height": 9.5
+          }
+        },
+        "github.notifications.large.large.rows.k1.content.badges.repository": {
+          "type": "ui.text",
+          "box": {
+            "x": 23,
+            "y": 84.2,
+            "width": 89.52,
+            "height": 13.28
+          },
+          "texts": [
+            {
+              "text": "octocat/hello-world",
+              "naturalWidth": 89.52,
+              "givenWidth": 89.52,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        },
+        "github.notifications.large.large.rows.k1.content.badges.reason": {
+          "type": "ui.text",
+          "box": {
+            "x": 116.52,
+            "y": 84.2,
+            "width": 85.83,
+            "height": 13.28
+          },
+          "texts": [
+            {
+              "text": "Review angefordert",
+              "naturalWidth": 85.83,
+              "givenWidth": 85.83,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        },
+        "github.notifications.large.large.rows.k2": {
+          "type": "ui.stack",
+          "box": {
+            "x": 12,
+            "y": 102.19,
+            "width": 228,
+            "height": 20.91
+          }
+        },
+        "github.notifications.large.large.rows.k2.dot": {
+          "type": "ui.modifier",
+          "box": {
+            "x": 12,
+            "y": 109.14,
+            "width": 7,
+            "height": 7
+          }
+        },
+        "github.notifications.large.large.rows.k2.dot.shape": {
+          "type": "ui.shape",
+          "box": {
+            "x": 12,
+            "y": 109.14,
+            "width": 7,
+            "height": 7
+          }
+        },
+        "github.notifications.large.large.rows.k2.content": {
+          "type": "ui.stack",
+          "box": {
+            "x": 23,
+            "y": 102.19,
+            "width": 217,
+            "height": 20.91
+          }
+        },
+        "github.notifications.large.large.rows.k2.content.title": {
+          "type": "ui.text",
+          "box": {
+            "x": 23,
+            "y": 99.92,
+            "width": 217,
+            "height": 15.94
+          },
+          "texts": [
+            {
+              "text": "Absturz bei leerer Konfigurationsdatei",
+              "naturalWidth": 202.66,
+              "givenWidth": 217,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        },
+        "github.notifications.large.large.rows.k2.content.badges": {
+          "type": "ui.stack",
+          "box": {
+            "x": 23,
+            "y": 113.59,
+            "width": 217,
+            "height": 9.5
+          }
+        },
+        "github.notifications.large.large.rows.k2.content.badges.repository": {
+          "type": "ui.text",
+          "box": {
+            "x": 23,
+            "y": 111.7,
+            "width": 89.52,
+            "height": 13.28
+          },
+          "texts": [
+            {
+              "text": "octocat/hello-world",
+              "naturalWidth": 89.52,
+              "givenWidth": 89.52,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        },
+        "github.notifications.large.large.rows.k2.content.badges.reason": {
+          "type": "ui.text",
+          "box": {
+            "x": 116.52,
+            "y": 111.7,
+            "width": 49.55,
+            "height": 13.28
+          },
+          "texts": [
+            {
+              "text": "Erwähnung",
+              "naturalWidth": 49.55,
+              "givenWidth": 49.55,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        },
+        "github.notifications.large.large.rows.k3": {
+          "type": "ui.stack",
+          "box": {
+            "x": 12,
+            "y": 129.69,
+            "width": 228,
+            "height": 20.91
+          }
+        },
+        "github.notifications.large.large.rows.k3.dot": {
+          "type": "ui.modifier",
+          "box": {
+            "x": 12,
+            "y": 136.64,
+            "width": 7,
+            "height": 7
+          }
+        },
+        "github.notifications.large.large.rows.k3.dot.shape": {
+          "type": "ui.shape",
+          "box": {
+            "x": 12,
+            "y": 136.64,
+            "width": 7,
+            "height": 7
+          }
+        },
+        "github.notifications.large.large.rows.k3.content": {
+          "type": "ui.stack",
+          "box": {
+            "x": 23,
+            "y": 129.69,
+            "width": 217,
+            "height": 20.91
+          }
+        },
+        "github.notifications.large.large.rows.k3.content.title": {
+          "type": "ui.text",
+          "box": {
+            "x": 23,
+            "y": 127.42,
+            "width": 217,
+            "height": 15.94
+          },
+          "texts": [
+            {
+              "text": "v3.2.0",
+              "naturalWidth": 33.8,
+              "givenWidth": 217,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        },
+        "github.notifications.large.large.rows.k3.content.badges": {
+          "type": "ui.stack",
+          "box": {
+            "x": 23,
+            "y": 141.09,
+            "width": 217,
+            "height": 9.5
+          }
+        },
+        "github.notifications.large.large.rows.k3.content.badges.repository": {
+          "type": "ui.text",
+          "box": {
+            "x": 23,
+            "y": 139.2,
+            "width": 89.52,
+            "height": 13.28
+          },
+          "texts": [
+            {
+              "text": "octocat/hello-world",
+              "naturalWidth": 89.52,
+              "givenWidth": 89.52,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        },
+        "github.notifications.large.large.rows.k3.content.badges.reason": {
+          "type": "ui.text",
+          "box": {
+            "x": 116.52,
+            "y": 139.2,
+            "width": 52.39,
+            "height": 13.28
+          },
+          "texts": [
+            {
+              "text": "Beobachtet",
+              "naturalWidth": 52.39,
+              "givenWidth": 52.39,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tile": {
+        "width": 120,
+        "height": 252
+      },
+      "basis": 120,
+      "nodes": {
+        "github": {
+          "type": "ui.stack",
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 120,
+            "height": 252
+          }
+        },
+        "github.header": {
+          "type": "ui.stack",
+          "box": {
+            "x": 12,
+            "y": 12,
+            "width": 96,
+            "height": 11.41
+          }
+        },
+        "github.header.logo": {
+          "type": "ui.image",
+          "box": {
+            "x": 12,
+            "y": 17.7,
+            "width": 19,
+            "height": 0
+          }
+        },
+        "github.header.title": {
+          "type": "ui.text",
+          "box": {
+            "x": 35,
+            "y": 9.73,
+            "width": 73,
+            "height": 15.94
+          },
+          "texts": [
+            {
+              "text": "GitHub-Benachrichtigungen",
+              "naturalWidth": 147.83,
+              "givenWidth": 73,
+              "truncated": {
+                "x": true,
+                "y": false
+              }
+            }
+          ]
+        },
+        "github.notifications": {
+          "type": "ui.responsive",
+          "box": {
+            "x": 12,
+            "y": 33,
+            "width": 96,
+            "height": 199.39
+          }
+        },
+        "github.notifications.tall": {
+          "type": "ui.stack",
+          "box": {
+            "x": 12,
+            "y": 33,
+            "width": 96,
+            "height": 199.39
+          }
+        },
+        "github.notifications.tall.tall": {
+          "type": "ui.stack",
+          "box": {
+            "x": 12,
+            "y": 33,
+            "width": 96,
+            "height": 199.39
+          }
+        },
+        "github.notifications.tall.tall.top": {
+          "type": "ui.first-fit",
+          "box": {
+            "x": 12,
+            "y": 33,
+            "width": 96,
+            "height": 29.5
+          }
+        },
+        "github.notifications.tall.tall.top.beside": {
+          "type": "ui.stack",
+          "box": {
+            "x": 12,
+            "y": 33,
+            "width": 96,
+            "height": 29.5
+          }
+        },
+        "github.notifications.tall.tall.top.beside.summary": {
+          "type": "ui.text",
+          "box": {
+            "x": 12,
+            "y": 39.78,
+            "width": 53.45,
+            "height": 15.94
+          },
+          "texts": [
+            {
+              "text": "3 ungelesene Benachrichtigungen",
+              "naturalWidth": 182.86,
+              "givenWidth": 53.45,
+              "truncated": {
+                "x": true,
+                "y": false
+              }
+            }
+          ]
+        },
+        "github.notifications.tall.tall.top.beside.markAll": {
+          "type": "ui.stack",
+          "box": {
+            "x": 69.45,
+            "y": 33,
+            "width": 38.55,
+            "height": 29.5
+          }
+        },
+        "github.notifications.tall.tall.top.beside.markAll.icon": {
+          "type": "ui.icon",
+          "box": {
+            "x": 69.45,
+            "y": 33,
+            "width": 3.98,
+            "height": 29.5
+          }
+        },
+        "github.notifications.tall.tall.top.beside.markAll.label": {
+          "type": "ui.text",
+          "box": {
+            "x": 74.88,
+            "y": 41.11,
+            "width": 33.13,
+            "height": 13.28
+          },
+          "texts": [
+            {
+              "text": "Alle als gelesen markieren",
+              "naturalWidth": 116.41,
+              "givenWidth": 33.13,
+              "truncated": {
+                "x": true,
+                "y": false
+              }
+            }
+          ]
+        },
+        "github.notifications.tall.tall.top.below": {
+          "type": "ui.stack",
+          "box": {
+            "x": 12,
+            "y": 33,
+            "width": 96,
+            "height": 29.5
+          }
+        },
+        "github.notifications.tall.tall.top.below.summary": {
+          "type": "ui.text",
+          "box": {
+            "x": 12,
+            "y": 30.78,
+            "width": 96,
+            "height": 15.94
+          },
+          "texts": [
+            {
+              "text": "3 ungelesene Benachrichtigungen",
+              "naturalWidth": 182.86,
+              "givenWidth": 96,
+              "truncated": {
+                "x": true,
+                "y": false
+              }
+            }
+          ]
+        },
+        "github.notifications.tall.tall.top.below.markAllRow": {
+          "type": "ui.stack",
+          "box": {
+            "x": 12,
+            "y": 48.45,
+            "width": 96,
+            "height": 14
+          }
+        },
+        "github.notifications.tall.tall.top.below.markAllRow.markAll": {
+          "type": "ui.stack",
+          "box": {
+            "x": 12,
+            "y": 48.45,
+            "width": 96,
+            "height": 14
+          }
+        },
+        "github.notifications.tall.tall.top.below.markAllRow.markAll.icon": {
+          "type": "ui.icon",
+          "box": {
+            "x": 12,
+            "y": 48.45,
+            "width": 10.16,
+            "height": 14
+          }
+        },
+        "github.notifications.tall.tall.top.below.markAllRow.markAll.label": {
+          "type": "ui.text",
+          "box": {
+            "x": 23.59,
+            "y": 48.81,
+            "width": 84.41,
+            "height": 13.28
+          },
+          "texts": [
+            {
+              "text": "Alle als gelesen markieren",
+              "naturalWidth": 116.41,
+              "givenWidth": 84.41,
+              "truncated": {
+                "x": true,
+                "y": false
+              }
+            }
+          ]
+        },
+        "github.notifications.tall.tall.top.compact": {
+          "type": "ui.stack",
+          "box": {
+            "x": 12,
+            "y": 33,
+            "width": 96,
+            "height": 29.5
+          }
+        },
+        "github.notifications.tall.tall.top.compact.summary": {
+          "type": "ui.text",
+          "box": {
+            "x": 12,
+            "y": 39.78,
+            "width": 78,
+            "height": 15.94
+          },
+          "texts": [
+            {
+              "text": "3 ungelesene Benachrichtigungen",
+              "naturalWidth": 182.86,
+              "givenWidth": 78,
+              "truncated": {
+                "x": true,
+                "y": false
+              }
+            }
+          ]
+        },
+        "github.notifications.tall.tall.top.compact.markAll": {
+          "type": "ui.stack",
+          "box": {
+            "x": 94,
+            "y": 33,
+            "width": 14,
+            "height": 29.5
+          }
+        },
+        "github.notifications.tall.tall.top.compact.markAll.icon": {
+          "type": "ui.icon",
+          "box": {
+            "x": 94,
+            "y": 33,
+            "width": 14,
+            "height": 29.5
+          }
+        },
+        "github.notifications.tall.tall.rows": {
+          "type": "ui.stack",
+          "box": {
+            "x": 12,
+            "y": 72.09,
+            "width": 96,
+            "height": 160.3
+          }
+        },
+        "github.notifications.tall.tall.rows.k1": {
+          "type": "ui.stack",
+          "box": {
+            "x": 12,
+            "y": 72.09,
+            "width": 96,
+            "height": 19
+          }
+        },
+        "github.notifications.tall.tall.rows.k1.dot": {
+          "type": "ui.modifier",
+          "box": {
+            "x": 12,
+            "y": 78.09,
+            "width": 7,
+            "height": 7
+          }
+        },
+        "github.notifications.tall.tall.rows.k1.dot.shape": {
+          "type": "ui.shape",
+          "box": {
+            "x": 12,
+            "y": 78.09,
+            "width": 7,
+            "height": 7
+          }
+        },
+        "github.notifications.tall.tall.rows.k1.content": {
+          "type": "ui.stack",
+          "box": {
+            "x": 23,
+            "y": 72.09,
+            "width": 85,
+            "height": 19
+          }
+        },
+        "github.notifications.tall.tall.rows.k1.content.title": {
+          "type": "ui.text",
+          "box": {
+            "x": 23,
+            "y": 70.2,
+            "width": 85,
+            "height": 13.28
+          },
+          "texts": [
+            {
+              "text": "Einstellungsseite beschleunigen",
+              "naturalWidth": 144.58,
+              "givenWidth": 85,
+              "truncated": {
+                "x": true,
+                "y": false
+              }
+            }
+          ]
+        },
+        "github.notifications.tall.tall.rows.k1.content.badges": {
+          "type": "ui.stack",
+          "box": {
+            "x": 23,
+            "y": 81.59,
+            "width": 85,
+            "height": 9.5
+          }
+        },
+        "github.notifications.tall.tall.rows.k1.content.badges.repository": {
+          "type": "ui.text",
+          "box": {
+            "x": 23,
+            "y": 79.7,
+            "width": 41.36,
+            "height": 13.28
+          },
+          "texts": [
+            {
+              "text": "octocat/hello-world",
+              "naturalWidth": 89.52,
+              "givenWidth": 41.36,
+              "truncated": {
+                "x": true,
+                "y": false
+              }
+            }
+          ]
+        },
+        "github.notifications.tall.tall.rows.k1.content.badges.reason": {
+          "type": "ui.text",
+          "box": {
+            "x": 68.36,
+            "y": 79.7,
+            "width": 39.64,
+            "height": 13.28
+          },
+          "texts": [
+            {
+              "text": "Review angefordert",
+              "naturalWidth": 85.83,
+              "givenWidth": 39.64,
+              "truncated": {
+                "x": true,
+                "y": false
+              }
+            }
+          ]
+        },
+        "github.notifications.tall.tall.rows.k2": {
+          "type": "ui.stack",
+          "box": {
+            "x": 12,
+            "y": 97.69,
+            "width": 96,
+            "height": 19
+          }
+        },
+        "github.notifications.tall.tall.rows.k2.dot": {
+          "type": "ui.modifier",
+          "box": {
+            "x": 12,
+            "y": 103.69,
+            "width": 7,
+            "height": 7
+          }
+        },
+        "github.notifications.tall.tall.rows.k2.dot.shape": {
+          "type": "ui.shape",
+          "box": {
+            "x": 12,
+            "y": 103.69,
+            "width": 7,
+            "height": 7
+          }
+        },
+        "github.notifications.tall.tall.rows.k2.content": {
+          "type": "ui.stack",
+          "box": {
+            "x": 23,
+            "y": 97.69,
+            "width": 85,
+            "height": 19
+          }
+        },
+        "github.notifications.tall.tall.rows.k2.content.title": {
+          "type": "ui.text",
+          "box": {
+            "x": 23,
+            "y": 95.8,
+            "width": 85,
+            "height": 13.28
+          },
+          "texts": [
+            {
+              "text": "Absturz bei leerer Konfigurationsdatei",
+              "naturalWidth": 169.03,
+              "givenWidth": 85,
+              "truncated": {
+                "x": true,
+                "y": false
+              }
+            }
+          ]
+        },
+        "github.notifications.tall.tall.rows.k2.content.badges": {
+          "type": "ui.stack",
+          "box": {
+            "x": 23,
+            "y": 107.19,
+            "width": 85,
+            "height": 9.5
+          }
+        },
+        "github.notifications.tall.tall.rows.k2.content.badges.repository": {
+          "type": "ui.text",
+          "box": {
+            "x": 23,
+            "y": 105.3,
+            "width": 52.14,
+            "height": 13.28
+          },
+          "texts": [
+            {
+              "text": "octocat/hello-world",
+              "naturalWidth": 89.52,
+              "givenWidth": 52.14,
+              "truncated": {
+                "x": true,
+                "y": false
+              }
+            }
+          ]
+        },
+        "github.notifications.tall.tall.rows.k2.content.badges.reason": {
+          "type": "ui.text",
+          "box": {
+            "x": 79.14,
+            "y": 105.3,
+            "width": 28.86,
+            "height": 13.28
+          },
+          "texts": [
+            {
+              "text": "Erwähnung",
+              "naturalWidth": 49.55,
+              "givenWidth": 28.86,
+              "truncated": {
+                "x": true,
+                "y": false
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

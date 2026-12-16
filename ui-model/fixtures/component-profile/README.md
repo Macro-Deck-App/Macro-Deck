@@ -48,6 +48,8 @@ lays out from it:
 | `conformance-clock-widget-tree.json` | the default Clock widget exactly as the host builds it - a fitted time with seconds and a date in the widget's own padding; it has no layout table, only a measured file |
 | `conformance-github-rows-tree.json` | GitHub widget rows exactly as the host builds them - an issue row with its number, the status indicator row, the security counters and a Project status row with the widest count, "500+" - so a number or count beside a `fill` text is never cut off; it has no layout table, only a measured file |
 | `conformance-action-button-labels-<case>-tree.json` | thirteen Action Buttons with freely placed or several labels exactly as the host sent them - see below; they have no layout table, only measured files |
+| `conformance-github-notifications-tree.json`, `conformance-github-notifications-de-tree.json` | the GitHub Notifications widget exactly as the host builds it with its sample data, in English and in German - see below; they have no layout table, only measured files |
+| `conformance-slider-typography-<case>-tree.json` | four Sliders with their own text size exactly as the host builds them - see below; they have no layout table, only measured files |
 | `measured-scenes.json` | which trees are measured, at which tiles and bases, with which face |
 | `<scene>-measured.json` | what headless Chrome **lays out** from each tree: every node's box, and each text's natural width, given width and whether it is cut off - generated, never hand-edited |
 | this README | what the fixtures deliberately contain, so they are not trimmed by accident |
@@ -299,6 +301,41 @@ first captured for the Companion App and re-serialized here in canonical form wi
   content box, with the content at the centre, start and end; it reaches past the box instead of being
   squeezed;
 - measured in a 1x1, a 2x1 and a 1x2 tile at basis 120, except `boxed-wrap`, which has no 1x2 case.
+
+## What the GitHub notifications trees deliberately contain
+
+Not authored for the fixture: each is the GitHub Notifications widget with its sample data as
+`GitHubNotificationsWidget` builds it, every tier of its `ui.responsive` included, and
+`GitHubNotificationsFixtureTests` fails when the two drift apart (regenerate with
+`MACRODECK_UPDATE_GENERATED=1`, then re-measure). Its header is the only `ui.first-fit` a host widget
+builds, and the synthetic first-fit tree says nothing about which of its layouts the browser picks.
+
+- every `$localized` value, accessibility labels included, resolved to plain text in the tree's
+  culture, because the measurer resolves references through one catalog and one locale. The German tree
+  is the same widget built for `de`: "Alle als gelesen markieren" is what pushes the header out of
+  `beside` at 252 wide;
+- measured at 384x384 and 252x384 (the `large` tier) and 120x252 (the `tall` tier) at basis 120, so
+  `beside`, `below` and `compact` are each chosen somewhere;
+- the measured files record every candidate, because the ones not chosen are hidden, not removed. Which
+  one the browser drew follows from them by the runtime's content fit: the first candidate with no text
+  cut off and no box past the first-fit's box beyond the fit tolerance, else the last.
+  `ComponentProfileConformanceFixtureTests` derives it that way.
+
+## What the slider typography trees deliberately contain
+
+Not authored for the fixture either: each `conformance-slider-typography-<case>-tree.json` is a Slider
+as `SliderWidgetView` builds it, bound to a value of 100 in 0 to 100, and
+`SliderTypographyFixtureTests` fails when they drift apart. No `fontFace` is set, because the measurer
+draws one face.
+
+- `default`: no text size of its own, label `Big font`;
+- `big`, `biglong`: a text size of 40, label `Big font` and `Volume of the music`, so the header holds
+  more than its width;
+- `vert`: vertical at a text size of 25, where the value sits below the track instead of in the header;
+- measured in a 2x1 and a 1x1 tile at basis 120, `vert` in a 1x2 tile.
+
+Where the header has room the value is whole. In `big` at 1x1 and in both `biglong` cases the browser
+fits label and value down to their minimum and still cuts both off; the files record that as it is.
 
 ## What the slider tree deliberately contains
 
