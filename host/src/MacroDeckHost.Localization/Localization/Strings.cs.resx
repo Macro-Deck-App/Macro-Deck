@@ -21175,6 +21175,15 @@ Tato přenosná kopie se neaktualizuje sama. Stáhněte přenosný ZIP z webu Ma
   <data name="Variables.Manager.TemplateResult" xml:space="preserve">
     <value>Hodnota proměnné</value>
   </data>
+  <data name="Variables.Manager.TemplateStaticHint" xml:space="preserve">
+    <value>Tato šablona nečte žádnou proměnnou, takže se její hodnota sama neaktualizuje.</value>
+  </data>
+  <data name="Variables.Manager.TemplateRefreshHint" xml:space="preserve">
+    <value>Novou hodnotu lze získat spuštěním akce „{action}“, například v automatizaci s plánem.</value>
+  </data>
+  <data name="Variables.Manager.TemplateSampleHint" xml:space="preserve">
+    <value>Zde zobrazená hodnota je jen ukázka. Proměnná může mít jinou hodnotu.</value>
+  </data>
   <data name="Variables.Manager.TemplateErrors.RenderFailed" xml:space="preserve">
     <value>Šablonu nelze vykreslit: {details}</value>
   </data>

@@ -6,7 +6,11 @@ using Mediator;
 
 namespace MacroDeckHost.Application.Variables.Templates;
 
-public sealed record TemplateEvaluation(string? Value, VariableTemplateError? Error, IReadOnlySet<string> Reads);
+public sealed record TemplateEvaluation(
+	string? Value,
+	VariableTemplateError? Error,
+	IReadOnlySet<string> Reads,
+	bool IsRandom = false);
 
 public sealed class TemplateVariableSynchronizer : IDisposable
 {
@@ -361,9 +365,14 @@ public sealed class TemplateVariableSynchronizer : IDisposable
 	{
 		var reads = new HashSet<string>(StringComparer.Ordinal);
 		string rendered;
+		bool isRandom;
 		try
 		{
-			rendered = renderer.RenderRecording(template, variable.Scope, variable.ScopeRefId, reads);
+			rendered = renderer.RenderRecording(template,
+				variable.Scope,
+				variable.ScopeRefId,
+				reads,
+				out isRandom);
 		}
 		catch (Exception ex)
 		{
@@ -380,7 +389,7 @@ public sealed class TemplateVariableSynchronizer : IDisposable
 		}
 
 		var (value, error) = TemplateVariableValue.Convert(variable.Type, variable.DecimalPlaces, rendered);
-		return new TemplateEvaluation(value, error, reads);
+		return new TemplateEvaluation(value, error, reads, isRandom);
 	}
 
 	private Publication? Apply(VariableEntity variable, TemplateEvaluation evaluation)

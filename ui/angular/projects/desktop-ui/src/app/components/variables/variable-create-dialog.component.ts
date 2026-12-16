@@ -18,12 +18,13 @@ import { ButtonComponent, ButtonGroupComponent, ErrorBannerComponent, InputCompo
 import { scopeLabelKey, variableTypeLabels } from '../../domain/variable-source.util';
 import { USER_VARIABLES_OPTIONS_SOURCE_ID } from '../../domain/event-parameter-refinement.util';
 import { TEMPLATE_PREVIEW_SERVICE } from '../../domain/template-preview.interface';
-import type { TemplateVariablePreviewOptions } from '../../domain/template-preview.interface';
+import type { TemplatePreviewResult, TemplateVariablePreviewOptions } from '../../domain/template-preview.interface';
 import { templateVariableErrorMessage } from '../../domain/template-variable-error.util';
 import { ActionOptionsService } from '../../services/action-options.service';
 import { SelectComponent, SelectOption } from '../forms/select/select.component';
 import { ColorPickerComponent } from '../forms/color-picker/color-picker.component';
 import { FilePathInputComponent } from '../forms/file-path-input/file-path-input.component';
+import { TemplatePreviewHintsComponent } from './template-preview-hints.component';
 import { TemplateVariableFieldComponent } from './template-variable-field.component';
 
 type VariableSource = 'value' | 'file' | 'template';
@@ -55,6 +56,7 @@ const DEFAULT_COLOR_VALUE = '#000000';
     FilePathInputComponent,
     InputComponent,
     SelectComponent,
+    TemplatePreviewHintsComponent,
     TemplateVariableFieldComponent,
     ToggleSwitchComponent,
     TranslatePipe,
@@ -101,7 +103,7 @@ export class VariableCreateDialogComponent {
   readonly createForm = signal<CreateForm>(this.defaultCreateForm());
   readonly createError = signal<string | null>(null);
   readonly nameSanitized = signal<{ sanitized: string; isValid: boolean }>({ sanitized: '', isValid: false });
-  readonly templateResult = signal<{ value: string | null; error: string | null } | null>(null);
+  readonly templateResult = signal<TemplatePreviewResult | null>(null);
 
   private templatePreviewHandle: ReturnType<typeof setTimeout> | null = null;
   private templatePreviewSeq = 0;
@@ -308,7 +310,7 @@ export class VariableCreateDialogComponent {
         if (seq !== this.templatePreviewSeq) return;
         this.templateResult.set(result.error
           ? { value: null, error: templateVariableErrorMessage(this.localization, result.error) }
-          : { value: result.value, error: null });
+          : { value: result.value, error: null, followsChanges: result.followsChanges, isRandom: result.isRandom });
       } catch (err) {
         if (seq !== this.templatePreviewSeq) return;
         this.templateResult.set({ value: null, error: err instanceof Error ? err.message : String(err) });

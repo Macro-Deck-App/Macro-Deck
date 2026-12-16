@@ -21173,6 +21173,15 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
   <data name="Variables.Manager.TemplateResult" xml:space="preserve">
     <value>Wert der Variable</value>
   </data>
+  <data name="Variables.Manager.TemplateStaticHint" xml:space="preserve">
+    <value>Diese Vorlage liest keine Variable, daher aktualisiert sich ihr Wert nicht von selbst.</value>
+  </data>
+  <data name="Variables.Manager.TemplateRefreshHint" xml:space="preserve">
+    <value>Für einen neuen Wert führe die Aktion „{action}“ aus, zum Beispiel in einer Automation mit Zeitplan.</value>
+  </data>
+  <data name="Variables.Manager.TemplateSampleHint" xml:space="preserve">
+    <value>Der hier angezeigte Wert ist nur ein Beispiel. Die Variable kann einen anderen Wert haben.</value>
+  </data>
   <data name="Variables.Manager.TemplateErrors.RenderFailed" xml:space="preserve">
     <value>Die Vorlage lässt sich nicht erzeugen: {details}</value>
   </data>

@@ -21176,6 +21176,15 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
   <data name="Variables.Manager.TemplateResult" xml:space="preserve">
     <value>वेरिएबल मान</value>
   </data>
+  <data name="Variables.Manager.TemplateStaticHint" xml:space="preserve">
+    <value>यह टेम्पलेट कोई वेरिएबल नहीं पढ़ता, इसलिए इसका मान अपने आप अपडेट नहीं होता।</value>
+  </data>
+  <data name="Variables.Manager.TemplateRefreshHint" xml:space="preserve">
+    <value>नया मान पाने के लिए “{action}” क्रिया चलाएँ, उदाहरण के लिए शेड्यूल वाले ऑटोमेशन में।</value>
+  </data>
+  <data name="Variables.Manager.TemplateSampleHint" xml:space="preserve">
+    <value>यहाँ दिखाया गया मान केवल एक नमूना है। वेरिएबल का मान अलग हो सकता है।</value>
+  </data>
   <data name="Variables.Manager.TemplateErrors.RenderFailed" xml:space="preserve">
     <value>टेम्पलेट प्रस्तुत नहीं किया जा सकता: {details}</value>
   </data>

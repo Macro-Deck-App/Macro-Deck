@@ -4,6 +4,7 @@ using MacroDeckHost.Application.Ui.Transport.Messages.Templates;
 using MacroDeckHost.Application.Ui.Transport.Messages.Variables;
 using MacroDeckHost.Application.Variables;
 using MacroDeckHost.Application.Variables.Templates;
+using MacroDeckHost.Domain.Entities;
 using MacroDeckHost.Domain.Enums;
 using MacroDeckHost.Localization;
 
@@ -52,6 +53,13 @@ public class RenderTemplateRequestMessageHandler
 				response.TemplateError = evaluation.Error is { } error
 					? new VariableTemplateErrorDto { Code = error.Code, Detail = error.Detail }
 					: null;
+
+				// A template that failed to render stopped early, so what it reads is not known.
+				if (evaluation.Error?.Code != VariableTemplateError.RenderFailed)
+				{
+					response.FollowsChanges = evaluation.Reads.Count > 0;
+					response.IsRandom = evaluation.IsRandom;
+				}
 			}
 
 			return response;

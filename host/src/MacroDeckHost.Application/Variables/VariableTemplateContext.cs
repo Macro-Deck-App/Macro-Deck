@@ -23,6 +23,8 @@ public sealed class VariableTemplateContext : LiquidTemplateContext
 
 	internal bool ReadsClock { get; set; }
 
+	internal bool ReadsRandom { get; set; }
+
 	public override bool ToBool(SourceSpan span, object? value)
 	{
 		return base.ToBool(span, VariableTemplateValue.Unwrap(value));

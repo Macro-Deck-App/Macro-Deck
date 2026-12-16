@@ -21175,6 +21175,15 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
   <data name="Variables.Manager.TemplateResult" xml:space="preserve">
     <value>Wartość zmiennej</value>
   </data>
+  <data name="Variables.Manager.TemplateStaticHint" xml:space="preserve">
+    <value>Ten szablon nie odczytuje żadnej zmiennej, więc jego wartość nie aktualizuje się samoczynnie.</value>
+  </data>
+  <data name="Variables.Manager.TemplateRefreshHint" xml:space="preserve">
+    <value>Aby uzyskać nową wartość, należy uruchomić akcję „{action}”, na przykład w automatyzacji z harmonogramem.</value>
+  </data>
+  <data name="Variables.Manager.TemplateSampleHint" xml:space="preserve">
+    <value>Pokazana tu wartość to tylko przykład. Zmienna może mieć inną wartość.</value>
+  </data>
   <data name="Variables.Manager.TemplateErrors.RenderFailed" xml:space="preserve">
     <value>Nie można wyrenderować szablonu: {details}</value>
   </data>

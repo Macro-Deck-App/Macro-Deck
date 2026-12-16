@@ -411,6 +411,43 @@ describe('TemplateEditorComponent', () => {
       expect(fixture.nativeElement.querySelector('.tb-typed-error')).toBeNull();
     });
 
+    function hints(): string {
+      return fixture.nativeElement.querySelector('shared-template-preview-hints')?.textContent.trim() ?? '';
+    }
+
+    it('says that a random template variable does not update and shows only a sample', async () => {
+      fixture.componentRef.setInput('templateVariable', true);
+      typed.and.resolveTo({ rendered: '57', value: '57.0', error: null, followsChanges: false, isRandom: true });
+
+      await renderTyped('{{ math.random 1 101 }}');
+
+      expect(hints()).toContain('does not update by itself');
+      expect(hints()).toContain('Refresh Template Variable');
+      expect(hints()).toContain('only a sample');
+
+      await renderTyped('');
+
+      expect(hints()).toBe('');
+    });
+
+    it('marks a random value as a sample even when the template follows a variable', async () => {
+      fixture.componentRef.setInput('templateVariable', true);
+      typed.and.resolveTo({ rendered: '3', value: '3.0', error: null, followsChanges: true, isRandom: true });
+
+      await renderTyped('{{ math.random 1 vars.sides }}');
+
+      expect(hints()).toContain('only a sample');
+      expect(hints()).not.toContain('does not update by itself');
+    });
+
+    it('says nothing about updates when the template is not for a template variable', async () => {
+      typed.and.resolveTo({ rendered: '57', value: '57.0', error: null, followsChanges: false, isRandom: true });
+
+      await renderTyped('{{ math.random 1 101 }}');
+
+      expect(hints()).toBe('');
+    });
+
     it('explains a result that does not fit the type instead of showing a value', async () => {
       typed.and.resolveTo({ rendered: 'abc', value: null, error: { code: 'NotNumeric', detail: 'abc' } });
 

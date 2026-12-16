@@ -36,6 +36,15 @@ export interface TemplateVariablePreview {
   rendered: string;
   value: string | null;
   error: VariableTemplateError | null;
+  followsChanges?: boolean | null;
+  isRandom?: boolean | null;
+}
+
+export interface TemplatePreviewResult {
+  value: string | null;
+  error: string | null;
+  followsChanges?: boolean | null;
+  isRandom?: boolean | null;
 }
 
 export class TemplatePreviewError extends Error {

@@ -21176,6 +21176,15 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
   <data name="Variables.Manager.TemplateResult" xml:space="preserve">
     <value>Nilai variabel</value>
   </data>
+  <data name="Variables.Manager.TemplateStaticHint" xml:space="preserve">
+    <value>Templat ini tidak membaca variabel apa pun, sehingga nilainya tidak diperbarui dengan sendirinya.</value>
+  </data>
+  <data name="Variables.Manager.TemplateRefreshHint" xml:space="preserve">
+    <value>Untuk mendapatkan nilai baru, jalankan aksi “{action}”, misalnya dalam otomasi dengan jadwal.</value>
+  </data>
+  <data name="Variables.Manager.TemplateSampleHint" xml:space="preserve">
+    <value>Nilai yang ditampilkan di sini hanya contoh. Variabel dapat memiliki nilai lain.</value>
+  </data>
   <data name="Variables.Manager.TemplateErrors.RenderFailed" xml:space="preserve">
     <value>Templat tidak dapat dirender: {details}</value>
   </data>

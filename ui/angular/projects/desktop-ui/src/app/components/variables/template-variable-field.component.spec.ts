@@ -46,6 +46,7 @@ describe('TemplateVariableFieldComponent', () => {
     expect(input.resultType).toBe('numeric');
     expect(input.resultOptions).toEqual({ decimalPlaces: 2 });
     expect(input.showLiquid).toBeTrue();
+    expect(input.templateVariable).toBeTrue();
   });
 
   it('reports every edit of the template', async () => {

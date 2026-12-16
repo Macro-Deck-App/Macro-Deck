@@ -21176,6 +21176,15 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
   <data name="Variables.Manager.TemplateResult" xml:space="preserve">
     <value>変数の値</value>
   </data>
+  <data name="Variables.Manager.TemplateStaticHint" xml:space="preserve">
+    <value>このテンプレートは変数を参照していないため、値は自動では更新されません。</value>
+  </data>
+  <data name="Variables.Manager.TemplateRefreshHint" xml:space="preserve">
+    <value>新しい値を取得するには、スケジュールを設定したオートメーションなどで「{action}」アクションを実行してください。</value>
+  </data>
+  <data name="Variables.Manager.TemplateSampleHint" xml:space="preserve">
+    <value>ここに表示される値は一例です。変数の値はこれと異なる場合があります。</value>
+  </data>
   <data name="Variables.Manager.TemplateErrors.RenderFailed" xml:space="preserve">
     <value>テンプレートを描画できません: {details}</value>
   </data>

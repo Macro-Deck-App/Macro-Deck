@@ -133,6 +133,7 @@
               <span class="hint">{{ strings.TemplateResult | translate }}: <span class="vars-template-value">{{ result.value }}</span></span>
             }
           </span>
+          <shared-template-preview-hints [followsChanges]="result.followsChanges" [isRandom]="result.isRandom" />
         }
       </div>
     }

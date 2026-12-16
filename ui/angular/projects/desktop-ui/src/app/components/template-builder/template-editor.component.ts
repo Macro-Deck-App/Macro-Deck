@@ -26,6 +26,7 @@ import {
 } from '../../domain/template-preview.interface';
 import { templateVariableErrorMessage } from '../../domain/template-variable-error.util';
 import { scopeLabelKey } from '../../domain/variable-source.util';
+import { TemplatePreviewHintsComponent } from '../variables/template-preview-hints.component';
 import { TemplateBrowserComponent } from './template-browser.component';
 import { LiquidEditorComponent } from './liquid-editor.component';
 import { SnippetInsertion } from './template-snippet-list.component';
@@ -33,7 +34,7 @@ import { SnippetInsertion } from './template-snippet-list.component';
 @Component({
   selector: 'shared-template-editor',
   standalone: true,
-  imports: [TemplateBrowserComponent, LiquidEditorComponent, TranslatePipe],
+  imports: [TemplateBrowserComponent, LiquidEditorComponent, TemplatePreviewHintsComponent, TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <shared-template-browser
@@ -71,6 +72,9 @@ import { SnippetInsertion } from './template-snippet-list.component';
               <span class="tb-preview-label">{{ 'macrodeck.app:Variables.Manager.TemplateResult' | translate }}</span>
               <span class="tb-typed-value-text">{{ typedValue() }}</span>
             </p>
+            @if (templateVariable) {
+              <shared-template-preview-hints [followsChanges]="followsChanges()" [isRandom]="isRandom()" />
+            }
           }
         }
       </div>
@@ -115,6 +119,8 @@ export class TemplateEditorComponent {
     }
   }
 
+  @Input() templateVariable = false;
+
   @Output() valueChange = new EventEmitter<string>();
 
   @ViewChild('editor') private editor?: LiquidEditorComponent;
@@ -124,6 +130,8 @@ export class TemplateEditorComponent {
   readonly previewError = signal<{ code?: string; message: string } | null>(null);
   readonly typedValue = signal<string | null>(null);
   readonly typedError = signal<string | null>(null);
+  readonly followsChanges = signal<boolean | null | undefined>(null);
+  readonly isRandom = signal<boolean | null | undefined>(null);
 
   private typedOptions?: TemplateVariablePreviewOptions;
   private typedExtras: Omit<TemplateVariablePreviewOptions, 'resultType'> = {};
@@ -195,6 +203,8 @@ export class TemplateEditorComponent {
         this.previewText.set(result.rendered);
         this.previewError.set(null);
         this.typedValue.set(result.error ? null : result.value);
+        this.followsChanges.set(result.followsChanges);
+        this.isRandom.set(result.isRandom);
         this.typedError.set(result.error ? templateVariableErrorMessage(this.localization, result.error) : null);
         return;
       }

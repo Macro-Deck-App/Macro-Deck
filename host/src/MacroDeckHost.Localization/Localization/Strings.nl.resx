@@ -21176,6 +21176,15 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
   <data name="Variables.Manager.TemplateResult" xml:space="preserve">
     <value>Variabelewaarde</value>
   </data>
+  <data name="Variables.Manager.TemplateStaticHint" xml:space="preserve">
+    <value>Dit sjabloon leest geen variabele, dus de waarde wordt niet vanzelf bijgewerkt.</value>
+  </data>
+  <data name="Variables.Manager.TemplateRefreshHint" xml:space="preserve">
+    <value>Voer voor een nieuwe waarde de actie “{action}” uit, bijvoorbeeld in een automatisering met een planning.</value>
+  </data>
+  <data name="Variables.Manager.TemplateSampleHint" xml:space="preserve">
+    <value>De waarde hier is maar een voorbeeld. De variabele kan een andere waarde hebben.</value>
+  </data>
   <data name="Variables.Manager.TemplateErrors.RenderFailed" xml:space="preserve">
     <value>Het sjabloon kan niet worden weergegeven: {details}</value>
   </data>

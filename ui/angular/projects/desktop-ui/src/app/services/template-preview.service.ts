@@ -41,7 +41,13 @@ export class TemplatePreviewApiService implements TemplatePreviewService {
         response.error?.code,
       );
     }
-    return { rendered: response.rendered, value: response.value ?? null, error: response.templateError ?? null };
+    return {
+      rendered: response.rendered,
+      value: response.value ?? null,
+      error: response.templateError ?? null,
+      followsChanges: response.followsChanges,
+      isRandom: response.isRandom,
+    };
   }
 
   private async renderTemplateResponse(

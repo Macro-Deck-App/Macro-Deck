@@ -251,16 +251,23 @@ public class VariableTemplateRenderer : IVariableTemplateRenderer
 		string? contextScopeRefId,
 		ISet<string> reads)
 	{
-		return RenderRecording(templateText, VariableScopeChain.Of(contextScope, contextScopeRefId), reads);
+		return RenderRecording(templateText, contextScope, contextScopeRefId, reads, out _);
 	}
 
-	internal string RenderRecording(string templateText, VariableScopeChain chain, ISet<string> reads)
+	internal string RenderRecording(
+		string templateText,
+		VariableScope contextScope,
+		string? contextScopeRefId,
+		ISet<string> reads,
+		out bool readsRandom)
 	{
+		readsRandom = false;
 		if (!ContainsLiquid(templateText))
 		{
 			return templateText;
 		}
 
+		var chain = VariableScopeChain.Of(contextScope, contextScopeRefId);
 		var vars = new RecordingVariablesScriptObject(name =>
 			{
 				var entity = Find(chain, name);
@@ -271,7 +278,7 @@ public class VariableTemplateRenderer : IVariableTemplateRenderer
 			reads);
 
 		var root = new ScriptObject { ["vars"] = vars, ["event"] = new ScriptObject() };
-		var (text, readsClock) = Render(Parse(templateText).Template,
+		(var text, var readsClock, readsRandom) = Render(Parse(templateText).Template,
 			new VariableContext(new Dictionary<string, VariableEntity>(StringComparer.Ordinal), root),
 			_clock);
 		if (readsClock)
@@ -398,7 +405,7 @@ public class VariableTemplateRenderer : IVariableTemplateRenderer
 		return Render(Parse(templateText).Template, context, _clock).Text;
 	}
 
-	private static (string Text, bool ReadsClock) Render(
+	private static (string Text, bool ReadsClock, bool ReadsRandom) Render(
 		Template template,
 		VariableContext context,
 		TimeProvider clock)
@@ -408,7 +415,7 @@ public class VariableTemplateRenderer : IVariableTemplateRenderer
 		templateContext.PushGlobal(TemplateFilters.CreateScope());
 		templateContext.PushGlobal(context.ScribanObject);
 		var text = template.Render(templateContext);
-		return (text, templateContext.ReadsClock);
+		return (text, templateContext.ReadsClock, templateContext.ReadsRandom);
 	}
 
 	// Wrapped on the unavailable branch too: a variable's unit does not stop existing because its provider is

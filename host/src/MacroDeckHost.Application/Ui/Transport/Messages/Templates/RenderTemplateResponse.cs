@@ -11,4 +11,8 @@ public class RenderTemplateResponse
 	public string? Value { get; set; }
 
 	public VariableTemplateErrorDto? TemplateError { get; set; }
+
+	public bool? FollowsChanges { get; set; }
+
+	public bool? IsRandom { get; set; }
 }

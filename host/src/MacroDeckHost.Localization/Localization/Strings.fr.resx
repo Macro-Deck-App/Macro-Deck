@@ -21175,6 +21175,15 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
   <data name="Variables.Manager.TemplateResult" xml:space="preserve">
     <value>Valeur de la variable</value>
   </data>
+  <data name="Variables.Manager.TemplateStaticHint" xml:space="preserve">
+    <value>Ce modèle ne lit aucune variable, sa valeur ne se met donc pas à jour toute seule.</value>
+  </data>
+  <data name="Variables.Manager.TemplateRefreshHint" xml:space="preserve">
+    <value>Pour obtenir une nouvelle valeur, exécute l’action « {action} », par exemple dans une automatisation avec une planification.</value>
+  </data>
+  <data name="Variables.Manager.TemplateSampleHint" xml:space="preserve">
+    <value>La valeur affichée ici n’est qu’un exemple. La variable peut avoir une autre valeur.</value>
+  </data>
   <data name="Variables.Manager.TemplateErrors.RenderFailed" xml:space="preserve">
     <value>Impossible de générer le modèle : {details}</value>
   </data>
