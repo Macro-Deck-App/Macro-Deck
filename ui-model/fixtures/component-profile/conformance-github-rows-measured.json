@@ -90,7 +90,7 @@
           "texts": [
             {
               "text": "Crash when the config file is empty",
-              "naturalWidth": 188.16,
+              "naturalWidth": 188,
               "givenWidth": 179.84,
               "truncated": {
                 "x": true,
@@ -523,7 +523,7 @@
           "texts": [
             {
               "text": "Crash when the config file is empty",
-              "naturalWidth": 188.16,
+              "naturalWidth": 188,
               "givenWidth": 49.47,
               "truncated": {
                 "x": true,
@@ -956,7 +956,7 @@
           "texts": [
             {
               "text": "Crash when the config file is empty",
-              "naturalWidth": 188.16,
+              "naturalWidth": 188,
               "givenWidth": 49.47,
               "truncated": {
                 "x": true,
