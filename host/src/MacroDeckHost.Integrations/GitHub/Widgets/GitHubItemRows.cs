@@ -112,7 +112,6 @@ internal static class GitHubItemRows
 							Key = "title",
 							Text = UiText.From(() => Find() is { } item ? spec.Title(item) : null),
 							Size = GitHubWidgetStyle.Text,
-							MinSize = GitHubWidgetStyle.SmallText,
 							Role = UiComponentTextRoles.Primary,
 							MaxLines = 1
 						},

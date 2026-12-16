@@ -3,6 +3,7 @@ using MacroDeck.Sdk.Ui;
 using MacroDeckHost.Integrations.GitHub.State;
 using MacroDeckHost.Integrations.GitHub.Widgets;
 using MacroDeckHost.Tests.UnitTests.Calendar;
+using MacroDeckHost.Tests.UnitTests.Widgets;
 
 namespace MacroDeckHost.Tests.UnitTests.GitHub;
 
@@ -120,6 +121,26 @@ internal sealed class GitHubActionsWidgetTests
 
 		Assert.That(_bench.Browser.Opened.Single().AbsoluteUri,
 			Is.EqualTo("https://github.com/octocat/hello-world/actions/runs/3"));
+	}
+
+	[Test]
+	public async Task Every_workflow_in_the_list_shows_its_name_at_the_same_size()
+	{
+		await using var session = await OpenAsync("octocat/a, octocat/b, octocat/c");
+		var demands = _bench.Hub.DemandsFor(GitHubWidgetBench.WorkId);
+
+		_bench.Publish(demands.Single(demand => demand.Params.Repository == "octocat/a"),
+			Runs(Run(1, "completed", "success") with { Name = "CI" }));
+		_bench.Publish(demands.Single(demand => demand.Params.Repository == "octocat/b"),
+			Runs(Run(2, "completed", "success") with
+			{
+				Name = "Build, sign and publish every package to every registry"
+			}));
+		_bench.Publish(demands.Single(demand => demand.Params.Repository == "octocat/c"),
+			Runs(Run(3, "completed", "failure") with { Name = "Docs" }));
+		var list = CalendarTree.Get(GitHubWidgetBench.Root(session), "list");
+
+		ListRowText.AssertOneSize(ListRowText.Runs(list, "name"), 2);
 	}
 
 	private static GitHubWorkflowRuns Runs(params GitHubWorkflowRun[] runs)
