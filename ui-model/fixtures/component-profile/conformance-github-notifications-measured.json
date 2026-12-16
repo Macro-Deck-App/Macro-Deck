@@ -5,7 +5,7 @@
     "sha256": "41f90e2186aa835a104001e994471164fac015738bdf3f45b608b3154e0e8016"
   },
   "timeZone": "UTC",
-  "chrome": "HeadlessChrome/156.0.8078.4",
+  "chrome": "Chrome/151.0.7922.138",
   "cases": [
     {
       "tile": {
@@ -111,14 +111,14 @@
           "box": {
             "x": 12,
             "y": 42.38,
-            "width": 118,
+            "width": 117.89,
             "height": 15.94
           },
           "texts": [
             {
               "text": "3 unread notifications",
-              "naturalWidth": 118,
-              "givenWidth": 118,
+              "naturalWidth": 117.89,
+              "givenWidth": 117.89,
               "truncated": {
                 "x": false,
                 "y": false
@@ -184,7 +184,7 @@
           "texts": [
             {
               "text": "3 unread notifications",
-              "naturalWidth": 118,
+              "naturalWidth": 117.89,
               "givenWidth": 360,
               "truncated": {
                 "x": false,
@@ -260,7 +260,7 @@
           "texts": [
             {
               "text": "3 unread notifications",
-              "naturalWidth": 118,
+              "naturalWidth": 117.89,
               "givenWidth": 342,
               "truncated": {
                 "x": false,
@@ -343,7 +343,7 @@
           "texts": [
             {
               "text": "Speed up the settings page",
-              "naturalWidth": 148.95,
+              "naturalWidth": 148.83,
               "givenWidth": 349,
               "truncated": {
                 "x": false,
@@ -448,7 +448,7 @@
           "texts": [
             {
               "text": "Crash when the config file is empty",
-              "naturalWidth": 188.16,
+              "naturalWidth": 188,
               "givenWidth": 349,
               "truncated": {
                 "x": false,
@@ -553,7 +553,7 @@
           "texts": [
             {
               "text": "v3.2.0",
-              "naturalWidth": 33.81,
+              "naturalWidth": 33.8,
               "givenWidth": 349,
               "truncated": {
                 "x": false,
@@ -717,14 +717,14 @@
           "box": {
             "x": 12,
             "y": 42.38,
-            "width": 118,
+            "width": 117.89,
             "height": 15.94
           },
           "texts": [
             {
               "text": "3 unread notifications",
-              "naturalWidth": 118,
-              "givenWidth": 118,
+              "naturalWidth": 117.89,
+              "givenWidth": 117.89,
               "truncated": {
                 "x": false,
                 "y": false
@@ -790,7 +790,7 @@
           "texts": [
             {
               "text": "3 unread notifications",
-              "naturalWidth": 118,
+              "naturalWidth": 117.89,
               "givenWidth": 228,
               "truncated": {
                 "x": false,
@@ -866,7 +866,7 @@
           "texts": [
             {
               "text": "3 unread notifications",
-              "naturalWidth": 118,
+              "naturalWidth": 117.89,
               "givenWidth": 210,
               "truncated": {
                 "x": false,
@@ -949,7 +949,7 @@
           "texts": [
             {
               "text": "Speed up the settings page",
-              "naturalWidth": 148.95,
+              "naturalWidth": 148.83,
               "givenWidth": 217,
               "truncated": {
                 "x": false,
@@ -1054,7 +1054,7 @@
           "texts": [
             {
               "text": "Crash when the config file is empty",
-              "naturalWidth": 188.16,
+              "naturalWidth": 188,
               "givenWidth": 217,
               "truncated": {
                 "x": false,
@@ -1159,7 +1159,7 @@
           "texts": [
             {
               "text": "v3.2.0",
-              "naturalWidth": 33.81,
+              "naturalWidth": 33.8,
               "givenWidth": 217,
               "truncated": {
                 "x": false,
@@ -1264,7 +1264,7 @@
           "texts": [
             {
               "text": "GitHub notifications",
-              "naturalWidth": 106.39,
+              "naturalWidth": 106.31,
               "givenWidth": 73,
               "truncated": {
                 "x": true,
@@ -1323,14 +1323,14 @@
           "box": {
             "x": 12,
             "y": 39.78,
-            "width": 53.33,
+            "width": 53.3,
             "height": 15.94
           },
           "texts": [
             {
               "text": "3 unread notifications",
-              "naturalWidth": 118,
-              "givenWidth": 53.33,
+              "naturalWidth": 117.89,
+              "givenWidth": 53.3,
               "truncated": {
                 "x": true,
                 "y": false
@@ -1341,34 +1341,34 @@
         "github.notifications.tall.tall.top.beside.markAll": {
           "type": "ui.stack",
           "box": {
-            "x": 69.33,
+            "x": 69.3,
             "y": 33,
-            "width": 38.67,
+            "width": 38.7,
             "height": 29.5
           }
         },
         "github.notifications.tall.tall.top.beside.markAll.icon": {
           "type": "ui.icon",
           "box": {
-            "x": 69.33,
+            "x": 69.3,
             "y": 33,
-            "width": 6.19,
+            "width": 6.2,
             "height": 29.5
           }
         },
         "github.notifications.tall.tall.top.beside.markAll.label": {
           "type": "ui.text",
           "box": {
-            "x": 76.95,
+            "x": 76.94,
             "y": 41.11,
-            "width": 31.05,
+            "width": 31.06,
             "height": 13.28
           },
           "texts": [
             {
               "text": "Mark all as read",
               "naturalWidth": 70.16,
-              "givenWidth": 31.05,
+              "givenWidth": 31.06,
               "truncated": {
                 "x": true,
                 "y": false
@@ -1396,7 +1396,7 @@
           "texts": [
             {
               "text": "3 unread notifications",
-              "naturalWidth": 118,
+              "naturalWidth": 117.89,
               "givenWidth": 96,
               "truncated": {
                 "x": true,
@@ -1472,7 +1472,7 @@
           "texts": [
             {
               "text": "3 unread notifications",
-              "naturalWidth": 118,
+              "naturalWidth": 117.89,
               "givenWidth": 78,
               "truncated": {
                 "x": true,
