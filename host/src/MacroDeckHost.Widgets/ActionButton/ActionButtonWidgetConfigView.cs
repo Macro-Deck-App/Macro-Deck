@@ -492,6 +492,31 @@ internal static class ActionButtonWidgetConfigView
 			}
 		}
 
+		bool CanMoveSelectedState(int offset)
+		{
+			var selectedId = EffectiveSelectedStateId();
+			var target = states.Value.FindIndex(s => s.Id == selectedId) + offset;
+
+			return selectedId.Length > 0 && target >= 0 && target < states.Value.Count;
+		}
+
+		void MoveSelectedState(int offset)
+		{
+			if (!CanMoveSelectedState(offset))
+			{
+				return;
+			}
+
+			var selectedId = EffectiveSelectedStateId();
+			var reordered = states.Value.ToList();
+			var index = reordered.FindIndex(s => s.Id == selectedId);
+			(reordered[index], reordered[index + offset]) = (reordered[index + offset], reordered[index]);
+
+			// An unset selection means the first state, so it has to name its state before the order changes.
+			activeStoredStateId.Value = selectedId;
+			states.Value = reordered;
+		}
+
 		ActionButtonFlowBlockInfo? FindBlock(string blockId)
 		{
 			return ActionButtonFlowBlocks.Enumerate(flows.Peek()).FirstOrDefault(b => b.Id == blockId);
@@ -1766,6 +1791,22 @@ internal static class ActionButtonWidgetConfigView
 						states.Value.FirstOrDefault(s => s.Id == EffectiveSelectedStateId())?.Label ?? string.Empty),
 					Placeholder = AppStrings.Widgets.Editor.StateNamePlaceholder(),
 					Events = [UiEventHandler.On(UiConfigEvents.Activate, data => RenameSelectedState(data))]
+				},
+				new UiConfigButton
+				{
+					Key = $"moveStateUp{keySuffix}",
+					Label = AppStrings.Forms.KeyboardSequenceEditor.MoveUp(),
+					Icon = "arrow-up",
+					Disabled = UiValue.From(() => !CanMoveSelectedState(-1)),
+					Events = [UiEventHandler.On(UiConfigEvents.Activate, () => MoveSelectedState(-1))]
+				},
+				new UiConfigButton
+				{
+					Key = $"moveStateDown{keySuffix}",
+					Label = AppStrings.Forms.KeyboardSequenceEditor.MoveDown(),
+					Icon = "arrow-down",
+					Disabled = UiValue.From(() => !CanMoveSelectedState(1)),
+					Events = [UiEventHandler.On(UiConfigEvents.Activate, () => MoveSelectedState(1))]
 				},
 				new UiWhen
 				{

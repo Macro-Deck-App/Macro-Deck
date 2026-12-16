@@ -52,7 +52,7 @@ The user adopts it in the button editor. The action picker marks actions that pr
 such action in the button's flows has a control to use it as the provider. Adding one to a button also
 offers it right away, turning Multi state on if the button had a single state. The provider's states then
 replace the button's own: the user still picks each one and styles it (label, colours, font, icon), but
-cannot add, rename or delete states, and no state mapping applies. Stopping, or removing the action from
+cannot add, rename, move or delete states, and no state mapping applies. Stopping, or removing the action from
 the flows, brings back the states the button had before; Multi state stays on. Changing the action's settings asks it for its
 states again, so a different device can bring a different set.
 

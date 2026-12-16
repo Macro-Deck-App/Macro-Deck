@@ -25,6 +25,10 @@ namespace MacroDeckHost.Tests.UnitTests.Widgets.Ui;
 [TestFixture]
 public class ActionButtonWidgetConfigTests
 {
+	private const string MoveStateUp = "root.properties.state-row.manageState.moveStateUp";
+
+	private const string MoveStateDown = "root.properties.state-row.manageState.moveStateDown";
+
 	private static readonly object _twoStates = new
 	{
 		stateMode = true,
@@ -268,6 +272,129 @@ public class ActionButtonWidgetConfigTests
 
 		var afterDelete = ReadStates(host);
 		Assert.That(afterDelete.Select(Id), Is.EqualTo(new[] { "off" }));
+	}
+
+	[Test]
+	public void Moving_a_state_changes_the_stored_order_and_keeps_every_look_and_the_selection()
+	{
+		var host = Render(new
+		{
+			stateMode = true,
+			states = new object[]
+			{
+				new { id = "a", label = "A", appearance = new { backgroundColor = "#aa0000" } },
+				new { id = "b", label = "B", appearance = new { backgroundColor = "#00bb00" } },
+				new { id = "c", label = "C", appearance = new { backgroundColor = "#0000cc" } }
+			},
+			activeStateId = "c"
+		});
+		var before = ReadStates(host).ToDictionary(Id, state => state.GetRawText());
+
+		host.ById(MoveStateUp).Activate();
+
+		Assert.That(ReadStates(host).Select(Id), Is.EqualTo(new[] { "a", "c", "b" }));
+
+		host.ById(MoveStateUp).Activate();
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(ReadStates(host).Select(Id), Is.EqualTo(new[] { "c", "a", "b" }));
+			Assert.That(host.ById("activeStateId").Text(UiConfigProperties.Value), Is.EqualTo("c"));
+			Assert.That(host.ById("activeStateId")
+					.Property(UiConfigProperties.Options)!.Value.EnumerateArray()
+					.Select(option => option.GetProperty("value").GetString()),
+				Is.EqualTo(new[] { "c", "a", "b" }));
+			Assert.That(OfferedFlowStates(host).Select(state => state.Value), Is.EqualTo(new[] { "c", "a", "b" }));
+			Assert.That(ReadStates(host).ToDictionary(Id, state => state.GetRawText()), Is.EquivalentTo(before));
+		});
+
+		host.ById(MoveStateDown).Activate();
+
+		Assert.That(ReadStates(host).Select(Id), Is.EqualTo(new[] { "a", "c", "b" }));
+		AssertValidatesAgainstSchema(ComposeRootWithStates(host));
+	}
+
+	[Test]
+	public void The_first_state_cannot_move_up_and_the_last_cannot_move_down()
+	{
+		var host = Render(_twoStates);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(host.ById(MoveStateUp).Flag(UiConfigProperties.Disabled), Is.True);
+			Assert.That(host.ById(MoveStateDown).Flag(UiConfigProperties.Disabled), Is.False);
+		});
+
+		host.ById(MoveStateUp).Raise(UiConfigEvents.Activate);
+
+		Assert.That(ReadStates(host).Select(Id), Is.EqualTo(new[] { "off", "on" }));
+
+		host.ById("activeStateId").Change("on");
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(host.ById(MoveStateUp).Flag(UiConfigProperties.Disabled), Is.False);
+			Assert.That(host.ById(MoveStateDown).Flag(UiConfigProperties.Disabled), Is.True);
+		});
+
+		host.ById(MoveStateDown).Raise(UiConfigEvents.Activate);
+
+		Assert.That(ReadStates(host).Select(Id), Is.EqualTo(new[] { "off", "on" }));
+	}
+
+	[Test]
+	public void A_button_without_a_stored_current_state_stays_on_its_former_first_state_when_that_one_moves()
+	{
+		var host = Render(_twoStates);
+
+		host.ById(MoveStateDown).Activate();
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(ReadStates(host).Select(Id), Is.EqualTo(new[] { "on", "off" }));
+			Assert.That(host.ById("activeStateId").Text(UiConfigProperties.Value), Is.EqualTo("off"));
+		});
+	}
+
+	[Test]
+	public void Cycling_follows_the_order_the_states_were_moved_into()
+	{
+		var host = Render(StatesData(3));
+		host.ById(MoveStateDown).Activate();
+
+		var data = new JsonObject
+		{
+			["stateMode"] = true,
+			["states"] = JsonNode.Parse(host.ById("states").Property(UiConfigProperties.Value)!.Value.GetRawText()),
+			["activeStateId"] = host.ById("activeStateId").Text(UiConfigProperties.Value)
+		};
+
+		Assert.That(Enumerable.Range(0, 3).Select(_ => ActionButtonStateJson.AdvanceState(data)).ToList(),
+			Is.EqualTo(new[] { "s2", "s1", "s0" }));
+	}
+
+	[Test]
+	public void Moving_a_state_leaves_the_state_mapping_as_it_is()
+	{
+		var host = Render(new
+		{
+			stateMode = true,
+			states = new object[] { new { id = "off", label = "Off" }, new { id = "on", label = "On" } },
+			stateMapping = new
+			{
+				rules = new object[] { new { id = "r1", stateId = "on", when = new { } } }, fallbackStateId = "off"
+			}
+		});
+		var before = host.ById("stateMapping").Property(UiConfigProperties.Value)!.Value.GetRawText();
+
+		host.ById(MoveStateDown).Activate();
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(ReadStates(host).Select(Id), Is.EqualTo(new[] { "on", "off" }));
+			Assert.That(host.ById("stateMapping").Property(UiConfigProperties.Value)!.Value.GetRawText(),
+				Is.EqualTo(before));
+		});
 	}
 
 	[Test]
@@ -1616,7 +1743,7 @@ public class ActionButtonWidgetConfigTests
 	// ---- the state row's "Manage this state" menu (issue #837) ----------------------------------------------
 
 	[Test]
-	public void The_third_state_row_control_is_a_manage_menu_offering_rename_and_delete()
+	public void The_third_state_row_control_is_a_manage_menu_offering_rename_move_and_delete()
 	{
 		var host = Render(_twoStates);
 
@@ -1635,6 +1762,8 @@ public class ActionButtonWidgetConfigTests
 				Is.EqualTo(new[]
 					{
 						"root.properties.state-row.manageState.renameState",
+						"root.properties.state-row.manageState.moveStateUp",
+						"root.properties.state-row.manageState.moveStateDown",
 						"root.properties.state-row.manageState.deleteState"
 					})
 					.AsCollection);
