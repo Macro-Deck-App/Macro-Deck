@@ -177,6 +177,49 @@
         { "tile": { "width": 252, "height": 120 }, "basis": 120 },
         { "tile": { "width": 120, "height": 252 }, "basis": 120 }
       ]
+    },
+    {
+      "tree": "conformance-github-notifications-tree.json",
+      "cases": [
+        { "tile": { "width": 384, "height": 384 }, "basis": 120 },
+        { "tile": { "width": 252, "height": 384 }, "basis": 120 },
+        { "tile": { "width": 120, "height": 252 }, "basis": 120 }
+      ]
+    },
+    {
+      "tree": "conformance-github-notifications-de-tree.json",
+      "cases": [
+        { "tile": { "width": 384, "height": 384 }, "basis": 120 },
+        { "tile": { "width": 252, "height": 384 }, "basis": 120 },
+        { "tile": { "width": 120, "height": 252 }, "basis": 120 }
+      ]
+    },
+    {
+      "tree": "conformance-slider-typography-default-tree.json",
+      "cases": [
+        { "tile": { "width": 252, "height": 120 }, "basis": 120 },
+        { "tile": { "width": 120, "height": 120 }, "basis": 120 }
+      ]
+    },
+    {
+      "tree": "conformance-slider-typography-big-tree.json",
+      "cases": [
+        { "tile": { "width": 252, "height": 120 }, "basis": 120 },
+        { "tile": { "width": 120, "height": 120 }, "basis": 120 }
+      ]
+    },
+    {
+      "tree": "conformance-slider-typography-biglong-tree.json",
+      "cases": [
+        { "tile": { "width": 252, "height": 120 }, "basis": 120 },
+        { "tile": { "width": 120, "height": 120 }, "basis": 120 }
+      ]
+    },
+    {
+      "tree": "conformance-slider-typography-vert-tree.json",
+      "cases": [
+        { "tile": { "width": 120, "height": 252 }, "basis": 120 }
+      ]
     }
   ]
 }

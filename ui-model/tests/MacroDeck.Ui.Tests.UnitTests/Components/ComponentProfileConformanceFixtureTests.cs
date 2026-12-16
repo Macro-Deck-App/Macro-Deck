@@ -74,7 +74,22 @@ public class ComponentProfileConformanceFixtureTests
 		yield return "conformance-action-button-labels-overflow-plain-tree.json";
 		yield return "conformance-action-button-labels-overflow-start-tree.json";
 		yield return "conformance-action-button-labels-overflow-end-tree.json";
+		yield return "conformance-github-notifications-tree.json";
+		yield return "conformance-github-notifications-de-tree.json";
+		yield return "conformance-slider-typography-default-tree.json";
+		yield return "conformance-slider-typography-big-tree.json";
+		yield return "conformance-slider-typography-biglong-tree.json";
+		yield return "conformance-slider-typography-vert-tree.json";
 	}
+
+	// The runtime's content fit in ui/runtime/src/render/content-fit.ts, and the measurer's reference cell.
+	private const double ContentFitTolerancePx = 0.5;
+
+	private const double TextDescenderEm = 0.4;
+
+	private const double ReferenceCell = 120;
+
+	private static readonly string[] _notificationsHeaderLayouts = ["beside", "below", "compact"];
 
 	private static readonly string[] _firstFitLayouts = ["conformance.group.inline", "conformance.group.stacked"];
 
@@ -703,6 +718,94 @@ public class ComponentProfileConformanceFixtureTests
 	}
 
 	[Test]
+	public void The_github_notifications_header_draws_each_of_its_layouts_where_the_browser_chooses_it()
+	{
+		var chosen = new Dictionary<string, string>(StringComparer.Ordinal);
+		var cutMarkAll = new List<string>();
+
+		foreach (var (suffix, fileName) in new[]
+			{
+				("en", "conformance-github-notifications"),
+				("de", "conformance-github-notifications-de")
+			})
+		{
+			var tree = JsonSerializer.Deserialize<UiTree>(ReadTree(fileName + "-tree.json"), UiCanonicalJson.Options)!;
+			var nodes = Walk(tree.Root).ToDictionary(node => node.Id, StringComparer.Ordinal);
+			using var measured = JsonDocument.Parse(File.ReadAllText(Path.Combine(FixtureDirectory(),
+				fileName + "-measured.json")));
+
+			foreach (var scene in measured.RootElement.GetProperty("cases").EnumerateArray())
+			{
+				var tile = scene.GetProperty("tile");
+				var label = $"{suffix} {tile.GetProperty("width")}x{tile.GetProperty("height")}";
+				var drawn = scene.GetProperty("nodes");
+				var top = nodes.Values.Single(node => node.Type == UiComponents.FirstFit
+					&& drawn.TryGetProperty(node.Id, out _));
+				var candidate = top.Children.FirstOrDefault(child => Fits(child,
+						drawn,
+						drawn.GetProperty(top.Id).GetProperty("box"),
+						scene.GetProperty("basis").GetDouble()))
+					?? top.Children[^1];
+				chosen[label] = candidate.Id[(top.Id.Length + 1)..];
+				cutMarkAll.AddRange(TextsUnder(candidate.Id, drawn)
+					.Where(text => text.Node.Contains(".markAll.", StringComparison.Ordinal) && text.Truncated)
+					.Select(text => $"{label} {text.Node}"));
+			}
+		}
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(chosen["de 252x384"],
+				Is.EqualTo("below"),
+				"\"Alle als gelesen markieren\" does not fit beside the summary at 252 wide");
+			Assert.That(chosen.Values.Distinct(),
+				Is.EquivalentTo(_notificationsHeaderLayouts),
+				"every layout of the header is measured somewhere");
+			Assert.That(cutMarkAll, Is.Empty, "the chosen layout never cuts off Mark all as read");
+		});
+	}
+
+	[Test]
+	public void The_slider_value_stays_whole_where_its_header_has_room_for_it()
+	{
+		var values = new List<string>();
+		var cut = new List<string>();
+		string[] roomy = ["default 252x120", "default 120x120", "big 252x120", "vert 120x252"];
+
+		foreach (var scene in new[] { "default", "big", "biglong", "vert" })
+		{
+			using var measured = JsonDocument.Parse(File.ReadAllText(Path.Combine(FixtureDirectory(),
+				$"conformance-slider-typography-{scene}-measured.json")));
+
+			foreach (var testCase in measured.RootElement.GetProperty("cases").EnumerateArray())
+			{
+				var tile = testCase.GetProperty("tile");
+				var label = $"{scene} {tile.GetProperty("width")}x{tile.GetProperty("height")}";
+				var drawn = testCase.GetProperty("nodes");
+				var value = drawn.TryGetProperty("slider.header.value", out var header)
+					? header
+					: drawn.GetProperty("slider.value");
+				values.Add(label);
+
+				if (roomy.Contains(label)
+					&& value.GetProperty("texts")
+						.EnumerateArray()
+						.Any(text => text.GetProperty("truncated").GetProperty("x").GetBoolean()
+							|| text.GetProperty("truncated").GetProperty("y").GetBoolean()))
+				{
+					cut.Add(label);
+				}
+			}
+		}
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(values, Has.Count.EqualTo(7), "every case of the four scenes draws a value");
+			Assert.That(cut, Is.Empty);
+		});
+	}
+
+	[Test]
 	public void The_anchored_list_fixture_pins_the_anchor_its_version_three_fallback_and_the_lists_that_ignore_it()
 	{
 		var tree = JsonSerializer.Deserialize<UiTree>(ReadTree("conformance-anchored-list-tree.json"),
@@ -761,6 +864,60 @@ public class ComponentProfileConformanceFixtureTests
 			Assert.That(choices.Fallback.Properties["selected"].GetInt32(),
 				Is.EqualTo(choices.Properties["selected"].GetInt32()));
 		});
+	}
+
+	private static bool Fits(UiNode candidate, JsonElement drawn, JsonElement box, double basis)
+	{
+		var right = box.GetProperty("x").GetDouble() + box.GetProperty("width").GetDouble();
+		var bottom = box.GetProperty("y").GetDouble() + box.GetProperty("height").GetDouble();
+		var nodes = Walk(candidate).Where(node => drawn.TryGetProperty(node.Id, out _)).ToList();
+		var largest = nodes.Where(node => node.Type == UiComponents.Text && node.Properties.ContainsKey("size"))
+			.Select(node => ResolvedLength(node.Properties["size"], basis))
+			.DefaultIfEmpty(0)
+			.Max();
+		var overflowX = nodes.Max(node => Right(drawn.GetProperty(node.Id).GetProperty("box")) - right);
+		var overflowY = nodes.Max(node => Bottom(drawn.GetProperty(node.Id).GetProperty("box")) - bottom);
+
+		return !TextsUnder(candidate.Id, drawn).Any(text => text.Truncated)
+			&& overflowX <= ContentFitTolerancePx
+			&& overflowY <= ContentFitTolerancePx + TextDescenderEm * largest;
+	}
+
+	private static IEnumerable<(string Node, bool Truncated)> TextsUnder(string id, JsonElement drawn)
+	{
+		return drawn.EnumerateObject()
+			.Where(node => node.Name == id || node.Name.StartsWith(id + ".", StringComparison.Ordinal))
+			.Where(node => node.Value.TryGetProperty("texts", out _))
+			.SelectMany(node => node.Value.GetProperty("texts")
+				.EnumerateArray()
+				.Select(text => (node.Name,
+					text.GetProperty("truncated").GetProperty("x").GetBoolean()
+					|| text.GetProperty("truncated").GetProperty("y").GetBoolean())));
+	}
+
+	private static double Right(JsonElement box)
+	{
+		return box.GetProperty("x").GetDouble() + box.GetProperty("width").GetDouble();
+	}
+
+	private static double Bottom(JsonElement box)
+	{
+		return box.GetProperty("y").GetDouble() + box.GetProperty("height").GetDouble();
+	}
+
+	private static double ResolvedLength(JsonElement length, double basis)
+	{
+		if (length.ValueKind == JsonValueKind.Number)
+		{
+			return length.GetDouble();
+		}
+
+		Assert.That(length.TryGetProperty("maxOfCross", out _) || length.TryGetProperty("ofParent", out _),
+			Is.False,
+			"a text size with a cross or parent term needs the layout around it");
+		var own = length.GetProperty("basis").GetDouble() * basis;
+
+		return length.TryGetProperty("maxOfCell", out var cell) ? Math.Min(own, cell.GetDouble() * ReferenceCell) : own;
 	}
 
 	private static IEnumerable<UiNode> Walk(UiNode node)

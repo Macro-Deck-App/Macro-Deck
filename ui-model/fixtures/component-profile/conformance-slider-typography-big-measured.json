@@ -1,0 +1,181 @@
+{
+  "tree": "conformance-slider-typography-big-tree.json",
+  "font": {
+    "file": "docs/public/fonts/Anta-Regular.ttf",
+    "sha256": "41f90e2186aa835a104001e994471164fac015738bdf3f45b608b3154e0e8016"
+  },
+  "timeZone": "UTC",
+  "chrome": "HeadlessChrome/156.0.8078.4",
+  "cases": [
+    {
+      "tile": {
+        "width": 252,
+        "height": 120
+      },
+      "basis": 120,
+      "nodes": {
+        "slider": {
+          "type": "ui.stack",
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 252,
+            "height": 120
+          }
+        },
+        "slider.header": {
+          "type": "ui.stack",
+          "box": {
+            "x": 12,
+            "y": 12,
+            "width": 228,
+            "height": 45.75
+          }
+        },
+        "slider.header.lead": {
+          "type": "ui.stack",
+          "box": {
+            "x": 12,
+            "y": 13.91,
+            "width": 153.06,
+            "height": 41.94
+          }
+        },
+        "slider.header.lead.label": {
+          "type": "ui.text",
+          "box": {
+            "x": 12,
+            "y": 5.53,
+            "width": 153.06,
+            "height": 58.69
+          },
+          "texts": [
+            {
+              "text": "Big font",
+              "naturalWidth": 153.06,
+              "givenWidth": 153.06,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        },
+        "slider.header.value": {
+          "type": "ui.text",
+          "box": {
+            "x": 165.11,
+            "y": 2.86,
+            "width": 74.89,
+            "height": 64.03
+          },
+          "texts": [
+            {
+              "text": "100",
+              "naturalWidth": 74.89,
+              "givenWidth": 74.89,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        },
+        "slider.track": {
+          "type": "ui.slider",
+          "box": {
+            "x": 12,
+            "y": 62.55,
+            "width": 228,
+            "height": 43.19
+          }
+        }
+      }
+    },
+    {
+      "tile": {
+        "width": 120,
+        "height": 120
+      },
+      "basis": 120,
+      "nodes": {
+        "slider": {
+          "type": "ui.stack",
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 120,
+            "height": 120
+          }
+        },
+        "slider.header": {
+          "type": "ui.stack",
+          "box": {
+            "x": 12,
+            "y": 12,
+            "width": 96,
+            "height": 32
+          }
+        },
+        "slider.header.lead": {
+          "type": "ui.stack",
+          "box": {
+            "x": 12,
+            "y": 13,
+            "width": 64.94,
+            "height": 30
+          }
+        },
+        "slider.header.lead.label": {
+          "type": "ui.text",
+          "box": {
+            "x": 12,
+            "y": 7,
+            "width": 64.94,
+            "height": 42
+          },
+          "texts": [
+            {
+              "text": "Big font",
+              "naturalWidth": 109.52,
+              "givenWidth": 64.94,
+              "truncated": {
+                "x": true,
+                "y": false
+              }
+            }
+          ]
+        },
+        "slider.header.value": {
+          "type": "ui.text",
+          "box": {
+            "x": 76.94,
+            "y": 5.61,
+            "width": 31.06,
+            "height": 44.78
+          },
+          "texts": [
+            {
+              "text": "100",
+              "naturalWidth": 52.39,
+              "givenWidth": 31.06,
+              "truncated": {
+                "x": true,
+                "y": false
+              }
+            }
+          ]
+        },
+        "slider.track": {
+          "type": "ui.slider",
+          "box": {
+            "x": 12,
+            "y": 48.8,
+            "width": 96,
+            "height": 43.19
+          }
+        }
+      }
+    }
+  ]
+}
