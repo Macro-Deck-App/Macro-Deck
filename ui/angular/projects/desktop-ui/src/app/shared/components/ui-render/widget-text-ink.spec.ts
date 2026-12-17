@@ -233,6 +233,39 @@ describe('ui.text ink', () => {
       expect(glyphs(value).some(glyph => transparent(glyph.color))).toBeFalse();
     });
 
+    async function renderTransformed(transform: string): Promise<HTMLElement> {
+      const small = (value: string): UiNode => {
+        const child = clamped(value);
+        return column({ ...child, properties: { ...child.properties, [Props.Size]: { basis: 14 / BASIS } } });
+      };
+      const rendered = await renderTree(small(TWO_LINES), withBasis(BASIS));
+      el(rendered).style.transform = transform;
+      await updateTree(rendered, { root: small(LONG) });
+      return node(rendered, 'value');
+    }
+
+    it('hides the lines past the clamp on a scaled deck whose text height is not a whole pixel', async () => {
+      const value = await renderTransformed('scale(1.4)');
+      const height = parseFloat(getComputedStyle(value).height);
+
+      expect(Math.abs(height - value.offsetHeight) / height).toBeGreaterThan(0.01);
+      const hidden = Array.from(value.querySelectorAll('.widget-text-clamp-overflow'));
+      const hiddenText = hidden.map(part => part.textContent).join('');
+      expect(hiddenText.length).toBeGreaterThan(0);
+      expect(LONG.endsWith(hiddenText)).toBeTrue();
+
+      value.closest<HTMLElement>('[style*="scale"]')!.style.transform = '';
+      const painted = glyphs(value);
+      expect(painted.filter(glyph => glyph.line >= 2).every(glyph => transparent(glyph.color))).toBeTrue();
+      expect(painted.filter(glyph => glyph.line < 2).some(glyph => transparent(glyph.color))).toBeFalse();
+    });
+
+    it('hides nothing under a rotation, where a glyph no longer says which line it is on', async () => {
+      const value = await renderTransformed('rotate(5deg)');
+
+      expect(value.querySelector('.widget-text-clamp-overflow')).toBeNull();
+    });
+
     it('leaves a clamped text alone while only a sibling text changes', async () => {
       const withSibling = (sibling: string): UiNode => ({
         id: 'root',
