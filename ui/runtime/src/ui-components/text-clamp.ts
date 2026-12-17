@@ -2,6 +2,8 @@ const OVERFLOW_CLASS = 'widget-text-clamp-overflow';
 
 const SCALE_TOLERANCE = 0.01;
 
+const OFFSET_ROUNDING = 0.5;
+
 const EMPTY_PROBE_REACH = 8;
 
 interface TextPosition {
@@ -78,6 +80,14 @@ function hideTextFrom(doc: Document, nodes: Text[], start: TextPosition): void {
   }
 }
 
+// Offset sizes are whole pixels, so a short text's two ratios can differ by more than the tolerance on their own.
+function isUniformScale(element: HTMLElement, box: DOMRect): boolean {
+  const across = box.width / element.offsetWidth;
+  const down = box.height / element.offsetHeight;
+  const rounding = across * OFFSET_ROUNDING / element.offsetWidth + down * OFFSET_ROUNDING / element.offsetHeight;
+  return Math.abs(across - down) <= SCALE_TOLERANCE * down + rounding;
+}
+
 // line-clamp only draws the ellipsis: the lines after it are still painted, and at a line height of
 // one their tops reach into the ink room under the last line. Only their paint goes, never their layout.
 export function hideClampOverflow(element: HTMLElement, maxLines: number): void {
@@ -90,7 +100,7 @@ export function hideClampOverflow(element: HTMLElement, maxLines: number): void 
   if (element.offsetHeight <= 0 || element.offsetWidth <= 0) return;
   const scale = box.height / element.offsetHeight;
   // A rotated or skewed ancestor makes client rects axis-aligned hulls, which no longer say which line a glyph is on.
-  if (!(scale > 0) || Math.abs(box.width / element.offsetWidth - scale) > SCALE_TOLERANCE * scale) return;
+  if (!(scale > 0) || !isUniformScale(element, box)) return;
 
   const style = view.getComputedStyle(element);
   const pitch = parseFloat(style.lineHeight);
