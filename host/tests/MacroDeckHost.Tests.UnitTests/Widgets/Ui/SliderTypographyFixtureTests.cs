@@ -1,5 +1,6 @@
 using MacroDeck.Ui.Components;
 using MacroDeck.Ui.Dsl;
+using MacroDeck.Ui.Model.Resources;
 using MacroDeck.Ui.Model.Serialization;
 using MacroDeck.Ui.Model.Surfaces;
 using MacroDeck.Ui.Runtime;
@@ -18,23 +19,30 @@ internal sealed class SliderTypographyFixtureTests
 
 	private static IEnumerable<TestCaseData> Sliders()
 	{
-		yield return new TestCaseData("default", Slider("Big font")).SetArgDisplayNames("default");
-		yield return new TestCaseData("big", Slider("Big font") with { TextSizePercent = 40 })
+		yield return new TestCaseData("default", Slider("Big font"), null).SetArgDisplayNames("default");
+		yield return new TestCaseData("big", Slider("Big font") with { TextSizePercent = 40 }, null)
 			.SetArgDisplayNames("big");
-		yield return new TestCaseData("biglong", Slider("Volume of the music") with { TextSizePercent = 40 })
+		yield return new TestCaseData("biglong", Slider("Volume of the music") with { TextSizePercent = 40 }, null)
 			.SetArgDisplayNames("biglong");
-		yield return new TestCaseData("vert", Slider("Vert") with { TextSizePercent = 25, IsVertical = true })
+		yield return new TestCaseData("vert", Slider("Vert") with { TextSizePercent = 25, IsVertical = true }, null)
 			.SetArgDisplayNames("vert");
+		yield return new TestCaseData("mid", Slider("Big font") with { TextSizePercent = 22 }, null)
+			.SetArgDisplayNames("mid");
+		yield return new TestCaseData("huge",
+				Slider("Big font") with { TextSizePercent = 60 },
+				new UiResource { ResourceId = "slider-icon" })
+			.SetArgDisplayNames("huge");
 	}
 
 	[TestCaseSource(nameof(Sliders))]
 	public async Task The_measured_slider_typography_tree_is_what_the_slider_builds(
 		string scene,
-		SliderWidgetData config)
+		SliderWidgetData config,
+		UiResource? icon)
 	{
 		var state = new UiState<SliderWidgetReadout>(new SliderWidgetReadout(true, 0, 100, 1, 100));
 		var view = new UiView(new UiSurface { Kind = UiSurfaceKinds.Widget, SessionMode = UiSessionModes.Shared },
-			SliderWidgetView.Build(config, state, null, _events));
+			SliderWidgetView.Build(config, state, icon, _events));
 		var fixtureName = $"conformance-slider-typography-{scene}-tree.json";
 		var path = Path.Combine(FixtureDirectory(), fixtureName);
 		var built = UiCanonicalJson.Serialize(view.Tree);

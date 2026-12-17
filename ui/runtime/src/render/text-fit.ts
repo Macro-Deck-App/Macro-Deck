@@ -23,6 +23,8 @@ export interface TextFit {
   apply(available: number): number | undefined;
 
   settled?(): void;
+
+  floor?(): number | null;
 }
 
 export interface MountedFit {
@@ -32,6 +34,8 @@ export interface MountedFit {
   lastSize: number | undefined;
   lastWidth: number;
   moved: boolean;
+  floor?: number;
+  floorStyle?: string;
 }
 
 export interface TextFitScope {
@@ -147,8 +151,16 @@ export function textFit(
   element: HTMLElement,
   declared: number | undefined,
   minimum: number | undefined,
+  protectable = false,
 ): TextFit {
   return {
+    floor: protectable && declared !== undefined && minimum !== undefined
+      ? () => {
+        const measure = textMeasurer(element);
+        return measure === null ? null : measure(minimum);
+      }
+      : undefined,
+
     declare(): void {
       setFontSize(element, px(declared));
     },
@@ -189,6 +201,97 @@ export function textFit(
   };
 }
 
+function writeFloor(entry: MountedFit, floor: number): void {
+  const style = `${floor}px`;
+  (entry.element as HTMLElement).style.setProperty('min-width', style);
+  entry.floor = floor;
+  entry.floorStyle = style;
+}
+
+// Only the value the settle wrote is removed, so a digits reservation painted since stays.
+function clearFloor(entry: MountedFit): void {
+  if (entry.floorStyle === undefined) return;
+  const style = (entry.element as HTMLElement).style;
+  if (style.getPropertyValue('min-width') === entry.floorStyle) style.removeProperty('min-width');
+  entry.floor = undefined;
+  entry.floorStyle = undefined;
+}
+
+export function floorRow(element: Element): HTMLElement | null {
+  const row = element.parentElement;
+  if (row === null || !row.classList.contains('widget-stack') || row.classList.contains('widget-stack-clip-start')) {
+    return null;
+  }
+  const view = row.ownerDocument.defaultView;
+  return view !== null && view.getComputedStyle(row).flexDirection === 'row' ? row : null;
+}
+
+function floorRoom(row: HTMLElement, view: Window, candidates: ReadonlySet<Element>): number {
+  const style = view.getComputedStyle(row);
+  const items = Array.from(row.children).filter(child => {
+    const childStyle = view.getComputedStyle(child);
+    return childStyle.display !== 'none' && childStyle.position !== 'absolute' && childStyle.position !== 'fixed';
+  });
+  const gap = parseFloat(style.columnGap);
+  const edges = ['paddingLeft', 'paddingRight', 'borderLeftWidth', 'borderRightWidth'] as const;
+  let room = parseFloat(style.width) - (Number.isFinite(gap) ? gap : 0) * Math.max(0, items.length - 1);
+  for (const edge of edges) room -= parseFloat(style[edge]) || 0;
+  for (const item of items) room -= itemMinimum(view.getComputedStyle(item), candidates.has(item));
+  return room;
+}
+
+function itemMinimum(style: CSSStyleDeclaration, candidate: boolean): number {
+  const margin = (parseFloat(style.marginLeft) || 0) + (parseFloat(style.marginRight) || 0);
+  if (candidate) return margin;
+  const width = parseFloat(style.width);
+  if (parseFloat(style.flexShrink) === 0 && Number.isFinite(width)) return width + margin;
+  const edges = (parseFloat(style.paddingLeft) || 0) + (parseFloat(style.paddingRight) || 0)
+    + (parseFloat(style.borderLeftWidth) || 0) + (parseFloat(style.borderRightWidth) || 0);
+  const minWidth = /px$/.test(style.minWidth ?? '') ? parseFloat(style.minWidth) || 0 : 0;
+  return (style.boxSizing === 'border-box' ? Math.max(minWidth, edges) : minWidth + edges) + margin;
+}
+
+function protectFloors(fits: MountedFit[], mayAdd: boolean): void {
+  const rows = new Map<HTMLElement, Array<{ entry: MountedFit; floor: number }>>();
+  for (const entry of fits) {
+    const floor = entry.fit.floor?.();
+    if (floor === null || floor === undefined || !(floor > 0)) {
+      clearFloor(entry);
+      continue;
+    }
+    const row = floorRow(entry.element);
+    if (row === null) {
+      clearFloor(entry);
+      continue;
+    }
+    const candidates = rows.get(row) ?? [];
+    candidates.push({ entry, floor });
+    rows.set(row, candidates);
+  }
+
+  const decisions: Array<{ entry: MountedFit; floor: number | null }> = [];
+  for (const [row, candidates] of rows) {
+    const view = row.ownerDocument.defaultView;
+    if (view === null) continue;
+    let room = floorRoom(row, view, new Set(candidates.map(candidate => candidate.entry.element)));
+    const held = candidates.filter(candidate => candidate.entry.floor !== undefined);
+    const fresh = candidates.filter(candidate => candidate.entry.floor === undefined);
+    for (const group of [held, mayAdd ? fresh : []]) {
+      group.sort((a, b) => a.floor - b.floor);
+      for (const candidate of group) {
+        const whole = candidate.floor <= room;
+        if (whole) room -= candidate.floor;
+        decisions.push({ entry: candidate.entry, floor: whole ? candidate.floor : null });
+      }
+    }
+  }
+
+  for (const decision of decisions) {
+    if (decision.floor === null) clearFloor(decision.entry);
+    else writeFloor(decision.entry, decision.floor);
+  }
+}
+
 // Reads the whole scope before writing any of it. Measuring only after every node is back at its
 // declared size makes the result a function of the tree and its box alone, so room that comes back
 // is read as room rather than as the shrunk state an earlier fit produced. Writing before every fit
@@ -198,9 +301,17 @@ function runSettle(fits: MountedFit[]): void {
 
   let previous: Array<number | undefined> = [];
   for (let index = 0; index < fits.length; index++) previous.push(fits[index].lastSize);
+  let previousFloors = fits.map(entry => entry.floor);
+  for (const entry of fits) clearFloor(entry);
 
   for (let pass = 0; pass < TEXT_FIT_PASSES; pass++) {
     for (let index = 0; index < fits.length; index++) fits[index].fit.declare();
+
+    // The last pass only drops floors: a floor added there would squeeze a row nothing re-reads.
+    protectFloors(fits, pass < TEXT_FIT_PASSES - 1);
+    const floors = fits.map(entry => entry.floor);
+    const floorsMoved = floors.some((floor, index) => floor !== previousFloors[index]);
+    previousFloors = floors;
 
     const widths: number[] = [];
     for (let index = 0; index < fits.length; index++) widths.push(fits[index].fit.measure());
@@ -219,13 +330,14 @@ function runSettle(fits: MountedFit[]): void {
       }
     }
     for (let index = 0; index < fits.length; index++) fits[index].lastSize = sizes[index];
-    if (!moved) return;
+    if (!moved && !floorsMoved) return;
     previous = sizes;
   }
 }
 
 export function createTextFitScope(): TextFitScope {
   const fits: MountedFit[] = [];
+  const rows = new Map<Element, number>();
   let depth = 0;
   let dirty = false;
   let observer: ResizeObserver | null = null;
@@ -236,6 +348,7 @@ export function createTextFitScope(): TextFitScope {
     dirty = false;
     const sizesBefore = fits.map(entry => entry.lastSize);
     runSettle(fits);
+    watchRows();
     // Only a fit whose own text, width or size moved needs settled: a ticking sibling must not redo it.
     const moved = fits.filter((entry, index) => entry.moved || entry.lastSize !== sizesBefore[index]);
     for (const entry of fits) entry.moved = false;
@@ -243,8 +356,34 @@ export function createTextFitScope(): TextFitScope {
     for (const listener of [...listeners]) listener();
   }
 
+  // A row whose texts all sit at their floors narrows without moving any of them, so the row is watched too.
+  function watchRows(): void {
+    if (observer === null) return;
+    const current = new Set<Element>();
+    for (const entry of fits) {
+      const row = entry.floor === undefined ? null : floorRow(entry.element);
+      if (row !== null) current.add(row);
+    }
+    for (const row of [...rows.keys()]) {
+      if (current.has(row)) continue;
+      rows.delete(row);
+      observer.unobserve(row);
+    }
+    for (const row of current) {
+      if (rows.has(row)) continue;
+      rows.set(row, elementWidth(row));
+      observer.observe(row);
+    }
+  }
+
   function checkWidths(): void {
     let moved = false;
+    for (const [row, width] of rows) {
+      const now = elementWidth(row);
+      if (Math.abs(width - now) < 1) continue;
+      rows.set(row, now);
+      moved = true;
+    }
     for (let index = 0; index < fits.length; index++) {
       const entry = fits[index];
       const width = elementWidth(entry.element);
@@ -262,12 +401,16 @@ export function createTextFitScope(): TextFitScope {
   function dropEntry(entry: MountedFit): void {
     const at = fits.indexOf(entry);
     if (at >= 0) fits.splice(at, 1);
+    clearFloor(entry);
     if (observer === null) return;
     observer.unobserve(entry.element);
     // Nothing else ever calls disconnect, so the last fit leaving is what has to.
     if (fits.length === 0) {
       observer.disconnect();
       observer = null;
+      rows.clear();
+    } else {
+      watchRows();
     }
   }
 

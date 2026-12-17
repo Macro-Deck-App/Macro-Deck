@@ -61,7 +61,9 @@ new UiTextRun { Key = "providerName", Text = label, Size = 0.044, MinSize = 0.03
 ```
 
 The run shrinks from `Size` towards `MinSize` until it fits its box. Without `MinSize` it never shrinks
-and ellipsizes instead.
+and ellipsizes instead. In a row, a single-line run with a `MinSize` keeps the room it needs at its
+`MinSize` while its siblings give way - see
+[When the children do not fit](/ui/concepts/sizing/#when-the-children-do-not-fit).
 
 ## Wrapping
 

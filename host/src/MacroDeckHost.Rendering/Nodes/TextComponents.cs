@@ -54,6 +54,11 @@ internal static class TextComponents
 			: "";
 	}
 
+	private static bool HasOwnSlot(UiNode node)
+	{
+		return node.Boolean("fill") == true || UiLength.Of(node, "mainSize") is not null;
+	}
+
 	private static void PaintCommon(
 		UiNode node,
 		NodeScope scope,
@@ -120,7 +125,8 @@ internal static class TextComponents
 		var size = scope.Resolve("size");
 		var minSize = scope.Resolve("minSize");
 		element.SetStyle("font-size", NodeScope.Px(size));
-		scope.KeepFit(element, size, minSize, maxLines);
+		var protectable = !wraps && maxLines <= 1 && digits is null && !HasOwnSlot(node);
+		scope.KeepFit(element, size, minSize, maxLines, protectable);
 	}
 
 	private sealed record TextSpan(
@@ -276,7 +282,7 @@ internal static class TextComponents
 		element.Append(new Element(Element.TextTag, run.After));
 		var size = scope.Resolve("size");
 		element.SetStyle("font-size", NodeScope.Px(size));
-		scope.KeepFit(element, size, scope.Resolve("minSize"), 1);
+		scope.KeepFit(element, size, scope.Resolve("minSize"), 1, !HasOwnSlot(node));
 	}
 
 	private static void PaintTextField(UiNode node, NodeScope scope)

@@ -127,7 +127,10 @@ public static class UiComponentClips
 /// <summary>The values of a stack's <see cref="UiComponentProperties.Overflow" />.</summary>
 public static class UiComponentOverflows
 {
-	/// <summary>Children share the shortfall and shrink to fit. What absence means.</summary>
+	/// <summary>Children share the shortfall and shrink to fit. What absence means. In a horizontal stack, a
+	/// single-line text child with a <c>MinSize</c> and no <c>Digits</c>, <c>Fill</c> or <c>MainSize</c> keeps
+	/// the width it needs at its <c>MinSize</c> while the stack has room for it, narrowest first, and its
+	/// siblings give way; above that the shortfall is shared as before.</summary>
 	public const string Shrink = "shrink";
 
 	/// <summary>

@@ -92,11 +92,17 @@ export function paintTextCommon<TState>(
   const minSize = resolveLength(nodeLength(node, UiComponentProperties.MinSize), ctx);
   const fontReady = faceId ? ctx.host.fontReady(faceId) : true;
   const font = faceId ? `${faceId}|${fontReady}` : `|${ctx.host.uiFontKey?.() ?? ''}`;
-  const fit = textFit(element, size, minSize);
+  const protectable = !wraps && maxLines <= 1 && digits === null && !textHasOwnSlot(node);
+  const fit = textFit(element, size, minSize, protectable);
   fit.settled = () => hideClampOverflow(element, maxLines);
   // Everything that moves a line break belongs here, since the clamp step only reruns when this changes.
   const lines = `${maxLines}|${wraps}|${textFontWeight(node)}|${digits}|${outline}`;
   ctx.keepFit(element, fit, `${size}|${minSize}|${lines}|${content}|${font}`);
+}
+
+export function textHasOwnSlot(node: UiNode): boolean {
+  return nodeBoolean(node, UiComponentProperties.Fill) === true
+    || nodeLength(node, UiComponentProperties.MainSize) !== undefined;
 }
 
 export function textIntrinsicMainPx(

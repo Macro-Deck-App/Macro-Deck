@@ -1,0 +1,199 @@
+{
+  "tree": "conformance-slider-typography-huge-tree.json",
+  "font": {
+    "file": "docs/public/fonts/Anta-Regular.ttf",
+    "sha256": "41f90e2186aa835a104001e994471164fac015738bdf3f45b608b3154e0e8016"
+  },
+  "timeZone": "UTC",
+  "chrome": "Chrome/156.0.8078.4",
+  "cases": [
+    {
+      "tile": {
+        "width": 252,
+        "height": 120
+      },
+      "basis": 120,
+      "nodes": {
+        "slider": {
+          "type": "ui.stack",
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 252,
+            "height": 120
+          }
+        },
+        "slider.header": {
+          "type": "ui.stack",
+          "box": {
+            "x": 12,
+            "y": 12,
+            "width": 228,
+            "height": 48
+          }
+        },
+        "slider.header.lead": {
+          "type": "ui.stack",
+          "box": {
+            "x": 12,
+            "y": 13.5,
+            "width": 149.41,
+            "height": 45
+          }
+        },
+        "slider.header.lead.icon": {
+          "type": "ui.image",
+          "box": {
+            "x": 12,
+            "y": 36,
+            "width": 0,
+            "height": 0
+          }
+        },
+        "slider.header.lead.label": {
+          "type": "ui.text",
+          "box": {
+            "x": 15.59,
+            "y": 4.5,
+            "width": 145.81,
+            "height": 63
+          },
+          "texts": [
+            {
+              "text": "Big font",
+              "naturalWidth": 164.28,
+              "givenWidth": 145.81,
+              "truncated": {
+                "x": true,
+                "y": false
+              }
+            }
+          ]
+        },
+        "slider.header.value": {
+          "type": "ui.text",
+          "box": {
+            "x": 161.41,
+            "y": 2.41,
+            "width": 78.59,
+            "height": 67.19
+          },
+          "texts": [
+            {
+              "text": "100",
+              "naturalWidth": 78.59,
+              "givenWidth": 78.59,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        },
+        "slider.track": {
+          "type": "ui.slider",
+          "box": {
+            "x": 12,
+            "y": 64.8,
+            "width": 228,
+            "height": 19.19
+          }
+        }
+      }
+    },
+    {
+      "tile": {
+        "width": 120,
+        "height": 120
+      },
+      "basis": 120,
+      "nodes": {
+        "slider": {
+          "type": "ui.stack",
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 120,
+            "height": 120
+          }
+        },
+        "slider.header": {
+          "type": "ui.stack",
+          "box": {
+            "x": 12,
+            "y": 12,
+            "width": 96,
+            "height": 48
+          }
+        },
+        "slider.header.lead": {
+          "type": "ui.stack",
+          "box": {
+            "x": 12,
+            "y": 13.5,
+            "width": 17.41,
+            "height": 45
+          }
+        },
+        "slider.header.lead.icon": {
+          "type": "ui.image",
+          "box": {
+            "x": 12,
+            "y": 36,
+            "width": 0,
+            "height": 0
+          }
+        },
+        "slider.header.lead.label": {
+          "type": "ui.text",
+          "box": {
+            "x": 15.59,
+            "y": 4.5,
+            "width": 13.81,
+            "height": 63
+          },
+          "texts": [
+            {
+              "text": "Big font",
+              "naturalWidth": 164.28,
+              "givenWidth": 13.81,
+              "truncated": {
+                "x": true,
+                "y": false
+              }
+            }
+          ]
+        },
+        "slider.header.value": {
+          "type": "ui.text",
+          "box": {
+            "x": 29.41,
+            "y": 2.41,
+            "width": 78.59,
+            "height": 67.19
+          },
+          "texts": [
+            {
+              "text": "100",
+              "naturalWidth": 78.59,
+              "givenWidth": 78.59,
+              "truncated": {
+                "x": false,
+                "y": false
+              }
+            }
+          ]
+        },
+        "slider.track": {
+          "type": "ui.slider",
+          "box": {
+            "x": 12,
+            "y": 64.8,
+            "width": 96,
+            "height": 19.19
+          }
+        }
+      }
+    }
+  ]
+}

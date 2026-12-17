@@ -220,6 +220,20 @@
       "cases": [
         { "tile": { "width": 120, "height": 252 }, "basis": 120 }
       ]
+    },
+    {
+      "tree": "conformance-slider-typography-mid-tree.json",
+      "cases": [
+        { "tile": { "width": 252, "height": 120 }, "basis": 120 },
+        { "tile": { "width": 120, "height": 120 }, "basis": 120 }
+      ]
+    },
+    {
+      "tree": "conformance-slider-typography-huge-tree.json",
+      "cases": [
+        { "tile": { "width": 252, "height": 120 }, "basis": 120 },
+        { "tile": { "width": 120, "height": 120 }, "basis": 120 }
+      ]
     }
   ]
 }

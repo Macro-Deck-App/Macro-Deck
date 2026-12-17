@@ -117,8 +117,8 @@ internal sealed class NodeScope
 		}
 	}
 
-	public void KeepFit(Element element, double? declared, double? minimum, int maxLines)
+	public void KeepFit(Element element, double? declared, double? minimum, int maxLines, bool protectable)
 	{
-		Host.Fits.Add(new TextFitEntry(element, declared, minimum, maxLines));
+		Host.Fits.Add(new TextFitEntry(element, declared, minimum, maxLines, protectable));
 	}
 }

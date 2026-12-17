@@ -5,7 +5,7 @@
     "sha256": "41f90e2186aa835a104001e994471164fac015738bdf3f45b608b3154e0e8016"
   },
   "timeZone": "UTC",
-  "chrome": "HeadlessChrome/156.0.8078.4",
+  "chrome": "Chrome/156.0.8078.4",
   "cases": [
     {
       "tile": {
@@ -122,7 +122,7 @@
           "box": {
             "x": 12,
             "y": 13,
-            "width": 64.94,
+            "width": 43.63,
             "height": 30
           }
         },
@@ -131,14 +131,14 @@
           "box": {
             "x": 12,
             "y": 7,
-            "width": 64.94,
+            "width": 43.63,
             "height": 42
           },
           "texts": [
             {
               "text": "Big font",
               "naturalWidth": 109.52,
-              "givenWidth": 64.94,
+              "givenWidth": 43.63,
               "truncated": {
                 "x": true,
                 "y": false
@@ -149,18 +149,18 @@
         "slider.header.value": {
           "type": "ui.text",
           "box": {
-            "x": 76.94,
+            "x": 55.63,
             "y": 5.61,
-            "width": 31.06,
+            "width": 52.38,
             "height": 44.78
           },
           "texts": [
             {
               "text": "100",
               "naturalWidth": 52.39,
-              "givenWidth": 31.06,
+              "givenWidth": 52.38,
               "truncated": {
-                "x": true,
+                "x": false,
                 "y": false
               }
             }

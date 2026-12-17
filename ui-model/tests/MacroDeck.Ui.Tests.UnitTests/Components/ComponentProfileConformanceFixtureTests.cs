@@ -766,13 +766,21 @@ public class ComponentProfileConformanceFixtureTests
 	}
 
 	[Test]
-	public void The_slider_value_stays_whole_where_its_header_has_room_for_it()
+	public void The_slider_value_stays_whole_and_the_label_gives_way_first()
 	{
 		var values = new List<string>();
-		var cut = new List<string>();
-		string[] roomy = ["default 252x120", "default 120x120", "big 252x120", "vert 120x252"];
+		var cutValues = new List<string>();
+		var cutLabels = new List<string>();
+		string[] labelFitsBesideValue =
+		[
+			"default 252x120",
+			"default 120x120",
+			"big 252x120",
+			"mid 252x120",
+			"mid 120x120"
+		];
 
-		foreach (var scene in new[] { "default", "big", "biglong", "vert" })
+		foreach (var scene in new[] { "default", "big", "biglong", "vert", "mid", "huge" })
 		{
 			using var measured = JsonDocument.Parse(File.ReadAllText(Path.Combine(FixtureDirectory(),
 				$"conformance-slider-typography-{scene}-measured.json")));
@@ -787,22 +795,32 @@ public class ComponentProfileConformanceFixtureTests
 					: drawn.GetProperty("slider.value");
 				values.Add(label);
 
-				if (roomy.Contains(label)
-					&& value.GetProperty("texts")
-						.EnumerateArray()
-						.Any(text => text.GetProperty("truncated").GetProperty("x").GetBoolean()
-							|| text.GetProperty("truncated").GetProperty("y").GetBoolean()))
+				if (IsCut(value))
 				{
-					cut.Add(label);
+					cutValues.Add(label);
+				}
+
+				if (labelFitsBesideValue.Contains(label) && IsCut(drawn.GetProperty("slider.header.lead.label")))
+				{
+					cutLabels.Add(label);
 				}
 			}
 		}
 
 		Assert.Multiple(() =>
 		{
-			Assert.That(values, Has.Count.EqualTo(7), "every case of the four scenes draws a value");
-			Assert.That(cut, Is.Empty);
+			Assert.That(values, Has.Count.EqualTo(11), "every case of the six scenes draws a value");
+			Assert.That(cutValues, Is.Empty, "a value that fits at its minimum is never cut off");
+			Assert.That(cutLabels, Is.Empty, "a label that fits at its minimum beside the value stays whole");
 		});
+
+		static bool IsCut(JsonElement node)
+		{
+			return node.GetProperty("texts")
+				.EnumerateArray()
+				.Any(text => text.GetProperty("truncated").GetProperty("x").GetBoolean()
+					|| text.GetProperty("truncated").GetProperty("y").GetBoolean());
+		}
 	}
 
 	[Test]

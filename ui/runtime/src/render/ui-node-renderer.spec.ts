@@ -2794,7 +2794,7 @@ describe('widget text inside the box its stack has', () => {
       expect(total).toBeLessThanOrEqual(12 * unit);
     });
 
-    it('P4: a text-only change touches only the fitted font-size', () => {
+    it('P4: a text-only change touches only what the fit writes: font-size and the floor', () => {
       roomPx = 100;
       const box = { width: 120, height: 30 };
       const handle = renderUiNode(container, header('An extremely long label indeed'), box, null, 120, testHost());
@@ -2808,7 +2808,7 @@ describe('widget text inside the box its stack has', () => {
       for (let index = 0; index < identities.length; index++) {
         expect(after[index]).toBe(identities[index]);
         const changed = changedStyleKeys(before[index], after[index].getAttribute('style'));
-        expect(changed.every(key => key === 'font-size'))
+        expect(changed.every(key => key === 'font-size' || key === 'min-width'))
           .withContext(`unexpected style change(s): ${changed.join(', ')}`)
           .toBeTrue();
       }
