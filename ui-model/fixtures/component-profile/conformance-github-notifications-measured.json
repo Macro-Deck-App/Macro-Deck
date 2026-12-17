@@ -1514,14 +1514,14 @@
             "x": 12,
             "y": 72.09,
             "width": 96,
-            "height": 19
+            "height": 20.91
           }
         },
         "github.notifications.tall.tall.rows.k1.dot": {
           "type": "ui.modifier",
           "box": {
             "x": 12,
-            "y": 78.09,
+            "y": 79.05,
             "width": 7,
             "height": 7
           }
@@ -1530,7 +1530,7 @@
           "type": "ui.shape",
           "box": {
             "x": 12,
-            "y": 78.09,
+            "y": 79.05,
             "width": 7,
             "height": 7
           }
@@ -1541,21 +1541,21 @@
             "x": 23,
             "y": 72.09,
             "width": 85,
-            "height": 19
+            "height": 20.91
           }
         },
         "github.notifications.tall.tall.rows.k1.content.title": {
           "type": "ui.text",
           "box": {
             "x": 23,
-            "y": 70.2,
+            "y": 69.83,
             "width": 85,
-            "height": 13.28
+            "height": 15.94
           },
           "texts": [
             {
               "text": "Speed up the settings page",
-              "naturalWidth": 124.13,
+              "naturalWidth": 148.83,
               "givenWidth": 85,
               "truncated": {
                 "x": true,
@@ -1568,7 +1568,7 @@
           "type": "ui.stack",
           "box": {
             "x": 23,
-            "y": 81.59,
+            "y": 83.5,
             "width": 85,
             "height": 9.5
           }
@@ -1577,7 +1577,7 @@
           "type": "ui.text",
           "box": {
             "x": 23,
-            "y": 79.7,
+            "y": 81.61,
             "width": 42.91,
             "height": 13.28
           },
@@ -1597,7 +1597,7 @@
           "type": "ui.text",
           "box": {
             "x": 69.91,
-            "y": 79.7,
+            "y": 81.61,
             "width": 38.09,
             "height": 13.28
           },
@@ -1617,16 +1617,16 @@
           "type": "ui.stack",
           "box": {
             "x": 12,
-            "y": 97.69,
+            "y": 99.59,
             "width": 96,
-            "height": 19
+            "height": 20.91
           }
         },
         "github.notifications.tall.tall.rows.k2.dot": {
           "type": "ui.modifier",
           "box": {
             "x": 12,
-            "y": 103.69,
+            "y": 106.55,
             "width": 7,
             "height": 7
           }
@@ -1635,7 +1635,7 @@
           "type": "ui.shape",
           "box": {
             "x": 12,
-            "y": 103.69,
+            "y": 106.55,
             "width": 7,
             "height": 7
           }
@@ -1644,23 +1644,23 @@
           "type": "ui.stack",
           "box": {
             "x": 23,
-            "y": 97.69,
+            "y": 99.59,
             "width": 85,
-            "height": 19
+            "height": 20.91
           }
         },
         "github.notifications.tall.tall.rows.k2.content.title": {
           "type": "ui.text",
           "box": {
             "x": 23,
-            "y": 95.8,
+            "y": 97.33,
             "width": 85,
-            "height": 13.28
+            "height": 15.94
           },
           "texts": [
             {
               "text": "Crash when the config file is empty",
-              "naturalWidth": 156.8,
+              "naturalWidth": 188,
               "givenWidth": 85,
               "truncated": {
                 "x": true,
@@ -1673,7 +1673,7 @@
           "type": "ui.stack",
           "box": {
             "x": 23,
-            "y": 107.19,
+            "y": 111,
             "width": 85,
             "height": 9.5
           }
@@ -1682,7 +1682,7 @@
           "type": "ui.text",
           "box": {
             "x": 23,
-            "y": 105.3,
+            "y": 109.11,
             "width": 58.11,
             "height": 13.28
           },
@@ -1702,7 +1702,7 @@
           "type": "ui.text",
           "box": {
             "x": 85.11,
-            "y": 105.3,
+            "y": 109.11,
             "width": 22.89,
             "height": 13.28
           },
