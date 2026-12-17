@@ -4,7 +4,7 @@ import { nodeNumber, nodeString } from '../ui-framework/node-properties.util';
 import { nodeLength, resolveLength } from '../ui-framework/length';
 import { UiComponentProperties } from '../ui-components/component-properties';
 import { showsSeconds, textAlign, textFillColor, textFontWeight } from '../ui-components/style';
-import { textIntrinsicMainPx } from '../ui-components/text-paint';
+import { textHasOwnSlot, textIntrinsicMainPx } from '../ui-components/text-paint';
 import {
   formatDate,
   formatDateLong,
@@ -138,7 +138,7 @@ export const macrodeckDynamicTextComponent: UiComponentDefinition<UiDynamicTextS
 
     const declared = resolveLength(nodeLength(node, UiComponentProperties.Size), ctx);
     const minSize = resolveLength(nodeLength(node, UiComponentProperties.MinSize), ctx);
-    ctx.keepFit(element, textFit(element, declared, minSize),
+    ctx.keepFit(element, textFit(element, declared, minSize, !textHasOwnSlot(node)),
       `${declared}|${minSize}|${run.before}${run.seconds}${run.after}|${ctx.host.uiFontKey?.() ?? ''}`);
   },
 

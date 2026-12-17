@@ -49,7 +49,7 @@ lays out from it:
 | `conformance-github-rows-tree.json` | GitHub widget rows exactly as the host builds them - an issue row with its number, the status indicator row, the security counters and a Project status row with the widest count, "500+" - so a number or count beside a `fill` text is never cut off; it has no layout table, only a measured file |
 | `conformance-action-button-labels-<case>-tree.json` | thirteen Action Buttons with freely placed or several labels exactly as the host sent them - see below; they have no layout table, only measured files |
 | `conformance-github-notifications-tree.json`, `conformance-github-notifications-de-tree.json` | the GitHub Notifications widget exactly as the host builds it with its sample data, in English and in German - see below; they have no layout table, only measured files |
-| `conformance-slider-typography-<case>-tree.json` | four Sliders with their own text size exactly as the host builds them - see below; they have no layout table, only measured files |
+| `conformance-slider-typography-<case>-tree.json` | six Sliders with their own text size exactly as the host builds them - see below; they have no layout table, only measured files |
 | `measured-scenes.json` | which trees are measured, at which tiles and bases, with which face |
 | `<scene>-measured.json` | what headless Chrome **lays out** from each tree: every node's box, and each text's natural width, given width and whether it is cut off - generated, never hand-edited |
 | this README | what the fixtures deliberately contain, so they are not trimmed by accident |
@@ -332,10 +332,14 @@ draws one face.
 - `big`, `biglong`: a text size of 40, label `Big font` and `Volume of the music`, so the header holds
   more than its width;
 - `vert`: vertical at a text size of 25, where the value sits below the track instead of in the header;
+- `mid`: a text size of 22, label `Big font`, where label and value fit beside each other only once both
+  shrink towards their minimum;
+- `huge`: a text size of 60 with an icon, label `Big font`, where the value is wider than the 1x1 header
+  at its declared size but fits at its minimum;
 - measured in a 2x1 and a 1x1 tile at basis 120, `vert` in a 1x2 tile.
 
-Where the header has room the value is whole. In `big` at 1x1 and in both `biglong` cases the browser
-fits label and value down to their minimum and still cuts both off; the files record that as it is.
+The value is whole in every case: the row holds it at its minimum and the label gives way, cut off
+where it cannot fit beside it (`big` at 1x1, both `biglong` cases, `huge`).
 
 ## What the slider tree deliberately contains
 

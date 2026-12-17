@@ -186,6 +186,12 @@ internal sealed class TilePipeline
 		}
 
 		var previous = fits.Select(_ => (double?)null).ToList();
+		var previousFloors = fits.Select(fit => fit.Floor).ToList();
+		foreach (var fit in fits)
+		{
+			ClearFloor(fit);
+		}
+
 		for (var pass = 0; pass < FitPasses; pass++)
 		{
 			foreach (var fit in fits)
@@ -194,6 +200,16 @@ internal sealed class TilePipeline
 			}
 
 			Relayout();
+			var held = fits.Select(fit => fit.Floor).ToList();
+			ProtectFloors(fits, pass < FitPasses - 1);
+			var floors = fits.Select(fit => fit.Floor).ToList();
+			var floorsMoved = !floors.SequenceEqual(previousFloors);
+			previousFloors = floors;
+			if (!floors.SequenceEqual(held))
+			{
+				Relayout();
+			}
+
 			var widths = fits.Select(fit => fit.Element.Box.Width.Value).ToList();
 			var sizes = new List<double?>();
 			for (var index = 0; index < fits.Count; index++)
@@ -213,13 +229,146 @@ internal sealed class TilePipeline
 				}
 			}
 
-			if (!moved)
+			if (!moved && !floorsMoved)
 			{
 				return;
 			}
 
 			previous = sizes;
 		}
+	}
+
+	// text-fit.ts protectFloors.
+	private void ProtectFloors(List<TextFitEntry> fits, bool mayAdd)
+	{
+		var rows = new Dictionary<Element, List<(TextFitEntry Fit, double Floor)>>();
+		foreach (var fit in fits)
+		{
+			var row = FloorRow(fit.Element);
+			if (!fit.Protectable || fit.Declared is null || fit.Minimum is not { } minimum || row is null)
+			{
+				ClearFloor(fit);
+				continue;
+			}
+
+			var floor = NaturalWidth(fit.Element, minimum);
+			if (!(floor > 0))
+			{
+				ClearFloor(fit);
+				continue;
+			}
+
+			if (!rows.TryGetValue(row, out var candidates))
+			{
+				candidates = [];
+				rows[row] = candidates;
+			}
+
+			candidates.Add((fit, floor));
+		}
+
+		var decisions = new List<(TextFitEntry Fit, double? Floor)>();
+		foreach (var (row, candidates) in rows)
+		{
+			var room = FloorRoom(row, candidates.Select(candidate => candidate.Fit.Element).ToHashSet());
+			var held = candidates
+				.Where(candidate => candidate.Fit.Floor is not null)
+				.OrderBy(candidate => candidate.Floor);
+			var fresh = candidates
+				.Where(candidate => candidate.Fit.Floor is null)
+				.OrderBy(candidate => candidate.Floor);
+			foreach (var candidate in mayAdd ? held.Concat(fresh) : held)
+			{
+				var whole = candidate.Floor <= room;
+				if (whole)
+				{
+					room -= candidate.Floor;
+				}
+
+				decisions.Add((candidate.Fit, whole ? candidate.Floor : null));
+			}
+		}
+
+		foreach (var (fit, floor) in decisions)
+		{
+			if (floor is { } value)
+			{
+				var style = NodeScope.Px(value);
+				fit.Element.SetStyle("min-width", style);
+				fit.Floor = value;
+				fit.FloorStyle = style;
+			}
+			else
+			{
+				ClearFloor(fit);
+			}
+		}
+	}
+
+	private static void ClearFloor(TextFitEntry fit)
+	{
+		if (fit.FloorStyle is null)
+		{
+			return;
+		}
+
+		if (fit.Element.Style.GetValueOrDefault("min-width") == fit.FloorStyle)
+		{
+			fit.Element.SetStyle("min-width", null);
+		}
+
+		fit.Floor = null;
+		fit.FloorStyle = null;
+	}
+
+	private static Element? FloorRow(Element text)
+	{
+		var row = text.Parent;
+		return row is not null
+			&& row.Classes.Contains("widget-stack")
+			&& !row.Classes.Contains("widget-stack-clip-start")
+			&& row.Computed.IsFlex
+			&& !row.Computed.IsColumn
+				? row
+				: null;
+	}
+
+	private static double FloorRoom(Element row, HashSet<Element> candidates)
+	{
+		var style = row.Computed;
+		var items = row.Children
+			.Where(child => !child.IsText && child.Computed.Display != "none" && !child.Computed.IsAbsolute)
+			.ToList();
+		var padding = LayoutEngine.Padding(style, row.Box.Width);
+		var border = LayoutEngine.Border(style);
+		var gap = style.Px("column-gap", row.Box.Width.Value);
+		var room = (row.Box.Width - padding.Horizontal - border.Horizontal).Value
+			- gap * Math.Max(0, items.Count - 1);
+		foreach (var item in items)
+		{
+			room -= ItemMinimum(item, row.Box.Width, candidates.Contains(item));
+		}
+
+		return room;
+	}
+
+	private static double ItemMinimum(Element item, LayoutUnit rowWidth, bool candidate)
+	{
+		var margin = LayoutEngine.Margin(item.Computed, rowWidth).Horizontal.Value;
+		if (candidate)
+		{
+			return margin;
+		}
+
+		if (item.Computed.FlexShrink == 0)
+		{
+			return item.Box.Width.Value + margin;
+		}
+
+		var edges = LayoutEngine.Padding(item.Computed, rowWidth).Horizontal
+			+ LayoutEngine.Border(item.Computed).Horizontal;
+		var minimum = LayoutEngine.SizeProperty(item, "min-width", rowWidth, true) ?? LayoutUnit.Zero;
+		return Math.Max(minimum.Value, edges.Value) + margin;
 	}
 
 	private double? Apply(TextFitEntry fit, double available)

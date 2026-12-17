@@ -4,7 +4,17 @@ using MacroDeckHost.Rendering.Tree;
 
 namespace MacroDeckHost.Rendering.Nodes;
 
-internal sealed record TextFitEntry(Element Element, double? Declared, double? Minimum, int MaxLines);
+internal sealed record TextFitEntry(
+	Element Element,
+	double? Declared,
+	double? Minimum,
+	int MaxLines,
+	bool Protectable)
+{
+	public double? Floor { get; set; }
+
+	public string? FloorStyle { get; set; }
+}
 
 internal sealed class RenderHost
 {

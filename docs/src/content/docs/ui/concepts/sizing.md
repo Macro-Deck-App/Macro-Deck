@@ -143,7 +143,17 @@ it.
 ## When the children do not fit
 
 A stack whose children ask for more than its box shrinks them to share the shortfall, so nothing leaves
-the box. A stack that should keep its newest children whole instead - a chat feed, a log - sets
+the box.
+
+In a row, a text with a `MinSize` that sits directly in the row keeps at least the width it needs at its
+`MinSize`, as long as the row has room for it: its siblings give way first and are cut off if they must.
+A short reading beside a long label therefore stays whole and the label is ellipsized, rather than both
+being cut off. When several such texts do not all fit, the narrowest ones keep their room first. Above
+that minimum the row shares the shortfall as before. This applies to a text that is single-line, has no
+`Digits`, `Fill` or `MainSize`, and is a direct child of the row; a text inside a nested stack is held
+only within that stack.
+
+A stack that should keep its newest children whole instead - a chat feed, a log - sets
 `Overflow = UiComponentOverflows.ClipStart`: its children keep their natural size, `Fill` on them is
 ignored, and the first ones are cut off at the start. It still reports the sum of its children as its own
 size, so give it `Fill` or a `MainSize` from its parent. It needs component version 2 and a fallback - see
