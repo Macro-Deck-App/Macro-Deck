@@ -25960,6 +25960,9 @@
   <data name="Integrations.AdGuardHome.Widget.Description" xml:space="preserve">
     <value>يعرض حالة الحماية وإحصاءات نسخة AdGuard Home، مع أزرار لإيقاف الحماية مؤقتاً.</value>
   </data>
+  <data name="Integrations.AiAgents.Name" xml:space="preserve">
+    <value>وكلاء الذكاء الاصطناعي</value>
+  </data>
   <data name="Widgets.AdGuardHome.Name" xml:space="preserve">
     <value>AdGuard Home</value>
   </data>
@@ -26098,6 +26101,372 @@
   </data>
   <data name="Widgets.AdGuardHome.Off" xml:space="preserve">
     <value>إيقاف</value>
+  </data>
+  <data name="Widgets.AiAgents.Amount.Billion" xml:space="preserve">
+    <value>{value} مليار</value>
+  </data>
+  <data name="Widgets.AiAgents.Amount.Million" xml:space="preserve">
+    <value>{value} مليون</value>
+  </data>
+  <data name="Widgets.AiAgents.Amount.Of" xml:space="preserve">
+    <value>{amount} / {limit}</value>
+  </data>
+  <data name="Widgets.AiAgents.Amount.Thousand" xml:space="preserve">
+    <value>{value} ألف</value>
+  </data>
+  <data name="Widgets.AiAgents.Amount.WithUnit" xml:space="preserve">
+    <value>{amount} {unit}</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Accounts" xml:space="preserve">
+    <value>الحسابات</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.AllowAnswers" xml:space="preserve">
+    <value>السماح بالرد والتحكم</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.AllowAnswersDescription" xml:space="preserve">
+    <value>عند إيقاف هذا الخيار تعرض الأداة الجلسات والطلبات فقط، ولا يمكن منها الرد أو إرسال الأوامر النصية أو إيقاف جلسة أو إيقافها مؤقتًا أو استئنافها.</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.FirstLimit" xml:space="preserve">
+    <value>أول حد متاح</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Kinds" xml:space="preserve">
+    <value>الأنواع</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.LeaveEmpty" xml:space="preserve">
+    <value>اتركه فارغًا لعرض الكل.</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Limit" xml:space="preserve">
+    <value>الحد</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Missing" xml:space="preserve">
+    <value>غير متاح حاليًا</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.NoProvidersHint" xml:space="preserve">
+    <value>لا يوجد وكيل ذكاء اصطناعي متصل بعد. ثبّت أولًا مكوّنًا إضافيًا يربط وكيلًا.</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Option" xml:space="preserve">
+    <value>{name} ({source})</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Project" xml:space="preserve">
+    <value>المشروع</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.ProjectDescription" xml:space="preserve">
+    <value>اعرض فقط الجلسات التي يحتوي مشروعها على هذا النص.</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Providers" xml:space="preserve">
+    <value>المزوّدون</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Agents" xml:space="preserve">
+    <value>الوكلاء</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Session" xml:space="preserve">
+    <value>الجلسة</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.SessionMode" xml:space="preserve">
+    <value>عرض</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.SessionModeChosen" xml:space="preserve">
+    <value>جلسة واحدة مختارة</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.SessionModeFilter" xml:space="preserve">
+    <value>جلسات مطابقة لعامل تصفية</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.ShowFinished" xml:space="preserve">
+    <value>عرض الجلسات المنتهية</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Statuses" xml:space="preserve">
+    <value>الحالة</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Style" xml:space="preserve">
+    <value>النمط</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.StyleBar" xml:space="preserve">
+    <value>شريط</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.StyleRing" xml:space="preserve">
+    <value>حلقة</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Value" xml:space="preserve">
+    <value>القيمة</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.ValueRemaining" xml:space="preserve">
+    <value>المتبقي</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.ValueUsed" xml:space="preserve">
+    <value>المستخدَم</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Activity" xml:space="preserve">
+    <value>النشاط</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Agent" xml:space="preserve">
+    <value>الوكيل</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.AnswerPlaceholder" xml:space="preserve">
+    <value>ردّك</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Approve" xml:space="preserve">
+    <value>موافقة</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Deny" xml:space="preserve">
+    <value>رفض</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Directory" xml:space="preserve">
+    <value>مجلد العمل</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Dismiss" xml:space="preserve">
+    <value>تجاهل</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.LastActivity" xml:space="preserve">
+    <value>آخر نشاط</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Model" xml:space="preserve">
+    <value>النموذج</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.OpenRequest" xml:space="preserve">
+    <value>فتح الطلب</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Pause" xml:space="preserve">
+    <value>إيقاف مؤقت</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Project" xml:space="preserve">
+    <value>المشروع</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.PromptPlaceholder" xml:space="preserve">
+    <value>أرسل أمرًا نصيًا</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.RequestGone" xml:space="preserve">
+    <value>لم يعد هذا الطلب معلّقًا.</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.RequestTitle" xml:space="preserve">
+    <value>طلب وكيل الذكاء الاصطناعي</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Resume" xml:space="preserve">
+    <value>استئناف</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.SelectBetween" xml:space="preserve">
+    <value>اختر بين {min} و{max} من الخيارات.</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Sending" xml:space="preserve">
+    <value>جارٍ الإرسال…</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.SendPrompt" xml:space="preserve">
+    <value>إرسال</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.SessionDetails" xml:space="preserve">
+    <value>تفاصيل الجلسة</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.SessionGone" xml:space="preserve">
+    <value>لم تعد هذه الجلسة متاحة.</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.SessionTitle" xml:space="preserve">
+    <value>جلسة وكيل الذكاء الاصطناعي</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Started" xml:space="preserve">
+    <value>البدء</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Status" xml:space="preserve">
+    <value>الحالة</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Stop" xml:space="preserve">
+    <value>إيقاف</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Submit" xml:space="preserve">
+    <value>إرسال الرد</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Truncated" xml:space="preserve">
+    <value>تم اختصار هذا الطلب. راجع الطلب الكامل في الوكيل قبل الرد.</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Type" xml:space="preserve">
+    <value>النوع</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.UnknownKind" xml:space="preserve">
+    <value>لا يمكن الرد على هذا النوع من الطلبات في Macro Deck.</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.ViewOnly" xml:space="preserve">
+    <value>الرد والتحكم متوقفان لهذه الأداة.</value>
+  </data>
+  <data name="Widgets.AiAgents.Disconnected" xml:space="preserve">
+    <value>غير متصل</value>
+  </data>
+  <data name="Widgets.AiAgents.ExpiresIn" xml:space="preserve">
+    <value>ينتهي خلال {duration}</value>
+  </data>
+  <data name="Widgets.AiAgents.Kind.Autonomous" xml:space="preserve">
+    <value>مستقلة</value>
+  </data>
+  <data name="Widgets.AiAgents.Kind.BackgroundTask" xml:space="preserve">
+    <value>مهمة في الخلفية</value>
+  </data>
+  <data name="Widgets.AiAgents.Kind.Chat" xml:space="preserve">
+    <value>دردشة</value>
+  </data>
+  <data name="Widgets.AiAgents.Kind.Coding" xml:space="preserve">
+    <value>برمجة</value>
+  </data>
+  <data name="Widgets.AiAgents.Kind.Other" xml:space="preserve">
+    <value>أخرى</value>
+  </data>
+  <data name="Widgets.AiAgents.LeftLabel" xml:space="preserve">
+    <value>متبقٍ</value>
+  </data>
+  <data name="Widgets.AiAgents.LimitUnavailable" xml:space="preserve">
+    <value>هذا الحد غير متاح حاليًا</value>
+  </data>
+  <data name="Widgets.AiAgents.MoreRequests" xml:space="preserve">
+    <value>عدد الطلبات المنتظرة أكبر مما يمكن عرضه هنا.</value>
+  </data>
+  <data name="Widgets.AiAgents.NextSession" xml:space="preserve">
+    <value>الجلسة التالية</value>
+  </data>
+  <data name="Widgets.AiAgents.NoMatch" xml:space="preserve">
+    <value>لا توجد جلسة مطابقة</value>
+  </data>
+  <data name="Widgets.AiAgents.NoProviders" xml:space="preserve">
+    <value>لا يوجد وكيل ذكاء اصطناعي متصل</value>
+  </data>
+  <data name="Widgets.AiAgents.NoSessions" xml:space="preserve">
+    <value>لا توجد جلسات نشطة</value>
+  </data>
+  <data name="Widgets.AiAgents.NoUsage" xml:space="preserve">
+    <value>لا توجد معلومات استخدام</value>
+  </data>
+  <data name="Widgets.AiAgents.OpenRequests.One" xml:space="preserve">
+    <value>طلب مفتوح: {count}</value>
+  </data>
+  <data name="Widgets.AiAgents.OpenRequests.Other" xml:space="preserve">
+    <value>الطلبات المفتوحة: {count}</value>
+  </data>
+  <data name="Widgets.AiAgents.Overview.Description" xml:space="preserve">
+    <value>يعرض جلسات وكلاء الذكاء الاصطناعي وما يفعلونه وأيها ينتظر ردّك.</value>
+  </data>
+  <data name="Widgets.AiAgents.Overview.Name" xml:space="preserve">
+    <value>وكلاء الذكاء الاصطناعي: نظرة عامة</value>
+  </data>
+  <data name="Widgets.AiAgents.PercentLeft" xml:space="preserve">
+    <value>المتبقي {percent}%</value>
+  </data>
+  <data name="Widgets.AiAgents.PercentUsed" xml:space="preserve">
+    <value>المستخدَم {percent}%</value>
+  </data>
+  <data name="Widgets.AiAgents.ResetsIn" xml:space="preserve">
+    <value>تُعاد التهيئة خلال {duration}</value>
+  </data>
+  <data name="Widgets.AiAgents.Result.Answered" xml:space="preserve">
+    <value>تم إرسال ردّك.</value>
+  </data>
+  <data name="Widgets.AiAgents.Result.Controlled" xml:space="preserve">
+    <value>قبل الوكيل ذلك.</value>
+  </data>
+  <data name="Widgets.AiAgents.Result.InProgress" xml:space="preserve">
+    <value>يجري بالفعل إرسال شيء آخر.</value>
+  </data>
+  <data name="Widgets.AiAgents.Result.Invalid" xml:space="preserve">
+    <value>تحقق من المدخلات وأعد المحاولة.</value>
+  </data>
+  <data name="Widgets.AiAgents.Result.NoEffect" xml:space="preserve">
+    <value>لم يعد هذا الطلب معلّقًا. لم يكن لردّك أي تأثير.</value>
+  </data>
+  <data name="Widgets.AiAgents.Result.Prompted" xml:space="preserve">
+    <value>تم إرسال الأمر النصي.</value>
+  </data>
+  <data name="Widgets.AiAgents.Result.Rejected" xml:space="preserve">
+    <value>لم يقبل الوكيل ذلك.</value>
+  </data>
+  <data name="Widgets.AiAgents.Result.Unavailable" xml:space="preserve">
+    <value>الوكيل غير متاح حاليًا.</value>
+  </data>
+  <data name="Widgets.AiAgents.Result.Unconfirmed" xml:space="preserve">
+    <value>ليس من الواضح ما إذا كان ذلك قد وصل إلى الوكيل. تحقق هناك قبل إعادة المحاولة.</value>
+  </data>
+  <data name="Widgets.AiAgents.Sample.Account" xml:space="preserve">
+    <value>شخصي</value>
+  </data>
+  <data name="Widgets.AiAgents.Sample.Activity" xml:space="preserve">
+    <value>يقرأ الملفات المعدّلة</value>
+  </data>
+  <data name="Widgets.AiAgents.Sample.Agent" xml:space="preserve">
+    <value>وكيل برمجة</value>
+  </data>
+  <data name="Widgets.AiAgents.Sample.LimitBudget" xml:space="preserve">
+    <value>الميزانية الشهرية</value>
+  </data>
+  <data name="Widgets.AiAgents.Sample.LimitSession" xml:space="preserve">
+    <value>حد 5 ساعات</value>
+  </data>
+  <data name="Widgets.AiAgents.Sample.LimitWeek" xml:space="preserve">
+    <value>الحد الأسبوعي</value>
+  </data>
+  <data name="Widgets.AiAgents.Sample.Request" xml:space="preserve">
+    <value>تشغيل الاختبارات؟</value>
+  </data>
+  <data name="Widgets.AiAgents.Sample.SessionDocs" xml:space="preserve">
+    <value>تحديث الوثائق</value>
+  </data>
+  <data name="Widgets.AiAgents.Sample.SessionLogin" xml:space="preserve">
+    <value>إصلاح صفحة تسجيل الدخول</value>
+  </data>
+  <data name="Widgets.AiAgents.Sample.SessionTests" xml:space="preserve">
+    <value>تنظيف الاختبارات القديمة</value>
+  </data>
+  <data name="Widgets.AiAgents.Session.Description" xml:space="preserve">
+    <value>يعرض جلسة واحدة لوكيل ذكاء اصطناعي مع حالتها ونشاطها الحالي وطلباتها المفتوحة.</value>
+  </data>
+  <data name="Widgets.AiAgents.Session.Name" xml:space="preserve">
+    <value>وكلاء الذكاء الاصطناعي: جلسة</value>
+  </data>
+  <data name="Widgets.AiAgents.Status.Completed" xml:space="preserve">
+    <value>مكتملة</value>
+  </data>
+  <data name="Widgets.AiAgents.Status.Failed" xml:space="preserve">
+    <value>فشلت</value>
+  </data>
+  <data name="Widgets.AiAgents.Status.Idle" xml:space="preserve">
+    <value>خاملة</value>
+  </data>
+  <data name="Widgets.AiAgents.Status.Paused" xml:space="preserve">
+    <value>متوقفة مؤقتًا</value>
+  </data>
+  <data name="Widgets.AiAgents.Status.Running" xml:space="preserve">
+    <value>قيد التشغيل</value>
+  </data>
+  <data name="Widgets.AiAgents.Status.Stopped" xml:space="preserve">
+    <value>متوقفة</value>
+  </data>
+  <data name="Widgets.AiAgents.Status.Unknown" xml:space="preserve">
+    <value>غير معروف</value>
+  </data>
+  <data name="Widgets.AiAgents.Status.WaitingForUser" xml:space="preserve">
+    <value>بانتظار ردّك</value>
+  </data>
+  <data name="Widgets.AiAgents.Unit.Credits" xml:space="preserve">
+    <value>الأرصدة</value>
+  </data>
+  <data name="Widgets.AiAgents.Unit.Messages" xml:space="preserve">
+    <value>الرسائل</value>
+  </data>
+  <data name="Widgets.AiAgents.Unit.Requests" xml:space="preserve">
+    <value>الطلبات</value>
+  </data>
+  <data name="Widgets.AiAgents.Unit.Tokens" xml:space="preserve">
+    <value>الرموز</value>
+  </data>
+  <data name="Widgets.AiAgents.UpdatedAt" xml:space="preserve">
+    <value>آخر تحديث: {time}</value>
+  </data>
+  <data name="Widgets.AiAgents.Usage.Description" xml:space="preserve">
+    <value>يعرض حدود استخدام حسابات وكلاء الذكاء الاصطناعي وموعد إعادة تعيينها.</value>
+  </data>
+  <data name="Widgets.AiAgents.Usage.Name" xml:space="preserve">
+    <value>وكلاء الذكاء الاصطناعي: الاستخدام</value>
+  </data>
+  <data name="Widgets.AiAgents.UsageLimit.Description" xml:space="preserve">
+    <value>يعرض المستخدَم أو المتبقي من حد استخدام واحد.</value>
+  </data>
+  <data name="Widgets.AiAgents.UsageLimit.Name" xml:space="preserve">
+    <value>وكلاء الذكاء الاصطناعي: حد الاستخدام</value>
+  </data>
+  <data name="Widgets.AiAgents.UsedLabel" xml:space="preserve">
+    <value>مستخدَم</value>
   </data>
   <data name="Integrations.Steam.Variables.IsPlaying" xml:space="preserve">
     <value>يلعب لعبة</value>
@@ -26542,6 +26911,9 @@
   </data>
   <data name="Integrations.Batteries.Variables.Health" xml:space="preserve">
     <value>صحة بطارية {device}</value>
+  </data>
+  <data name="Integrations.Capability.AiAgentProvider" xml:space="preserve">
+    <value>وكلاء الذكاء الاصطناعي</value>
   </data>
   <data name="WebClient.Widgets.Battery.Name" xml:space="preserve">
     <value>البطارية</value>
@@ -27605,6 +27977,24 @@
   </data>
   <data name="Integrations.Clipboard.Variables.Text" xml:space="preserve">
     <value>نص الحافظة</value>
+  </data>
+  <data name="Integrations.Detail.AiAgents.EmptyHeading" xml:space="preserve">
+    <value>لا يوجد ما يُعرض</value>
+  </data>
+  <data name="Integrations.Detail.AiAgents.EmptyMessage" xml:space="preserve">
+    <value>لا يبلّغ هذا التكامل حاليًا عن أي جلسات أو استخدام.</value>
+  </data>
+  <data name="Integrations.Detail.AiAgents.Loading" xml:space="preserve">
+    <value>جارٍ تحميل وكلاء الذكاء الاصطناعي…</value>
+  </data>
+  <data name="Integrations.Detail.AiAgents.ResetsAt" xml:space="preserve">
+    <value>إعادة التعيين: {time}</value>
+  </data>
+  <data name="Integrations.Detail.AiAgents.SessionsHeading" xml:space="preserve">
+    <value>الجلسات</value>
+  </data>
+  <data name="Integrations.Detail.AiAgents.UsageHeading" xml:space="preserve">
+    <value>الاستخدام</value>
   </data>
   <data name="Integrations.Jira.Config.UnknownStep" xml:space="preserve">
     <value>خطوة الإعداد هذه غير معروفة. ابدأ الإعداد من جديد.</value>

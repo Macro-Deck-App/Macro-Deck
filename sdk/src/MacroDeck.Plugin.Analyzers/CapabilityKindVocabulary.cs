@@ -3,7 +3,7 @@ using System.Collections.Immutable;
 namespace MacroDeck.Plugin.Analyzers;
 
 /// <summary>
-/// The twenty-four capability kinds a plugin can declare, hardcoded rather than shared with
+/// The twenty-five capability kinds a plugin can declare, hardcoded rather than shared with
 /// <c>MacroDeck.Plugin.Protocol.Handshake.CapabilityKinds</c>.
 ///
 /// <para>
@@ -23,7 +23,7 @@ internal static class CapabilityKindVocabulary
 		"virtual-profiles", "issues", "ui", "localization", "device-provider", "layout-provider",
 		"folder-view-provider", "migration", "widget-type-provider", "screensaver-provider", "messaging",
 		"video-stream-provider", "calendar", "config-entries", "battery-provider", "email-inbox",
-		"companion-device-entries"
+		"companion-device-entries", "ai-agent-provider"
 	];
 
 	public static bool IsKnown(string? kind)

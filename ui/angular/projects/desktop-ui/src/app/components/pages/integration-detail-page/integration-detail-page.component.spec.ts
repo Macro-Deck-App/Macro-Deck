@@ -249,6 +249,9 @@ describe('IntegrationDetailPageComponent', () => {
             getIntegrationCapabilities: (...args: unknown[]) => getIntegrationCapabilities(...args),
             getIntegrationBatteries: (...args: unknown[]) => getIntegrationBatteries(...args),
             getIntegrationCalendars: async () => ({ found: true, available: true, accounts: [], events: [] }),
+            getIntegrationAiAgents: async () => ({
+              found: true, available: true, hasSessions: true, hasUsage: true, isConnected: true, pendingRequests: 0, sessions: [], accounts: [],
+            }),
             getIntegrationEmailInboxes: async () => ({ found: true, available: true, inboxes: [] }),
             resolveIntegrationIssue: (...args: unknown[]) => resolveIntegrationIssue(...args),
             getVariableCatalogProviders: (...args: unknown[]) => getVariableCatalogProviders(...args),

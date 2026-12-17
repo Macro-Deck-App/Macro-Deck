@@ -52,6 +52,8 @@ public class CapabilityOperationStabilityTests
 				["describe", "prepare", "status", "usable", "reload", "synchronize", "release"],
 			[CapabilityKinds.BatteryProvider] = ["describe"],
 			[CapabilityKinds.EmailInbox] = ["describe", "inboxes", "snapshot"],
+			[CapabilityKinds.AiAgentProvider] =
+				["describe", "sessions", "requests", "usage", "respond", "prompt", "control"],
 			[CapabilityKinds.CompanionDeviceEntries] = ["describe"]
 		};
 

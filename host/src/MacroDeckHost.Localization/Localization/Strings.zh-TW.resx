@@ -25960,6 +25960,9 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
   <data name="Integrations.AdGuardHome.Widget.Description" xml:space="preserve">
     <value>顯示 AdGuard Home 執行個體的防護狀態與統計資料，並提供暫停防護的按鈕。</value>
   </data>
+  <data name="Integrations.AiAgents.Name" xml:space="preserve">
+    <value>AI 代理程式</value>
+  </data>
   <data name="Widgets.AdGuardHome.Name" xml:space="preserve">
     <value>AdGuard Home</value>
   </data>
@@ -26098,6 +26101,372 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
   </data>
   <data name="Widgets.AdGuardHome.Off" xml:space="preserve">
     <value>關閉</value>
+  </data>
+  <data name="Widgets.AiAgents.Amount.Billion" xml:space="preserve">
+    <value>{value}B</value>
+  </data>
+  <data name="Widgets.AiAgents.Amount.Million" xml:space="preserve">
+    <value>{value}M</value>
+  </data>
+  <data name="Widgets.AiAgents.Amount.Of" xml:space="preserve">
+    <value>{amount} / {limit}</value>
+  </data>
+  <data name="Widgets.AiAgents.Amount.Thousand" xml:space="preserve">
+    <value>{value}K</value>
+  </data>
+  <data name="Widgets.AiAgents.Amount.WithUnit" xml:space="preserve">
+    <value>{amount} {unit}</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Accounts" xml:space="preserve">
+    <value>帳戶</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.AllowAnswers" xml:space="preserve">
+    <value>允許回答和控制</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.AllowAnswersDescription" xml:space="preserve">
+    <value>關閉後，小工具只會顯示工作階段和要求，無法回答、傳送提示詞，也無法停止、暫停或繼續工作階段。</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.FirstLimit" xml:space="preserve">
+    <value>第一個可用上限</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Kinds" xml:space="preserve">
+    <value>類型</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.LeaveEmpty" xml:space="preserve">
+    <value>留空則顯示全部。</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Limit" xml:space="preserve">
+    <value>上限</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Missing" xml:space="preserve">
+    <value>目前無法使用</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.NoProvidersHint" xml:space="preserve">
+    <value>尚未連接 AI 代理程式。請先安裝可連接代理程式的外掛。</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Option" xml:space="preserve">
+    <value>{name}（{source}）</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Project" xml:space="preserve">
+    <value>專案</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.ProjectDescription" xml:space="preserve">
+    <value>只顯示專案名稱包含此文字的工作階段。</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Providers" xml:space="preserve">
+    <value>提供者</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Agents" xml:space="preserve">
+    <value>代理程式</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Session" xml:space="preserve">
+    <value>工作階段</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.SessionMode" xml:space="preserve">
+    <value>顯示內容</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.SessionModeChosen" xml:space="preserve">
+    <value>指定的一個工作階段</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.SessionModeFilter" xml:space="preserve">
+    <value>符合篩選條件的工作階段</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.ShowFinished" xml:space="preserve">
+    <value>顯示已結束的工作階段</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Statuses" xml:space="preserve">
+    <value>狀態</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Style" xml:space="preserve">
+    <value>樣式</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.StyleBar" xml:space="preserve">
+    <value>長條</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.StyleRing" xml:space="preserve">
+    <value>環形</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Value" xml:space="preserve">
+    <value>值</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.ValueRemaining" xml:space="preserve">
+    <value>剩餘</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.ValueUsed" xml:space="preserve">
+    <value>已使用</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Activity" xml:space="preserve">
+    <value>活動</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Agent" xml:space="preserve">
+    <value>代理程式</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.AnswerPlaceholder" xml:space="preserve">
+    <value>輸入回答</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Approve" xml:space="preserve">
+    <value>核准</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Deny" xml:space="preserve">
+    <value>拒絕</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Directory" xml:space="preserve">
+    <value>工作目錄</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Dismiss" xml:space="preserve">
+    <value>關閉</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.LastActivity" xml:space="preserve">
+    <value>上次活動</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Model" xml:space="preserve">
+    <value>模型</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.OpenRequest" xml:space="preserve">
+    <value>開啟要求</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Pause" xml:space="preserve">
+    <value>暫停</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Project" xml:space="preserve">
+    <value>專案</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.PromptPlaceholder" xml:space="preserve">
+    <value>傳送提示詞</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.RequestGone" xml:space="preserve">
+    <value>此要求已不再等待處理。</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.RequestTitle" xml:space="preserve">
+    <value>AI 代理程式要求</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Resume" xml:space="preserve">
+    <value>繼續</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.SelectBetween" xml:space="preserve">
+    <value>請選擇 {min} 到 {max} 個選項。</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Sending" xml:space="preserve">
+    <value>正在傳送…</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.SendPrompt" xml:space="preserve">
+    <value>傳送</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.SessionDetails" xml:space="preserve">
+    <value>工作階段詳細資料</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.SessionGone" xml:space="preserve">
+    <value>此工作階段已無法使用。</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.SessionTitle" xml:space="preserve">
+    <value>AI 代理程式工作階段</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Started" xml:space="preserve">
+    <value>開始時間</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Status" xml:space="preserve">
+    <value>狀態</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Stop" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Submit" xml:space="preserve">
+    <value>傳送回答</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Truncated" xml:space="preserve">
+    <value>此要求已縮短。回答前請在代理程式中查看完整要求。</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Type" xml:space="preserve">
+    <value>類型</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.UnknownKind" xml:space="preserve">
+    <value>無法在 Macro Deck 中回答此類要求。</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.ViewOnly" xml:space="preserve">
+    <value>此小工具已關閉回答和控制功能。</value>
+  </data>
+  <data name="Widgets.AiAgents.Disconnected" xml:space="preserve">
+    <value>未連線</value>
+  </data>
+  <data name="Widgets.AiAgents.ExpiresIn" xml:space="preserve">
+    <value>{duration}後到期</value>
+  </data>
+  <data name="Widgets.AiAgents.Kind.Autonomous" xml:space="preserve">
+    <value>自主</value>
+  </data>
+  <data name="Widgets.AiAgents.Kind.BackgroundTask" xml:space="preserve">
+    <value>背景工作</value>
+  </data>
+  <data name="Widgets.AiAgents.Kind.Chat" xml:space="preserve">
+    <value>聊天</value>
+  </data>
+  <data name="Widgets.AiAgents.Kind.Coding" xml:space="preserve">
+    <value>程式設計</value>
+  </data>
+  <data name="Widgets.AiAgents.Kind.Other" xml:space="preserve">
+    <value>其他</value>
+  </data>
+  <data name="Widgets.AiAgents.LeftLabel" xml:space="preserve">
+    <value>剩餘</value>
+  </data>
+  <data name="Widgets.AiAgents.LimitUnavailable" xml:space="preserve">
+    <value>此上限目前無法使用</value>
+  </data>
+  <data name="Widgets.AiAgents.MoreRequests" xml:space="preserve">
+    <value>等待中的要求過多，無法在此全部顯示。</value>
+  </data>
+  <data name="Widgets.AiAgents.NextSession" xml:space="preserve">
+    <value>下一個工作階段</value>
+  </data>
+  <data name="Widgets.AiAgents.NoMatch" xml:space="preserve">
+    <value>沒有符合的工作階段</value>
+  </data>
+  <data name="Widgets.AiAgents.NoProviders" xml:space="preserve">
+    <value>未連接 AI 代理程式</value>
+  </data>
+  <data name="Widgets.AiAgents.NoSessions" xml:space="preserve">
+    <value>沒有進行中的工作階段</value>
+  </data>
+  <data name="Widgets.AiAgents.NoUsage" xml:space="preserve">
+    <value>沒有用量資訊</value>
+  </data>
+  <data name="Widgets.AiAgents.OpenRequests.One" xml:space="preserve">
+    <value>{count} 個待處理要求</value>
+  </data>
+  <data name="Widgets.AiAgents.OpenRequests.Other" xml:space="preserve">
+    <value>{count} 個待處理要求</value>
+  </data>
+  <data name="Widgets.AiAgents.Overview.Description" xml:space="preserve">
+    <value>顯示 AI 代理程式的工作階段、目前的工作，以及哪些正在等待處理。</value>
+  </data>
+  <data name="Widgets.AiAgents.Overview.Name" xml:space="preserve">
+    <value>AI 代理程式總覽</value>
+  </data>
+  <data name="Widgets.AiAgents.PercentLeft" xml:space="preserve">
+    <value>剩餘 {percent}%</value>
+  </data>
+  <data name="Widgets.AiAgents.PercentUsed" xml:space="preserve">
+    <value>已使用 {percent}%</value>
+  </data>
+  <data name="Widgets.AiAgents.ResetsIn" xml:space="preserve">
+    <value>{duration}後重設</value>
+  </data>
+  <data name="Widgets.AiAgents.Result.Answered" xml:space="preserve">
+    <value>回答已傳送。</value>
+  </data>
+  <data name="Widgets.AiAgents.Result.Controlled" xml:space="preserve">
+    <value>代理程式已接受。</value>
+  </data>
+  <data name="Widgets.AiAgents.Result.InProgress" xml:space="preserve">
+    <value>正在傳送其他內容。</value>
+  </data>
+  <data name="Widgets.AiAgents.Result.Invalid" xml:space="preserve">
+    <value>請檢查輸入內容後再試一次。</value>
+  </data>
+  <data name="Widgets.AiAgents.Result.NoEffect" xml:space="preserve">
+    <value>此要求已不再等待處理，回答沒有生效。</value>
+  </data>
+  <data name="Widgets.AiAgents.Result.Prompted" xml:space="preserve">
+    <value>提示詞已傳送。</value>
+  </data>
+  <data name="Widgets.AiAgents.Result.Rejected" xml:space="preserve">
+    <value>代理程式未接受。</value>
+  </data>
+  <data name="Widgets.AiAgents.Result.Unavailable" xml:space="preserve">
+    <value>代理程式目前無法使用。</value>
+  </data>
+  <data name="Widgets.AiAgents.Result.Unconfirmed" xml:space="preserve">
+    <value>無法確定代理程式是否已收到。重試前請先在代理程式中確認。</value>
+  </data>
+  <data name="Widgets.AiAgents.Sample.Account" xml:space="preserve">
+    <value>個人</value>
+  </data>
+  <data name="Widgets.AiAgents.Sample.Activity" xml:space="preserve">
+    <value>正在讀取已變更的檔案</value>
+  </data>
+  <data name="Widgets.AiAgents.Sample.Agent" xml:space="preserve">
+    <value>程式設計代理程式</value>
+  </data>
+  <data name="Widgets.AiAgents.Sample.LimitBudget" xml:space="preserve">
+    <value>每月預算</value>
+  </data>
+  <data name="Widgets.AiAgents.Sample.LimitSession" xml:space="preserve">
+    <value>5 小時上限</value>
+  </data>
+  <data name="Widgets.AiAgents.Sample.LimitWeek" xml:space="preserve">
+    <value>每週上限</value>
+  </data>
+  <data name="Widgets.AiAgents.Sample.Request" xml:space="preserve">
+    <value>要執行測試嗎？</value>
+  </data>
+  <data name="Widgets.AiAgents.Sample.SessionDocs" xml:space="preserve">
+    <value>更新文件</value>
+  </data>
+  <data name="Widgets.AiAgents.Sample.SessionLogin" xml:space="preserve">
+    <value>修正登入頁面</value>
+  </data>
+  <data name="Widgets.AiAgents.Sample.SessionTests" xml:space="preserve">
+    <value>清理舊測試</value>
+  </data>
+  <data name="Widgets.AiAgents.Session.Description" xml:space="preserve">
+    <value>顯示一個 AI 代理程式工作階段的狀態、目前活動和待處理要求。</value>
+  </data>
+  <data name="Widgets.AiAgents.Session.Name" xml:space="preserve">
+    <value>AI 代理程式工作階段</value>
+  </data>
+  <data name="Widgets.AiAgents.Status.Completed" xml:space="preserve">
+    <value>已完成</value>
+  </data>
+  <data name="Widgets.AiAgents.Status.Failed" xml:space="preserve">
+    <value>失敗</value>
+  </data>
+  <data name="Widgets.AiAgents.Status.Idle" xml:space="preserve">
+    <value>閒置</value>
+  </data>
+  <data name="Widgets.AiAgents.Status.Paused" xml:space="preserve">
+    <value>已暫停</value>
+  </data>
+  <data name="Widgets.AiAgents.Status.Running" xml:space="preserve">
+    <value>執行中</value>
+  </data>
+  <data name="Widgets.AiAgents.Status.Stopped" xml:space="preserve">
+    <value>已停止</value>
+  </data>
+  <data name="Widgets.AiAgents.Status.Unknown" xml:space="preserve">
+    <value>未知</value>
+  </data>
+  <data name="Widgets.AiAgents.Status.WaitingForUser" xml:space="preserve">
+    <value>等待處理</value>
+  </data>
+  <data name="Widgets.AiAgents.Unit.Credits" xml:space="preserve">
+    <value>點數</value>
+  </data>
+  <data name="Widgets.AiAgents.Unit.Messages" xml:space="preserve">
+    <value>訊息</value>
+  </data>
+  <data name="Widgets.AiAgents.Unit.Requests" xml:space="preserve">
+    <value>要求</value>
+  </data>
+  <data name="Widgets.AiAgents.Unit.Tokens" xml:space="preserve">
+    <value>權杖</value>
+  </data>
+  <data name="Widgets.AiAgents.UpdatedAt" xml:space="preserve">
+    <value>更新時間：{time}</value>
+  </data>
+  <data name="Widgets.AiAgents.Usage.Description" xml:space="preserve">
+    <value>顯示 AI 代理程式帳戶的用量上限及其重設時間。</value>
+  </data>
+  <data name="Widgets.AiAgents.Usage.Name" xml:space="preserve">
+    <value>AI 代理程式用量</value>
+  </data>
+  <data name="Widgets.AiAgents.UsageLimit.Description" xml:space="preserve">
+    <value>顯示某個用量上限的已用量或剩餘量。</value>
+  </data>
+  <data name="Widgets.AiAgents.UsageLimit.Name" xml:space="preserve">
+    <value>AI 代理程式用量上限</value>
+  </data>
+  <data name="Widgets.AiAgents.UsedLabel" xml:space="preserve">
+    <value>已使用</value>
   </data>
   <data name="Integrations.Steam.Variables.IsPlaying" xml:space="preserve">
     <value>正在玩遊戲</value>
@@ -26542,6 +26911,9 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
   </data>
   <data name="Integrations.Batteries.Variables.Health" xml:space="preserve">
     <value>{device} 電池健康度</value>
+  </data>
+  <data name="Integrations.Capability.AiAgentProvider" xml:space="preserve">
+    <value>AI 代理程式</value>
   </data>
   <data name="WebClient.Widgets.Battery.Name" xml:space="preserve">
     <value>電池</value>
@@ -27605,6 +27977,24 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
   </data>
   <data name="Integrations.Clipboard.Variables.Text" xml:space="preserve">
     <value>剪貼簿文字</value>
+  </data>
+  <data name="Integrations.Detail.AiAgents.EmptyHeading" xml:space="preserve">
+    <value>沒有可顯示的內容</value>
+  </data>
+  <data name="Integrations.Detail.AiAgents.EmptyMessage" xml:space="preserve">
+    <value>此整合目前沒有回報任何工作階段或用量。</value>
+  </data>
+  <data name="Integrations.Detail.AiAgents.Loading" xml:space="preserve">
+    <value>正在載入 AI 代理程式…</value>
+  </data>
+  <data name="Integrations.Detail.AiAgents.ResetsAt" xml:space="preserve">
+    <value>重設時間：{time}</value>
+  </data>
+  <data name="Integrations.Detail.AiAgents.SessionsHeading" xml:space="preserve">
+    <value>工作階段</value>
+  </data>
+  <data name="Integrations.Detail.AiAgents.UsageHeading" xml:space="preserve">
+    <value>用量</value>
   </data>
   <data name="Integrations.Jira.Config.UnknownStep" xml:space="preserve">
     <value>此設定步驟不明。請重新開始設定。</value>

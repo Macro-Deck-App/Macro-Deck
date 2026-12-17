@@ -1,6 +1,6 @@
 import { AppStrings, AppStringsKey, IpcProvidedCapability } from '@macro-deck/runtime';
 
-export type CapabilityPageId = 'events' | 'widgets' | 'batteries' | 'calendars' | 'email' | 'weather' | 'music';
+export type CapabilityPageId = 'events' | 'widgets' | 'batteries' | 'calendars' | 'email' | 'ai-agents' | 'weather' | 'music';
 
 export type CapabilityPageGroup = 'primary' | 'data';
 
@@ -17,6 +17,7 @@ export const CAPABILITY_PAGES: readonly CapabilityPage[] = [
   { id: 'batteries', kind: 'battery-provider', group: 'data', labelKey: AppStrings.Integrations.Capability.BatteryProvider },
   { id: 'calendars', kind: 'calendar', group: 'data', labelKey: AppStrings.Integrations.Capability.Calendar },
   { id: 'email', kind: 'email-inbox', group: 'data', labelKey: AppStrings.Integrations.Capability.EmailInbox },
+  { id: 'ai-agents', kind: 'ai-agent-provider', group: 'data', labelKey: AppStrings.Integrations.Capability.AiAgentProvider },
   { id: 'weather', kind: 'weather', group: 'data', labelKey: AppStrings.Integrations.Capability.Weather },
   { id: 'music', kind: 'music-player', group: 'data', labelKey: AppStrings.Integrations.Capability.MusicPlayer },
 ];

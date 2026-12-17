@@ -1,0 +1,69 @@
+<div class="cap-panel">
+  @if (loader.loading()) {
+    <shared-loading-state [message]="'macrodeck.app:Integrations.Detail.AiAgents.Loading' | translate" />
+  } @else if (loader.error(); as error) {
+    <shared-error-banner [message]="error" (dismiss)="loader.error.set(null)" />
+  } @else if (loader.data(); as data) {
+    @if (!isEmpty()) {
+      @if (data.pendingRequests > 0) {
+        <div><span class="availability-pill availability-Warning">{{ openRequests(data.pendingRequests) }}</span></div>
+      }
+      @if (data.sessions.length > 0) {
+        <shared-variable-group-header [label]="'macrodeck.app:Integrations.Detail.AiAgents.SessionsHeading' | translate" [section]="true" />
+        <ul class="cap-rows">
+          @for (session of data.sessions; track session.ref) {
+            <li>
+              <shared-variable-row
+                class="session-row"
+                [primary]="session.title"
+                [primaryMono]="false"
+                [secondary]="subtitle(session)"
+                [value]="format(session.lastActivityAt)">
+                @if (session.isStale) {
+                  <span row-meta class="availability-pill availability-Muted">{{ 'macrodeck.app:Widgets.AiAgents.Disconnected' | translate }}</span>
+                } @else {
+                  <span row-meta class="availability-pill" [class]="'availability-' + statusTone(session)">{{ statusLabel(session) }}</span>
+                }
+              </shared-variable-row>
+            </li>
+          }
+        </ul>
+      }
+      @if (data.accounts.length > 0) {
+        <shared-variable-group-header [label]="'macrodeck.app:Integrations.Detail.AiAgents.UsageHeading' | translate" [section]="true" />
+        @for (account of data.accounts; track account.ref) {
+          <section class="cap-card">
+            <h2 class="cap-card-title">{{ accountTitle(account) }}</h2>
+            @if (account.isStale) {
+              <p class="cap-notice">{{ 'macrodeck.app:Widgets.AiAgents.Disconnected' | translate }}</p>
+            }
+            @if (account.statusMessage) {
+              <p class="cap-notice">{{ account.statusMessage | localizedText }}</p>
+            }
+            @for (limit of account.limits; track limit.ref) {
+              <div class="cap-field">
+                <span class="cap-field-label">{{ limit.name | localizedText }}{{ limit.scope ? ' · ' + limit.scope : '' }}</span>
+                <span class="cap-field-value">{{ limitValue(limit) }}</span>
+              </div>
+            }
+            @if (account.updatedAt) {
+              <p class="cap-notice updated-at">{{ updatedAt(account.updatedAt) }}</p>
+            }
+          </section>
+        }
+      }
+    } @else if (data.available && !data.isConnected) {
+      <shared-empty-state icon="bot" [heading]="'macrodeck.app:Widgets.AiAgents.Disconnected' | translate" />
+    } @else if (!data.available) {
+      <shared-empty-state
+        icon="bot"
+        [heading]="'macrodeck.app:Integrations.Detail.CapabilityUnavailableHeading' | translate"
+        [message]="'macrodeck.app:Integrations.Detail.CapabilityUnavailableMessage' | translate" />
+    } @else {
+      <shared-empty-state
+        icon="bot"
+        [heading]="'macrodeck.app:Integrations.Detail.AiAgents.EmptyHeading' | translate"
+        [message]="'macrodeck.app:Integrations.Detail.AiAgents.EmptyMessage' | translate" />
+    }
+  }
+</div>

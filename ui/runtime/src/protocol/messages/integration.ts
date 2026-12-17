@@ -184,6 +184,60 @@ export interface GetIntegrationEmailInboxesResponse {
   inboxes: IpcIntegrationEmailInbox[];
 }
 
+export type IntegrationAiAgentSessionStatus =
+  | 'Unknown'
+  | 'Idle'
+  | 'Running'
+  | 'WaitingForUser'
+  | 'Paused'
+  | 'Completed'
+  | 'Failed'
+  | 'Stopped';
+
+export type IntegrationAiAgentUsageAvailability = 'Unknown' | 'Available' | 'Unavailable' | 'AttentionRequired';
+
+export interface IpcIntegrationAiAgentSession {
+  ref: string;
+  title: string;
+  agentName?: string | null;
+  model?: string | null;
+  project?: string | null;
+  status: IntegrationAiAgentSessionStatus;
+  lastActivityAt?: string | null;
+  pendingRequests: number;
+  isStale: boolean;
+}
+
+export interface IpcIntegrationAiAgentLimit {
+  ref: string;
+  name: LocalizedText;
+  scope: string;
+  usedPercent?: number | null;
+  resetsAt?: string | null;
+}
+
+export interface IpcIntegrationAiAgentAccount {
+  ref: string;
+  name: string;
+  plan?: string | null;
+  availability: IntegrationAiAgentUsageAvailability;
+  statusMessage?: LocalizedText | null;
+  updatedAt?: string | null;
+  isStale: boolean;
+  limits: IpcIntegrationAiAgentLimit[];
+}
+
+export interface GetIntegrationAiAgentsResponse {
+  found: boolean;
+  available: boolean;
+  hasSessions: boolean;
+  hasUsage: boolean;
+  isConnected: boolean;
+  pendingRequests: number;
+  sessions: IpcIntegrationAiAgentSession[];
+  accounts: IpcIntegrationAiAgentAccount[];
+}
+
 export interface IpcIntegrationIssue {
   id: string;
   title: LocalizedText;

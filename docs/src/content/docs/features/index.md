@@ -35,6 +35,7 @@ public sealed class ObsIntegration : IPluginIntegration, IVariableProvider, IEve
 | [Weather](/features/weather/) | `IWeatherProvider` | Supply weather stations to Macro Deck's weather features. |
 | [Calendars](/features/calendars/) | `ICalendarProvider` | Supply calendar accounts and events to Macro Deck's calendar widgets, triggers and Join Meeting action. |
 | [Email inboxes](/features/email-inboxes/) | `IEmailInboxProvider` | Supply email inboxes to Macro Deck's email widget, variables and triggers. |
+| [AI agents](/features/ai-agents/) | `IAiAgentSessionProvider`, `IAiAgentSessionControlProvider`, `IAiAgentInteractionProvider`, `IAiAgentUsageProvider` | Show AI agent sessions, let the user answer an agent's requests and show usage limits in Macro Deck's AI agent widgets. |
 | [Virtual profiles](/features/virtual-profiles/) | `IProfileProvider` | Offer profiles the plugin generates. |
 
 ## Setup and maintenance

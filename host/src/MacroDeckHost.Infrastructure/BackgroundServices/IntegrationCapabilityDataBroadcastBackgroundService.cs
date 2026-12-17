@@ -1,6 +1,7 @@
 using System.Threading.Channels;
 using MacroDeck.Plugin.Protocol.Handshake;
 using MacroDeck.Sdk.Batteries;
+using MacroDeckHost.Application.AiAgents;
 using MacroDeckHost.Application.Batteries;
 using MacroDeckHost.Application.Calendar;
 using MacroDeckHost.Application.Email;
@@ -19,6 +20,7 @@ public sealed class IntegrationCapabilityDataBroadcastBackgroundService : HostRe
 	private readonly IBatteryRegistry _batteries;
 	private readonly ICalendarEventCache _calendars;
 	private readonly IEmailInboxCache _inboxes;
+	private readonly IAiAgentHub _aiAgents;
 	private readonly IUiTransport _transport;
 	private readonly TimeProvider _time;
 	private readonly ILogger _logger;
@@ -31,6 +33,7 @@ public sealed class IntegrationCapabilityDataBroadcastBackgroundService : HostRe
 		IBatteryRegistry batteries,
 		ICalendarEventCache calendars,
 		IEmailInboxCache inboxes,
+		IAiAgentHub aiAgents,
 		IUiTransport transport,
 		TimeProvider time,
 		ILogger logger,
@@ -40,6 +43,7 @@ public sealed class IntegrationCapabilityDataBroadcastBackgroundService : HostRe
 		_batteries = batteries;
 		_calendars = calendars;
 		_inboxes = inboxes;
+		_aiAgents = aiAgents;
 		_transport = transport;
 		_time = time;
 		_logger = logger.ForContext<IntegrationCapabilityDataBroadcastBackgroundService>();
@@ -51,10 +55,16 @@ public sealed class IntegrationCapabilityDataBroadcastBackgroundService : HostRe
 		_batteries.Changed += OnBatteriesChanged;
 		_calendars.Changed += OnCalendarsChanged;
 		_inboxes.Changed += OnInboxesChanged;
+		_aiAgents.Changed += OnAiAgentsChanged;
 		try
 		{
 			foreach (var kind in (string[])
-				[CapabilityKinds.BatteryProvider, CapabilityKinds.Calendar, CapabilityKinds.EmailInbox])
+				[
+					CapabilityKinds.BatteryProvider,
+					CapabilityKinds.Calendar,
+					CapabilityKinds.EmailInbox,
+					CapabilityKinds.AiAgentProvider
+				])
 			{
 				_last[kind] = Fingerprint(kind);
 			}
@@ -83,6 +93,7 @@ public sealed class IntegrationCapabilityDataBroadcastBackgroundService : HostRe
 			_batteries.Changed -= OnBatteriesChanged;
 			_calendars.Changed -= OnCalendarsChanged;
 			_inboxes.Changed -= OnInboxesChanged;
+			_aiAgents.Changed -= OnAiAgentsChanged;
 		}
 	}
 
@@ -114,6 +125,7 @@ public sealed class IntegrationCapabilityDataBroadcastBackgroundService : HostRe
 		{
 			CapabilityKinds.BatteryProvider => IntegrationCapabilityFingerprints.Batteries(_batteries.Devices),
 			CapabilityKinds.Calendar => IntegrationCapabilityFingerprints.Calendars(_calendars.Snapshot),
+			CapabilityKinds.AiAgentProvider => IntegrationCapabilityFingerprints.AiAgents(_aiAgents.Snapshot),
 			_ => IntegrationCapabilityFingerprints.EmailInboxes(_inboxes.Snapshot)
 		};
 	}
@@ -131,5 +143,10 @@ public sealed class IntegrationCapabilityDataBroadcastBackgroundService : HostRe
 	private void OnInboxesChanged()
 	{
 		_changedKinds.Writer.TryWrite(CapabilityKinds.EmailInbox);
+	}
+
+	private void OnAiAgentsChanged()
+	{
+		_changedKinds.Writer.TryWrite(CapabilityKinds.AiAgentProvider);
 	}
 }

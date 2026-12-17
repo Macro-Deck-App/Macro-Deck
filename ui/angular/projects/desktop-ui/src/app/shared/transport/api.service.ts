@@ -165,6 +165,7 @@ import {
   GetIconsRequest,
   GetIconsResponse,
   GetInstalledPluginsResponse,
+  GetIntegrationAiAgentsResponse,
   GetIntegrationBatteriesResponse,
   GetIntegrationCalendarsResponse,
   GetIntegrationCapabilitiesResponse,
@@ -1986,6 +1987,10 @@ export class ApiService {
 
   getIntegrationEmailInboxes(integrationId: string): Promise<GetIntegrationEmailInboxesResponse> {
     return this.http('GET', `/api/integrations/${encodeURIComponent(integrationId)}/email-inboxes`);
+  }
+
+  getIntegrationAiAgents(integrationId: string): Promise<GetIntegrationAiAgentsResponse> {
+    return this.http('GET', `/api/integrations/${encodeURIComponent(integrationId)}/ai-agents`);
   }
 
   resolveIntegrationIssue(integrationId: string, issueId: string): Promise<ResolveIntegrationIssueResponse> {

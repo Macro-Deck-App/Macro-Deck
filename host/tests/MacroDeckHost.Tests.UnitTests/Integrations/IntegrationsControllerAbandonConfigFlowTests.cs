@@ -31,6 +31,7 @@ internal sealed class IntegrationsControllerAbandonConfigFlowTests
 			null!,
 			null!,
 			null!,
+			null!,
 			_flows);
 	}
 

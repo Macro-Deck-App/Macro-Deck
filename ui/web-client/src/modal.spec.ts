@@ -205,6 +205,23 @@ describe('ModalHost', () => {
     expect(cancelled[0].payload).toEqual([{ modalId: 'm1', cancelled: true, value: undefined }]);
   });
 
+  it('can close the modal that replaced another one', async () => {
+    await open();
+    client.modal.set({ modalId: 'm2' });
+    await settle();
+
+    const closed = calls.filter(call => call.type === 'CloseUiSession').length;
+    root.querySelector<HTMLElement>('.wc-modal-close')!.click();
+    await settle();
+
+    expect(closed).withContext('the replaced dialog closes its session').toBe(1);
+    expect(backdrop().hasAttribute('hidden')).toBeTrue();
+    expect(calls.filter(call => call.type === 'CompleteUiModal').map(call => call.payload)).toEqual([
+      [{ modalId: 'm1', cancelled: true, value: undefined }],
+      [{ modalId: 'm2', cancelled: true, value: undefined }],
+    ]);
+  });
+
   it('resolves a localized title through the client catalogue', async () => {
     await open({ $localized: { scope: 'macrodeck.app', key: 'WebClient.Lock.Title' } });
 

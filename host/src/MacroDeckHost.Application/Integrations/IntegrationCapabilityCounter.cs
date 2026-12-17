@@ -1,6 +1,7 @@
 using MacroDeck.Plugin.Protocol.Handshake;
 using MacroDeck.Sdk;
 using MacroDeck.Sdk.Profiles;
+using MacroDeckHost.Application.AiAgents;
 using MacroDeckHost.Application.Batteries;
 using MacroDeckHost.Application.Calendar;
 using MacroDeckHost.Application.Email;
@@ -24,6 +25,7 @@ public sealed class IntegrationCapabilityCounter : IIntegrationCapabilityCounter
 	private readonly IBatteryRegistry _batteries;
 	private readonly ICalendarEventCache _calendars;
 	private readonly IEmailInboxCache _inboxes;
+	private readonly IAiAgentHub _aiAgents;
 	private readonly IWeatherRegistry _weather;
 	private readonly IMusicPlayerRegistry _musicPlayers;
 	private readonly IEventRegistry _events;
@@ -36,6 +38,7 @@ public sealed class IntegrationCapabilityCounter : IIntegrationCapabilityCounter
 		IBatteryRegistry batteries,
 		ICalendarEventCache calendars,
 		IEmailInboxCache inboxes,
+		IAiAgentHub aiAgents,
 		IWeatherRegistry weather,
 		IMusicPlayerRegistry musicPlayers,
 		IEventRegistry events,
@@ -47,6 +50,7 @@ public sealed class IntegrationCapabilityCounter : IIntegrationCapabilityCounter
 		_batteries = batteries;
 		_calendars = calendars;
 		_inboxes = inboxes;
+		_aiAgents = aiAgents;
 		_weather = weather;
 		_musicPlayers = musicPlayers;
 		_events = events;
@@ -72,6 +76,7 @@ public sealed class IntegrationCapabilityCounter : IIntegrationCapabilityCounter
 					.Where(account => account.Account.IntegrationId == id)
 					.Sum(account => account.Calendars.Count),
 				CapabilityKinds.EmailInbox => _inboxes.Snapshot.Inboxes.Count(inbox => inbox.Inbox.IntegrationId == id),
+				CapabilityKinds.AiAgentProvider => CountAiAgents(_aiAgents.Snapshot, id),
 				CapabilityKinds.Weather => _weather.GetInstances().Count(station => station.IntegrationId == id),
 				CapabilityKinds.MusicPlayer => _musicPlayers.GetInstances().Count(player => player.IntegrationId == id),
 				CapabilityKinds.Events => _events.GetDefinitions()
@@ -93,5 +98,11 @@ public sealed class IntegrationCapabilityCounter : IIntegrationCapabilityCounter
 		}
 
 		return counts;
+	}
+
+	private static int CountAiAgents(AiAgentSnapshot snapshot, string integrationId)
+	{
+		return snapshot.Sessions.Count(session => session.IntegrationId == integrationId)
+			+ snapshot.Accounts.Count(account => account.IntegrationId == integrationId);
 	}
 }

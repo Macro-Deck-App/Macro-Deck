@@ -799,7 +799,8 @@ export class Client {
   completeModal(modalId: string, cancelled: boolean, value?: unknown): void {
     void this.connection.request('CompleteUiModal', [{ modalId, cancelled, value }])
       .catch(() => undefined);
-    this.modal.set(null);
+    // A modal cancelled because another replaced it must not take the new one out of the store.
+    if (this.modal.get()?.modalId === modalId) this.modal.set(null);
   }
 
   private loadDeviceScreenSaver(): Promise<void> {

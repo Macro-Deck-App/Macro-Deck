@@ -69,6 +69,12 @@ public sealed record RemotePluginCapabilitySnapshot
 
 	public IReadOnlyList<EmailInbox> EmailInboxes { get; init; } = [];
 
+	public string AiAgentProviderName { get; init; } = string.Empty;
+
+	public IReadOnlyList<string> AiAgentFeatures { get; init; } = [];
+
+	public string? AiAgentAccentColor { get; init; }
+
 	public string ProfileProviderName { get; init; } = string.Empty;
 
 	public string BatteryProviderName { get; init; } = string.Empty;

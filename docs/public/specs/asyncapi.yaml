@@ -765,6 +765,7 @@ components:
           description: >-
             The declared local id whose snapshot is stale; absent when the whole kind is affected. For
             email-inbox it is an inbox id: that inbox's content or status changed, without a re-describe.
+            For ai-agent-provider it is the section to read again: sessions, requests or usage.
         reason:
           type: string
 

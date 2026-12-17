@@ -3,6 +3,7 @@ using System.Text.Json;
 using System.Threading.Channels;
 using MacroDeck.Plugin.Protocol.Callbacks;
 using MacroDeck.Plugin.Protocol.Capabilities;
+using MacroDeck.Plugin.Protocol.Capabilities.AiAgents;
 using MacroDeck.Plugin.Protocol.Capabilities.EmailInbox;
 using MacroDeck.Plugin.Protocol.Capabilities.Variables;
 using MacroDeck.Plugin.Protocol.Envelope;
@@ -13,6 +14,7 @@ using MacroDeck.Plugin.Protocol.Limits;
 using MacroDeck.Plugin.Protocol.Logging;
 using MacroDeck.Plugin.Protocol.Serialization;
 using MacroDeck.Plugin.Protocol.Versioning;
+using MacroDeckHost.Application.AiAgents;
 using MacroDeckHost.Application.Auth;
 using MacroDeckHost.Application.Email;
 using MacroDeckHost.Application.Plugins;
@@ -24,6 +26,7 @@ using MacroDeckHost.Plugins;
 using MacroDeckHost.Plugins.Capabilities.Callbacks;
 using MacroDeckHost.Tests.UnitTests.TestSupport;
 using MacroDeckHost.Tests.UnitTests.Triggers;
+using MacroDeck.Sdk.AiAgents;
 using MacroDeck.Sdk.Decks;
 using MacroDeck.Sdk.Scripts;
 using MacroDeck.Sdk.Widgets;
@@ -79,7 +82,8 @@ public partial class PluginWebSocketEndpointDispatchTests
 		InMemorySnapshotStore SnapshotStore) CreateEndpointWithState(
 			string pluginId,
 			string sessionId,
-			IEmailSyncSignal? emailSync = null)
+			IEmailSyncSignal? emailSync = null,
+			IAiAgentSyncSignal? aiAgentSync = null)
 	{
 		var registry = new PluginSessionRegistry(TimeProvider.System, Serilog.Core.Logger.None);
 		var invoker = new ScriptedCapabilityInvoker();
@@ -110,7 +114,8 @@ public partial class PluginWebSocketEndpointDispatchTests
 			new NeverStoppingLifetime(),
 			CreateLogIngestor(registry),
 			Serilog.Core.Logger.None,
-			emailSync: emailSync);
+			emailSync: emailSync,
+			aiAgentSync: aiAgentSync);
 
 		var connection = new FakePluginConnection();
 		var record = new PluginSessionRecord
@@ -628,6 +633,63 @@ public partial class PluginWebSocketEndpointDispatchTests
 			Assert.That(registrar.StateUpdates, Is.EqualTo(new[] { (pluginId, CapabilityKinds.EmailInbox) }));
 			Assert.That(pending.Integrations, Is.EquivalentTo(new[] { pluginId }));
 		});
+	}
+
+	[Test]
+	public async Task An_ai_agent_push_for_one_section_only_asks_for_a_re_read_of_that_section()
+	{
+		const string pluginId = "com.example.agent";
+		var signal = new AiAgentSyncSignal();
+		List<(string, AiAgentDataSection?)> requested = [];
+		signal.Requested += (integrationId, section) => requested.Add((integrationId, section));
+		var (endpoint, _, _, invoker, registrar, _)
+			= CreateEndpointWithState(pluginId, "session-1", aiAgentSync: signal);
+
+		foreach (var section in new[] { "sessions", "requests", "usage", "added-later" })
+		{
+			await endpoint.HandleStateUpdateAsync(pluginId, AiAgentStateUpdate(section), CancellationToken.None);
+		}
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(requested,
+				Is.EqualTo(new (string, AiAgentDataSection?)[]
+				{
+					(pluginId, AiAgentDataSection.Sessions), (pluginId, AiAgentDataSection.Requests),
+					(pluginId, AiAgentDataSection.Usage)
+				}));
+			Assert.That(invoker.InvokeCount, Is.Zero, "no snapshot refresh round trip");
+			Assert.That(registrar.StateUpdates, Is.Empty, "no re-registration for new data");
+		});
+	}
+
+	[Test]
+	public async Task An_ai_agent_push_without_a_section_goes_through_the_registrar_and_re_reads_everything()
+	{
+		const string pluginId = "com.example.agent";
+		var signal = new AiAgentSyncSignal();
+		List<(string, AiAgentDataSection?)> requested = [];
+		signal.Requested += (integrationId, section) => requested.Add((integrationId, section));
+		var (endpoint, _, _, invoker, registrar, _)
+			= CreateEndpointWithState(pluginId, "session-1", aiAgentSync: signal);
+		invoker.AiAgentsResult = new AiAgentDescribePayload { ProviderName = "Agent", Features = ["usage"] };
+
+		await endpoint.HandleStateUpdateAsync(pluginId, AiAgentStateUpdate(null), CancellationToken.None);
+
+		Assert.That(registrar.StateUpdates, Is.EqualTo(new[] { (pluginId, CapabilityKinds.AiAgentProvider) }));
+		Assert.That(requested, Is.EqualTo(new (string, AiAgentDataSection?)[] { (pluginId, null) }));
+	}
+
+	private static ProtocolEnvelope AiAgentStateUpdate(string? section)
+	{
+		return new ProtocolEnvelope
+		{
+			Type = MessageTypes.StateUpdate,
+			Id = Guid.NewGuid().ToString("N"),
+			Payload = JsonSerializer.SerializeToElement(
+				new StateUpdatePayload { Kind = CapabilityKinds.AiAgentProvider, LocalId = section },
+				PluginProtocolJson.Options)
+		};
 	}
 
 	private static ProtocolEnvelope EmailStateUpdate(string? inboxId)
@@ -1297,6 +1359,8 @@ public partial class PluginWebSocketEndpointDispatchTests
 
 		public EmailInboxesResult? EmailInboxesResult { get; set; }
 
+		public AiAgentDescribePayload? AiAgentsResult { get; set; }
+
 		public SemaphoreSlim? Gate { get; set; }
 
 		public int InvokeCount => Volatile.Read(ref _invokeCount);
@@ -1326,6 +1390,11 @@ public partial class PluginWebSocketEndpointDispatchTests
 				&& EmailInboxesResult is { } inboxes)
 			{
 				return JsonSerializer.SerializeToElement(inboxes, PluginProtocolJson.Options);
+			}
+
+			if (request.Kind == CapabilityKinds.AiAgentProvider && AiAgentsResult is { } aiAgents)
+			{
+				return JsonSerializer.SerializeToElement(aiAgents, PluginProtocolJson.Options);
 			}
 
 			throw new NotSupportedException($"Not scripted for kind '{request.Kind}'.");

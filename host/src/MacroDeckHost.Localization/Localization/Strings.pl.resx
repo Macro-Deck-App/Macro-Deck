@@ -25938,6 +25938,9 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
   <data name="Integrations.AdGuardHome.Widget.Description" xml:space="preserve">
     <value>Pokazuje stan ochrony i statystyki instancji AdGuard Home oraz przyciski do wstrzymania ochrony.</value>
   </data>
+  <data name="Integrations.AiAgents.Name" xml:space="preserve">
+    <value>Agenci AI</value>
+  </data>
   <data name="Widgets.AdGuardHome.Name" xml:space="preserve">
     <value>AdGuard Home</value>
   </data>
@@ -26076,6 +26079,372 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
   </data>
   <data name="Widgets.AdGuardHome.Off" xml:space="preserve">
     <value>Wył.</value>
+  </data>
+  <data name="Widgets.AiAgents.Amount.Billion" xml:space="preserve">
+    <value>{value} mld</value>
+  </data>
+  <data name="Widgets.AiAgents.Amount.Million" xml:space="preserve">
+    <value>{value} mln</value>
+  </data>
+  <data name="Widgets.AiAgents.Amount.Of" xml:space="preserve">
+    <value>{amount} / {limit}</value>
+  </data>
+  <data name="Widgets.AiAgents.Amount.Thousand" xml:space="preserve">
+    <value>{value} tys.</value>
+  </data>
+  <data name="Widgets.AiAgents.Amount.WithUnit" xml:space="preserve">
+    <value>{amount} {unit}</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Accounts" xml:space="preserve">
+    <value>Konta</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.AllowAnswers" xml:space="preserve">
+    <value>Zezwalaj na odpowiedzi i sterowanie</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.AllowAnswersDescription" xml:space="preserve">
+    <value>Gdy ta opcja jest wyłączona, widżet tylko pokazuje sesje i prośby. Nie można z niego odpowiadać, wysyłać promptów ani zatrzymywać, wstrzymywać i wznawiać sesji.</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.FirstLimit" xml:space="preserve">
+    <value>Pierwszy dostępny limit</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Kinds" xml:space="preserve">
+    <value>Typy</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.LeaveEmpty" xml:space="preserve">
+    <value>Pozostaw puste, aby pokazać wszystko.</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Limit" xml:space="preserve">
+    <value>Limit</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Missing" xml:space="preserve">
+    <value>Obecnie niedostępne</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.NoProvidersHint" xml:space="preserve">
+    <value>Żaden agent AI nie jest jeszcze połączony. Najpierw zainstaluj wtyczkę, która go połączy.</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Option" xml:space="preserve">
+    <value>{name} ({source})</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Project" xml:space="preserve">
+    <value>Projekt</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.ProjectDescription" xml:space="preserve">
+    <value>Pokaż tylko sesje, których projekt zawiera ten tekst.</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Providers" xml:space="preserve">
+    <value>Dostawcy</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Agents" xml:space="preserve">
+    <value>Agenci</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Session" xml:space="preserve">
+    <value>Sesja</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.SessionMode" xml:space="preserve">
+    <value>Pokaż</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.SessionModeChosen" xml:space="preserve">
+    <value>Jedna wybrana sesja</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.SessionModeFilter" xml:space="preserve">
+    <value>Sesje pasujące do filtra</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.ShowFinished" xml:space="preserve">
+    <value>Pokaż zakończone sesje</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Statuses" xml:space="preserve">
+    <value>Stan</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Style" xml:space="preserve">
+    <value>Styl</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.StyleBar" xml:space="preserve">
+    <value>Pasek</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.StyleRing" xml:space="preserve">
+    <value>Pierścień</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Value" xml:space="preserve">
+    <value>Wartość</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.ValueRemaining" xml:space="preserve">
+    <value>Pozostało</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.ValueUsed" xml:space="preserve">
+    <value>Wykorzystano</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Activity" xml:space="preserve">
+    <value>Aktywność</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Agent" xml:space="preserve">
+    <value>Agent</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.AnswerPlaceholder" xml:space="preserve">
+    <value>Odpowiedź</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Approve" xml:space="preserve">
+    <value>Zatwierdź</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Deny" xml:space="preserve">
+    <value>Odmów</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Directory" xml:space="preserve">
+    <value>Katalog roboczy</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Dismiss" xml:space="preserve">
+    <value>Odrzuć</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.LastActivity" xml:space="preserve">
+    <value>Ostatnia aktywność</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Model" xml:space="preserve">
+    <value>Model</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.OpenRequest" xml:space="preserve">
+    <value>Otwórz prośbę</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Pause" xml:space="preserve">
+    <value>Wstrzymaj</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Project" xml:space="preserve">
+    <value>Projekt</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.PromptPlaceholder" xml:space="preserve">
+    <value>Wyślij prompt</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.RequestGone" xml:space="preserve">
+    <value>Ta prośba już nie oczekuje na odpowiedź.</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.RequestTitle" xml:space="preserve">
+    <value>Prośba agenta AI</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Resume" xml:space="preserve">
+    <value>Wznów</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.SelectBetween" xml:space="preserve">
+    <value>Wybierz od {min} do {max} opcji.</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Sending" xml:space="preserve">
+    <value>Wysyłanie…</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.SendPrompt" xml:space="preserve">
+    <value>Wyślij</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.SessionDetails" xml:space="preserve">
+    <value>Szczegóły sesji</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.SessionGone" xml:space="preserve">
+    <value>Ta sesja nie jest już dostępna.</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.SessionTitle" xml:space="preserve">
+    <value>Sesja agenta AI</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Started" xml:space="preserve">
+    <value>Rozpoczęto</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Status" xml:space="preserve">
+    <value>Stan</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Stop" xml:space="preserve">
+    <value>Zatrzymaj</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Submit" xml:space="preserve">
+    <value>Wyślij odpowiedź</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Truncated" xml:space="preserve">
+    <value>Ta prośba została skrócona. Przed udzieleniem odpowiedzi sprawdź jej pełną treść w agencie.</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Type" xml:space="preserve">
+    <value>Typ</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.UnknownKind" xml:space="preserve">
+    <value>Na ten rodzaj prośby nie można odpowiedzieć w Macro Deck.</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.ViewOnly" xml:space="preserve">
+    <value>Odpowiedzi i sterowanie są wyłączone dla tego widżetu.</value>
+  </data>
+  <data name="Widgets.AiAgents.Disconnected" xml:space="preserve">
+    <value>Brak połączenia</value>
+  </data>
+  <data name="Widgets.AiAgents.ExpiresIn" xml:space="preserve">
+    <value>Wygasa za {duration}</value>
+  </data>
+  <data name="Widgets.AiAgents.Kind.Autonomous" xml:space="preserve">
+    <value>Autonomiczna</value>
+  </data>
+  <data name="Widgets.AiAgents.Kind.BackgroundTask" xml:space="preserve">
+    <value>Zadanie w tle</value>
+  </data>
+  <data name="Widgets.AiAgents.Kind.Chat" xml:space="preserve">
+    <value>Czat</value>
+  </data>
+  <data name="Widgets.AiAgents.Kind.Coding" xml:space="preserve">
+    <value>Programowanie</value>
+  </data>
+  <data name="Widgets.AiAgents.Kind.Other" xml:space="preserve">
+    <value>Inne</value>
+  </data>
+  <data name="Widgets.AiAgents.LeftLabel" xml:space="preserve">
+    <value>pozostało</value>
+  </data>
+  <data name="Widgets.AiAgents.LimitUnavailable" xml:space="preserve">
+    <value>Ten limit jest obecnie niedostępny</value>
+  </data>
+  <data name="Widgets.AiAgents.MoreRequests" xml:space="preserve">
+    <value>Oczekuje więcej próśb, niż można tu pokazać.</value>
+  </data>
+  <data name="Widgets.AiAgents.NextSession" xml:space="preserve">
+    <value>Następna sesja</value>
+  </data>
+  <data name="Widgets.AiAgents.NoMatch" xml:space="preserve">
+    <value>Brak pasującej sesji</value>
+  </data>
+  <data name="Widgets.AiAgents.NoProviders" xml:space="preserve">
+    <value>Brak połączonego agenta AI</value>
+  </data>
+  <data name="Widgets.AiAgents.NoSessions" xml:space="preserve">
+    <value>Brak aktywnych sesji</value>
+  </data>
+  <data name="Widgets.AiAgents.NoUsage" xml:space="preserve">
+    <value>Brak danych o użyciu</value>
+  </data>
+  <data name="Widgets.AiAgents.OpenRequests.One" xml:space="preserve">
+    <value>{count} otwarta prośba</value>
+  </data>
+  <data name="Widgets.AiAgents.OpenRequests.Other" xml:space="preserve">
+    <value>Otwarte prośby: {count}</value>
+  </data>
+  <data name="Widgets.AiAgents.Overview.Description" xml:space="preserve">
+    <value>Pokazuje sesje agentów AI, ich bieżące działania oraz te, które czekają na odpowiedź.</value>
+  </data>
+  <data name="Widgets.AiAgents.Overview.Name" xml:space="preserve">
+    <value>Agenci AI: przegląd</value>
+  </data>
+  <data name="Widgets.AiAgents.PercentLeft" xml:space="preserve">
+    <value>Pozostało {percent}%</value>
+  </data>
+  <data name="Widgets.AiAgents.PercentUsed" xml:space="preserve">
+    <value>Wykorzystano {percent}%</value>
+  </data>
+  <data name="Widgets.AiAgents.ResetsIn" xml:space="preserve">
+    <value>Odnowienie za {duration}</value>
+  </data>
+  <data name="Widgets.AiAgents.Result.Answered" xml:space="preserve">
+    <value>Odpowiedź została wysłana.</value>
+  </data>
+  <data name="Widgets.AiAgents.Result.Controlled" xml:space="preserve">
+    <value>Agent to zaakceptował.</value>
+  </data>
+  <data name="Widgets.AiAgents.Result.InProgress" xml:space="preserve">
+    <value>Trwa już wysyłanie czegoś innego.</value>
+  </data>
+  <data name="Widgets.AiAgents.Result.Invalid" xml:space="preserve">
+    <value>Sprawdź wprowadzone dane i spróbuj ponownie.</value>
+  </data>
+  <data name="Widgets.AiAgents.Result.NoEffect" xml:space="preserve">
+    <value>Ta prośba już nie oczekuje na odpowiedź. Odpowiedź nie odniosła skutku.</value>
+  </data>
+  <data name="Widgets.AiAgents.Result.Prompted" xml:space="preserve">
+    <value>Prompt został wysłany.</value>
+  </data>
+  <data name="Widgets.AiAgents.Result.Rejected" xml:space="preserve">
+    <value>Agent tego nie zaakceptował.</value>
+  </data>
+  <data name="Widgets.AiAgents.Result.Unavailable" xml:space="preserve">
+    <value>Agent jest obecnie niedostępny.</value>
+  </data>
+  <data name="Widgets.AiAgents.Result.Unconfirmed" xml:space="preserve">
+    <value>Nie wiadomo, czy dotarło to do agenta. Sprawdź to tam przed ponowną próbą.</value>
+  </data>
+  <data name="Widgets.AiAgents.Sample.Account" xml:space="preserve">
+    <value>Osobiste</value>
+  </data>
+  <data name="Widgets.AiAgents.Sample.Activity" xml:space="preserve">
+    <value>Czyta zmienione pliki</value>
+  </data>
+  <data name="Widgets.AiAgents.Sample.Agent" xml:space="preserve">
+    <value>Agent programistyczny</value>
+  </data>
+  <data name="Widgets.AiAgents.Sample.LimitBudget" xml:space="preserve">
+    <value>Budżet miesięczny</value>
+  </data>
+  <data name="Widgets.AiAgents.Sample.LimitSession" xml:space="preserve">
+    <value>Limit 5-godzinny</value>
+  </data>
+  <data name="Widgets.AiAgents.Sample.LimitWeek" xml:space="preserve">
+    <value>Limit tygodniowy</value>
+  </data>
+  <data name="Widgets.AiAgents.Sample.Request" xml:space="preserve">
+    <value>Uruchomić testy?</value>
+  </data>
+  <data name="Widgets.AiAgents.Sample.SessionDocs" xml:space="preserve">
+    <value>Aktualizacja dokumentacji</value>
+  </data>
+  <data name="Widgets.AiAgents.Sample.SessionLogin" xml:space="preserve">
+    <value>Naprawa strony logowania</value>
+  </data>
+  <data name="Widgets.AiAgents.Sample.SessionTests" xml:space="preserve">
+    <value>Porządkowanie starych testów</value>
+  </data>
+  <data name="Widgets.AiAgents.Session.Description" xml:space="preserve">
+    <value>Pokazuje jedną sesję agenta AI wraz ze stanem, bieżącą aktywnością i otwartymi prośbami.</value>
+  </data>
+  <data name="Widgets.AiAgents.Session.Name" xml:space="preserve">
+    <value>Agenci AI: sesja</value>
+  </data>
+  <data name="Widgets.AiAgents.Status.Completed" xml:space="preserve">
+    <value>Zakończona</value>
+  </data>
+  <data name="Widgets.AiAgents.Status.Failed" xml:space="preserve">
+    <value>Niepowodzenie</value>
+  </data>
+  <data name="Widgets.AiAgents.Status.Idle" xml:space="preserve">
+    <value>Bezczynna</value>
+  </data>
+  <data name="Widgets.AiAgents.Status.Paused" xml:space="preserve">
+    <value>Wstrzymana</value>
+  </data>
+  <data name="Widgets.AiAgents.Status.Running" xml:space="preserve">
+    <value>Działa</value>
+  </data>
+  <data name="Widgets.AiAgents.Status.Stopped" xml:space="preserve">
+    <value>Zatrzymana</value>
+  </data>
+  <data name="Widgets.AiAgents.Status.Unknown" xml:space="preserve">
+    <value>Nieznany</value>
+  </data>
+  <data name="Widgets.AiAgents.Status.WaitingForUser" xml:space="preserve">
+    <value>Czeka na odpowiedź</value>
+  </data>
+  <data name="Widgets.AiAgents.Unit.Credits" xml:space="preserve">
+    <value>Środki</value>
+  </data>
+  <data name="Widgets.AiAgents.Unit.Messages" xml:space="preserve">
+    <value>Wiadomości</value>
+  </data>
+  <data name="Widgets.AiAgents.Unit.Requests" xml:space="preserve">
+    <value>Żądania</value>
+  </data>
+  <data name="Widgets.AiAgents.Unit.Tokens" xml:space="preserve">
+    <value>Tokeny</value>
+  </data>
+  <data name="Widgets.AiAgents.UpdatedAt" xml:space="preserve">
+    <value>Zaktualizowano: {time}</value>
+  </data>
+  <data name="Widgets.AiAgents.Usage.Description" xml:space="preserve">
+    <value>Pokazuje limity użycia kont agentów AI i czas ich odnowienia.</value>
+  </data>
+  <data name="Widgets.AiAgents.Usage.Name" xml:space="preserve">
+    <value>Agenci AI: użycie</value>
+  </data>
+  <data name="Widgets.AiAgents.UsageLimit.Description" xml:space="preserve">
+    <value>Pokazuje, ile z jednego limitu użycia wykorzystano lub pozostało.</value>
+  </data>
+  <data name="Widgets.AiAgents.UsageLimit.Name" xml:space="preserve">
+    <value>Agenci AI: limit użycia</value>
+  </data>
+  <data name="Widgets.AiAgents.UsedLabel" xml:space="preserve">
+    <value>wykorzystano</value>
   </data>
   <data name="Integrations.Steam.Variables.IsPlaying" xml:space="preserve">
     <value>Gra w grę</value>
@@ -26520,6 +26889,9 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
   </data>
   <data name="Integrations.Batteries.Variables.Health" xml:space="preserve">
     <value>Kondycja baterii: {device}</value>
+  </data>
+  <data name="Integrations.Capability.AiAgentProvider" xml:space="preserve">
+    <value>Agenci AI</value>
   </data>
   <data name="WebClient.Widgets.Battery.Name" xml:space="preserve">
     <value>Bateria</value>
@@ -27583,6 +27955,24 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
   </data>
   <data name="Integrations.Clipboard.Variables.Text" xml:space="preserve">
     <value>Tekst schowka</value>
+  </data>
+  <data name="Integrations.Detail.AiAgents.EmptyHeading" xml:space="preserve">
+    <value>Brak danych do pokazania</value>
+  </data>
+  <data name="Integrations.Detail.AiAgents.EmptyMessage" xml:space="preserve">
+    <value>Ta integracja nie zgłasza obecnie żadnych sesji ani użycia.</value>
+  </data>
+  <data name="Integrations.Detail.AiAgents.Loading" xml:space="preserve">
+    <value>Wczytywanie agentów AI…</value>
+  </data>
+  <data name="Integrations.Detail.AiAgents.ResetsAt" xml:space="preserve">
+    <value>Odnowienie: {time}</value>
+  </data>
+  <data name="Integrations.Detail.AiAgents.SessionsHeading" xml:space="preserve">
+    <value>Sesje</value>
+  </data>
+  <data name="Integrations.Detail.AiAgents.UsageHeading" xml:space="preserve">
+    <value>Użycie</value>
   </data>
   <data name="Integrations.Jira.Config.UnknownStep" xml:space="preserve">
     <value>Ten krok konfiguracji jest nieznany. Uruchom konfigurację ponownie.</value>

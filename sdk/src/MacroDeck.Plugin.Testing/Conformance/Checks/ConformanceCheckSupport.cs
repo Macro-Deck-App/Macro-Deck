@@ -72,6 +72,8 @@ internal static class ConformanceCheckSupport
 				CapabilityOperations.ConfigEntries.Describe,
 			_ when string.Equals(kind, CapabilityKinds.EmailInbox, StringComparison.Ordinal) =>
 				CapabilityOperations.EmailInbox.Describe,
+			_ when string.Equals(kind, CapabilityKinds.AiAgentProvider, StringComparison.Ordinal) =>
+				CapabilityOperations.AiAgentProvider.Describe,
 			_ when string.Equals(kind, CapabilityKinds.CompanionDeviceEntries, StringComparison.Ordinal) =>
 				CapabilityOperations.CompanionDeviceEntries.Describe,
 			_ => null

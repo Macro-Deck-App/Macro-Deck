@@ -485,6 +485,35 @@ public static class CapabilityOperations
 	}
 
 	/// <summary>
+	/// Reads of an AI agent provider and the three commands a user can give. Which of them a provider
+	/// supports is in the features its <see cref="Describe" /> reply lists; another one is refused with
+	/// <c>CAPABILITY_UNSUPPORTED</c>.
+	/// </summary>
+	public static class AiAgentProvider
+	{
+		public const string Describe = "describe";
+
+		public const string Sessions = "sessions";
+
+		public const string Requests = "requests";
+
+		public const string Usage = "usage";
+
+		/// <summary>Delivers a user's answer to one request. A second one for a request whose first answer is
+		/// still running is refused with <c>INTERNAL_ERROR</c>.</summary>
+		public const string Respond = "respond";
+
+		/// <summary>Sends a follow-up prompt to a session.</summary>
+		public const string Prompt = "prompt";
+
+		/// <summary>Stops, pauses or resumes a session.</summary>
+		public const string Control = "control";
+
+		public static readonly IReadOnlyList<string> All =
+			[Describe, Sessions, Requests, Usage, Respond, Prompt, Control];
+	}
+
+	/// <summary>
 	/// The declarative Companion device entries capability: the host only describes it, and the reply carries
 	/// no data. Everything else happens on the host.
 	/// </summary>
@@ -521,6 +550,7 @@ public static class CapabilityOperations
 			[Handshake.CapabilityKinds.ConfigEntries] = ConfigEntries.All,
 			[Handshake.CapabilityKinds.BatteryProvider] = BatteryProvider.All,
 			[Handshake.CapabilityKinds.EmailInbox] = EmailInbox.All,
+			[Handshake.CapabilityKinds.AiAgentProvider] = AiAgentProvider.All,
 			[Handshake.CapabilityKinds.CompanionDeviceEntries] = CompanionDeviceEntries.All
 		};
 

@@ -12,6 +12,7 @@ const CAPABILITY_ICONS: Record<string, string> = {
   weather: 'weather-type',
   calendar: 'clock-type',
   'email-inbox': 'mail',
+  'ai-agent-provider': 'bot',
   'virtual-profiles': 'layers',
   'battery-provider': 'battery',
 };

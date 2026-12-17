@@ -316,6 +316,23 @@ an inbox id the plugin does not know is a failed outcome. Raising `Changed` send
 later, on `harness.Clock` in the harness and in `host.Messages` over the wire. See
 [Email inboxes](/features/email-inboxes/#testing).
 
+## Testing AI agents
+
+```csharp
+var outcome = await harness.AiAgents.RespondAsync(new AiAgentRespondArguments
+{
+	RequestId = requestId, Kind = nameof(AiAgentResponseKind.Approve)
+});
+
+Assert.That(outcome.DataAs<AiAgentCommandResultDto>()!.Status, Is.EqualTo("Accepted"));
+```
+
+`harness.AiAgents`, an `AiAgentTestClient`, drives the `ai-agent-provider` capability the way the host does,
+with `DescribeAsync`, `GetSessionsAsync`, `GetRequestsAsync`, `GetUsageAsync`, `RespondAsync`,
+`SendPromptAsync` and `ControlSessionAsync`. Arguments and results are records from
+`MacroDeck.Plugin.Protocol.Capabilities.AiAgents`, with the reply limits applied. An operation whose interface
+the plugin does not implement is a failed outcome. See [AI agents](/features/ai-agents/#testing).
+
 ## Testing configuration entries
 
 ```csharp

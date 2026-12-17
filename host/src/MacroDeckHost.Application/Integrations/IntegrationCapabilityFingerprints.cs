@@ -1,4 +1,5 @@
 using MacroDeck.Sdk.Batteries;
+using MacroDeckHost.Application.AiAgents;
 using MacroDeckHost.Application.Calendar;
 using MacroDeckHost.Application.Email;
 
@@ -35,6 +36,25 @@ public static class IntegrationCapabilityFingerprints
 			.GroupBy(state => state.Inbox.IntegrationId, StringComparer.Ordinal)
 			.ToDictionary(group => group.Key,
 				group => string.Join('\n', group.Select(Describe)),
+				StringComparer.Ordinal);
+	}
+
+	public static IReadOnlyDictionary<string, string> AiAgents(AiAgentSnapshot snapshot)
+	{
+		var providers = snapshot.Providers.Select(entry => (entry.IntegrationId, Line: entry.ToString()));
+		var sessions = snapshot.Sessions.Select(entry => (entry.IntegrationId, Line: entry.ToString()));
+		var requests = snapshot.Requests
+			.Select(entry => (entry.IntegrationId, Line: $"{entry.Ref}|{entry.SessionRef}"));
+		var accounts = snapshot.Accounts
+			.Select(entry => (entry.IntegrationId,
+				Line: $"{entry}|{string.Join(';', entry.Limits.Select(limit => limit.Limit))}"));
+
+		return providers.Concat(sessions)
+			.Concat(requests)
+			.Concat(accounts)
+			.GroupBy(entry => entry.IntegrationId, StringComparer.Ordinal)
+			.ToDictionary(group => group.Key,
+				group => string.Join('\n', group.Select(entry => entry.Line)),
 				StringComparer.Ordinal);
 	}
 

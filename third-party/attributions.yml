@@ -168,6 +168,7 @@ assets:
       - ui/runtime/styles/icons/wifi-solid-full.svg
       - ui/runtime/styles/icons/x.svg
       - ui/runtime/styles/icons/zap.svg
+      - host/src/MacroDeckHost.Widgets/AiAgents/Icons/bot.svg
       - host/src/MacroDeckHost.Widgets/EmailInbox/Icons/mail.svg
       - host/src/MacroDeckHost.Widgets/MusicPlayer/Icons/disc.svg
       - host/src/MacroDeckHost.Widgets/MusicPlayer/Icons/disc-spinning.svg

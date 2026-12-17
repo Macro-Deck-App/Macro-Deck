@@ -161,7 +161,7 @@ are listed in the descriptor's `capabilityKinds`:
 `virtual-profiles`, `issues`, `ui`, `localization`, `device-provider`, `layout-provider`,
 `folder-view-provider`, `migration`, `widget-type-provider`, `screensaver-provider`, `messaging`,
 `video-stream-provider`, `calendar`, `config-entries`, `battery-provider`, `email-inbox`,
-`companion-device-entries`.
+`ai-agent-provider`, `companion-device-entries`.
 
 - **Do not invent operation names inside an existing kind.** Additions to the operation vocabulary are
   compatibility-sensitive protocol changes. Exact operations and payloads are in the protocol package
@@ -223,6 +223,11 @@ are listed in the descriptor's `capabilityKinds`:
   `state.update` with a `localId` names an inbox, not a declared capability: that inbox's content or status
   changed, and the host reads its `snapshot` again instead of re-describing the kind. Its operations and
   reply limits are in the [WebSocket reference](/reference/websocket/#email-inbox).
+- `ai-agent-provider` was added as a new kind at capability version `1`, additively in major `3`. A host that
+  predates it rejects the declaration non-fatally and the session goes on without it. For this kind only,
+  `state.update` with a `localId` names a section, `sessions`, `requests` or `usage`, which the host reads
+  again instead of re-describing the kind. Its operations and reply limits are in the
+  [WebSocket reference](/reference/websocket/#ai-agent-provider).
 - `companion-device-entries` was added as a new kind at capability version `1`, additively in major `3`. It
   is declarative: declaring it asks the host to keep one configuration entry of the plugin per Companion
   device, and its only operation, `describe`, answers without data. A host that predates it rejects the

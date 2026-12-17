@@ -2,6 +2,7 @@ using MacroDeck.Localization;
 using MacroDeck.Plugin.Protocol.Handshake;
 using MacroDeck.Sdk;
 using MacroDeck.Sdk.Actions;
+using MacroDeck.Sdk.AiAgents;
 using MacroDeck.Sdk.Batteries;
 using MacroDeck.Sdk.Calendar;
 using MacroDeck.Sdk.Devices;
@@ -53,6 +54,8 @@ public static class ProvidedCapabilityCatalog
 			integration => integration is ICalendarProvider),
 		(CapabilityKinds.EmailInbox, AppStrings.Integrations.Capability.EmailInbox(),
 			integration => integration is IEmailInboxProvider),
+		(CapabilityKinds.AiAgentProvider, AppStrings.Integrations.Capability.AiAgentProvider(),
+			integration => integration is IAiAgentProvider),
 		(CapabilityKinds.VirtualProfiles, AppStrings.Integrations.Capability.VirtualProfiles(),
 			integration => integration is IProfileProvider),
 		(CapabilityKinds.DeviceProvider, AppStrings.Integrations.Capability.DeviceProvider(),

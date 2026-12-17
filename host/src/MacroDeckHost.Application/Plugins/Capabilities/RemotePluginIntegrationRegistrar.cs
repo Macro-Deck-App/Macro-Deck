@@ -270,6 +270,12 @@ public sealed class RemotePluginIntegrationRegistrar : IRemotePluginIntegrationR
 			return;
 		}
 
+		if (string.Equals(kind, CapabilityKinds.AiAgentProvider, StringComparison.Ordinal)
+			&& !AiAgentsChanged(result.Previous, snapshot))
+		{
+			return;
+		}
+
 		// The plugin still asked for a refresh, so consumers hear about it even with nothing to replace.
 		if (result.Unchanged)
 		{
@@ -309,6 +315,16 @@ public sealed class RemotePluginIntegrationRegistrar : IRemotePluginIntegrationR
 		return previous is null
 			|| !string.Equals(previous.EmailInboxProviderName, current.EmailInboxProviderName, StringComparison.Ordinal)
 			|| !previous.EmailInboxes.SequenceEqual(current.EmailInboxes);
+	}
+
+	private static bool AiAgentsChanged(
+		RemotePluginCapabilitySnapshot? previous,
+		RemotePluginCapabilitySnapshot current)
+	{
+		return previous is null
+			|| !string.Equals(previous.AiAgentProviderName, current.AiAgentProviderName, StringComparison.Ordinal)
+			|| !string.Equals(previous.AiAgentAccentColor, current.AiAgentAccentColor, StringComparison.Ordinal)
+			|| !previous.AiAgentFeatures.SequenceEqual(current.AiAgentFeatures, StringComparer.Ordinal);
 	}
 
 	// The SDK declares actions and variables per item, so a plugin that is empty at hello never negotiated the

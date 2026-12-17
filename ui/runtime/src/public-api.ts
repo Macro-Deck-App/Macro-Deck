@@ -944,6 +944,7 @@ export {
 } from './protocol/messages/icon';
 export {
   type CapabilityAvailability,
+  type GetIntegrationAiAgentsResponse,
   type GetIntegrationBatteriesResponse,
   type GetIntegrationCalendarsResponse,
   type GetIntegrationCapabilitiesResponse,
@@ -951,6 +952,8 @@ export {
   type GetIntegrationIssuesResponse,
   type GetIntegrationsRequest,
   type GetIntegrationsResponse,
+  type IntegrationAiAgentSessionStatus,
+  type IntegrationAiAgentUsageAvailability,
   type IntegrationBatteryChargeState,
   type IntegrationBatteryHealth,
   type IntegrationCapabilityDataChangedEvent,
@@ -960,6 +963,9 @@ export {
   type IntegrationsChangedEvent,
   type IpcIntegration,
   type IpcIntegrationActionCapability,
+  type IpcIntegrationAiAgentAccount,
+  type IpcIntegrationAiAgentLimit,
+  type IpcIntegrationAiAgentSession,
   type IpcIntegrationBattery,
   type IpcIntegrationCalendar,
   type IpcIntegrationCalendarAccount,

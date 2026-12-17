@@ -2,6 +2,7 @@ using System.Collections.Concurrent;
 using System.Text.Json;
 using MacroDeck.Localization;
 using MacroDeck.Plugin.Protocol.Capabilities.Actions;
+using MacroDeck.Plugin.Protocol.Capabilities.AiAgents;
 using MacroDeck.Plugin.Protocol.Capabilities.Events;
 using MacroDeck.Plugin.Protocol.Capabilities.MusicPlayer;
 using MacroDeck.Plugin.Protocol.Capabilities.Variables;
@@ -198,6 +199,9 @@ public sealed class RemotePluginSnapshotStore : IRemotePluginSnapshotStore, IDis
 			EmailInboxes = persisted.EmailInbox?.Inboxes is { } emailInboxes
 				? EmailInboxMapper.ToDomain(emailInboxes)
 				: [],
+			AiAgentProviderName = persisted.AiAgents?.ProviderName ?? string.Empty,
+			AiAgentFeatures = persisted.AiAgents?.Features ?? [],
+			AiAgentAccentColor = persisted.AiAgents?.AccentColor,
 			ProfileProviderName = persisted.VirtualProfiles?.ProviderName ?? string.Empty,
 			Profiles = persisted.VirtualProfiles?.Profiles is { } profiles
 				? [.. profiles.Select(VirtualProfileCatalogMapper.ToDomain)]
@@ -346,6 +350,12 @@ public sealed class RemotePluginSnapshotStore : IRemotePluginSnapshotStore, IDis
 				ProviderName = snapshot.EmailInboxProviderName,
 				Inboxes = [.. snapshot.EmailInboxes.Select(EmailInboxMapper.ToDto)]
 			},
+			AiAgents = new AiAgentDescribePayload
+			{
+				ProviderName = snapshot.AiAgentProviderName,
+				AccentColor = snapshot.AiAgentAccentColor,
+				Features = snapshot.AiAgentFeatures
+			},
 			VirtualProfiles = new VirtualProfilesDescribePayload
 			{
 				ProviderName = snapshot.ProfileProviderName,
@@ -409,6 +419,8 @@ public sealed class RemotePluginSnapshotStore : IRemotePluginSnapshotStore, IDis
 		public CalendarDescribePayload? Calendar { get; init; }
 
 		public EmailInboxDescribePayload? EmailInbox { get; init; }
+
+		public AiAgentDescribePayload? AiAgents { get; init; }
 
 		public VirtualProfilesDescribePayload? VirtualProfiles { get; init; }
 	}

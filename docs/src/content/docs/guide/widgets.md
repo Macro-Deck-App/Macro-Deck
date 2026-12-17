@@ -49,6 +49,10 @@ The tiles in a folder:
 | Weather | Today and the next days for your city, or under **Style** > **Compact** just the current temperature, the condition and today's high and low. Press it for the full details |
 | Calendar | Today's date with your next meetings, the next few days on a larger widget, or your next meeting and how long until it starts. Press it for the details |
 | Email Inbox | How many unread emails are waiting, or the newest emails with sender and subject, from the [email accounts](/guide/email/#connect-an-imap-account) you connected |
+| AI Agent Overview | The sessions of your [AI agents](/guide/ai-agents/), those waiting for you first. Press one to answer it |
+| AI Agent Session | One session with its status and what it is doing, or every session of a project |
+| AI Agent Usage | How much of your AI usage limits is used and when they reset |
+| AI Agent Usage Limit | One usage limit as a ring or a bar, with what is used or what remains |
 | Music Player | What [Spotify](/guide/spotify/), [Jellyfin](/guide/jellyfin/) or [another player](/guide/music-players/) is playing, with the cover. Give it a **Short Press** action such as **Toggle Play/Pause** to control it. Some players offer extra settings for each widget below the player choice |
 | Jellyfin Sessions | What plays on your [Jellyfin](/guide/jellyfin/) servers, on whose device, offered once a Jellyfin server is set up |
 | Twitch Chat | Your channel's chat with emotes and badges, offered once a Twitch account is connected |

@@ -171,6 +171,7 @@ export default defineConfig({
 									collapsed: true,
 									items: [
 										'guide/adguard-home',
+										'guide/ai-agents',
 										'guide/autohotkey',
 										'guide/calendars',
 										'guide/clipboard',
@@ -252,6 +253,7 @@ export default defineConfig({
 										'features/weather',
 										'features/calendars',
 										'features/email-inboxes',
+										'features/ai-agents',
 										'features/virtual-profiles',
 										{ label: 'Devices', slug: 'features/devices' },
 										{ label: 'Layouts', slug: 'features/layouts' },

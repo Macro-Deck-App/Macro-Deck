@@ -1,5 +1,7 @@
 using MacroDeck.Plugin.Protocol.Handshake;
+using MacroDeck.Sdk.AiAgents;
 using MacroDeck.Sdk.Batteries;
+using MacroDeckHost.Application.AiAgents;
 using MacroDeckHost.Application.Batteries;
 using MacroDeckHost.Application.Calendar;
 using MacroDeckHost.Application.Email;
@@ -24,6 +26,7 @@ public class IntegrationCapabilityDataBroadcastTests
 			_batteries,
 			new EmptyCalendarCache(),
 			new EmptyInboxCache(),
+			new EmptyAiAgentHub(),
 			_transport,
 			TimeProvider.System,
 			Serilog.Core.Logger.None,
@@ -158,6 +161,31 @@ public class IntegrationCapabilityDataBroadcastTests
 			CancellationToken cancellationToken)
 		{
 			return Task.FromResult<CalendarEventDetails?>(null);
+		}
+	}
+
+	private sealed class EmptyAiAgentHub : IAiAgentHub
+	{
+		public event Action? Changed
+		{
+			add { }
+			remove { }
+		}
+
+		public AiAgentSnapshot Snapshot => AiAgentSnapshot.Empty;
+
+		public Task RefreshAsync(string integrationId, AiAgentDataSection? section = null)
+		{
+			return Task.CompletedTask;
+		}
+
+		public Task RefreshAllAsync()
+		{
+			return Task.CompletedTask;
+		}
+
+		public void Withdraw(string integrationId)
+		{
 		}
 	}
 

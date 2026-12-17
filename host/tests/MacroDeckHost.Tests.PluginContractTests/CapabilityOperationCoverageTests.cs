@@ -1,4 +1,5 @@
 using MacroDeck.Plugin.Hosting.Capabilities.Actions;
+using MacroDeck.Plugin.Hosting.Capabilities.AiAgents;
 using MacroDeck.Plugin.Hosting.Capabilities.Calendar;
 using MacroDeck.Plugin.Hosting.Capabilities.CompanionDeviceEntries;
 using MacroDeck.Plugin.Hosting.Capabilities.ConfigEntries;
@@ -159,6 +160,16 @@ internal sealed class CapabilityOperationCoverageTests : CapabilityContractFixtu
 			[CapabilityKinds.EmailInbox]);
 
 		await AssertNoneUnsupportedAsync(CapabilityKinds.EmailInbox, ProviderCapabilityId.LocalId);
+	}
+
+	[Test]
+	public async Task Every_ai_agent_operation_is_recognised()
+	{
+		await ConnectAsync([new AiAgentCapabilityHandler([new TestAiAgentIntegration()], TestMetadata.Default)],
+			[Provider(CapabilityKinds.AiAgentProvider)],
+			[CapabilityKinds.AiAgentProvider]);
+
+		await AssertNoneUnsupportedAsync(CapabilityKinds.AiAgentProvider, ProviderCapabilityId.LocalId);
 	}
 
 	[Test]

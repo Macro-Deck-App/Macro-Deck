@@ -44,6 +44,9 @@ public class IntegrationsController : ControllerBase
 		IUiTransportMessageHandler<GetIntegrationEmailInboxesRequest, GetIntegrationEmailInboxesResponse>
 		_getEmailInboxes;
 
+	private readonly IUiTransportMessageHandler<GetIntegrationAiAgentsRequest, GetIntegrationAiAgentsResponse>
+		_getAiAgents;
+
 	private readonly IConfigFlowManager _configFlows;
 
 	public IntegrationsController(
@@ -63,6 +66,7 @@ public class IntegrationsController : ControllerBase
 		IUiTransportMessageHandler<GetIntegrationCalendarsRequest, GetIntegrationCalendarsResponse> getCalendars,
 		IUiTransportMessageHandler<GetIntegrationEmailInboxesRequest, GetIntegrationEmailInboxesResponse>
 			getEmailInboxes,
+		IUiTransportMessageHandler<GetIntegrationAiAgentsRequest, GetIntegrationAiAgentsResponse> getAiAgents,
 		IConfigFlowManager configFlows)
 	{
 		_configFlows = configFlows;
@@ -80,6 +84,7 @@ public class IntegrationsController : ControllerBase
 		_getBatteries = getBatteries;
 		_getCalendars = getCalendars;
 		_getEmailInboxes = getEmailInboxes;
+		_getAiAgents = getAiAgents;
 	}
 
 	[HttpGet]
@@ -223,5 +228,11 @@ public class IntegrationsController : ControllerBase
 	public Task<GetIntegrationEmailInboxesResponse> GetEmailInboxes(string id, CancellationToken ct)
 	{
 		return _getEmailInboxes.Handle(new GetIntegrationEmailInboxesRequest { IntegrationId = id }, ct).AsTask();
+	}
+
+	[HttpGet("{id}/ai-agents")]
+	public Task<GetIntegrationAiAgentsResponse> GetAiAgents(string id, CancellationToken ct)
+	{
+		return _getAiAgents.Handle(new GetIntegrationAiAgentsRequest { IntegrationId = id }, ct).AsTask();
 	}
 }
