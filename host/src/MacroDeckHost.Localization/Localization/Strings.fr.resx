@@ -26890,6 +26890,36 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
   <data name="Integrations.Batteries.Variables.Health" xml:space="preserve">
     <value>Santé de la batterie de {device}</value>
   </data>
+  <data name="Integrations.AiAgents.Variables.OpenRequests" xml:space="preserve">
+    <value>{agent}: demandes en attente</value>
+  </data>
+  <data name="Integrations.AiAgents.Variables.OpenApprovals" xml:space="preserve">
+    <value>{agent}: approbations en attente</value>
+  </data>
+  <data name="Integrations.AiAgents.Variables.OpenQuestions" xml:space="preserve">
+    <value>{agent}: questions en attente</value>
+  </data>
+  <data name="Integrations.AiAgents.Variables.RunningSessions" xml:space="preserve">
+    <value>{agent}: sessions en cours</value>
+  </data>
+  <data name="Integrations.AiAgents.Variables.WaitingSessions" xml:space="preserve">
+    <value>{agent}: sessions qui t'attendent</value>
+  </data>
+  <data name="Integrations.AiAgents.Variables.LimitWithScope" xml:space="preserve">
+    <value>{limit} ({scope})</value>
+  </data>
+  <data name="Integrations.AiAgents.Variables.LimitUsed" xml:space="preserve">
+    <value>{agent} · {limit}: utilisé</value>
+  </data>
+  <data name="Integrations.AiAgents.Variables.LimitRemaining" xml:space="preserve">
+    <value>{agent} · {limit}: restant</value>
+  </data>
+  <data name="Integrations.AiAgents.Variables.LimitResetsIn" xml:space="preserve">
+    <value>{agent} · {limit}: minutes avant la réinitialisation</value>
+  </data>
+  <data name="Integrations.AiAgents.Variables.LimitCurrent" xml:space="preserve">
+    <value>{agent} · {limit}: à jour</value>
+  </data>
   <data name="Integrations.Capability.AiAgentProvider" xml:space="preserve">
     <value>Agents IA</value>
   </data>

@@ -77,3 +77,8 @@ The widgets take the colour of the integration for running sessions, rings and b
 
 When an integration is not connected, its widgets keep the last known sessions and limits and mark them as
 **Not connected**. Limits turn gray and, where there is room, show when they were last updated.
+
+## Variables
+
+Macro Deck keeps variables with the open requests, the running and waiting sessions and every usage limit,
+so a key or an automation can react to them. See [AI agent variables](/guide/variables/#ai-agent-variables).

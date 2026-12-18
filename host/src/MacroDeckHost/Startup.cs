@@ -406,6 +406,7 @@ public class Startup
 		services.AddHostedService<PluginDeviceSessionWatcher>();
 		services.AddHostedService<PluginBatterySessionWatcher>();
 		services.AddHostedService<BatteryVariablePublisher>();
+		services.AddHostedService<AiAgentVariablePublisher>();
 		services.AddHostedService<IconPackInitializerBackgroundService>();
 		services.AddHostedService<IconProcessingBackgroundService>();
 		services.AddHostedService<IconMasterHashBackfillBackgroundService>();
