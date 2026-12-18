@@ -1,6 +1,7 @@
 using System.Text.Json;
 using MacroDeck.Plugin.Protocol.Capabilities;
 using MacroDeck.Plugin.Protocol.Capabilities.Actions;
+using MacroDeck.Plugin.Protocol.Capabilities.AiAgents;
 using MacroDeck.Plugin.Protocol.Capabilities.Calendar;
 using MacroDeck.Plugin.Protocol.Capabilities.EmailInbox;
 using MacroDeck.Plugin.Protocol.Capabilities.Migration;
@@ -165,6 +166,30 @@ public class RemotePluginSnapshotRefresherTests
 			Assert.That(result.Snapshot.EmailInboxes.Select(inbox => inbox.Id), Is.EqualTo(new[] { "work", "home" }));
 			Assert.That(result.Snapshot.EmailInboxProviderName, Is.EqualTo("Example Mail"));
 			Assert.That(result.Previous!.EmailInboxes.Select(inbox => inbox.Id), Is.EqualTo(new[] { "work" }));
+		});
+	}
+
+	[Test]
+	public async Task RefreshKindAsync_for_ai_agents_rereads_what_the_plugin_supports()
+	{
+		var invoker = new RecordingInvoker
+		{
+			Result = new AiAgentDescribePayload { ProviderName = "Agent", Features = ["sessions", "usage"] }
+		};
+		var store = new InMemorySnapshotStore();
+		await store.SaveAsync(RemotePluginCapabilitySnapshot.Empty(PluginId) with { AiAgentFeatures = ["usage"] });
+		var refresher = new RemotePluginSnapshotRefresher(invoker, store);
+
+		var result = await refresher.RefreshKindAsync(PluginId,
+			CapabilityKinds.AiAgentProvider,
+			CancellationToken.None);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(invoker.LastRequest!.Operation, Is.EqualTo(CapabilityOperations.AiAgentProvider.Describe));
+			Assert.That(result.Snapshot.AiAgentProviderName, Is.EqualTo("Agent"));
+			Assert.That(result.Snapshot.AiAgentFeatures, Is.EqualTo(new[] { "sessions", "usage" }));
+			Assert.That(result.Previous!.AiAgentFeatures, Is.EqualTo(new[] { "usage" }));
 		});
 	}
 

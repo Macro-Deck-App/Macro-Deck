@@ -1,5 +1,6 @@
 using MacroDeck.Plugin.Hosting.Capabilities;
 using MacroDeck.Plugin.Hosting.Capabilities.Actions;
+using MacroDeck.Plugin.Hosting.Capabilities.AiAgents;
 using MacroDeck.Plugin.Hosting.Capabilities.BatteryProvider;
 using MacroDeck.Plugin.Hosting.Capabilities.Calendar;
 using MacroDeck.Plugin.Hosting.Capabilities.CompanionDeviceEntries;
@@ -21,6 +22,7 @@ using MacroDeck.Plugin.Hosting.Capabilities.VirtualProfiles;
 using MacroDeck.Plugin.Hosting.Capabilities.Migration;
 using MacroDeck.Plugin.Hosting.Capabilities.Weather;
 using MacroDeck.Sdk;
+using MacroDeck.Sdk.AiAgents;
 using MacroDeck.Sdk.Batteries;
 using MacroDeck.Sdk.Calendar;
 using MacroDeck.Sdk.Companion;
@@ -196,6 +198,11 @@ internal static class MacroDeckServiceCollectionExtensions
 		if (typeof(IEmailInboxProvider).IsAssignableFrom(typeof(TIntegration)))
 		{
 			services.TryAddEnumerable(ServiceDescriptor.Singleton<ICapabilityHandler, EmailInboxCapabilityHandler>());
+		}
+
+		if (typeof(IAiAgentProvider).IsAssignableFrom(typeof(TIntegration)))
+		{
+			services.TryAddEnumerable(ServiceDescriptor.Singleton<ICapabilityHandler, AiAgentCapabilityHandler>());
 		}
 
 		if (typeof(IMigrationProvider).IsAssignableFrom(typeof(TIntegration)))

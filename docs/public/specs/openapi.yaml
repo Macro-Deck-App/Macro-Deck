@@ -89,6 +89,16 @@ x-macrodeck-limits:
   maxEmailSenderLength: 320
   maxEmailInboxes: 32
   maxEmailMessages: 50
+  maxAiAgentReplyBytes: 196608
+  maxAiAgentSessions: 100
+  maxAiAgentRequests: 50
+  maxAiAgentRequestOptions: 20
+  maxAiAgentUsageAccounts: 32
+  maxAiAgentUsageLimits: 32
+  maxAiAgentNameLength: 200
+  maxAiAgentTextLength: 1000
+  maxAiAgentRequestMessageLength: 8000
+  maxAiAgentInputLength: 8000
   maxWidgetDataBytes: 65536
   maxOwnedWidgetListBytes: 196608
   maxWidgetDataWritesPerSecond: 2
@@ -143,6 +153,7 @@ x-macrodeck-capability-kinds:
   - config-entries
   - battery-provider
   - email-inbox
+  - ai-agent-provider
   - companion-device-entries
 
 # Drift anchor: MacroDeck.Plugin.Protocol.Compatibility.PluginCompatibilityStates.All (ascending severity)

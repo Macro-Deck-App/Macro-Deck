@@ -30,6 +30,24 @@ public class ProtocolLimitsTests
 	}
 
 	[Test]
+	public void An_ai_agent_reply_fits_one_message_with_room_for_its_envelope()
+	{
+		Assert.That(ProtocolLimits.MaxAiAgentReplyBytes, Is.LessThan(ProtocolLimits.MaxMessageBytes));
+	}
+
+	[Test]
+	public void One_ai_agent_request_at_every_field_cap_fits_its_byte_budget_even_in_three_byte_characters()
+	{
+		const int options = ProtocolLimits.MaxAiAgentRequestOptions
+			* (ProtocolLimits.MaxAiAgentNameLength + ProtocolLimits.MaxAiAgentTextLength);
+		const int characters = ProtocolLimits.MaxAiAgentRequestMessageLength
+			+ 2 * ProtocolLimits.MaxAiAgentNameLength
+			+ options;
+
+		Assert.That(3 * characters, Is.LessThan(ProtocolLimits.MaxAiAgentReplyBytes));
+	}
+
+	[Test]
 	public void An_email_inbox_reply_fits_one_message_with_room_for_its_envelope()
 	{
 		Assert.That(ProtocolLimits.MaxEmailInboxReplyBytes, Is.LessThan(ProtocolLimits.MaxMessageBytes));

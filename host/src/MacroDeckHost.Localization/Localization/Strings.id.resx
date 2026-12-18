@@ -25960,6 +25960,9 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
   <data name="Integrations.AdGuardHome.Widget.Description" xml:space="preserve">
     <value>Menampilkan status perlindungan dan statistik instans AdGuard Home, dengan tombol untuk menjeda perlindungan.</value>
   </data>
+  <data name="Integrations.AiAgents.Name" xml:space="preserve">
+    <value>Agen AI</value>
+  </data>
   <data name="Widgets.AdGuardHome.Name" xml:space="preserve">
     <value>AdGuard Home</value>
   </data>
@@ -26098,6 +26101,372 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
   </data>
   <data name="Widgets.AdGuardHome.Off" xml:space="preserve">
     <value>Mati</value>
+  </data>
+  <data name="Widgets.AiAgents.Amount.Billion" xml:space="preserve">
+    <value>{value} M</value>
+  </data>
+  <data name="Widgets.AiAgents.Amount.Million" xml:space="preserve">
+    <value>{value} jt</value>
+  </data>
+  <data name="Widgets.AiAgents.Amount.Of" xml:space="preserve">
+    <value>{amount} / {limit}</value>
+  </data>
+  <data name="Widgets.AiAgents.Amount.Thousand" xml:space="preserve">
+    <value>{value} rb</value>
+  </data>
+  <data name="Widgets.AiAgents.Amount.WithUnit" xml:space="preserve">
+    <value>{amount} {unit}</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Accounts" xml:space="preserve">
+    <value>Akun</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.AllowAnswers" xml:space="preserve">
+    <value>Izinkan menjawab dan mengontrol</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.AllowAnswersDescription" xml:space="preserve">
+    <value>Jika dinonaktifkan, widget hanya menampilkan sesi dan permintaan. Widget tidak bisa dipakai untuk menjawab, mengirim prompt, atau menghentikan, menjeda, dan melanjutkan sesi.</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.FirstLimit" xml:space="preserve">
+    <value>Batas pertama yang tersedia</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Kinds" xml:space="preserve">
+    <value>Jenis</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.LeaveEmpty" xml:space="preserve">
+    <value>Biarkan kosong untuk menampilkan semua.</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Limit" xml:space="preserve">
+    <value>Batas</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Missing" xml:space="preserve">
+    <value>Saat ini tidak tersedia</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.NoProvidersHint" xml:space="preserve">
+    <value>Belum ada agen AI yang terhubung. Instal dulu plugin yang menghubungkannya.</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Option" xml:space="preserve">
+    <value>{name} ({source})</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Project" xml:space="preserve">
+    <value>Proyek</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.ProjectDescription" xml:space="preserve">
+    <value>Hanya tampilkan sesi yang proyeknya memuat teks ini.</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Providers" xml:space="preserve">
+    <value>Penyedia</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Agents" xml:space="preserve">
+    <value>Agen</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Session" xml:space="preserve">
+    <value>Sesi</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.SessionMode" xml:space="preserve">
+    <value>Tampilkan</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.SessionModeChosen" xml:space="preserve">
+    <value>Satu sesi pilihan</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.SessionModeFilter" xml:space="preserve">
+    <value>Sesi yang cocok dengan filter</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.ShowFinished" xml:space="preserve">
+    <value>Tampilkan sesi yang sudah selesai</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Statuses" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Style" xml:space="preserve">
+    <value>Gaya</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.StyleBar" xml:space="preserve">
+    <value>Bilah</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.StyleRing" xml:space="preserve">
+    <value>Cincin</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Value" xml:space="preserve">
+    <value>Nilai</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.ValueRemaining" xml:space="preserve">
+    <value>Tersisa</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.ValueUsed" xml:space="preserve">
+    <value>Terpakai</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Activity" xml:space="preserve">
+    <value>Aktivitas</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Agent" xml:space="preserve">
+    <value>Agen</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.AnswerPlaceholder" xml:space="preserve">
+    <value>Jawaban</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Approve" xml:space="preserve">
+    <value>Setujui</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Deny" xml:space="preserve">
+    <value>Tolak</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Directory" xml:space="preserve">
+    <value>Folder kerja</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Dismiss" xml:space="preserve">
+    <value>Tutup</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.LastActivity" xml:space="preserve">
+    <value>Aktivitas terakhir</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Model" xml:space="preserve">
+    <value>Model</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.OpenRequest" xml:space="preserve">
+    <value>Buka permintaan</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Pause" xml:space="preserve">
+    <value>Jeda</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Project" xml:space="preserve">
+    <value>Proyek</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.PromptPlaceholder" xml:space="preserve">
+    <value>Kirim prompt</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.RequestGone" xml:space="preserve">
+    <value>Permintaan ini tidak lagi menunggu jawaban.</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.RequestTitle" xml:space="preserve">
+    <value>Permintaan Agen AI</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Resume" xml:space="preserve">
+    <value>Lanjutkan</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.SelectBetween" xml:space="preserve">
+    <value>Pilih antara {min} dan {max} opsi.</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Sending" xml:space="preserve">
+    <value>Mengirim…</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.SendPrompt" xml:space="preserve">
+    <value>Kirim</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.SessionDetails" xml:space="preserve">
+    <value>Detail sesi</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.SessionGone" xml:space="preserve">
+    <value>Sesi ini tidak lagi tersedia.</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.SessionTitle" xml:space="preserve">
+    <value>Sesi Agen AI</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Started" xml:space="preserve">
+    <value>Dimulai</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Stop" xml:space="preserve">
+    <value>Hentikan</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Submit" xml:space="preserve">
+    <value>Kirim jawaban</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Truncated" xml:space="preserve">
+    <value>Permintaan ini dipersingkat. Periksa permintaan lengkap di agen sebelum menjawab.</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Type" xml:space="preserve">
+    <value>Jenis</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.UnknownKind" xml:space="preserve">
+    <value>Jenis permintaan ini tidak bisa dijawab di Macro Deck.</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.ViewOnly" xml:space="preserve">
+    <value>Menjawab dan mengontrol dinonaktifkan untuk widget ini.</value>
+  </data>
+  <data name="Widgets.AiAgents.Disconnected" xml:space="preserve">
+    <value>Tidak terhubung</value>
+  </data>
+  <data name="Widgets.AiAgents.ExpiresIn" xml:space="preserve">
+    <value>Berakhir dalam {duration}</value>
+  </data>
+  <data name="Widgets.AiAgents.Kind.Autonomous" xml:space="preserve">
+    <value>Otonom</value>
+  </data>
+  <data name="Widgets.AiAgents.Kind.BackgroundTask" xml:space="preserve">
+    <value>Tugas latar belakang</value>
+  </data>
+  <data name="Widgets.AiAgents.Kind.Chat" xml:space="preserve">
+    <value>Obrolan</value>
+  </data>
+  <data name="Widgets.AiAgents.Kind.Coding" xml:space="preserve">
+    <value>Pemrograman</value>
+  </data>
+  <data name="Widgets.AiAgents.Kind.Other" xml:space="preserve">
+    <value>Lainnya</value>
+  </data>
+  <data name="Widgets.AiAgents.LeftLabel" xml:space="preserve">
+    <value>tersisa</value>
+  </data>
+  <data name="Widgets.AiAgents.LimitUnavailable" xml:space="preserve">
+    <value>Batas ini saat ini tidak tersedia</value>
+  </data>
+  <data name="Widgets.AiAgents.MoreRequests" xml:space="preserve">
+    <value>Permintaan yang menunggu lebih banyak daripada yang bisa ditampilkan di sini.</value>
+  </data>
+  <data name="Widgets.AiAgents.NextSession" xml:space="preserve">
+    <value>Sesi berikutnya</value>
+  </data>
+  <data name="Widgets.AiAgents.NoMatch" xml:space="preserve">
+    <value>Tidak ada sesi yang cocok</value>
+  </data>
+  <data name="Widgets.AiAgents.NoProviders" xml:space="preserve">
+    <value>Tidak ada agen AI yang terhubung</value>
+  </data>
+  <data name="Widgets.AiAgents.NoSessions" xml:space="preserve">
+    <value>Tidak ada sesi aktif</value>
+  </data>
+  <data name="Widgets.AiAgents.NoUsage" xml:space="preserve">
+    <value>Tidak ada informasi penggunaan</value>
+  </data>
+  <data name="Widgets.AiAgents.OpenRequests.One" xml:space="preserve">
+    <value>{count} permintaan terbuka</value>
+  </data>
+  <data name="Widgets.AiAgents.OpenRequests.Other" xml:space="preserve">
+    <value>{count} permintaan terbuka</value>
+  </data>
+  <data name="Widgets.AiAgents.Overview.Description" xml:space="preserve">
+    <value>Menampilkan sesi agen AI, apa yang sedang dikerjakan, dan mana yang menunggu jawaban.</value>
+  </data>
+  <data name="Widgets.AiAgents.Overview.Name" xml:space="preserve">
+    <value>Ikhtisar Agen AI</value>
+  </data>
+  <data name="Widgets.AiAgents.PercentLeft" xml:space="preserve">
+    <value>{percent}% tersisa</value>
+  </data>
+  <data name="Widgets.AiAgents.PercentUsed" xml:space="preserve">
+    <value>{percent}% terpakai</value>
+  </data>
+  <data name="Widgets.AiAgents.ResetsIn" xml:space="preserve">
+    <value>Diatur ulang dalam {duration}</value>
+  </data>
+  <data name="Widgets.AiAgents.Result.Answered" xml:space="preserve">
+    <value>Jawaban telah dikirim.</value>
+  </data>
+  <data name="Widgets.AiAgents.Result.Controlled" xml:space="preserve">
+    <value>Agen menerimanya.</value>
+  </data>
+  <data name="Widgets.AiAgents.Result.InProgress" xml:space="preserve">
+    <value>Hal lain sedang dikirim.</value>
+  </data>
+  <data name="Widgets.AiAgents.Result.Invalid" xml:space="preserve">
+    <value>Periksa masukan dan coba lagi.</value>
+  </data>
+  <data name="Widgets.AiAgents.Result.NoEffect" xml:space="preserve">
+    <value>Permintaan ini tidak lagi menunggu jawaban. Jawaban tidak berpengaruh.</value>
+  </data>
+  <data name="Widgets.AiAgents.Result.Prompted" xml:space="preserve">
+    <value>Prompt telah dikirim.</value>
+  </data>
+  <data name="Widgets.AiAgents.Result.Rejected" xml:space="preserve">
+    <value>Agen tidak menerimanya.</value>
+  </data>
+  <data name="Widgets.AiAgents.Result.Unavailable" xml:space="preserve">
+    <value>Agen saat ini tidak tersedia.</value>
+  </data>
+  <data name="Widgets.AiAgents.Result.Unconfirmed" xml:space="preserve">
+    <value>Belum jelas apakah ini sampai ke agen. Periksa di sana sebelum mencoba lagi.</value>
+  </data>
+  <data name="Widgets.AiAgents.Sample.Account" xml:space="preserve">
+    <value>Pribadi</value>
+  </data>
+  <data name="Widgets.AiAgents.Sample.Activity" xml:space="preserve">
+    <value>Membaca file yang diubah</value>
+  </data>
+  <data name="Widgets.AiAgents.Sample.Agent" xml:space="preserve">
+    <value>Agen pemrograman</value>
+  </data>
+  <data name="Widgets.AiAgents.Sample.LimitBudget" xml:space="preserve">
+    <value>Anggaran bulanan</value>
+  </data>
+  <data name="Widgets.AiAgents.Sample.LimitSession" xml:space="preserve">
+    <value>Batas 5 jam</value>
+  </data>
+  <data name="Widgets.AiAgents.Sample.LimitWeek" xml:space="preserve">
+    <value>Batas mingguan</value>
+  </data>
+  <data name="Widgets.AiAgents.Sample.Request" xml:space="preserve">
+    <value>Jalankan tes?</value>
+  </data>
+  <data name="Widgets.AiAgents.Sample.SessionDocs" xml:space="preserve">
+    <value>Memperbarui dokumentasi</value>
+  </data>
+  <data name="Widgets.AiAgents.Sample.SessionLogin" xml:space="preserve">
+    <value>Memperbaiki halaman login</value>
+  </data>
+  <data name="Widgets.AiAgents.Sample.SessionTests" xml:space="preserve">
+    <value>Merapikan tes lama</value>
+  </data>
+  <data name="Widgets.AiAgents.Session.Description" xml:space="preserve">
+    <value>Menampilkan satu sesi agen AI dengan status, aktivitas saat ini, dan permintaan yang terbuka.</value>
+  </data>
+  <data name="Widgets.AiAgents.Session.Name" xml:space="preserve">
+    <value>Sesi Agen AI</value>
+  </data>
+  <data name="Widgets.AiAgents.Status.Completed" xml:space="preserve">
+    <value>Selesai</value>
+  </data>
+  <data name="Widgets.AiAgents.Status.Failed" xml:space="preserve">
+    <value>Gagal</value>
+  </data>
+  <data name="Widgets.AiAgents.Status.Idle" xml:space="preserve">
+    <value>Diam</value>
+  </data>
+  <data name="Widgets.AiAgents.Status.Paused" xml:space="preserve">
+    <value>Dijeda</value>
+  </data>
+  <data name="Widgets.AiAgents.Status.Running" xml:space="preserve">
+    <value>Berjalan</value>
+  </data>
+  <data name="Widgets.AiAgents.Status.Stopped" xml:space="preserve">
+    <value>Dihentikan</value>
+  </data>
+  <data name="Widgets.AiAgents.Status.Unknown" xml:space="preserve">
+    <value>Tidak diketahui</value>
+  </data>
+  <data name="Widgets.AiAgents.Status.WaitingForUser" xml:space="preserve">
+    <value>Menunggu jawaban</value>
+  </data>
+  <data name="Widgets.AiAgents.Unit.Credits" xml:space="preserve">
+    <value>Kredit</value>
+  </data>
+  <data name="Widgets.AiAgents.Unit.Messages" xml:space="preserve">
+    <value>Pesan</value>
+  </data>
+  <data name="Widgets.AiAgents.Unit.Requests" xml:space="preserve">
+    <value>Permintaan</value>
+  </data>
+  <data name="Widgets.AiAgents.Unit.Tokens" xml:space="preserve">
+    <value>Token</value>
+  </data>
+  <data name="Widgets.AiAgents.UpdatedAt" xml:space="preserve">
+    <value>Diperbarui: {time}</value>
+  </data>
+  <data name="Widgets.AiAgents.Usage.Description" xml:space="preserve">
+    <value>Menampilkan batas penggunaan akun agen AI dan kapan batas itu diatur ulang.</value>
+  </data>
+  <data name="Widgets.AiAgents.Usage.Name" xml:space="preserve">
+    <value>Penggunaan Agen AI</value>
+  </data>
+  <data name="Widgets.AiAgents.UsageLimit.Description" xml:space="preserve">
+    <value>Menampilkan berapa banyak dari satu batas penggunaan yang terpakai atau tersisa.</value>
+  </data>
+  <data name="Widgets.AiAgents.UsageLimit.Name" xml:space="preserve">
+    <value>Batas Penggunaan Agen AI</value>
+  </data>
+  <data name="Widgets.AiAgents.UsedLabel" xml:space="preserve">
+    <value>terpakai</value>
   </data>
   <data name="Integrations.Steam.Variables.IsPlaying" xml:space="preserve">
     <value>Sedang bermain</value>
@@ -26542,6 +26911,9 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
   </data>
   <data name="Integrations.Batteries.Variables.Health" xml:space="preserve">
     <value>Kesehatan baterai {device}</value>
+  </data>
+  <data name="Integrations.Capability.AiAgentProvider" xml:space="preserve">
+    <value>Agen AI</value>
   </data>
   <data name="WebClient.Widgets.Battery.Name" xml:space="preserve">
     <value>Baterai</value>
@@ -27605,6 +27977,24 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
   </data>
   <data name="Integrations.Clipboard.Variables.Text" xml:space="preserve">
     <value>Teks papan klip</value>
+  </data>
+  <data name="Integrations.Detail.AiAgents.EmptyHeading" xml:space="preserve">
+    <value>Tidak ada yang ditampilkan</value>
+  </data>
+  <data name="Integrations.Detail.AiAgents.EmptyMessage" xml:space="preserve">
+    <value>Integrasi ini saat ini tidak melaporkan sesi atau penggunaan.</value>
+  </data>
+  <data name="Integrations.Detail.AiAgents.Loading" xml:space="preserve">
+    <value>Memuat agen AI…</value>
+  </data>
+  <data name="Integrations.Detail.AiAgents.ResetsAt" xml:space="preserve">
+    <value>Diatur ulang: {time}</value>
+  </data>
+  <data name="Integrations.Detail.AiAgents.SessionsHeading" xml:space="preserve">
+    <value>Sesi</value>
+  </data>
+  <data name="Integrations.Detail.AiAgents.UsageHeading" xml:space="preserve">
+    <value>Penggunaan</value>
   </data>
   <data name="Integrations.Jira.Config.UnknownStep" xml:space="preserve">
     <value>Langkah penyiapan ini tidak dikenal. Mulai penyiapan lagi.</value>

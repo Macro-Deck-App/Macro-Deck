@@ -25960,6 +25960,9 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
   <data name="Integrations.AdGuardHome.Widget.Description" xml:space="preserve">
     <value>Bir AdGuard Home örneğinin koruma durumunu ve istatistiklerini, korumayı duraklatmak için düğmelerle birlikte gösterir.</value>
   </data>
+  <data name="Integrations.AiAgents.Name" xml:space="preserve">
+    <value>Yapay zekâ ajanları</value>
+  </data>
   <data name="Widgets.AdGuardHome.Name" xml:space="preserve">
     <value>AdGuard Home</value>
   </data>
@@ -26098,6 +26101,372 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
   </data>
   <data name="Widgets.AdGuardHome.Off" xml:space="preserve">
     <value>Kapalı</value>
+  </data>
+  <data name="Widgets.AiAgents.Amount.Billion" xml:space="preserve">
+    <value>{value} Mr</value>
+  </data>
+  <data name="Widgets.AiAgents.Amount.Million" xml:space="preserve">
+    <value>{value} Mn</value>
+  </data>
+  <data name="Widgets.AiAgents.Amount.Of" xml:space="preserve">
+    <value>{amount} / {limit}</value>
+  </data>
+  <data name="Widgets.AiAgents.Amount.Thousand" xml:space="preserve">
+    <value>{value} B</value>
+  </data>
+  <data name="Widgets.AiAgents.Amount.WithUnit" xml:space="preserve">
+    <value>{amount} {unit}</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Accounts" xml:space="preserve">
+    <value>Hesaplar</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.AllowAnswers" xml:space="preserve">
+    <value>Yanıtlamaya ve denetime izin ver</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.AllowAnswersDescription" xml:space="preserve">
+    <value>Kapalıyken widget yalnızca oturumları ve istekleri gösterir. Buradan yanıt veremez, istem gönderemez, oturumu durduramaz, duraklatamaz veya sürdüremezsiniz.</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.FirstLimit" xml:space="preserve">
+    <value>Kullanılabilir ilk sınır</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Kinds" xml:space="preserve">
+    <value>Türler</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.LeaveEmpty" xml:space="preserve">
+    <value>Tümünü göstermek için boş bırakın.</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Limit" xml:space="preserve">
+    <value>Sınır</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Missing" xml:space="preserve">
+    <value>Şu anda kullanılamıyor</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.NoProvidersHint" xml:space="preserve">
+    <value>Henüz bağlı bir yapay zekâ ajanı yok. Önce ajan bağlayan bir eklenti yükleyin.</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Option" xml:space="preserve">
+    <value>{name} ({source})</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Project" xml:space="preserve">
+    <value>Proje</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.ProjectDescription" xml:space="preserve">
+    <value>Yalnızca projesi bu metni içeren oturumları göster.</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Providers" xml:space="preserve">
+    <value>Sağlayıcılar</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Agents" xml:space="preserve">
+    <value>Ajanlar</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Session" xml:space="preserve">
+    <value>Oturum</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.SessionMode" xml:space="preserve">
+    <value>Göster</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.SessionModeChosen" xml:space="preserve">
+    <value>Seçilen bir oturum</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.SessionModeFilter" xml:space="preserve">
+    <value>Filtreyle eşleşen oturumlar</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.ShowFinished" xml:space="preserve">
+    <value>Biten oturumları göster</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Statuses" xml:space="preserve">
+    <value>Durum</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Style" xml:space="preserve">
+    <value>Stil</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.StyleBar" xml:space="preserve">
+    <value>Çubuk</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.StyleRing" xml:space="preserve">
+    <value>Halka</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.Value" xml:space="preserve">
+    <value>Değer</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.ValueRemaining" xml:space="preserve">
+    <value>Kalan</value>
+  </data>
+  <data name="Widgets.AiAgents.Config.ValueUsed" xml:space="preserve">
+    <value>Kullanılan</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Activity" xml:space="preserve">
+    <value>Etkinlik</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Agent" xml:space="preserve">
+    <value>Ajan</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.AnswerPlaceholder" xml:space="preserve">
+    <value>Yanıtınız</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Approve" xml:space="preserve">
+    <value>Onayla</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Deny" xml:space="preserve">
+    <value>Reddet</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Directory" xml:space="preserve">
+    <value>Çalışma klasörü</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Dismiss" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.LastActivity" xml:space="preserve">
+    <value>Son etkinlik</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Model" xml:space="preserve">
+    <value>Model</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.OpenRequest" xml:space="preserve">
+    <value>İsteği aç</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Pause" xml:space="preserve">
+    <value>Duraklat</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Project" xml:space="preserve">
+    <value>Proje</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.PromptPlaceholder" xml:space="preserve">
+    <value>İstem gönderin</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.RequestGone" xml:space="preserve">
+    <value>Bu istek artık beklemiyor.</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.RequestTitle" xml:space="preserve">
+    <value>Yapay zekâ ajanı isteği</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Resume" xml:space="preserve">
+    <value>Sürdür</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.SelectBetween" xml:space="preserve">
+    <value>{min} ile {max} arasında seçenek seçin.</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Sending" xml:space="preserve">
+    <value>Gönderiliyor…</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.SendPrompt" xml:space="preserve">
+    <value>Gönder</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.SessionDetails" xml:space="preserve">
+    <value>Oturum ayrıntıları</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.SessionGone" xml:space="preserve">
+    <value>Bu oturum artık kullanılamıyor.</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.SessionTitle" xml:space="preserve">
+    <value>Yapay zekâ ajanı oturumu</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Started" xml:space="preserve">
+    <value>Başlangıç</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Status" xml:space="preserve">
+    <value>Durum</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Stop" xml:space="preserve">
+    <value>Durdur</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Submit" xml:space="preserve">
+    <value>Yanıtı gönder</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Truncated" xml:space="preserve">
+    <value>Bu istek kısaltıldı. Yanıtlamadan önce ajandaki tam isteği inceleyin.</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.Type" xml:space="preserve">
+    <value>Tür</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.UnknownKind" xml:space="preserve">
+    <value>Bu tür istekler Macro Deck içinde yanıtlanamaz.</value>
+  </data>
+  <data name="Widgets.AiAgents.Dialog.ViewOnly" xml:space="preserve">
+    <value>Bu widget için yanıtlama ve denetim kapalı.</value>
+  </data>
+  <data name="Widgets.AiAgents.Disconnected" xml:space="preserve">
+    <value>Bağlı değil</value>
+  </data>
+  <data name="Widgets.AiAgents.ExpiresIn" xml:space="preserve">
+    <value>Sona erme: {duration} sonra</value>
+  </data>
+  <data name="Widgets.AiAgents.Kind.Autonomous" xml:space="preserve">
+    <value>Otonom</value>
+  </data>
+  <data name="Widgets.AiAgents.Kind.BackgroundTask" xml:space="preserve">
+    <value>Arka plan görevi</value>
+  </data>
+  <data name="Widgets.AiAgents.Kind.Chat" xml:space="preserve">
+    <value>Sohbet</value>
+  </data>
+  <data name="Widgets.AiAgents.Kind.Coding" xml:space="preserve">
+    <value>Kodlama</value>
+  </data>
+  <data name="Widgets.AiAgents.Kind.Other" xml:space="preserve">
+    <value>Diğer</value>
+  </data>
+  <data name="Widgets.AiAgents.LeftLabel" xml:space="preserve">
+    <value>kaldı</value>
+  </data>
+  <data name="Widgets.AiAgents.LimitUnavailable" xml:space="preserve">
+    <value>Bu sınır şu anda kullanılamıyor</value>
+  </data>
+  <data name="Widgets.AiAgents.MoreRequests" xml:space="preserve">
+    <value>Burada gösterilebilecekten daha fazla istek bekliyor.</value>
+  </data>
+  <data name="Widgets.AiAgents.NextSession" xml:space="preserve">
+    <value>Sonraki oturum</value>
+  </data>
+  <data name="Widgets.AiAgents.NoMatch" xml:space="preserve">
+    <value>Eşleşen oturum yok</value>
+  </data>
+  <data name="Widgets.AiAgents.NoProviders" xml:space="preserve">
+    <value>Bağlı yapay zekâ ajanı yok</value>
+  </data>
+  <data name="Widgets.AiAgents.NoSessions" xml:space="preserve">
+    <value>Etkin oturum yok</value>
+  </data>
+  <data name="Widgets.AiAgents.NoUsage" xml:space="preserve">
+    <value>Kullanım bilgisi yok</value>
+  </data>
+  <data name="Widgets.AiAgents.OpenRequests.One" xml:space="preserve">
+    <value>{count} açık istek</value>
+  </data>
+  <data name="Widgets.AiAgents.OpenRequests.Other" xml:space="preserve">
+    <value>{count} açık istek</value>
+  </data>
+  <data name="Widgets.AiAgents.Overview.Description" xml:space="preserve">
+    <value>Yapay zekâ ajanlarınızın oturumlarını, ne yaptıklarını ve hangilerinin sizi beklediğini gösterir.</value>
+  </data>
+  <data name="Widgets.AiAgents.Overview.Name" xml:space="preserve">
+    <value>Yapay zekâ ajanları: genel bakış</value>
+  </data>
+  <data name="Widgets.AiAgents.PercentLeft" xml:space="preserve">
+    <value>%{percent} kaldı</value>
+  </data>
+  <data name="Widgets.AiAgents.PercentUsed" xml:space="preserve">
+    <value>%{percent} kullanıldı</value>
+  </data>
+  <data name="Widgets.AiAgents.ResetsIn" xml:space="preserve">
+    <value>Sıfırlama: {duration} sonra</value>
+  </data>
+  <data name="Widgets.AiAgents.Result.Answered" xml:space="preserve">
+    <value>Yanıtınız gönderildi.</value>
+  </data>
+  <data name="Widgets.AiAgents.Result.Controlled" xml:space="preserve">
+    <value>Ajan bunu kabul etti.</value>
+  </data>
+  <data name="Widgets.AiAgents.Result.InProgress" xml:space="preserve">
+    <value>Zaten başka bir şey gönderiliyor.</value>
+  </data>
+  <data name="Widgets.AiAgents.Result.Invalid" xml:space="preserve">
+    <value>Girdinizi kontrol edip yeniden deneyin.</value>
+  </data>
+  <data name="Widgets.AiAgents.Result.NoEffect" xml:space="preserve">
+    <value>Bu istek artık beklemiyor. Yanıtınızın bir etkisi olmadı.</value>
+  </data>
+  <data name="Widgets.AiAgents.Result.Prompted" xml:space="preserve">
+    <value>İsteminiz gönderildi.</value>
+  </data>
+  <data name="Widgets.AiAgents.Result.Rejected" xml:space="preserve">
+    <value>Ajan bunu kabul etmedi.</value>
+  </data>
+  <data name="Widgets.AiAgents.Result.Unavailable" xml:space="preserve">
+    <value>Ajan şu anda kullanılamıyor.</value>
+  </data>
+  <data name="Widgets.AiAgents.Result.Unconfirmed" xml:space="preserve">
+    <value>Bunun ajana ulaşıp ulaşmadığı belli değil. Yeniden denemeden önce orada kontrol edin.</value>
+  </data>
+  <data name="Widgets.AiAgents.Sample.Account" xml:space="preserve">
+    <value>Kişisel</value>
+  </data>
+  <data name="Widgets.AiAgents.Sample.Activity" xml:space="preserve">
+    <value>Değişen dosyaları okuyor</value>
+  </data>
+  <data name="Widgets.AiAgents.Sample.Agent" xml:space="preserve">
+    <value>Kodlama ajanı</value>
+  </data>
+  <data name="Widgets.AiAgents.Sample.LimitBudget" xml:space="preserve">
+    <value>Aylık bütçe</value>
+  </data>
+  <data name="Widgets.AiAgents.Sample.LimitSession" xml:space="preserve">
+    <value>5 saatlik sınır</value>
+  </data>
+  <data name="Widgets.AiAgents.Sample.LimitWeek" xml:space="preserve">
+    <value>Haftalık sınır</value>
+  </data>
+  <data name="Widgets.AiAgents.Sample.Request" xml:space="preserve">
+    <value>Testler çalıştırılsın mı?</value>
+  </data>
+  <data name="Widgets.AiAgents.Sample.SessionDocs" xml:space="preserve">
+    <value>Belgeleri güncelle</value>
+  </data>
+  <data name="Widgets.AiAgents.Sample.SessionLogin" xml:space="preserve">
+    <value>Giriş sayfasını düzelt</value>
+  </data>
+  <data name="Widgets.AiAgents.Sample.SessionTests" xml:space="preserve">
+    <value>Eski testleri temizle</value>
+  </data>
+  <data name="Widgets.AiAgents.Session.Description" xml:space="preserve">
+    <value>Bir yapay zekâ ajanı oturumunu durumu, geçerli etkinliği ve açık istekleriyle gösterir.</value>
+  </data>
+  <data name="Widgets.AiAgents.Session.Name" xml:space="preserve">
+    <value>Yapay zekâ ajanları: oturum</value>
+  </data>
+  <data name="Widgets.AiAgents.Status.Completed" xml:space="preserve">
+    <value>Tamamlandı</value>
+  </data>
+  <data name="Widgets.AiAgents.Status.Failed" xml:space="preserve">
+    <value>Başarısız</value>
+  </data>
+  <data name="Widgets.AiAgents.Status.Idle" xml:space="preserve">
+    <value>Boşta</value>
+  </data>
+  <data name="Widgets.AiAgents.Status.Paused" xml:space="preserve">
+    <value>Duraklatıldı</value>
+  </data>
+  <data name="Widgets.AiAgents.Status.Running" xml:space="preserve">
+    <value>Çalışıyor</value>
+  </data>
+  <data name="Widgets.AiAgents.Status.Stopped" xml:space="preserve">
+    <value>Durduruldu</value>
+  </data>
+  <data name="Widgets.AiAgents.Status.Unknown" xml:space="preserve">
+    <value>Bilinmiyor</value>
+  </data>
+  <data name="Widgets.AiAgents.Status.WaitingForUser" xml:space="preserve">
+    <value>Sizi bekliyor</value>
+  </data>
+  <data name="Widgets.AiAgents.Unit.Credits" xml:space="preserve">
+    <value>Krediler</value>
+  </data>
+  <data name="Widgets.AiAgents.Unit.Messages" xml:space="preserve">
+    <value>Mesajlar</value>
+  </data>
+  <data name="Widgets.AiAgents.Unit.Requests" xml:space="preserve">
+    <value>İstekler</value>
+  </data>
+  <data name="Widgets.AiAgents.Unit.Tokens" xml:space="preserve">
+    <value>Jetonlar</value>
+  </data>
+  <data name="Widgets.AiAgents.UpdatedAt" xml:space="preserve">
+    <value>Güncelleme: {time}</value>
+  </data>
+  <data name="Widgets.AiAgents.Usage.Description" xml:space="preserve">
+    <value>Yapay zekâ ajanı hesaplarınızın kullanım sınırlarını ve ne zaman sıfırlanacaklarını gösterir.</value>
+  </data>
+  <data name="Widgets.AiAgents.Usage.Name" xml:space="preserve">
+    <value>Yapay zekâ ajanları: kullanım</value>
+  </data>
+  <data name="Widgets.AiAgents.UsageLimit.Description" xml:space="preserve">
+    <value>Bir kullanım sınırının ne kadarının kullanıldığını veya kaldığını gösterir.</value>
+  </data>
+  <data name="Widgets.AiAgents.UsageLimit.Name" xml:space="preserve">
+    <value>Yapay zekâ ajanları: kullanım sınırı</value>
+  </data>
+  <data name="Widgets.AiAgents.UsedLabel" xml:space="preserve">
+    <value>kullanıldı</value>
   </data>
   <data name="Integrations.Steam.Variables.IsPlaying" xml:space="preserve">
     <value>Bir oyun oynuyor</value>
@@ -26542,6 +26911,9 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
   </data>
   <data name="Integrations.Batteries.Variables.Health" xml:space="preserve">
     <value>{device} pil sağlığı</value>
+  </data>
+  <data name="Integrations.Capability.AiAgentProvider" xml:space="preserve">
+    <value>Yapay zekâ ajanları</value>
   </data>
   <data name="WebClient.Widgets.Battery.Name" xml:space="preserve">
     <value>Pil</value>
@@ -27605,6 +27977,24 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
   </data>
   <data name="Integrations.Clipboard.Variables.Text" xml:space="preserve">
     <value>Pano metni</value>
+  </data>
+  <data name="Integrations.Detail.AiAgents.EmptyHeading" xml:space="preserve">
+    <value>Gösterilecek bir şey yok</value>
+  </data>
+  <data name="Integrations.Detail.AiAgents.EmptyMessage" xml:space="preserve">
+    <value>Bu entegrasyon şu anda oturum veya kullanım bildirmiyor.</value>
+  </data>
+  <data name="Integrations.Detail.AiAgents.Loading" xml:space="preserve">
+    <value>Yapay zekâ ajanları yükleniyor…</value>
+  </data>
+  <data name="Integrations.Detail.AiAgents.ResetsAt" xml:space="preserve">
+    <value>Sıfırlama: {time}</value>
+  </data>
+  <data name="Integrations.Detail.AiAgents.SessionsHeading" xml:space="preserve">
+    <value>Oturumlar</value>
+  </data>
+  <data name="Integrations.Detail.AiAgents.UsageHeading" xml:space="preserve">
+    <value>Kullanım</value>
   </data>
   <data name="Integrations.Jira.Config.UnknownStep" xml:space="preserve">
     <value>Bu kurulum adımı bilinmiyor. Kurulumu yeniden başlatın.</value>

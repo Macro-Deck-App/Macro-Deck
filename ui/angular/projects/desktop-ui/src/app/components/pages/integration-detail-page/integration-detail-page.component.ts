@@ -30,6 +30,7 @@ import { ActionCapabilityRowComponent } from './action-capability-row.component'
 import { IntegrationBatteriesPanelComponent } from './capability-panels/integration-batteries-panel.component';
 import { IntegrationCalendarsPanelComponent } from './capability-panels/integration-calendars-panel.component';
 import { IntegrationDataNavComponent } from './capability-panels/integration-data-nav.component';
+import { IntegrationAiAgentsPanelComponent } from './capability-panels/integration-ai-agents-panel.component';
 import { IntegrationEmailPanelComponent } from './capability-panels/integration-email-panel.component';
 import { IntegrationEventsPanelComponent } from './capability-panels/integration-events-panel.component';
 import { IntegrationMusicPanelComponent } from './capability-panels/integration-music-panel.component';
@@ -93,6 +94,7 @@ const PROVIDER_PAGE_TAB_PREFIX = 'page:';
     IntegrationBatteriesPanelComponent,
     IntegrationCalendarsPanelComponent,
     IntegrationDataNavComponent,
+    IntegrationAiAgentsPanelComponent,
     IntegrationEmailPanelComponent,
     IntegrationEventsPanelComponent,
     IntegrationMusicPanelComponent,

@@ -1,4 +1,5 @@
 using System.Reflection;
+using MacroDeck.Sdk.AiAgents;
 using MacroDeck.Sdk.Calendar;
 using MacroDeck.Sdk.Email;
 using MacroDeck.Sdk.Events;
@@ -87,6 +88,7 @@ public class PluginIntegrationContractTests
 	[TestCase(typeof(IWeatherProvider))]
 	[TestCase(typeof(ICalendarProvider))]
 	[TestCase(typeof(IEmailInboxProvider))]
+	[TestCase(typeof(IAiAgentProvider))]
 	[TestCase(typeof(IMusicPlayerProvider))]
 	[TestCase(typeof(IProfileProvider))]
 	public void A_provider_name_is_optional_but_still_declared(Type providerType)

@@ -188,7 +188,7 @@ Capabilities are first declared on the `POST /api/plugins/sessions` request; `ca
 
 | Shape | Field | Type | Required | Meaning |
 | --- | --- | --- | --- | --- |
-| `DeclaredCapability` | `kind` | string | yes | One of the twenty-four kinds below. |
+| `DeclaredCapability` | `kind` | string | yes | One of the twenty-five kinds below. |
 | | `localId` | string | yes | The capability's id within the plugin. |
 | | `versionRange` | `{minimum, maximum}` | yes | Integer capability versions the plugin serves. |
 | | `displayName` | string | no | Human-readable name. |
@@ -201,7 +201,7 @@ Negotiation fails **non-fatally**: an unsupported or unknown kind comes back rej
 
 One kind is used without being negotiated: when a session declared no `variables` capability, the host still sends `variables`/`describe` while it registers the plugin (with a 5 second deadline), because a provider with only a catalog or only on-demand variables has nothing to declare. When the answer carries variables or a catalog, the session uses `variables` from then on. A plugin without the capability answers `CAPABILITY_UNSUPPORTED`, as for any kind it does not implement. A `variables` capability that was declared and rejected stays unused.
 
-The twenty-four `kind` values: `actions`, `events`, `variables`, `icons`, `config-flow`, `music-player`, `weather`, `virtual-profiles`, `issues`, `ui`, `localization`, `device-provider`, `layout-provider`, `folder-view-provider`, `migration`, `widget-type-provider`, `screensaver-provider`, `messaging`, `video-stream-provider`, `calendar`, `config-entries`, `battery-provider`, `email-inbox`, `companion-device-entries`. `operation` comes from a fixed vocabulary per kind - see [capability operations](/reference/protocol/#capability-operations). Two more captured invokes:
+The twenty-five `kind` values: `actions`, `events`, `variables`, `icons`, `config-flow`, `music-player`, `weather`, `virtual-profiles`, `issues`, `ui`, `localization`, `device-provider`, `layout-provider`, `folder-view-provider`, `migration`, `widget-type-provider`, `screensaver-provider`, `messaging`, `video-stream-provider`, `calendar`, `config-entries`, `battery-provider`, `email-inbox`, `ai-agent-provider`, `companion-device-entries`. `operation` comes from a fixed vocabulary per kind - see [capability operations](/reference/protocol/#capability-operations). Two more captured invokes:
 
 ```json
 {"type":"capability.invoke","id":"01a09528-bc57-7b85-bed4-952327ffedcd",
@@ -274,6 +274,28 @@ An inbox id the plugin does not know is `CAPABILITY_UNAVAILABLE`, and a failed r
 A `state.update` for this kind reads `localId` differently from every other kind: it is an inbox id, and it means that inbox's messages, counts or status changed, so the host reads its `snapshot` again and nothing else. Without a `localId`, the inbox list changed and the host reads `inboxes`. `MacroDeck.Plugin.Hosting` sends both when the provider raises `Changed`, held back 250 ms per inbox so a burst becomes one message.
 
 The reply caps are fixed in `ProtocolLimits` rather than advertised, and `MacroDeck.Plugin.Hosting` applies them for you: `maxEmailInboxReplyBytes` (192 KiB) bounds every reply, and a `snapshot` reply that would exceed it drops its oldest messages and sets `truncated`. `maxMessages` is clamped to 1 to `maxEmailMessages` (50), a reply carries at most `maxEmailInboxes` (32) inboxes, and a subject or status message is cut to `maxEmailSubjectLength` (512), a preview to `maxEmailPreviewLength` (280) and a sender name or address and an inbox's display name or address to `maxEmailSenderLength` (320). See [Email inboxes](/features/email-inboxes/) and `MacroDeck.Plugin.Protocol.Capabilities.EmailInbox`.
+
+#### `ai-agent-provider`
+
+Provider-shaped: one capability at the local id `provider`, whatever the number of agents, sessions and accounts. All operations are `capability.invoke`. Which of them a plugin serves follows from the `features` of its `describe` reply.
+
+| Operation | Arguments | Result | Meaning |
+| --- | --- | --- | --- |
+| `describe` | none | `providerName`, `accentColor`, `features` | The provider name, its optional `#rrggbb` accent colour and any of `sessions`, `session-control`, `interactions` and `usage`. The host ignores a feature it does not know and never invokes an operation whose feature is missing. |
+| `sessions` | none | `sessions`, `truncated` | The sessions, latest activity first: `id`, `title`, `description`, `agentName`, `icon` (`type`, `reference`; `plugin-icon` names `<pack key>/<icon name>` in the plugin's bundled icon packs), `accentColor`, `model`, `kind`, `project`, `workingDirectory`, `status`, `activity`, `startedAt`, `lastActivityAt`, `accountId`, `acceptsPrompts`, `supportedControls`. Needs `sessions`. |
+| `requests` | none | `requests`, `truncated` | Every request that waits for an answer, oldest first: `id`, `sessionId`, `kind`, `title`, `message`, `options` (`id`, `label`, `description`, `style`), `minSelections`, `maxSelections`, `placeholder`, `createdAt`, `expiresAt`, `isDismissible`, `isTruncated`. A request missing from the reply is no longer answerable. Needs `interactions`. |
+| `usage` | none | `accounts`, `truncated` | The accounts: `id`, `name`, `plan`, `availability`, `statusMessage`, `updatedAt` and `limits` (`id`, `name`, `kind`, `unit`, `currency`, `used`, `limit`, `remaining`, `usedPercent`, `windowSeconds`, `resetsAt`, `model`, `sessionId`). Needs `usage`. |
+| `respond` | `requestId`, `kind`, `selectedOptionIds`, `text` | `status`, `message` | A user's answer to one request. `kind` is `Approve`, `Deny`, `Answer` or `Dismiss`. Needs `interactions`. |
+| `prompt` | `sessionId`, `prompt` | `status`, `message` | A follow-up prompt to a session with `acceptsPrompts`. Needs `session-control`. |
+| `control` | `sessionId`, `control` | `status`, `message` | `Stop`, `Pause` or `Resume` for a session that lists it in `supportedControls`. Needs `session-control`. |
+
+Enumerated values are SDK member names as strings: `status` of a session is an `AiAgentSessionStatus`, `kind` of a request an `AiAgentRequestKind`, `availability` an `AiAgentUsageAvailability`, and `status` of the last three operations an `AiAgentCommandStatus` (`Accepted`, `NoLongerPending`, `Rejected`, `Unknown`). A reader treats a name it does not know as `Unknown`: an unknown request kind is displayed but cannot be answered, and an unknown command status counts as an outcome nobody can tell. A failed read is a failed invoke, never an empty result.
+
+The host sends `respond` only for an answer a user gave, and never sends it twice. An expired request, a timeout or a lost connection sends nothing. A `kind` or `control` that is not listed above is `INVALID_PAYLOAD`, and a second `respond` for a request whose first one is still running is `INTERNAL_ERROR`. After a timeout or an error that does not rule out that the answer arrived, the host blocks the request until a later `requests` reply still lists it.
+
+A `state.update` for this kind reads `localId` as a section: `sessions`, `requests` or `usage`. The host reads that section again and nothing else. Without a `localId`, the host describes the kind again and reads every section. `MacroDeck.Plugin.Hosting` sends both when the provider raises `Changed`, held back 250 ms per section so a burst becomes one message.
+
+The reply caps are fixed in `ProtocolLimits` rather than advertised, and `MacroDeck.Plugin.Hosting` applies them for you: `maxAiAgentReplyBytes` (192 KiB) bounds every reply. At most `maxAiAgentSessions` (100) sessions, `maxAiAgentRequests` (50) requests with `maxAiAgentRequestOptions` (20) options each, and `maxAiAgentUsageAccounts` (32) accounts with `maxAiAgentUsageLimits` (32) limits each are kept; when entries are left out, `truncated` is set. Names, titles, labels, kinds and units are cut to `maxAiAgentNameLength` (200), descriptions, activities, paths and status messages to `maxAiAgentTextLength` (1000) and a request's message to `maxAiAgentRequestMessageLength` (8000); a request that lost text or options has `isTruncated` set. A `text` or `prompt` longer than `maxAiAgentInputLength` (8000) is refused, never cut. See [AI agents](/features/ai-agents/) and `MacroDeck.Plugin.Protocol.Capabilities.AiAgents`.
 
 #### `config-entries`
 
@@ -982,7 +1004,7 @@ All three are plugin → host and **fire-and-forget**: no reply message, unless 
 | `log.publish` | `events` | array of `LogEventDto` | yes | A batch of structured log events (≤ 64). |
 | | `dropped` | integer | no | Events the plugin's sink dropped since the previous batch. |
 | `state.update` | `kind` | string | yes | The kind whose snapshot is stale - re-describe it. Not data-carrying. |
-| | `localId` | string | no | The capability that changed. For `email-inbox`, the inbox whose content or status changed - see [`email-inbox`](#email-inbox). |
+| | `localId` | string | no | The capability that changed. For `email-inbox`, the inbox whose content or status changed - see [`email-inbox`](#email-inbox). For `ai-agent-provider`, the section to read again - see [`ai-agent-provider`](#ai-agent-provider). |
 | | `reason` | string | no | Diagnostic reason. |
 
 Refusals, each a `protocol.error` correlated to the refused message:

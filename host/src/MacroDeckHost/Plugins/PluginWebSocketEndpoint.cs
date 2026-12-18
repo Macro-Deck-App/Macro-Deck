@@ -6,6 +6,7 @@ using System.Threading.Channels;
 using MacroDeck.Plugin.Protocol;
 using MacroDeck.Plugin.Protocol.Auth;
 using MacroDeck.Plugin.Protocol.Capabilities;
+using MacroDeck.Plugin.Protocol.Capabilities.AiAgents;
 using MacroDeck.Plugin.Protocol.Correlation;
 using MacroDeck.Plugin.Protocol.Envelope;
 using MacroDeck.Plugin.Protocol.Errors;
@@ -17,6 +18,8 @@ using MacroDeck.Plugin.Protocol.Serialization;
 using MacroDeck.Plugin.Protocol.Assets;
 using MacroDeck.Plugin.Protocol.Callbacks;
 using MacroDeck.Plugin.Protocol.Events;
+using MacroDeck.Sdk.AiAgents;
+using MacroDeckHost.Application.AiAgents;
 using MacroDeckHost.Application.Auth;
 using MacroDeckHost.Application.Email;
 using MacroDeckHost.Application.Events;
@@ -77,6 +80,7 @@ public sealed class PluginWebSocketEndpoint
 	private readonly IPluginLogIngestor _logIngestor;
 	private readonly VideoStreamPluginSessions? _videoStreams;
 	private readonly IEmailSyncSignal? _emailSync;
+	private readonly IAiAgentSyncSignal? _aiAgentSync;
 	private readonly ILogger _logger;
 
 	private readonly StateUpdateCoalescer _coalescer = new();
@@ -103,7 +107,8 @@ public sealed class PluginWebSocketEndpoint
 		IEmailSyncSignal? emailSync = null,
 		PluginDesktopNotificationInvokeRunner? desktopNotificationInvokes = null,
 		PluginConnectionLifetime? connectionLifetime = null,
-		PluginBrowserInvokeRunner? browserInvokes = null)
+		PluginBrowserInvokeRunner? browserInvokes = null,
+		IAiAgentSyncSignal? aiAgentSync = null)
 	{
 		_connectionLifetime = connectionLifetime;
 		_browserInvokes = browserInvokes;
@@ -111,6 +116,7 @@ public sealed class PluginWebSocketEndpoint
 		_companionInvokes = companionInvokes;
 		_videoStreams = videoStreams;
 		_emailSync = emailSync;
+		_aiAgentSync = aiAgentSync;
 		_hostAssetSender = hostAssetSender;
 		_adbInvokes = adbInvokes;
 		_messagingInvokes = messagingInvokes;
@@ -747,6 +753,18 @@ public sealed class PluginWebSocketEndpoint
 			return;
 		}
 
+		var isAiAgents = string.Equals(payload.Kind, CapabilityKinds.AiAgentProvider, StringComparison.Ordinal);
+
+		if (isAiAgents && !string.IsNullOrEmpty(payload.LocalId))
+		{
+			if (AiAgentSectionOf(payload.LocalId) is { } section)
+			{
+				_aiAgentSync?.Request(pluginId, section);
+			}
+
+			return;
+		}
+
 		await _coalescer.RunAsync($"state:{pluginId}:{payload.Kind}",
 				async () =>
 				{
@@ -759,6 +777,11 @@ public sealed class PluginWebSocketEndpoint
 						{
 							_emailSync?.Request(pluginId, null);
 						}
+
+						if (isAiAgents)
+						{
+							_aiAgentSync?.Request(pluginId, null);
+						}
 					}
 					catch (Exception exception) when (exception is not OutOfMemoryException)
 					{
@@ -766,6 +789,17 @@ public sealed class PluginWebSocketEndpoint
 					}
 				})
 			.ConfigureAwait(false);
+	}
+
+	private static AiAgentDataSection? AiAgentSectionOf(string name)
+	{
+		return name switch
+		{
+			AiAgentSections.Sessions => AiAgentDataSection.Sessions,
+			AiAgentSections.Requests => AiAgentDataSection.Requests,
+			AiAgentSections.Usage => AiAgentDataSection.Usage,
+			_ => null
+		};
 	}
 
 	internal async Task HandleCapabilityDeclareAsync(

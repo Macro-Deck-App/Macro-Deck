@@ -261,6 +261,44 @@ public static class ProtocolLimits
 	/// ask for.</summary>
 	public const int MaxEmailMessages = 50;
 
+	/// <summary>Bounds the serialized result of an <c>ai-agent-provider</c> <c>sessions</c>, <c>requests</c>
+	/// or <c>usage</c> reply, below <see cref="MaxMessageBytes" /> so the reply plus its envelope fits one
+	/// frame. A reply that would exceed it leaves entries out and says so in <c>Truncated</c>.</summary>
+	public const int MaxAiAgentReplyBytes = 192 * 1024;
+
+	/// <summary>Bounds the sessions a <c>sessions</c> reply carries. Those with the oldest activity are
+	/// left out.</summary>
+	public const int MaxAiAgentSessions = 100;
+
+	/// <summary>Bounds the requests a <c>requests</c> reply carries. The newest are left out.</summary>
+	public const int MaxAiAgentRequests = 50;
+
+	/// <summary>Bounds the options of one request. Further options are dropped and the request is marked as
+	/// shortened.</summary>
+	public const int MaxAiAgentRequestOptions = 20;
+
+	/// <summary>Bounds the accounts a <c>usage</c> reply carries.</summary>
+	public const int MaxAiAgentUsageAccounts = 32;
+
+	/// <summary>Bounds the limits of one usage account.</summary>
+	public const int MaxAiAgentUsageLimits = 32;
+
+	/// <summary>Bounds names, titles, labels, kinds and units of an AI agent provider. Longer text is
+	/// cut.</summary>
+	public const int MaxAiAgentNameLength = 200;
+
+	/// <summary>Bounds descriptions, activities, paths and status messages of an AI agent provider. Longer
+	/// text is cut.</summary>
+	public const int MaxAiAgentTextLength = 1000;
+
+	/// <summary>Bounds the message of a request. Longer text is cut and the request is marked as
+	/// shortened.</summary>
+	public const int MaxAiAgentRequestMessageLength = 8000;
+
+	/// <summary>Bounds the text a user may answer or prompt with. Longer text is refused, never
+	/// cut.</summary>
+	public const int MaxAiAgentInputLength = 8000;
+
 	/// <summary>Bounds the serialized widget list of one <c>widgets</c>/<c>list-owned</c> reply, below
 	/// <see cref="MaxMessageBytes" /> so the reply plus its envelope fits one frame. A list that would exceed
 	/// it leaves the remaining widgets out and says so in <c>Truncated</c>.</summary>

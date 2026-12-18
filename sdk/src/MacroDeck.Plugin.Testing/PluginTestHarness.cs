@@ -80,6 +80,7 @@ public sealed class PluginTestHarness : IAsyncDisposable, ICapabilityInvoker
 		Weather = new WeatherTestClient(this);
 		Calendar = new CalendarTestClient(this);
 		EmailInbox = new EmailInboxTestClient(this);
+		AiAgents = new AiAgentTestClient(this);
 		VirtualProfiles = new VirtualProfilesTestClient(this);
 		DeviceProvider = new DeviceProviderTestClient(this);
 		LayoutProvider = new LayoutProviderTestClient(this);
@@ -133,6 +134,9 @@ public sealed class PluginTestHarness : IAsyncDisposable, ICapabilityInvoker
 
 	/// <summary>The <c>email-inbox</c> capability.</summary>
 	public EmailInboxTestClient EmailInbox { get; }
+
+	/// <summary>The <c>ai-agent-provider</c> capability.</summary>
+	public AiAgentTestClient AiAgents { get; }
 
 	/// <summary>The <c>virtual-profiles</c> capability.</summary>
 	public VirtualProfilesTestClient VirtualProfiles { get; }

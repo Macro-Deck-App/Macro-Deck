@@ -21,6 +21,7 @@ using MacroDeck.Plugin.Packaging;
 using MacroDeck.Plugin.Protocol;
 using MacroDeckHost.Application.Actions;
 using MacroDeckHost.Application.Actions.Options;
+using MacroDeckHost.Application.AiAgents;
 using MacroDeckHost.Application.Applications;
 using MacroDeckHost.Application.Calendar;
 using MacroDeckHost.Application.Email;
@@ -88,6 +89,7 @@ using MacroDeckHost.Application.Timers;
 using MacroDeckHost.Application.Widgets;
 using MacroDeckHost.Application.Widgets.Icons;
 using MacroDeckHost.Application.Weather;
+using MacroDeckHost.Widgets.AiAgents;
 using MacroDeckHost.Widgets.Calendar;
 using MacroDeckHost.Widgets.EmailInbox;
 using MacroDeckHost.Application.Icons;
@@ -366,6 +368,8 @@ public class Startup
 		services.AddSingleton<IBuiltInIntegrationUiProvider, MusicPlayerPickerUiProvider>();
 		services.AddSingleton<IBuiltInIntegrationUiProvider, MusicPlayerDevicePickerUiProvider>();
 		services.AddSingleton<IBuiltInIntegrationUiProvider, CalendarUiProvider>();
+		services.AddSingleton<AiAgentDialogs>();
+		services.AddSingleton<IBuiltInIntegrationUiProvider, AiAgentUiProvider>();
 		services.AddSingleton<IBuiltInIntegrationUiProvider, EmailInboxUiProvider>();
 
 		services.AddSingleton<BuiltInScreenSaverProvider>();
@@ -428,6 +432,7 @@ public class Startup
 		services.AddHostedService<CalendarTriggerBackgroundService>();
 		services.AddHostedService<CalendarWidgetBackgroundService>();
 		services.AddHostedService<EmailSyncBackgroundService>();
+		services.AddHostedService<AiAgentSyncBackgroundService>();
 		services.AddHostedService<IntegrationIssueBroadcastBackgroundService>();
 		services.AddHostedService<InstallationIdInitializeBackgroundService>();
 		services.AddHostedService<KeyRingProtectionStartupService>();
@@ -1066,6 +1071,12 @@ public class Startup
 			sp.GetRequiredService<IExternalUrlOpener>(),
 			sp.GetRequiredService<TimeProvider>(),
 			sp.GetRequiredService<IFolderCache>()));
+		services.AddSingleton<IAiAgentSyncSignal, AiAgentSyncSignal>();
+		services.AddSingleton<IAiAgentRegistry, AiAgentRegistry>();
+		services.AddSingleton<IAiAgentRequestLedger, AiAgentRequestLedger>();
+		services.AddSingleton<IAiAgentHub, AiAgentHub>();
+		services.AddSingleton<IAiAgentCommandPolicy, AiAgentWidgetCommandPolicy>();
+		services.AddSingleton<IAiAgentCoordinator, AiAgentCoordinator>();
 		services.AddSingleton<IEmailSyncSignal, EmailSyncSignal>();
 		services.AddSingleton<IEmailInboxRegistry, EmailInboxRegistry>();
 		services.AddSingleton<IEmailInboxKeyStore, JsonEmailInboxKeyStore>();

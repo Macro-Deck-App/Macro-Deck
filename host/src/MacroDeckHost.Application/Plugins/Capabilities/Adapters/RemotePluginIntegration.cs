@@ -7,9 +7,11 @@ using MacroDeck.Plugin.Protocol.Capabilities.Variables;
 using MacroDeck.Plugin.Protocol.Capabilities.VirtualProfiles;
 using MacroDeck.Plugin.Protocol.Handshake;
 using MacroDeck.Plugin.Protocol.Serialization;
+using MacroDeckHost.Application.AiAgents;
 using MacroDeckHost.Application.Integrations;
 using MacroDeckHost.Application.Plugins.Assets;
 using MacroDeckHost.Application.Plugins.Capabilities.Adapters.Actions;
+using MacroDeckHost.Application.Plugins.Capabilities.Adapters.AiAgents;
 using MacroDeckHost.Application.Plugins.Capabilities.Adapters.Calendar;
 using MacroDeckHost.Application.Plugins.Capabilities.Adapters.EmailInbox;
 using MacroDeckHost.Application.Plugins.Capabilities.Adapters.ConfigFlow;
@@ -20,6 +22,7 @@ using MacroDeckHost.Application.Plugins.Capabilities.Mapping;
 using MacroDeckHost.Localization;
 using MacroDeck.Sdk;
 using MacroDeck.Sdk.Actions;
+using MacroDeck.Sdk.AiAgents;
 using MacroDeck.Sdk.Batteries;
 using MacroDeck.Sdk.Calendar;
 using MacroDeck.Sdk.ConfigFlow;
@@ -52,6 +55,10 @@ public abstract partial class RemotePluginIntegration :
 	IWeatherProvider,
 	ICalendarProvider,
 	IEmailInboxProvider,
+	IAiAgentSessionControlProvider,
+	IAiAgentInteractionProvider,
+	IAiAgentUsageProvider,
+	IRemoteAiAgentSource,
 	IProfileProvider,
 	IMigrationProvider,
 	IDeviceProvider,
@@ -527,6 +534,67 @@ public abstract partial class RemotePluginIntegration :
 	{
 		add { }
 		remove { }
+	}
+
+	string IAiAgentProvider.ProviderName => Snapshot.AiAgentProviderName;
+
+	string? IAiAgentProvider.AccentColor => Snapshot.AiAgentAccentColor;
+
+	IReadOnlyList<string> IRemoteAiAgentSource.AiAgentFeatures => Snapshot.AiAgentFeatures;
+
+	event EventHandler<AiAgentChangedEventArgs>? IAiAgentProvider.Changed
+	{
+		add { }
+		remove { }
+	}
+
+	Task<AiAgentRequestPage> IRemoteAiAgentSource.ReadRequestsAsync(CancellationToken cancellationToken)
+	{
+		return CreateAiAgentProvider().GetRequestsAsync(cancellationToken);
+	}
+
+	Task<IReadOnlyList<AiAgentSession>> IAiAgentSessionProvider.GetSessionsAsync(CancellationToken cancellationToken)
+	{
+		return CreateAiAgentProvider().GetSessionsAsync(cancellationToken);
+	}
+
+	async Task<IReadOnlyList<AiAgentRequest>> IAiAgentInteractionProvider.GetPendingRequestsAsync(
+		CancellationToken cancellationToken)
+	{
+		return (await CreateAiAgentProvider().GetRequestsAsync(cancellationToken).ConfigureAwait(false)).Requests;
+	}
+
+	Task<IReadOnlyList<AiAgentUsageAccount>> IAiAgentUsageProvider.GetUsageAsync(CancellationToken cancellationToken)
+	{
+		return CreateAiAgentProvider().GetUsageAsync(cancellationToken);
+	}
+
+	Task<AiAgentCommandResult> IAiAgentInteractionProvider.RespondAsync(
+		AiAgentResponse response,
+		CancellationToken cancellationToken)
+	{
+		return CreateAiAgentProvider().RespondAsync(response, cancellationToken);
+	}
+
+	Task<AiAgentCommandResult> IAiAgentSessionControlProvider.SendPromptAsync(
+		string sessionId,
+		string prompt,
+		CancellationToken cancellationToken)
+	{
+		return CreateAiAgentProvider().SendPromptAsync(sessionId, prompt, cancellationToken);
+	}
+
+	Task<AiAgentCommandResult> IAiAgentSessionControlProvider.ControlSessionAsync(
+		string sessionId,
+		AiAgentSessionControl control,
+		CancellationToken cancellationToken)
+	{
+		return CreateAiAgentProvider().ControlSessionAsync(sessionId, control, cancellationToken);
+	}
+
+	private RemoteAiAgentProvider CreateAiAgentProvider()
+	{
+		return new RemoteAiAgentProvider(Id, _invoker);
 	}
 
 	// A plugin owns its own device discovery, so the host neither starts nor stops it - the plugin's own

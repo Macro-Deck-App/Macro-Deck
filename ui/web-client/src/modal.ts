@@ -94,6 +94,7 @@ export class ModalHost {
     // instead of waiting on a dialog the user can no longer see.
     if (this.modalId !== null && this.modalId !== event.modalId) {
       this.client.completeModal(this.modalId, true);
+      this.close();
     }
 
     this.modalId = event.modalId;

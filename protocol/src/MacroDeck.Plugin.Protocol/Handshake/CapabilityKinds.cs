@@ -84,12 +84,18 @@ public static class CapabilityKinds
 	/// </summary>
 	public const string CompanionDeviceEntries = "companion-device-entries";
 
+	/// <summary>
+	/// Reports AI agent sessions, the requests agents ask the user, and usage, each of them optional.
+	/// Declared at <see cref="Capabilities.ProviderCapabilityId.LocalId" />.
+	/// </summary>
+	public const string AiAgentProvider = "ai-agent-provider";
+
 	public static readonly IReadOnlyList<string> All =
 	[
 		Actions, Events, Variables, Icons, ConfigFlow, MusicPlayer, Weather, VirtualProfiles, Issues, Ui,
 		Localization, DeviceProvider, LayoutProvider, FolderViewProvider, Migration, WidgetTypeProvider,
 		ScreenSaverProvider, Messaging, VideoStreamProvider, Calendar, ConfigEntries, BatteryProvider,
-		EmailInbox, CompanionDeviceEntries
+		EmailInbox, CompanionDeviceEntries, AiAgentProvider
 	];
 
 	private static readonly HashSet<string> _known = new(All, StringComparer.Ordinal);

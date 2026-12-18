@@ -4,6 +4,7 @@ using MacroDeck.Plugin.Protocol.Assets;
 using MacroDeck.Plugin.Protocol.Capabilities;
 using MacroDeck.Plugin.Protocol.Capabilities.Migration;
 using MacroDeck.Plugin.Protocol.Capabilities.Actions;
+using MacroDeck.Plugin.Protocol.Capabilities.AiAgents;
 using MacroDeck.Plugin.Protocol.Capabilities.BatteryProvider;
 using MacroDeck.Plugin.Protocol.Capabilities.Calendar;
 using MacroDeck.Plugin.Protocol.Capabilities.ConfigFlow;
@@ -58,6 +59,7 @@ public sealed class RemotePluginSnapshotRefresher
 				[CapabilityKinds.Calendar] = ApplyCalendarDescribe,
 				[CapabilityKinds.BatteryProvider] = ApplyBatteryProviderDescribe,
 				[CapabilityKinds.EmailInbox] = ApplyEmailInboxDescribe,
+				[CapabilityKinds.AiAgentProvider] = ApplyAiAgentDescribe,
 				[CapabilityKinds.VirtualProfiles] = ApplyVirtualProfilesDescribe,
 				[CapabilityKinds.ConfigFlow] = ApplyConfigFlowDescribe,
 				[CapabilityKinds.Icons] = ApplyIconsDescribe,
@@ -465,6 +467,21 @@ public sealed class RemotePluginSnapshotRefresher
 		}
 
 		return snapshot with { EmailInboxes = EmailInboxMapper.ToDomain(payload.Inboxes) };
+	}
+
+	private static RemotePluginCapabilitySnapshot ApplyAiAgentDescribe(
+		RemotePluginCapabilitySnapshot snapshot,
+		JsonElement? data)
+	{
+		var payload = data?.Deserialize<AiAgentDescribePayload>(PluginProtocolJson.Options);
+		return payload is null
+			? snapshot
+			: snapshot with
+			{
+				AiAgentProviderName = payload.ProviderName,
+				AiAgentAccentColor = payload.AccentColor,
+				AiAgentFeatures = [.. payload.Features]
+			};
 	}
 
 	private static RemotePluginCapabilitySnapshot ApplyVirtualProfilesDescribe(

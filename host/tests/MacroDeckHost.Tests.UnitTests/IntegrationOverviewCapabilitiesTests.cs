@@ -311,6 +311,7 @@ public class IntegrationOverviewCapabilitiesTests
 					(CapabilityKinds.Weather, "Weather"),
 					(CapabilityKinds.Calendar, "Calendar"),
 					(CapabilityKinds.EmailInbox, "Email Inbox"),
+					(CapabilityKinds.AiAgentProvider, "AI Agents"),
 					(CapabilityKinds.VirtualProfiles, "Virtual Profiles"),
 					(CapabilityKinds.DeviceProvider, "Devices"),
 					(CapabilityKinds.LayoutProvider, "Layouts"),

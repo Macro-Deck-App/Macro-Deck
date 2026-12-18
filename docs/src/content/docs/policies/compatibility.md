@@ -18,7 +18,7 @@ under [behaviour changes that moved no version](/ui/reference/compatibility/#beh
 | UI model | `MacroDeck.Ui`, `MacroDeck.Ui.Model`, `MacroDeck.Ui.Testing` | Frozen like the SDK; the UI model's wire major is negotiated separately - see [the UI model majors](#ui-model-majors). |
 | Protocol | `MacroDeck.Plugin.Protocol`: the envelope, DTOs, message types, error codes | Append-only within a protocol major; a break needs a new major. |
 | Plugin HTTP and WebSocket | `/api/plugins/*`, `/plugins/ws` | Existing endpoints keep their shape and meaning - see [the protocol reference](/reference/protocol/). |
-| Capability and host API catalogues | `device-provider`/`devices`, `layout-provider`/`layouts`, `folder-view-provider`/`folder-views`, `widget-type-provider`/`widget-types`, `screensaver-provider`/`screensavers`, `messaging`/`messaging`, `video-stream-provider`/`video-streams`, `calendar`, `config-entries`, `battery-provider`/`batteries`, `email-inbox`, `companion-device-entries`, `locale`, `companion-devices`, `music-players`, `desktop-notifications`, `browser`, `event-bindings`, `http` | Names stay; see [capability operations](/reference/protocol/#capability-operations). |
+| Capability and host API catalogues | `device-provider`/`devices`, `layout-provider`/`layouts`, `folder-view-provider`/`folder-views`, `widget-type-provider`/`widget-types`, `screensaver-provider`/`screensavers`, `messaging`/`messaging`, `video-stream-provider`/`video-streams`, `calendar`, `config-entries`, `battery-provider`/`batteries`, `email-inbox`, `ai-agent-provider`, `companion-device-entries`, `locale`, `companion-devices`, `music-players`, `desktop-notifications`, `browser`, `event-bindings`, `http` | Names stay; see [capability operations](/reference/protocol/#capability-operations). |
 | Manifest and package format | `manifest.json`, the `.macroDeckPlugin` package | An existing manifest and package keep installing - see [the manifest reference](/reference/manifest/). |
 | Analyzer diagnostic ids | `MDP1001`, …, the `MDLOC` family `MDLOC001`-`MDLOC008` | An id keeps its meaning and is never reused - see [analyzers](/reference/analyzers/). |
 | Conformance check ids | `MDC0305`, … | Stable, so you can gate CI on them - see [conformance](/reference/conformance/). |
@@ -297,6 +297,12 @@ What did **not** need a major:
   `localId` as before. An older host rejects the kind non-fatally and the plugin's other capabilities keep
   working, and a plugin that does not implement `IEmailInboxProvider` never declares it. The host's email
   widget, variables and `email` trigger provider are host-owned additions, not protocol changes.
+- [AI agents](/features/ai-agents/) added `IAiAgentProvider` with four interfaces derived from it, a
+  capability kind, `ai-agent-provider`, at capability version `1`, with its own operations, DTOs and reply
+  limits, all within major `3`. For this kind only, the `localId` of a `state.update` names the section to read
+  again. An older host rejects the kind non-fatally and the plugin's other capabilities keep working, and a
+  plugin that implements none of the interfaces never declares it. The AI agent widgets are host-owned
+  additions, not protocol changes.
 - [Event origins](/ui/views/sessions/#answering-the-client-that-acted) added `IUiEventOrigin` and an
   `IUiSession.Dispatch(UiEvent, IUiEventOrigin)` overload whose default forwards to `Dispatch(UiEvent)`, so a
   session compiled before it keeps receiving every event. The `ui` host API gained `origin.report-failure`

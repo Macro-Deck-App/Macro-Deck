@@ -1,3 +1,4 @@
+using MacroDeck.Plugin.Hosting.Capabilities.AiAgents;
 using MacroDeck.Plugin.Hosting.Capabilities.BatteryProvider;
 using MacroDeck.Plugin.Hosting.Capabilities.Calendar;
 using MacroDeck.Plugin.Hosting.Capabilities.EmailInbox;
@@ -6,9 +7,11 @@ using MacroDeck.Plugin.Protocol.Handshake;
 using MacroDeck.Plugin.Protocol.Versioning;
 using MacroDeck.Sdk;
 using MacroDeck.Sdk.Actions;
+using MacroDeck.Sdk.AiAgents;
 using MacroDeck.Sdk.Batteries;
 using MacroDeck.Sdk.Calendar;
 using MacroDeck.Sdk.Email;
+using MacroDeckHost.Application.AiAgents;
 using MacroDeckHost.Application.Batteries;
 using MacroDeckHost.Application.Calendar;
 using MacroDeckHost.Application.Email;
@@ -29,6 +32,8 @@ namespace MacroDeckHost.Tests.PluginContractTests;
 internal sealed class IntegrationCapabilityDataContractTests : CapabilityContractFixture
 {
 	private BatteryRegistry _batteries = null!;
+	private AiAgentHub _aiAgents = null!;
+	private AiAgentRegistry _aiAgentRegistry = null!;
 	private EmailSyncSignal _signal = null!;
 	private EmailInboxRegistry _inboxRegistry = null!;
 	private EmailInboxCache _inboxes = null!;
@@ -79,16 +84,40 @@ internal sealed class IntegrationCapabilityDataContractTests : CapabilityContrac
 			}
 		};
 
+		var agent = new TestAiAgentIntegration
+		{
+			Sessions =
+			[
+				new AiAgentSession { Id = "s1", Title = "Fix the login", Status = AiAgentSessionStatus.Running }
+			],
+			Requests =
+			[
+				new AiAgentRequest { Id = "r1", SessionId = "s1", Kind = AiAgentRequestKind.Approval, Title = "Run?" }
+			],
+			Accounts =
+			[
+				new AiAgentUsageAccount
+				{
+					Id = "team", Name = "Team",
+					Limits = [new AiAgentUsageLimit { Id = "week", Name = "Week", Used = 1, Limit = 4 }]
+				}
+			]
+		};
+
 		await ConnectAsync([
+				new AiAgentCapabilityHandler([agent], TestMetadata.Default),
 				new CalendarCapabilityHandler([calendar], TestMetadata.Default),
 				new EmailInboxCapabilityHandler([mail], TestMetadata.Default),
 				new BatteryProviderCapabilityHandler([new TestBatteryIntegration()], TestMetadata.Default)
 			],
 			[
 				Declared(CapabilityKinds.Calendar), Declared(CapabilityKinds.EmailInbox),
-				Declared(CapabilityKinds.BatteryProvider)
+				Declared(CapabilityKinds.BatteryProvider), Declared(CapabilityKinds.AiAgentProvider)
 			],
-			[CapabilityKinds.Calendar, CapabilityKinds.EmailInbox, CapabilityKinds.BatteryProvider]);
+			[
+				CapabilityKinds.Calendar, CapabilityKinds.EmailInbox, CapabilityKinds.BatteryProvider,
+				CapabilityKinds.AiAgentProvider
+			]);
 
 		_batteries = new BatteryRegistry(TimeProvider.System, Serilog.Core.Logger.None);
 		_batteries.Publish(PluginId,
@@ -110,11 +139,22 @@ internal sealed class IntegrationCapabilityDataContractTests : CapabilityContrac
 		_inboxRegistry = new EmailInboxRegistry(IntegrationRegistry, _signal, Serilog.Core.Logger.None);
 		_inboxes = new EmailInboxCache(_inboxRegistry, new InMemoryKeys(), _signal, Time, Serilog.Core.Logger.None);
 		await _inboxes.SyncAsync(EmailSyncRequest.Everything, CancellationToken.None);
+
+		var aiAgentSignal = new AiAgentSyncSignal();
+		_aiAgentRegistry = new AiAgentRegistry(IntegrationRegistry, aiAgentSignal);
+		_aiAgents = new AiAgentHub(_aiAgentRegistry,
+			new AiAgentRequestLedger(),
+			aiAgentSignal,
+			TimeProvider.System,
+			Serilog.Core.Logger.None);
+		await _aiAgents.RefreshAllAsync();
 	}
 
 	[TearDown]
 	public void DisposeProviders()
 	{
+		_aiAgents.Dispose();
+		_aiAgentRegistry.Dispose();
 		_inboxes.Dispose();
 		_inboxRegistry.Dispose();
 		_signal.Dispose();
@@ -173,11 +213,44 @@ internal sealed class IntegrationCapabilityDataContractTests : CapabilityContrac
 	}
 
 	[Test]
+	public async Task A_plugin_agent_lists_its_sessions_requests_and_limits()
+	{
+		var response = await new GetIntegrationAiAgentsRequestMessageHandler(IntegrationRegistry, _aiAgents)
+			.Handle(new GetIntegrationAiAgentsRequest { IntegrationId = PluginId }, CancellationToken.None);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That((response.Found, response.Available, response.PendingRequests), Is.EqualTo((true, true, 1)));
+			Assert.That(response.IsConnected, Is.True);
+			Assert.That(response.Sessions.Single().IsStale, Is.False);
+			Assert.That(response.Sessions.Single().Title, Is.EqualTo("Fix the login"));
+			Assert.That(response.Sessions.Single().PendingRequests, Is.EqualTo(1));
+			Assert.That(response.Accounts.Single().Limits.Single().UsedPercent, Is.EqualTo(25));
+		});
+	}
+
+	[Test]
+	public async Task A_plugin_agent_that_cannot_be_read_is_not_connected_rather_than_current()
+	{
+		_aiAgents.Withdraw(PluginId);
+
+		var response = await new GetIntegrationAiAgentsRequestMessageHandler(IntegrationRegistry, _aiAgents)
+			.Handle(new GetIntegrationAiAgentsRequest { IntegrationId = PluginId }, CancellationToken.None);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That((response.Found, response.Available, response.IsConnected), Is.EqualTo((true, true, false)));
+			Assert.That(response.Sessions.Single().IsStale, Is.True);
+		});
+	}
+
+	[Test]
 	public async Task The_counts_are_the_entities_each_capability_provides()
 	{
 		var counter = new IntegrationCapabilityCounter(_batteries,
 			_calendars,
 			_inboxes,
+			_aiAgents,
 			new WeatherRegistry(IntegrationRegistry, Serilog.Core.Logger.None),
 			new MusicPlayerRegistry(IntegrationRegistry, Serilog.Core.Logger.None),
 			new EventRegistry(IntegrationRegistry, [], Serilog.Core.Logger.None),
@@ -194,7 +267,8 @@ internal sealed class IntegrationCapabilityDataContractTests : CapabilityContrac
 			{
 				[CapabilityKinds.BatteryProvider] = 2,
 				[CapabilityKinds.Calendar] = 2,
-				[CapabilityKinds.EmailInbox] = 1
+				[CapabilityKinds.EmailInbox] = 1,
+				[CapabilityKinds.AiAgentProvider] = 2
 			}));
 	}
 

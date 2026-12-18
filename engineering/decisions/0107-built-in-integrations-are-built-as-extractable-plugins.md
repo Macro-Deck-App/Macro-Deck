@@ -48,6 +48,10 @@ integration needs, and an integration cannot be moved out of the host or shipped
   is empty. System integrations that need host services moved to `MacroDeckHost.Infrastructure`, and stateless
   platform code shared with the host moved to `MacroDeckHost.Platform`.
 
+- Update 2026-12-17: the AI agent provider capability landed without a built-in integration that uses it, as
+  a one-time exception to "together with the first integration": it was requested as a contract only, without
+  a concrete provider. Its shape was tested with a throwaway plugin that covers sessions, requests and usage.
+
 ## References
 
 - ADR 0026, ADR 0075, ADR 0092, ADR 0093

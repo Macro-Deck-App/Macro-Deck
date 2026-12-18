@@ -379,6 +379,32 @@ internal sealed class RemotePluginSnapshotStoreTests
 	}
 
 	[Test]
+	public async Task The_ai_agent_section_round_trips_and_an_older_document_reads_without_features()
+	{
+		Directory.CreateDirectory(_paths.ConfigDirectory);
+		File.WriteAllText(Path.Combine(_paths.ConfigDirectory, "plugin-capability-snapshots.json"),
+			PreAdr0081Document);
+		var older = new RemotePluginSnapshotStore(_paths, Log.Logger).GetSnapshot("com.example.plugin");
+
+		await new RemotePluginSnapshotStore(_paths, Log.Logger).SaveAsync(
+			RemotePluginCapabilitySnapshot.Empty("com.example.agent") with
+			{
+				AcceptedKinds = [CapabilityKinds.AiAgentProvider],
+				AiAgentProviderName = "Agent",
+				AiAgentFeatures = ["sessions", "interactions"]
+			});
+		var reloaded = new RemotePluginSnapshotStore(_paths, Log.Logger).GetSnapshot("com.example.agent");
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(older.AiAgentProviderName, Is.Empty);
+			Assert.That(older.AiAgentFeatures, Is.Empty);
+			Assert.That(reloaded.AiAgentProviderName, Is.EqualTo("Agent"));
+			Assert.That(reloaded.AiAgentFeatures, Is.EqualTo(new[] { "sessions", "interactions" }));
+		});
+	}
+
+	[Test]
 	public void A_document_written_before_calendars_existed_reads_with_no_calendar_accounts()
 	{
 		Directory.CreateDirectory(_paths.ConfigDirectory);

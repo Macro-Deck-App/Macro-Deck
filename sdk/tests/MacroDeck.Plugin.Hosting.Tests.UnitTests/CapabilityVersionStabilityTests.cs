@@ -62,6 +62,7 @@ public class CapabilityVersionStabilityTests
 			[CapabilityKinds.ConfigEntries] = (1, 1),
 			[CapabilityKinds.BatteryProvider] = (1, 1),
 			[CapabilityKinds.EmailInbox] = (1, 1),
+			[CapabilityKinds.AiAgentProvider] = (1, 1),
 			[CapabilityKinds.CompanionDeviceEntries] = (1, 1)
 		};
 
@@ -83,6 +84,7 @@ public class CapabilityVersionStabilityTests
 		CapabilityKinds.ConfigEntries,
 		CapabilityKinds.BatteryProvider,
 		CapabilityKinds.EmailInbox,
+		CapabilityKinds.AiAgentProvider,
 		CapabilityKinds.CompanionDeviceEntries
 	];
 
@@ -155,6 +157,7 @@ public class CapabilityVersionStabilityTests
 			.RegisterIntegration(_ => new TestConfigEntriesIntegration())
 			.RegisterIntegration(_ => new TestBatteryIntegration())
 			.RegisterIntegration(_ => new TestEmailInboxIntegration("Email", "work"))
+			.RegisterIntegration(_ => new TestAiAgentIntegration())
 			.RegisterIntegration(_ => new TestCompanionDeviceEntriesIntegration());
 
 		if (withCalendar)
