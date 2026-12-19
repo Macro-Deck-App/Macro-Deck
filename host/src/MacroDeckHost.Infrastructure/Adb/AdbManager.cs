@@ -568,6 +568,7 @@ public sealed class AdbManager : IAdbManager, IAdbDeviceOperations, IDisposable
 				_serverStartTimeout,
 				cancellationToken);
 			_serverStartedByMacroDeck = StartedDaemon(startResult);
+			_tunnelCoordinator.ForgetSettledDevices();
 
 			await ReconcileCoreAsync(cancellationToken);
 		}
@@ -793,11 +794,13 @@ public sealed class AdbManager : IAdbManager, IAdbDeviceOperations, IDisposable
 		if (serverReachable && StartedDaemon(devicesResult))
 		{
 			_serverStartedByMacroDeck = true;
+			_tunnelCoordinator.ForgetSettledDevices();
 		}
 
 		if (!serverReachable)
 		{
 			_serverStartedByMacroDeck = false;
+			_tunnelCoordinator.ForgetSettledDevices();
 			var startResult = await _processRunner.RunAsync(resolvedPath,
 				["start-server"],
 				_serverStartTimeout,

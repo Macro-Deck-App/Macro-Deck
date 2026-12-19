@@ -410,6 +410,88 @@ public class AdbTunnelCoordinatorTests
 		});
 	}
 
+	[Test]
+	public async Task A_rebuilt_transport_under_the_same_serial_gets_its_lost_mapping_created_again()
+	{
+		var (coordinator, runner, _) = Create(8193, 51234);
+		await coordinator.ReconcileAsync([AuthorizedDevice(Serial, "1")], CancellationToken.None);
+		var afterFirstPass = runner.Invocations.Count;
+
+		var results = await coordinator.ReconcileAsync([AuthorizedDevice(Serial, "2")], CancellationToken.None);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(runner.Invocations.Skip(afterFirstPass).Count(argv => argv.Contains("--no-rebind")),
+				Is.EqualTo(1));
+			Assert.That(results[Serial].Established, Is.True);
+		});
+	}
+
+	[Test]
+	public async Task A_mapping_that_survived_a_rebuilt_transport_is_adopted_without_creating_it()
+	{
+		var (coordinator, runner, _) = Create(8193, 51234);
+		await coordinator.ReconcileAsync([AuthorizedDevice(Serial, "1")], CancellationToken.None);
+		runner.When(argv => argv.Contains("--list"), ListResult($"{Serial} tcp:8194 tcp:8193\n"));
+		var afterFirstPass = runner.Invocations.Count;
+
+		var results = await coordinator.ReconcileAsync([AuthorizedDevice(Serial, "2")], CancellationToken.None);
+
+		var newCalls = runner.Invocations.Skip(afterFirstPass).ToList();
+		Assert.Multiple(() =>
+		{
+			Assert.That(newCalls.Count(argv => argv.Contains("--list")), Is.EqualTo(1));
+			Assert.That(newCalls.Any(argv => argv.Contains("--no-rebind")), Is.False);
+			Assert.That(results[Serial].Established, Is.True);
+		});
+	}
+
+	[Test]
+	public async Task A_device_that_failed_is_tried_again_at_once_on_a_rebuilt_transport()
+	{
+		var (coordinator, runner, _) = Create(8193, 51234);
+		runner.DefaultResult = new AdbProcessResult(true, 1, string.Empty, "error: protocol fault", false);
+		await coordinator.ReconcileAsync([AuthorizedDevice(Serial, "1")], CancellationToken.None);
+
+		runner.DefaultResult = new AdbProcessResult(true, 0, string.Empty, string.Empty, false);
+		var results = await coordinator.ReconcileAsync([AuthorizedDevice(Serial, "2")], CancellationToken.None);
+
+		Assert.That(results[Serial].Established, Is.True);
+	}
+
+	[Test]
+	public async Task A_device_without_a_transport_id_is_not_contacted_again_while_it_stays_connected()
+	{
+		var (coordinator, runner, _) = Create(8193, 51234);
+		await coordinator.ReconcileAsync([AuthorizedDevice(Serial, null)], CancellationToken.None);
+		var afterFirstPass = runner.Invocations.Count;
+
+		for (var pass = 0; pass < 5; pass++)
+		{
+			await coordinator.ReconcileAsync([AuthorizedDevice(Serial, null)], CancellationToken.None);
+		}
+
+		Assert.That(runner.Invocations.Count, Is.EqualTo(afterFirstPass));
+	}
+
+	[Test]
+	public async Task Forgotten_devices_get_their_lost_mapping_created_again()
+	{
+		var (coordinator, runner, _) = Create(8193, 51234);
+		await coordinator.ReconcileAsync([AuthorizedDevice()], CancellationToken.None);
+		var afterFirstPass = runner.Invocations.Count;
+
+		coordinator.ForgetSettledDevices();
+		var results = await coordinator.ReconcileAsync([AuthorizedDevice()], CancellationToken.None);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(runner.Invocations.Skip(afterFirstPass).Count(argv => argv.Contains("--no-rebind")),
+				Is.EqualTo(1));
+			Assert.That(results[Serial].Established, Is.True);
+		});
+	}
+
 	private sealed class NativeSerials : MacroDeckHost.Application.Usb.INativeUsbSerials
 	{
 		public HashSet<string> Serials { get; } = [];
@@ -437,14 +519,14 @@ public class AdbTunnelCoordinatorTests
 		return (coordinator, runner, marker);
 	}
 
-	private static AdbDevice AuthorizedDevice(string serial = Serial)
+	private static AdbDevice AuthorizedDevice(string serial = Serial, string? transportId = "1")
 	{
 		return new AdbDevice(serial,
 			AdbDeviceState.Device,
 			"Pixel",
 			"Google",
 			"product",
-			"1",
+			transportId,
 			null,
 			DateTimeOffset.UtcNow);
 	}

@@ -20,11 +20,6 @@ internal sealed class AdbTunnelCoordinator
 
 	private int _warnedListenerUnavailable;
 
-	/// <summary>
-	/// What has already been settled per device serial, so a reconcile pass touches a device only when
-	/// there is something to do. Entries are dropped the moment a serial leaves the device list, which
-	/// is the same event that ends the adb transport a reverse mapping lives in.
-	/// </summary>
 	private readonly Dictionary<string, DeviceTunnelState> _deviceState = new(StringComparer.Ordinal);
 
 	/// <summary>Upper bound on the back-off after repeated failures, in reconcile cycles.</summary>
@@ -47,6 +42,11 @@ internal sealed class AdbTunnelCoordinator
 	public void SetExecutablePath(string? executablePath)
 	{
 		_executablePath = executablePath;
+	}
+
+	public void ForgetSettledDevices()
+	{
+		_deviceState.Clear();
 	}
 
 	public async Task<IReadOnlyDictionary<string, AdbTunnel>> ReconcileAsync(
@@ -100,13 +100,10 @@ internal sealed class AdbTunnelCoordinator
 				continue;
 			}
 
-			var state = StateFor(device.Serial);
+			var state = StateFor(device);
 
-			// A reverse mapping lives in the device's own adb transport and dies with it, so while a
-			// device stays connected there is nothing to re-check. Listing them on every pass instead
-			// meant talking to every attached device several times a minute forever - which a minimal
-			// adbd does not necessarily survive: a Car Thing answered `reverse --list` with a protocol
-			// fault and dropped off the bus, rebooted, and was hammered again three seconds later.
+			// Never list a settled device again while its transport stays: a Car Thing answered reverse --list
+			// with a protocol fault and dropped off the bus when it was asked on every pass.
 			if (state.Established is { Established: true } established && state.PublicPort == publicPort)
 			{
 				results[device.Serial] = established;
@@ -141,12 +138,12 @@ internal sealed class AdbTunnelCoordinator
 		}
 	}
 
-	private DeviceTunnelState StateFor(string serial)
+	private DeviceTunnelState StateFor(AdbDevice device)
 	{
-		if (!_deviceState.TryGetValue(serial, out var state))
+		if (!_deviceState.TryGetValue(device.Serial, out var state) || state.TransportId != device.TransportId)
 		{
-			state = new DeviceTunnelState();
-			_deviceState[serial] = state;
+			state = new DeviceTunnelState { TransportId = device.TransportId };
+			_deviceState[device.Serial] = state;
 		}
 
 		return state;
@@ -174,6 +171,8 @@ internal sealed class AdbTunnelCoordinator
 
 	private sealed class DeviceTunnelState
 	{
+		public string? TransportId { get; init; }
+
 		public AdbTunnel? Established { get; set; }
 
 		public AdbTunnel? LastFailure { get; set; }
