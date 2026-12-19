@@ -35,9 +35,14 @@ internal sealed class YtmDesktopRealtimeClientTests
 		return $$"""0{"sid":"s1","pingInterval":{{interval}},"pingTimeout":{{timeout}}}""";
 	}
 
-	private async Task ConnectClientAsync(string token = "tok")
+	private Task ConnectClientAsync(string token = "tok")
 	{
-		var connecting = _client.ConnectAsync(_uri, token, CancellationToken.None);
+		return ConnectClientAsync(_client, token);
+	}
+
+	private async Task ConnectClientAsync(YtmDesktopRealtimeClient client, string token = "tok")
+	{
+		var connecting = client.ConnectAsync(_uri, token, CancellationToken.None);
 		await _pair.SendAsync(OpenFrame());
 		await _pair.ReceiveAsync();
 		await _pair.SendAsync("""40/api/v1/realtime,{"sid":"s1"}""");
@@ -209,5 +214,59 @@ internal sealed class YtmDesktopRealtimeClientTests
 		var reason = await disconnected.Task.WaitAsync(TimeSpan.FromSeconds(5));
 
 		Assert.That(reason, Is.EqualTo("ping timeout"));
+	}
+
+	[Test]
+	public async Task A_watchdog_callback_that_runs_after_dispose_does_not_throw()
+	{
+		var time = new RecordingTimeProvider();
+		var client = CreateClient(time);
+		await ConnectClientAsync(client);
+		var watchdog = await time.FirstTimer;
+
+		client.Dispose();
+
+		Assert.DoesNotThrow(watchdog.Fire);
+	}
+
+	[Test]
+	public async Task A_disconnected_handler_that_disposes_the_client_does_not_make_the_watchdog_throw()
+	{
+		var time = new RecordingTimeProvider();
+		var client = CreateClient(time);
+		await ConnectClientAsync(client);
+		var watchdog = await time.FirstTimer;
+
+		string? reason = null;
+		client.Disconnected += (_, r) =>
+		{
+			reason = r;
+			client.Dispose();
+		};
+
+		Assert.DoesNotThrow(watchdog.Fire);
+		Assert.That(reason, Is.EqualTo("ping timeout"));
+	}
+
+	[Test]
+	public async Task A_frame_dispatched_after_the_watchdog_ended_the_session_does_not_rearm_it()
+	{
+		var time = new RecordingTimeProvider();
+		using var client = CreateClient(time);
+		await ConnectClientAsync(client);
+		var watchdog = await time.FirstTimer;
+
+		client.StateUpdated += (_, _) => watchdog.Fire();
+		await _pair.SendAsync("""42/api/v1/realtime,["state-update",{}]""");
+		await client.DisconnectAsync();
+
+		Assert.That(time.ArmedAfterDispose, Is.Zero);
+	}
+
+	private YtmDesktopRealtimeClient CreateClient(TimeProvider time)
+	{
+		return new YtmDesktopRealtimeClient((_, _) => Task.FromResult(_pair.Client),
+			TimeSpan.FromMilliseconds(500),
+			time);
 	}
 }
