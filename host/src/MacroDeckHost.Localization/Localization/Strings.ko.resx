@@ -31078,4 +31078,223 @@ Macro Deck 웹사이트에서 다운로드한 후 설치한 AppImage, DEB 또는
   <data name="Integrations.GitHub.Actions.Errors.RunNotFailed" xml:space="preserve">
     <value>이 워크플로 실행에는 다시 실행할 실패한 작업이 없습니다.</value>
   </data>
+  <data name="Integrations.GamePerformance.Name" xml:space="preserve">
+    <value>게임 성능</value>
+  </data>
+  <data name="Integrations.GamePerformance.Variables.IsRunning" xml:space="preserve">
+    <value>게임 실행 중</value>
+  </data>
+  <data name="Integrations.GamePerformance.Variables.GameName" xml:space="preserve">
+    <value>게임 이름</value>
+  </data>
+  <data name="Integrations.GamePerformance.Variables.Fps" xml:space="preserve">
+    <value>FPS</value>
+  </data>
+  <data name="Integrations.GamePerformance.Variables.FpsAverage" xml:space="preserve">
+    <value>평균 FPS</value>
+  </data>
+  <data name="Integrations.GamePerformance.Variables.Low1Percent" xml:space="preserve">
+    <value>1% Low FPS</value>
+  </data>
+  <data name="Integrations.GamePerformance.Variables.Low01Percent" xml:space="preserve">
+    <value>0.1% Low FPS</value>
+  </data>
+  <data name="Integrations.GamePerformance.Variables.FrameTime" xml:space="preserve">
+    <value>프레임 타임</value>
+  </data>
+  <data name="Integrations.GamePerformance.Variables.FrameTimeMax" xml:space="preserve">
+    <value>최장 프레임 타임</value>
+  </data>
+  <data name="Integrations.GamePerformance.Variables.CpuUsage" xml:space="preserve">
+    <value>게임 CPU 사용률</value>
+  </data>
+  <data name="Integrations.GamePerformance.Variables.GpuUsage" xml:space="preserve">
+    <value>게임 GPU 사용률</value>
+  </data>
+  <data name="Integrations.GamePerformance.Variables.RamUsed" xml:space="preserve">
+    <value>게임 RAM 사용량</value>
+  </data>
+  <data name="Integrations.GamePerformance.Variables.VramUsed" xml:space="preserve">
+    <value>게임 VRAM 사용량</value>
+  </data>
+  <data name="Integrations.GamePerformance.Variables.SessionDuration" xml:space="preserve">
+    <value>게임 세션 시간</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.Title" xml:space="preserve">
+    <value>게임 성능</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.Description" xml:space="preserve">
+    <value>모니터링할 게임을 선택하세요. 자동 감지는 전체 화면으로 플레이 중인 게임을 따라갑니다.</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.Mode" xml:space="preserve">
+    <value>게임</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.ModeAutomatic" xml:space="preserve">
+    <value>자동 감지</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.ModeProcess" xml:space="preserve">
+    <value>특정 프로세스</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.ProcessName" xml:space="preserve">
+    <value>프로세스 이름</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.ProcessNameDescription" xml:space="preserve">
+    <value>게임의 실행 파일입니다(예: eldenring.exe). 포커스 여부와 관계없이 모니터링합니다.</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.ProcessNamePlaceholder" xml:space="preserve">
+    <value>game.exe</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.ProcessNameRequired" xml:space="preserve">
+    <value>게임의 프로세스 이름을 입력하세요.</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.EnableFirst" xml:space="preserve">
+    <value>먼저 통합을 활성화한 후 설정을 변경하세요.</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.UnknownStep" xml:space="preserve">
+    <value>알 수 없는 설정 단계입니다. 설정을 다시 시작하세요.</value>
+  </data>
+  <data name="Integrations.GamePerformance.Issues.PermissionMissing.Title" xml:space="preserve">
+    <value>FPS에 권한이 필요합니다</value>
+  </data>
+  <data name="Integrations.GamePerformance.Issues.PermissionMissing.Description" xml:space="preserve">
+    <value>FPS와 프레임 타임은 Windows 이벤트 추적에서 가져오며, 계정이 Performance Log Users 그룹에 있어야 합니다. 관리자 프롬프트로 한 번 액세스를 허용한 후 로그아웃했다가 다시 로그인하세요. CPU, GPU 및 메모리는 이 설정 없이도 작동합니다.</value>
+  </data>
+  <data name="Integrations.GamePerformance.Issues.PermissionMissing.Action" xml:space="preserve">
+    <value>액세스 허용</value>
+  </data>
+  <data name="Integrations.GamePerformance.Issues.SignOutPending.Title" xml:space="preserve">
+    <value>로그아웃하여 완료</value>
+  </data>
+  <data name="Integrations.GamePerformance.Issues.SignOutPending.Description" xml:space="preserve">
+    <value>계정이 Performance Log Users 그룹에 있지만 Windows는 새로 로그인할 때만 이를 적용합니다. FPS와 프레임 타임을 받으려면 Windows에서 로그아웃했다가 다시 로그인하세요.</value>
+  </data>
+  <data name="Integrations.GamePerformance.Issues.Unavailable.Title" xml:space="preserve">
+    <value>FPS를 사용할 수 없음</value>
+  </data>
+  <data name="Integrations.GamePerformance.Issues.Unavailable.Description" xml:space="preserve">
+    <value>Windows 이벤트 추적을 시작할 수 없어 FPS와 프레임 타임이 없습니다. CPU, GPU 및 메모리는 계속 작동합니다.</value>
+  </data>
+  <data name="Integrations.GamePerformance.Issues.CheckAgain" xml:space="preserve">
+    <value>다시 확인</value>
+  </data>
+  <data name="Integrations.GamePerformance.Issues.Declined" xml:space="preserve">
+    <value>관리자 프롬프트가 취소되었습니다. 변경된 내용이 없습니다.</value>
+  </data>
+  <data name="Integrations.GamePerformance.Issues.GrantFailed" xml:space="preserve">
+    <value>계정을 Performance Log Users 그룹에 추가할 수 없습니다.</value>
+  </data>
+  <data name="Integrations.GamePerformance.Issues.Granted" xml:space="preserve">
+    <value>액세스가 허용되었습니다. 완료하려면 Windows에서 로그아웃했다가 다시 로그인하세요.</value>
+  </data>
+  <data name="Integrations.GamePerformance.Issues.Ready" xml:space="preserve">
+    <value>FPS와 프레임 타임을 사용할 수 있습니다.</value>
+  </data>
+  <data name="Integrations.GamePerformance.Issues.StillSignOutPending" xml:space="preserve">
+    <value>FPS를 아직 사용할 수 없습니다. 먼저 Windows에서 로그아웃했다가 다시 로그인하세요.</value>
+  </data>
+  <data name="Integrations.GamePerformance.Issues.StillUnavailable" xml:space="preserve">
+    <value>Windows 이벤트 추적을 여전히 시작할 수 없습니다.</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Name" xml:space="preserve">
+    <value>게임 성능</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Description" xml:space="preserve">
+    <value>플레이 중인 게임의 FPS, 프레임 타임, 리소스 사용량을 그래프와 함께 표시합니다.</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.NoGame" xml:space="preserve">
+    <value>감지된 게임 없음</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.NoValue" xml:space="preserve">
+    <value>-</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Fps" xml:space="preserve">
+    <value>{value} FPS</value>
+    <comment>[value:string]</comment>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Milliseconds" xml:space="preserve">
+    <value>{value}ms</value>
+    <comment>[value:string]</comment>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Percent" xml:space="preserve">
+    <value>{value}%</value>
+    <comment>[value:string]</comment>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Gigabytes" xml:space="preserve">
+    <value>{value}GB</value>
+    <comment>[value:string]</comment>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Megabytes" xml:space="preserve">
+    <value>{value}MB</value>
+    <comment>[value:string]</comment>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Metric.Fps" xml:space="preserve">
+    <value>FPS</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Metric.FpsAverage" xml:space="preserve">
+    <value>평균</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Metric.Low1Percent" xml:space="preserve">
+    <value>1% Low</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Metric.Low01Percent" xml:space="preserve">
+    <value>0.1% Low</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Metric.FrameTime" xml:space="preserve">
+    <value>프레임 타임</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Metric.FrameTimeMax" xml:space="preserve">
+    <value>최장 프레임</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Metric.Cpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Metric.Gpu" xml:space="preserve">
+    <value>GPU</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Metric.Ram" xml:space="preserve">
+    <value>RAM</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Metric.Vram" xml:space="preserve">
+    <value>VRAM</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Metric.Session" xml:space="preserve">
+    <value>세션</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Config.Metrics" xml:space="preserve">
+    <value>지표</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Config.MetricsDescription" xml:space="preserve">
+    <value>첫 번째 지표는 작은 레이아웃에서 큰 값으로 표시됩니다.</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Config.History" xml:space="preserve">
+    <value>그래프 기록</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Config.HistoryDescription" xml:space="preserve">
+    <value>FPS 및 프레임 타임 그래프가 표시하는 기간입니다.</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Config.HistorySeconds" xml:space="preserve">
+    <value>{seconds}초</value>
+    <comment>[seconds:int]</comment>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Config.ShowGame" xml:space="preserve">
+    <value>게임 이름 및 아이콘 표시</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Metric.Current" xml:space="preserve">
+    <value>현재</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.IncludeWindowed" xml:space="preserve">
+    <value>창 모드 게임도 감지</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.IncludeWindowedDescription" xml:space="preserve">
+    <value>전체 화면 프로그램뿐 아니라 전면에서 초당 20프레임 이상을 계속 그리는 프로그램도 게임으로 간주됩니다. 게임이 아닌 프로그램은 무시할 프로그램에 추가하세요.</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.ExcludedPrograms" xml:space="preserve">
+    <value>무시할 프로그램</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.ExcludedProgramsDescription" xml:space="preserve">
+    <value>게임으로 감지되지 않는 프로그램입니다. 예: chrome, discord.exe</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.ExcludedProgramPlaceholder" xml:space="preserve">
+    <value>program.exe</value>
+  </data>
 </root>

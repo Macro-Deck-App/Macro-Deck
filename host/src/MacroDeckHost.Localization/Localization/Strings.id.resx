@@ -31078,4 +31078,223 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
   <data name="Integrations.GitHub.Actions.Errors.RunNotFailed" xml:space="preserve">
     <value>Eksekusi alur kerja tidak memiliki tugas gagal untuk dijalankan ulang.</value>
   </data>
+  <data name="Integrations.GamePerformance.Name" xml:space="preserve">
+    <value>Performa Game</value>
+  </data>
+  <data name="Integrations.GamePerformance.Variables.IsRunning" xml:space="preserve">
+    <value>Game berjalan</value>
+  </data>
+  <data name="Integrations.GamePerformance.Variables.GameName" xml:space="preserve">
+    <value>Nama game</value>
+  </data>
+  <data name="Integrations.GamePerformance.Variables.Fps" xml:space="preserve">
+    <value>FPS</value>
+  </data>
+  <data name="Integrations.GamePerformance.Variables.FpsAverage" xml:space="preserve">
+    <value>FPS rata-rata</value>
+  </data>
+  <data name="Integrations.GamePerformance.Variables.Low1Percent" xml:space="preserve">
+    <value>FPS 1% low</value>
+  </data>
+  <data name="Integrations.GamePerformance.Variables.Low01Percent" xml:space="preserve">
+    <value>FPS 0,1% low</value>
+  </data>
+  <data name="Integrations.GamePerformance.Variables.FrameTime" xml:space="preserve">
+    <value>Waktu frame</value>
+  </data>
+  <data name="Integrations.GamePerformance.Variables.FrameTimeMax" xml:space="preserve">
+    <value>Waktu frame terlama</value>
+  </data>
+  <data name="Integrations.GamePerformance.Variables.CpuUsage" xml:space="preserve">
+    <value>Penggunaan CPU game</value>
+  </data>
+  <data name="Integrations.GamePerformance.Variables.GpuUsage" xml:space="preserve">
+    <value>Penggunaan GPU game</value>
+  </data>
+  <data name="Integrations.GamePerformance.Variables.RamUsed" xml:space="preserve">
+    <value>Penggunaan RAM game</value>
+  </data>
+  <data name="Integrations.GamePerformance.Variables.VramUsed" xml:space="preserve">
+    <value>Penggunaan VRAM game</value>
+  </data>
+  <data name="Integrations.GamePerformance.Variables.SessionDuration" xml:space="preserve">
+    <value>Durasi sesi game</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.Title" xml:space="preserve">
+    <value>Performa Game</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.Description" xml:space="preserve">
+    <value>Pilih game yang dipantau. Deteksi otomatis mengikuti game yang dimainkan dalam layar penuh.</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.Mode" xml:space="preserve">
+    <value>Game</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.ModeAutomatic" xml:space="preserve">
+    <value>Deteksi otomatis</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.ModeProcess" xml:space="preserve">
+    <value>Proses tertentu</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.ProcessName" xml:space="preserve">
+    <value>Nama proses</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.ProcessNameDescription" xml:space="preserve">
+    <value>File eksekusi game, misalnya eldenring.exe. Dipantau baik sedang aktif maupun tidak.</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.ProcessNamePlaceholder" xml:space="preserve">
+    <value>game.exe</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.ProcessNameRequired" xml:space="preserve">
+    <value>Masukkan nama proses game.</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.EnableFirst" xml:space="preserve">
+    <value>Aktifkan integrasi terlebih dahulu, lalu ubah pengaturannya.</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.UnknownStep" xml:space="preserve">
+    <value>Langkah penyiapan ini tidak dikenal. Mulai penyiapan lagi.</value>
+  </data>
+  <data name="Integrations.GamePerformance.Issues.PermissionMissing.Title" xml:space="preserve">
+    <value>FPS memerlukan izin</value>
+  </data>
+  <data name="Integrations.GamePerformance.Issues.PermissionMissing.Description" xml:space="preserve">
+    <value>FPS dan waktu frame berasal dari pelacakan peristiwa Windows, yang memerlukan akun dalam grup Performance Log Users. Berikan akses sekali melalui perintah administrator, lalu keluar dan masuk kembali. CPU, GPU, dan memori tetap berfungsi tanpanya.</value>
+  </data>
+  <data name="Integrations.GamePerformance.Issues.PermissionMissing.Action" xml:space="preserve">
+    <value>Berikan akses</value>
+  </data>
+  <data name="Integrations.GamePerformance.Issues.SignOutPending.Title" xml:space="preserve">
+    <value>Keluar untuk menyelesaikan</value>
+  </data>
+  <data name="Integrations.GamePerformance.Issues.SignOutPending.Description" xml:space="preserve">
+    <value>Akun sudah ada dalam grup Performance Log Users, tetapi Windows hanya menerapkannya saat masuk berikutnya. Keluar dari Windows lalu masuk kembali untuk mendapatkan FPS dan waktu frame.</value>
+  </data>
+  <data name="Integrations.GamePerformance.Issues.Unavailable.Title" xml:space="preserve">
+    <value>FPS tidak tersedia</value>
+  </data>
+  <data name="Integrations.GamePerformance.Issues.Unavailable.Description" xml:space="preserve">
+    <value>Pelacakan peristiwa Windows tidak dapat dimulai, sehingga FPS dan waktu frame tidak tersedia. CPU, GPU, dan memori tetap berfungsi.</value>
+  </data>
+  <data name="Integrations.GamePerformance.Issues.CheckAgain" xml:space="preserve">
+    <value>Periksa lagi</value>
+  </data>
+  <data name="Integrations.GamePerformance.Issues.Declined" xml:space="preserve">
+    <value>Perintah administrator dibatalkan. Tidak ada yang diubah.</value>
+  </data>
+  <data name="Integrations.GamePerformance.Issues.GrantFailed" xml:space="preserve">
+    <value>Akun tidak dapat ditambahkan ke grup Performance Log Users.</value>
+  </data>
+  <data name="Integrations.GamePerformance.Issues.Granted" xml:space="preserve">
+    <value>Akses diberikan. Keluar dari Windows lalu masuk kembali untuk menyelesaikan.</value>
+  </data>
+  <data name="Integrations.GamePerformance.Issues.Ready" xml:space="preserve">
+    <value>FPS dan waktu frame tersedia.</value>
+  </data>
+  <data name="Integrations.GamePerformance.Issues.StillSignOutPending" xml:space="preserve">
+    <value>FPS masih tidak tersedia. Keluar dari Windows lalu masuk kembali terlebih dahulu.</value>
+  </data>
+  <data name="Integrations.GamePerformance.Issues.StillUnavailable" xml:space="preserve">
+    <value>Pelacakan peristiwa Windows masih tidak dapat dimulai.</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Name" xml:space="preserve">
+    <value>Performa Game</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Description" xml:space="preserve">
+    <value>FPS, waktu frame, dan penggunaan sumber daya game yang sedang dimainkan, dengan grafik.</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.NoGame" xml:space="preserve">
+    <value>Tidak ada game terdeteksi</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.NoValue" xml:space="preserve">
+    <value>-</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Fps" xml:space="preserve">
+    <value>{value} FPS</value>
+    <comment>[value:string]</comment>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Milliseconds" xml:space="preserve">
+    <value>{value} md</value>
+    <comment>[value:string]</comment>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Percent" xml:space="preserve">
+    <value>{value}%</value>
+    <comment>[value:string]</comment>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Gigabytes" xml:space="preserve">
+    <value>{value} GB</value>
+    <comment>[value:string]</comment>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Megabytes" xml:space="preserve">
+    <value>{value} MB</value>
+    <comment>[value:string]</comment>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Metric.Fps" xml:space="preserve">
+    <value>FPS</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Metric.FpsAverage" xml:space="preserve">
+    <value>Rata-rata</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Metric.Low1Percent" xml:space="preserve">
+    <value>1% low</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Metric.Low01Percent" xml:space="preserve">
+    <value>0,1% low</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Metric.FrameTime" xml:space="preserve">
+    <value>Waktu frame</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Metric.FrameTimeMax" xml:space="preserve">
+    <value>Frame terlama</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Metric.Cpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Metric.Gpu" xml:space="preserve">
+    <value>GPU</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Metric.Ram" xml:space="preserve">
+    <value>RAM</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Metric.Vram" xml:space="preserve">
+    <value>VRAM</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Metric.Session" xml:space="preserve">
+    <value>Sesi</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Config.Metrics" xml:space="preserve">
+    <value>Metrik</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Config.MetricsDescription" xml:space="preserve">
+    <value>Metrik pertama menjadi nilai besar pada tata letak kecil.</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Config.History" xml:space="preserve">
+    <value>Riwayat grafik</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Config.HistoryDescription" xml:space="preserve">
+    <value>Seberapa jauh ke belakang grafik FPS dan waktu frame ditampilkan.</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Config.HistorySeconds" xml:space="preserve">
+    <value>{seconds} dtk</value>
+    <comment>[seconds:int]</comment>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Config.ShowGame" xml:space="preserve">
+    <value>Tampilkan nama dan ikon game</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Metric.Current" xml:space="preserve">
+    <value>Saat ini</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.IncludeWindowed" xml:space="preserve">
+    <value>Deteksi juga game dalam mode jendela</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.IncludeWindowedDescription" xml:space="preserve">
+    <value>Program di latar depan yang terus menggambar setidaknya 20 frame per detik dianggap sebagai game, bukan hanya layar penuh. Tambahkan program yang bukan game ke program yang diabaikan.</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.ExcludedPrograms" xml:space="preserve">
+    <value>Program yang diabaikan</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.ExcludedProgramsDescription" xml:space="preserve">
+    <value>Program yang tidak pernah dideteksi sebagai game, misalnya chrome atau discord.exe.</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.ExcludedProgramPlaceholder" xml:space="preserve">
+    <value>program.exe</value>
+  </data>
 </root>
