@@ -19,6 +19,7 @@ internal sealed class YtmDesktopRealtimeClient : IYtmDesktopRealtimeClient
 
 	private readonly Func<Uri, CancellationToken, Task<WebSocket>> _connector;
 	private readonly TimeSpan _handshakeTimeout;
+	private readonly TimeProvider _timeProvider;
 
 	private readonly TaskCompletionSource<bool> _open = new(TaskCreationOptions.RunContinuationsAsynchronously);
 
@@ -27,13 +28,15 @@ internal sealed class YtmDesktopRealtimeClient : IYtmDesktopRealtimeClient
 
 	private readonly SemaphoreSlim _sendLock = new(1, 1);
 	private readonly CancellationTokenSource _cts = new();
+	private readonly Lock _teardownLock = new();
 
 	private WebSocket? _socket;
 	private Task? _readLoop;
-	private Timer? _watchdog;
+	private ITimer? _watchdog;
 	private TimeSpan _pingInterval = TimeSpan.FromSeconds(25);
 	private TimeSpan _pingTimeout = TimeSpan.FromSeconds(20);
 	private int _disconnectRaised;
+	private bool _sessionEnded;
 	private bool _disposed;
 
 	public YtmDesktopRealtimeClient()
@@ -43,10 +46,12 @@ internal sealed class YtmDesktopRealtimeClient : IYtmDesktopRealtimeClient
 
 	internal YtmDesktopRealtimeClient(
 		Func<Uri, CancellationToken, Task<WebSocket>> connector,
-		TimeSpan? handshakeTimeout = null)
+		TimeSpan? handshakeTimeout = null,
+		TimeProvider? timeProvider = null)
 	{
 		_connector = connector;
 		_handshakeTimeout = handshakeTimeout ?? _defaultHandshakeTimeout;
+		_timeProvider = timeProvider ?? TimeProvider.System;
 	}
 
 	public event EventHandler<JsonElement>? StateUpdated;
@@ -144,17 +149,21 @@ internal sealed class YtmDesktopRealtimeClient : IYtmDesktopRealtimeClient
 
 	public void Dispose()
 	{
-		if (_disposed)
+		lock (_teardownLock)
 		{
-			return;
+			if (_disposed)
+			{
+				return;
+			}
+
+			_disposed = true;
+			StopWatchdog();
 		}
 
-		_disposed = true;
 		_cts.Cancel();
 		_socket?.Dispose();
 		_socket = null;
 		_sendLock.Dispose();
-		_watchdog?.Dispose();
 		_cts.Dispose();
 		RaiseDisconnected("disposed");
 	}
@@ -455,26 +464,54 @@ internal sealed class YtmDesktopRealtimeClient : IYtmDesktopRealtimeClient
 			return;
 		}
 
-		if (_watchdog is null)
+		lock (_teardownLock)
 		{
-			_watchdog = new Timer(OnWatchdogElapsed, null, due, Timeout.InfiniteTimeSpan);
-		}
-		else
-		{
-			_watchdog.Change(due, Timeout.InfiniteTimeSpan);
+			if (_sessionEnded)
+			{
+				return;
+			}
+
+			if (_watchdog is null)
+			{
+				_watchdog = _timeProvider.CreateTimer(OnWatchdogElapsed, null, due, Timeout.InfiniteTimeSpan);
+			}
+			else
+			{
+				_watchdog.Change(due, Timeout.InfiniteTimeSpan);
+			}
 		}
 	}
 
 	private void OnWatchdogElapsed(object? state)
 	{
 		EndSession("ping timeout");
-		_cts.Cancel();
+
+		// Timer.Dispose does not wait for a queued callback, so Dispose may already have run.
+		// Cancel can complete the read loop inline on this thread, which re-enters the lock.
+		lock (_teardownLock)
+		{
+			if (!_disposed)
+			{
+				_cts.Cancel();
+			}
+		}
 	}
 
 	private void EndSession(string? reason)
 	{
-		_watchdog?.Dispose();
+		lock (_teardownLock)
+		{
+			StopWatchdog();
+		}
+
 		RaiseDisconnected(reason);
+	}
+
+	private void StopWatchdog()
+	{
+		_sessionEnded = true;
+		_watchdog?.Dispose();
+		_watchdog = null;
 	}
 
 	private void RaiseDisconnected(string? reason)
