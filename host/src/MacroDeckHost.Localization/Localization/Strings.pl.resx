@@ -26890,6 +26890,36 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
   <data name="Integrations.Batteries.Variables.Health" xml:space="preserve">
     <value>Kondycja baterii: {device}</value>
   </data>
+  <data name="Integrations.AiAgents.Variables.OpenRequests" xml:space="preserve">
+    <value>{agent}: otwarte prośby</value>
+  </data>
+  <data name="Integrations.AiAgents.Variables.OpenApprovals" xml:space="preserve">
+    <value>{agent}: oczekujące zatwierdzenia</value>
+  </data>
+  <data name="Integrations.AiAgents.Variables.OpenQuestions" xml:space="preserve">
+    <value>{agent}: otwarte pytania</value>
+  </data>
+  <data name="Integrations.AiAgents.Variables.RunningSessions" xml:space="preserve">
+    <value>{agent}: aktywne sesje</value>
+  </data>
+  <data name="Integrations.AiAgents.Variables.WaitingSessions" xml:space="preserve">
+    <value>{agent}: sesje czekające na odpowiedź</value>
+  </data>
+  <data name="Integrations.AiAgents.Variables.LimitWithScope" xml:space="preserve">
+    <value>{limit} ({scope})</value>
+  </data>
+  <data name="Integrations.AiAgents.Variables.LimitUsed" xml:space="preserve">
+    <value>{agent} · {limit}: wykorzystano</value>
+  </data>
+  <data name="Integrations.AiAgents.Variables.LimitRemaining" xml:space="preserve">
+    <value>{agent} · {limit}: pozostało</value>
+  </data>
+  <data name="Integrations.AiAgents.Variables.LimitResetsIn" xml:space="preserve">
+    <value>{agent} · {limit}: do odnowienia (min)</value>
+  </data>
+  <data name="Integrations.AiAgents.Variables.LimitCurrent" xml:space="preserve">
+    <value>{agent} · {limit}: aktualne</value>
+  </data>
   <data name="Integrations.Capability.AiAgentProvider" xml:space="preserve">
     <value>Agenci AI</value>
   </data>

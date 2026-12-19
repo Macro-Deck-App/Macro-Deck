@@ -26894,6 +26894,36 @@ Macro Deck 是通过 APT 软件源安装的，因此新版本在那里发布后�
   <data name="Integrations.Batteries.Variables.Health" xml:space="preserve">
     <value>{device} 电池健康</value>
   </data>
+  <data name="Integrations.AiAgents.Variables.OpenRequests" xml:space="preserve">
+    <value>{agent}：待处理请求</value>
+  </data>
+  <data name="Integrations.AiAgents.Variables.OpenApprovals" xml:space="preserve">
+    <value>{agent}：待处理审批</value>
+  </data>
+  <data name="Integrations.AiAgents.Variables.OpenQuestions" xml:space="preserve">
+    <value>{agent}：待处理问题</value>
+  </data>
+  <data name="Integrations.AiAgents.Variables.RunningSessions" xml:space="preserve">
+    <value>{agent}：运行中的会话</value>
+  </data>
+  <data name="Integrations.AiAgents.Variables.WaitingSessions" xml:space="preserve">
+    <value>{agent}：等待处理的会话</value>
+  </data>
+  <data name="Integrations.AiAgents.Variables.LimitWithScope" xml:space="preserve">
+    <value>{limit}（{scope}）</value>
+  </data>
+  <data name="Integrations.AiAgents.Variables.LimitUsed" xml:space="preserve">
+    <value>{agent} · {limit}：已用</value>
+  </data>
+  <data name="Integrations.AiAgents.Variables.LimitRemaining" xml:space="preserve">
+    <value>{agent} · {limit}：剩余</value>
+  </data>
+  <data name="Integrations.AiAgents.Variables.LimitResetsIn" xml:space="preserve">
+    <value>{agent} · {limit}：距重置（分钟）</value>
+  </data>
+  <data name="Integrations.AiAgents.Variables.LimitCurrent" xml:space="preserve">
+    <value>{agent} · {limit}：最新</value>
+  </data>
   <data name="Integrations.Capability.AiAgentProvider" xml:space="preserve">
     <value>AI 智能体</value>
   </data>

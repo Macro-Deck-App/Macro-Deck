@@ -26912,6 +26912,36 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
   <data name="Integrations.Batteries.Variables.Health" xml:space="preserve">
     <value>{device} のバッテリーの状態</value>
   </data>
+  <data name="Integrations.AiAgents.Variables.OpenRequests" xml:space="preserve">
+    <value>{agent}：未対応のリクエスト</value>
+  </data>
+  <data name="Integrations.AiAgents.Variables.OpenApprovals" xml:space="preserve">
+    <value>{agent}：未対応の承認</value>
+  </data>
+  <data name="Integrations.AiAgents.Variables.OpenQuestions" xml:space="preserve">
+    <value>{agent}：未対応の質問</value>
+  </data>
+  <data name="Integrations.AiAgents.Variables.RunningSessions" xml:space="preserve">
+    <value>{agent}：実行中のセッション</value>
+  </data>
+  <data name="Integrations.AiAgents.Variables.WaitingSessions" xml:space="preserve">
+    <value>{agent}：応答待ちのセッション</value>
+  </data>
+  <data name="Integrations.AiAgents.Variables.LimitWithScope" xml:space="preserve">
+    <value>{limit}（{scope}）</value>
+  </data>
+  <data name="Integrations.AiAgents.Variables.LimitUsed" xml:space="preserve">
+    <value>{agent} · {limit}：使用済み</value>
+  </data>
+  <data name="Integrations.AiAgents.Variables.LimitRemaining" xml:space="preserve">
+    <value>{agent} · {limit}：残り</value>
+  </data>
+  <data name="Integrations.AiAgents.Variables.LimitResetsIn" xml:space="preserve">
+    <value>{agent} · {limit}：リセットまで（分）</value>
+  </data>
+  <data name="Integrations.AiAgents.Variables.LimitCurrent" xml:space="preserve">
+    <value>{agent} · {limit}：最新</value>
+  </data>
   <data name="Integrations.Capability.AiAgentProvider" xml:space="preserve">
     <value>AI エージェント</value>
   </data>

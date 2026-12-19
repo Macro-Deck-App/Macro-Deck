@@ -271,6 +271,10 @@ You declare none of this:
 - A dialog for each request and each session, with the answers, the prompt field and the controls your
   provider supports. The user can turn off answering and control for each widget.
 - The sessions and limits on your integration's page.
+- Variables for the open requests and the running and waiting sessions of your provider, and for each of
+  your limits, filed under your plugin or integration. What each one reads is described in
+  [AI agent variables](/guide/variables/#ai-agent-variables). Do not create variables with these names
+  yourself.
 
 The [user guide](/guide/ai-agents/) describes them from the user's side. Do not build your own versions of
 these. `ProviderName` is optional: leave it out and the integration's name (the manifest name for a plugin)

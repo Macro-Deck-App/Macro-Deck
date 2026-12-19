@@ -253,6 +253,37 @@ connected, so a rule such as "below 20" would fire for them. The variables are d
 removed for good, for example by the plugin that reported it, and when you uninstall that plugin. After
 Macro Deck restarts, they come back as soon as the device is reported again.
 
+### AI agent variables
+
+Macro Deck counts what your [AI agents](/guide/ai-agents/) are doing in variables, so a key or an
+automation can react when an agent waits for you. Five of them count all agents together and belong to
+**AI Agents**:
+
+- `ai_agents_open_requests`: requests that wait for an answer, of any kind.
+- `ai_agents_open_approvals`: requests that ask for permission or a yes or no.
+- `ai_agents_open_questions`: requests that ask you to pick an option or write an answer.
+- `ai_agents_running_sessions`: sessions that are working.
+- `ai_agents_waiting_sessions`: sessions that cannot continue without you.
+
+Each integration or plugin that provides AI agents gets the same counts for its own agents, named after
+it, for example `ai_agent_claude_code_3f9a1c2e_open_requests`, and listed under it on the **Variables** page.
+It only gets the request counts when it reports requests and the session counts when it reports sessions.
+While it is not connected they read 0.
+
+Every usage limit gets up to four variables, named after the integration, the limit and its account, for
+example `ai_limit_claude_code_weekly_limit_work_7b1e04d2_used_percent`. Their names on the **Variables**
+page also say which model or session a limit applies to:
+
+- `_used_percent` and `_remaining_percent`: how much of the limit is used and left, with the unit `%`. A
+  limit without an upper bound, such as the cost so far this month, has neither.
+- `_resets_in_minutes`: how many minutes until the limit resets, rounded up, and 0 when the agent does not
+  say.
+- `_current`: whether the values are up to date. It is false while the agent is not connected or its usage
+  could not be read; the percentages then keep the last known values.
+
+A limit's variables are deleted when the integration stops reporting the limit, and all of them when you
+uninstall the plugin that provides them.
+
 ### Template variables
 
 A **template variable** combines other variables, text and filters into a new variable. Choose
