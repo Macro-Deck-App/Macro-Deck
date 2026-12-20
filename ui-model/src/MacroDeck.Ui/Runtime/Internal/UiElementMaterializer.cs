@@ -66,6 +66,7 @@ internal sealed class UiElementMaterializer
 			null,
 			null,
 			string.Empty,
+			null,
 			null);
 
 		Link(rootNode, null, false);
@@ -86,6 +87,7 @@ internal sealed class UiElementMaterializer
 		string? inputScope,
 		string parentDeclarationPath,
 		IReadOnlyList<UiValue<bool>>? disabled,
+		IReadOnlyList<UiValue<UiVisibleWhen>>? hiddenBy,
 		IReadOnlyList<UiModifier>? modifiers)
 	{
 		// The declaration path gains a segment on every recursion, including through the transparent
@@ -101,7 +103,12 @@ internal sealed class UiElementMaterializer
 		{
 			case UiWhen when1:
 			{
-				var scope = CreateStructuralScope(when1, structuralPrefix, inputScope, parentDeclarationPath, disabled);
+				var scope = CreateStructuralScope(when1,
+					structuralPrefix,
+					inputScope,
+					parentDeclarationPath,
+					disabled,
+					hiddenBy);
 				var content = region.AddRegion(scope);
 
 				// The condition and the content closure are the structural decision, so they - and only they -
@@ -126,6 +133,7 @@ internal sealed class UiElementMaterializer
 						inputScope,
 						Extend(parentDeclarationPath, when1.Key),
 						disabled,
+						hiddenBy,
 						null);
 				}
 
@@ -138,7 +146,14 @@ internal sealed class UiElementMaterializer
 
 				foreach (var child in fragment.Children)
 				{
-					MaterializeInto(child, region, structuralPrefix, inputScope, declarationPath, disabled, null);
+					MaterializeInto(child,
+						region,
+						structuralPrefix,
+						inputScope,
+						declarationPath,
+						disabled,
+						hiddenBy,
+						null);
 				}
 
 				return;
@@ -150,7 +165,8 @@ internal sealed class UiElementMaterializer
 					structuralPrefix,
 					inputScope,
 					parentDeclarationPath,
-					disabled);
+					disabled,
+					hiddenBy);
 				var items = region.AddRegion(scope);
 
 				// The templates run inside the structural scope too: an item's element is part of the
@@ -169,6 +185,7 @@ internal sealed class UiElementMaterializer
 						inputScope,
 						Extend(parentDeclarationPath, itemKey),
 						disabled,
+						hiddenBy,
 						null);
 				}
 
@@ -183,6 +200,7 @@ internal sealed class UiElementMaterializer
 					inputScope,
 					parentDeclarationPath,
 					disabled,
+					hiddenBy,
 					modifiers));
 
 				return;
@@ -194,6 +212,7 @@ internal sealed class UiElementMaterializer
 					inputScope,
 					parentDeclarationPath,
 					disabled,
+					hiddenBy,
 					modifiers));
 
 				return;
@@ -205,6 +224,7 @@ internal sealed class UiElementMaterializer
 					inputScope,
 					parentDeclarationPath,
 					disabled,
+					hiddenBy,
 					modifiers);
 
 				return;
@@ -215,6 +235,7 @@ internal sealed class UiElementMaterializer
 					inputScope,
 					parentDeclarationPath,
 					disabled,
+					hiddenBy,
 					modifiers));
 
 				return;
@@ -225,6 +246,7 @@ internal sealed class UiElementMaterializer
 					inputScope,
 					parentDeclarationPath,
 					disabled,
+					hiddenBy,
 					modifiers));
 
 				return;
@@ -236,6 +258,7 @@ internal sealed class UiElementMaterializer
 					inputScope,
 					parentDeclarationPath,
 					disabled,
+					hiddenBy,
 					modifiers));
 
 				return;
@@ -247,6 +270,7 @@ internal sealed class UiElementMaterializer
 					inputScope,
 					parentDeclarationPath,
 					disabled,
+					hiddenBy,
 					modifiers));
 
 				return;
@@ -258,6 +282,7 @@ internal sealed class UiElementMaterializer
 					inputScope,
 					parentDeclarationPath,
 					disabled,
+					hiddenBy,
 					modifiers));
 
 				return;
@@ -301,13 +326,14 @@ internal sealed class UiElementMaterializer
 		string? structuralPrefix,
 		string? inputScope,
 		string parentDeclarationPath,
-		IReadOnlyList<UiValue<bool>>? disabled)
+		IReadOnlyList<UiValue<bool>>? disabled,
+		IReadOnlyList<UiValue<UiVisibleWhen>>? hiddenBy)
 	{
 		// No owner: a slot that must hold exactly one node has no parent child list, so nothing in it can be
 		// inserted, removed or moved. A structural scope declared here reports that on invalidation.
 		var slot = new UiChildRegion(null, null);
 
-		MaterializeInto(element, slot, structuralPrefix, inputScope, parentDeclarationPath, disabled, null);
+		MaterializeInto(element, slot, structuralPrefix, inputScope, parentDeclarationPath, disabled, hiddenBy, null);
 
 		var nodes = new List<UiMaterializedNode>();
 		slot.Flatten(nodes);
@@ -329,6 +355,7 @@ internal sealed class UiElementMaterializer
 		string? inputScope,
 		string parentDeclarationPath,
 		IReadOnlyList<UiValue<bool>>? disabled,
+		IReadOnlyList<UiValue<UiVisibleWhen>>? hiddenBy,
 		IReadOnlyList<UiModifier>? modifiers)
 	{
 		var child = modifier.Child;
@@ -373,6 +400,7 @@ internal sealed class UiElementMaterializer
 				inputScope,
 				Extend(parentDeclarationPath, modifier.Key),
 				chain,
+				hiddenBy,
 				layers);
 
 			return;
@@ -390,6 +418,7 @@ internal sealed class UiElementMaterializer
 			inputScope,
 			parentDeclarationPath,
 			chain,
+			hiddenBy,
 			layers));
 	}
 
@@ -430,6 +459,7 @@ internal sealed class UiElementMaterializer
 		string? inputScope,
 		string parentDeclarationPath,
 		IReadOnlyList<UiValue<bool>>? disabled,
+		IReadOnlyList<UiValue<UiVisibleWhen>>? hiddenBy,
 		IReadOnlyList<UiModifier>? modifiers)
 	{
 		var where = $"The responsive layout keyed '{responsive.Key}' declared near '{parentDeclarationPath}'";
@@ -479,14 +509,14 @@ internal sealed class UiElementMaterializer
 		var childRegion = new UiChildRegion(null, null);
 		foreach (var layout in layouts)
 		{
-			MaterializeInto(layout, childRegion, id, inputScope, declarationPath, disabled, null);
+			MaterializeInto(layout, childRegion, id, inputScope, declarationPath, disabled, hiddenBy, null);
 		}
 
 		var fallback = responsive.Fallback is not null
-			? MaterializeFallback(responsive, structuralPrefix, inputScope, parentDeclarationPath, disabled)
-			: MaterializeAutomaticFallback(responsive, id, inputScope, declarationPath, disabled, where);
+			? MaterializeFallback(responsive, structuralPrefix, inputScope, parentDeclarationPath, disabled, hiddenBy)
+			: MaterializeAutomaticFallback(responsive, id, inputScope, declarationPath, disabled, hiddenBy, where);
 
-		return BuildNode(responsive, id, childRegion, fallback, disabled, modifiers);
+		return BuildNode(responsive, id, childRegion, fallback, disabled, hiddenBy, modifiers);
 	}
 
 	private UiMaterializedNode MaterializeFirstFit(
@@ -495,6 +525,7 @@ internal sealed class UiElementMaterializer
 		string? inputScope,
 		string parentDeclarationPath,
 		IReadOnlyList<UiValue<bool>>? disabled,
+		IReadOnlyList<UiValue<UiVisibleWhen>>? hiddenBy,
 		IReadOnlyList<UiModifier>? modifiers)
 	{
 		var where = $"The first-fit layout keyed '{firstFit.Key}' declared near '{parentDeclarationPath}'";
@@ -527,11 +558,11 @@ internal sealed class UiElementMaterializer
 		var childRegion = new UiChildRegion(null, null);
 		foreach (var layout in layouts)
 		{
-			MaterializeInto(layout, childRegion, id, inputScope, declarationPath, disabled, null);
+			MaterializeInto(layout, childRegion, id, inputScope, declarationPath, disabled, hiddenBy, null);
 		}
 
 		var fallback = firstFit.Fallback is not null
-			? MaterializeFallback(firstFit, structuralPrefix, inputScope, parentDeclarationPath, disabled)
+			? MaterializeFallback(firstFit, structuralPrefix, inputScope, parentDeclarationPath, disabled, hiddenBy)
 			: layouts.Count == 0
 				? null
 				: MaterializeAutomaticFallback(layouts[^1],
@@ -539,10 +570,11 @@ internal sealed class UiElementMaterializer
 					inputScope,
 					declarationPath,
 					disabled,
+					hiddenBy,
 					where,
 					"UiFirstFit");
 
-		return BuildNode(firstFit, id, childRegion, fallback, disabled, modifiers);
+		return BuildNode(firstFit, id, childRegion, fallback, disabled, hiddenBy, modifiers);
 	}
 
 	private UiMaterializedNode MaterializeAutomaticFallback(
@@ -551,6 +583,7 @@ internal sealed class UiElementMaterializer
 		string? inputScope,
 		string declarationPath,
 		IReadOnlyList<UiValue<bool>>? disabled,
+		IReadOnlyList<UiValue<UiVisibleWhen>>? hiddenBy,
 		string where)
 	{
 		return MaterializeAutomaticFallback(responsive.Default,
@@ -558,6 +591,7 @@ internal sealed class UiElementMaterializer
 			inputScope,
 			declarationPath,
 			disabled,
+			hiddenBy,
 			where,
 			"UiResponsive");
 	}
@@ -568,6 +602,7 @@ internal sealed class UiElementMaterializer
 		string? inputScope,
 		string declarationPath,
 		IReadOnlyList<UiValue<bool>>? disabled,
+		IReadOnlyList<UiValue<UiVisibleWhen>>? hiddenBy,
 		string where,
 		string owner)
 	{
@@ -580,7 +615,8 @@ internal sealed class UiElementMaterializer
 				Compose(id, AutomaticFallbackSegment),
 				inputScope,
 				Extend(declarationPath, AutomaticFallbackSegment),
-				disabled);
+				disabled,
+				hiddenBy);
 		}
 		catch (UiViewException exception) when (!outer)
 		{
@@ -594,6 +630,18 @@ internal sealed class UiElementMaterializer
 		{
 			InAutomaticFallback = outer;
 		}
+	}
+
+	private static IReadOnlyList<UiValue<UiVisibleWhen>>? HiddenAlsoBy(
+		IReadOnlyList<UiValue<UiVisibleWhen>>? hiddenBy,
+		UiValue<UiVisibleWhen> visibleWhen)
+	{
+		if (!visibleWhen.IsDeclared)
+		{
+			return hiddenBy;
+		}
+
+		return hiddenBy is null ? [visibleWhen] : [.. hiddenBy, visibleWhen];
 	}
 
 	private static bool NeverHolds(double? minimum, double? maximum)
@@ -611,19 +659,26 @@ internal sealed class UiElementMaterializer
 		string? inputScope,
 		string parentDeclarationPath,
 		IReadOnlyList<UiValue<bool>>? disabled,
+		IReadOnlyList<UiValue<UiVisibleWhen>>? hiddenBy,
 		IReadOnlyList<UiModifier>? modifiers)
 	{
 		var (id, declarationPath) = ComposeAndValidate(structuralPrefix, element.Key, parentDeclarationPath);
+		var childrenHiddenBy = element is UiConfigStack stack ? HiddenAlsoBy(hiddenBy, stack.VisibleWhen) : hiddenBy;
 
 		var childRegion = new UiChildRegion(null, null);
 		foreach (var child in children)
 		{
-			MaterializeInto(child, childRegion, id, inputScope, declarationPath, disabled, null);
+			MaterializeInto(child, childRegion, id, inputScope, declarationPath, disabled, childrenHiddenBy, null);
 		}
 
-		var fallback = MaterializeFallback(element, structuralPrefix, inputScope, parentDeclarationPath, disabled);
+		var fallback = MaterializeFallback(element,
+			structuralPrefix,
+			inputScope,
+			parentDeclarationPath,
+			disabled,
+			hiddenBy);
 
-		return BuildNode(element, id, childRegion, fallback, disabled, modifiers);
+		return BuildNode(element, id, childRegion, fallback, disabled, hiddenBy, modifiers);
 	}
 
 	private UiMaterializedNode MaterializeInput(
@@ -632,12 +687,18 @@ internal sealed class UiElementMaterializer
 		string? inputScope,
 		string parentDeclarationPath,
 		IReadOnlyList<UiValue<bool>>? disabled,
+		IReadOnlyList<UiValue<UiVisibleWhen>>? hiddenBy,
 		IReadOnlyList<UiModifier>? modifiers)
 	{
 		var (id, _) = ComposeAndValidate(inputScope, input.Key, parentDeclarationPath);
-		var fallback = MaterializeFallback(input, structuralPrefix, inputScope, parentDeclarationPath, disabled);
+		var fallback = MaterializeFallback(input,
+			structuralPrefix,
+			inputScope,
+			parentDeclarationPath,
+			disabled,
+			hiddenBy);
 
-		return BuildNode(input, id, new UiChildRegion(null, null), fallback, disabled, modifiers);
+		return BuildNode(input, id, new UiChildRegion(null, null), fallback, disabled, hiddenBy, modifiers);
 	}
 
 	private UiMaterializedNode MaterializeInputContainer(
@@ -647,19 +708,34 @@ internal sealed class UiElementMaterializer
 		string? inputScope,
 		string parentDeclarationPath,
 		IReadOnlyList<UiValue<bool>>? disabled,
+		IReadOnlyList<UiValue<UiVisibleWhen>>? hiddenBy,
 		IReadOnlyList<UiModifier>? modifiers)
 	{
 		var (id, declarationPath) = ComposeAndValidate(inputScope, element.Key, parentDeclarationPath);
 
+		var childrenHiddenBy = HiddenAlsoBy(hiddenBy, inputContainer.VisibleWhen);
+
 		var childRegion = new UiChildRegion(null, null);
 		foreach (var child in inputContainer.Children)
 		{
-			MaterializeInto(child, childRegion, structuralPrefix, id, declarationPath, disabled, null);
+			MaterializeInto(child,
+				childRegion,
+				structuralPrefix,
+				id,
+				declarationPath,
+				disabled,
+				childrenHiddenBy,
+				null);
 		}
 
-		var fallback = MaterializeFallback(element, structuralPrefix, inputScope, parentDeclarationPath, disabled);
+		var fallback = MaterializeFallback(element,
+			structuralPrefix,
+			inputScope,
+			parentDeclarationPath,
+			disabled,
+			hiddenBy);
 
-		return BuildNode(element, id, childRegion, fallback, disabled, modifiers);
+		return BuildNode(element, id, childRegion, fallback, disabled, hiddenBy, modifiers);
 	}
 
 	private UiMaterializedNode? MaterializeFallback(
@@ -667,7 +743,8 @@ internal sealed class UiElementMaterializer
 		string? structuralPrefix,
 		string? inputScope,
 		string parentDeclarationPath,
-		IReadOnlyList<UiValue<bool>>? disabled)
+		IReadOnlyList<UiValue<bool>>? disabled,
+		IReadOnlyList<UiValue<UiVisibleWhen>>? hiddenBy)
 	{
 		if (element.Fallback is null)
 		{
@@ -678,7 +755,8 @@ internal sealed class UiElementMaterializer
 			structuralPrefix,
 			inputScope,
 			Extend(parentDeclarationPath, element.Key) + ".fallback",
-			disabled);
+			disabled,
+			hiddenBy);
 	}
 
 	private UiMaterializedNode BuildNode(
@@ -687,9 +765,10 @@ internal sealed class UiElementMaterializer
 		UiChildRegion childRegion,
 		UiMaterializedNode? fallback,
 		IReadOnlyList<UiValue<bool>>? disabled,
+		IReadOnlyList<UiValue<UiVisibleWhen>>? hiddenBy,
 		IReadOnlyList<UiModifier>? modifiers)
 	{
-		var declaration = new UiPropertyDeclaration();
+		var declaration = new UiPropertyDeclaration { HiddenBy = hiddenBy };
 		element.DeclareProperties(declaration);
 
 		var modifierHandlers = new List<UiEventHandler>();
@@ -861,11 +940,13 @@ internal sealed class UiElementMaterializer
 		string? structuralPrefix,
 		string? inputScope,
 		string parentDeclarationPath,
-		IReadOnlyList<UiValue<bool>>? disabled)
+		IReadOnlyList<UiValue<bool>>? disabled,
+		IReadOnlyList<UiValue<UiVisibleWhen>>? hiddenBy)
 	{
 		var scope = new UiStructuralScope(element, structuralPrefix, inputScope, parentDeclarationPath)
 		{
 			Disabled = disabled,
+			HiddenBy = hiddenBy,
 			InAutomaticFallback = InAutomaticFallback
 		};
 

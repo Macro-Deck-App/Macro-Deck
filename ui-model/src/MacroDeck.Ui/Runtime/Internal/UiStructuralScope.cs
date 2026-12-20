@@ -1,3 +1,4 @@
+using MacroDeck.Ui.Config;
 using MacroDeck.Ui.Dsl;
 
 namespace MacroDeck.Ui.Runtime.Internal;
@@ -37,6 +38,8 @@ internal sealed class UiStructuralScope : UiDependent
 	internal string? InputScope { get; }
 
 	internal IReadOnlyList<UiValue<bool>>? Disabled { get; init; }
+
+	internal IReadOnlyList<UiValue<UiVisibleWhen>>? HiddenBy { get; init; }
 
 	internal bool InAutomaticFallback { get; init; }
 

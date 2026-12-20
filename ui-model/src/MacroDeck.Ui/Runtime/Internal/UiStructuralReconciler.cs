@@ -115,6 +115,7 @@ internal sealed class UiStructuralReconciler
 				scope.InputScope,
 				UiElementMaterializer.Extend(scope.ParentDeclarationPath, segment),
 				scope.Disabled,
+				scope.HiddenBy,
 				null);
 		}
 

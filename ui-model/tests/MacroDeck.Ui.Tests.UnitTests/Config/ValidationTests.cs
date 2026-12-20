@@ -235,6 +235,151 @@ public class ValidationTests
 	}
 
 	[Test]
+	public void A_required_field_in_a_row_hidden_by_visible_when_is_skipped_by_validation_until_the_row_shows()
+	{
+		var layout = new UiState<string>("list");
+
+		var view = new UiView(ConfigSurface(),
+			new UiFlow
+			{
+				Key = "setup",
+				Children =
+				[
+					new UiStringInput { Key = "layout", Binding = Bind.To(layout) },
+					new UiConfigStack
+					{
+						Key = "ring-row",
+						Direction = "horizontal",
+						Wrap = false,
+						VisibleWhen = OnlyFor("layout", "rings", () => layout.Value),
+						Children = [RequiredEmpty("ringStyle")]
+					}
+				]
+			});
+
+		var hidden = FindById(view.Tree.Root, "ringStyle")!;
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(hidden.Properties.ContainsKey(UiConfigProperties.Invalid), Is.False);
+			Assert.That(hidden.Properties.ContainsKey(UiConfigProperties.Value), Is.True);
+		});
+
+		layout.Value = "rings";
+
+		var shown = FindById(view.Tree.Root, "ringStyle")!;
+
+		Assert.That(shown.Properties[UiConfigProperties.Invalid].GetBoolean(), Is.True);
+	}
+
+	[Test]
+	public void A_required_field_in_a_row_inside_a_hidden_row_is_skipped_by_validation()
+	{
+		var layout = new UiState<string>("list");
+
+		var view = new UiView(ConfigSurface(),
+			new UiFlow
+			{
+				Key = "setup",
+				Children =
+				[
+					new UiStringInput { Key = "layout", Binding = Bind.To(layout) },
+					new UiConfigStack
+					{
+						Key = "rings",
+						VisibleWhen = OnlyFor("layout", "rings", () => layout.Value),
+						Children = [new UiConfigStack { Key = "inner", Children = [RequiredEmpty("ringStyle")] }]
+					}
+				]
+			});
+
+		Assert.That(FindById(view.Tree.Root, "ringStyle")!.Properties.ContainsKey(UiConfigProperties.Invalid),
+			Is.False);
+	}
+
+	[Test]
+	public void A_required_field_a_condition_adds_to_a_hidden_row_later_is_skipped_by_validation_until_the_row_shows()
+	{
+		var layout = new UiState<string>("list");
+		var named = new UiState<bool>(false);
+
+		var view = new UiView(ConfigSurface(),
+			new UiFlow
+			{
+				Key = "setup",
+				Children =
+				[
+					new UiStringInput { Key = "layout", Binding = Bind.To(layout) },
+					new UiConfigStack
+					{
+						Key = "ring-row",
+						VisibleWhen = OnlyFor("layout", "rings", () => layout.Value),
+						Children =
+						[
+							new UiWhen
+							{
+								Key = "named",
+								Condition = () => named.Value,
+								Content = () => RequiredEmpty("deviceName")
+							}
+						]
+					}
+				]
+			});
+
+		named.Value = true;
+
+		var added = FindById(view.Tree.Root, "deviceName")!;
+
+		Assert.That(added.Properties.ContainsKey(UiConfigProperties.Invalid), Is.False);
+
+		layout.Value = "rings";
+
+		Assert.That(FindById(view.Tree.Root, "deviceName")!.Properties[UiConfigProperties.Invalid].GetBoolean(),
+			Is.True);
+	}
+
+	[Test]
+	public void A_required_field_inside_an_object_input_hidden_by_visible_when_is_skipped_by_validation()
+	{
+		var mode = new UiState<string>("none");
+
+		var view = new UiView(ConfigSurface(),
+			new UiFlow
+			{
+				Key = "setup",
+				Children =
+				[
+					new UiStringInput { Key = "mode", Binding = Bind.To(mode) },
+					new UiObjectInput
+					{
+						Key = "auth",
+						VisibleWhen = OnlyFor("mode", "token", () => mode.Value),
+						Children = [RequiredEmpty("token")]
+					}
+				]
+			});
+
+		Assert.That(FindById(view.Tree.Root, "auth.token")!.Properties.ContainsKey(UiConfigProperties.Invalid),
+			Is.False);
+
+		mode.Value = "token";
+
+		Assert.That(FindById(view.Tree.Root, "auth.token")!.Properties[UiConfigProperties.Invalid].GetBoolean(),
+			Is.True);
+	}
+
+	private static UiVisibleWhen OnlyFor(string parameterName, string value, Func<string?> siblingValue)
+	{
+		return new UiVisibleWhen { ParameterName = parameterName, Values = [value], SiblingValue = siblingValue };
+	}
+
+	private static UiStringInput RequiredEmpty(string key)
+	{
+		return new UiStringInput { Key = key, Required = true, Binding = Bind.ReadOnly(UiValue.Of(string.Empty)) };
+	}
+
+	[Test]
 	public void A_field_with_no_constraints_carries_no_validation_keys_at_all()
 	{
 		var text = new UiState<string>("a");

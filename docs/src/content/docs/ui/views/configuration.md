@@ -561,6 +561,59 @@ A renderer that predates the property draws the button enabled and raises `activ
 the handler checks the condition itself, as above, instead of trusting that a disabled button is never
 pressed.
 
+## Hiding a row
+
+A field hides with its own `VisibleWhen`, but the `UiConfigStack` row it sits in stays, and an empty row
+still takes its parent's gap, so the form shows a blank strip. Give the row the same condition. A hidden
+stack takes no space at all, so the next element sits where it would if the row were not there. The usual
+reason for such a row is a segmented choice that should fill the pane's width, which it only does in a row
+with `Wrap = false`:
+
+```csharp
+var layout = new UiState<string>("rings");
+
+var onlyForRings = new UiVisibleWhen
+{
+    ParameterName = "layout",
+    Values = ["rings"],
+    SiblingValue = () => layout.Value,
+};
+
+new UiConfigStack
+{
+    Key = "ring-style-row",
+    Direction = UiComponentDirections.Horizontal,
+    Wrap = false,
+    VisibleWhen = onlyForRings,
+    Children =
+    [
+        new UiChoiceInput
+        {
+            Key = "ringStyle",
+            Label = "Ring style",
+            Segmented = true,
+            RowWeight = 1,
+            VisibleWhen = onlyForRings,
+            Binding = Bind.To(ringStyle),
+            Options = UiValue.Of<IReadOnlyList<UiOption>>([UiOption.Of("ring", "Ring"), UiOption.Of("arc", "Arc")]),
+        },
+    ],
+}
+```
+
+The condition works as it does on a field. Exactly one sibling decides, any listed value shows the row, and
+the comparison ignores case. The fields in a hidden row keep their values and are still submitted. While
+the row is hidden they are also skipped by validation, so a required field there marks nothing invalid. The
+same holds for the fields of an object or array input that is hidden by its own `VisibleWhen`. Skipping
+validation needs `SiblingValue` on the condition, exactly as on a field. Without it the row still hides,
+but its fields are validated as if it were shown.
+
+Macro Deck's desktop app hides any node that carries `visibleWhen`, in older versions too, so the row
+disappears there on any host version. A reader that ignores the key on a stack draws the row
+and hides only the fields that carry their own condition. Keep the field's own `VisibleWhen` as well, as
+above, so such a reader shows at most the blank strip, never a field that should be hidden. See
+[UI model compatibility](/ui/reference/compatibility/#additions-that-moved-no-version).
+
 ## Grouping actions in a menu
 
 `UiConfigMenu` is a compact trigger (`Icon`, with `Label` as its accessible name) that opens a list of its
@@ -683,6 +736,7 @@ The presentation properties change how existing types are drawn:
 | `Align` | `UiConfigStack` | `UiStackAlignments`: `start`, `center`, `end`, `space-between` | `start`, as before |
 | `Gap` | `UiConfigStack` | `UiStackGaps`: `none`, `small`, `medium`, `large` | `medium`, as before |
 | `Variant` | `UiConfigStack` | `UiStackVariants.Card` (`card`): a framed section on the theme's card surface | a plain stack |
+| `VisibleWhen` | `UiConfigStack` | A `UiVisibleWhen`: the stack shows only while a sibling field holds one of its values; see [Hiding a row](#hiding-a-row) | always shown, as before |
 | `Badge` | `UiHeading` | A short tag beside the caption, such as "Unsaved" | the caption alone |
 
 `Accent` keeps its meaning on a plain stack (the fixed dark card described under

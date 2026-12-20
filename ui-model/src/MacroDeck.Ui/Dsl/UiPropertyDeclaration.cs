@@ -1,3 +1,4 @@
+using MacroDeck.Ui.Config;
 using MacroDeck.Ui.Runtime.Internal;
 
 namespace MacroDeck.Ui.Dsl;
@@ -47,6 +48,8 @@ public sealed class UiPropertyDeclaration
 
 		_cells.Add(new UiPropertyCell<T>(key, value));
 	}
+
+	internal IReadOnlyList<UiValue<UiVisibleWhen>>? HiddenBy { get; init; }
 
 	/// <summary>The declared cells, in declaration order. Internal: a cell is a runtime concept, not part of
 	/// the authoring surface.</summary>
