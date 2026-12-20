@@ -31130,4 +31130,223 @@ This portable copy does not update itself. Download the portable ZIP from the Ma
   <data name="Integrations.GitHub.Actions.Errors.RunNotFailed" xml:space="preserve">
     <value>The workflow run has no failed jobs to rerun.</value>
   </data>
+  <data name="Integrations.GamePerformance.Name" xml:space="preserve">
+    <value>Game Performance</value>
+  </data>
+  <data name="Integrations.GamePerformance.Variables.IsRunning" xml:space="preserve">
+    <value>Game running</value>
+  </data>
+  <data name="Integrations.GamePerformance.Variables.GameName" xml:space="preserve">
+    <value>Game name</value>
+  </data>
+  <data name="Integrations.GamePerformance.Variables.Fps" xml:space="preserve">
+    <value>FPS</value>
+  </data>
+  <data name="Integrations.GamePerformance.Variables.FpsAverage" xml:space="preserve">
+    <value>Average FPS</value>
+  </data>
+  <data name="Integrations.GamePerformance.Variables.Low1Percent" xml:space="preserve">
+    <value>1% low FPS</value>
+  </data>
+  <data name="Integrations.GamePerformance.Variables.Low01Percent" xml:space="preserve">
+    <value>0.1% low FPS</value>
+  </data>
+  <data name="Integrations.GamePerformance.Variables.FrameTime" xml:space="preserve">
+    <value>Frame time</value>
+  </data>
+  <data name="Integrations.GamePerformance.Variables.FrameTimeMax" xml:space="preserve">
+    <value>Longest frame time</value>
+  </data>
+  <data name="Integrations.GamePerformance.Variables.CpuUsage" xml:space="preserve">
+    <value>Game CPU usage</value>
+  </data>
+  <data name="Integrations.GamePerformance.Variables.GpuUsage" xml:space="preserve">
+    <value>Game GPU usage</value>
+  </data>
+  <data name="Integrations.GamePerformance.Variables.RamUsed" xml:space="preserve">
+    <value>Game RAM usage</value>
+  </data>
+  <data name="Integrations.GamePerformance.Variables.VramUsed" xml:space="preserve">
+    <value>Game VRAM usage</value>
+  </data>
+  <data name="Integrations.GamePerformance.Variables.SessionDuration" xml:space="preserve">
+    <value>Game session duration</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.Title" xml:space="preserve">
+    <value>Game Performance</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.Description" xml:space="preserve">
+    <value>Choose which game to monitor. Automatic detection follows the game you play in fullscreen.</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.Mode" xml:space="preserve">
+    <value>Game</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.ModeAutomatic" xml:space="preserve">
+    <value>Detect automatically</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.ModeProcess" xml:space="preserve">
+    <value>Specific process</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.ProcessName" xml:space="preserve">
+    <value>Process name</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.ProcessNameDescription" xml:space="preserve">
+    <value>The executable of the game, for example eldenring.exe. It is monitored whether or not it has focus.</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.ProcessNamePlaceholder" xml:space="preserve">
+    <value>game.exe</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.ProcessNameRequired" xml:space="preserve">
+    <value>Enter the process name of the game.</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.EnableFirst" xml:space="preserve">
+    <value>Enable the integration first, then change its settings.</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.UnknownStep" xml:space="preserve">
+    <value>This setup step is unknown. Start the setup again.</value>
+  </data>
+  <data name="Integrations.GamePerformance.Issues.PermissionMissing.Title" xml:space="preserve">
+    <value>FPS needs permission</value>
+  </data>
+  <data name="Integrations.GamePerformance.Issues.PermissionMissing.Description" xml:space="preserve">
+    <value>FPS and frame times come from Windows event tracing, which needs your account in the Performance Log Users group. Grant access once through an administrator prompt, then sign out and back in. CPU, GPU and memory work without it.</value>
+  </data>
+  <data name="Integrations.GamePerformance.Issues.PermissionMissing.Action" xml:space="preserve">
+    <value>Grant access</value>
+  </data>
+  <data name="Integrations.GamePerformance.Issues.SignOutPending.Title" xml:space="preserve">
+    <value>Sign out to finish</value>
+  </data>
+  <data name="Integrations.GamePerformance.Issues.SignOutPending.Description" xml:space="preserve">
+    <value>Your account is in the Performance Log Users group, but Windows applies it only to new sign-ins. Sign out of Windows and back in to get FPS and frame times.</value>
+  </data>
+  <data name="Integrations.GamePerformance.Issues.Unavailable.Title" xml:space="preserve">
+    <value>FPS unavailable</value>
+  </data>
+  <data name="Integrations.GamePerformance.Issues.Unavailable.Description" xml:space="preserve">
+    <value>Windows event tracing could not be started, so FPS and frame times are missing. CPU, GPU and memory still work.</value>
+  </data>
+  <data name="Integrations.GamePerformance.Issues.CheckAgain" xml:space="preserve">
+    <value>Check again</value>
+  </data>
+  <data name="Integrations.GamePerformance.Issues.Declined" xml:space="preserve">
+    <value>The administrator prompt was cancelled. Nothing was changed.</value>
+  </data>
+  <data name="Integrations.GamePerformance.Issues.GrantFailed" xml:space="preserve">
+    <value>Your account could not be added to the Performance Log Users group.</value>
+  </data>
+  <data name="Integrations.GamePerformance.Issues.Granted" xml:space="preserve">
+    <value>Access granted. Sign out of Windows and back in to finish.</value>
+  </data>
+  <data name="Integrations.GamePerformance.Issues.Ready" xml:space="preserve">
+    <value>FPS and frame times are available.</value>
+  </data>
+  <data name="Integrations.GamePerformance.Issues.StillSignOutPending" xml:space="preserve">
+    <value>FPS is still unavailable. Sign out of Windows and back in first.</value>
+  </data>
+  <data name="Integrations.GamePerformance.Issues.StillUnavailable" xml:space="preserve">
+    <value>Windows event tracing still could not be started.</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Name" xml:space="preserve">
+    <value>Game Performance</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Description" xml:space="preserve">
+    <value>FPS, frame times and resource usage of the game you are playing, with graphs.</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.NoGame" xml:space="preserve">
+    <value>No game detected</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.NoValue" xml:space="preserve">
+    <value>-</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Fps" xml:space="preserve">
+    <value>{value} FPS</value>
+    <comment>[value:string]</comment>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Milliseconds" xml:space="preserve">
+    <value>{value} ms</value>
+    <comment>[value:string]</comment>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Percent" xml:space="preserve">
+    <value>{value}%</value>
+    <comment>[value:string]</comment>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Gigabytes" xml:space="preserve">
+    <value>{value} GB</value>
+    <comment>[value:string]</comment>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Megabytes" xml:space="preserve">
+    <value>{value} MB</value>
+    <comment>[value:string]</comment>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Metric.Fps" xml:space="preserve">
+    <value>FPS</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Metric.FpsAverage" xml:space="preserve">
+    <value>Average</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Metric.Low1Percent" xml:space="preserve">
+    <value>1% low</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Metric.Low01Percent" xml:space="preserve">
+    <value>0.1% low</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Metric.FrameTime" xml:space="preserve">
+    <value>Frame time</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Metric.FrameTimeMax" xml:space="preserve">
+    <value>Longest frame</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Metric.Cpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Metric.Gpu" xml:space="preserve">
+    <value>GPU</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Metric.Ram" xml:space="preserve">
+    <value>RAM</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Metric.Vram" xml:space="preserve">
+    <value>VRAM</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Metric.Session" xml:space="preserve">
+    <value>Session</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Config.Metrics" xml:space="preserve">
+    <value>Metrics</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Config.MetricsDescription" xml:space="preserve">
+    <value>The first metric is the large value in the small layout.</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Config.History" xml:space="preserve">
+    <value>Graph history</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Config.HistoryDescription" xml:space="preserve">
+    <value>How far back the FPS and frame time graphs reach.</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Config.HistorySeconds" xml:space="preserve">
+    <value>{seconds} s</value>
+    <comment>[seconds:int]</comment>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Config.ShowGame" xml:space="preserve">
+    <value>Show game name and icon</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Metric.Current" xml:space="preserve">
+    <value>Current</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.IncludeWindowed" xml:space="preserve">
+    <value>Also detect games in a window</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.IncludeWindowedDescription" xml:space="preserve">
+    <value>A program in the foreground that keeps drawing at least 20 frames per second counts as a game, not only fullscreen ones. Add programs that are not games to the ignored programs.</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.ExcludedPrograms" xml:space="preserve">
+    <value>Ignored programs</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.ExcludedProgramsDescription" xml:space="preserve">
+    <value>Programs that are never detected as a game, for example chrome or discord.exe.</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.ExcludedProgramPlaceholder" xml:space="preserve">
+    <value>program.exe</value>
+  </data>
 </root>

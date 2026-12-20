@@ -179,6 +179,7 @@ export default defineConfig({
 										'guide/discord-webhooks',
 										'guide/email',
 										'guide/file-system',
+										'guide/game-performance',
 										'guide/github',
 										'guide/home-assistant',
 										'guide/http-requests',

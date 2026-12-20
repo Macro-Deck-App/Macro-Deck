@@ -31078,4 +31078,223 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
   <data name="Integrations.GitHub.Actions.Errors.RunNotFailed" xml:space="preserve">
     <value>इस वर्कफ़्लो रन में फिर से चलाने के लिए कोई विफल जॉब नहीं है।</value>
   </data>
+  <data name="Integrations.GamePerformance.Name" xml:space="preserve">
+    <value>गेम प्रदर्शन</value>
+  </data>
+  <data name="Integrations.GamePerformance.Variables.IsRunning" xml:space="preserve">
+    <value>गेम चल रहा है</value>
+  </data>
+  <data name="Integrations.GamePerformance.Variables.GameName" xml:space="preserve">
+    <value>गेम का नाम</value>
+  </data>
+  <data name="Integrations.GamePerformance.Variables.Fps" xml:space="preserve">
+    <value>FPS</value>
+  </data>
+  <data name="Integrations.GamePerformance.Variables.FpsAverage" xml:space="preserve">
+    <value>औसत FPS</value>
+  </data>
+  <data name="Integrations.GamePerformance.Variables.Low1Percent" xml:space="preserve">
+    <value>1% low FPS</value>
+  </data>
+  <data name="Integrations.GamePerformance.Variables.Low01Percent" xml:space="preserve">
+    <value>0.1% low FPS</value>
+  </data>
+  <data name="Integrations.GamePerformance.Variables.FrameTime" xml:space="preserve">
+    <value>फ़्रेम टाइम</value>
+  </data>
+  <data name="Integrations.GamePerformance.Variables.FrameTimeMax" xml:space="preserve">
+    <value>सबसे लंबा फ़्रेम टाइम</value>
+  </data>
+  <data name="Integrations.GamePerformance.Variables.CpuUsage" xml:space="preserve">
+    <value>गेम का CPU उपयोग</value>
+  </data>
+  <data name="Integrations.GamePerformance.Variables.GpuUsage" xml:space="preserve">
+    <value>गेम का GPU उपयोग</value>
+  </data>
+  <data name="Integrations.GamePerformance.Variables.RamUsed" xml:space="preserve">
+    <value>गेम का RAM उपयोग</value>
+  </data>
+  <data name="Integrations.GamePerformance.Variables.VramUsed" xml:space="preserve">
+    <value>गेम का VRAM उपयोग</value>
+  </data>
+  <data name="Integrations.GamePerformance.Variables.SessionDuration" xml:space="preserve">
+    <value>गेम सत्र की अवधि</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.Title" xml:space="preserve">
+    <value>गेम प्रदर्शन</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.Description" xml:space="preserve">
+    <value>चुनें कि किस गेम की निगरानी करनी है। स्वचालित पहचान फ़ुलस्क्रीन में चल रहे गेम का अनुसरण करती है।</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.Mode" xml:space="preserve">
+    <value>गेम</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.ModeAutomatic" xml:space="preserve">
+    <value>स्वचालित रूप से पहचानें</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.ModeProcess" xml:space="preserve">
+    <value>विशिष्ट प्रोसेस</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.ProcessName" xml:space="preserve">
+    <value>प्रोसेस का नाम</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.ProcessNameDescription" xml:space="preserve">
+    <value>गेम की निष्पादन योग्य फ़ाइल, उदाहरण के लिए eldenring.exe। फ़ोकस में हो या न हो, इसकी निगरानी होती है।</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.ProcessNamePlaceholder" xml:space="preserve">
+    <value>game.exe</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.ProcessNameRequired" xml:space="preserve">
+    <value>गेम के प्रोसेस का नाम दर्ज करें।</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.EnableFirst" xml:space="preserve">
+    <value>पहले इंटीग्रेशन सक्षम करें, फिर उसकी सेटिंग बदलें।</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.UnknownStep" xml:space="preserve">
+    <value>यह सेटअप चरण अज्ञात है। सेटअप फिर से शुरू करें।</value>
+  </data>
+  <data name="Integrations.GamePerformance.Issues.PermissionMissing.Title" xml:space="preserve">
+    <value>FPS के लिए अनुमति आवश्यक है</value>
+  </data>
+  <data name="Integrations.GamePerformance.Issues.PermissionMissing.Description" xml:space="preserve">
+    <value>FPS और फ़्रेम टाइम Windows इवेंट ट्रेसिंग से आते हैं, जिसके लिए आपका खाता Performance Log Users समूह में होना चाहिए। व्यवस्थापक संकेत से एक बार पहुँच दें, फिर साइन आउट करके दोबारा साइन इन करें। CPU, GPU और मेमोरी इसके बिना भी काम करते हैं।</value>
+  </data>
+  <data name="Integrations.GamePerformance.Issues.PermissionMissing.Action" xml:space="preserve">
+    <value>पहुँच दें</value>
+  </data>
+  <data name="Integrations.GamePerformance.Issues.SignOutPending.Title" xml:space="preserve">
+    <value>पूरा करने के लिए साइन आउट करें</value>
+  </data>
+  <data name="Integrations.GamePerformance.Issues.SignOutPending.Description" xml:space="preserve">
+    <value>आपका खाता Performance Log Users समूह में है, लेकिन Windows इसे केवल नए साइन इन पर लागू करता है। FPS और फ़्रेम टाइम पाने के लिए Windows से साइन आउट करके दोबारा साइन इन करें।</value>
+  </data>
+  <data name="Integrations.GamePerformance.Issues.Unavailable.Title" xml:space="preserve">
+    <value>FPS उपलब्ध नहीं है</value>
+  </data>
+  <data name="Integrations.GamePerformance.Issues.Unavailable.Description" xml:space="preserve">
+    <value>Windows इवेंट ट्रेसिंग शुरू नहीं हो सकी, इसलिए FPS और फ़्रेम टाइम उपलब्ध नहीं हैं। CPU, GPU और मेमोरी अब भी काम करते हैं।</value>
+  </data>
+  <data name="Integrations.GamePerformance.Issues.CheckAgain" xml:space="preserve">
+    <value>फिर से जाँचें</value>
+  </data>
+  <data name="Integrations.GamePerformance.Issues.Declined" xml:space="preserve">
+    <value>व्यवस्थापक संकेत रद्द कर दिया गया। कुछ भी नहीं बदला गया।</value>
+  </data>
+  <data name="Integrations.GamePerformance.Issues.GrantFailed" xml:space="preserve">
+    <value>आपका खाता Performance Log Users समूह में नहीं जोड़ा जा सका।</value>
+  </data>
+  <data name="Integrations.GamePerformance.Issues.Granted" xml:space="preserve">
+    <value>पहुँच दी गई। पूरा करने के लिए Windows से साइन आउट करके दोबारा साइन इन करें।</value>
+  </data>
+  <data name="Integrations.GamePerformance.Issues.Ready" xml:space="preserve">
+    <value>FPS और फ़्रेम टाइम उपलब्ध हैं।</value>
+  </data>
+  <data name="Integrations.GamePerformance.Issues.StillSignOutPending" xml:space="preserve">
+    <value>FPS अब भी उपलब्ध नहीं है। पहले Windows से साइन आउट करके दोबारा साइन इन करें।</value>
+  </data>
+  <data name="Integrations.GamePerformance.Issues.StillUnavailable" xml:space="preserve">
+    <value>Windows इवेंट ट्रेसिंग अब भी शुरू नहीं हो सकी।</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Name" xml:space="preserve">
+    <value>गेम प्रदर्शन</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Description" xml:space="preserve">
+    <value>चल रहे गेम का FPS, फ़्रेम टाइम और संसाधन उपयोग, ग्राफ़ के साथ।</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.NoGame" xml:space="preserve">
+    <value>कोई गेम नहीं मिला</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.NoValue" xml:space="preserve">
+    <value>-</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Fps" xml:space="preserve">
+    <value>{value} FPS</value>
+    <comment>[value:string]</comment>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Milliseconds" xml:space="preserve">
+    <value>{value} ms</value>
+    <comment>[value:string]</comment>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Percent" xml:space="preserve">
+    <value>{value}%</value>
+    <comment>[value:string]</comment>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Gigabytes" xml:space="preserve">
+    <value>{value} GB</value>
+    <comment>[value:string]</comment>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Megabytes" xml:space="preserve">
+    <value>{value} MB</value>
+    <comment>[value:string]</comment>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Metric.Fps" xml:space="preserve">
+    <value>FPS</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Metric.FpsAverage" xml:space="preserve">
+    <value>औसत</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Metric.Low1Percent" xml:space="preserve">
+    <value>1% low</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Metric.Low01Percent" xml:space="preserve">
+    <value>0.1% low</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Metric.FrameTime" xml:space="preserve">
+    <value>फ़्रेम टाइम</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Metric.FrameTimeMax" xml:space="preserve">
+    <value>सबसे लंबा फ़्रेम</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Metric.Cpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Metric.Gpu" xml:space="preserve">
+    <value>GPU</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Metric.Ram" xml:space="preserve">
+    <value>RAM</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Metric.Vram" xml:space="preserve">
+    <value>VRAM</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Metric.Session" xml:space="preserve">
+    <value>सत्र</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Config.Metrics" xml:space="preserve">
+    <value>मेट्रिक्स</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Config.MetricsDescription" xml:space="preserve">
+    <value>पहला मेट्रिक छोटे लेआउट में बड़े मान के रूप में दिखता है।</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Config.History" xml:space="preserve">
+    <value>ग्राफ़ इतिहास</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Config.HistoryDescription" xml:space="preserve">
+    <value>FPS और फ़्रेम टाइम ग्राफ़ कितने पीछे तक दिखते हैं।</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Config.HistorySeconds" xml:space="preserve">
+    <value>{seconds} से.</value>
+    <comment>[seconds:int]</comment>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Config.ShowGame" xml:space="preserve">
+    <value>गेम का नाम और आइकन दिखाएँ</value>
+  </data>
+  <data name="Integrations.GamePerformance.Widget.Metric.Current" xml:space="preserve">
+    <value>वर्तमान</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.IncludeWindowed" xml:space="preserve">
+    <value>विंडो मोड में चल रहे गेम भी पहचानें</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.IncludeWindowedDescription" xml:space="preserve">
+    <value>सिर्फ़ फ़ुल स्क्रीन ही नहीं, सामने चल रहा वह प्रोग्राम भी गेम माना जाता है जो लगातार कम से कम 20 फ़्रेम प्रति सेकंड बनाता है। जो प्रोग्राम गेम नहीं हैं, उन्हें अनदेखे प्रोग्राम में जोड़ें।</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.ExcludedPrograms" xml:space="preserve">
+    <value>अनदेखे प्रोग्राम</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.ExcludedProgramsDescription" xml:space="preserve">
+    <value>ऐसे प्रोग्राम जिन्हें कभी गेम के रूप में नहीं पहचाना जाता, जैसे chrome या discord.exe।</value>
+  </data>
+  <data name="Integrations.GamePerformance.Config.ExcludedProgramPlaceholder" xml:space="preserve">
+    <value>program.exe</value>
+  </data>
 </root>
