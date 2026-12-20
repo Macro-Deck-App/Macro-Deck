@@ -12,6 +12,7 @@ using MacroDeckHost.Application.Ui.Transport;
 using MacroDeckHost.Application.Ui.Transport.Messages.Widgets;
 using MacroDeckHost.Application.Widgets;
 using MacroDeckHost.Domain.Widgets;
+using MacroDeckHost.Tests.UnitTests.TestSupport;
 
 namespace MacroDeckHost.Tests.UnitTests.Api;
 
@@ -46,6 +47,15 @@ public class WidgetTypesEndpointTests
 			null!);
 	}
 
+	private static GetWidgetTypesRequestMessageHandler Handler(
+		IWidgetTypeRegistry registry,
+		IIntegrationRegistry integrations)
+	{
+		return new GetWidgetTypesRequestMessageHandler(registry,
+			integrations,
+			TestWidgetTypeProviders.Requirements(integrations));
+	}
+
 	[Test]
 	public async Task GetTypes_returns_one_entry_per_registered_type_carrying_its_id_and_isBuiltIn()
 	{
@@ -56,7 +66,7 @@ public class WidgetTypesEndpointTests
 				"com.example",
 				new WidgetTypeDescriptor("gauge", LocalizedText.FromLiteral("Gauge"))));
 		var controller
-			= CreateController(new GetWidgetTypesRequestMessageHandler(registry, new FakeIntegrationRegistry()));
+			= CreateController(Handler(registry, new FakeIntegrationRegistry()));
 
 		var response = await controller.GetTypes(CancellationToken.None);
 
@@ -86,7 +96,7 @@ public class WidgetTypesEndpointTests
 				string.Empty,
 				new WidgetTypeDescriptor(WidgetTypeIds.Clock, LocalizedText.FromLiteral("Clock"))));
 		var controller
-			= CreateController(new GetWidgetTypesRequestMessageHandler(registry, new FakeIntegrationRegistry()));
+			= CreateController(Handler(registry, new FakeIntegrationRegistry()));
 
 		var response = await controller.GetTypes(CancellationToken.None);
 
@@ -117,7 +127,7 @@ public class WidgetTypesEndpointTests
 				string.Empty,
 				new WidgetTypeDescriptor(WidgetTypeIds.Clock, LocalizedText.FromLiteral("Clock"))));
 		var controller
-			= CreateController(new GetWidgetTypesRequestMessageHandler(registry, new FakeIntegrationRegistry()));
+			= CreateController(Handler(registry, new FakeIntegrationRegistry()));
 
 		var response = await controller.GetTypes(CancellationToken.None);
 
@@ -138,7 +148,7 @@ public class WidgetTypesEndpointTests
 				"com.example.gauges",
 				new WidgetTypeDescriptor("gauge", LocalizedText.FromLiteral("Gauge"))));
 		var controller
-			= CreateController(new GetWidgetTypesRequestMessageHandler(registry, new FakeIntegrationRegistry()));
+			= CreateController(Handler(registry, new FakeIntegrationRegistry()));
 
 		var response = await controller.GetTypes(CancellationToken.None);
 
@@ -165,7 +175,7 @@ public class WidgetTypesEndpointTests
 			new WidgetTypeCatalogEntry("com.example.orphan::dial",
 				"com.example.orphan",
 				new WidgetTypeDescriptor("dial", LocalizedText.FromLiteral("Dial"))));
-		var controller = CreateController(new GetWidgetTypesRequestMessageHandler(registry, integrations));
+		var controller = CreateController(Handler(registry, integrations));
 
 		var response = await controller.GetTypes(CancellationToken.None);
 
@@ -195,7 +205,7 @@ public class WidgetTypesEndpointTests
 			new WidgetTypeCatalogEntry("app.macro-deck.calendar::calendar",
 				"app.macro-deck.calendar",
 				new WidgetTypeDescriptor("calendar", LocalizedText.FromLiteral("Calendar"))));
-		var controller = CreateController(new GetWidgetTypesRequestMessageHandler(registry, integrations));
+		var controller = CreateController(Handler(registry, integrations));
 
 		var response = await controller.GetTypes(CancellationToken.None);
 
@@ -221,7 +231,7 @@ public class WidgetTypesEndpointTests
 		var registry = new FakeWidgetTypeRegistry(new WidgetTypeCatalogEntry("com.example.home::sensor",
 			"com.example.home",
 			new WidgetTypeDescriptor("sensor", LocalizedText.FromLiteral("Sensor"))));
-		var controller = CreateController(new GetWidgetTypesRequestMessageHandler(registry, integrations));
+		var controller = CreateController(Handler(registry, integrations));
 
 		var response = await controller.GetTypes(CancellationToken.None);
 
@@ -238,7 +248,10 @@ public class WidgetTypesEndpointTests
 			new WidgetTypeDescriptor("gauge", LocalizedText.FromLiteral("Gauge"))));
 		var transport = new Auth.RecordingUiTransport();
 
-		await new WidgetTypeCatalogChangedNotificationHandler(registry, transport, integrations)
+		await new WidgetTypeCatalogChangedNotificationHandler(registry,
+				transport,
+				integrations,
+				TestWidgetTypeProviders.Requirements(integrations))
 			.Handle(new WidgetTypeCatalogChangedNotification(), CancellationToken.None);
 
 		var evt = transport.Sent.OfType<WidgetTypeCatalogChangedEvent>().Single();

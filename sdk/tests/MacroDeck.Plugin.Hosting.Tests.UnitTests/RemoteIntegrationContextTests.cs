@@ -500,6 +500,28 @@ public class RemoteIntegrationContextTests
 	}
 
 	[Test]
+	public async Task A_widget_type_registers_its_requirements()
+	{
+		var widgetTypes = new RemoteWidgetTypeProviderContext(_invoker);
+
+		await widgetTypes.RegisterWidgetTypeAsync(new WidgetTypeDescriptor("panel", LocalizedText.FromLiteral("Panel"))
+		{
+			RequiresAnyOf =
+			[
+				new WidgetTypeRequirement(WidgetTypeCapabilities.AiAgentProvider,
+					WidgetTypeCapabilities.AiAgentFeatures.Sessions)
+			]
+		});
+
+		var requirement = ((WidgetTypesRegisterArguments)_invoker.LastArguments!).WidgetType.RequiresAnyOf!.Single();
+		Assert.Multiple(() =>
+		{
+			Assert.That(requirement.Capability, Is.EqualTo("ai-agent-provider"));
+			Assert.That(requirement.Feature, Is.EqualTo("sessions"));
+		});
+	}
+
+	[Test]
 	public async Task A_widget_type_registers_its_default_short_press_action()
 	{
 		var widgetTypes = new RemoteWidgetTypeProviderContext(_invoker);

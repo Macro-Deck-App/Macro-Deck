@@ -800,6 +800,14 @@ internal static class HostInvokeDispatcher
 				: null,
 			DefaultShortPressAction = dto.DefaultShortPressAction is { } action
 				? new WidgetDefaultAction(action.ActionId, action.Parameters)
+				: null,
+			RequiresAnyOf = dto.RequiresAnyOf is { } requirements
+				?
+				[
+					.. requirements.Select(requirement => requirement is null
+						? null!
+						: new WidgetTypeRequirement(requirement.Capability, requirement.Feature))
+				]
 				: null
 		};
 	}

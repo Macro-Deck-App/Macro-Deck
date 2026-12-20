@@ -26,6 +26,15 @@ internal static class WidgetTypeDescriptorMapper
 			DefaultShortPressAction = widgetType.DefaultShortPressAction is { } action
 				? new WidgetDefaultActionDto { ActionId = action.ActionId, Parameters = action.Parameters }
 				: null,
+			RequiresAnyOf = widgetType.RequiresAnyOf is { } requirements
+				?
+				[
+					.. requirements.Select(requirement => new WidgetTypeRequirementDto
+					{
+						Capability = requirement.Capability, Feature = requirement.Feature
+					})
+				]
+				: null,
 			Metadata = widgetType.Metadata
 		};
 	}

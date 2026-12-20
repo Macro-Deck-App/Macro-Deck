@@ -86,6 +86,36 @@ public class CapabilityDtoSerializationTests
 	}
 
 	[Test]
+	public void Widget_type_requirements_round_trip_and_are_absent_from_an_older_plugin()
+	{
+		var declared = new WidgetTypeDescriptorDto
+		{
+			Id = "meter",
+			Name = LocalizedText.FromLiteral("Meter"),
+			RequiresAnyOf =
+			[
+				new WidgetTypeRequirementDto { Capability = "ai-agent-provider", Feature = "usage" },
+				new WidgetTypeRequirementDto { Capability = "weather" }
+			]
+		};
+
+		var json = JsonSerializer.Serialize(declared, PluginProtocolJson.Options);
+		var roundTripped = JsonSerializer.Deserialize<WidgetTypeDescriptorDto>(json, PluginProtocolJson.Options);
+		var fromOlderPlugin = JsonSerializer.Deserialize<WidgetTypeDescriptorDto>("""{"id":"meter","name":"Meter"}""",
+			PluginProtocolJson.Options);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(json,
+				Does.Contain("\"requiresAnyOf\":[{\"capability\":\"ai-agent-provider\",\"feature\":\"usage\"}"));
+			Assert.That(roundTripped!.RequiresAnyOf, Is.EqualTo(declared.RequiresAnyOf));
+			Assert.That(fromOlderPlugin!.RequiresAnyOf, Is.Null);
+			Assert.That(JsonSerializer.Serialize(fromOlderPlugin, PluginProtocolJson.Options),
+				Does.Not.Contain("requiresAnyOf"));
+		});
+	}
+
+	[Test]
 	public void Widget_type_default_short_press_action_round_trips_and_is_absent_from_an_older_plugin()
 	{
 		var declared = new WidgetTypeDescriptorDto

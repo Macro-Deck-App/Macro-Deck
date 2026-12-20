@@ -261,7 +261,9 @@ new AiAgentUsageAccount
 
 ## What Macro Deck builds on it
 
-You declare none of this:
+You declare none of this. Each widget is offered only while some enabled provider reports what it shows:
+Session needs an `IAiAgentSessionProvider`, Overview one of those or an `IAiAgentInteractionProvider`, Usage
+and Usage Limit an `IAiAgentUsageProvider`.
 
 - The **AI Agent Overview** widget with the sessions of all or chosen providers, those that wait for the user
   first.

@@ -79,6 +79,37 @@ public class A26WidgetTypeProviderFakeTests
 	}
 
 	[Test]
+	public void A_requirement_without_a_capability_is_rejected_the_way_the_host_rejects_it()
+	{
+		var context = new FakeWidgetTypeProviderContext();
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(() => context.RegisterWidgetTypeAsync(Type("gauge") with
+				{
+					RequiresAnyOf = [new WidgetTypeRequirement(" ")]
+				}),
+				Throws.ArgumentException);
+			Assert.That(() => context.RegisterWidgetTypeAsync(Type("gauge") with
+				{
+					RequiresAnyOf = [new WidgetTypeRequirement(WidgetTypeCapabilities.Weather, "")]
+				}),
+				Throws.ArgumentException);
+		});
+	}
+
+	[Test]
+	public async Task A_widget_type_keeps_its_requirements()
+	{
+		var context = new FakeWidgetTypeProviderContext();
+		WidgetTypeRequirement[] requirements = [new(WidgetTypeCapabilities.MusicPlayer)];
+
+		await context.RegisterWidgetTypeAsync(Type("gauge") with { RequiresAnyOf = requirements });
+
+		Assert.That(context.WidgetTypes["gauge"].RequiresAnyOf, Is.EqualTo(requirements));
+	}
+
+	[Test]
 	public void Default_data_that_is_not_a_JSON_object_is_rejected_the_way_the_host_rejects_it()
 	{
 		var context = new FakeWidgetTypeProviderContext();

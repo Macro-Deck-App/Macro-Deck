@@ -23,6 +23,7 @@ public sealed class WidgetProviderAvailability : IWidgetProviderAvailability
 	private readonly IRemotePluginConnectionState _connections;
 	private readonly IPluginInstallationCatalog _installationCatalog;
 	private readonly IPluginManifestReader _manifestReader;
+	private readonly IWidgetTypeRequirements _requirements;
 	private readonly ConcurrentDictionary<string, LocalizedText> _lastKnownNames = new(StringComparer.Ordinal);
 
 	public WidgetProviderAvailability(
@@ -30,13 +31,15 @@ public sealed class WidgetProviderAvailability : IWidgetProviderAvailability
 		IIntegrationRegistry integrations,
 		IRemotePluginConnectionState connections,
 		IPluginInstallationCatalog installationCatalog,
-		IPluginManifestReader manifestReader)
+		IPluginManifestReader manifestReader,
+		IWidgetTypeRequirements requirements)
 	{
 		_widgetTypes = widgetTypes;
 		_integrations = integrations;
 		_connections = connections;
 		_installationCatalog = installationCatalog;
 		_manifestReader = manifestReader;
+		_requirements = requirements;
 	}
 
 	public UnavailableWidgetProvider? Check(string? widgetType)
@@ -56,7 +59,8 @@ public sealed class WidgetProviderAvailability : IWidgetProviderAvailability
 
 		// IsEnabled is deliberately not consulted: it reads false for a connected config-flow plugin the
 		// user never set up, and disabling a plugin does not stop it serving its widgets.
-		var available = _widgetTypes.IsRegistered(widgetType)
+		var available = _widgetTypes.TryResolve(widgetType, out var entry)
+			&& _requirements.IsMet(entry)
 			&& (_integrations.GetOrigin(owner) != IntegrationOrigin.Plugin || _connections.IsConnected(owner));
 
 		if (available)

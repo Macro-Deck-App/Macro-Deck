@@ -28,7 +28,8 @@ internal sealed class WidgetProviderAvailabilityTests
 			_integrations,
 			new NoPluginConnections(),
 			_catalog,
-			_manifests);
+			_manifests,
+			TestWidgetTypeProviders.Requirements(_integrations));
 	}
 
 	[Test]

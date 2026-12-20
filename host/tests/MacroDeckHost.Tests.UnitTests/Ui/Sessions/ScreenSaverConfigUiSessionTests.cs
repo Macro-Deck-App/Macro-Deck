@@ -35,7 +35,8 @@ internal sealed class ScreenSaverConfigUiSessionTests
 			integrations,
 			new NoPluginConnections(),
 			new FakePluginInstallationCatalog(),
-			new FakePluginManifestReader());
+			new FakePluginManifestReader(),
+			TestWidgetTypeProviders.Requirements(integrations));
 
 		_broker = new UiSessionBroker(new AcceptingResolver(ProviderId),
 			new RecordingUiSessionTransport(),

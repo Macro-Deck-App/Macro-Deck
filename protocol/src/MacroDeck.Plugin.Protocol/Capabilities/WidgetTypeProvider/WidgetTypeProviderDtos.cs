@@ -43,7 +43,23 @@ public sealed record WidgetTypeDescriptorDto
 	/// none.</summary>
 	public WidgetDefaultActionDto? DefaultShortPressAction { get; init; }
 
+	/// <summary>What another integration has to provide before the host offers the type in the widget picker;
+	/// at least one entry has to be met. Absent or empty reads as always offered.</summary>
+	public IReadOnlyList<WidgetTypeRequirementDto>? RequiresAnyOf { get; init; }
+
 	public IReadOnlyDictionary<string, string>? Metadata { get; init; }
+}
+
+/// <summary>
+/// Mirrors the SDK's <c>WidgetTypeRequirement</c>.
+/// </summary>
+public sealed record WidgetTypeRequirementDto
+{
+	/// <summary>A capability kind, such as <c>ai-agent-provider</c>.</summary>
+	public required string Capability { get; init; }
+
+	/// <summary>A feature the capability has to include. Absent reads as the capability alone.</summary>
+	public string? Feature { get; init; }
 }
 
 /// <summary>

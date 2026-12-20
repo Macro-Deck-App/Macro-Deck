@@ -10,11 +10,16 @@ public class GetWidgetTypesRequestMessageHandler
 {
 	private readonly IWidgetTypeRegistry _widgetTypes;
 	private readonly IIntegrationRegistry _integrations;
+	private readonly IWidgetTypeRequirements _requirements;
 
-	public GetWidgetTypesRequestMessageHandler(IWidgetTypeRegistry widgetTypes, IIntegrationRegistry integrations)
+	public GetWidgetTypesRequestMessageHandler(
+		IWidgetTypeRegistry widgetTypes,
+		IIntegrationRegistry integrations,
+		IWidgetTypeRequirements requirements)
 	{
 		_widgetTypes = widgetTypes;
 		_integrations = integrations;
+		_requirements = requirements;
 	}
 
 	public ValueTask<GetWidgetTypesResponse> Handle(
@@ -23,7 +28,7 @@ public class GetWidgetTypesRequestMessageHandler
 	{
 		return ValueTask.FromResult(new GetWidgetTypesResponse
 		{
-			Types = WidgetTypeDtoMapper.MapToDto(_widgetTypes.All, _integrations)
+			Types = WidgetTypeDtoMapper.MapToDto(_widgetTypes.All.Where(_requirements.IsMet), _integrations)
 		});
 	}
 }

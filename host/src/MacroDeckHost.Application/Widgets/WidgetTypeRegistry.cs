@@ -138,6 +138,7 @@ public sealed class WidgetTypeRegistry : IWidgetTypeRegistry
 
 		ValidateDefaultData(widgetType);
 		ValidateDataSchema(widgetType);
+		ValidateRequirements(widgetType);
 
 		if (widgetType.DefaultShortPressAction is { } defaultAction
 			&& string.IsNullOrWhiteSpace(defaultAction.ActionId))
@@ -201,6 +202,18 @@ public sealed class WidgetTypeRegistry : IWidgetTypeRegistry
 	private int CountOwnedBy(string ownerId)
 	{
 		return _byQualifiedId.Values.Count(entry => string.Equals(entry.ProviderId, ownerId, StringComparison.Ordinal));
+	}
+
+	private static void ValidateRequirements(WidgetTypeDescriptor widgetType)
+	{
+		if (widgetType.RequiresAnyOf?.Any(requirement => requirement is null
+				|| string.IsNullOrWhiteSpace(requirement.Capability)
+				|| requirement.Feature is { } feature && string.IsNullOrWhiteSpace(feature))
+			is true)
+		{
+			throw new ArgumentException("Each requirement must name a capability, and its feature must not be blank.",
+				nameof(widgetType));
+		}
 	}
 
 	private static void ValidateDefaultData(WidgetTypeDescriptor widgetType)

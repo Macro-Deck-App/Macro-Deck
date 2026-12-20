@@ -328,6 +328,9 @@ public static class Program
 						name,
 						variableContext);
 
+			// Created before any integration registers, so the catalog it compares against is what clients got.
+			host.Services.GetRequiredService<Application.Widgets.WidgetTypeRequirementMonitor>();
+
 			ShutdownDeadline.Arm(host);
 
 			// The shell tells a requested restart from a crash by the exit code alone, so it has to

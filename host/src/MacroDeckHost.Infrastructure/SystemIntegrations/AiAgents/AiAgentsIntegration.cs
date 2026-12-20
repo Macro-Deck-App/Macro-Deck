@@ -32,6 +32,15 @@ public sealed class AiAgentsIntegration : IIntegration, ISystemIntegration, IWid
 
 	private const string UsageLimitData = """{"limit":"","style":"ring","value":"used"}""";
 
+	private static readonly WidgetTypeRequirement _sessions
+		= new(WidgetTypeCapabilities.AiAgentProvider, WidgetTypeCapabilities.AiAgentFeatures.Sessions);
+
+	private static readonly WidgetTypeRequirement _interactions
+		= new(WidgetTypeCapabilities.AiAgentProvider, WidgetTypeCapabilities.AiAgentFeatures.Interactions);
+
+	private static readonly WidgetTypeRequirement _usage
+		= new(WidgetTypeCapabilities.AiAgentProvider, WidgetTypeCapabilities.AiAgentFeatures.Usage);
+
 	public string Id => AiAgentWidgetTypes.OwnerId;
 
 	public LocalizedText Name => AppStrings.Integrations.AiAgents.Name();
@@ -73,25 +82,29 @@ public sealed class AiAgentsIntegration : IIntegration, ISystemIntegration, IWid
 				Strings.Overview.Description(),
 				OverviewData,
 				OverviewSchema,
-				true),
+				true,
+				[_sessions, _interactions]),
 			WidgetType(AiAgentWidgetTypes.SessionLocalId,
 				Strings.Session.Name(),
 				Strings.Session.Description(),
 				SessionData,
 				SessionSchema,
-				false),
+				false,
+				[_sessions]),
 			WidgetType(AiAgentWidgetTypes.UsageLocalId,
 				Strings.Usage.Name(),
 				Strings.Usage.Description(),
 				UsageData,
 				UsageSchema,
-				true),
+				true,
+				[_usage]),
 			WidgetType(AiAgentWidgetTypes.UsageLimitLocalId,
 				Strings.UsageLimit.Name(),
 				Strings.UsageLimit.Description(),
 				UsageLimitData,
 				UsageLimitSchema,
-				true)
+				true,
+				[_usage])
 		];
 	}
 
@@ -101,12 +114,14 @@ public sealed class AiAgentsIntegration : IIntegration, ISystemIntegration, IWid
 		LocalizedText description,
 		string defaultData,
 		string dataSchema,
-		bool supportsFlows)
+		bool supportsFlows,
+		IReadOnlyList<WidgetTypeRequirement> requiresAnyOf)
 	{
 		return new WidgetTypeDescriptor(localId, name, description, defaultData, dataSchema, true)
 		{
 			AppearanceProperties = [WidgetAppearanceProperty.BackgroundColor],
-			SupportsFlows = supportsFlows
+			SupportsFlows = supportsFlows,
+			RequiresAnyOf = requiresAnyOf
 		};
 	}
 }

@@ -93,6 +93,15 @@ public sealed class FakeWidgetTypeProviderContext : IWidgetTypeProviderContext
 				nameof(widgetType));
 		}
 
+		if (widgetType.RequiresAnyOf?.Any(requirement => requirement is null
+				|| string.IsNullOrWhiteSpace(requirement.Capability)
+				|| requirement.Feature is { } feature && string.IsNullOrWhiteSpace(feature))
+			is true)
+		{
+			throw new ArgumentException("Each requirement must name a capability, and its feature must not be blank.",
+				nameof(widgetType));
+		}
+
 		lock (_sync)
 		{
 			if (!_widgetTypes.ContainsKey(widgetType.Id)

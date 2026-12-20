@@ -352,6 +352,8 @@ public class Startup
 			provider.GetRequiredService<IProfileRegistry>()));
 		services.AddSingleton<IWidgetProviderAvailability, WidgetProviderAvailability>();
 		services.AddSingleton<UnavailableWidgetSessionRecovery>();
+		services.AddSingleton<IWidgetTypeRequirements, WidgetTypeRequirements>();
+		services.AddSingleton<WidgetTypeRequirementMonitor>();
 		services.AddSingleton<IUiPreviewSource, WidgetUiPreviewSource>();
 		services.AddSingleton<IUiPreviewSource>(new IntegrationUiPreviewSource(typeof(IntegrationDiscovery).Assembly));
 		services.AddSingleton(provider => new UiPreviewProviderRegistry(
