@@ -119,6 +119,16 @@ public sealed record UiConfigStack : UiContainer
 	/// </summary>
 	public UiValue<string> Variant { get; init; }
 
+	/// <summary>
+	/// Shows the whole stack only while a sibling field holds one of the condition's values, with the same
+	/// semantics and wire shape as <see cref="UiInput{T}.VisibleWhen" />. A hidden stack takes no space in its
+	/// parent, so a row that only holds conditional fields leaves no gap. The fields inside keep their values, are
+	/// still submitted, and are skipped by validation while it is hidden; that last part needs
+	/// <see cref="UiVisibleWhen.SiblingValue" />, like on a field. Absent means always shown. A reader that ignores
+	/// the key on a stack draws it, so keep each field's own condition for such readers.
+	/// </summary>
+	public UiValue<UiVisibleWhen> VisibleWhen { get; init; }
+
 	/// <inheritdoc />
 	public override string Type => UiConfigPrimitives.Stack;
 
@@ -135,6 +145,7 @@ public sealed record UiConfigStack : UiContainer
 		properties.Set(UiConfigProperties.Align, Align);
 		properties.Set(UiConfigProperties.Gap, Gap);
 		properties.Set(UiConfigProperties.Variant, Variant);
+		properties.Set(UiConfigProperties.VisibleWhen, VisibleWhen);
 	}
 }
 

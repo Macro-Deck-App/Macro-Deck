@@ -174,8 +174,33 @@ public class UiConfigVocabularyTests
 		Assert.Multiple(() =>
 		{
 			Assert.That(stack.Properties.Keys, Does.Not.Contain(UiConfigProperties.Accent));
+			Assert.That(stack.Properties.Keys, Does.Not.Contain(UiConfigProperties.VisibleWhen));
 			Assert.That(prose.Properties.Keys, Does.Not.Contain(UiConfigProperties.Spans));
 			Assert.That(prose.Properties.Keys, Does.Not.Contain(UiConfigProperties.Variant));
+		});
+	}
+
+	[Test]
+	public void A_stack_with_visible_when_carries_the_same_condition_shape_as_an_input()
+	{
+		var condition = new UiVisibleWhen { ParameterName = "layout", Values = ["rings", "arcs"] };
+		var tree = UiViewBuilder.Build(ConfigSurface(),
+			new UiConfigStack
+			{
+				Key = "row",
+				VisibleWhen = condition,
+				Children = [new UiStringInput { Key = "style", VisibleWhen = condition }]
+			});
+
+		var stack = Walk(tree.Root).Single(n => n.Type == UiConfigPrimitives.Stack);
+		var input = Walk(tree.Root).Single(n => n.Type == UiConfigPrimitives.String);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(stack.Properties[UiConfigProperties.VisibleWhen].GetRawText(),
+				Is.EqualTo(input.Properties[UiConfigProperties.VisibleWhen].GetRawText()));
+			Assert.That(stack.Properties[UiConfigProperties.VisibleWhen].GetProperty("parameterName").GetString(),
+				Is.EqualTo("layout"));
 		});
 	}
 
@@ -602,7 +627,8 @@ public class UiConfigVocabularyTests
 							Accent = "#5865f2",
 							Align = "space-between",
 							Gap = "small",
-							Variant = "card"
+							Variant = "card",
+							VisibleWhen = new UiVisibleWhen { ParameterName = "text", Values = ["t"] }
 						},
 						new UiHeading { Key = "heading", Text = "Configuration", Badge = "Unsaved" },
 						new UiProse

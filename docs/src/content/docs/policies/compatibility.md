@@ -698,6 +698,13 @@ node's explicit fallback, and never sends `reset`.
 An older reader ignores it, draws the button enabled and raises `activate`, so the handler still checks the
 condition.
 
+[Hiding a row](/ui/views/configuration/#hiding-a-row) added `visibleWhen` on `stack`
+(`UiConfigStack.VisibleWhen`), reusing the property name and shape inputs already carry; `UiModelVersions` did
+not move. Macro Deck's desktop app already hid any node that carries the key; a reader that ignores it draws
+the row, so the fields in it hide only through their own condition. The fields of a hidden row, and of an
+object or array input hidden by its own `VisibleWhen`, are skipped by validation, as a hidden field already
+was.
+
 ### What "maintained per major" means in practice
 
 - **Within an SDK major**, nothing frozen is removed or changed incompatibly. A minor or patch may add,

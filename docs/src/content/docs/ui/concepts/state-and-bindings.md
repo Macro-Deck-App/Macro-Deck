@@ -147,7 +147,8 @@ When the condition turns false the content leaves the tree (`remove-node`); a co
 value it already had emits nothing. `UiWhen` adds no id segment of its own.
 
 Use `UiWhen` when content should not exist at all. Use an input's `VisibleWhen` when a field should stay in
-the tree and keep, and submit, its value while hidden.
+the tree and keep, and submit, its value while hidden. A `UiConfigStack` takes the same `VisibleWhen` to
+hide a whole row, together with the fields in it; see [Hiding a row](/ui/views/configuration/#hiding-a-row).
 
 ## Repeated content
 

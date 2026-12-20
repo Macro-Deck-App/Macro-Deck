@@ -102,15 +102,17 @@ public abstract record UiInput<T> : UiElement, IUiInputElement
 			return;
 		}
 
+		var hiddenBy = properties.HiddenBy;
+
 		properties.Set(InvalidProperty,
 			Invalid.IsDeclared
 				? Invalid
-				: UiValue.Optional(() => Validate().IsValid ? UiValue.None<bool>() : UiValue.Of(true)));
+				: UiValue.Optional(() => Validate(hiddenBy).IsValid ? UiValue.None<bool>() : UiValue.Of(true)));
 
 		properties.Set(ValidationMessageProperty,
 			ValidationMessage.IsDeclared
 				? ValidationMessage.Value
-				: UiValue.Optional(() => Validate() is { IsValid: false, Message: { } message }
+				: UiValue.Optional(() => Validate(hiddenBy) is { IsValid: false, Message: { } message }
 					? UiValue.Of(message)
 					: UiValue.None<LocalizedText>()));
 	}
@@ -119,9 +121,9 @@ public abstract record UiInput<T> : UiElement, IUiInputElement
 
 	protected internal virtual UiValue<double> MaxConstraint => default;
 
-	private UiValidationOutcome Validate()
+	private UiValidationOutcome Validate(IReadOnlyList<UiValue<UiVisibleWhen>>? hiddenBy)
 	{
-		var visible = !VisibleWhen.TryEvaluate(out var visibleWhen) || visibleWhen is null || visibleWhen.IsSatisfied();
+		var visible = IsShown(VisibleWhen) && (hiddenBy is null || hiddenBy.All(IsShown));
 
 		return new UiValidation
 		{
@@ -137,6 +139,11 @@ public abstract record UiInput<T> : UiElement, IUiInputElement
 			Max = MaxConstraint.TryEvaluate(out var max) ? max : null,
 			Rules = ValidationRules
 		}.Validate();
+	}
+
+	private static bool IsShown(UiValue<UiVisibleWhen> condition)
+	{
+		return !condition.TryEvaluate(out var visibleWhen) || visibleWhen is null || visibleWhen.IsSatisfied();
 	}
 
 	private bool HasValidation
@@ -251,4 +258,6 @@ internal interface IUiInputElement
 internal interface IUiInputContainerElement : IUiInputElement
 {
 	IReadOnlyList<UiElement> Children { get; }
+
+	UiValue<UiVisibleWhen> VisibleWhen { get; }
 }
