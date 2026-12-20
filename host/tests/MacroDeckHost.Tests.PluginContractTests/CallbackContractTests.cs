@@ -34,6 +34,8 @@ using MacroDeckHost.Application.Layouts;
 using MacroDeckHost.Application.ScreenSavers;
 using MacroDeckHost.Application.Weather;
 using MacroDeckHost.Application.Widgets;
+using MacroDeckHost.Application.AiAgents;
+using MacroDeckHost.Application.Integrations;
 
 namespace MacroDeckHost.Tests.PluginContractTests;
 
@@ -83,6 +85,7 @@ internal sealed class CallbackContractTests
 	private HostBrowserGrants _browserGrants = null!;
 	private RecordingUrlOpener _browserOpener = null!;
 	private SwitchableBrowserAccess _browserAccess = null!;
+	private WidgetTypeRegistry _widgetTypes = null!;
 
 	[SetUp]
 	public async Task SetUp()
@@ -110,6 +113,7 @@ internal sealed class CallbackContractTests
 		_browserGrants = new HostBrowserGrants(TimeProvider.System);
 		_browserOpener = new RecordingUrlOpener();
 		_browserAccess = new SwitchableBrowserAccess();
+		_widgetTypes = new WidgetTypeRegistry(new RecordingMediator());
 
 		var services = new ServiceCollection();
 		services.AddSingleton<IIntegrationConfigStore>(_configStore);
@@ -133,7 +137,7 @@ internal sealed class CallbackContractTests
 			DeviceRegistry,
 			new LayoutRegistry(new RecordingMediator()),
 			new FolderViewRegistry(new RecordingMediator()),
-			new WidgetTypeRegistry(new RecordingMediator()),
+			_widgetTypes,
 			new ScreenSaverRegistry(new RecordingMediator()),
 			new ModalInteractionCoordinator(TimeProvider.System),
 			new NullUiTransport(),
@@ -215,6 +219,39 @@ internal sealed class CallbackContractTests
 			Assert.That(format.Culture.Name, Is.EqualTo("de-DE"));
 			Assert.That(format.HourCycle, Is.EqualTo(HourCycles.H12));
 			Assert.That(format.Format(new TimeOnly(15, 5)), Does.Match(@"^3:05\s"));
+		});
+	}
+
+	[Test]
+	public async Task A_widget_type_requirement_a_plugin_declares_reaches_the_host_and_hides_the_type_until_met()
+	{
+		var integrations = new IntegrationRegistry(
+			new ServiceCollection().BuildServiceProvider().GetRequiredService<IServiceScopeFactory>(),
+			new InMemoryIntegrationStateStore(),
+			Serilog.Core.Logger.None);
+		var requirements = new WidgetTypeRequirements(integrations,
+			new AiAgentRegistry(integrations, new AiAgentSyncSignal()));
+
+		await new RemoteWidgetTypeProviderContext(_hostInvoker).RegisterWidgetTypeAsync(
+			new WidgetTypeDescriptor("agents", "Agents")
+			{
+				RequiresAnyOf =
+				[
+					new WidgetTypeRequirement(WidgetTypeCapabilities.AiAgentProvider,
+						WidgetTypeCapabilities.AiAgentFeatures.Usage)
+				]
+			});
+
+		Assert.That(_widgetTypes.TryResolve(PluginId + "::agents", out var entry), Is.True);
+		Assert.Multiple(() =>
+		{
+			Assert.That(entry.Descriptor.RequiresAnyOf,
+				Is.EqualTo(new[]
+				{
+					new WidgetTypeRequirement(WidgetTypeCapabilities.AiAgentProvider,
+						WidgetTypeCapabilities.AiAgentFeatures.Usage)
+				}));
+			Assert.That(requirements.IsMet(entry), Is.False);
 		});
 	}
 

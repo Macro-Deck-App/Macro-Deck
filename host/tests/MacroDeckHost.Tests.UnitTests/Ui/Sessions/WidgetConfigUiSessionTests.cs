@@ -400,6 +400,35 @@ internal sealed class WidgetConfigUiSessionTests
 		});
 	}
 
+	[Test]
+	public async Task A_setup_for_a_type_whose_required_capability_nobody_provides_is_refused_as_unavailable()
+	{
+		var widgetTypes = new WidgetTypeRegistry(new RecordingMediator(), [_weatherProvider, _sliderProvider]);
+		await widgetTypes.Register("com.example.agents",
+			new WidgetTypeDescriptor("usage", "Usage", DataSchema: """{"type":"object"}""")
+			{
+				HasSetup = true,
+				RequiresAnyOf =
+				[
+					new WidgetTypeRequirement(WidgetTypeCapabilities.AiAgentProvider,
+						WidgetTypeCapabilities.AiAgentFeatures.Usage)
+				]
+			});
+
+		var ticket = NewOpener(widgetTypes)
+			.Open(new OpenConfigUiSessionRequest
+				{
+					EntryPoint = UiConfigEntryPoints.WidgetSetup, WidgetType = "com.example.agents::usage"
+				},
+				DeviceA);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(ticket.Accepted, Is.False);
+			Assert.That(ticket.Code, Is.EqualTo(UiSessionErrorCodes.ProviderUnavailable));
+		});
+	}
+
 	private ConfigUiSessionOpener NewOpener(IWidgetTypeRegistry widgetTypes)
 	{
 		var integrations = new StubIntegrationRegistry();
@@ -407,7 +436,8 @@ internal sealed class WidgetConfigUiSessionTests
 			integrations,
 			new NoPluginConnections(),
 			new FakePluginInstallationCatalog(),
-			new FakePluginManifestReader());
+			new FakePluginManifestReader(),
+			TestWidgetTypeProviders.Requirements(integrations));
 
 		return new ConfigUiSessionOpener(integrations,
 			new ThrowingConfigFlowManager(),

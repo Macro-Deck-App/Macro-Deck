@@ -26,7 +26,16 @@ public static class WidgetTypeDescriptorMapper
 				: null,
 			DefaultShortPressAction = dto.DefaultShortPressAction is { } action
 				? new WidgetDefaultAction(action.ActionId, action.Parameters)
+				: null,
+			RequiresAnyOf = dto.RequiresAnyOf is { } requirements
+				? [.. requirements.Select(ToRequirement)]
 				: null
 		};
+	}
+
+	// A null wire entry stays null so the registry rejects the type instead of dropping the entry.
+	private static WidgetTypeRequirement ToRequirement(WidgetTypeRequirementDto? dto)
+	{
+		return dto is null ? null! : new WidgetTypeRequirement(dto.Capability, dto.Feature);
 	}
 }

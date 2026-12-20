@@ -134,4 +134,25 @@ public sealed record WidgetTypeDescriptor(
 	/// </para>
 	/// </remarks>
 	public bool HasSetup { get; init; }
+
+	/// <summary>
+	/// What another integration has to provide before Macro Deck offers this type in the widget picker. At
+	/// least one entry has to be met. Absent or empty means the type is always offered.
+	/// </summary>
+	/// <remarks>
+	/// <para>
+	/// Use it for a type that shows data only a provider of some capability supplies, so the picker does not
+	/// offer a widget that can never show anything. A requirement is met while an enabled integration that
+	/// provides it is registered, also while that integration's plugin is not connected. Macro Deck checks
+	/// again whenever an integration is installed, enabled, disabled or removed, or changes what it provides.
+	/// </para>
+	/// <para>
+	/// While no entry is met, the type is left out of the widget picker and the widget type list, and a widget
+	/// of this type already on a deck shows that its provider is unavailable. Its stored data stays as it is,
+	/// and the widget draws again once a requirement is met. The type stays registered the whole time, and its
+	/// <see cref="DataSchema" /> keeps validating saves. A Macro Deck release older than this property ignores
+	/// it and always offers the type.
+	/// </para>
+	/// </remarks>
+	public IReadOnlyList<WidgetTypeRequirement>? RequiresAnyOf { get; init; }
 }

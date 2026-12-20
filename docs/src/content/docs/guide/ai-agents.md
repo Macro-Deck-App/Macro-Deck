@@ -18,7 +18,10 @@ This page is about showing AI agents on your deck. To let an AI assistant work w
 
 Macro Deck itself does not connect to any AI service. A plugin does, and the widgets work with every plugin
 that supports AI agents. Install one from the [Store](/guide/store/) and set it up under **Integrations**.
-Until then the widgets say **No AI agent connected**.
+Until then the AI agent widgets are not offered when you add a widget. Each widget appears once a plugin
+reports what it shows: **AI Agent Session** needs sessions, **AI Agent Overview** sessions or requests,
+**AI Agent Usage** and **AI Agent Usage Limit** need usage. Widgets you already placed stay where they are and say that their
+provider is not available until the plugin is back.
 
 What you see depends on the plugin: some report sessions and questions, others only usage. The page of the
 integration under **Integrations** lists what it reports under **AI Agents**.

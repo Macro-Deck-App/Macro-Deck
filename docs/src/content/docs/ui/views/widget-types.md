@@ -146,6 +146,30 @@ reading anything live. Serving it is optional - declining gets a card naming the
 pickable either way. Write the sample's own words in the language `UiWidgetSurface.Culture(surface)` names,
 see [Deck widget views](/ui/views/widget/#what-the-surface-carries).
 
+## Required capabilities
+
+```csharp
+RequiresAnyOf =
+[
+    new WidgetTypeRequirement(WidgetTypeCapabilities.AiAgentProvider, WidgetTypeCapabilities.AiAgentFeatures.Usage)
+]
+```
+
+A type that only makes sense while some provider feeds it declares what it needs in `RequiresAnyOf`. The type
+is offered while **at least one** requirement is met; absent or empty means it is always offered.
+
+- `Capability` is a provider capability from `WidgetTypeCapabilities`: `ai-agent-provider`, `music-player`,
+  `weather`, `calendar`, `email-inbox` or `battery-provider`.
+- `Feature` narrows it. Only `ai-agent-provider` has features, from `WidgetTypeCapabilities.AiAgentFeatures`:
+  `sessions`, `interactions` and `usage`. An unknown capability or feature is never met.
+- A requirement is met while an enabled integration or plugin provides the capability, connected or not, so
+  a restarting plugin does not take the type away.
+- While no requirement is met, the type is missing from the picker and from `GET /api/widgets/types`, its
+  setup is refused, and placed widgets keep their data and show that their provider is not available. They
+  come back as soon as a provider does.
+- A requirement whose `Capability` is empty or whose `Feature` is blank is refused at registration.
+- **An older Macro Deck ignores the declaration** and always offers the type.
+
 ## Reading a stored widget
 
 ```csharp

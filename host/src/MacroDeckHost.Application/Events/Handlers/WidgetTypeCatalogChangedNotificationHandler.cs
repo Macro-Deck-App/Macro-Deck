@@ -13,15 +13,18 @@ public sealed class WidgetTypeCatalogChangedNotificationHandler
 	private readonly IWidgetTypeRegistry _registry;
 	private readonly IUiTransport _uiTransport;
 	private readonly IIntegrationRegistry _integrations;
+	private readonly IWidgetTypeRequirements _requirements;
 
 	public WidgetTypeCatalogChangedNotificationHandler(
 		IWidgetTypeRegistry registry,
 		IUiTransport uiTransport,
-		IIntegrationRegistry integrations)
+		IIntegrationRegistry integrations,
+		IWidgetTypeRequirements requirements)
 	{
 		_registry = registry;
 		_uiTransport = uiTransport;
 		_integrations = integrations;
+		_requirements = requirements;
 	}
 
 	public async ValueTask Handle(
@@ -30,7 +33,7 @@ public sealed class WidgetTypeCatalogChangedNotificationHandler
 	{
 		var evt = new WidgetTypeCatalogChangedEvent
 		{
-			Types = WidgetTypeDtoMapper.MapToDto(_registry.All, _integrations)
+			Types = WidgetTypeDtoMapper.MapToDto(_registry.All.Where(_requirements.IsMet), _integrations)
 		};
 
 		await _uiTransport.Send(evt, cancellationToken);

@@ -94,7 +94,8 @@ internal sealed class WidgetUiSessionTests
 			_integrations,
 			_connections,
 			new FakePluginInstallationCatalog(),
-			new FakePluginManifestReader());
+			new FakePluginManifestReader(),
+			TestWidgetTypeProviders.Requirements(_integrations));
 		_recovery = new UnavailableWidgetSessionRecovery(_registry, availability, _integrations);
 
 		_opener = new WidgetUiSessionOpener(_folders,
@@ -652,6 +653,32 @@ internal sealed class WidgetUiSessionTests
 	}
 
 	[Test]
+	public async Task A_type_whose_required_capability_nobody_provides_gets_the_placeholder_placed_and_previewed()
+	{
+		_integrations.Add(new FakeIntegration { Id = GaugeOwner });
+		await _widgetTypes.Register(GaugeOwner,
+			new WidgetTypeDescriptor("gauge", LocalizedText.FromLiteral("Gauge"), HasConfiguration: false)
+			{
+				RequiresAnyOf = [new WidgetTypeRequirement(WidgetTypeCapabilities.AiAgentProvider)]
+			});
+		var widget = AddWidget(GaugeType, "{}");
+
+		var placed = OpenLive(widget, DeviceA);
+		var sample = _opener.Open(new OpenWidgetUiSessionRequest { WidgetType = GaugeType, Sample = true },
+			DeviceA,
+			true);
+		var placedTree = await TreeOf(placed);
+		var sampleTree = await TreeOf(sample);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(PlaceholderSessions(widget), Has.Count.EqualTo(1));
+			Assert.That(placedTree, Does.Contain("Deck.UnavailableWidget.Tile"));
+			Assert.That(sampleTree, Does.Contain("Deck.UnavailableWidget.Tile"));
+		});
+	}
+
+	[Test]
 	public async Task A_connected_plugin_is_asked_for_its_own_widget_rather_than_given_a_placeholder()
 	{
 		await RegisterGauge();
@@ -800,7 +827,8 @@ internal sealed class WidgetUiSessionTests
 				_integrations,
 				_connections,
 				new FakePluginInstallationCatalog(),
-				new FakePluginManifestReader()),
+				new FakePluginManifestReader(),
+				TestWidgetTypeProviders.Requirements(_integrations)),
 			_recovery,
 			new ColorReferenceResolver(variables));
 		const string data = """{"backgroundColor":"{{ vars.primary | color | color_opacity: 50 }}"}""";
@@ -843,7 +871,8 @@ internal sealed class WidgetUiSessionTests
 				_integrations,
 				_connections,
 				new FakePluginInstallationCatalog(),
-				new FakePluginManifestReader()),
+				new FakePluginManifestReader(),
+				TestWidgetTypeProviders.Requirements(_integrations)),
 			_recovery,
 			TestColors.None,
 			culture);

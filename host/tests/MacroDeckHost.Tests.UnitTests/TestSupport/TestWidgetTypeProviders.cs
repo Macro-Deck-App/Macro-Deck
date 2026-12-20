@@ -1,3 +1,5 @@
+using MacroDeckHost.Application.AiAgents;
+using MacroDeckHost.Application.Integrations;
 using MacroDeckHost.Application.Widgets;
 using MacroDeckHost.Infrastructure.Integrations;
 
@@ -17,5 +19,10 @@ internal static class TestWidgetTypeProviders
 	public static WidgetTypeProviderHost Host()
 	{
 		return new WidgetTypeProviderHost(Registry(), TimeProvider.System, Serilog.Core.Logger.None);
+	}
+
+	public static IWidgetTypeRequirements Requirements(IIntegrationRegistry integrations)
+	{
+		return new WidgetTypeRequirements(integrations, new AiAgentRegistry(integrations, new AiAgentSyncSignal()));
 	}
 }
