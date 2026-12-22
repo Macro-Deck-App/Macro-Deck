@@ -29,6 +29,8 @@ Publishing then happens in one order, because each step depends on the one befor
 
 Alongside the packages, CycloneDX SBOMs of the host, the UI, the bootstrapper and the SDK go to Dependency-Track under the release version. They are generated from the released commit before the approval, and a failure there does not affect the release. The bundled .NET runtime is not part of them.
 
+For a release that is already out, run the `SBOM` workflow from `main` with its tag, such as `v3.1.2`. Running it again for the same version replaces the earlier upload.
+
 The Tauri bootstrapper is the installed entry point. The published host and Angular output are staged into its application bundle before packaging.
 
 Relevant implementation files:

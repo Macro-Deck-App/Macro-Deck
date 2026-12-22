@@ -1,0 +1,61 @@
+name: SBOM
+run-name: SBOM ${{ inputs.tag || github.ref_name }}
+
+# Uploads the SBOMs of a release that is already out. A normal release does this on its own from
+# publish-release.yml.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag, such as v3.1.2 (empty uses the tag this runs on)
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    name: Resolve release
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.release.outputs.tag }}
+      version: ${{ steps.release.outputs.version }}
+      latest: ${{ steps.release.outputs.latest }}
+    steps:
+      - id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          set -euo pipefail
+          if ! [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$ ]]; then
+            echo "::error::'$TAG' is not a release tag such as v3.1.2."
+            exit 1
+          fi
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" --silent
+          newest=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)
+          {
+            echo "tag=$TAG"
+            echo "version=${TAG#v}"
+            echo "latest=$([ "$TAG" = "$newest" ] && echo true || echo false)"
+          } >> "$GITHUB_OUTPUT"
+
+  generate:
+    name: SBOM
+    needs: release
+    uses: ./.github/workflows/sbom-generate.yml
+    with:
+      ref: refs/tags/${{ needs.release.outputs.tag }}
+
+  publish:
+    name: Publish SBOM
+    needs: [release, generate]
+    permissions:
+      id-token: write
+    uses: ./.github/workflows/sbom-publish.yml
+    with:
+      version: ${{ needs.release.outputs.version }}
+      latest: ${{ needs.release.outputs.latest == 'true' }}
+    secrets: inherit
