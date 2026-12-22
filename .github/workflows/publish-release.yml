@@ -353,3 +353,25 @@ jobs:
       allow_failure: true
     secrets:
       NUGET_USER: ${{ secrets.NUGET_USER }}
+
+  # Needs no approval, so the upload can be approved together with the packages.
+  sbom:
+    name: SBOM
+    needs: inspect-build
+    if: ${{ needs.inspect-build.outputs.publishable == 'true' }}
+    permissions:
+      contents: read
+    uses: ./.github/workflows/sbom-generate.yml
+    with:
+      ref: ${{ needs.inspect-build.outputs.target_sha }}
+
+  publish-sbom:
+    name: Publish SBOM
+    needs: [publish, sbom]
+    permissions:
+      id-token: write
+    uses: ./.github/workflows/sbom-publish.yml
+    with:
+      version: ${{ needs.publish.outputs.version }}
+      latest: ${{ !contains(needs.publish.outputs.version, '-') }}
+    secrets: inherit
