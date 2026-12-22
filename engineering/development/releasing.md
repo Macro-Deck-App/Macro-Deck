@@ -27,6 +27,8 @@ Publishing then happens in one order, because each step depends on the one befor
 3. Those manifests - and only those - are uploaded to the R2 feed installed clients poll. A manifest whose version is lower than the one the feed already serves is dropped, so a hotfix on an older line updates `latest` without pulling beta clients back from a newer beta.
 4. The NuGet packages are pushed, last, because a published package cannot be taken back and must never exist for a release that failed to be created. This is the one publishing step allowed to fail: the release is already out, and a failed push is reported as a warning so the packages can be pushed afterwards from the manual NuGet workflow at the same version.
 
+Alongside the packages, CycloneDX SBOMs of the host, the UI, the bootstrapper and the SDK go to Dependency-Track under the release version. They are generated from the released commit before the approval, and a failure there does not affect the release. The bundled .NET runtime is not part of them.
+
 The Tauri bootstrapper is the installed entry point. The published host and Angular output are staged into its application bundle before packaging.
 
 Relevant implementation files:
