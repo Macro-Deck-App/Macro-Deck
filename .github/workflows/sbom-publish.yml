@@ -1,0 +1,64 @@
+name: SBOM publish
+
+# Uploads the "sbom" artifact of the same run to Dependency-Track. Uploading a version again replaces it.
+
+on:
+  workflow_call:
+    inputs:
+      version:
+        description: Version the SBOMs belong to
+        type: string
+        required: true
+      latest:
+        description: Mark the version as the latest one
+        type: boolean
+        default: false
+
+permissions:
+  id-token: write
+
+jobs:
+  publish:
+    name: Publish SBOM (${{ matrix.project }})
+    runs-on: ubuntu-latest
+    # The Dependency-Track service account only accepts this environment.
+    environment: production
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - project: Macro Deck Host
+            file: host.json
+            tag: client
+            parent: 5482f056-6d13-421f-bbdf-fb103e3bbb1a
+          - project: Macro Deck Desktop UI
+            file: ui.json
+            tag: client
+            parent: 5482f056-6d13-421f-bbdf-fb103e3bbb1a
+          - project: Macro Deck Bootstrapper
+            file: bootstrapper.json
+            tag: client
+            parent: 5482f056-6d13-421f-bbdf-fb103e3bbb1a
+          - project: Macro Deck SDK
+            file: sdk.json
+            tag: sdk
+            parent: 135e5e91-b8bd-4f5a-a393-ec6acb0d1c14
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: sbom
+
+      - name: Upload SBOM to Dependency-Track
+        uses: DependencyTrack/gh-upload-sbom@331f980a6eba119842052f447c54b09e4888b4c6 # v4.3.0
+        with:
+          server-hostname: ${{ secrets.DEPENDENCY_TRACK_HOSTNAME }}
+          workload-identity-provider: github-actions
+          service-account: macro-deck
+          oidc-audience: https://${{ secrets.DEPENDENCY_TRACK_HOSTNAME }}
+          project-name: ${{ matrix.project }}
+          project-version: ${{ inputs.version }}
+          project-tags: macro-deck,first-party,${{ matrix.tag }}
+          parent: ${{ matrix.parent }}
+          auto-create: true
+          is-latest: ${{ inputs.latest }}
+          bom-filename: ${{ matrix.file }}

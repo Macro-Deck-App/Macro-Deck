@@ -354,104 +354,24 @@ jobs:
     secrets:
       NUGET_USER: ${{ secrets.NUGET_USER }}
 
-  # Built before the approval and apart from the upload, so no build tool runs with production access.
+  # Needs no approval, so the upload can be approved together with the packages.
   sbom:
-    name: Generate SBOMs
+    name: SBOM
     needs: inspect-build
     if: ${{ needs.inspect-build.outputs.publishable == 'true' }}
-    runs-on: ubuntu-latest
     permissions:
       contents: read
-    steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
-        with:
-          ref: ${{ needs.inspect-build.outputs.target_sha }}
-          persist-credentials: false
-
-      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
-        with:
-          global-json-file: global.json
-
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: 22
-
-      - name: Generate .NET SBOMs
-        env:
-          # The tool targets .NET 10 and older.
-          DOTNET_ROLL_FORWARD: Major
-        run: |
-          dotnet tool install CycloneDX --version 6.3.2 --tool-path "$RUNNER_TEMP/tools"
-          mkdir sbom
-          generate() {
-            "$RUNNER_TEMP/tools/dotnet-CycloneDX" "$1" -ed -spv 1.6 -F Json --output sbom --filename "$2"
-          }
-          generate host/src/MacroDeckHost/MacroDeckHost.csproj host.json
-          # Between them these reference every published package.
-          jq -n '{solution: {path: "MacroDeck.slnx", projects: $ARGS.positional}}' --args \
-            sdk/src/MacroDeck.Plugin.Cli/MacroDeck.Plugin.Cli.csproj \
-            sdk/src/MacroDeck.Plugin.Serilog/MacroDeck.Plugin.Serilog.csproj \
-            ui-model/src/MacroDeck.Ui.Testing/MacroDeck.Ui.Testing.csproj > sdk.slnf
-          generate sdk.slnf sdk.json
-
-      - name: Generate UI and bootstrapper SBOMs
-        env:
-          npm_config_ignore_scripts: true
-        run: |
-          (cd ui && npx --yes @cyclonedx/cyclonedx-npm@7.0.1 --package-lock-only --omit dev --spec-version 1.6 --output-format JSON --output-file ../sbom/ui.json)
-          (cd ui/bootstrapper && npx --yes @cyclonedx/cdxgen@12.9.3 -t cargo --no-install-deps --fail-on-error --spec-version 1.6 -o ../../sbom/bootstrapper.json)
-
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: sbom
-          path: sbom/
-          retention-days: 14
-          if-no-files-found: error
+    uses: ./.github/workflows/sbom-generate.yml
+    with:
+      ref: ${{ needs.inspect-build.outputs.target_sha }}
 
   publish-sbom:
-    name: Publish SBOM (${{ matrix.project }})
+    name: Publish SBOM
     needs: [publish, sbom]
-    runs-on: ubuntu-latest
-    # The Dependency-Track service account only accepts this environment.
-    environment: production
     permissions:
       id-token: write
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - project: Macro Deck Host
-            file: host.json
-            tag: client
-            parent: 5482f056-6d13-421f-bbdf-fb103e3bbb1a
-          - project: Macro Deck Desktop UI
-            file: ui.json
-            tag: client
-            parent: 5482f056-6d13-421f-bbdf-fb103e3bbb1a
-          - project: Macro Deck Bootstrapper
-            file: bootstrapper.json
-            tag: client
-            parent: 5482f056-6d13-421f-bbdf-fb103e3bbb1a
-          - project: Macro Deck SDK
-            file: sdk.json
-            tag: sdk
-            parent: 135e5e91-b8bd-4f5a-a393-ec6acb0d1c14
-    steps:
-      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
-        with:
-          name: sbom
-
-      - name: Upload SBOM to Dependency-Track
-        uses: DependencyTrack/gh-upload-sbom@331f980a6eba119842052f447c54b09e4888b4c6 # v4.3.0
-        with:
-          server-hostname: ${{ secrets.DEPENDENCY_TRACK_HOSTNAME }}
-          workload-identity-provider: github-actions
-          service-account: macro-deck
-          oidc-audience: https://${{ secrets.DEPENDENCY_TRACK_HOSTNAME }}
-          project-name: ${{ matrix.project }}
-          project-version: ${{ needs.publish.outputs.version }}
-          project-tags: macro-deck,first-party,${{ matrix.tag }}
-          parent: ${{ matrix.parent }}
-          auto-create: true
-          is-latest: ${{ !contains(needs.publish.outputs.version, '-') }}
-          bom-filename: ${{ matrix.file }}
+    uses: ./.github/workflows/sbom-publish.yml
+    with:
+      version: ${{ needs.publish.outputs.version }}
+      latest: ${{ !contains(needs.publish.outputs.version, '-') }}
+    secrets: inherit

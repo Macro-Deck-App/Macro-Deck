@@ -1,0 +1,67 @@
+name: SBOM generate
+
+# Creates the SBOMs of the host, the UI, the bootstrapper and the SDK at one commit and keeps them as the
+# "sbom" artifact. Apart from the upload, so no build tool runs with access to the production environment.
+
+on:
+  workflow_call:
+    inputs:
+      ref:
+        description: Commit or tag the SBOMs are created from
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    name: Generate SBOMs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: ${{ inputs.ref }}
+          persist-credentials: false
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+
+      - name: Generate .NET SBOMs
+        env:
+          # The tool targets .NET 10 and older.
+          DOTNET_ROLL_FORWARD: Major
+          # An older release may use packages with advisories by now, which fails the restore.
+          NuGetAudit: 'false'
+        run: |
+          dotnet tool install CycloneDX --version 6.3.2 --tool-path "$RUNNER_TEMP/tools"
+          mkdir sbom
+          generate() {
+            "$RUNNER_TEMP/tools/dotnet-CycloneDX" "$1" -ed -spv 1.6 -F Json --output sbom --filename "$2"
+          }
+          generate host/src/MacroDeckHost/MacroDeckHost.csproj host.json
+          # Between them these reference every published package.
+          jq -n '{solution: {path: "MacroDeck.slnx", projects: $ARGS.positional}}' --args \
+            sdk/src/MacroDeck.Plugin.Cli/MacroDeck.Plugin.Cli.csproj \
+            sdk/src/MacroDeck.Plugin.Serilog/MacroDeck.Plugin.Serilog.csproj \
+            ui-model/src/MacroDeck.Ui.Testing/MacroDeck.Ui.Testing.csproj > sdk.slnf
+          generate sdk.slnf sdk.json
+
+      - name: Generate UI and bootstrapper SBOMs
+        env:
+          npm_config_ignore_scripts: true
+        run: |
+          (cd ui && npx --yes @cyclonedx/cyclonedx-npm@7.0.1 --package-lock-only --omit dev --spec-version 1.6 --output-format JSON --output-file ../sbom/ui.json)
+          (cd ui/bootstrapper && npx --yes @cyclonedx/cdxgen@12.9.3 -t cargo --no-install-deps --fail-on-error --spec-version 1.6 -o ../../sbom/bootstrapper.json)
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sbom
+          path: sbom/
+          retention-days: 14
+          if-no-files-found: error
