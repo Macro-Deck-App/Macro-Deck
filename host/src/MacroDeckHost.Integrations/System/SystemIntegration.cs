@@ -808,8 +808,8 @@ public sealed partial class SystemIntegration
 		{
 			var info = _latestFocus;
 			var sample = info is null ? null : SampleFocus(info);
-			await WriteFocusVariablesAsync(info, sample);
-			_writtenFocusSample = sample;
+			var written = await TryWriteFocusVariablesAsync(info, sample);
+			_writtenFocusSample = written ? sample : null;
 		}
 	}
 
@@ -826,12 +826,12 @@ public sealed partial class SystemIntegration
 		}
 	}
 
-	private async Task WriteFocusVariablesAsync(FocusedAppInfo? info, ApplicationSample? sample)
+	private async Task<bool> TryWriteFocusVariablesAsync(FocusedAppInfo? info, ApplicationSample? sample)
 	{
 		var api = _variableAccessor.Current;
 		if (api is null)
 		{
-			return;
+			return false;
 		}
 
 		try
@@ -848,10 +848,12 @@ public sealed partial class SystemIntegration
 			await api.SetValueAsync(_focusedAppWindowStateHandle.Id,
 				sample?.WindowState is { } state ? ApplicationWindowStates.ToWireValue(state) : string.Empty);
 			await api.SetValueAsync(_focusedAppInstancesHandle.Id, sample?.Instances ?? 0);
+			return true;
 		}
 		catch (Exception ex)
 		{
 			_logger.Warning(ex, "Could not write the focused-application variables");
+			return false;
 		}
 	}
 

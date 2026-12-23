@@ -275,6 +275,40 @@ public class SystemIntegrationApplicationTests
 	}
 
 	[Test]
+	public async Task A_failed_focus_write_is_retried_by_the_next_sample_without_another_focus_change()
+	{
+		var processes = new FakeProcessSnapshots();
+		processes.Running.Add(new RunningProcess(10, "game", GamePath));
+		var focus = new FakeWatcher();
+		var (integration, api) = await StartAsync(processes, new FakeWindowReader(), focus: focus);
+		var failed = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+		var written = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+		var failing = true;
+		api.OnSetValue = (name, value) =>
+		{
+			if (Volatile.Read(ref failing) && name == "system_focused_app" && Equals(value, "game"))
+			{
+				failed.TrySetResult();
+				throw new InvalidOperationException("transient write failure");
+			}
+
+			if (name == "system_focused_app_instances" && Equals(value, 1))
+			{
+				written.TrySetResult();
+			}
+		};
+
+		focus.Publish(new FocusedAppInfo(10, GamePath, "game", null));
+		await failed.Task.WaitAsync(TimeSpan.FromSeconds(5));
+		// Lets startup signals that are already queued fail too, so only a retry can write the value.
+		await Task.Delay(200);
+		Volatile.Write(ref failing, false);
+		integration.SampleApplications();
+
+		Assert.DoesNotThrowAsync(() => written.Task.WaitAsync(TimeSpan.FromSeconds(5)));
+	}
+
+	[Test]
 	public async Task A_new_entry_beyond_the_limit_is_refused_while_editing_one_still_works()
 	{
 		var integration = new SystemIntegration(new FakeApplicationService { IsSupported = true },
