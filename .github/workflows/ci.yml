@@ -283,8 +283,11 @@ jobs:
           chrome-version: '151'
           install-dependencies: true
 
+      # Ubuntu 24.04 restricts the user namespaces Chrome's sandbox needs, except for a Chrome installed as a package.
       - name: Use the pinned Chrome
-        run: echo "CHROME_BIN=${{ steps.chrome.outputs.chrome-path }}" >> "$GITHUB_ENV"
+        run: |
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          echo "CHROME_BIN=${{ steps.chrome.outputs.chrome-path }}" >> "$GITHUB_ENV"
 
       - name: Verify icon names
         run: node ci/scripts/verify-icon-names.mjs
