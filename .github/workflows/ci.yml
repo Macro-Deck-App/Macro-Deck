@@ -33,7 +33,7 @@ jobs:
   # jobs); main, production and manual runs run everything. A skipped job counts as passed for a required check.
   changes:
     name: Change scope
-    runs-on: blacksmith-2vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     outputs:
       dotnet: ${{ steps.scope.outputs.dotnet }}
       ui: ${{ steps.scope.outputs.ui }}
@@ -65,7 +65,7 @@ jobs:
   production-guard:
     name: Production carries no unreleased main commits
     if: github.event_name == 'pull_request' && github.base_ref == 'production' && github.head_ref != 'main'
-    runs-on: blacksmith-2vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
@@ -92,7 +92,7 @@ jobs:
     name: Host build & tests
     needs: changes
     if: needs.changes.outputs.dotnet == 'true'
-    runs-on: blacksmith-2vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
@@ -178,7 +178,7 @@ jobs:
     name: SDK conformance tests
     needs: changes
     if: needs.changes.outputs.dotnet == 'true'
-    runs-on: blacksmith-2vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
@@ -223,10 +223,10 @@ jobs:
       matrix:
         include:
           - name: Windows
-            runner: blacksmith-2vcpu-windows-2025
+            runner: windows-2025
             project: host/tests/MacroDeckHost.Tests.UnitTests.Windows
           - name: macOS
-            runner: blacksmith-6vcpu-macos-26
+            runner: macos-26
             project: host/tests/MacroDeckHost.Tests.UnitTests.MacOS
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
@@ -259,7 +259,7 @@ jobs:
     name: UI tests & build (Linux)
     needs: changes
     if: needs.changes.outputs.ui == 'true'
-    runs-on: blacksmith-2vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
@@ -393,7 +393,7 @@ jobs:
     name: Third-party notices & license policy
     needs: changes
     if: needs.changes.outputs.notices == 'true'
-    runs-on: blacksmith-2vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
@@ -442,7 +442,7 @@ jobs:
     # Main and manual runs only: a broken PKGBUILD has to be caught before the next release,
     # not before every merge, and an Arch container per pull request is not worth that.
     if: github.event_name != 'pull_request'
-    runs-on: blacksmith-2vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     container: archlinux:base-devel
     steps:
       # A partial upgrade leaves an Arch container with mismatched libraries, so this is -Syu.
@@ -476,7 +476,7 @@ jobs:
     name: Bootstrapper build & tests
     needs: changes
     if: needs.changes.outputs.bootstrapper == 'true'
-    runs-on: blacksmith-2vcpu-ubuntu-2204
+    runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
@@ -521,7 +521,7 @@ jobs:
     name: Bootstrapper build & tests (Windows)
     needs: changes
     if: needs.changes.outputs.bootstrapper == 'true'
-    runs-on: blacksmith-2vcpu-windows-2025
+    runs-on: windows-2025
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
@@ -557,7 +557,7 @@ jobs:
     name: Installer hooks & firewall rule (Windows)
     needs: changes
     if: needs.changes.outputs.installer == 'true'
-    runs-on: blacksmith-2vcpu-windows-2025
+    runs-on: windows-2025
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 

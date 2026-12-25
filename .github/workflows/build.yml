@@ -42,7 +42,7 @@ env:
 jobs:
   prepare:
     name: Prepare version
-    runs-on: blacksmith-2vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     outputs:
       version: ${{ steps.version.outputs.version }}
       informational: ${{ steps.version.outputs.informational }}
@@ -91,7 +91,7 @@ jobs:
 
   release-notes:
     name: Generate release notes
-    runs-on: blacksmith-2vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     needs: prepare
     permissions:
       contents: read
@@ -124,7 +124,7 @@ jobs:
 
   test-host:
     name: Test host
-    runs-on: blacksmith-2vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
@@ -157,7 +157,7 @@ jobs:
 
   test-host-windows:
     name: Test host (Windows)
-    runs-on: blacksmith-2vcpu-windows-2025
+    runs-on: windows-2025
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
@@ -187,7 +187,7 @@ jobs:
 
   test-host-macos:
     name: Test host (macOS)
-    runs-on: blacksmith-6vcpu-macos-26
+    runs-on: macos-26
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
@@ -230,7 +230,7 @@ jobs:
 
   build-ui:
     name: Build Angular UI
-    runs-on: blacksmith-2vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
@@ -315,7 +315,7 @@ jobs:
 
   publish-host:
     name: Publish hosts
-    runs-on: blacksmith-2vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     needs: [prepare, build-ui]
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
@@ -417,7 +417,7 @@ jobs:
     # more portable artifacts, this avoids linuxdeploy regressions caused by
     # newer ELF features on the ubuntu-latest (24.04) image, and keeps the
     # declared libc6 floor in tauri.linux.conf.json's deb.depends accurate.
-    runs-on: blacksmith-2vcpu-ubuntu-2204
+    runs-on: ubuntu-22.04
     # Signing and updater credentials are production environment secrets.
     environment: production
     needs: [prepare, publish-host]
@@ -660,7 +660,7 @@ jobs:
 
   package-windows:
     name: Package and optionally sign Windows (NSIS)
-    runs-on: blacksmith-2vcpu-windows-2025
+    runs-on: windows-2025
     # This intentionally runs after release-gate. eSigner is quota-limited, so
     # no Windows signature is spent until every other build and test is green.
     environment: production
@@ -894,7 +894,7 @@ jobs:
 
   package-macos:
     name: Package macOS (DMG)
-    runs-on: blacksmith-6vcpu-macos-26
+    runs-on: macos-26
     # Signing, notarization and updater credentials are production environment secrets.
     environment: production
     needs: [prepare, publish-host]
@@ -1132,7 +1132,7 @@ jobs:
   # every test can run in parallel, but eSigner is not touched unless all pass.
   release-gate:
     name: Ready for Windows signing
-    runs-on: blacksmith-2vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     needs:
       - release-notes
       - pack-nuget
@@ -1151,7 +1151,7 @@ jobs:
   # consumed by publish-release.yml, so a partial platform set is never publishable.
   collect-release-artifacts:
     name: Collect release artifacts
-    runs-on: blacksmith-2vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     needs: [prepare, package-linux, package-macos, package-windows]
     steps:
       - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
