@@ -45,7 +45,7 @@ env:
 jobs:
   publish:
     name: Publish to NuGet
-    runs-on: blacksmith-2vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     # A caller cannot set this - the environment has to be declared where the job is.
     environment: production
     permissions:

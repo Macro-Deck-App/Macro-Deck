@@ -39,7 +39,7 @@ env:
 jobs:
   build:
     name: Build documentation site
-    runs-on: blacksmith-2vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     env:
       # A build for production, or a pull request into it, is the released docs. Anything else is beta.
       DOCS_CHANNEL: ${{ (github.base_ref || github.ref_name) == 'production' && 'stable' || 'beta' }}
@@ -77,7 +77,7 @@ jobs:
     # Its deployment branch policy must allow main and production only.
     environment: docs
     needs: build
-    runs-on: blacksmith-2vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
