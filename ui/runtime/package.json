@@ -29,7 +29,7 @@
   },
   "devDependencies": {
     "es-check": "^9.6.4",
-    "jasmine": "^7.0.0",
+    "jasmine": "^7.1.0",
     "jasmine-core": "~7.0.2",
     "jsdom": "^30.0.1",
     "typescript": "~6.0.3"
