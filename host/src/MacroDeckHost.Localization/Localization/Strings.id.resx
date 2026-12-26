@@ -1064,6 +1064,9 @@ Tutup aplikasi yang memakai port tersebut (atau Macro Deck yang masih berjalan) 
   <data name="Bootstrapper.Errors.RestartFailed" xml:space="preserve">
     <value>Macro Deck tidak dapat memulai ulang dirinya sendiri. Keluar lalu mulai lagi untuk menerapkan perubahan.</value>
   </data>
+  <data name="Bootstrapper.Files.AllFilesFilter" xml:space="preserve">
+    <value>Semua file</value>
+  </data>
   <data name="Bootstrapper.Files.OpenDialogFilter" xml:space="preserve">
     <value>File</value>
   </data>

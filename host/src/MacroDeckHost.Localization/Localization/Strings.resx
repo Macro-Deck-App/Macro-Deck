@@ -1064,6 +1064,9 @@ Close the application using the port (or a still-running Macro Deck) and try aga
   <data name="Bootstrapper.Errors.RestartFailed" xml:space="preserve">
     <value>Macro Deck could not relaunch itself. Quit and start it again to apply the change.</value>
   </data>
+  <data name="Bootstrapper.Files.AllFilesFilter" xml:space="preserve">
+    <value>All files</value>
+  </data>
   <data name="Bootstrapper.Files.OpenDialogFilter" xml:space="preserve">
     <value>Files</value>
   </data>

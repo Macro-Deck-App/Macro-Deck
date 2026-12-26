@@ -442,6 +442,7 @@ export const AppStrings = {
 			RestartFailed: 'macrodeck.app:Bootstrapper.Errors.RestartFailed',
 		},
 		Files: {
+			AllFilesFilter: 'macrodeck.app:Bootstrapper.Files.AllFilesFilter',
 			OpenDialogFilter: 'macrodeck.app:Bootstrapper.Files.OpenDialogFilter',
 		},
 		HostError: {
@@ -12792,6 +12793,7 @@ export const AppStringsDefaults: Readonly<Record<string, string>> = {
 	'macrodeck.app:Bootstrapper.Errors.NoFreePort': 'No free loopback port could be allocated for the Macro Deck host.',
 	'macrodeck.app:Bootstrapper.Errors.PortInUse': 'Macro Deck could not start because port {port} is already in use by another application.\nClose the application using the port (or a still-running Macro Deck) and try again, or start Macro Deck with MACRO_DECK_PORT set to a free port to change it back.',
 	'macrodeck.app:Bootstrapper.Errors.RestartFailed': 'Macro Deck could not relaunch itself. Quit and start it again to apply the change.',
+	'macrodeck.app:Bootstrapper.Files.AllFilesFilter': 'All files',
 	'macrodeck.app:Bootstrapper.Files.OpenDialogFilter': 'Files',
 	'macrodeck.app:Bootstrapper.HostError.Attempts.One': 'Macro Deck tried {count} restart, but the host did not come back.',
 	'macrodeck.app:Bootstrapper.HostError.Attempts.Other': 'Macro Deck tried {count} restarts, but the host did not come back.',
