@@ -3066,6 +3066,12 @@
   <data name="Errors.KeyRing.RecoveryKeyInvalid" xml:space="preserve">
     <value>مفتاح الاسترداد هذا لا يفتح هذا التثبيت.</value>
   </data>
+  <data name="Errors.KeyRing.ResetNotStored" xml:space="preserve">
+    <value>تعذّر بدء إعادة التعيين. تأكد من أن Macro Deck يستطيع الكتابة في مجلد بياناته، ثم حاول مرة أخرى.</value>
+  </data>
+  <data name="Errors.KeyRing.ResetNotWithdrawn" xml:space="preserve">
+    <value>تعذّر إلغاء إعادة التعيين المعلّقة. تأكد من أن Macro Deck يستطيع الكتابة في مجلد بياناته، ثم حاول مرة أخرى. ستؤدي إعادة التشغيل الآن إلى حذف بياناتك.</value>
+  </data>
   <data name="Errors.Mcp.ExtensionTokenInvalid" xml:space="preserve">
     <value>لم يعد من الممكن استخدام رمز الوصول هذا. أنشئ رمزًا جديدًا لتنزيل الإضافة.</value>
   </data>
@@ -15215,6 +15221,33 @@
   </data>
   <data name="KeyRing.KeystoreRetry.Waiting" xml:space="preserve">
     <value>في انتظار مخزن الأسرار. إذا طلب كلمة المرور، أدخلها.</value>
+  </data>
+  <data name="KeyRing.Reset.Action" xml:space="preserve">
+    <value>إعادة تعيين Macro Deck</value>
+  </data>
+  <data name="KeyRing.Reset.Cancel" xml:space="preserve">
+    <value>إلغاء إعادة التعيين</value>
+  </data>
+  <data name="KeyRing.Reset.ConfirmMessage" xml:space="preserve">
+    <value>يؤدي هذا إلى حذف جميع البيانات المحلية على هذا الكمبيوتر نهائيًا، بما فيها الملفات الشخصية والإعدادات والإضافات والأسرار المخزّنة. لا يمكن التراجع عن ذلك. يبدأ Macro Deck بعدها من جديد بالإعداد الأولي. تبقى النسخ الاحتياطية محفوظة، لكن استعادتها ما زالت تتطلب مفتاح الاستعادة الخاص بها.</value>
+  </data>
+  <data name="KeyRing.Reset.ConfirmTitle" xml:space="preserve">
+    <value>هل تريد إعادة تعيين Macro Deck؟</value>
+  </data>
+  <data name="KeyRing.Reset.Failed" xml:space="preserve">
+    <value>تعذّرت إعادة تعيين Macro Deck. لم تتغير بياناتك. أغلق البرامج الأخرى التي تستخدم مجلد بيانات Macro Deck، ثم حاول مرة أخرى.</value>
+  </data>
+  <data name="KeyRing.Reset.FailedTitle" xml:space="preserve">
+    <value>فشلت إعادة التعيين</value>
+  </data>
+  <data name="KeyRing.Reset.PendingTitle" xml:space="preserve">
+    <value>ستتم إعادة تعيين Macro Deck</value>
+  </data>
+  <data name="KeyRing.Reset.RestartRequired" xml:space="preserve">
+    <value>جارٍ إعادة تشغيل Macro Deck لإكمال إعادة التعيين.</value>
+  </data>
+  <data name="KeyRing.Reset.RestartUnsupported" xml:space="preserve">
+    <value>أعد تشغيل Macro Deck لإكمال إعادة التعيين. ستُحذف عندها جميع البيانات المحلية باستثناء النسخ الاحتياطية.</value>
   </data>
   <data name="KeyRing.Unlock.Description" xml:space="preserve">
     <value>لا يستطيع Macro Deck الوصول إلى المفتاح الذي يفتح أسرارك المخزّنة. أدخل مفتاح الاستعادة الاحتياطي لاستعادته.</value>

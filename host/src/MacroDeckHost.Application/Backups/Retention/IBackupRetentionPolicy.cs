@@ -26,6 +26,6 @@ public static class BackupRetentionRules
 	/// </summary>
 	public static bool IsExempt(BackupDescriptor backup)
 	{
-		return backup.Imported || backup.Trigger == BackupTrigger.BeforeRestore;
+		return backup.Imported || backup.FromAnotherInstallation || backup.Trigger == BackupTrigger.BeforeRestore;
 	}
 }

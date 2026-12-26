@@ -8,6 +8,7 @@ import {
   ModalComponent,
   TranslatePipe,
 } from '@shared';
+import { ConfirmationModalComponent } from '../overlay/confirmation-modal/confirmation-modal.component';
 import { RecoveryKeyPromptModalComponent } from '../backup/recovery-key-prompt-modal/recovery-key-prompt-modal.component';
 
 const REASON_KEYS: Record<string, string> = {
@@ -21,6 +22,7 @@ const UNLOCK_ERROR_KEYS: Record<string, string> = {
   EscrowMissing: AppStrings.Errors.KeyRing.EscrowMissing,
   EscrowUnreadable: AppStrings.Errors.KeyRing.EscrowUnreadable,
   Locked: AppStrings.Errors.KeyRing.Locked,
+  ResetPending: AppStrings.Errors.KeyRing.ResetNotWithdrawn,
 };
 
 const RETRY_REASONS: Partial<Record<RetryKeyRingKeystoreResponse['outcome'], string>> = {
@@ -36,7 +38,14 @@ interface UnlockedResult {
 @Component({
   selector: 'app-key-ring-unlock-gate',
   standalone: true,
-  imports: [ModalComponent, ButtonComponent, ErrorBannerComponent, RecoveryKeyPromptModalComponent, TranslatePipe],
+  imports: [
+    ModalComponent,
+    ButtonComponent,
+    ErrorBannerComponent,
+    ConfirmationModalComponent,
+    RecoveryKeyPromptModalComponent,
+    TranslatePipe,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './key-ring-unlock-gate.component.html',
   styleUrls: ['./key-ring-unlock-gate.component.scss'],
@@ -54,6 +63,10 @@ export class KeyRingUnlockGateComponent {
   protected readonly retrying = signal(false);
   protected readonly waiting = signal(false);
   protected readonly keystoreMessage = signal<string | null>(null);
+  protected readonly confirmingReset = signal(false);
+  protected readonly resetBusy = signal(false);
+  protected readonly resetRestarting = signal(false);
+  protected readonly resetPending = computed(() => this.status()?.resetPending === true);
 
   private readonly recoveryKeyRequested = signal(false);
   private readonly retriedReason = signal<string | null>(null);
@@ -83,6 +96,11 @@ export class KeyRingUnlockGateComponent {
 
   constructor() {
     inject(DestroyRef).onDestroy(() => this.stopRetrying());
+    if (this.status()?.resetFailed && !this.resetPending()) {
+      const message = this.localization.translateKey(AppStrings.KeyRing.Reset.Failed);
+      this.bannerMessage.set(message);
+      this.keystoreMessage.set(message);
+    }
   }
 
   async submit(recoveryKey: string): Promise<void> {
@@ -156,6 +174,59 @@ export class KeyRingUnlockGateComponent {
     this.recoveryKeyRequested.set(false);
   }
 
+  askForReset(): void {
+    this.confirmingReset.set(true);
+  }
+
+  cancelResetConfirmation(): void {
+    this.confirmingReset.set(false);
+  }
+
+  async confirmReset(): Promise<void> {
+    this.confirmingReset.set(false);
+    if (this.resetBusy()) {
+      return;
+    }
+    this.stopRetrying();
+    this.resetBusy.set(true);
+    this.bannerMessage.set(null);
+    try {
+      const response = await this.keyRing.reset();
+      if (response.success) {
+        this.resetRestarting.set(response.restartRequested);
+        this.setResetPending(true);
+      } else if (response.error?.code === 'NotLocked') {
+        await this.keyRing.probe();
+      } else {
+        this.bannerMessage.set(this.localization.translateKey(AppStrings.Errors.KeyRing.ResetNotStored));
+      }
+    } catch (error) {
+      this.bannerMessage.set(this.resetFailure(error, AppStrings.Errors.KeyRing.ResetNotStored));
+    } finally {
+      this.resetBusy.set(false);
+    }
+  }
+
+  async withdrawReset(): Promise<void> {
+    if (this.resetBusy()) {
+      return;
+    }
+    this.resetBusy.set(true);
+    this.bannerMessage.set(null);
+    try {
+      const response = await this.keyRing.withdrawReset();
+      if (response.success) {
+        this.setResetPending(false);
+      } else {
+        this.bannerMessage.set(this.localization.translateKey(AppStrings.Errors.KeyRing.ResetNotWithdrawn));
+      }
+    } catch (error) {
+      this.bannerMessage.set(this.resetFailure(error, AppStrings.Errors.KeyRing.ResetNotWithdrawn));
+    } finally {
+      this.resetBusy.set(false);
+    }
+  }
+
   dismissBanner(): void {
     this.bannerMessage.set(null);
   }
@@ -170,6 +241,8 @@ export class KeyRingUnlockGateComponent {
       this.result.set({ restartRequested: response.restartRequested, byRecoveryKey: false });
     } else if (reason) {
       this.retriedReason.set(reason);
+    } else if (response.outcome === 'ResetPending') {
+      this.keystoreMessage.set(this.unlockErrorMessage(response.outcome));
     } else if (response.outcome === 'NotApplicable') {
       await this.keyRing.probe();
     } else {
@@ -182,6 +255,14 @@ export class KeyRingUnlockGateComponent {
     this.retryRun++;
     this.retrying.set(false);
     this.waiting.set(false);
+  }
+
+  private setResetPending(resetPending: boolean): void {
+    this.keyRing.status.update(status => status && { ...status, resetPending });
+  }
+
+  private resetFailure(error: unknown, fallback: string): string {
+    return error instanceof TransportError ? error.message : this.localization.translateKey(fallback);
   }
 
   private stillUnavailable(): string {

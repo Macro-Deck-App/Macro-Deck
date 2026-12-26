@@ -189,7 +189,32 @@ This is common when you sign in automatically, without typing a password.
   not start one for you. Start it, then select **Try again**.
 - **Use recovery key instead** helps when the password storage no longer holds Macro Deck's key, for
   example after the wallet was reset. It does not help while the storage stays locked or is not running:
-  Macro Deck has to store the key there again, so it brings you back to the same message.
+  Macro Deck has to store the key there again, so it brings you back to the same message. If you no
+  longer have the key, see [I lost my recovery key](#i-lost-my-recovery-key).
+
+## I lost my recovery key
+
+When Macro Deck cannot open the stored secrets on this computer, it asks for your recovery key on the
+**Enter your recovery key** screen. Without that key, the data of this installation cannot be opened
+anymore. To use Macro Deck again, start over:
+
+1. Select **Reset Macro Deck** on that screen. If you see **Macro Deck cannot reach your secret storage**
+   instead, first try to unlock the storage as described above. Your data is not lost in that case. To
+   reset anyway, select **Use recovery key instead** first.
+2. Read the warning and confirm with **Reset Macro Deck**.
+3. Macro Deck restarts and opens the first setup. If it cannot restart itself, it asks you to do it. Until
+   then nothing is deleted, and **Cancel reset** keeps your data.
+
+The reset permanently deletes your profiles, settings, plugins and stored secrets on this computer, and
+the key that Macro Deck kept in the system's password storage. It cannot be undone. Set up your phones,
+tablets and other devices again afterwards. A device that trusted Macro Deck's certificate has to trust the
+new one.
+
+Your backups and the [logs](#where-to-find-the-logs) are kept. The backups are listed as **Needs recovery
+key**: you can restore one if you find the recovery key it was made with.
+
+If Macro Deck says that it could not be reset, your data was not changed. Close other programs that use
+Macro Deck's data folder and try again.
 
 ## A device says the deck needs an update
 

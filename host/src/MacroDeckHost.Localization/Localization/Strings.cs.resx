@@ -3067,6 +3067,12 @@ Tato přenosná kopie se neaktualizuje sama. Stáhněte přenosný ZIP z webu Ma
   <data name="Errors.KeyRing.RecoveryKeyInvalid" xml:space="preserve">
     <value>Tento obnovovací klíč tuto instalaci neodemyká.</value>
   </data>
+  <data name="Errors.KeyRing.ResetNotStored" xml:space="preserve">
+    <value>Reset se nepodařilo spustit. Zkontrolujte, zda Macro Deck může zapisovat do své datové složky, a zkuste to znovu.</value>
+  </data>
+  <data name="Errors.KeyRing.ResetNotWithdrawn" xml:space="preserve">
+    <value>Čekající reset se nepodařilo zrušit. Zkontrolujte, zda Macro Deck může zapisovat do své datové složky, a zkuste to znovu. Restart by nyní odstranil data.</value>
+  </data>
   <data name="Errors.Mcp.ExtensionTokenInvalid" xml:space="preserve">
     <value>Tento přístupový token již nelze použít. Pro stažení rozšíření vytvořte nový token.</value>
   </data>
@@ -15214,6 +15220,33 @@ Tato přenosná kopie se neaktualizuje sama. Stáhněte přenosný ZIP z webu Ma
   </data>
   <data name="KeyRing.KeystoreRetry.Waiting" xml:space="preserve">
     <value>Čeká se na úložiště tajných údajů. Pokud vyžaduje heslo, zadejte je.</value>
+  </data>
+  <data name="KeyRing.Reset.Action" xml:space="preserve">
+    <value>Resetovat Macro Deck</value>
+  </data>
+  <data name="KeyRing.Reset.Cancel" xml:space="preserve">
+    <value>Zrušit reset</value>
+  </data>
+  <data name="KeyRing.Reset.ConfirmMessage" xml:space="preserve">
+    <value>Trvale se odstraní všechna místní data v tomto počítači včetně profilů, nastavení, pluginů a uložených tajných údajů. Tuto akci nelze vrátit zpět. Macro Deck pak začne znovu úvodním nastavením. Zálohy zůstanou zachovány, k jejich obnovení je ale stále potřeba jejich obnovovací klíč.</value>
+  </data>
+  <data name="KeyRing.Reset.ConfirmTitle" xml:space="preserve">
+    <value>Resetovat Macro Deck?</value>
+  </data>
+  <data name="KeyRing.Reset.Failed" xml:space="preserve">
+    <value>Macro Deck se nepodařilo resetovat. Data nebyla změněna. Zavřete ostatní programy, které používají datovou složku Macro Decku, a zkuste to znovu.</value>
+  </data>
+  <data name="KeyRing.Reset.FailedTitle" xml:space="preserve">
+    <value>Reset se nezdařil</value>
+  </data>
+  <data name="KeyRing.Reset.PendingTitle" xml:space="preserve">
+    <value>Macro Deck bude resetován</value>
+  </data>
+  <data name="KeyRing.Reset.RestartRequired" xml:space="preserve">
+    <value>Macro Deck se restartuje, aby dokončil reset.</value>
+  </data>
+  <data name="KeyRing.Reset.RestartUnsupported" xml:space="preserve">
+    <value>Restartujte Macro Deck, abyste dokončili reset. Přitom se odstraní všechna místní data kromě záloh.</value>
   </data>
   <data name="KeyRing.Unlock.Description" xml:space="preserve">
     <value>Macro Deck se nemůže dostat ke klíči, který odemyká uložené tajné údaje. Zadejte záložní obnovovací klíč pro jeho obnovení.</value>

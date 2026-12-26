@@ -8,6 +8,8 @@ namespace MacroDeckHost.Infrastructure.Adb;
 
 internal sealed class AdbPlatformToolsInstaller : IAdbPlatformToolsInstaller
 {
+	public const string DirectoryName = "platform-tools";
+
 	private const string WindowsDownloadUrl =
 		"https://dl.google.com/android/repository/platform-tools-latest-windows.zip";
 
@@ -99,7 +101,7 @@ internal sealed class AdbPlatformToolsInstaller : IAdbPlatformToolsInstaller
 				"Android platform-tools has no download available for this operating system.");
 		}
 
-		var targetDirectory = Path.Combine(_paths.DataRootDirectory, "platform-tools");
+		var targetDirectory = Path.Combine(_paths.DataRootDirectory, DirectoryName);
 		var tempFile = Path.Combine(Path.GetTempPath(), $"macro-deck-platform-tools-{Guid.NewGuid():N}.zip");
 
 		try

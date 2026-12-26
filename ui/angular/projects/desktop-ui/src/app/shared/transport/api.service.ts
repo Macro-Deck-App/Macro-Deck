@@ -373,9 +373,11 @@ import {
   UnbindCatalogVariableRequest,
   UnbindCatalogVariableResponse,
   UninstallStoreExtensionResponse,
+  ResetInstallationResponse,
   RetryKeyRingKeystoreResponse,
   UnlockKeyRingRequest,
   UnlockKeyRingResponse,
+  WithdrawInstallationResetResponse,
   UpdateAdbSettingsRequest,
   UpdateAdbSettingsResponse,
   UpdateAppearanceSettingsRequest,
@@ -2722,6 +2724,14 @@ export class ApiService {
 
   retryKeyRingKeystore(): Promise<RetryKeyRingKeystoreResponse> {
     return this.http('POST', '/api/key-ring/retry-keystore');
+  }
+
+  resetInstallation(): Promise<ResetInstallationResponse> {
+    return this.http('POST', '/api/key-ring/reset');
+  }
+
+  withdrawInstallationReset(): Promise<WithdrawInstallationResetResponse> {
+    return this.http('DELETE', '/api/key-ring/reset');
   }
 
   getKeyRingProtection(): Promise<GetKeyRingProtectionResponse> {

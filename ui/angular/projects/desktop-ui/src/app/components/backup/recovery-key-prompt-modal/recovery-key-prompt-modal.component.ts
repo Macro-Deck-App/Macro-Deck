@@ -32,9 +32,11 @@ export class RecoveryKeyPromptModalComponent {
   @Input() showCancel = true;
   @Input() closeOnOverlay = true;
   @Input() closeOnSubmit = true;
+  @Input() secondaryLabel = '';
 
   @Output() submitted = new EventEmitter<string>();
   @Output() cancelled = new EventEmitter<void>();
+  @Output() secondary = new EventEmitter<void>();
   @Output() bannerDismissed = new EventEmitter<void>();
 
   @ViewChild(ModalComponent) private modal?: ModalComponent;

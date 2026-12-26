@@ -1,6 +1,7 @@
 using MacroDeck.Localization;
 using MacroDeckHost.Application.Backups;
 using MacroDeckHost.Application.Lifecycle;
+using MacroDeckHost.Application.Reset;
 using MacroDeckHost.Application.Security.KeyRing;
 using MacroDeckHost.Application.Ui.Transport;
 using MacroDeckHost.Application.Ui.Transport.Messages;
@@ -14,13 +15,19 @@ public sealed class GetKeyRingStatusRequestMessageHandler
 {
 	private readonly IKeyRingProtectionService _keyRing;
 	private readonly IApplicationRestartService _restart;
+	private readonly IInstallationResetService _reset;
+	private readonly HostSession _session;
 
 	public GetKeyRingStatusRequestMessageHandler(
 		IKeyRingProtectionService keyRing,
-		IApplicationRestartService restart)
+		IApplicationRestartService restart,
+		IInstallationResetService reset,
+		HostSession session)
 	{
 		_keyRing = keyRing;
 		_restart = restart;
+		_reset = reset;
+		_session = session;
 	}
 
 	public ValueTask<GetKeyRingStatusResponse> Handle(
@@ -35,7 +42,9 @@ public sealed class GetKeyRingStatusRequestMessageHandler
 			Locked = status.State == KeyRingProtectionState.Locked,
 			LockReason = status.LockReason.ToString(),
 			RestartSupported = restart.Supported,
-			RestartUnsupportedReason = restart.Reason
+			RestartUnsupportedReason = restart.Reason,
+			ResetPending = _reset.Pending,
+			ResetFailed = _session.ResetFailed
 		});
 	}
 }
@@ -45,11 +54,16 @@ public sealed class UnlockKeyRingRequestMessageHandler
 {
 	private readonly IKeyRingProtectionService _keyRing;
 	private readonly IApplicationRestartService _restart;
+	private readonly IInstallationResetService _reset;
 
-	public UnlockKeyRingRequestMessageHandler(IKeyRingProtectionService keyRing, IApplicationRestartService restart)
+	public UnlockKeyRingRequestMessageHandler(
+		IKeyRingProtectionService keyRing,
+		IApplicationRestartService restart,
+		IInstallationResetService reset)
 	{
 		_keyRing = keyRing;
 		_restart = restart;
+		_reset = reset;
 	}
 
 	public async ValueTask<UnlockKeyRingResponse> Handle(
@@ -62,15 +76,22 @@ public sealed class UnlockKeyRingRequestMessageHandler
 		// database through the very protector that is unavailable while the ring is locked.
 		if (!BackupRecoveryKeyFormat.TryParseExported(request.RecoveryKey, out var key))
 		{
-			return Failure(KeyRingProtectionError.RecoveryKeyInvalid);
+			return Failure(KeyRingDtoMapper.ToTransportError(KeyRingProtectionError.RecoveryKeyInvalid));
 		}
 
 		try
 		{
+			// Before the unlock: a pending reset that cannot be withdrawn would wipe what this opens.
+			var withdrawn = await _reset.Withdraw(cancellationToken);
+			if (!withdrawn.Success)
+			{
+				return Failure(KeyRingDtoMapper.ToTransportError(withdrawn.Error!.Value));
+			}
+
 			var result = await _keyRing.Unlock(key, cancellationToken);
 			if (!result.Success)
 			{
-				return Failure(result.Error!.Value);
+				return Failure(KeyRingDtoMapper.ToTransportError(result.Error!.Value));
 			}
 		}
 		finally
@@ -90,14 +111,14 @@ public sealed class UnlockKeyRingRequestMessageHandler
 		};
 	}
 
-	private UnlockKeyRingResponse Failure(KeyRingProtectionError error)
+	private UnlockKeyRingResponse Failure(TransportError error)
 	{
 		var restart = _restart.Availability;
 
 		return new UnlockKeyRingResponse
 		{
 			Success = false,
-			Error = KeyRingDtoMapper.ToTransportError(error),
+			Error = error,
 			RestartSupported = restart.Supported,
 			RestartUnsupportedReason = restart.Reason
 		};
@@ -109,21 +130,35 @@ public sealed class RetryKeyRingKeystoreRequestMessageHandler
 {
 	private readonly IKeyRingProtectionService _keyRing;
 	private readonly IApplicationRestartService _restart;
+	private readonly IInstallationResetService _reset;
 
 	public RetryKeyRingKeystoreRequestMessageHandler(
 		IKeyRingProtectionService keyRing,
-		IApplicationRestartService restart)
+		IApplicationRestartService restart,
+		IInstallationResetService reset)
 	{
 		_keyRing = keyRing;
 		_restart = restart;
+		_reset = reset;
 	}
 
 	public async ValueTask<RetryKeyRingKeystoreResponse> Handle(
 		RetryKeyRingKeystoreRequest request,
 		CancellationToken cancellationToken)
 	{
-		var outcome = await _keyRing.RetryKeystore(cancellationToken);
 		var restart = _restart.Availability;
+		var withdrawn = await _reset.Withdraw(cancellationToken);
+		if (!withdrawn.Success)
+		{
+			return new RetryKeyRingKeystoreResponse
+			{
+				Outcome = withdrawn.Error!.Value.ToString(),
+				RestartSupported = restart.Supported,
+				RestartUnsupportedReason = restart.Reason
+			};
+		}
+
+		var outcome = await _keyRing.RetryKeystore(cancellationToken);
 		var requested = outcome == KeyRingKeystoreRetryOutcome.Recovered
 			&& restart.Supported
 			&& _restart.Request("key-ring-keystore-retry").Success;
@@ -134,6 +169,62 @@ public sealed class RetryKeyRingKeystoreRequestMessageHandler
 			RestartRequested = requested,
 			RestartSupported = restart.Supported,
 			RestartUnsupportedReason = restart.Reason
+		};
+	}
+}
+
+public sealed class ResetInstallationRequestMessageHandler
+	: IUiTransportMessageHandler<ResetInstallationRequest, ResetInstallationResponse>
+{
+	private readonly IInstallationResetService _reset;
+	private readonly IApplicationRestartService _restart;
+
+	public ResetInstallationRequestMessageHandler(IInstallationResetService reset, IApplicationRestartService restart)
+	{
+		_reset = reset;
+		_restart = restart;
+	}
+
+	public async ValueTask<ResetInstallationResponse> Handle(
+		ResetInstallationRequest request,
+		CancellationToken cancellationToken)
+	{
+		var result = await _reset.Request(cancellationToken);
+		var restart = _restart.Availability;
+
+		return new ResetInstallationResponse
+		{
+			Success = result.Success,
+			Error = result.Error is { } error ? KeyRingDtoMapper.ToTransportError(error) : null,
+			RestartRequested = result.Success
+				&& restart.Supported
+				&& _restart.Request("installation-reset").Success,
+			RestartSupported = restart.Supported,
+			RestartUnsupportedReason = restart.Reason
+		};
+	}
+}
+
+public sealed class WithdrawInstallationResetRequestMessageHandler
+	: IUiTransportMessageHandler<WithdrawInstallationResetRequest, WithdrawInstallationResetResponse>
+{
+	private readonly IInstallationResetService _reset;
+
+	public WithdrawInstallationResetRequestMessageHandler(IInstallationResetService reset)
+	{
+		_reset = reset;
+	}
+
+	public async ValueTask<WithdrawInstallationResetResponse> Handle(
+		WithdrawInstallationResetRequest request,
+		CancellationToken cancellationToken)
+	{
+		var result = await _reset.Withdraw(cancellationToken);
+
+		return new WithdrawInstallationResetResponse
+		{
+			Success = result.Success,
+			Error = result.Error is { } error ? KeyRingDtoMapper.ToTransportError(error) : null
 		};
 	}
 }
@@ -178,6 +269,17 @@ public static class KeyRingDtoMapper
 		{
 			Code = error.ToString(),
 			Message = DefaultMessage(error)
+		};
+	}
+
+	public static TransportError ToTransportError(InstallationResetError error)
+	{
+		return new TransportError
+		{
+			Code = error.ToString(),
+			Message = error == InstallationResetError.ResetPending
+				? AppStrings.Errors.KeyRing.ResetNotWithdrawn()
+				: AppStrings.Errors.KeyRing.ResetNotStored()
 		};
 	}
 

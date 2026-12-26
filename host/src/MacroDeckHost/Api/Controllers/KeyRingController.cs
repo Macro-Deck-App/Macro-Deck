@@ -22,16 +22,25 @@ public class KeyRingController : ControllerBase
 	private readonly IUiTransportMessageHandler<GetKeyRingProtectionRequest, GetKeyRingProtectionResponse>
 		_protection;
 
+	private readonly IUiTransportMessageHandler<ResetInstallationRequest, ResetInstallationResponse> _reset;
+
+	private readonly IUiTransportMessageHandler<WithdrawInstallationResetRequest, WithdrawInstallationResetResponse>
+		_withdrawReset;
+
 	public KeyRingController(
 		IUiTransportMessageHandler<GetKeyRingStatusRequest, GetKeyRingStatusResponse> status,
 		IUiTransportMessageHandler<UnlockKeyRingRequest, UnlockKeyRingResponse> unlock,
 		IUiTransportMessageHandler<RetryKeyRingKeystoreRequest, RetryKeyRingKeystoreResponse> retryKeystore,
-		IUiTransportMessageHandler<GetKeyRingProtectionRequest, GetKeyRingProtectionResponse> protection)
+		IUiTransportMessageHandler<GetKeyRingProtectionRequest, GetKeyRingProtectionResponse> protection,
+		IUiTransportMessageHandler<ResetInstallationRequest, ResetInstallationResponse> reset,
+		IUiTransportMessageHandler<WithdrawInstallationResetRequest, WithdrawInstallationResetResponse> withdrawReset)
 	{
 		_status = status;
 		_unlock = unlock;
 		_retryKeystore = retryKeystore;
 		_protection = protection;
+		_reset = reset;
+		_withdrawReset = withdrawReset;
 	}
 
 	/// <summary>
@@ -73,6 +82,30 @@ public class KeyRingController : ControllerBase
 		}
 
 		return Ok(await _retryKeystore.Handle(new RetryKeyRingKeystoreRequest(), ct));
+	}
+
+	[HttpPost("reset")]
+	[AllowAnonymous]
+	public async Task<IActionResult> Reset(CancellationToken ct)
+	{
+		if (!LoopbackConnection.IsTrusted(HttpContext))
+		{
+			return NotFound();
+		}
+
+		return Ok(await _reset.Handle(new ResetInstallationRequest(), ct));
+	}
+
+	[HttpDelete("reset")]
+	[AllowAnonymous]
+	public async Task<IActionResult> WithdrawReset(CancellationToken ct)
+	{
+		if (!LoopbackConnection.IsTrusted(HttpContext))
+		{
+			return NotFound();
+		}
+
+		return Ok(await _withdrawReset.Handle(new WithdrawInstallationResetRequest(), ct));
 	}
 
 	/// <summary>

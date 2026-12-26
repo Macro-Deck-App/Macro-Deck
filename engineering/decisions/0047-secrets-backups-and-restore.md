@@ -72,6 +72,13 @@ the key ring status and unlock endpoints, the readiness probes the bootstrapper 
 localization, and it leaves the plugin WebSocket unmapped. The desktop unlock gate takes the exported
 recovery key, restores the KEK and restarts.
 
+A user without the recovery key leaves `Locked` by resetting the installation. The request only records
+the intent; `PendingResetApplier` wipes on the next start, before anything opens the data root, by moving
+the owned entries aside and putting them back if one cannot be moved. The wipe is an explicit list, because
+the data root can be a folder Macro Deck does not own. Backups and logs are kept, and retention leaves
+backups of another installation alone. A pending reset only ever applies to an installation that is still
+locked: an unlock or keystore retry withdraws it first, and a host that starts unlocked discards it.
+
 The decryptor's type name may not be renamed or moved, and its assembly version is pinned, because an
 unresolvable type is exactly the input to the silent failure above.
 

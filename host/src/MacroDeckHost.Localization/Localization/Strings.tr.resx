@@ -3066,6 +3066,12 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
   <data name="Errors.KeyRing.RecoveryKeyInvalid" xml:space="preserve">
     <value>Bu kurtarma anahtarı bu kurulumun kilidini açmıyor.</value>
   </data>
+  <data name="Errors.KeyRing.ResetNotStored" xml:space="preserve">
+    <value>Sıfırlama başlatılamadı. Macro Deck'in veri klasörüne yazabildiğini kontrol edip yeniden deneyin.</value>
+  </data>
+  <data name="Errors.KeyRing.ResetNotWithdrawn" xml:space="preserve">
+    <value>Bekleyen sıfırlama iptal edilemedi. Macro Deck'in veri klasörüne yazabildiğini kontrol edip yeniden deneyin. Şimdi yeniden başlatmak verilerinizi siler.</value>
+  </data>
   <data name="Errors.Mcp.ExtensionTokenInvalid" xml:space="preserve">
     <value>Bu erişim belirteci artık kullanılamaz. Uzantıyı indirmek için yeni bir belirteç oluşturun.</value>
   </data>
@@ -15215,6 +15221,33 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
   </data>
   <data name="KeyRing.KeystoreRetry.Waiting" xml:space="preserve">
     <value>Gizli bilgi depolaması bekleniyor. Parolasını isterse girin.</value>
+  </data>
+  <data name="KeyRing.Reset.Action" xml:space="preserve">
+    <value>Macro Deck'i sıfırla</value>
+  </data>
+  <data name="KeyRing.Reset.Cancel" xml:space="preserve">
+    <value>Sıfırlamayı iptal et</value>
+  </data>
+  <data name="KeyRing.Reset.ConfirmMessage" xml:space="preserve">
+    <value>Bu işlem profilleriniz, ayarlarınız, eklentileriniz ve saklanan gizli bilgileriniz dahil bu bilgisayardaki tüm yerel verileri kalıcı olarak siler. Geri alınamaz. Ardından Macro Deck ilk kurulumla yeniden başlar. Yedekleriniz korunur, ancak bir yedeği geri yüklemek için yine onun kurtarma anahtarı gerekir.</value>
+  </data>
+  <data name="KeyRing.Reset.ConfirmTitle" xml:space="preserve">
+    <value>Macro Deck sıfırlansın mı?</value>
+  </data>
+  <data name="KeyRing.Reset.Failed" xml:space="preserve">
+    <value>Macro Deck sıfırlanamadı. Verileriniz değişmedi. Macro Deck veri klasörünü kullanan diğer programları kapatıp yeniden deneyin.</value>
+  </data>
+  <data name="KeyRing.Reset.FailedTitle" xml:space="preserve">
+    <value>Sıfırlama başarısız oldu</value>
+  </data>
+  <data name="KeyRing.Reset.PendingTitle" xml:space="preserve">
+    <value>Macro Deck sıfırlanacak</value>
+  </data>
+  <data name="KeyRing.Reset.RestartRequired" xml:space="preserve">
+    <value>Sıfırlamayı tamamlamak için Macro Deck yeniden başlatılıyor.</value>
+  </data>
+  <data name="KeyRing.Reset.RestartUnsupported" xml:space="preserve">
+    <value>Sıfırlamayı tamamlamak için Macro Deck'i yeniden başlatın. Bu sırada yedekleriniz dışındaki tüm yerel veriler silinir.</value>
   </data>
   <data name="KeyRing.Unlock.Description" xml:space="preserve">
     <value>Macro Deck, saklanan gizli bilgilerinizin kilidini açan anahtara ulaşamıyor. Geri yüklemek için yedek kurtarma anahtarınızı girin.</value>

@@ -18,13 +18,16 @@ using MacroDeckHost.Infrastructure.Network;
 using MacroDeckHost.Infrastructure.Network.Tls;
 using MacroDeckHost.Infrastructure.Backups.Restore;
 using MacroDeckHost.Infrastructure.Persistence;
+using MacroDeckHost.Infrastructure.Reset;
 using MacroDeckHost.Infrastructure.Plugins.Installation;
 using MacroDeckHost.Infrastructure.Security.KeyRing;
 using MacroDeckHost.Infrastructure.Security.KeyRing.KeyStore;
 using MacroDeckHost.Platform.Native;
 using MacroDeckHost.Logging;
+using MacroDeckHost.Mcp;
 using Microsoft.AspNetCore.DataProtection;
 using Serilog;
+using Serilog.Extensions.Logging;
 
 namespace MacroDeckHost;
 
@@ -119,6 +122,18 @@ public static class Program
 				return;
 			}
 
+			// Before anything writes to the data root: the loopback secret file lands in a folder the reset moves.
+			PendingResetOutcome resetOutcome;
+			using (StartupHeartbeat.Start(Console.Out, StartupHeartbeat.Interval))
+			using (var loggerFactory = new SerilogLoggerFactory(Log.Logger))
+			{
+				var mcpTokens = new ShellMcpExtensionTokenStore(
+					loggerFactory.CreateLogger<ShellMcpExtensionTokenStore>());
+				resetOutcome = await PendingResetApplier.ApplyPending(paths, KekStoreFactory.Create, mcpTokens.Remove);
+			}
+
+			HostStartupFacts.ResetFailed = resetOutcome == PendingResetOutcome.Failed;
+
 			if (loopbackSecret.Generated)
 			{
 				var secretFile = LoopbackSecretSource.Write(paths.ConfigDirectory, loopbackSecret.Secret);
@@ -132,7 +147,9 @@ public static class Program
 			StagedRestoreOutcome restoreOutcome;
 			using (StartupHeartbeat.Start(Console.Out, StartupHeartbeat.Interval))
 			{
-				restoreOutcome = StagedRestoreApplier.ApplyPending(paths);
+				restoreOutcome = resetOutcome == PendingResetOutcome.Locked
+					? StagedRestoreOutcome.Locked
+					: StagedRestoreApplier.ApplyPending(paths);
 			}
 
 			if (restoreOutcome is not (StagedRestoreOutcome.Locked or StagedRestoreOutcome.RollbackIncomplete))
@@ -202,6 +219,10 @@ public static class Program
 			// How the key ring is protected has to be settled before the provider is built, and the
 			// provider is built before the container exists. Nothing here decrypts or writes.
 			var keyRingPlan = ResolveKeyRingProtection(paths, preferences);
+			if (PendingResetApplier.DiscardUnlessLocked(paths, keyRingPlan.Mode))
+			{
+				HostStartupFacts.ResetFailed = true;
+			}
 
 			// One provider for the whole process, built here because the TLS private key has to be
 			// unprotected before Kestrel is configured. Registered into DI below so AddDataProtection's

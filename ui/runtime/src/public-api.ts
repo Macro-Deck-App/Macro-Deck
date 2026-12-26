@@ -985,13 +985,16 @@ export {
 export {
   type GetKeyRingProtectionResponse,
   type GetKeyRingStatusResponse,
+  type InstallationResetError,
   type KeyRingBackend,
   type KeyRingKeystoreRetryOutcome,
   type KeyRingProtectionState,
+  type ResetInstallationResponse,
   type RetryKeyRingKeystoreResponse,
   type UnlockKeyRingError,
   type UnlockKeyRingRequest,
   type UnlockKeyRingResponse,
+  type WithdrawInstallationResetResponse,
 } from './protocol/messages/key-ring';
 export {
   type GetLocalizationResponse,

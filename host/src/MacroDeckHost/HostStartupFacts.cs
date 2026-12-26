@@ -12,5 +12,7 @@ public static class HostStartupFacts
 
 	public static RestoreFailure RestoreFailure { get; set; }
 
+	public static bool ResetFailed { get; set; }
+
 	public static bool PluginsDisabled { get; set; }
 }

@@ -12,6 +12,8 @@ public sealed partial class ConnectAvatarCache : IConnectAvatarCache, IDisposabl
 {
 	public const string HttpClientName = "macrodeck-connect-avatar";
 
+	public const string DirectoryName = "connect";
+
 	internal const int MaxAvatarBytes = 1024 * 1024;
 
 	// SVG is refused on purpose: the host serves the file from its own origin.
@@ -56,7 +58,7 @@ public sealed partial class ConnectAvatarCache : IConnectAvatarCache, IDisposabl
 		ILogger logger)
 	{
 		_sessionService = sessionService;
-		_directory = Path.Combine(paths.DataRootDirectory, "connect");
+		_directory = Path.Combine(paths.DataRootDirectory, DirectoryName);
 		_http = http;
 		_ownsClient = ownsClient;
 		_logger = logger.ForContext<ConnectAvatarCache>();

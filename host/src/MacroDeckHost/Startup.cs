@@ -161,7 +161,9 @@ using MacroDeckHost.Infrastructure.Plugins.Jobs;
 using MacroDeckHost.Infrastructure.Plugins.Trust;
 using MacroDeckHost.Api.Support;
 using MacroDeckHost.Auth;
+using MacroDeckHost.Application.Reset;
 using MacroDeckHost.Application.Security.KeyRing;
+using MacroDeckHost.Infrastructure.Reset;
 using MacroDeckHost.Infrastructure.Security.KeyRing;
 using MacroDeckHost.Infrastructure.Auth;
 using MacroDeckHost.Plugins;
@@ -1146,6 +1148,11 @@ public class Startup
 			}
 
 			session.MarkRestoreFailed(HostStartupFacts.RestoreFailure);
+			if (HostStartupFacts.ResetFailed)
+			{
+				session.MarkResetFailed();
+			}
+
 			if (HostStartupFacts.PluginsDisabled)
 			{
 				session.MarkPluginsDisabledAtStartup();
@@ -1230,6 +1237,12 @@ public class Startup
 			provider.GetRequiredService<TimeProvider>(),
 			provider.GetRequiredService<Serilog.ILogger>(),
 			KeyRingStartupState.LateKeystoreRead));
+		services.AddSingleton<IInstallationResetService>(provider => new InstallationResetService(
+			provider.GetRequiredService<IMacroDeckPaths>(),
+			provider.GetRequiredService<IKeyRingProtectionService>(),
+			KeyRingStartupState.Identity,
+			provider.GetRequiredService<IServiceScopeFactory>(),
+			provider.GetRequiredService<Serilog.ILogger>()));
 
 		if (KeyRingStartupState.IsLocked)
 		{

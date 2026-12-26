@@ -18,6 +18,7 @@ public class RetryKeyRingKeystoreHandlerTests
 	private TestPaths _paths = null!;
 	private FakeKekStore _store = null!;
 	private RecordingRestartService _restart = null!;
+	private FakeInstallationResetService _reset = null!;
 	private KeyRingProtectionService _keyRing = null!;
 	private byte[] _kek = null!;
 
@@ -27,6 +28,7 @@ public class RetryKeyRingKeystoreHandlerTests
 		_paths = new TestPaths();
 		_store = new FakeKekStore();
 		_restart = new RecordingRestartService();
+		_reset = new FakeInstallationResetService { Pending = true };
 		_kek = KeyRingKeyDerivation.CreateKek();
 		_keyRing = new KeyRingProtectionService(_paths,
 			_store,
@@ -98,9 +100,35 @@ public class RetryKeyRingKeystoreHandlerTests
 		});
 	}
 
+	[Test]
+	public async Task A_retry_withdraws_a_pending_reset()
+	{
+		_store.Seed(_kek);
+
+		await Retry();
+
+		Assert.That(_reset.Pending, Is.False);
+	}
+
+	[Test]
+	public async Task A_reset_that_cannot_be_withdrawn_blocks_the_retry()
+	{
+		_store.Seed(_kek);
+		_reset.WithdrawFails = true;
+
+		var response = await Retry();
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(response.Outcome, Is.EqualTo("ResetPending"));
+			Assert.That(_store.Reads, Is.Zero);
+			Assert.That(_restart.Reasons, Is.Empty);
+		});
+	}
+
 	private async Task<RetryKeyRingKeystoreResponse> Retry()
 	{
-		var handler = new RetryKeyRingKeystoreRequestMessageHandler(_keyRing, _restart);
+		var handler = new RetryKeyRingKeystoreRequestMessageHandler(_keyRing, _restart, _reset);
 
 		return await handler.Handle(new RetryKeyRingKeystoreRequest(), CancellationToken.None);
 	}

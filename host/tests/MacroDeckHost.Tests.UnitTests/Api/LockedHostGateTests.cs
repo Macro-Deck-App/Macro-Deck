@@ -4,16 +4,19 @@ using System.Net.Http.Json;
 using System.Text;
 using System.Text.Json;
 using MacroDeckHost.Application.Auth;
+using MacroDeckHost.Application.Configuration;
 using MacroDeckHost.Infrastructure.Auth;
 using Microsoft.AspNetCore.DataProtection;
 using MacroDeckHost.Application.Paths;
 using MacroDeckHost.Application.Security.KeyRing;
 using MacroDeckHost.Application.Services;
 using MacroDeckHost.Infrastructure.Persistence;
+using MacroDeckHost.Infrastructure.Reset;
 using MacroDeckHost.Infrastructure.Security.KeyRing;
 using MacroDeckHost.Infrastructure.Security.KeyRing.KeyStore;
 using MacroDeckHost.Tests.UnitTests.Security.KeyRing;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
@@ -123,6 +126,42 @@ public class LockedHostGateTests
 		var response = await _client.PostAsync(new Uri("/api/key-ring/retry-keystore", UriKind.Relative), null);
 
 		Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.NotFound));
+	}
+
+	[TestCase("POST")]
+	[TestCase("DELETE")]
+	public async Task The_reset_is_hidden_from_a_caller_that_is_not_the_desktop_app(string method)
+	{
+		using var request = new HttpRequestMessage(new HttpMethod(method),
+			new Uri("/api/key-ring/reset", UriKind.Relative));
+
+		var response = await _client.SendAsync(request);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.NotFound));
+			Assert.That(File.Exists(PendingResetApplier.MarkerPath(_paths)), Is.False);
+		});
+	}
+
+	[Test]
+	public async Task The_desktop_app_can_request_a_reset_and_cancel_it_without_losing_anything()
+	{
+		var requested = await SendFromDesktopApp("POST");
+		var pending = await _client.GetFromJsonAsync<LockedStatus>(new Uri("/api/key-ring/status", UriKind.Relative));
+		var withdrawn = await SendFromDesktopApp("DELETE");
+		var after = await _client.GetFromJsonAsync<LockedStatus>(new Uri("/api/key-ring/status", UriKind.Relative));
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(requested, Is.EqualTo(StatusCodes.Status200OK));
+			Assert.That(pending!.ResetPending, Is.True);
+			Assert.That(withdrawn, Is.EqualTo(StatusCodes.Status200OK));
+			Assert.That(after!.ResetPending, Is.False);
+			Assert.That(File.Exists(_paths.DatabasePath), Is.True);
+			Assert.That(File.ReadAllText(Path.Combine(_paths.KeysDirectory, "auth-signing.key")),
+				Is.EqualTo("original"));
+		});
 	}
 
 	// The bootstrapper waits on these and gives up with a blocking error dialog if the host never
@@ -248,6 +287,23 @@ public class LockedHostGateTests
 		});
 	}
 
+	private async Task<int> SendFromDesktopApp(string method)
+	{
+		var context = await _host.GetTestServer()
+			.SendAsync(request =>
+			{
+				request.Request.Method = method;
+				request.Request.Path = "/api/key-ring/reset";
+				request.Request.Scheme = "http";
+				request.Request.Host = new HostString("localhost", TestListenerPorts.Loopback);
+				request.Request.Headers[LoopbackSecret.HeaderName] = TestListenerPorts.LoopbackSecret;
+				request.Connection.RemoteIpAddress = IPAddress.Loopback;
+				request.Connection.LocalPort = TestListenerPorts.Loopback;
+			});
+
+		return context.Response.StatusCode;
+	}
+
 	private static KeyRingProtectionPlan LockedPlan()
 	{
 		return new KeyRingProtectionPlan(KeyRingProtectionMode.Locked,
@@ -274,5 +330,5 @@ public class LockedHostGateTests
 			false);
 	}
 
-	private sealed record LockedStatus(bool Locked, string LockReason);
+	private sealed record LockedStatus(bool Locked, string LockReason, bool ResetPending);
 }

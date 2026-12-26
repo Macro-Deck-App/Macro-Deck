@@ -105,6 +105,10 @@ When you regenerate the recovery key, backups made before that still need the ol
 after that stores everything once more, because backups made with different keys share no content. The
 older backups keep their disk space until the last of them is deleted.
 
+After [resetting Macro Deck](/guide/troubleshooting/#i-lost-my-recovery-key), the backups of the previous
+installation stay in the list. They still need their own recovery key, and Macro Deck never removes them
+automatically. Delete them yourself when you no longer need them.
+
 If Macro Deck can no longer read the stored recovery key, **Recovery key** says so. Choose **Create new
 recovery key** to make a new key and save it right away. Otherwise the next backup creates one, and
 **Recovery key** says that the key has never been shown. Either way, keep the new key as well: backups

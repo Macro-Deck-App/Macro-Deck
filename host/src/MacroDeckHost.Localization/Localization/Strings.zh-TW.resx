@@ -3066,6 +3066,12 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
   <data name="Errors.KeyRing.RecoveryKeyInvalid" xml:space="preserve">
     <value>此復原金鑰無法解鎖此安裝。</value>
   </data>
+  <data name="Errors.KeyRing.ResetNotStored" xml:space="preserve">
+    <value>無法開始重設。請檢查 Macro Deck 是否能寫入其資料資料夾，然後再試一次。</value>
+  </data>
+  <data name="Errors.KeyRing.ResetNotWithdrawn" xml:space="preserve">
+    <value>無法取消待處理的重設。請檢查 Macro Deck 是否能寫入其資料資料夾，然後再試一次。現在重新啟動會刪除資料。</value>
+  </data>
   <data name="Errors.Mcp.ExtensionTokenInvalid" xml:space="preserve">
     <value>此存取權杖已無法使用。請建立新權杖以下載擴充功能。</value>
   </data>
@@ -15215,6 +15221,33 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
   </data>
   <data name="KeyRing.KeystoreRetry.Waiting" xml:space="preserve">
     <value>正在等待機密儲存區。如果它要求輸入密碼，請輸入。</value>
+  </data>
+  <data name="KeyRing.Reset.Action" xml:space="preserve">
+    <value>重設 Macro Deck</value>
+  </data>
+  <data name="KeyRing.Reset.Cancel" xml:space="preserve">
+    <value>取消重設</value>
+  </data>
+  <data name="KeyRing.Reset.ConfirmMessage" xml:space="preserve">
+    <value>這會永久刪除此電腦上的所有本機資料，包括設定檔、設定、外掛程式和已儲存的機密。此動作無法復原。之後 Macro Deck 會從初始設定重新開始。備份會保留，但還原備份仍需要對應的復原金鑰。</value>
+  </data>
+  <data name="KeyRing.Reset.ConfirmTitle" xml:space="preserve">
+    <value>要重設 Macro Deck 嗎？</value>
+  </data>
+  <data name="KeyRing.Reset.Failed" xml:space="preserve">
+    <value>無法重設 Macro Deck。資料未變更。請關閉正在使用 Macro Deck 資料資料夾的其他程式，然後再試一次。</value>
+  </data>
+  <data name="KeyRing.Reset.FailedTitle" xml:space="preserve">
+    <value>重設失敗</value>
+  </data>
+  <data name="KeyRing.Reset.PendingTitle" xml:space="preserve">
+    <value>Macro Deck 將會重設</value>
+  </data>
+  <data name="KeyRing.Reset.RestartRequired" xml:space="preserve">
+    <value>正在重新啟動 Macro Deck 以完成重設。</value>
+  </data>
+  <data name="KeyRing.Reset.RestartUnsupported" xml:space="preserve">
+    <value>請重新啟動 Macro Deck 以完成重設。屆時會刪除備份以外的所有本機資料。</value>
   </data>
   <data name="KeyRing.Unlock.Description" xml:space="preserve">
     <value>Macro Deck 無法取得解除鎖定已儲存機密所需的金鑰。請輸入備份復原金鑰以還原它。</value>

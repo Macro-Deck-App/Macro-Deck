@@ -1,11 +1,14 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { ApiService } from '../transport/api.service';
 import { ConnectionDiagnosticsService } from './connection-diagnostics.service';
+import { markResetRequested } from './installation-reset-storage';
 import {
   GetKeyRingStatusResponse,
+  ResetInstallationResponse,
   RetryKeyRingKeystoreResponse,
   TransportError,
   UnlockKeyRingResponse,
+  WithdrawInstallationResetResponse,
 } from '@macro-deck/runtime';
 
 @Injectable({ providedIn: 'root' })
@@ -53,5 +56,21 @@ export class KeyRingService {
 
   retryKeystore(): Promise<RetryKeyRingKeystoreResponse> {
     return this.api.retryKeyRingKeystore();
+  }
+
+  async reset(): Promise<ResetInstallationResponse> {
+    const response = await this.api.resetInstallation();
+    if (response.success) {
+      markResetRequested(true);
+    }
+    return response;
+  }
+
+  async withdrawReset(): Promise<WithdrawInstallationResetResponse> {
+    const response = await this.api.withdrawInstallationReset();
+    if (response.success) {
+      markResetRequested(false);
+    }
+    return response;
   }
 }

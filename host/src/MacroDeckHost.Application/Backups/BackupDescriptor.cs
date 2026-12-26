@@ -22,6 +22,8 @@ public sealed record BackupDescriptor(
 	public bool Damaged { get; init; }
 
 	public bool Unreadable { get; init; }
+
+	public bool FromAnotherInstallation { get; init; }
 }
 
 public sealed record BackupInspection(

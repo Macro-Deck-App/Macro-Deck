@@ -16,6 +16,34 @@ public sealed class GetKeyRingStatusResponse
 	public bool RestartSupported { get; set; }
 
 	public string? RestartUnsupportedReason { get; set; }
+
+	public bool ResetPending { get; set; }
+
+	public bool ResetFailed { get; set; }
+}
+
+public sealed class ResetInstallationRequest;
+
+public sealed class ResetInstallationResponse
+{
+	public bool Success { get; set; }
+
+	public TransportError? Error { get; set; }
+
+	public bool RestartRequested { get; set; }
+
+	public bool RestartSupported { get; set; }
+
+	public string? RestartUnsupportedReason { get; set; }
+}
+
+public sealed class WithdrawInstallationResetRequest;
+
+public sealed class WithdrawInstallationResetResponse
+{
+	public bool Success { get; set; }
+
+	public TransportError? Error { get; set; }
 }
 
 public sealed class UnlockKeyRingRequest

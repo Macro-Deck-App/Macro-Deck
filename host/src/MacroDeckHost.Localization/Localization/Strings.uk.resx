@@ -3066,6 +3066,12 @@ Macro Deck встановлено з репозиторію APT, тож післ
   <data name="Errors.KeyRing.RecoveryKeyInvalid" xml:space="preserve">
     <value>Цей ключ відновлення не розблоковує цю інсталяцію.</value>
   </data>
+  <data name="Errors.KeyRing.ResetNotStored" xml:space="preserve">
+    <value>Не вдалося почати скидання. Перевірте, чи може Macro Deck записувати у свою папку даних, і повторіть спробу.</value>
+  </data>
+  <data name="Errors.KeyRing.ResetNotWithdrawn" xml:space="preserve">
+    <value>Не вдалося скасувати очікуване скидання. Перевірте, чи може Macro Deck записувати у свою папку даних, і повторіть спробу. Перезапуск зараз призведе до видалення даних.</value>
+  </data>
   <data name="Errors.Mcp.ExtensionTokenInvalid" xml:space="preserve">
     <value>Цей токен доступу більше не можна використовувати. Створіть новий токен, щоб завантажити розширення.</value>
   </data>
@@ -15215,6 +15221,33 @@ Macro Deck встановлено з репозиторію APT, тож післ
   </data>
   <data name="KeyRing.KeystoreRetry.Waiting" xml:space="preserve">
     <value>Очікування сховища секретів. Якщо воно запитає пароль, введіть його.</value>
+  </data>
+  <data name="KeyRing.Reset.Action" xml:space="preserve">
+    <value>Скинути Macro Deck</value>
+  </data>
+  <data name="KeyRing.Reset.Cancel" xml:space="preserve">
+    <value>Скасувати скидання</value>
+  </data>
+  <data name="KeyRing.Reset.ConfirmMessage" xml:space="preserve">
+    <value>Усі локальні дані на цьому комп'ютері буде видалено назавжди, зокрема профілі, налаштування, плагіни та збережені секрети. Цю дію не можна скасувати. Після цього Macro Deck почне роботу з початкового налаштування. Резервні копії збережуться, але для їх відновлення й надалі потрібен їхній ключ відновлення.</value>
+  </data>
+  <data name="KeyRing.Reset.ConfirmTitle" xml:space="preserve">
+    <value>Скинути Macro Deck?</value>
+  </data>
+  <data name="KeyRing.Reset.Failed" xml:space="preserve">
+    <value>Не вдалося скинути Macro Deck. Дані не змінено. Закрийте інші програми, які використовують папку даних Macro Deck, і повторіть спробу.</value>
+  </data>
+  <data name="KeyRing.Reset.FailedTitle" xml:space="preserve">
+    <value>Не вдалося виконати скидання</value>
+  </data>
+  <data name="KeyRing.Reset.PendingTitle" xml:space="preserve">
+    <value>Macro Deck буде скинуто</value>
+  </data>
+  <data name="KeyRing.Reset.RestartRequired" xml:space="preserve">
+    <value>Перезапуск Macro Deck для завершення скидання.</value>
+  </data>
+  <data name="KeyRing.Reset.RestartUnsupported" xml:space="preserve">
+    <value>Перезапустіть Macro Deck, щоб завершити скидання. При цьому буде видалено всі локальні дані, крім резервних копій.</value>
   </data>
   <data name="KeyRing.Unlock.Description" xml:space="preserve">
     <value>Macro Deck не може отримати ключ, який відкриває ваші збережені секрети. Введіть резервний ключ відновлення, щоб його відновити.</value>

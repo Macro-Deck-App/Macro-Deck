@@ -3,6 +3,26 @@ export interface GetKeyRingStatusResponse {
   lockReason: string;
   restartSupported: boolean;
   restartUnsupportedReason?: string | null;
+  resetPending?: boolean;
+  resetFailed?: boolean;
+}
+
+export interface InstallationResetError {
+  code: string;
+  message: string;
+}
+
+export interface ResetInstallationResponse {
+  success: boolean;
+  error?: InstallationResetError | null;
+  restartRequested: boolean;
+  restartSupported: boolean;
+  restartUnsupportedReason?: string | null;
+}
+
+export interface WithdrawInstallationResetResponse {
+  success: boolean;
+  error?: InstallationResetError | null;
 }
 
 export interface UnlockKeyRingRequest {
@@ -28,7 +48,8 @@ export type KeyRingKeystoreRetryOutcome =
   | 'Pending'
   | 'Unavailable'
   | 'EntryMissing'
-  | 'EntryStale';
+  | 'EntryStale'
+  | 'ResetPending';
 
 export interface RetryKeyRingKeystoreResponse {
   outcome: KeyRingKeystoreRetryOutcome;
