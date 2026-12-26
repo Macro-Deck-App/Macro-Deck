@@ -1064,6 +1064,9 @@
   <data name="Bootstrapper.Errors.RestartFailed" xml:space="preserve">
     <value>Macro Deck 无法重新启动自身。请退出后再重新启动以应用更改。</value>
   </data>
+  <data name="Bootstrapper.Files.AllFilesFilter" xml:space="preserve">
+    <value>所有文件</value>
+  </data>
   <data name="Bootstrapper.Files.OpenDialogFilter" xml:space="preserve">
     <value>文件</value>
   </data>

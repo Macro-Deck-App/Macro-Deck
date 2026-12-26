@@ -1065,6 +1065,9 @@ Zavřete aplikaci používající tento port (nebo stále běžící Macro Deck)
   <data name="Bootstrapper.Errors.RestartFailed" xml:space="preserve">
     <value>Macro Deck se nepodařilo znovu spustit. Ukončete jej a spusťte znovu, aby se změna projevila.</value>
   </data>
+  <data name="Bootstrapper.Files.AllFilesFilter" xml:space="preserve">
+    <value>Všechny soubory</value>
+  </data>
   <data name="Bootstrapper.Files.OpenDialogFilter" xml:space="preserve">
     <value>Soubory</value>
   </data>

@@ -77,6 +77,9 @@ windows = { version = "0.61", features = [
     "Win32_UI_Shell_Common",
     "Win32_UI_WindowsAndMessaging",
 ] }
+# Same story: wry already pulls it in (locked at 0.39.1), declared directly because the page's file
+# chooser is answered through the WebView's DevTools protocol - see src/windows_file_chooser.rs.
+webview2-com = "0.39"
 
 [profile.release]
 strip = true
