@@ -1008,6 +1008,9 @@ Cierra la aplicación que usa el puerto (o un Macro Deck que aún esté en ejecu
   <data name="Bootstrapper.Errors.RestartFailed" xml:space="preserve">
     <value>Macro Deck no pudo reiniciarse a sí mismo. Ciérralo y vuelve a iniciarlo para aplicar el cambio.</value>
   </data>
+  <data name="Bootstrapper.Files.AllFilesFilter" xml:space="preserve">
+    <value>Todos los archivos</value>
+  </data>
   <data name="Bootstrapper.Files.OpenDialogFilter" xml:space="preserve">
     <value>Archivos</value>
   </data>

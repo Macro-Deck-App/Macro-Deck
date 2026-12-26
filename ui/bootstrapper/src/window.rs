@@ -172,6 +172,8 @@ pub fn create_main_window(app: &AppHandle) {
         }
     };
     crate::wayland_titlebar::release_titlebar_buttons(&window);
+    #[cfg(windows)]
+    crate::windows_file_chooser::install(&window);
 
     // While the window is still hidden: restores the saved geometry corrected
     // for the current display configuration (not maximized - see `reveal`).

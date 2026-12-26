@@ -1007,6 +1007,9 @@ Finder में Macro Deck को स्वयं Applications फ़ोल्�
   <data name="Bootstrapper.Errors.RestartFailed" xml:space="preserve">
     <value>Macro Deck स्वयं को फिर से लॉन्च नहीं कर सका। बदलाव लागू करने के लिए इसे बंद करके फिर से शुरू करें।</value>
   </data>
+  <data name="Bootstrapper.Files.AllFilesFilter" xml:space="preserve">
+    <value>सभी फ़ाइलें</value>
+  </data>
   <data name="Bootstrapper.Files.OpenDialogFilter" xml:space="preserve">
     <value>फ़ाइलें</value>
   </data>

@@ -1007,6 +1007,9 @@ Finder で Macro Deck を「アプリケーション」フォルダー（また�
   <data name="Bootstrapper.Errors.RestartFailed" xml:space="preserve">
     <value>Macro Deck を自動で再起動できませんでした。一度終了してから、もう一度起動して変更を適用してください。</value>
   </data>
+  <data name="Bootstrapper.Files.AllFilesFilter" xml:space="preserve">
+    <value>すべてのファイル</value>
+  </data>
   <data name="Bootstrapper.Files.OpenDialogFilter" xml:space="preserve">
     <value>ファイル</value>
   </data>
