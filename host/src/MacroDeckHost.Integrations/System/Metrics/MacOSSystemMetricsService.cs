@@ -11,9 +11,10 @@ internal sealed class MacOsSystemMetricsService : SystemMetricsServiceBase
 	private const int CpuStateCount = 4;
 	private const int VmInfo64Count = 38;
 
-	private const int VmFreeIndex = 0;
-	private const int VmInactiveIndex = 2;
+	private const int VmWiredIndex = 3;
 	private const int VmPurgeableIndex = 22;
+	private const int VmCompressorIndex = 32;
+	private const int VmInternalIndex = 35;
 
 	public override int GpuCount => 1;
 
@@ -52,9 +53,7 @@ internal sealed class MacOsSystemMetricsService : SystemMetricsServiceBase
 			return Task.FromResult<MemoryInfo?>(null);
 		}
 
-		var availablePages = (ulong)info[VmFreeIndex] + info[VmInactiveIndex] + info[VmPurgeableIndex];
-		var available = (long)Math.Min(availablePages * pageSize, (ulong)total);
-		return Task.FromResult<MemoryInfo?>(new MemoryInfo(total, available));
+		return Task.FromResult<MemoryInfo?>(ToMemoryInfo(info, total, (long)pageSize));
 	}
 
 	protected override Task<IReadOnlyList<GpuSample>> ReadGpuSnapshotAsync(CancellationToken cancellationToken)
@@ -65,6 +64,16 @@ internal sealed class MacOsSystemMetricsService : SystemMetricsServiceBase
 	protected override Task<IReadOnlyList<DiskReading>> ReadDisksAsync(CancellationToken cancellationToken)
 	{
 		return Task.FromResult(MacOsDiskInterop.ReadDisks());
+	}
+
+	// Matches Activity Monitor's Memory Used. The inactive queue also holds app memory that is still in use,
+	// so it must not count as available.
+	internal static MemoryInfo ToMemoryInfo(uint[] vmInfo, long totalBytes, long pageSize)
+	{
+		var appPages = Math.Max(0L, (long)vmInfo[VmInternalIndex] - vmInfo[VmPurgeableIndex]);
+		var usedPages = appPages + vmInfo[VmWiredIndex] + vmInfo[VmCompressorIndex];
+		var usedBytes = Math.Min(usedPages * pageSize, totalBytes);
+		return new MemoryInfo(totalBytes, totalBytes - usedBytes);
 	}
 
 	private static long? ReadTotalMemoryBytes()
