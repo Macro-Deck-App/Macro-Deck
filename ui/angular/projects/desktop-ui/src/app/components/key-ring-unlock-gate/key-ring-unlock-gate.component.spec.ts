@@ -3,6 +3,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import {
   GetKeyRingStatusResponse,
   KeyRingKeystoreRetryOutcome,
+  ResetInstallationResponse,
   RetryKeyRingKeystoreResponse,
   UnlockKeyRingResponse,
 } from '@macro-deck/runtime';
@@ -16,6 +17,8 @@ interface KeyRingServiceStub {
   probe: jasmine.Spy;
   unlock: jasmine.Spy;
   retryKeystore: jasmine.Spy;
+  reset: jasmine.Spy;
+  withdrawReset: jasmine.Spy;
 }
 
 function retried(outcome: KeyRingKeystoreRetryOutcome, restartRequested = false): RetryKeyRingKeystoreResponse {
@@ -49,6 +52,8 @@ function keyRingStub(initial: GetKeyRingStatusResponse | null): KeyRingServiceSt
     probe: jasmine.createSpy('probe').and.resolveTo(undefined),
     unlock: jasmine.createSpy('unlock'),
     retryKeystore: jasmine.createSpy('retryKeystore'),
+    reset: jasmine.createSpy('reset'),
+    withdrawReset: jasmine.createSpy('withdrawReset'),
   };
 }
 
@@ -95,7 +100,6 @@ describe('KeyRingUnlockGateComponent', () => {
     const element: HTMLElement = fixture.nativeElement;
     expect(element.querySelector('shared-recovery-key-prompt-modal')).toBeNull();
     expect(element.querySelector('input')).toBeNull();
-    expect(element.querySelector('shared-button')).toBeNull();
     expect(element.textContent).toContain('The recovery file that would restore the key is missing');
   });
 
@@ -178,6 +182,131 @@ describe('KeyRingUnlockGateComponent', () => {
     const element: HTMLElement = fixture.nativeElement;
     expect(element.querySelector('shared-error-banner')).toBeTruthy();
     expect(element.textContent).toContain('The key could not be saved to this computer\'s secret storage');
+  });
+
+  describe('resetting without the recovery key', () => {
+    function button(fixture: ComponentFixture<KeyRingUnlockGateComponent>, label: string): HTMLButtonElement | undefined {
+      return Array.from(fixture.nativeElement.querySelectorAll('shared-button button') as NodeListOf<HTMLButtonElement>)
+        .find(el => el.textContent?.trim() === label);
+    }
+
+    function text(fixture: ComponentFixture<KeyRingUnlockGateComponent>): string {
+      return (fixture.nativeElement as HTMLElement).textContent ?? '';
+    }
+
+    async function settleUntil(
+      fixture: ComponentFixture<KeyRingUnlockGateComponent>,
+      done: () => boolean,
+    ): Promise<void> {
+      for (let attempt = 0; attempt < 100 && !done(); attempt++) {
+        await new Promise(resolve => setTimeout(resolve, 20));
+        fixture.detectChanges();
+      }
+      expect(done()).toBeTrue();
+    }
+
+    function dialog(fixture: ComponentFixture<KeyRingUnlockGateComponent>): HTMLElement | null {
+      return fixture.nativeElement.querySelector('shared-confirmation-modal');
+    }
+
+    function answer(overrides: Partial<ResetInstallationResponse> = {}): ResetInstallationResponse {
+      return { success: true, restartRequested: true, restartSupported: true, ...overrides };
+    }
+
+    async function confirm(fixture: ComponentFixture<KeyRingUnlockGateComponent>): Promise<void> {
+      button(fixture, 'Reset Macro Deck')!.click();
+      fixture.detectChanges();
+      const confirmButton = Array.from(dialog(fixture)!.querySelectorAll('button'))
+        .find(el => el.textContent?.trim() === 'Reset Macro Deck')!;
+      confirmButton.click();
+      await settleUntil(fixture, () => dialog(fixture) === null);
+      await fixture.whenStable();
+      fixture.detectChanges();
+    }
+
+    for (const lockReason of ['KeystoreEntryMissing', 'EscrowMissing']) {
+      it(`warns about the data loss and resets only after the confirmation (${lockReason})`, async () => {
+        const fixture = create(status({ lockReason }));
+        stub.reset.and.resolveTo(answer());
+
+        button(fixture, 'Reset Macro Deck')!.click();
+        fixture.detectChanges();
+
+        expect(dialog(fixture)!.textContent).toContain('profiles, settings, plugins and stored secrets');
+        expect(dialog(fixture)!.textContent).toContain('cannot be undone');
+        expect(dialog(fixture)!.textContent).toContain('Your backups are kept');
+        expect(stub.reset).not.toHaveBeenCalled();
+
+        Array.from(dialog(fixture)!.querySelectorAll('button'))
+          .find(el => el.textContent?.trim() === 'Reset Macro Deck')!.click();
+        await settleUntil(fixture, () => text(fixture).includes('Restarting Macro Deck to finish the reset'));
+
+        expect(stub.reset).toHaveBeenCalledTimes(1);
+      });
+    }
+
+    it('changes nothing when the confirmation is cancelled', async () => {
+      const fixture = create(status());
+
+      button(fixture, 'Reset Macro Deck')!.click();
+      fixture.detectChanges();
+      Array.from(dialog(fixture)!.querySelectorAll('button'))
+        .find(el => el.textContent?.trim() === 'Cancel')!.click();
+      await settleUntil(fixture, () => dialog(fixture) === null);
+
+      expect(stub.reset).not.toHaveBeenCalled();
+      expect(recoveryKeyInput(fixture)).toBeTruthy();
+    });
+
+    it('asks for a restart by hand and can still be cancelled when the host cannot restart itself', async () => {
+      const fixture = create(status({ restartSupported: false }));
+      stub.reset.and.resolveTo(answer({ restartRequested: false, restartSupported: false }));
+      stub.withdrawReset.and.resolveTo({ success: true });
+
+      await confirm(fixture);
+      expect(text(fixture)).toContain('Restart Macro Deck to finish the reset');
+
+      button(fixture, 'Cancel reset')!.click();
+      await settleUntil(fixture, () => recoveryKeyInput(fixture) !== null);
+      expect(stub.withdrawReset).toHaveBeenCalledTimes(1);
+    });
+
+    it('still shows a pending reset after a reload', () => {
+      const fixture = create(status({ lockReason: 'EscrowMissing', resetPending: true }));
+
+      expect(text(fixture)).toContain('Restart Macro Deck to finish the reset');
+      expect(button(fixture, 'Cancel reset')).toBeTruthy();
+    });
+
+    it('says so when the reset could not be started', async () => {
+      const fixture = create(status());
+      stub.reset.and.resolveTo(answer({
+        success: false, restartRequested: false, error: { code: 'NotStored', message: 'nope' },
+      }));
+
+      await confirm(fixture);
+
+      expect(text(fixture)).toContain('The reset could not be started');
+      expect(recoveryKeyInput(fixture)).toBeTruthy();
+    });
+
+    it('warns that a restart deletes the data when the pending reset cannot be cancelled', async () => {
+      const fixture = create(status({ resetPending: true }));
+      stub.withdrawReset.and.resolveTo({ success: false, error: { code: 'ResetPending', message: 'nope' } });
+
+      button(fixture, 'Cancel reset')!.click();
+      await settleUntil(fixture, () => text(fixture).includes('Restarting now would delete your data'));
+
+      expect(button(fixture, 'Cancel reset')).toBeTruthy();
+    });
+
+    for (const lockReason of ['KeystoreEntryMissing', 'EscrowMissing', 'KeystoreUnavailable']) {
+      it(`reports a reset that failed during the restart (${lockReason})`, () => {
+        const fixture = create(status({ lockReason, resetFailed: true }));
+
+        expect(text(fixture)).toContain('Macro Deck could not be reset. Your data was not changed.');
+      });
+    }
   });
 
   describe('when the secret storage could not be reached', () => {
@@ -295,6 +424,16 @@ describe('KeyRingUnlockGateComponent', () => {
       const element: HTMLElement = fixture.nativeElement;
       expect(element.querySelector('shared-error-banner')).toBeTruthy();
       expect(button(fixture, 'Try again').disabled).toBeFalse();
+    });
+
+    it('names the pending reset that blocked the retry', async () => {
+      const fixture = create(unreachable());
+      stub.retryKeystore.and.resolveTo(retried('ResetPending'));
+
+      await tryAgain(fixture);
+
+      expect((fixture.nativeElement as HTMLElement).textContent)
+        .toContain('The pending reset could not be cancelled');
     });
 
     it('checks the host again when the retry says the lock is no longer about the secret storage', async () => {

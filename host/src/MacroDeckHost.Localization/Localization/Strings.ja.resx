@@ -3069,6 +3069,12 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
   <data name="Errors.KeyRing.RecoveryKeyInvalid" xml:space="preserve">
     <value>そのリカバリーキーでは、このインストールのロックを解除できません。</value>
   </data>
+  <data name="Errors.KeyRing.ResetNotStored" xml:space="preserve">
+    <value>リセットを開始できませんでした。Macro Deck がデータフォルダーに書き込めることを確認して、もう一度お試しください。</value>
+  </data>
+  <data name="Errors.KeyRing.ResetNotWithdrawn" xml:space="preserve">
+    <value>保留中のリセットを取り消せませんでした。Macro Deck がデータフォルダーに書き込めることを確認して、もう一度お試しください。今再起動すると、データが削除されます。</value>
+  </data>
   <data name="Errors.Mcp.ExtensionTokenInvalid" xml:space="preserve">
     <value>このアクセス トークンは使用できなくなりました。拡張機能をダウンロードするには、新しいトークンを作成してください。</value>
   </data>
@@ -15218,6 +15224,33 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
   </data>
   <data name="KeyRing.KeystoreRetry.Waiting" xml:space="preserve">
     <value>シークレットストレージを待っています。パスワードを求められたら入力してください。</value>
+  </data>
+  <data name="KeyRing.Reset.Action" xml:space="preserve">
+    <value>Macro Deck をリセット</value>
+  </data>
+  <data name="KeyRing.Reset.Cancel" xml:space="preserve">
+    <value>リセットを取り消す</value>
+  </data>
+  <data name="KeyRing.Reset.ConfirmMessage" xml:space="preserve">
+    <value>プロファイル、設定、プラグイン、保存されたシークレットを含む、このコンピューター上のすべてのローカルデータが完全に削除されます。この操作は元に戻せません。その後、Macro Deck は初期設定からやり直しになります。バックアップは残りますが、復元には引き続きその回復キーが必要です。</value>
+  </data>
+  <data name="KeyRing.Reset.ConfirmTitle" xml:space="preserve">
+    <value>Macro Deck をリセットしますか？</value>
+  </data>
+  <data name="KeyRing.Reset.Failed" xml:space="preserve">
+    <value>Macro Deck をリセットできませんでした。データは変更されていません。Macro Deck のデータフォルダーを使用しているほかのプログラムを閉じて、もう一度お試しください。</value>
+  </data>
+  <data name="KeyRing.Reset.FailedTitle" xml:space="preserve">
+    <value>リセットに失敗しました</value>
+  </data>
+  <data name="KeyRing.Reset.PendingTitle" xml:space="preserve">
+    <value>Macro Deck はリセットされます</value>
+  </data>
+  <data name="KeyRing.Reset.RestartRequired" xml:space="preserve">
+    <value>リセットを完了するため、Macro Deck を再起動しています。</value>
+  </data>
+  <data name="KeyRing.Reset.RestartUnsupported" xml:space="preserve">
+    <value>リセットを完了するには、Macro Deck を再起動してください。その際、バックアップ以外のすべてのローカルデータが削除されます。</value>
   </data>
   <data name="KeyRing.Unlock.Description" xml:space="preserve">
     <value>Macro Deck は、保存されたシークレットを解除するキーにアクセスできません。復元するには、バックアップの回復キーを入力してください。</value>

@@ -67,6 +67,24 @@ public class BackupStoreTests
 	}
 
 	[Test]
+	public async Task Backups_of_the_installation_before_a_reset_are_not_cleaned_up()
+	{
+		_harness.InstallationId = Guid.NewGuid();
+		_harness.Seed("data/scripts/changing.json", 1024);
+		var before = await _harness.Backup();
+
+		_harness.InstallationId = Guid.NewGuid();
+		_harness.KeepLatest = 1;
+		await _harness.Catalog.Invalidate();
+		await _harness.Backup();
+		var latest = await _harness.Backup();
+
+		var remaining = await _harness.Catalog.List();
+		Assert.That(remaining.Select(backup => backup.BackupId),
+			Is.EquivalentTo(new[] { before.BackupId, latest.BackupId }));
+	}
+
+	[Test]
 	public async Task Every_remaining_backup_restores_after_older_ones_were_removed()
 	{
 		_harness.KeepLatest = 2;

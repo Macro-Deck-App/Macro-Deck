@@ -22,6 +22,10 @@ internal sealed class FakeKekStore : IKekStore
 
 	public bool WriteFails { get; set; }
 
+	public bool DeleteFails { get; set; }
+
+	public List<KekStoreIdentity> Deleted { get; } = [];
+
 	public ManualResetEventSlim? ReadGate { get; set; }
 
 	public int Writes { get; private set; }
@@ -73,6 +77,12 @@ internal sealed class FakeKekStore : IKekStore
 
 	public KekStoreStatus Delete(KekStoreIdentity identity)
 	{
+		if (DeleteFails)
+		{
+			return KekStoreStatus.Unavailable;
+		}
+
+		Deleted.Add(identity);
 		var existed = _kek is not null;
 		_kek = null;
 

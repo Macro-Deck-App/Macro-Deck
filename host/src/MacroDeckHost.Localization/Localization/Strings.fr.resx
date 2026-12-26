@@ -3070,6 +3070,12 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
   <data name="Errors.KeyRing.RecoveryKeyInvalid" xml:space="preserve">
     <value>Cette clé de récupération ne déverrouille pas cette installation.</value>
   </data>
+  <data name="Errors.KeyRing.ResetNotStored" xml:space="preserve">
+    <value>La réinitialisation n'a pas pu être lancée. Vérifie que Macro Deck peut écrire dans son dossier de données, puis réessaie.</value>
+  </data>
+  <data name="Errors.KeyRing.ResetNotWithdrawn" xml:space="preserve">
+    <value>La réinitialisation en attente n'a pas pu être annulée. Vérifie que Macro Deck peut écrire dans son dossier de données, puis réessaie. Un redémarrage maintenant supprimerait tes données.</value>
+  </data>
   <data name="Errors.Mcp.ExtensionTokenInvalid" xml:space="preserve">
     <value>Ce jeton d'accès ne peut plus être utilisé. Crée un nouveau jeton pour télécharger l'extension.</value>
   </data>
@@ -15217,6 +15223,33 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
   </data>
   <data name="KeyRing.KeystoreRetry.Waiting" xml:space="preserve">
     <value>En attente du stockage des secrets. S'il demande son mot de passe, saisis-le.</value>
+  </data>
+  <data name="KeyRing.Reset.Action" xml:space="preserve">
+    <value>Réinitialiser Macro Deck</value>
+  </data>
+  <data name="KeyRing.Reset.Cancel" xml:space="preserve">
+    <value>Annuler la réinitialisation</value>
+  </data>
+  <data name="KeyRing.Reset.ConfirmMessage" xml:space="preserve">
+    <value>Toutes les données locales de cet ordinateur sont supprimées définitivement, y compris tes profils, tes paramètres, tes plugins et tes secrets enregistrés. Cette action est irréversible. Macro Deck recommence ensuite par la configuration initiale. Tes sauvegardes sont conservées, mais il faut toujours leur clé de récupération pour les restaurer.</value>
+  </data>
+  <data name="KeyRing.Reset.ConfirmTitle" xml:space="preserve">
+    <value>Réinitialiser Macro Deck ?</value>
+  </data>
+  <data name="KeyRing.Reset.Failed" xml:space="preserve">
+    <value>Macro Deck n'a pas pu être réinitialisé. Tes données n'ont pas été modifiées. Ferme les autres programmes qui utilisent le dossier de données de Macro Deck, puis réessaie.</value>
+  </data>
+  <data name="KeyRing.Reset.FailedTitle" xml:space="preserve">
+    <value>Échec de la réinitialisation</value>
+  </data>
+  <data name="KeyRing.Reset.PendingTitle" xml:space="preserve">
+    <value>Macro Deck va être réinitialisé</value>
+  </data>
+  <data name="KeyRing.Reset.RestartRequired" xml:space="preserve">
+    <value>Redémarrage de Macro Deck pour terminer la réinitialisation.</value>
+  </data>
+  <data name="KeyRing.Reset.RestartUnsupported" xml:space="preserve">
+    <value>Redémarre Macro Deck pour terminer la réinitialisation. Toutes les données locales, sauf tes sauvegardes, seront alors supprimées.</value>
   </data>
   <data name="KeyRing.Unlock.Description" xml:space="preserve">
     <value>Macro Deck n'arrive pas à atteindre la clé qui déverrouille tes secrets enregistrés. Saisis ta clé de récupération de sauvegarde pour la restaurer.</value>

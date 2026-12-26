@@ -102,6 +102,8 @@ internal sealed class BackupStoreHarness : IDisposable
 
 	public int KeepLatest { get; set; } = 100;
 
+	public Guid InstallationId { get; set; }
+
 	public string StoreRoot => Path.Combine(Paths.BackupsDirectory, "store");
 
 	public byte[] Seed(string relativePath, int size)
@@ -203,7 +205,7 @@ internal sealed class BackupStoreHarness : IDisposable
 		{
 			return targetMethod!.Name switch
 			{
-				nameof(IAppPreferenceService.GetInstallationId) => Task.FromResult(Guid.Empty),
+				nameof(IAppPreferenceService.GetInstallationId) => Task.FromResult(Harness.InstallationId),
 				nameof(IAppPreferenceService.GetBackups) => Task.FromResult(new BackupSettings("Never",
 					"03:00",
 					DayOfWeek.Monday,

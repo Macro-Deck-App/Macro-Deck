@@ -3,6 +3,7 @@ using System.Runtime.CompilerServices;
 using MacroDeckHost.Application.Backups;
 using MacroDeckHost.Application.Backups.Storage;
 using MacroDeckHost.Application.Paths;
+using MacroDeckHost.Application.Services;
 using MacroDeckHost.Infrastructure.Backups.Crypto;
 using MacroDeckHost.Infrastructure.Backups.Store;
 using MacroDeckHost.Infrastructure.Persistence;
@@ -84,6 +85,7 @@ public sealed class BackupCatalog : IBackupCatalog
 	public async Task<IReadOnlyList<BackupDescriptor>> List(CancellationToken cancellationToken = default)
 	{
 		var localKeyId = await LocalRecoveryKey.ResolveId(_scopeFactory, cancellationToken);
+		var installationId = await ReadInstallationId();
 		var importedIds = ReadImportedBackupIds();
 		var live = new HashSet<CacheKey>();
 		var result = new List<BackupDescriptor>();
@@ -101,7 +103,12 @@ public sealed class BackupCatalog : IBackupCatalog
 
 					if (!_cache.TryGetValue(key, out var descriptor))
 					{
-						var built = await BuildDescriptor(provider, obj, localKeyId, importedIds, cancellationToken);
+						var built = await BuildDescriptor(provider,
+							obj,
+							localKeyId,
+							importedIds,
+							installationId,
+							cancellationToken);
 						if (built is null)
 						{
 							continue;
@@ -197,6 +204,7 @@ public sealed class BackupCatalog : IBackupCatalog
 		BackupStorageObject obj,
 		string? localKeyId,
 		HashSet<Guid> importedIds,
+		Guid installationId,
 		CancellationToken cancellationToken)
 	{
 		try
@@ -237,12 +245,22 @@ public sealed class BackupCatalog : IBackupCatalog
 				decryptableLocally,
 				importedIds.Contains(manifest.BackupId),
 				manifest.Note,
-				[.. manifest.Components]);
+				[.. manifest.Components])
+			{
+				FromAnotherInstallation = manifest.InstallationId is { } madeBy && madeBy != installationId
+			};
 		}
 		catch (Exception e) when (e is IOException or UnauthorizedAccessException or InvalidDataException)
 		{
 			return null;
 		}
+	}
+
+	private async Task<Guid> ReadInstallationId()
+	{
+		await using var scope = _scopeFactory.CreateAsyncScope();
+
+		return await scope.ServiceProvider.GetRequiredService<IAppPreferenceService>().GetInstallationId();
 	}
 
 	private HashSet<Guid> ReadImportedBackupIds()

@@ -3069,6 +3069,12 @@ Macro Deck 是通过 APT 软件源安装的，因此新版本在那里发布后�
   <data name="Errors.KeyRing.RecoveryKeyInvalid" xml:space="preserve">
     <value>该恢复密钥无法解锁此安装。</value>
   </data>
+  <data name="Errors.KeyRing.ResetNotStored" xml:space="preserve">
+    <value>无法开始重置。请检查 Macro Deck 能否写入其数据文件夹，然后重试。</value>
+  </data>
+  <data name="Errors.KeyRing.ResetNotWithdrawn" xml:space="preserve">
+    <value>无法取消待处理的重置。请检查 Macro Deck 能否写入其数据文件夹，然后重试。现在重新启动会删除数据。</value>
+  </data>
   <data name="Errors.Mcp.ExtensionTokenInvalid" xml:space="preserve">
     <value>此访问令牌已无法使用。请创建新令牌以下载扩展。</value>
   </data>
@@ -15218,6 +15224,33 @@ Macro Deck 是通过 APT 软件源安装的，因此新版本在那里发布后�
   </data>
   <data name="KeyRing.KeystoreRetry.Waiting" xml:space="preserve">
     <value>正在等待机密存储。如果它要求输入密码，请输入。</value>
+  </data>
+  <data name="KeyRing.Reset.Action" xml:space="preserve">
+    <value>重置 Macro Deck</value>
+  </data>
+  <data name="KeyRing.Reset.Cancel" xml:space="preserve">
+    <value>取消重置</value>
+  </data>
+  <data name="KeyRing.Reset.ConfirmMessage" xml:space="preserve">
+    <value>这将永久删除此计算机上的所有本地数据，包括配置文件、设置、插件和已存储的机密。此操作无法撤销。之后 Macro Deck 会从初始设置重新开始。备份会保留，但还原备份仍需要对应的恢复密钥。</value>
+  </data>
+  <data name="KeyRing.Reset.ConfirmTitle" xml:space="preserve">
+    <value>重置 Macro Deck？</value>
+  </data>
+  <data name="KeyRing.Reset.Failed" xml:space="preserve">
+    <value>无法重置 Macro Deck。数据未被更改。请关闭正在使用 Macro Deck 数据文件夹的其他程序，然后重试。</value>
+  </data>
+  <data name="KeyRing.Reset.FailedTitle" xml:space="preserve">
+    <value>重置失败</value>
+  </data>
+  <data name="KeyRing.Reset.PendingTitle" xml:space="preserve">
+    <value>Macro Deck 将被重置</value>
+  </data>
+  <data name="KeyRing.Reset.RestartRequired" xml:space="preserve">
+    <value>正在重新启动 Macro Deck 以完成重置。</value>
+  </data>
+  <data name="KeyRing.Reset.RestartUnsupported" xml:space="preserve">
+    <value>请重新启动 Macro Deck 以完成重置。届时将删除除备份以外的所有本地数据。</value>
   </data>
   <data name="KeyRing.Unlock.Description" xml:space="preserve">
     <value>Macro Deck 无法获取用于解锁你已存储机密的密钥。请输入你的备份恢复密钥以恢复它。</value>

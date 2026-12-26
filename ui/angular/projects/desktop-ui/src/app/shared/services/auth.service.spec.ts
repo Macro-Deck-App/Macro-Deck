@@ -10,6 +10,7 @@ import {
 } from './auth.service';
 import { CROSS_TAB_LOCK_ENVIRONMENT, CrossTabLockEnvironment } from './cross-tab-lock';
 import { DeviceIdentityService } from './device-identity.service';
+import { markResetRequested } from './installation-reset-storage';
 import { ApiService } from '../transport/api.service';
 import { HOST_URL_RESOLVER } from '../transport/host-url';
 import { AuthScope } from '@macro-deck/runtime';
@@ -251,6 +252,34 @@ describe('AuthService', () => {
     await auth.bootstrap();
 
     expect(auth.state()).toBe('setupRequired');
+  });
+
+  it('forgets what the window stored once a requested reset led to a new installation', async () => {
+    const { auth } = configure();
+    localStorage.setItem('md.appearance.themeMode', 'light');
+    markResetRequested(true);
+    mockFetch({
+      '/api/auth/status': () => jsonResponse({ setupComplete: false, authenticated: false }),
+    });
+
+    await auth.bootstrap();
+
+    expect(localStorage.length).toBe(0);
+  });
+
+  it('keeps what the window stored when a requested reset did not happen', async () => {
+    const { auth } = configure();
+    localStorage.setItem('md.appearance.themeMode', 'light');
+    markResetRequested(true);
+    mockFetch({
+      '/api/auth/status': () => jsonResponse({ setupComplete: true, authenticated: true, trusted: true, scope: 'admin' }),
+    });
+
+    await auth.bootstrap();
+
+    expect(localStorage.getItem('md.appearance.themeMode')).toBe('light');
+    localStorage.removeItem('md.appearance.themeMode');
+    markResetRequested(false);
   });
 
   it('treats a transport-trusted status (loopback) as an implicit admin session', async () => {

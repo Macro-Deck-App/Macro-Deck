@@ -14,6 +14,7 @@ import { LocalizationService } from '../localization';
 import { ConnectionDiagnosticsService } from './connection-diagnostics.service';
 import { CROSS_TAB_LOCK_ENVIRONMENT, runExclusively } from './cross-tab-lock';
 import { DeviceIdentityService } from './device-identity.service';
+import { clearStorageAfterReset } from './installation-reset-storage';
 import { shellBridge } from '../../util/shell-bridge';
 
 export type AuthState = 'unknown' | 'setupRequired' | 'loggedOut' | 'authenticated';
@@ -172,6 +173,7 @@ export class AuthService implements OnDestroy {
       }
 
       if (!status.setupComplete) {
+        clearStorageAfterReset();
         this._state.set('setupRequired');
         return;
       }
@@ -507,6 +509,7 @@ export class AuthService implements OnDestroy {
     this._trusted.set(false);
     if (!status.setupComplete) {
       this.clearSession();
+      clearStorageAfterReset();
       this._state.set('setupRequired');
       this.api.disconnect();
       return;

@@ -3069,6 +3069,12 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
   <data name="Errors.KeyRing.RecoveryKeyInvalid" xml:space="preserve">
     <value>Dieser Wiederherstellungsschlüssel entsperrt diese Installation nicht.</value>
   </data>
+  <data name="Errors.KeyRing.ResetNotStored" xml:space="preserve">
+    <value>Das Zurücksetzen konnte nicht gestartet werden. Prüfe, ob Macro Deck in seinen Datenordner schreiben kann, und versuche es erneut.</value>
+  </data>
+  <data name="Errors.KeyRing.ResetNotWithdrawn" xml:space="preserve">
+    <value>Das ausstehende Zurücksetzen konnte nicht abgebrochen werden. Prüfe, ob Macro Deck in seinen Datenordner schreiben kann, und versuche es erneut. Ein Neustart würde jetzt deine Daten löschen.</value>
+  </data>
   <data name="Errors.Mcp.ExtensionTokenInvalid" xml:space="preserve">
     <value>Dieses Zugriffstoken kann nicht mehr verwendet werden. Erstelle ein neues Token, um die Erweiterung herunterzuladen.</value>
   </data>
@@ -15215,6 +15221,33 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
   </data>
   <data name="KeyRing.KeystoreRetry.Waiting" xml:space="preserve">
     <value>Warte auf den Geheimnisspeicher. Wenn er nach seinem Passwort fragt, gib es ein.</value>
+  </data>
+  <data name="KeyRing.Reset.Action" xml:space="preserve">
+    <value>Macro Deck zurücksetzen</value>
+  </data>
+  <data name="KeyRing.Reset.Cancel" xml:space="preserve">
+    <value>Zurücksetzen abbrechen</value>
+  </data>
+  <data name="KeyRing.Reset.ConfirmMessage" xml:space="preserve">
+    <value>Dadurch werden alle lokalen Daten auf diesem Computer dauerhaft gelöscht, auch deine Profile, Einstellungen, Plugins und gespeicherten Geheimnisse. Das kann nicht rückgängig gemacht werden. Danach beginnt Macro Deck wieder mit der Ersteinrichtung. Deine Sicherungen bleiben erhalten, zum Wiederherstellen brauchst du aber weiterhin ihren Wiederherstellungsschlüssel.</value>
+  </data>
+  <data name="KeyRing.Reset.ConfirmTitle" xml:space="preserve">
+    <value>Macro Deck zurücksetzen?</value>
+  </data>
+  <data name="KeyRing.Reset.Failed" xml:space="preserve">
+    <value>Macro Deck konnte nicht zurückgesetzt werden. Deine Daten wurden nicht verändert. Schließe andere Programme, die den Datenordner von Macro Deck verwenden, und versuche es erneut.</value>
+  </data>
+  <data name="KeyRing.Reset.FailedTitle" xml:space="preserve">
+    <value>Zurücksetzen fehlgeschlagen</value>
+  </data>
+  <data name="KeyRing.Reset.PendingTitle" xml:space="preserve">
+    <value>Macro Deck wird zurückgesetzt</value>
+  </data>
+  <data name="KeyRing.Reset.RestartRequired" xml:space="preserve">
+    <value>Macro Deck wird neu gestartet, um das Zurücksetzen abzuschließen.</value>
+  </data>
+  <data name="KeyRing.Reset.RestartUnsupported" xml:space="preserve">
+    <value>Starte Macro Deck neu, um das Zurücksetzen abzuschließen. Dabei werden alle lokalen Daten außer deinen Sicherungen gelöscht.</value>
   </data>
   <data name="KeyRing.Unlock.Description" xml:space="preserve">
     <value>Macro Deck kann den Schlüssel nicht erreichen, der deine gespeicherten Geheimnisse entsperrt. Gib deinen Backup-Wiederherstellungsschlüssel ein, um ihn wiederherzustellen.</value>

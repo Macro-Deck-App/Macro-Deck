@@ -3069,6 +3069,12 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
   <data name="Errors.KeyRing.RecoveryKeyInvalid" xml:space="preserve">
     <value>Die herstelsleutel ontgrendelt deze installatie niet.</value>
   </data>
+  <data name="Errors.KeyRing.ResetNotStored" xml:space="preserve">
+    <value>De reset kon niet worden gestart. Controleer of Macro Deck naar zijn gegevensmap kan schrijven en probeer het opnieuw.</value>
+  </data>
+  <data name="Errors.KeyRing.ResetNotWithdrawn" xml:space="preserve">
+    <value>De geplande reset kon niet worden geannuleerd. Controleer of Macro Deck naar zijn gegevensmap kan schrijven en probeer het opnieuw. Als je nu opnieuw opstart, worden je gegevens verwijderd.</value>
+  </data>
   <data name="Errors.Mcp.ExtensionTokenInvalid" xml:space="preserve">
     <value>Dit toegangstoken kan niet meer worden gebruikt. Maak een nieuw token om de extensie te downloaden.</value>
   </data>
@@ -15218,6 +15224,33 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
   </data>
   <data name="KeyRing.KeystoreRetry.Waiting" xml:space="preserve">
     <value>Wachten op de geheimenopslag. Vraagt die om het wachtwoord, voer het dan in.</value>
+  </data>
+  <data name="KeyRing.Reset.Action" xml:space="preserve">
+    <value>Macro Deck resetten</value>
+  </data>
+  <data name="KeyRing.Reset.Cancel" xml:space="preserve">
+    <value>Reset annuleren</value>
+  </data>
+  <data name="KeyRing.Reset.ConfirmMessage" xml:space="preserve">
+    <value>Hiermee worden alle lokale gegevens op deze computer definitief verwijderd, ook je profielen, instellingen, plug-ins en opgeslagen geheimen. Dit kan niet ongedaan worden gemaakt. Daarna begint Macro Deck opnieuw met de eerste configuratie. Je back-ups blijven bewaard, maar om er een te herstellen heb je nog steeds de bijbehorende herstelsleutel nodig.</value>
+  </data>
+  <data name="KeyRing.Reset.ConfirmTitle" xml:space="preserve">
+    <value>Macro Deck resetten?</value>
+  </data>
+  <data name="KeyRing.Reset.Failed" xml:space="preserve">
+    <value>Macro Deck kon niet worden gereset. Je gegevens zijn niet gewijzigd. Sluit andere programma's die de gegevensmap van Macro Deck gebruiken en probeer het opnieuw.</value>
+  </data>
+  <data name="KeyRing.Reset.FailedTitle" xml:space="preserve">
+    <value>Resetten mislukt</value>
+  </data>
+  <data name="KeyRing.Reset.PendingTitle" xml:space="preserve">
+    <value>Macro Deck wordt gereset</value>
+  </data>
+  <data name="KeyRing.Reset.RestartRequired" xml:space="preserve">
+    <value>Macro Deck wordt opnieuw gestart om de reset af te ronden.</value>
+  </data>
+  <data name="KeyRing.Reset.RestartUnsupported" xml:space="preserve">
+    <value>Start Macro Deck opnieuw op om de reset af te ronden. Alle lokale gegevens behalve je back-ups worden dan verwijderd.</value>
   </data>
   <data name="KeyRing.Unlock.Description" xml:space="preserve">
     <value>Macro Deck kan de sleutel die je opgeslagen geheimen ontgrendelt niet bereiken. Voer je back-upherstelsleutel in om hem te herstellen.</value>

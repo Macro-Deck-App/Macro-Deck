@@ -3069,6 +3069,12 @@ This portable copy does not update itself. Download the portable ZIP from the Ma
   <data name="Errors.KeyRing.RecoveryKeyInvalid" xml:space="preserve">
     <value>That recovery key does not unlock this installation.</value>
   </data>
+  <data name="Errors.KeyRing.ResetNotStored" xml:space="preserve">
+    <value>The reset could not be started. Check that Macro Deck can write to its data folder, then try again.</value>
+  </data>
+  <data name="Errors.KeyRing.ResetNotWithdrawn" xml:space="preserve">
+    <value>The pending reset could not be cancelled. Check that Macro Deck can write to its data folder, then try again. Restarting now would delete your data.</value>
+  </data>
   <data name="Errors.Mcp.ExtensionTokenInvalid" xml:space="preserve">
     <value>This access token can no longer be used. Create a new token to download the extension.</value>
   </data>
@@ -15220,6 +15226,33 @@ This portable copy does not update itself. Download the portable ZIP from the Ma
   </data>
   <data name="KeyRing.KeystoreRetry.Waiting" xml:space="preserve">
     <value>Waiting for the secret storage. If it asks for its password, enter it.</value>
+  </data>
+  <data name="KeyRing.Reset.Action" xml:space="preserve">
+    <value>Reset Macro Deck</value>
+  </data>
+  <data name="KeyRing.Reset.Cancel" xml:space="preserve">
+    <value>Cancel reset</value>
+  </data>
+  <data name="KeyRing.Reset.ConfirmMessage" xml:space="preserve">
+    <value>This permanently deletes all local data on this computer, including your profiles, settings, plugins and stored secrets. It cannot be undone. Macro Deck then starts over with the initial setup. Your backups are kept, but restoring one still needs its recovery key.</value>
+  </data>
+  <data name="KeyRing.Reset.ConfirmTitle" xml:space="preserve">
+    <value>Reset Macro Deck?</value>
+  </data>
+  <data name="KeyRing.Reset.Failed" xml:space="preserve">
+    <value>Macro Deck could not be reset. Your data was not changed. Close other programs that use the Macro Deck data folder, then try again.</value>
+  </data>
+  <data name="KeyRing.Reset.FailedTitle" xml:space="preserve">
+    <value>Reset failed</value>
+  </data>
+  <data name="KeyRing.Reset.PendingTitle" xml:space="preserve">
+    <value>Macro Deck will be reset</value>
+  </data>
+  <data name="KeyRing.Reset.RestartRequired" xml:space="preserve">
+    <value>Restarting Macro Deck to finish the reset.</value>
+  </data>
+  <data name="KeyRing.Reset.RestartUnsupported" xml:space="preserve">
+    <value>Restart Macro Deck to finish the reset. All local data except your backups is deleted then.</value>
   </data>
   <data name="KeyRing.Unlock.Description" xml:space="preserve">
     <value>Macro Deck cannot reach the key that unlocks your stored secrets. Enter your backup recovery key to restore it.</value>

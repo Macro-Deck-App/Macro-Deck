@@ -9,6 +9,7 @@ namespace MacroDeckHost.Application.Notifications;
 public sealed class RestoreFailureNotifier : IRestoreFailureNotifier
 {
 	public const string DedupeKey = "backup.restoreNotApplied";
+	public const string ResetDedupeKey = "installation.resetFailed";
 
 	private readonly HostSession _session;
 	private readonly IApplicationRestartService _restart;
@@ -32,12 +33,29 @@ public sealed class RestoreFailureNotifier : IRestoreFailureNotifier
 
 	public async Task NotifyIfFailed(CancellationToken cancellationToken = default)
 	{
-		if (_session.RestoreFailure == RestoreFailure.None)
+		if (_session.RestoreFailure == RestoreFailure.None && !_session.ResetFailed)
 		{
 			return;
 		}
 
 		var culture = (await _preferences.GetLocalization()).Culture;
+		if (_session.ResetFailed)
+		{
+			_notifications.Raise(new UserNotificationDraft
+			{
+				Severity = UserNotificationSeverity.Error,
+				Kind = UserNotificationKind.General,
+				Title = _localization.Resolve(AppStrings.KeyRing.Reset.FailedTitle(), culture),
+				Message = _localization.Resolve(AppStrings.KeyRing.Reset.Failed(), culture),
+				DedupeKey = ResetDedupeKey
+			});
+		}
+
+		if (_session.RestoreFailure == RestoreFailure.None)
+		{
+			return;
+		}
+
 		var incomplete = _session.RestoreFailure == RestoreFailure.RollbackIncomplete;
 
 		_notifications.Raise(new UserNotificationDraft

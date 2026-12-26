@@ -3069,6 +3069,12 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
   <data name="Errors.KeyRing.RecoveryKeyInvalid" xml:space="preserve">
     <value>Kunci pemulihan itu tidak membuka instalasi ini.</value>
   </data>
+  <data name="Errors.KeyRing.ResetNotStored" xml:space="preserve">
+    <value>Pengaturan ulang tidak dapat dimulai. Pastikan Macro Deck dapat menulis ke folder datanya, lalu coba lagi.</value>
+  </data>
+  <data name="Errors.KeyRing.ResetNotWithdrawn" xml:space="preserve">
+    <value>Pengaturan ulang yang tertunda tidak dapat dibatalkan. Pastikan Macro Deck dapat menulis ke folder datanya, lalu coba lagi. Memulai ulang sekarang akan menghapus data.</value>
+  </data>
   <data name="Errors.Mcp.ExtensionTokenInvalid" xml:space="preserve">
     <value>Token akses ini tidak dapat digunakan lagi. Buat token baru untuk mengunduh ekstensi.</value>
   </data>
@@ -15218,6 +15224,33 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
   </data>
   <data name="KeyRing.KeystoreRetry.Waiting" xml:space="preserve">
     <value>Menunggu penyimpanan rahasia. Jika kata sandinya diminta, masukkan.</value>
+  </data>
+  <data name="KeyRing.Reset.Action" xml:space="preserve">
+    <value>Atur ulang Macro Deck</value>
+  </data>
+  <data name="KeyRing.Reset.Cancel" xml:space="preserve">
+    <value>Batalkan pengaturan ulang</value>
+  </data>
+  <data name="KeyRing.Reset.ConfirmMessage" xml:space="preserve">
+    <value>Tindakan ini menghapus semua data lokal di komputer ini secara permanen, termasuk profil, pengaturan, plugin, dan rahasia tersimpan. Tindakan ini tidak dapat dibatalkan. Setelah itu Macro Deck dimulai lagi dari penyiapan awal. Cadangan tetap disimpan, tetapi pemulihannya tetap memerlukan kunci pemulihan masing-masing.</value>
+  </data>
+  <data name="KeyRing.Reset.ConfirmTitle" xml:space="preserve">
+    <value>Atur ulang Macro Deck?</value>
+  </data>
+  <data name="KeyRing.Reset.Failed" xml:space="preserve">
+    <value>Macro Deck tidak dapat diatur ulang. Data tidak berubah. Tutup program lain yang menggunakan folder data Macro Deck, lalu coba lagi.</value>
+  </data>
+  <data name="KeyRing.Reset.FailedTitle" xml:space="preserve">
+    <value>Pengaturan ulang gagal</value>
+  </data>
+  <data name="KeyRing.Reset.PendingTitle" xml:space="preserve">
+    <value>Macro Deck akan diatur ulang</value>
+  </data>
+  <data name="KeyRing.Reset.RestartRequired" xml:space="preserve">
+    <value>Memulai ulang Macro Deck untuk menyelesaikan pengaturan ulang.</value>
+  </data>
+  <data name="KeyRing.Reset.RestartUnsupported" xml:space="preserve">
+    <value>Mulai ulang Macro Deck untuk menyelesaikan pengaturan ulang. Semua data lokal selain cadangan akan dihapus saat itu.</value>
   </data>
   <data name="KeyRing.Unlock.Description" xml:space="preserve">
     <value>Macro Deck tidak dapat mengakses kunci yang membuka rahasia tersimpan Anda. Masukkan kunci pemulihan cadangan untuk memulihkannya.</value>

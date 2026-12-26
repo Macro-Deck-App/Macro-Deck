@@ -3070,6 +3070,12 @@ Esta copia portátil no se actualiza sola. Descarga el ZIP portátil desde el si
   <data name="Errors.KeyRing.RecoveryKeyInvalid" xml:space="preserve">
     <value>Esa clave de recuperación no desbloquea esta instalación.</value>
   </data>
+  <data name="Errors.KeyRing.ResetNotStored" xml:space="preserve">
+    <value>No se pudo iniciar el restablecimiento. Comprueba que Macro Deck pueda escribir en su carpeta de datos e inténtalo de nuevo.</value>
+  </data>
+  <data name="Errors.KeyRing.ResetNotWithdrawn" xml:space="preserve">
+    <value>No se pudo cancelar el restablecimiento pendiente. Comprueba que Macro Deck pueda escribir en su carpeta de datos e inténtalo de nuevo. Si lo reinicias ahora, se eliminarán tus datos.</value>
+  </data>
   <data name="Errors.Mcp.ExtensionTokenInvalid" xml:space="preserve">
     <value>Este token de acceso ya no se puede usar. Crea un token nuevo para descargar la extensión.</value>
   </data>
@@ -15217,6 +15223,33 @@ Esta copia portátil no se actualiza sola. Descarga el ZIP portátil desde el si
   </data>
   <data name="KeyRing.KeystoreRetry.Waiting" xml:space="preserve">
     <value>Esperando al almacenamiento de secretos. Si pide su contraseña, introdúcela.</value>
+  </data>
+  <data name="KeyRing.Reset.Action" xml:space="preserve">
+    <value>Restablecer Macro Deck</value>
+  </data>
+  <data name="KeyRing.Reset.Cancel" xml:space="preserve">
+    <value>Cancelar restablecimiento</value>
+  </data>
+  <data name="KeyRing.Reset.ConfirmMessage" xml:space="preserve">
+    <value>Se eliminan de forma permanente todos los datos locales de este equipo, incluidos tus perfiles, ajustes, plugins y secretos guardados. No se puede deshacer. Después, Macro Deck vuelve a empezar con la configuración inicial. Tus copias de seguridad se conservan, pero para restaurar una sigue haciendo falta su clave de recuperación.</value>
+  </data>
+  <data name="KeyRing.Reset.ConfirmTitle" xml:space="preserve">
+    <value>¿Restablecer Macro Deck?</value>
+  </data>
+  <data name="KeyRing.Reset.Failed" xml:space="preserve">
+    <value>No se pudo restablecer Macro Deck. Tus datos no han cambiado. Cierra otros programas que usen la carpeta de datos de Macro Deck e inténtalo de nuevo.</value>
+  </data>
+  <data name="KeyRing.Reset.FailedTitle" xml:space="preserve">
+    <value>Error al restablecer</value>
+  </data>
+  <data name="KeyRing.Reset.PendingTitle" xml:space="preserve">
+    <value>Macro Deck se restablecerá</value>
+  </data>
+  <data name="KeyRing.Reset.RestartRequired" xml:space="preserve">
+    <value>Reiniciando Macro Deck para terminar el restablecimiento.</value>
+  </data>
+  <data name="KeyRing.Reset.RestartUnsupported" xml:space="preserve">
+    <value>Reinicia Macro Deck para terminar el restablecimiento. Se eliminarán todos los datos locales excepto tus copias de seguridad.</value>
   </data>
   <data name="KeyRing.Unlock.Description" xml:space="preserve">
     <value>Macro Deck no puede acceder a la clave que desbloquea tus secretos guardados. Introduce tu clave de recuperación de la copia de seguridad para restaurarla.</value>

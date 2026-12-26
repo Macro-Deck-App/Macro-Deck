@@ -22,6 +22,7 @@ public sealed partial class CompanionAppService : IDisposable
 	public const string PackageName = "app.macrodeck.companion";
 	public const string AutoUpdateKey = "companionApp.autoUpdate";
 	public const int MinimumSdkLevel = 23;
+	public const string DirectoryName = "companion-app";
 
 	internal static readonly TimeSpan RefreshInterval = TimeSpan.FromHours(6);
 	internal static readonly TimeSpan StaleAfter = TimeSpan.FromMinutes(15);
@@ -607,7 +608,7 @@ public sealed partial class CompanionAppService : IDisposable
 		CompanionAppRelease release,
 		CancellationToken cancellationToken)
 	{
-		var directory = Path.Combine(_paths.DataRootDirectory, "companion-app");
+		var directory = Path.Combine(_paths.DataRootDirectory, DirectoryName);
 		var path = Path.Combine(directory,
 			$"macro-deck-companion-{release.VersionCode.ToString(CultureInfo.InvariantCulture)}.apk");
 		try

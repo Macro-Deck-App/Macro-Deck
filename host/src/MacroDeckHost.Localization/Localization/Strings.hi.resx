@@ -3069,6 +3069,12 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
   <data name="Errors.KeyRing.RecoveryKeyInvalid" xml:space="preserve">
     <value>यह रिकवरी कुंजी इस इंस्टॉलेशन को अनलॉक नहीं करती।</value>
   </data>
+  <data name="Errors.KeyRing.ResetNotStored" xml:space="preserve">
+    <value>रीसेट शुरू नहीं किया जा सका। जाँचें कि Macro Deck अपने डेटा फ़ोल्डर में लिख सकता है और फिर से कोशिश करें।</value>
+  </data>
+  <data name="Errors.KeyRing.ResetNotWithdrawn" xml:space="preserve">
+    <value>लंबित रीसेट रद्द नहीं किया जा सका। जाँचें कि Macro Deck अपने डेटा फ़ोल्डर में लिख सकता है और फिर से कोशिश करें। अभी पुनः आरंभ करने पर आपका डेटा हट जाएगा।</value>
+  </data>
   <data name="Errors.Mcp.ExtensionTokenInvalid" xml:space="preserve">
     <value>इस ऐक्सेस टोकन का अब उपयोग नहीं किया जा सकता। एक्सटेंशन डाउनलोड करने के लिए नया टोकन बनाएँ।</value>
   </data>
@@ -15218,6 +15224,33 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
   </data>
   <data name="KeyRing.KeystoreRetry.Waiting" xml:space="preserve">
     <value>सीक्रेट स्टोरेज की प्रतीक्षा की जा रही है। अगर यह अपना पासवर्ड माँगे, तो उसे दर्ज करें।</value>
+  </data>
+  <data name="KeyRing.Reset.Action" xml:space="preserve">
+    <value>Macro Deck रीसेट करें</value>
+  </data>
+  <data name="KeyRing.Reset.Cancel" xml:space="preserve">
+    <value>रीसेट रद्द करें</value>
+  </data>
+  <data name="KeyRing.Reset.ConfirmMessage" xml:space="preserve">
+    <value>इससे इस कंप्यूटर का सारा स्थानीय डेटा स्थायी रूप से हट जाएगा, जिसमें प्रोफ़ाइल, सेटिंग्स, प्लगइन और सहेजे गए सीक्रेट शामिल हैं। इसे पूर्ववत नहीं किया जा सकता। इसके बाद Macro Deck शुरुआती सेटअप से फिर शुरू होगा। आपके बैकअप बने रहेंगे, लेकिन उन्हें पुनर्स्थापित करने के लिए उनकी रिकवरी कुंजी अब भी चाहिए।</value>
+  </data>
+  <data name="KeyRing.Reset.ConfirmTitle" xml:space="preserve">
+    <value>Macro Deck रीसेट करें?</value>
+  </data>
+  <data name="KeyRing.Reset.Failed" xml:space="preserve">
+    <value>Macro Deck को रीसेट नहीं किया जा सका। आपका डेटा नहीं बदला है। Macro Deck के डेटा फ़ोल्डर का उपयोग करने वाले अन्य प्रोग्राम बंद करें और फिर से कोशिश करें।</value>
+  </data>
+  <data name="KeyRing.Reset.FailedTitle" xml:space="preserve">
+    <value>रीसेट विफल रहा</value>
+  </data>
+  <data name="KeyRing.Reset.PendingTitle" xml:space="preserve">
+    <value>Macro Deck रीसेट किया जाएगा</value>
+  </data>
+  <data name="KeyRing.Reset.RestartRequired" xml:space="preserve">
+    <value>रीसेट पूरा करने के लिए Macro Deck पुनः आरंभ हो रहा है।</value>
+  </data>
+  <data name="KeyRing.Reset.RestartUnsupported" xml:space="preserve">
+    <value>रीसेट पूरा करने के लिए Macro Deck को पुनः आरंभ करें। तब आपके बैकअप को छोड़कर सारा स्थानीय डेटा हटा दिया जाएगा।</value>
   </data>
   <data name="KeyRing.Unlock.Description" xml:space="preserve">
     <value>Macro Deck उस कुंजी तक नहीं पहुँच सकता जो आपके सहेजे गए सीक्रेट को अनलॉक करती है। उसे पुनर्स्थापित करने के लिए अपनी बैकअप रिकवरी कुंजी दर्ज करें।</value>

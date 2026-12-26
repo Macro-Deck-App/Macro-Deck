@@ -1,11 +1,38 @@
-@if (deadEnd()) {
-  <shared-modal [showHeader]="false" [closeOnOverlay]="false" [showFooter]="false" size="small">
+@if (resetPending()) {
+  <shared-modal [showHeader]="false" [closeOnOverlay]="false" [showFooter]="!resetRestarting()" size="small">
+    <div class="gate">
+      <h2 class="gate__heading">{{ appStrings.KeyRing.Reset.PendingTitle | translate }}</h2>
+      <p class="gate__desc" role="status">
+        {{ (resetRestarting()
+              ? appStrings.KeyRing.Reset.RestartRequired
+              : appStrings.KeyRing.Reset.RestartUnsupported) | translate }}
+      </p>
+      @if (bannerMessage(); as message) {
+        <shared-error-banner [message]="message" (dismiss)="dismissBanner()" />
+      }
+    </div>
+    <div modal-footer>
+      <shared-button variant="secondary" [disabled]="resetBusy()" [loading]="resetBusy()" (click)="withdrawReset()">
+        {{ appStrings.KeyRing.Reset.Cancel | translate }}
+      </shared-button>
+    </div>
+  </shared-modal>
+} @else if (deadEnd()) {
+  <shared-modal [showHeader]="false" [closeOnOverlay]="false" size="small">
     <div class="gate">
       <h2 class="gate__heading">{{ appStrings.KeyRing.Unlock.Title | translate }}</h2>
       <p class="gate__desc gate__desc--warning">
         <span class="icon icon-alert-triangle icon-sm" aria-hidden="true"></span>
         <span>{{ appStrings.KeyRing.Unlock.Reason.EscrowMissing | translate }}</span>
       </p>
+      @if (bannerMessage(); as message) {
+        <shared-error-banner [message]="message" (dismiss)="dismissBanner()" />
+      }
+    </div>
+    <div modal-footer>
+      <shared-button variant="danger" [disabled]="resetBusy()" [loading]="resetBusy()" (click)="askForReset()">
+        {{ appStrings.KeyRing.Reset.Action | translate }}
+      </shared-button>
     </div>
   </shared-modal>
 } @else if (result(); as unlocked) {
@@ -49,11 +76,23 @@
     [confirmLabel]="appStrings.KeyRing.Unlock.Submit | translate"
     [invalidMessage]="appStrings.Errors.KeyRing.RecoveryKeyInvalid | translate"
     [invalid]="invalid()"
-    [submitting]="submitting()"
+    [submitting]="submitting() || resetBusy()"
+    [secondaryLabel]="appStrings.KeyRing.Reset.Action | translate"
     [bannerMessage]="bannerMessage()"
     [showCancel]="canReturnToKeystore()"
     [closeOnOverlay]="false"
     (cancelled)="returnToKeystore()"
+    (secondary)="askForReset()"
     (bannerDismissed)="dismissBanner()"
     (submitted)="submit($event)" />
+}
+
+@if (confirmingReset()) {
+  <shared-confirmation-modal
+    [heading]="appStrings.KeyRing.Reset.ConfirmTitle | translate"
+    [message]="appStrings.KeyRing.Reset.ConfirmMessage | translate"
+    [confirmText]="appStrings.KeyRing.Reset.Action | translate"
+    [danger]="true"
+    (confirm)="confirmReset()"
+    (cancel)="cancelResetConfirmation()" />
 }

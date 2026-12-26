@@ -23,9 +23,17 @@ public class RestoreFailureNotifierTests
 		}
 	}
 
-	private static UserNotificationStore Notify(RestoreFailure failure, string culture = "en")
+	private static UserNotificationStore Notify(
+		RestoreFailure failure,
+		string culture = "en",
+		bool resetFailed = false)
 	{
 		var session = new HostSession();
+		if (resetFailed)
+		{
+			session.MarkResetFailed();
+		}
+
 		session.MarkRestoreFailed(failure);
 		var store = new UserNotificationStore();
 
@@ -45,6 +53,19 @@ public class RestoreFailureNotifierTests
 	public void Nothing_is_raised_after_a_start_without_a_failed_restore()
 	{
 		Assert.That(Notify(RestoreFailure.None).Snapshot(), Is.Empty);
+	}
+
+	[Test]
+	public void A_failed_reset_tells_the_user_that_the_data_is_unchanged()
+	{
+		var notification = Notify(RestoreFailure.None, resetFailed: true).Snapshot().Single();
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(notification.Severity, Is.EqualTo(UserNotificationSeverity.Error));
+			Assert.That(notification.Title, Is.EqualTo("Reset failed"));
+			Assert.That(notification.Message, Does.Contain("Your data was not changed"));
+		});
 	}
 
 	[Test]

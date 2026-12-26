@@ -29,6 +29,9 @@
   </div>
 
   <div modal-footer>
+    @if (secondaryLabel) {
+      <shared-button class="rkp-secondary" variant="danger-ghost" [disabled]="submitting" (click)="secondary.emit()">{{ secondaryLabel }}</shared-button>
+    }
     @if (showCancel) {
       <shared-button variant="secondary" [disabled]="submitting" (click)="onCancel()">{{ 'macrodeck:Common.Cancel' | translate }}</shared-button>
     }
