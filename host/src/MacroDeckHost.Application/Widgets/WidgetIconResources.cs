@@ -145,6 +145,7 @@ public sealed class WidgetIconResources : IWidgetIconResources
 					target.Reference,
 					WidgetIconRenditions.DefaultSize,
 					maxBytes,
+					limit == WidgetIconLimit.Host,
 					cancellationToken)
 				.ConfigureAwait(false);
 

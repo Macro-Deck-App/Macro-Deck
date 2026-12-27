@@ -13,6 +13,8 @@ namespace MacroDeckHost.Application.Widgets.Icons;
 /// </summary>
 public sealed class IconPackWidgetIconSource : IWidgetIconSource
 {
+	private const string GifFormatName = "GIF";
+
 	private readonly IIconPackCache _iconPackCache;
 	private readonly IServiceScopeFactory _scopeFactory;
 
@@ -32,6 +34,13 @@ public sealed class IconPackWidgetIconSource : IWidgetIconSource
 		}
 
 		return IconImageVersion.Of(icon, icon.AppearanceOfId is null ? _iconPackCache.GetAppearances(icon.Id) : []);
+	}
+
+	public bool LosesTransparencyAsGif(string reference)
+	{
+		return Guid.TryParse(reference, out var id)
+			&& _iconPackCache.GetIconById(id) is { IsAnimated: true } icon
+			&& !string.Equals(icon.OriginalFormat, GifFormatName, StringComparison.OrdinalIgnoreCase);
 	}
 
 	public async Task<WidgetIconImage?> GetImageAsync(

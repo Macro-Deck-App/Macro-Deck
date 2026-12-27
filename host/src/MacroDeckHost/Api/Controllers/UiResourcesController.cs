@@ -1,5 +1,7 @@
 using System.Globalization;
 using MacroDeckHost.Api.Support;
+using MacroDeckHost.Application.Auth;
+using MacroDeckHost.Application.Persistence.Repositories;
 using MacroDeckHost.Application.Plugins.IconPacks;
 using MacroDeckHost.Application.Ui.Resources;
 using MacroDeckHost.Application.Widgets;
@@ -14,22 +16,26 @@ namespace MacroDeckHost.Api.Controllers;
 public class UiResourcesController : ControllerBase
 {
 	private const string LegacyFormat = "legacy";
+	private const string WebpMediaType = "image/webp";
 
 	private readonly IUiResourceStore _resources;
 	private readonly IPluginIconUiResources? _pluginIcons;
 	private readonly IIconUiResourceRenditions? _sizedIcons;
 	private readonly IUiResourceImageFallback? _imageFallback;
+	private readonly IDeviceRepository? _devices;
 
 	public UiResourcesController(
 		IUiResourceStore resources,
 		IPluginIconUiResources? pluginIcons = null,
 		IIconUiResourceRenditions? sizedIcons = null,
-		IUiResourceImageFallback? imageFallback = null)
+		IUiResourceImageFallback? imageFallback = null,
+		IDeviceRepository? devices = null)
 	{
 		_resources = resources;
 		_pluginIcons = pluginIcons;
 		_sizedIcons = sizedIcons;
 		_imageFallback = imageFallback;
+		_devices = devices;
 	}
 
 	[HttpGet("{resourceId}")]
@@ -51,7 +57,7 @@ public class UiResourcesController : ControllerBase
 		Response.Headers.Append("X-Content-Type-Options", "nosniff");
 		Response.Headers.ContentSecurityPolicy = "default-src 'none'; style-src 'unsafe-inline'; sandbox";
 
-		if (await FindSized(resourceId, size, cancellationToken) is { } sized)
+		if (await FindIconRendition(resourceId, resource, size, format, cancellationToken) is { } sized)
 		{
 			return ServeSized(sized, resource, version);
 		}
@@ -88,9 +94,7 @@ public class UiResourcesController : ControllerBase
 		string? format,
 		CancellationToken cancellationToken)
 	{
-		if (_imageFallback is null
-			|| !string.Equals(format, LegacyFormat, StringComparison.Ordinal)
-			|| !string.Equals(resource.MediaType, "image/webp", StringComparison.OrdinalIgnoreCase))
+		if (_imageFallback is null || !IsLegacy(format) || !IsWebp(resource))
 		{
 			return resource;
 		}
@@ -133,9 +137,45 @@ public class UiResourcesController : ControllerBase
 		return File(content.Content.ToArray(), content.MediaType);
 	}
 
+	private async Task<SizedIconResource?> FindIconRendition(
+		string resourceId,
+		UiResourceContent resource,
+		string? size,
+		string? format,
+		CancellationToken cancellationToken)
+	{
+		var sized = await FindSized(resourceId, size, false, cancellationToken);
+		if (!IsWebp(sized?.Content ?? resource)
+			|| !IsLegacy(format) && await RequesterPlaysAnimatedWebp())
+		{
+			return sized;
+		}
+
+		return await FindSized(resourceId, size, true, cancellationToken) ?? sized;
+	}
+
+	private async Task<bool> RequesterPlaysAnimatedWebp()
+	{
+		return _devices is null
+			|| !Guid.TryParse(User.FindFirst(AuthDefaults.DeviceClaim)?.Value, out var deviceId)
+			|| await _devices.GetById(deviceId) is not { } device
+			|| AnimatedWebpSupport.IsPlayedBy(device.ClientType, device.Platform);
+	}
+
+	private static bool IsLegacy(string? format)
+	{
+		return string.Equals(format, LegacyFormat, StringComparison.Ordinal);
+	}
+
+	private static bool IsWebp(UiResourceContent resource)
+	{
+		return string.Equals(resource.MediaType, WebpMediaType, StringComparison.OrdinalIgnoreCase);
+	}
+
 	private async Task<SizedIconResource?> FindSized(
 		string resourceId,
 		string? size,
+		bool gifAnimations,
 		CancellationToken cancellationToken)
 	{
 		if (_sizedIcons is null)
@@ -146,12 +186,16 @@ public class UiResourcesController : ControllerBase
 		var context = IconAppearanceContextQuery.FromRequest(HttpContext);
 		if (int.TryParse(size, NumberStyles.None, CultureInfo.InvariantCulture, out var requested) && requested > 0)
 		{
-			return await _sizedIcons.TryGetAsync(resourceId, requested, cancellationToken, context);
+			return await _sizedIcons.TryGetAsync(resourceId, requested, cancellationToken, context, gifAnimations);
 		}
 
-		return context.IsEmpty
+		return context.IsEmpty && !gifAnimations
 			? null
-			: await _sizedIcons.TryGetAsync(resourceId, WidgetIconRenditions.DefaultSize, cancellationToken, context);
+			: await _sizedIcons.TryGetAsync(resourceId,
+				WidgetIconRenditions.DefaultSize,
+				cancellationToken,
+				context,
+				gifAnimations);
 	}
 
 	private async Task<UiResourceContent?> Find(string resourceId, CancellationToken cancellationToken)

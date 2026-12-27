@@ -34,18 +34,15 @@ public static class WidgetIconRenditions
 	public static Task<WidgetIconRendition> ProduceAsync(
 		IWidgetIconSource source,
 		string reference,
+		bool webpAnimations,
 		CancellationToken cancellationToken)
 	{
-		return ProduceAsync(source, reference, DefaultSize, cancellationToken);
-	}
-
-	public static Task<WidgetIconRendition> ProduceAsync(
-		IWidgetIconSource source,
-		string reference,
-		int size,
-		CancellationToken cancellationToken)
-	{
-		return ProduceAsync(source, reference, size, ProtocolLimits.MaxUiResourceBytes, cancellationToken);
+		return ProduceAsync(source,
+			reference,
+			DefaultSize,
+			ProtocolLimits.MaxUiResourceBytes,
+			webpAnimations,
+			cancellationToken);
 	}
 
 	public static async Task<WidgetIconRendition> ProduceAsync(
@@ -53,14 +50,16 @@ public static class WidgetIconRenditions
 		string reference,
 		int size,
 		int maxBytes,
+		bool webpAnimations,
 		CancellationToken cancellationToken)
 	{
-		// Never WebP: one rendition goes to every client and Safari before 14 draws WebP blank. An animated
-		// GIF over maxBytes steps down in size and finally to its first frame.
+		// Stills are never WebP, which Safari before 14 draws blank. An animation over maxBytes steps down
+		// in size and finally to its first frame.
+		var acceptWebp = webpAnimations && source.LosesTransparencyAsGif(reference);
 		foreach (var (candidate, staticFrame) in Candidates(Bucket(size)))
 		{
 			var image = await source
-				.GetImageAsync(reference, candidate, false, staticFrame, cancellationToken)
+				.GetImageAsync(reference, candidate, acceptWebp, staticFrame, cancellationToken)
 				.ConfigureAwait(false);
 
 			if (image is null)

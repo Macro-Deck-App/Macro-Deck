@@ -27,6 +27,11 @@ public class WidgetIconResourcesTests
 			return null;
 		}
 
+		public bool LosesTransparencyAsGif(string reference)
+		{
+			return true;
+		}
+
 		public Task<WidgetIconImage?> GetImageAsync(
 			string reference,
 			int size,

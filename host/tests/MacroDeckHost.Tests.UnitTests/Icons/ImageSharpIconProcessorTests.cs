@@ -4,6 +4,7 @@ using MacroDeckHost.Infrastructure.Icons;
 using Serilog;
 using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.Formats.Gif;
+using SixLabors.ImageSharp.Formats.Png;
 using SixLabors.ImageSharp.PixelFormats;
 
 namespace MacroDeckHost.Tests.UnitTests.Icons;
@@ -117,6 +118,28 @@ public class ImageSharpIconProcessorTests
 			var delay = master.Frames[0].Metadata.GetWebpMetadata().FrameDelay;
 			Assert.That(delay, Is.EqualTo(200), "frame delay should be 20cs = 200ms");
 		});
+	}
+
+	[Test]
+	public async Task Process_AnimatedPng_KeepsFrameDelaysLoopCountAndTransparency()
+	{
+		var png = await CreateAnimatedPng(300, [new Rational(7, 100), new Rational(470, 1000)], 3);
+
+		var result = await _processor.Process(new MemoryStream(png), "animated.png", CancellationToken.None);
+
+		Assert.That(result.Success, Is.True, result.ErrorMessage);
+		Assert.That(result.Data!.OriginalFormat, Is.EqualTo("PNG"));
+		foreach (var rendition in result.Data.Variants.Values.Append(result.Data.MasterWebp))
+		{
+			using var image = Image.Load<Rgba32>(rendition);
+			Assert.Multiple(() =>
+			{
+				Assert.That(image.Frames.Select(frame => frame.Metadata.GetWebpMetadata().FrameDelay),
+					Is.EqualTo(new uint[] { 70, 470 }));
+				Assert.That(image.Metadata.GetWebpMetadata().RepeatCount, Is.EqualTo(3));
+				Assert.That(image[10, 10].A, Is.EqualTo(100).Within(2));
+			});
+		}
 	}
 
 	[Test]
@@ -353,6 +376,28 @@ public class ImageSharpIconProcessorTests
 	private static async Task<byte[]> CreatePng(int width, int height, Rgba32? color = null)
 	{
 		using var image = new Image<Rgba32>(width, height, color ?? new Rgba32(0, 128, 255, 255));
+		using var stream = new MemoryStream();
+		await image.SaveAsPngAsync(stream);
+		return stream.ToArray();
+	}
+
+	private static async Task<byte[]> CreateAnimatedPng(int edge, Rational[] delays, uint plays)
+	{
+		using var image = new Image<Rgba32>(edge, edge, new Rgba32(255, 0, 0, 100));
+		for (var i = 1; i < delays.Length; i++)
+		{
+			using var frame = new Image<Rgba32>(edge, edge, new Rgba32(0, 255, 0, 100));
+			image.Frames.AddFrame(frame.Frames.RootFrame);
+		}
+
+		image.Metadata.GetPngMetadata().RepeatCount = plays;
+		for (var i = 0; i < delays.Length; i++)
+		{
+			var metadata = image.Frames[i].Metadata.GetPngMetadata();
+			metadata.FrameDelay = delays[i];
+			metadata.BlendMethod = PngBlendMethod.Source;
+		}
+
 		using var stream = new MemoryStream();
 		await image.SaveAsPngAsync(stream);
 		return stream.ToArray();

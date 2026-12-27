@@ -22,6 +22,8 @@ public interface IWidgetIconSource
 	/// </summary>
 	string? GetVersion(string reference);
 
+	bool LosesTransparencyAsGif(string reference);
+
 	/// <summary>
 	/// Reads <paramref name="reference" />'s image at (up to) <paramref name="size" />, or its first
 	/// frame alone when <paramref name="staticFrame" /> is set and the icon is animated. <c>null</c> when

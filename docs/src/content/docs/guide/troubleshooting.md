@@ -802,9 +802,19 @@ look different from an image editor:
 - A frame stored as 10 ms or less shows for 100 ms, as in every web browser. An animation saved with
   frames "as fast as possible" therefore plays slower than the editor shows it. Save it with frames of
   20 ms or longer.
-- Buttons show an animated icon as a GIF, which counts time in hundredths of a second. Frames shorter
-  than 20 ms, such as in an animation of 60 frames per second, are combined: the animation keeps its
-  length but shows fewer frames.
+- A GIF counts time in hundredths of a second. Where Macro Deck shows an animated icon as a GIF, frames
+  shorter than 20 ms, such as in an animation of 60 frames per second, are combined: the animation keeps
+  its length but shows fewer frames. This concerns icons imported as a GIF, the Companion app on Android 6
+  to 8 and browsers that cannot show WebP pictures.
+
+An animated PNG imported with an older version of Macro Deck may play at the wrong speed, because its
+timing was not kept. Import it again to fix that.
+
+## An animated icon has hard edges or missing parts
+
+A GIF pixel is either solid or fully transparent, so soft shadows, glows and faint parts are lost in it. To
+keep them, import the animation as an animated PNG or WebP. The Companion app on Android 6 to 8 and
+browsers that cannot show WebP pictures, such as Safari before iOS 14, still get a GIF.
 
 ## An AI client cannot connect
 
