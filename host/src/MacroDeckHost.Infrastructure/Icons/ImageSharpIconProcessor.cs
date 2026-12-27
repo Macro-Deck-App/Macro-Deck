@@ -4,6 +4,7 @@ using MacroDeckHost.Domain.Enums;
 using MacroDeckHost.Domain.Icons;
 using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.Formats.Gif;
+using SixLabors.ImageSharp.Formats.Png;
 using SixLabors.ImageSharp.Formats.Webp;
 using SixLabors.ImageSharp.Processing;
 using SkiaSharp;
@@ -261,12 +262,17 @@ public sealed class ImageSharpIconProcessor : IIconProcessor
 			image.Metadata.GetWebpMetadata().RepeatCount = AnimatedGifTranscode.ReadPlays(bytes);
 		}
 
+		var isPng = image.Metadata.DecodedImageFormat is PngFormat;
 		foreach (var frame in image.Frames)
 		{
 			var webpFrame = frame.Metadata.GetWebpMetadata();
 			if (isGif)
 			{
 				webpFrame.FrameDelay = (uint)(frame.Metadata.GetGifMetadata().FrameDelay * 10);
+			}
+			else if (isPng && frame.Metadata.GetPngMetadata().FrameDelay is { Denominator: > 0 } delay)
+			{
+				webpFrame.FrameDelay = (uint)Math.Round(delay.ToDouble() * 1000);
 			}
 
 			webpFrame.BlendMethod = WebpBlendMethod.Source;

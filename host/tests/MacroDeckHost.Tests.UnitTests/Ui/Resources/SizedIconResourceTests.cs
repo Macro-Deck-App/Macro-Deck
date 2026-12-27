@@ -340,6 +340,11 @@ internal sealed class SizedIconResourceTests
 			return "v1";
 		}
 
+		public bool LosesTransparencyAsGif(string reference)
+		{
+			return false;
+		}
+
 		public async Task<WidgetIconImage?> GetImageAsync(
 			string reference,
 			int size,

@@ -17,7 +17,8 @@ public interface IIconUiResourceRenditions
 		string resourceId,
 		int requestedSize,
 		CancellationToken cancellationToken,
-		IconAppearanceContext? context = null);
+		IconAppearanceContext? context = null,
+		bool gifAnimations = false);
 }
 
 public sealed class IconUiResourceRenditions : IIconUiResourceRenditions
@@ -44,7 +45,8 @@ public sealed class IconUiResourceRenditions : IIconUiResourceRenditions
 		string resourceId,
 		int requestedSize,
 		CancellationToken cancellationToken,
-		IconAppearanceContext? context = null)
+		IconAppearanceContext? context = null,
+		bool gifAnimations = false)
 	{
 		var size = WidgetIconRenditions.Bucket(requestedSize);
 		if (Resolve(resourceId) is not var (source, reference, maxBytes, appearanceAware))
@@ -53,20 +55,25 @@ public sealed class IconUiResourceRenditions : IIconUiResourceRenditions
 		}
 
 		var selected = appearanceAware ? SelectAppearance(reference, context ?? IconAppearanceContext.None) : null;
-		if (size == WidgetIconRenditions.DefaultSize && selected is null)
+		if (size == WidgetIconRenditions.DefaultSize && selected is null && !gifAnimations)
 		{
 			return null;
 		}
 
 		var version = source.GetVersion(reference);
-		var key = $"{resourceId}|{size}|{version}|{selected}";
+		var key = $"{resourceId}|{size}|{version}|{selected}|{gifAnimations}";
 		if (version is not null && TryGetCached(key) is { } cached)
 		{
 			return new SizedIconResource(cached, true);
 		}
 
 		var rendition = await WidgetIconRenditions
-			.ProduceAsync(source, selected?.ToString() ?? reference, size, maxBytes, cancellationToken)
+			.ProduceAsync(source,
+				selected?.ToString() ?? reference,
+				size,
+				maxBytes,
+				!gifAnimations,
+				cancellationToken)
 			.ConfigureAwait(false);
 		if (rendition.Status != WidgetIconRenditionStatus.Rendered)
 		{

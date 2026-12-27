@@ -110,7 +110,7 @@ public sealed class PluginIconUiResources(
 			return (PluginIconResourceStatus.NotFound, null);
 		}
 
-		var rendition = await WidgetIconRenditions.ProduceAsync(source, icon.Id.ToString(), cancellationToken);
+		var rendition = await WidgetIconRenditions.ProduceAsync(source, icon.Id.ToString(), true, cancellationToken);
 		switch (rendition.Status)
 		{
 			case WidgetIconRenditionStatus.Rendered:
