@@ -778,9 +778,10 @@ play:
 What decides whether an animated icon, such as a GIF, plays is how large the animation is at the button's
 size, not how long it runs. That is why one long GIF plays while a shorter, more detailed one does not:
 
-- On Macro Deck's own buttons and sliders, an icon from an icon pack that would be larger than 8 MB plays
-  at a smaller resolution instead. Only an animation too large even at the smallest resolution shows its
-  first frame.
+- On Macro Deck's own buttons and sliders, an icon from an icon pack that would be larger than 16 MB plays
+  at a smaller resolution instead, so it can look softer than a still image of the same size. The limit is
+  8 MB on hardware devices, in the Companion app on Android 6 to 8 and in browsers that cannot show WebP
+  pictures. Only an animation too large even at the smallest resolution shows its first frame.
 - Widgets from plugins, images an action draws itself for a button, and action icons on hardware devices
   keep a limit of 2 MB, so the same GIF can animate on one button and show a still image on another.
 - The Companion app on Android 6 to 8 shows a GIF still when it is wider or taller than 2048 pixels, or
@@ -804,8 +805,8 @@ look different from an image editor:
   20 ms or longer.
 - A GIF counts time in hundredths of a second. Where Macro Deck shows an animated icon as a GIF, frames
   shorter than 20 ms, such as in an animation of 60 frames per second, are combined: the animation keeps
-  its length but shows fewer frames. This concerns icons imported as a GIF, the Companion app on Android 6
-  to 8 and browsers that cannot show WebP pictures.
+  its length but shows fewer frames. This concerns the Companion app on Android 6 to 8 and browsers that
+  cannot show WebP pictures.
 
 An animated PNG imported with an older version of Macro Deck may play at the wrong speed, because its
 timing was not kept. Import it again to fix that.

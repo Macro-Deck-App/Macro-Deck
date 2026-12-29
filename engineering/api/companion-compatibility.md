@@ -374,7 +374,7 @@ The Companion reads these with its client token on the public listener and accep
 | `GET /api/system/time` | `utcMs`, a number |
 | `GET /api/system/fonts` | `faces`, each with `faceId`, `family`, `slant` strings, `weight` integer, `remoteRenderable` and `userImported` booleans |
 | `GET /api/system/fonts/{faceId}/file` | the font's bytes with an `ETag`; the Companion sends `If-None-Match` and accepts `304` |
-| `GET /api/ui/resources/{resourceId}?v=<hash>&size=<int>&colorScheme=<scheme>&motion=<motion>` | the bytes, every query parameter optional; `404` for an unknown id. Replayed with `v` and `size`, not with `colorScheme` and `motion`. The Companion never sends `format`, which only a web reader without WebP uses, so it receives the stored bytes. The one exception is an animated icon stored as WebP: a device whose login `platform` is Android 6 to 8, or missing or unknown, gets it as a GIF |
+| `GET /api/ui/resources/{resourceId}?v=<hash>&size=<int>&colorScheme=<scheme>&motion=<motion>` | the bytes, every query parameter optional; `404` for an unknown id. Replayed with `v` and `size`, not with `colorScheme` and `motion`. The Companion never sends `format`, which only a web reader without WebP uses, so it receives the stored bytes. The one exception is an animated icon, which is stored as WebP whatever format it was imported from: a device whose login `platform` is Android 6 to 8, or missing or unknown, gets it as a GIF of up to 8 MiB, every other device as a WebP of up to 16 MiB in which frames of 10 ms or less last 100 ms |
 
 ### Signing out
 

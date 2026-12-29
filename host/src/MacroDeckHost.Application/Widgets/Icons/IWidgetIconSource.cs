@@ -22,7 +22,7 @@ public interface IWidgetIconSource
 	/// </summary>
 	string? GetVersion(string reference);
 
-	bool LosesTransparencyAsGif(string reference);
+	bool IsAnimated(string reference);
 
 	/// <summary>
 	/// Reads <paramref name="reference" />'s image at (up to) <paramref name="size" />, or its first

@@ -18,7 +18,8 @@ public interface IIconUiResourceRenditions
 		int requestedSize,
 		CancellationToken cancellationToken,
 		IconAppearanceContext? context = null,
-		bool gifAnimations = false);
+		bool gifAnimations = false,
+		int maxHostBytes = HostUiResourceLimits.MaxHostIconResourceBytes);
 }
 
 public sealed class IconUiResourceRenditions : IIconUiResourceRenditions
@@ -46,22 +47,25 @@ public sealed class IconUiResourceRenditions : IIconUiResourceRenditions
 		int requestedSize,
 		CancellationToken cancellationToken,
 		IconAppearanceContext? context = null,
-		bool gifAnimations = false)
+		bool gifAnimations = false,
+		int maxHostBytes = HostUiResourceLimits.MaxHostIconResourceBytes)
 	{
 		var size = WidgetIconRenditions.Bucket(requestedSize);
-		if (Resolve(resourceId) is not var (source, reference, maxBytes, appearanceAware))
+		if (Resolve(resourceId, maxHostBytes) is not var (source, reference, maxBytes, appearanceAware))
 		{
 			return null;
 		}
 
 		var selected = appearanceAware ? SelectAppearance(reference, context ?? IconAppearanceContext.None) : null;
-		if (size == WidgetIconRenditions.DefaultSize && selected is null && !gifAnimations)
+		var mayExceedRegistered = maxBytes > HostUiResourceLimits.MaxHostIconResourceBytes
+			&& source.IsAnimated(reference);
+		if (size == WidgetIconRenditions.DefaultSize && selected is null && !gifAnimations && !mayExceedRegistered)
 		{
 			return null;
 		}
 
 		var version = source.GetVersion(reference);
-		var key = $"{resourceId}|{size}|{version}|{selected}|{gifAnimations}";
+		var key = $"{resourceId}|{size}|{version}|{selected}|{gifAnimations}|{maxBytes}";
 		if (version is not null && TryGetCached(key) is { } cached)
 		{
 			return new SizedIconResource(cached, true);
@@ -106,7 +110,9 @@ public sealed class IconUiResourceRenditions : IIconUiResourceRenditions
 		return selected.Id == icon.Id ? null : selected.Id;
 	}
 
-	private (IWidgetIconSource Source, string Reference, int MaxBytes, bool AppearanceAware)? Resolve(string resourceId)
+	private (IWidgetIconSource Source, string Reference, int MaxBytes, bool AppearanceAware)? Resolve(
+		string resourceId,
+		int maxHostBytes)
 	{
 		if (PluginIconReferences.TryParseResourceId(resourceId, out var iconId, out var pluginAppearanceAware))
 		{
@@ -137,7 +143,7 @@ public sealed class IconUiResourceRenditions : IIconUiResourceRenditions
 				&& reference.EndsWith(WidgetIconResources.AppearanceNameSuffix, StringComparison.Ordinal);
 			return (source,
 				appearanceAware ? reference[..^WidgetIconResources.AppearanceNameSuffix.Length] : reference,
-				HostUiResourceLimits.MaxHostIconResourceBytes,
+				maxHostBytes,
 				appearanceAware);
 		}
 

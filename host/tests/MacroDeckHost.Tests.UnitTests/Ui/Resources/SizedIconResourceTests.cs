@@ -1,6 +1,8 @@
 using System.Text;
 using MacroDeck.Plugin.Protocol.Limits;
 using MacroDeckHost.Api.Controllers;
+using MacroDeckHost.Application.Devices.Surfaces.KeyImages;
+using MacroDeckHost.Application.Icons;
 using MacroDeckHost.Application.Plugins.IconPacks;
 using MacroDeckHost.Application.Ui.Resources;
 using MacroDeckHost.Application.Widgets;
@@ -9,6 +11,7 @@ using MacroDeckHost.Domain.Widgets;
 using MacroDeckHost.Tests.UnitTests.Plugins.IconPacks;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.DependencyInjection;
 using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.PixelFormats;
 
@@ -233,18 +236,74 @@ internal sealed class SizedIconResourceTests
 		Assert.That(EdgeOf(served), Is.EqualTo(256));
 	}
 
-	[Test]
-	public async Task A_long_animation_on_a_Macro_Deck_button_is_served_at_the_requested_resolution()
+	[TestCase(512)]
+	[TestCase(256)]
+	public async Task A_long_animation_on_a_Macro_Deck_button_is_served_at_the_requested_resolution(int size)
 	{
-		var animationBytes = ProtocolLimits.MaxUiResourceBytes * 2;
-		var source = new FakeSource { OversizedAtOrAbove = 512, OversizedBytes = animationBytes };
+		var animationBytes = HostUiResourceLimits.MaxHostIconResourceBytes + 1;
+		var source = new FakeSource { Animated = true, OversizedAtOrAbove = size, OversizedBytes = animationBytes };
 		var store = new UiResourceStore();
 		var handle = await RegisterFake(store, source);
 
-		var served = await Controller(store, sources: [source]).Get(handle.ResourceId, handle.ContentHash, "512")
-			as FileContentResult;
+		var served = await Controller(store, sources: [source])
+			.Get(handle.ResourceId, handle.ContentHash, $"{size}") as FileContentResult;
 
-		Assert.That(served?.FileContents.Length, Is.EqualTo(animationBytes));
+		Assert.Multiple(() =>
+		{
+			Assert.That(served?.FileContents.Length, Is.EqualTo(animationBytes));
+			Assert.That(served?.ContentType, Is.EqualTo("image/webp"));
+		});
+	}
+
+	[Test]
+	public async Task A_long_animation_for_a_reader_without_webp_steps_down_to_a_smaller_gif()
+	{
+		var source = new FakeSource
+		{
+			Animated = true,
+			OversizedAtOrAbove = 512,
+			OversizedBytes = HostUiResourceLimits.MaxHostIconResourceBytes + 1
+		};
+		var store = new UiResourceStore();
+		var handle = await RegisterFake(store, source);
+
+		var served = await Controller(store, sources: [source])
+			.Get(handle.ResourceId, handle.ContentHash, "512", "legacy") as FileContentResult;
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(EdgeOf(served), Is.EqualTo(256));
+			Assert.That(served!.ContentType, Is.EqualTo("image/gif"));
+		});
+	}
+
+	[Test]
+	public async Task A_long_animation_on_a_hardware_key_steps_down_even_after_a_client_loaded_it_in_full()
+	{
+		var source = new FakeSource
+		{
+			Animated = true,
+			OversizedAtOrAbove = 512,
+			OversizedBytes = HostUiResourceLimits.MaxHostIconResourceBytes + 1
+		};
+		var store = new UiResourceStore();
+		var handle = await RegisterFake(store, source);
+		var renditions = new IconUiResourceRenditions([source], _host.Icons.Cache);
+		await using var services = new ServiceCollection()
+			.AddSingleton<IUiResourceStore>(store)
+			.AddSingleton<IIconUiResourceRenditions>(renditions)
+			.BuildServiceProvider();
+		var keys = new DeviceKeyImageResources(services.GetRequiredService<IServiceScopeFactory>(),
+			IconAppearanceContext.None,
+			TimeProvider.System,
+			Serilog.Core.Logger.None);
+
+		await Controller(store, renditions: renditions).Get(handle.ResourceId, handle.ContentHash, "512");
+		await keys.FetchAsync([new DeviceKeyImageResourceRequest(handle.ResourceId, 512)], CancellationToken.None);
+
+		var drawn = keys.Lookup(handle.ResourceId, 512, out _);
+		Assert.That(drawn, Is.Not.Null);
+		Assert.That(Image.Identify(drawn!.Content.Span).Width, Is.EqualTo(256));
 	}
 
 	[Test]
@@ -287,7 +346,8 @@ internal sealed class SizedIconResourceTests
 	private UiResourcesController Controller(
 		IUiResourceStore? store = null,
 		string? ifNoneMatch = null,
-		IWidgetIconSource[]? sources = null)
+		IWidgetIconSource[]? sources = null,
+		IIconUiResourceRenditions? renditions = null)
 	{
 		var httpContext = new DefaultHttpContext();
 		if (ifNoneMatch is not null)
@@ -297,7 +357,7 @@ internal sealed class SizedIconResourceTests
 
 		return new UiResourcesController(store ?? new UiResourceStore(),
 			_pluginIcons,
-			new IconUiResourceRenditions(sources ?? [_iconPackSource], _host.Icons.Cache))
+			renditions ?? new IconUiResourceRenditions(sources ?? [_iconPackSource], _host.Icons.Cache))
 		{
 			ControllerContext = new ControllerContext { HttpContext = httpContext }
 		};
@@ -331,7 +391,9 @@ internal sealed class SizedIconResourceTests
 
 		public int OversizedAtOrAbove { get; init; } = int.MaxValue;
 
-		public int OversizedBytes { get; init; } = HostUiResourceLimits.MaxHostIconResourceBytes + 1;
+		public int OversizedBytes { get; init; } = HostUiResourceLimits.MaxRequestedIconBytes + 1;
+
+		public bool Animated { get; init; }
 
 		public string Type { get; init; } = SourceType;
 
@@ -340,9 +402,9 @@ internal sealed class SizedIconResourceTests
 			return "v1";
 		}
 
-		public bool LosesTransparencyAsGif(string reference)
+		public bool IsAnimated(string reference)
 		{
-			return false;
+			return Animated;
 		}
 
 		public async Task<WidgetIconImage?> GetImageAsync(
@@ -355,7 +417,8 @@ internal sealed class SizedIconResourceTests
 			var bytes = size >= OversizedAtOrAbove
 				? new byte[OversizedBytes]
 				: await Png(size);
-			return new WidgetIconImage(new MemoryStream(bytes), "image/png", Stable);
+			var animatedMediaType = acceptWebp ? "image/webp" : "image/gif";
+			return new WidgetIconImage(new MemoryStream(bytes), Animated ? animatedMediaType : "image/png", Stable);
 		}
 	}
 }

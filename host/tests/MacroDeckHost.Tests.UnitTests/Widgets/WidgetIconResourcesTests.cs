@@ -27,7 +27,7 @@ public class WidgetIconResourcesTests
 			return null;
 		}
 
-		public bool LosesTransparencyAsGif(string reference)
+		public bool IsAnimated(string reference)
 		{
 			return true;
 		}

@@ -136,14 +136,40 @@ internal sealed class AnimatedIconTransparencyTests
 		AssertMovingGif(served);
 	}
 
-	[Test]
-	public async Task An_icon_imported_as_a_gif_stays_a_gif_for_every_reader()
+	[TestCase(DeviceClientType.Native, "Android 14", null, "image/webp")]
+	[TestCase(DeviceClientType.WebClient, "Windows", null, "image/webp")]
+	[TestCase(DeviceClientType.WebClient, "Windows", "legacy", "image/gif")]
+	[TestCase(DeviceClientType.Native, "Android 8.1.0", null, "image/gif")]
+	public async Task An_icon_imported_as_a_gif_is_a_gif_only_for_a_reader_without_animated_webp(
+		DeviceClientType clientType,
+		string platform,
+		string? format,
+		string expectedMediaType)
 	{
 		var handle = await ButtonIcon("GIF");
+		var device = Pair(clientType, platform);
 
-		var served = await Get(handle, "128", null, Pair(DeviceClientType.Native, "Android 14"));
+		var byDefault = await Get(handle, null, format, device);
+		var sized = await Get(handle, "128", format, device);
 
-		AssertMovingGif(served);
+		Assert.Multiple(() =>
+		{
+			Assert.That(byDefault?.ContentType, Is.EqualTo(expectedMediaType));
+			Assert.That(sized?.ContentType, Is.EqualTo(expectedMediaType));
+		});
+	}
+
+	[TestCase(null)]
+	[TestCase("512")]
+	public async Task Frames_too_short_for_a_browser_are_sent_with_the_time_a_browser_shows_them_for(string? size)
+	{
+		var handle = await Resolve(await AnimatedIcon("GIF", await Moving(0, 10, 11, 40)), WidgetIconLimit.Host);
+
+		var served = await Get(handle, size);
+
+		using var image = Image.Load<Rgba32>(served!.FileContents);
+		Assert.That(image.Frames.Select(frame => frame.Metadata.GetWebpMetadata().FrameDelay),
+			Is.EqualTo(new uint[] { 100, 100, 11, 40 }));
 	}
 
 	[Test]
@@ -180,10 +206,11 @@ internal sealed class AnimatedIconTransparencyTests
 		Assert.That(served?.ContentType, Is.EqualTo("image/png"));
 	}
 
-	[Test]
-	public async Task An_animated_icon_handed_to_a_plugin_as_bytes_stays_a_gif()
+	[TestCase("PNG")]
+	[TestCase("GIF")]
+	public async Task An_animated_icon_handed_to_a_plugin_as_bytes_stays_a_gif(string originalFormat)
 	{
-		var handle = await Resolve(await AnimatedIcon("PNG"), WidgetIconLimit.Protocol);
+		var handle = await Resolve(await AnimatedIcon(originalFormat), WidgetIconLimit.Protocol);
 
 		Assert.That(handle.MediaType, Is.EqualTo("image/gif"));
 	}
@@ -227,10 +254,10 @@ internal sealed class AnimatedIconTransparencyTests
 		return handle!;
 	}
 
-	private async Task<IconEntity> AnimatedIcon(string originalFormat)
+	private async Task<IconEntity> AnimatedIcon(string originalFormat, byte[]? master = null)
 	{
 		var pack = await _host.Icons.CreatePack();
-		var icon = await _host.Icons.AddReadyIcon(pack.Id, "moving", await TranslucentBands());
+		var icon = await _host.Icons.AddReadyIcon(pack.Id, "moving", master ?? await TranslucentBands());
 		icon.IsAnimated = true;
 		icon.OriginalFormat = originalFormat;
 		return icon;
@@ -272,6 +299,25 @@ internal sealed class AnimatedIconTransparencyTests
 		{
 			ControllerContext = new ControllerContext { HttpContext = httpContext }
 		};
+	}
+
+	private static async Task<byte[]> Moving(params uint[] frameDelays)
+	{
+		using var image = new Image<Rgba32>(Edge, Edge);
+		for (var index = 1; index < frameDelays.Length; index++)
+		{
+			using var next = new Image<Rgba32>(Edge, Edge, new Rgba32((byte)(index * 60), 0, 0, 255));
+			image.Frames.AddFrame(next.Frames.RootFrame);
+		}
+
+		for (var index = 0; index < frameDelays.Length; index++)
+		{
+			image.Frames[index].Metadata.GetWebpMetadata().FrameDelay = frameDelays[index];
+		}
+
+		using var buffer = new MemoryStream();
+		await image.SaveAsync(buffer, new WebpEncoder { FileFormat = WebpFileFormatType.Lossless });
+		return buffer.ToArray();
 	}
 
 	private static async Task<byte[]> TranslucentBands()
