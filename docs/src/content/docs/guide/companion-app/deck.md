@@ -21,6 +21,17 @@ use folder buttons only, turn off **Navigation gestures** in the [app settings](
 
 Each press vibrates briefly, unless you turn off **Haptic feedback**. iPads have no vibration motor.
 
+## Themes
+
+From Macro Deck 27.1, an open deck uses the theme chosen in Macro Deck on its computer: the colors, the empty
+tiles and the background picture. A change shows right away while the deck is open. The dialogs Macro Deck opens
+over the deck match it. An accent color you chose yourself in Macro Deck still wins over the one of the theme. If
+a theme has only a dark or only a light look, the deck uses that one.
+
+Only the deck changes. The Connections screen, the settings and the rest of the app keep their own look, and
+several computers each show their own theme. A folder with its own background color shows that color instead of
+the picture.
+
 ## Messages from Macro Deck and plugins
 
 Macro Deck, its integrations and plugins can show short messages and ask questions on your devices. A message
