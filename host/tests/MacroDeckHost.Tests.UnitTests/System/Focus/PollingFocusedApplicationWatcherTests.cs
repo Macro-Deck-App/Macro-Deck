@@ -35,6 +35,59 @@ public class PollingFocusedApplicationWatcherTests
 	}
 
 	[Test]
+	public async Task WatchAsync_OnlyYieldsWhenTheFocusedApplicationChanged()
+	{
+		var app = new FocusedAppInfo(100, "/usr/bin/foo", "foo", null);
+		var renamed = app with { ProcessName = "bar" };
+		var other = new FocusedAppInfo(200, "/usr/bin/other", "other", null);
+		var end = new FocusedAppInfo(300, null, "end", null);
+		var reader = new ScriptedFocusedWindowReader([
+			() => app,
+			() => app with { },
+			() => null,
+			() => app with { },
+			() => renamed,
+			() => other,
+			() => app,
+			() => end
+		]);
+		var watcher = new PollingFocusedApplicationWatcher(reader, TimeSpan.FromMilliseconds(1));
+
+		using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(5));
+		var yielded = new List<FocusedAppInfo>();
+		await foreach (var info in watcher.WatchAsync(cts.Token))
+		{
+			yielded.Add(info);
+			if (info == end)
+			{
+				break;
+			}
+		}
+
+		Assert.That(yielded, Is.EqualTo(new[] { app, renamed, other, app, end }));
+	}
+
+	[Test]
+	public async Task WatchAsync_ANewSubscription_StartsWithTheCurrentApplication()
+	{
+		var app = new FocusedAppInfo(100, null, "foo", null);
+		var watcher = new PollingFocusedApplicationWatcher(new FixedFocusedWindowReader(app), TimeSpan.FromMinutes(10));
+
+		using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(5));
+		var seeds = new List<FocusedAppInfo>();
+		for (var i = 0; i < 2; i++)
+		{
+			await foreach (var info in watcher.WatchAsync(cts.Token))
+			{
+				seeds.Add(info);
+				break;
+			}
+		}
+
+		Assert.That(seeds, Is.EqualTo(new[] { app, app }));
+	}
+
+	[Test]
 	public async Task EndToEnd_NullReads_YieldNothingAndDoNotDisturbDedup()
 	{
 		var reader = new ScriptedFocusedWindowReader([

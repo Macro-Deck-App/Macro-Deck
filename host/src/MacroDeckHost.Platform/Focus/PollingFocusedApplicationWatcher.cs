@@ -32,20 +32,23 @@ public sealed class PollingFocusedApplicationWatcher : IFocusedApplicationWatche
 	public async IAsyncEnumerable<FocusedAppInfo> WatchAsync(
 		[EnumeratorCancellation] CancellationToken cancellationToken)
 	{
-		var first = SafeRead();
-		if (first is not null)
+		var last = SafeRead();
+		if (last is not null)
 		{
-			yield return first;
+			yield return last;
 		}
 
 		using var timer = new PeriodicTimer(_interval);
 		while (await timer.WaitForNextTickAsync(cancellationToken))
 		{
 			var next = SafeRead();
-			if (next is not null)
+			if (next is null || next == last)
 			{
-				yield return next;
+				continue;
 			}
+
+			last = next;
+			yield return next;
 		}
 	}
 
