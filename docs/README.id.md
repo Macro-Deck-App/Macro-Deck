@@ -32,30 +32,40 @@
 [![Discord Chat](https://badgen.net/discord/online-members/FNndKDN8py)](https://discord.gg/FNndKDN8py)
 ![Platforms](https://badgen.net/static/platforms/Windows%20%C2%B7%20macOS%20%C2%B7%20Linux)
 
-Macro Deck adalah macro pad sumber terbuka untuk Windows, macOS, dan Linux yang memungkinkan pembuatan permukaan kontrol yang sepenuhnya dapat disesuaikan untuk alur kerja Anda. Atur penyiapan ke dalam profil dan folder, lalu isi dengan widget interaktif seperti tombol aksi, penggeser, kontrol media, tampilan cuaca, dan banyak lagi.
+**Ubah ponsel, tablet, atau peramban web menjadi permukaan kontrol untuk PC.**
 
-Gunakan Macro Deck dari ponsel, tablet, atau perangkat keras yang kompatibel untuk mengendalikan aplikasi, layanan, dan perangkat dari satu tempat.
+Ganti adegan OBS, bisukan mikrofon, kendalikan musik, dan jalankan makro dengan sekali ketuk. Gratis dan sumber terbuka untuk Windows, macOS, dan Linux. Tidak perlu aplikasi, peramban modern apa pun bisa digunakan.
+
+<p align="center">
+  Unduh untuk
+  <a href="https://docs.macro-deck.app/guide/installation/#windows"><b>Windows</b></a> ·
+  <a href="https://docs.macro-deck.app/guide/installation/#macos"><b>macOS</b></a> ·
+  <a href="https://docs.macro-deck.app/guide/installation/#linux"><b>Linux</b></a>
+</p>
+
+<p align="center">
+  <a href="https://macro-deck.app/">Coba di peramban</a> ·
+  <a href="https://macro-deck.app/">Situs web</a> ·
+  <a href="https://docs.macro-deck.app/guide/">Panduan pengguna</a> ·
+  <a href="https://discord.macro-deck.app/">Discord</a>
+</p>
 
 <p align="center">
   <img src="../.github/images/setup.webp" alt="Meja dengan Macro Deck di monitor, sebuah iPad, dan layar sentuh kecil, semuanya menampilkan dek yang sama dengan musik, jam, cuaca, penggeser volume, dan tombol" width="900" />
 </p>
 
-<p align="center">
-  <a href="https://macro-deck.app/"><b>Situs web</b></a> ·
-  <a href="https://docs.macro-deck.app/guide/installation/"><b>Unduh</b></a> ·
-  <a href="https://docs.macro-deck.app/guide/"><b>Panduan pengguna</b></a> ·
-  <a href="https://discord.macro-deck.app/"><b>Discord</b></a>
-</p>
+## Instalasi
 
-## Platform
+Instal Macro Deck di komputer yang ingin dikendalikan:
 
-Host Macro Deck berjalan di:
+- **Windows**: penginstal atau ZIP portabel
+- **macOS**: macOS 14 atau yang lebih baru di Mac dengan chip Apple
+- **Linux**: repositori APT untuk Debian dan Ubuntu, paket RPM atau AppImage untuk distribusi lainnya
 
-- Windows
-- macOS
-- Linux
+Semua unduhan tersedia di [panduan instalasi](https://docs.macro-deck.app/guide/installation/). Setelah itu, buka dek di ponsel, tablet, atau perangkat lain yang memiliki peramban.
 
-### Debian dan Ubuntu
+<details>
+<summary>Instal di Debian dan Ubuntu dengan APT</summary>
 
 Macro Deck tersedia dari repositori APT-nya untuk sistem x86 64-bit:
 
@@ -75,34 +85,37 @@ sudo apt install macro-deck
 ```
 
 Setelah itu, pembaruan diterima melalui `sudo apt upgrade`. Gunakan `Suites: beta` untuk menerima rilis praterbit juga.
-Paket untuk Windows, macOS, dan distribusi Linux lainnya tercantum di
-[panduan instalasi](https://docs.macro-deck.app/guide/installation/).
+
+</details>
 
 ## Apa yang membuat Macro Deck berbeda
 
-### Fleksibel sejak awal
+### Yang bisa dilakukan
 
-Buat beberapa profil, atur dengan folder, dan susun permukaan kontrol dari widget interaktif. Widget dapat berupa tombol aksi sederhana atau kontrol dan tampilan yang lebih kaya seperti penggeser, pemutar media, informasi cuaca, dan banyak lagi.
+| Kegunaan | Contoh | Integrasi bawaan |
+| --- | --- | --- |
+| Streaming | Mengganti adegan, menampilkan atau menyembunyikan sumber, membisukan audio, mengikuti obrolan | OBS Studio, Streamlabs Desktop, Meld Studio, Streamer.bot, Twitch, YouTube |
+| Musik dan audio | Melihat lagu yang diputar, menjeda atau melewati, mengubah volume, membisukan mikrofon | Spotify, YouTube Music Desktop App, Jellyfin, Sistem, Voicemeeter (Windows) |
+| Obrolan suara | Membisukan mikrofon, menonaktifkan suara, bergabung ke saluran suara atau keluar darinya | Discord |
+| Rumah pintar | Mengendalikan lampu, penutup jendela, dan termostat, menjalankan adegan dan skrip | Home Assistant |
+| Kontrol PC | Membuka aplikasi, menekan tombol, menggerakkan mouse, menjalankan perintah, mengunci atau mematikan komputer | Sistem, Keyboard, Mouse, AutoHotkey (Windows) |
+| Kalender dan email | Melihat acara mendatang dan email yang belum dibaca | Google Calendar, Outlook Calendar, Email (IMAP) |
 
-Otomatiskan alur kerja dan kendalikan aplikasi, layanan, dan perangkat yang didukung melalui integrasi bawaan, atau perluas Macro Deck dengan plugin menggunakan SDK dan protokol plugin publik.
+Atur dek ke dalam profil dan folder, lalu isi dengan widget seperti tombol, penggeser, jam, dan grafik. Plugin dari Toko Macro Deck menambahkan lebih banyak integrasi.
 
 <p align="center">
   <img src="../.github/images/deck.webp" alt="Editor dek Macro Deck dengan tombol, jam, penggeser volume, cuaca, pemutar musik, dan grafik penggunaan CPU" width="900" />
 </p>
 
-### Arsitektur berbasis web
+### Klien web
 
-Macro Deck dibangun di atas arsitektur berbasis web. Konfigurasikan dan kendalikan penyiapan dari peramban modern mana pun di jaringan Anda, termasuk overlay game berbasis peramban.
+Buka dek di peramban pada ponsel, tablet, atau komputer. Tidak ada yang perlu dipasang di perangkat, cukup berada di jaringan yang sama. Klien web juga berfungsi di overlay game berbasis peramban.
 
-Klien web dapat langsung digunakan sebagai macro pad tanpa memasang aplikasi pendamping native. Dengan HTTPS diaktifkan, klien web juga dapat dipasang sebagai PWA, sebagai alternatif untuk perangkat yang tidak memiliki aplikasi pendamping native.
-
-Aplikasi pendamping native dan perangkat keras yang kompatibel dapat terhubung ke host Macro Deck yang sama.
+Dengan HTTPS diaktifkan, klien web juga dapat dipasang sebagai aplikasi (PWA).
 
 ### Aplikasi pendamping
 
-Aplikasi pendamping Macro Deck bersifat opsional. Aplikasi ini merupakan alternatif native untuk klien web yang menawarkan performa lebih baik dan fitur tambahan.
-
-Aplikasi pendamping tersedia dengan biaya lisensi sekali bayar. Membelinya berarti langsung mendukung pengembangan Macro Deck yang berkelanjutan.
+Aplikasi pendamping adalah aplikasi native opsional untuk Android dan iOS. Aplikasi ini cukup dibeli sekali dan mendukung pengembangan Macro Deck.
 
 | Platform | Unduh |
 | --- | --- |
@@ -111,13 +124,7 @@ Aplikasi pendamping tersedia dengan biaya lisensi sekali bayar. Membelinya berar
 
 ### Ekosistem plugin yang mengutamakan keamanan
 
-Konten yang didistribusikan melalui Toko resmi Macro Deck ditinjau sebelum diterbitkan. Plugin, paket ikon, templat, dan konten lain yang dikirimkan diperiksa dari perilaku yang berpotensi berbahaya, akses data yang tidak terduga, dan risiko keamanan lainnya sebelum diterima.
-
-Paket yang disetujui dihosting oleh infrastruktur Macro Deck dan ditandatangani secara kriptografis oleh Toko. Macro Deck memverifikasi tanda tangan ini saat instalasi dan memberikan peringatan yang jelas ketika plugin atau paket lain tidak berasal dari jalur distribusi Toko yang tepercaya.
-
-Karena Toko mendistribusikan paket yang telah ditinjau itu sendiri alih-alih mengandalkan unduhan yang dikendalikan pengembang, paket yang disetujui tidak dapat diganti atau diubah diam-diam oleh pengembangnya tanpa melalui proses Toko lagi.
-
-Instalasi manual dan pengembangan plugin pihak ketiga tetap dimungkinkan, tetapi paket di luar jalur distribusi Toko yang tepercaya dapat dibedakan dengan jelas dari paket yang ditandatangani Toko.
+Plugin di Toko Macro Deck ditinjau sebelum diterbitkan dan ditandatangani oleh Toko. Macro Deck memverifikasi tanda tangan saat plugin dipasang dan memberi peringatan sebelum memasang plugin tanpa tanda tangan dari sumber lain.
 
 ## Mengembangkan untuk Macro Deck
 

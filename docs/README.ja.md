@@ -32,30 +32,40 @@
 [![Discord Chat](https://badgen.net/discord/online-members/FNndKDN8py)](https://discord.gg/FNndKDN8py)
 ![Platforms](https://badgen.net/static/platforms/Windows%20%C2%B7%20macOS%20%C2%B7%20Linux)
 
-Macro Deck は、Windows、macOS、Linux 向けのオープンソースのマクロパッドです。ワークフローに合わせて自由にカスタマイズできるコントロールサーフェスを作成できます。セットアップをプロファイルとフォルダーで整理し、アクションボタン、スライダー、メディアコントロール、天気表示などのインタラクティブなウィジェットを配置します。
+**スマートフォン、タブレット、Web ブラウザーを、PC のコントロールサーフェスに変えます。**
 
-スマートフォン、タブレット、対応ハードウェアから Macro Deck を使い、アプリケーション、サービス、デバイスを 1 か所で操作できます。
+OBS のシーン切り替え、マイクのミュート、音楽の操作、マクロの実行がワンタップでできます。Windows、macOS、Linux 向けの無料のオープンソースソフトウェアです。アプリは不要で、最新のブラウザーがあれば使えます。
+
+<p align="center">
+  ダウンロード:
+  <a href="https://docs.macro-deck.app/guide/installation/#windows"><b>Windows</b></a> ·
+  <a href="https://docs.macro-deck.app/guide/installation/#macos"><b>macOS</b></a> ·
+  <a href="https://docs.macro-deck.app/guide/installation/#linux"><b>Linux</b></a>
+</p>
+
+<p align="center">
+  <a href="https://macro-deck.app/">ブラウザーで試す</a> ·
+  <a href="https://macro-deck.app/">ウェブサイト</a> ·
+  <a href="https://docs.macro-deck.app/guide/">ユーザーガイド</a> ·
+  <a href="https://discord.macro-deck.app/">Discord</a>
+</p>
 
 <p align="center">
   <img src="../.github/images/setup.webp" alt="モニター、iPad、小型タッチディスプレイに Macro Deck が表示されたデスク。いずれも音楽、時計、天気、音量スライダー、ボタンのある同じデッキを表示しています" width="900" />
 </p>
 
-<p align="center">
-  <a href="https://macro-deck.app/"><b>ウェブサイト</b></a> ·
-  <a href="https://docs.macro-deck.app/guide/installation/"><b>ダウンロード</b></a> ·
-  <a href="https://docs.macro-deck.app/guide/"><b>ユーザーガイド</b></a> ·
-  <a href="https://discord.macro-deck.app/"><b>Discord</b></a>
-</p>
+## インストール
 
-## 対応プラットフォーム
+操作したいコンピューターに Macro Deck をインストールします。
 
-Macro Deck ホストは次のプラットフォームで動作します。
+- **Windows**: インストーラーまたはポータブル ZIP
+- **macOS**: Apple シリコン搭載 Mac の macOS 14 以降
+- **Linux**: Debian と Ubuntu は APT リポジトリ、その他のディストリビューションは RPM パッケージまたは AppImage
 
-- Windows
-- macOS
-- Linux
+すべてのダウンロードは[インストールガイド](https://docs.macro-deck.app/guide/installation/)にあります。インストール後、スマートフォン、タブレット、またはブラウザーのあるその他のデバイスでデッキを開きます。
 
-### Debian と Ubuntu
+<details>
+<summary>Debian と Ubuntu に APT でインストールする</summary>
 
 Macro Deck は、64 ビット x86 システム向けに APT リポジトリから入手できます。
 
@@ -75,34 +85,37 @@ sudo apt install macro-deck
 ```
 
 以降の更新は `sudo apt upgrade` で受け取れます。プレリリース版も受け取るには `Suites: beta` を使用します。
-Windows、macOS、その他の Linux ディストリビューション向けのパッケージは
-[インストールガイド](https://docs.macro-deck.app/guide/installation/)に掲載しています。
+
+</details>
 
 ## Macro Deck の特長
 
-### 柔軟な設計
+### できること
 
-複数のプロファイルを作成してフォルダーで整理し、インタラクティブなウィジェットでコントロールサーフェスを組み立てます。ウィジェットには、シンプルなアクションボタンから、スライダー、メディアプレーヤー、天気情報など、より高機能なコントロールや表示まであります。
+| 用途 | 例 | 組み込みの連携 |
+| --- | --- | --- |
+| 配信 | シーンの切り替え、ソースの表示と非表示、音声のミュート、チャットの確認 | OBS Studio, Streamlabs Desktop, Meld Studio, Streamer.bot, Twitch, YouTube |
+| 音楽と音声 | 再生中の曲の確認、一時停止とスキップ、音量の変更、マイクのミュート | Spotify, YouTube Music Desktop App, Jellyfin, システム, Voicemeeter (Windows) |
+| ボイスチャット | マイクのミュート、スピーカーのオフ、ボイスチャンネルへの参加と退出 | Discord |
+| スマートホーム | 照明、カバー、サーモスタットの操作、シーンとスクリプトの実行 | Home Assistant |
+| PC の操作 | アプリの起動、キー入力、マウスの移動、コマンドの実行、コンピューターのロックとシャットダウン | システム, キーボード, マウス, AutoHotkey (Windows) |
+| カレンダーとメール | 今後の予定と未読メールの確認 | Google Calendar, Outlook Calendar, メール (IMAP) |
 
-組み込みの連携を使ってワークフローを自動化し、対応するアプリケーション、サービス、デバイスを操作できます。また、公開されているプラグイン SDK とプロトコルを使って、プラグインで Macro Deck を拡張することもできます。
+デッキをプロファイルとフォルダーで整理し、ボタン、スライダー、時計、グラフなどのウィジェットを配置します。Macro Deck ストアのプラグインで連携を追加できます。
 
 <p align="center">
   <img src="../.github/images/deck.webp" alt="ボタン、時計、音量スライダー、天気、音楽プレーヤー、CPU 使用率グラフを配置した Macro Deck のデッキエディター" width="900" />
 </p>
 
-### Web ベースのアーキテクチャ
+### Web クライアント
 
-Macro Deck は Web ベースのアーキテクチャで構築されています。ブラウザーベースのゲームオーバーレイを含め、ネットワーク上の任意の最新ブラウザーからセットアップを設定・操作できます。
+スマートフォン、タブレット、コンピューターのブラウザーでデッキを開きます。デバイスには何もインストールする必要がなく、同じネットワークに接続するだけです。Web クライアントは、ブラウザーベースのゲームオーバーレイでも動作します。
 
-Web クライアントは、ネイティブの Companion アプリをインストールしなくても、そのままマクロパッドとして使用できます。HTTPS を有効にすると PWA としてインストールすることもでき、ネイティブの Companion アプリが提供されていないデバイスの代替手段になります。
-
-ネイティブの Companion アプリと対応ハードウェアは、同じ Macro Deck ホストに接続できます。
+HTTPS を有効にすると、Web クライアントをアプリ (PWA) としてインストールすることもできます。
 
 ### Companion アプリ
 
-Macro Deck Companion アプリは任意です。Web クライアントのネイティブな代替となるアプリで、より高いパフォーマンスと追加機能を備えています。
-
-Companion アプリは、1 回限りのライセンス料で利用できます。購入いただくことが、Macro Deck の継続的な開発への直接の支援になります。
+Companion アプリは、Android と iOS 向けの任意のネイティブアプリです。買い切りで、購入は Macro Deck の開発の支援になります。
 
 | プラットフォーム | ダウンロード |
 | --- | --- |
@@ -111,13 +124,7 @@ Companion アプリは、1 回限りのライセンス料で利用できます�
 
 ### セキュリティを最優先したプラグインエコシステム
 
-公式の Macro Deck ストアで配布されるコンテンツは、公開前に審査されます。プラグイン、アイコンパック、テンプレート、その他の提出コンテンツは、承認される前に、有害となりうる動作、想定外のデータアクセス、その他のセキュリティリスクがないか確認されます。
-
-承認されたパッケージは Macro Deck のインフラストラクチャでホストされ、ストアによって暗号署名されます。Macro Deck はインストール時にこの署名を検証し、プラグインやその他のパッケージが信頼されたストアの配布経路に由来しない場合は、はっきりと警告します。
-
-ストアは開発者が管理するダウンロードに頼らず、審査済みのパッケージそのものを配布するため、承認済みのパッケージを開発者がストアの手続きを再度経ずに密かに差し替えたり変更したりすることはできません。
-
-サードパーティ製プラグインの手動インストールや開発も引き続き可能ですが、信頼されたストアの配布経路以外のパッケージは、ストアが署名したパッケージとはっきり区別できます。
+Macro Deck ストアのプラグインは、公開前に審査され、ストアによって署名されます。Macro Deck はプラグインのインストール時に署名を検証し、ストア以外から入手した署名のないプラグインをインストールする前に警告します。
 
 ## Macro Deck 向けの開発
 

@@ -32,30 +32,40 @@
 [![Discord Chat](https://badgen.net/discord/online-members/FNndKDN8py)](https://discord.gg/FNndKDN8py)
 ![Platforms](https://badgen.net/static/platforms/Windows%20%C2%B7%20macOS%20%C2%B7%20Linux)
 
-Macro Deck ist das Open-Source-Macro-Pad für Windows, macOS und Linux, mit dem du vollständig anpassbare Bedienoberflächen für deine Arbeitsabläufe erstellst. Organisiere dein Setup in Profilen und Ordnern und fülle sie dann mit interaktiven Widgets wie Aktionstasten, Schiebereglern, Mediensteuerungen, Wetteranzeigen und mehr.
+**Verwandle dein Smartphone, dein Tablet oder deinen Webbrowser in eine Steuerzentrale für deinen PC.**
 
-Nutze Macro Deck auf deinem Smartphone, Tablet oder kompatibler Hardware, um Anwendungen, Dienste und Geräte von einem Ort aus zu steuern.
+Wechsle OBS-Szenen, schalte dein Mikrofon stumm, steuere deine Musik und führe Makros mit einem Tippen aus. Kostenlos und Open Source für Windows, macOS und Linux. Keine App nötig, jeder moderne Browser funktioniert.
+
+<p align="center">
+  Download für
+  <a href="https://docs.macro-deck.app/guide/installation/#windows"><b>Windows</b></a> ·
+  <a href="https://docs.macro-deck.app/guide/installation/#macos"><b>macOS</b></a> ·
+  <a href="https://docs.macro-deck.app/guide/installation/#linux"><b>Linux</b></a>
+</p>
+
+<p align="center">
+  <a href="https://macro-deck.app/">Im Browser ausprobieren</a> ·
+  <a href="https://macro-deck.app/">Website</a> ·
+  <a href="https://docs.macro-deck.app/guide/">Benutzerhandbuch</a> ·
+  <a href="https://discord.macro-deck.app/">Discord</a>
+</p>
 
 <p align="center">
   <img src="../.github/images/setup.webp" alt="Ein Schreibtisch mit Macro Deck auf dem Monitor, einem iPad und einem kleinen Touchdisplay, die alle dasselbe Deck mit Musik, Uhr, Wetter, einem Lautstärkeregler und Tasten zeigen" width="900" />
 </p>
 
-<p align="center">
-  <a href="https://macro-deck.app/"><b>Website</b></a> ·
-  <a href="https://docs.macro-deck.app/guide/installation/"><b>Download</b></a> ·
-  <a href="https://docs.macro-deck.app/guide/"><b>Benutzerhandbuch</b></a> ·
-  <a href="https://discord.macro-deck.app/"><b>Discord</b></a>
-</p>
+## Installation
 
-## Plattformen
+Installiere Macro Deck auf dem Computer, den du steuern möchtest:
 
-Der Macro Deck Host läuft unter:
+- **Windows**: Installationsprogramm oder portable ZIP-Datei
+- **macOS**: macOS 14 oder neuer auf einem Mac mit Apple-Chip
+- **Linux**: APT-Repository für Debian und Ubuntu, RPM-Paket oder AppImage für andere Distributionen
 
-- Windows
-- macOS
-- Linux
+Alle Downloads findest du in der [Installationsanleitung](https://docs.macro-deck.app/guide/installation/). Öffne danach das Deck auf deinem Smartphone, Tablet oder einem anderen Gerät mit Browser.
 
-### Debian und Ubuntu
+<details>
+<summary>Installation unter Debian und Ubuntu mit APT</summary>
 
 Macro Deck ist über sein APT-Repository für 64-Bit-x86-Systeme erhältlich:
 
@@ -75,34 +85,37 @@ sudo apt install macro-deck
 ```
 
 Updates kommen danach mit `sudo apt upgrade`. Mit `Suites: beta` erhältst du zusätzlich Vorabversionen.
-Pakete für Windows, macOS und andere Linux-Distributionen findest du in der
-[Installationsanleitung](https://docs.macro-deck.app/guide/installation/).
+
+</details>
 
 ## Was Macro Deck besonders macht
 
-### Flexibel von Grund auf
+### Was du damit machen kannst
 
-Erstelle mehrere Profile, organisiere sie in Ordnern und baue deine Bedienoberflächen aus interaktiven Widgets. Widgets können einfache Aktionstasten sein oder umfangreichere Bedienelemente und Anzeigen wie Schieberegler, Mediaplayer, Wetterinformationen und mehr.
+| Einsatzbereich | Beispiele | Eingebaute Integrationen |
+| --- | --- | --- |
+| Streaming | Szenen wechseln, Quellen ein- oder ausblenden, Audio stummschalten, den Chat verfolgen | OBS Studio, Streamlabs Desktop, Meld Studio, Streamer.bot, Twitch, YouTube |
+| Musik und Audio | Sehen, was gerade läuft, pausieren oder überspringen, Lautstärke ändern, Mikrofon stummschalten | Spotify, YouTube Music Desktop App, Jellyfin, System, Voicemeeter (Windows) |
+| Sprachchat | Mikrofon oder Ton stummschalten, einem Sprachkanal beitreten oder ihn verlassen | Discord |
+| Smart Home | Lampen, Rollläden und Thermostate steuern, Szenen und Skripte ausführen | Home Assistant |
+| PC-Steuerung | Apps starten, Tasten drücken, die Maus bewegen, Befehle ausführen, den Computer sperren oder herunterfahren | System, Tastatur, Maus, AutoHotkey (Windows) |
+| Kalender und E-Mail | Anstehende Termine und ungelesene E-Mails sehen | Google Calendar, Outlook Calendar, E-Mail (IMAP) |
 
-Automatisiere Arbeitsabläufe und steuere unterstützte Anwendungen, Dienste und Geräte über eingebaute Integrationen, oder erweitere Macro Deck mit Plugins über das öffentliche Plugin-SDK und Protokoll.
+Ordne dein Deck in Profilen und Ordnern und fülle sie mit Widgets wie Tasten, Schiebereglern, Uhren und Diagrammen. Plugins aus dem Macro Deck Store bringen weitere Integrationen mit.
 
 <p align="center">
   <img src="../.github/images/deck.webp" alt="Der Deck-Editor von Macro Deck mit Tasten, einer Uhr, einem Lautstärkeregler, dem Wetter, einem Musikplayer und einem Diagramm der CPU-Auslastung" width="900" />
 </p>
 
-### Webbasierte Architektur
+### Web-Client
 
-Macro Deck ist um eine webbasierte Architektur herum gebaut. Konfiguriere und steuere dein Setup aus jedem modernen Browser in deinem Netzwerk, auch aus browserbasierten Spiel-Overlays.
+Öffne dein Deck im Browser auf deinem Smartphone, Tablet oder Computer. Auf dem Gerät musst du nichts installieren, es muss nur im selben Netzwerk sein. Der Web-Client funktioniert auch in browserbasierten Spiel-Overlays.
 
-Der Web-Client lässt sich direkt als Macro-Pad nutzen, ohne eine native Companion-App zu installieren. Mit aktiviertem HTTPS kann er außerdem als PWA installiert werden und ist so eine Alternative für Geräte, für die es keine native Companion-App gibt.
-
-Native Companion-Apps und kompatible Hardware können sich mit demselben Macro Deck Host verbinden.
+Mit aktiviertem HTTPS kannst du den Web-Client auch als App (PWA) installieren.
 
 ### Companion-App
 
-Die Macro Deck Companion-App ist optional. Sie ist eine native Alternative zum Web-Client mit besserer Leistung und zusätzlichen Funktionen.
-
-Die Companion-App gibt es gegen eine einmalige Lizenzgebühr. Mit dem Kauf unterstützt du direkt die laufende Entwicklung von Macro Deck.
+Die Companion-App ist eine optionale native App für Android und iOS. Du kaufst sie einmalig und unterstützt damit die Entwicklung von Macro Deck.
 
 | Plattform | Download |
 | --- | --- |
@@ -111,13 +124,7 @@ Die Companion-App gibt es gegen eine einmalige Lizenzgebühr. Mit dem Kauf unter
 
 ### Ein Plugin-Ökosystem, bei dem Sicherheit an erster Stelle steht
 
-Inhalte, die über den offiziellen Macro Deck Store verteilt werden, werden vor der Veröffentlichung geprüft. Plugins, Symbolpakete, Vorlagen und andere eingereichte Inhalte werden auf potenziell schädliches Verhalten, unerwartete Datenzugriffe und andere Sicherheitsrisiken geprüft, bevor sie angenommen werden.
-
-Freigegebene Pakete werden auf der Infrastruktur von Macro Deck gehostet und vom Store kryptografisch signiert. Macro Deck prüft diese Signatur bei der Installation und warnt deutlich, wenn ein Plugin oder ein anderes Paket nicht aus dem vertrauenswürdigen Verteilungsweg des Stores stammt.
-
-Weil der Store das geprüfte Paket selbst verteilt, statt sich auf einen Download zu verlassen, den der Entwickler kontrolliert, kann ein freigegebenes Paket von seinem Entwickler nicht unbemerkt ersetzt oder verändert werden, ohne erneut den Store-Prozess zu durchlaufen.
-
-Die manuelle Installation und Entwicklung von Drittanbieter-Plugins bleibt möglich, aber Pakete außerhalb des vertrauenswürdigen Verteilungswegs des Stores sind klar von Paketen zu unterscheiden, die vom Store signiert sind.
+Plugins im Macro Deck Store werden vor der Veröffentlichung geprüft und vom Store signiert. Macro Deck prüft die Signatur, wenn du ein Plugin installierst, und warnt dich, bevor es ein unsigniertes Plugin aus einer anderen Quelle installiert.
 
 ## Entwickeln für Macro Deck
 

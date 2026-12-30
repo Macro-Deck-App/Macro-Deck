@@ -32,30 +32,40 @@
 [![Discord Chat](https://badgen.net/discord/online-members/FNndKDN8py)](https://discord.gg/FNndKDN8py)
 ![Platforms](https://badgen.net/static/platforms/Windows%20%C2%B7%20macOS%20%C2%B7%20Linux)
 
-Macro Deck; Windows, macOS ve Linux için açık kaynaklı bir makro paneldir ve iş akışlarınız için tamamen özelleştirilebilir kontrol yüzeyleri oluşturmanızı sağlar. Düzeninizi profillere ve klasörlere ayırın, ardından bunları eylem düğmeleri, kaydırıcılar, medya kontrolleri, hava durumu göstergeleri ve daha fazlası gibi etkileşimli widget'larla doldurun.
+**Telefonunuzu, tabletinizi veya web tarayıcınızı bilgisayarınız için bir kontrol yüzeyine dönüştürün.**
 
-Uygulamaları, hizmetleri ve aygıtları tek bir yerden kontrol etmek için Macro Deck'i telefonunuzdan, tabletinizden veya uyumlu bir donanımdan kullanın.
+Tek dokunuşla OBS sahnelerini değiştirin, mikrofonunuzu sessize alın, müziğinizi kontrol edin ve makroları çalıştırın. Windows, macOS ve Linux için ücretsiz ve açık kaynaklıdır. Uygulama gerekmez, herhangi bir modern tarayıcı yeterlidir.
+
+<p align="center">
+  İndir:
+  <a href="https://docs.macro-deck.app/guide/installation/#windows"><b>Windows</b></a> ·
+  <a href="https://docs.macro-deck.app/guide/installation/#macos"><b>macOS</b></a> ·
+  <a href="https://docs.macro-deck.app/guide/installation/#linux"><b>Linux</b></a>
+</p>
+
+<p align="center">
+  <a href="https://macro-deck.app/">Tarayıcıda deneyin</a> ·
+  <a href="https://macro-deck.app/">Web sitesi</a> ·
+  <a href="https://docs.macro-deck.app/guide/">Kullanıcı kılavuzu</a> ·
+  <a href="https://discord.macro-deck.app/">Discord</a>
+</p>
 
 <p align="center">
   <img src="../.github/images/setup.webp" alt="Monitörde Macro Deck, bir iPad ve küçük bir dokunmatik ekran bulunan bir masa; hepsi müzik, saat, hava durumu, ses düzeyi kaydırıcısı ve düğmelerden oluşan aynı deck'i gösteriyor" width="900" />
 </p>
 
-<p align="center">
-  <a href="https://macro-deck.app/"><b>Web sitesi</b></a> ·
-  <a href="https://docs.macro-deck.app/guide/installation/"><b>İndir</b></a> ·
-  <a href="https://docs.macro-deck.app/guide/"><b>Kullanıcı kılavuzu</b></a> ·
-  <a href="https://discord.macro-deck.app/"><b>Discord</b></a>
-</p>
+## Kurulum
 
-## Platformlar
+Macro Deck'i kontrol etmek istediğiniz bilgisayara kurun:
 
-Macro Deck ana bilgisayarı şu sistemlerde çalışır:
+- **Windows**: yükleyici veya taşınabilir ZIP
+- **macOS**: Apple çipli bir Mac'te macOS 14 veya üzeri
+- **Linux**: Debian ve Ubuntu için APT deposu, diğer dağıtımlar için RPM paketi veya AppImage
 
-- Windows
-- macOS
-- Linux
+Tüm indirmeler [kurulum kılavuzunda](https://docs.macro-deck.app/guide/installation/) bulunur. Ardından deck'i telefonunuzda, tabletinizde veya tarayıcısı olan başka bir aygıtta açın.
 
-### Debian ve Ubuntu
+<details>
+<summary>Debian ve Ubuntu'da APT ile kurulum</summary>
 
 Macro Deck, 64 bit x86 sistemler için kendi APT deposundan edinilebilir:
 
@@ -75,34 +85,37 @@ sudo apt install macro-deck
 ```
 
 Güncellemeler bundan sonra `sudo apt upgrade` ile gelir. Ön sürümleri de almak için `Suites: beta` kullanın.
-Windows, macOS ve diğer Linux dağıtımları için paketler
-[kurulum kılavuzunda](https://docs.macro-deck.app/guide/installation/) listelenmiştir.
+
+</details>
 
 ## Macro Deck'i farklı kılan nedir
 
-### Esneklik için tasarlandı
+### Neler yapabilirsiniz
 
-Birden fazla profil oluşturun, bunları klasörlerle düzenleyin ve kontrol yüzeylerinizi etkileşimli widget'lardan oluşturun. Widget'lar basit eylem düğmeleri ya da kaydırıcılar, medya oynatıcılar, hava durumu bilgileri ve daha fazlası gibi daha zengin kontroller ve göstergeler olabilir.
+| Kullanım alanı | Örnekler | Yerleşik entegrasyonlar |
+| --- | --- | --- |
+| Yayıncılık | Sahne değiştirme, kaynakları gösterme veya gizleme, sesi kapatma, sohbeti takip etme | OBS Studio, Streamlabs Desktop, Meld Studio, Streamer.bot, Twitch, YouTube |
+| Müzik ve ses | Çalan parçayı görme, duraklatma veya atlama, ses düzeyini değiştirme, mikrofonu sessize alma | Spotify, YouTube Music Desktop App, Jellyfin, Sistem, Voicemeeter (Windows) |
+| Sesli sohbet | Mikrofonu sessize alma, sağırlaştırma, ses kanalına katılma veya kanaldan ayrılma | Discord |
+| Akıllı ev | Işıkları, perdeleri ve termostatları kontrol etme, sahneleri ve betikleri çalıştırma | Home Assistant |
+| Bilgisayar kontrolü | Uygulama başlatma, tuşlara basma, fareyi hareket ettirme, komut çalıştırma, bilgisayarı kilitleme veya kapatma | Sistem, Klavye, Fare, AutoHotkey (Windows) |
+| Takvim ve e-posta | Yaklaşan etkinlikleri ve okunmamış e-postaları görme | Google Calendar, Outlook Calendar, E-posta (IMAP) |
 
-İş akışlarını otomatikleştirin ve desteklenen uygulamaları, hizmetleri ve aygıtları yerleşik entegrasyonlar aracılığıyla kontrol edin ya da herkese açık eklenti SDK'sı ve protokolüyle Macro Deck'i eklentilerle genişletin.
+Deck'inizi profillere ve klasörlere ayırın, ardından bunları düğmeler, kaydırıcılar, saatler ve grafikler gibi widget'larla doldurun. Macro Deck Store'daki eklentiler daha fazla entegrasyon ekler.
 
 <p align="center">
   <img src="../.github/images/deck.webp" alt="Düğmeler, saat, ses düzeyi kaydırıcısı, hava durumu, müzik çalar ve CPU kullanım grafiği içeren Macro Deck deck düzenleyicisi" width="900" />
 </p>
 
-### Web tabanlı mimari
+### Web istemcisi
 
-Macro Deck, web tabanlı bir mimari üzerine kuruludur. Düzeninizi, tarayıcı tabanlı oyun katmanları da dahil olmak üzere ağınızdaki herhangi bir modern tarayıcıdan yapılandırın ve kontrol edin.
+Deck'inizi telefonunuzdaki, tabletinizdeki veya bilgisayarınızdaki bir tarayıcıda açın. Aygıta bir şey yüklemeniz gerekmez, yalnızca aynı ağda olması yeterlidir. Web istemcisi tarayıcı tabanlı oyun katmanlarında da çalışır.
 
-Web istemcisi, yerel bir yardımcı uygulama yüklemeden doğrudan makro panel olarak kullanılabilir. HTTPS etkinleştirildiğinde PWA olarak da yüklenebilir; bu da yerel yardımcı uygulamanın bulunmadığı aygıtlar için bir alternatif sunar.
-
-Yerel yardımcı uygulamalar ve uyumlu donanımlar aynı Macro Deck ana bilgisayarına bağlanabilir.
+HTTPS etkinleştirildiğinde web istemcisini uygulama (PWA) olarak da yükleyebilirsiniz.
 
 ### Yardımcı uygulama
 
-Macro Deck yardımcı uygulaması isteğe bağlıdır. Daha iyi performans ve ek özellikler sunan, web istemcisine yerel bir alternatiftir.
-
-Yardımcı uygulama, tek seferlik bir lisans ücretiyle edinilebilir. Satın almak, Macro Deck'in süregelen geliştirilmesini doğrudan destekler.
+Yardımcı uygulama, Android ve iOS için isteğe bağlı bir yerel uygulamadır. Bir kez satın alınır ve Macro Deck'in geliştirilmesini destekler.
 
 | Platform | İndirme |
 | --- | --- |
@@ -111,13 +124,7 @@ Yardımcı uygulama, tek seferlik bir lisans ücretiyle edinilebilir. Satın alm
 
 ### Güvenliği ön planda tutan eklenti ekosistemi
 
-Resmi Macro Deck Store üzerinden dağıtılan içerik, yayımlanmadan önce incelenir. Eklentiler, simge paketleri, şablonlar ve gönderilen diğer içerikler kabul edilmeden önce olası zararlı davranışlara, beklenmeyen veri erişimine ve diğer güvenlik risklerine karşı denetlenir.
-
-Onaylanan paketler Macro Deck altyapısında barındırılır ve Mağaza tarafından kriptografik olarak imzalanır. Macro Deck bu imzayı kurulum sırasında doğrular ve bir eklenti ya da başka bir paket güvenilir Mağaza dağıtım yolundan gelmediğinde açıkça uyarır.
-
-Mağaza, geliştiricinin kontrolündeki bir indirmeye güvenmek yerine incelenen paketin kendisini dağıttığı için onaylanmış bir paket, Mağaza sürecinden yeniden geçmeden geliştiricisi tarafından sessizce başka bir paketle değiştirilemez veya düzenlenemez.
-
-Üçüncü taraf eklentilerin elle kurulması ve geliştirilmesi mümkün olmaya devam eder; ancak güvenilir Mağaza dağıtım yolunun dışındaki paketler, Mağaza tarafından imzalanmış paketlerden açıkça ayırt edilebilir.
+Macro Deck Store'daki eklentiler yayımlanmadan önce incelenir ve Mağaza tarafından imzalanır. Macro Deck, bir eklenti yüklediğinizde imzayı doğrular ve başka bir kaynaktan gelen imzasız bir eklentiyi yüklemeden önce sizi uyarır.
 
 ## Macro Deck için geliştirme
 
