@@ -100,6 +100,12 @@ computer with a license gets it from there anyway.
 
 A purchase that is refunded before any computer turned it into a license is removed from the device again.
 
+## If a purchase or restore fails
+
+The app says when the store did not complete a purchase or could not restore one. If the store named a reason, the
+message ends with an **Error code**. Check your internet connection and the store account, then try again. If it keeps
+failing, include the whole message with the error code when you ask for help.
+
 ## The Android version without Google Play
 
 Macro Deck can [install a version of the Android app that needs no Google Play services](/guide/companion-app/install-over-adb/),
