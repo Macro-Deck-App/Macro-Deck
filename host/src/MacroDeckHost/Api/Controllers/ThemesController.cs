@@ -2,6 +2,7 @@ using System.Text.Json;
 using MacroDeck.Localization;
 using MacroDeckHost.Api.Support;
 using MacroDeckHost.Application.Events;
+using MacroDeckHost.Application.Logging;
 using MacroDeckHost.Application.Rendering;
 using MacroDeckHost.Application.Services;
 using MacroDeckHost.Application.Themes;
@@ -127,7 +128,7 @@ public class ThemesController : ControllerBase
 		}
 		catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
 		{
-			_logger.Warning(exception, "Theme {ThemeId} could not be saved", themeId);
+			_logger.Warning(exception, "Theme {ThemeId} could not be saved", LogText.Neutralize(themeId));
 			return ImportFailure("NotSaved", AppStrings.Errors.Themes.NotSaved());
 		}
 	}
@@ -195,7 +196,7 @@ public class ThemesController : ControllerBase
 		}
 		catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
 		{
-			_logger.Warning(exception, "Theme {ThemeId} could not be exported", themeId);
+			_logger.Warning(exception, "Theme {ThemeId} could not be exported", LogText.Neutralize(themeId));
 			return StatusCode(StatusCodes.Status500InternalServerError);
 		}
 	}
@@ -272,7 +273,7 @@ public class ThemesController : ControllerBase
 		}
 		catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
 		{
-			_logger.Warning(exception, "Theme {ThemeId} could not be deleted", themeId);
+			_logger.Warning(exception, "Theme {ThemeId} could not be deleted", LogText.Neutralize(themeId));
 			return DeleteFailure();
 		}
 

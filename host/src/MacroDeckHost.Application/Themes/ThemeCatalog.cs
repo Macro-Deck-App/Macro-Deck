@@ -1,3 +1,4 @@
+using MacroDeckHost.Application.Logging;
 using MacroDeckHost.Application.Paths;
 using Serilog;
 
@@ -289,7 +290,7 @@ public sealed class ThemeCatalog : IThemeCatalog
 				{
 					_logger.Warning("Theme file {File} has values that are ignored: {Paths}",
 						path,
-						result.IgnoredPaths);
+						result.IgnoredPaths.Select(LogText.Neutralize).ToList());
 				}
 
 				if (!themes.TryAdd(document.Id,
