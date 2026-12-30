@@ -20,6 +20,7 @@
     <mediatype>application/vnd.macro-deck.widget</mediatype>
     <mediatype>application/vnd.macro-deck.icon-pack</mediatype>
     <mediatype>application/vnd.macro-deck.plugin</mediatype>
+    <mediatype>application/vnd.macro-deck.theme</mediatype>
   </provides>
   <content_rating type="oars-1.1"/>
 </component>

@@ -84,13 +84,13 @@ function findNode(root: UiNode | null, nodeId: string): UiNode | null {
       padding: 2rem;
       box-sizing: border-box;
       text-align: center;
-      color: var(--text-secondary);
+      color: var(--color-text-secondary);
     }
 
     .ui-modal-unavailable-heading {
       margin: 0;
       font-size: 1.125rem;
-      color: var(--text-primary);
+      color: var(--color-text-primary);
     }
 
     .ui-modal-unavailable-body,

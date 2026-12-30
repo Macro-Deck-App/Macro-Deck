@@ -80,7 +80,7 @@
   padding: 0.3125rem var(--space-2);
   background: none;
   border: none;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-lg-inset);
   color: var(--color-text-primary);
   font-size: var(--text-sm);
 }
@@ -94,8 +94,8 @@
   flex: 0 0 auto;
   padding: 0.0625rem 0.25rem;
   border-radius: 0.5rem;
-  background-color: var(--color-success, #22c55e);
-  color: #fff;
+  background-color: var(--color-success);
+  color: var(--color-on-accent);
   font-size: var(--text-xs);
   font-weight: var(--font-semibold);
   line-height: 1.3;

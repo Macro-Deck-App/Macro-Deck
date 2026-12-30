@@ -52,7 +52,7 @@ import { SettingsModalService } from '../../../../services/settings-modal.servic
     .developer-mode-gate-message {
       font-size: var(--text-sm);
       color: var(--color-text-muted);
-      line-height: var(--leading-relaxed);
+      line-height: var(--leading-normal);
       max-width: 60ch;
     }
   `],

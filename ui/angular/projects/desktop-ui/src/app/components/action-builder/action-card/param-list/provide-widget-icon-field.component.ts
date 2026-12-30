@@ -47,7 +47,7 @@ import { ActionFlowStore } from '../../services/action-flow.store';
     .provide-icon-button:hover { background-color: var(--color-bg-hover); color: var(--color-text-primary); }
     .provide-icon-button.is-providing {
       color: var(--color-accent);
-      background-color: var(--color-accent-muted, rgba(99, 102, 241, 0.16));
+      background-color: var(--color-accent-muted);
     }
   `,
 })

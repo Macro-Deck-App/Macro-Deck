@@ -1,7 +1,7 @@
 import { ShellDroppedPath } from '../util/shell-bridge';
 import { droppedPathExtension } from './icon-drop.util';
 
-export type ArchiveDropKind = 'profile' | 'folder' | 'widgets' | 'iconPack' | 'plugin';
+export type ArchiveDropKind = 'profile' | 'folder' | 'widgets' | 'iconPack' | 'plugin' | 'theme';
 
 export const ARCHIVE_DROP_EXTENSIONS: Readonly<Record<ArchiveDropKind, string>> = {
   profile: 'macrodeckprofile',
@@ -9,6 +9,7 @@ export const ARCHIVE_DROP_EXTENSIONS: Readonly<Record<ArchiveDropKind, string>> 
   widgets: 'macrodeckwidget',
   iconPack: 'macrodeckiconpack',
   plugin: 'macrodeckplugin',
+  theme: 'macrodecktheme',
 };
 
 export function archiveDropKind(path: string): ArchiveDropKind | null {

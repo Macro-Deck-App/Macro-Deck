@@ -118,6 +118,7 @@ x-macrodeck-host-operations:
   desktop-notifications: [show]
   browser: [open]
   keyboard-layout: []
+  theme: []
 
 # Drift anchor: MacroDeck.Plugin.Protocol.Assets.AssetKinds.All - the kind values an asset.begin may carry.
 x-macrodeck-asset-kinds:
@@ -815,7 +816,8 @@ components:
             api an AdbStateDto, for the http api an HttpStateDto, for the companion-devices api a
             CompanionDevicesStateDto, for the music-players api a MusicPlayersStateDto, for the
             desktop-notifications api a DesktopNotificationsStateDto, for the locale api a LocaleStateDto,
-            for the browser api a BrowserStateDto, for the keyboard-layout api a KeyboardLayoutStateDto.
+            for the browser api a BrowserStateDto, for the keyboard-layout api a KeyboardLayoutStateDto,
+            for the theme api a ThemeStateDto.
 
     ColorsResolveArguments:
       type: object
@@ -1177,6 +1179,52 @@ components:
           type: integer
           format: int64
           minimum: 0
+
+    ThemeStateDto:
+      type: object
+      description: >-
+        Mirrors MacroDeck.Plugin.Protocol.Callbacks.ThemeStateDto, the data of a theme host.state, the same for
+        every plugin, sent on registration and whenever the theme, its mode, the accent colour or the font
+        changes. The user's own accent colour and font are already applied. dark or light is absent when the
+        theme has no such mode. Names may be added to every map. A push whose revision is at or below the last
+        one applied in the same session is stale. A host that predates it pushes nothing, and an SDK that
+        predates it ignores the push.
+      required: [revision, id, name, mode, accentColor, fontFamily, metrics, layout]
+      properties:
+        revision:
+          type: integer
+          format: int64
+        id:
+          type: string
+        name:
+          type: string
+        mode:
+          type: string
+          description: One of system, dark or light. Read an unknown value as system.
+        accentColor:
+          type: string
+          description: "#rrggbb."
+        fontFamily:
+          type: string
+          description: Empty for the default font of Macro Deck.
+        dark:
+          type: object
+          description: "Colours by name, #rrggbb or #rrggbbaa."
+          additionalProperties:
+            type: string
+        light:
+          type: object
+          description: "Colours by name, #rrggbb or #rrggbbaa."
+          additionalProperties:
+            type: string
+        metrics:
+          type: object
+          additionalProperties:
+            type: number
+        layout:
+          type: object
+          additionalProperties:
+            type: string
 
     HttpStateDto:
       type: object

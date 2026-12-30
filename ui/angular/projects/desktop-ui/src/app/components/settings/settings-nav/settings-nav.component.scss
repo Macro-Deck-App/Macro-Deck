@@ -70,8 +70,12 @@
   }
 
   &.active {
-    background-color: var(--color-accent-muted);
-    color: var(--color-accent);
+    background-color: var(--selection-bg);
+    background-image: var(--selection-mark, none);
+    background-position: var(--selection-mark-side, left) center;
+    background-repeat: no-repeat;
+    background-size: 3px 50%;
+    color: var(--selection-fg);
   }
 }
 

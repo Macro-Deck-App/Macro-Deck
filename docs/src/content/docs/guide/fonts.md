@@ -18,7 +18,7 @@ list and every font is shown in its own typeface. On a computer with thousands o
 first ones, and typing part of a name finds the others. It is drawn on every connected
 device: the Macro Deck app, the web client and the Companion app. Hardware decks whose keys Macro Deck
 draws as pictures, such as Stream Deck devices that use key images, draw labels in the app font from
-**Settings > Appearance** instead. Other hardware decks added by plugins draw labels in the plugin's own
+**Settings > Appearance** instead, or in the font of the [theme](/guide/themes/) if you chose none. Other hardware decks added by plugins draw labels in the plugin's own
 font.
 
 Only TTF and OTF files of up to 32 MB are accepted, one font per file. WOFF and WOFF2 files and font

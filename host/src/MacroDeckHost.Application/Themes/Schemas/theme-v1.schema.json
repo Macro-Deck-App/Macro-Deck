@@ -1,0 +1,978 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.macro-deck.app/theme-v1.schema.json",
+  "title": "Macro Deck theme (v1)",
+  "description": "A platform-neutral description of a look. Every client maps it to its own styling. Values a theme leaves out come from the theme it extends.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+      "description": "Unique id. Ids of built-in themes and Windows device names such as con or com1 are reserved."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "author": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "version": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.-]+)?(\\+[0-9A-Za-z.-]+)?$",
+      "description": "Version of the theme itself, for example 1.0.0."
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "preview": {
+      "$ref": "#/$defs/assetPath",
+      "description": "PNG or JPEG file of the theme package shown in the library. A preview.png, preview.jpg or preview.jpeg next to theme.json is used when this is left out."
+    },
+    "extends": {
+      "enum": [
+        "macro-deck-3",
+        "macro-deck-2",
+        "macro-deck-classic"
+      ],
+      "default": "macro-deck-3",
+      "description": "The built-in theme that supplies every value this theme leaves out."
+    },
+    "modes": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "dark",
+          "light"
+        ]
+      },
+      "description": "The modes this theme supports. Defaults to those of the theme it extends."
+    },
+    "layout": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "navigation": {
+          "enum": [
+            "collapsible",
+            "rail"
+          ],
+          "description": "rail is a fixed narrow icon bar that cannot be expanded."
+        },
+        "navigationSelection": {
+          "enum": [
+            "tinted",
+            "bar",
+            "solid",
+            "marked"
+          ],
+          "description": "How the current page is marked in the navigation. bar is an accent line at its inner edge, solid fills the row with the accent, marked is a neutral fill with a short accent mark."
+        },
+        "listSelection": {
+          "enum": [
+            "tinted",
+            "solid",
+            "marked"
+          ],
+          "description": "How the selected folder and settings page are marked. solid fills the row with the accent, marked is a neutral fill with a short accent mark."
+        },
+        "folders": {
+          "enum": [
+            "end",
+            "start"
+          ],
+          "description": "The side of the deck the folders are on, seen in reading direction."
+        },
+        "emptyTiles": {
+          "enum": [
+            "subtle",
+            "solid"
+          ],
+          "description": "solid draws an empty place like a tile, subtle only hints at it."
+        },
+        "switches": {
+          "enum": [
+            "classic",
+            "filled",
+            "outlined"
+          ],
+          "description": "filled has no border and a raised thumb, outlined shows an outline and a small thumb while off."
+        },
+        "fields": {
+          "enum": [
+            "outlined",
+            "underlined",
+            "glow"
+          ],
+          "description": "underlined has a stronger bottom edge, glow surrounds the focused field with the accent."
+        },
+        "buttons": {
+          "enum": [
+            "flat",
+            "raised"
+          ],
+          "description": "raised gives buttons a fine edge and a small shadow."
+        },
+        "segments": {
+          "enum": [
+            "accent",
+            "raised"
+          ],
+          "description": "How the selected option of an option bar is marked. raised is a neutral raised option."
+        }
+      }
+    },
+    "typography": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "fontFamilies": {
+          "type": "array",
+          "maxItems": 8,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "description": "Plain family names in order of preference. The first one installed on the host is used, otherwise the system font."
+        }
+      }
+    },
+    "accent": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "default": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "hover": {
+          "$ref": "#/$defs/color"
+        },
+        "muted": {
+          "$ref": "#/$defs/color"
+        },
+        "on": {
+          "$ref": "#/$defs/color"
+        }
+      },
+      "description": "Used until the user picks an accent color of their own."
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "radius.small": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 64
+        },
+        "radius.medium": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 64
+        },
+        "radius.large": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 64
+        },
+        "radius.extraLarge": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 64
+        },
+        "space.1": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 64
+        },
+        "space.2": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 64
+        },
+        "space.3": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 64
+        },
+        "space.4": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 64
+        },
+        "space.5": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 64
+        },
+        "space.6": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 64
+        },
+        "space.8": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 64
+        },
+        "text.extraSmall": {
+          "type": "number",
+          "minimum": 8,
+          "maximum": 48
+        },
+        "text.small": {
+          "type": "number",
+          "minimum": 8,
+          "maximum": 48
+        },
+        "text.base": {
+          "type": "number",
+          "minimum": 8,
+          "maximum": 48
+        },
+        "text.medium": {
+          "type": "number",
+          "minimum": 8,
+          "maximum": 48
+        },
+        "text.large": {
+          "type": "number",
+          "minimum": 8,
+          "maximum": 48
+        },
+        "text.extraLarge": {
+          "type": "number",
+          "minimum": 8,
+          "maximum": 48
+        },
+        "weight.medium": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 900
+        },
+        "weight.semibold": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 900
+        },
+        "weight.bold": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 900
+        },
+        "lineHeight.tight": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "lineHeight.normal": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "control.height": {
+          "type": "number",
+          "minimum": 20,
+          "maximum": 80
+        },
+        "control.compactHeight": {
+          "type": "number",
+          "minimum": 16,
+          "maximum": 60
+        },
+        "navigation.itemHeight": {
+          "type": "number",
+          "minimum": 24,
+          "maximum": 96
+        },
+        "navigation.collapsedWidth": {
+          "type": "number",
+          "minimum": 40,
+          "maximum": 120
+        },
+        "footer.height": {
+          "type": "number",
+          "minimum": 16,
+          "maximum": 64
+        },
+        "navigation.iconSize": {
+          "type": "number",
+          "minimum": 12,
+          "maximum": 48
+        }
+      },
+      "description": "Logical pixels, except weight and lineHeight."
+    },
+    "icons": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "action-button-type": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "alert-triangle": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "align-bottom": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "align-center": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "align-left": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "align-middle": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "align-right": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "align-top": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "apple": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "arrow-down": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "arrow-left": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "arrow-right": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "arrow-up": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "battery": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "battery-charging": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "bell": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "blend": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "bot": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "braces-x": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "bug": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "chart": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "check": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "check-check": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "chevron-down": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "chevron-left": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "chevron-right": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "chevron-up": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "circle-check": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "circle-x": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "clipboard": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "clock-type": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "code": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "contrast": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "copy": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "crosshair": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "device-desktop": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "device-floppy": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "device-gamepad": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "device-headphones": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "device-keyboard": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "device-laptop": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "device-mouse": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "device-phone": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "device-speaker": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "device-tablet": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "device-watch": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "disc": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "discord": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "dots-vertical": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "download": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "droplet": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "droplet-off": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "droplets": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "external-link": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "file-text": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "folder": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "folder-plus": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "globe": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "grid": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "heart": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "history-graph-type": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "image": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "info": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "layers": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "linux": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "list": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "list-play": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "lock": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "log-out": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "mail": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "message-square": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "minus": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "monitor-smartphone": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "moon": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "music-note": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "music-player-type": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "paint-roller": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "paintbrush": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "pause": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "pencil": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "pin": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "pin-off": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "play": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "plus": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "power": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "puzzle": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "refresh": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "rotate-cw": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "scissors": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "search": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "settings": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "share": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "shield-check": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "sidebar": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "sliders": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "sparkles": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "star": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "store": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "sun": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "sun-dim": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "tag": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "trash": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "type": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "undo": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "unlock": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "upload": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "usb": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "user": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "weather-type": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "wifi": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "windows": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "x": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "zap": {
+          "$ref": "#/$defs/assetPath"
+        }
+      },
+      "description": "PNG files of the theme package that replace icons of the app itself. Only the shape is used, the color stays the one of the theme. Widgets keep the built-in icons."
+    },
+    "variants": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "dark": {
+          "$ref": "#/$defs/variant"
+        },
+        "light": {
+          "$ref": "#/$defs/variant"
+        }
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "name"
+  ],
+  "$defs": {
+    "color": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "color": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "opacity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "color"
+          ]
+        }
+      ]
+    },
+    "shadow": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "x": {
+            "type": "number",
+            "minimum": -200,
+            "maximum": 200
+          },
+          "y": {
+            "type": "number",
+            "minimum": -200,
+            "maximum": 200
+          },
+          "blur": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 200
+          },
+          "spread": {
+            "type": "number",
+            "minimum": -200,
+            "maximum": 200
+          },
+          "color": {
+            "$ref": "#/$defs/color"
+          }
+        },
+        "required": [
+          "color"
+        ]
+      }
+    },
+    "variant": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "colors": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "background.primary": {
+              "$ref": "#/$defs/color"
+            },
+            "background.secondary": {
+              "$ref": "#/$defs/color"
+            },
+            "background.tertiary": {
+              "$ref": "#/$defs/color"
+            },
+            "background.elevated": {
+              "$ref": "#/$defs/color"
+            },
+            "background.hover": {
+              "$ref": "#/$defs/color"
+            },
+            "background.navigation": {
+              "$ref": "#/$defs/color"
+            },
+            "background.control": {
+              "$ref": "#/$defs/color"
+            },
+            "border.default": {
+              "$ref": "#/$defs/color"
+            },
+            "border.light": {
+              "$ref": "#/$defs/color"
+            },
+            "border.overlay": {
+              "$ref": "#/$defs/color"
+            },
+            "text.primary": {
+              "$ref": "#/$defs/color"
+            },
+            "text.secondary": {
+              "$ref": "#/$defs/color"
+            },
+            "text.muted": {
+              "$ref": "#/$defs/color"
+            },
+            "danger.default": {
+              "$ref": "#/$defs/color"
+            },
+            "danger.hover": {
+              "$ref": "#/$defs/color"
+            },
+            "danger.muted": {
+              "$ref": "#/$defs/color"
+            },
+            "success.default": {
+              "$ref": "#/$defs/color"
+            },
+            "success.muted": {
+              "$ref": "#/$defs/color"
+            },
+            "warning.default": {
+              "$ref": "#/$defs/color"
+            },
+            "warning.muted": {
+              "$ref": "#/$defs/color"
+            },
+            "warning.on": {
+              "$ref": "#/$defs/color"
+            },
+            "type.string.background": {
+              "$ref": "#/$defs/color"
+            },
+            "type.string.foreground": {
+              "$ref": "#/$defs/color"
+            },
+            "type.numeric.background": {
+              "$ref": "#/$defs/color"
+            },
+            "type.numeric.foreground": {
+              "$ref": "#/$defs/color"
+            },
+            "type.boolean.background": {
+              "$ref": "#/$defs/color"
+            },
+            "type.boolean.foreground": {
+              "$ref": "#/$defs/color"
+            },
+            "type.resource.background": {
+              "$ref": "#/$defs/color"
+            },
+            "type.resource.foreground": {
+              "$ref": "#/$defs/color"
+            },
+            "type.system.background": {
+              "$ref": "#/$defs/color"
+            },
+            "type.system.foreground": {
+              "$ref": "#/$defs/color"
+            },
+            "type.integration.background": {
+              "$ref": "#/$defs/color"
+            },
+            "type.integration.foreground": {
+              "$ref": "#/$defs/color"
+            },
+            "type.widget.background": {
+              "$ref": "#/$defs/color"
+            },
+            "type.widget.foreground": {
+              "$ref": "#/$defs/color"
+            },
+            "chip.variable.background": {
+              "$ref": "#/$defs/color"
+            },
+            "chip.variable.border": {
+              "$ref": "#/$defs/color"
+            },
+            "chip.variable.foreground": {
+              "$ref": "#/$defs/color"
+            },
+            "chip.event.background": {
+              "$ref": "#/$defs/color"
+            },
+            "chip.event.border": {
+              "$ref": "#/$defs/color"
+            },
+            "chip.event.foreground": {
+              "$ref": "#/$defs/color"
+            },
+            "scrim": {
+              "$ref": "#/$defs/color"
+            },
+            "background.header": {
+              "$ref": "#/$defs/color"
+            },
+            "background.footer": {
+              "$ref": "#/$defs/color"
+            },
+            "background.panel": {
+              "$ref": "#/$defs/color"
+            },
+            "background.tile": {
+              "$ref": "#/$defs/color"
+            },
+            "border.panel": {
+              "$ref": "#/$defs/color"
+            },
+            "text.navigation": {
+              "$ref": "#/$defs/color"
+            },
+            "text.footer": {
+              "$ref": "#/$defs/color"
+            }
+          }
+        },
+        "elevation": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "small": {
+              "$ref": "#/$defs/shadow"
+            },
+            "medium": {
+              "$ref": "#/$defs/shadow"
+            },
+            "large": {
+              "$ref": "#/$defs/shadow"
+            },
+            "overlay": {
+              "$ref": "#/$defs/shadow"
+            },
+            "popover": {
+              "$ref": "#/$defs/shadow"
+            },
+            "dialog": {
+              "$ref": "#/$defs/shadow"
+            }
+          }
+        },
+        "images": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "navigation": {
+              "$ref": "#/$defs/image"
+            },
+            "deck": {
+              "$ref": "#/$defs/image"
+            }
+          },
+          "description": "PNG or JPEG files of the theme package shown behind the navigation and the deck. A background set for a folder replaces the deck image."
+        }
+      }
+    },
+    "assetPath": {
+      "type": "string",
+      "maxLength": 200,
+      "pattern": "^[A-Za-z0-9._-]+(/[A-Za-z0-9._-]+)*$",
+      "description": "Path of a file in the theme package, with forward slashes."
+    },
+    "image": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "fit": {
+          "enum": [
+            "cover",
+            "contain",
+            "tile"
+          ],
+          "default": "cover"
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 1
+        }
+      },
+      "required": [
+        "file"
+      ]
+    }
+  }
+}

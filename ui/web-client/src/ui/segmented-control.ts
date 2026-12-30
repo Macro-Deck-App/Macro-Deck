@@ -22,6 +22,7 @@ export interface SegmentedControlHandle {
   setValue(value: string | null): void;
   setOptions(options: SegmentedOption[]): void;
   setAriaLabel(label: string): void;
+  setDisabled(disabled: boolean): void;
 }
 
 interface SegmentedEntry {
@@ -44,12 +45,14 @@ export function createSegmentedControl(options: SegmentedControlOptions): Segmen
 
   let value: string | null = options.value === undefined ? null : options.value;
   let buttons: SegmentedEntry[] = [];
+  let disabled = false;
 
   function paint(): void {
     for (let index = 0; index < buttons.length; index++) {
       const entry = buttons[index];
       const active = entry.option.value === value;
       setClass(entry.button, 'wc-seg-active', active);
+      entry.button.disabled = disabled;
       entry.button.setAttribute('aria-pressed', active ? 'true' : 'false');
       if (active) scrollActiveIntoView(strip, entry.button);
     }
@@ -127,5 +130,9 @@ export function createSegmentedControl(options: SegmentedControlOptions): Segmen
       else build(next);
     },
     setAriaLabel: (label: string) => strip.setAttribute('aria-label', label),
+    setDisabled: (next: boolean) => {
+      disabled = next;
+      paint();
+    },
   };
 }

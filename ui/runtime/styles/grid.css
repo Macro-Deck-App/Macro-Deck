@@ -14,8 +14,12 @@
 .deck-grid-cell {
   position: absolute;
   border-radius: calc(var(--widget-radius, 22px) * var(--widget-scale, 1));
-  background: var(--color-bg-secondary);
+  background: var(--color-bg-tile);
   opacity: 0.35;
+}
+
+.theme-empty-tiles-solid .deck-grid-cell {
+  opacity: 1;
 }
 
 .deck-grid-empty-transparent .deck-grid-cell {
@@ -56,7 +60,7 @@
 
 /*
  * The widget's own face. Opaque, because a widget tree paints on top of it and the deck behind it
- * must not show through; the same `--color-bg-secondary` an empty cell is tinted with.
+ * must not show through; the same `--color-bg-tile` an empty cell is tinted with.
  *
  * Text inside a deck is a label, never a selection: a drag across a tile that selected its label
  * would both look wrong and swallow the gesture the widget wanted.
@@ -69,7 +73,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--color-bg-secondary);
+  background-color: var(--color-bg-tile);
   box-sizing: border-box;
   overflow: hidden;
   cursor: pointer;
@@ -108,7 +112,7 @@
   left: 1.5px;
   z-index: -1;
   border-radius: inherit;
-  background-color: var(--color-bg-secondary);
+  background-color: var(--color-bg-tile);
   pointer-events: none;
 }
 

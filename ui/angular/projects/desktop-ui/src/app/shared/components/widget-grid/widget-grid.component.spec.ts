@@ -68,6 +68,22 @@ describe('WidgetGridComponent empty-cell clicks', () => {
     fixture.detectChanges();
   }
 
+  it('fills empty cells with the tile color only for a theme that asks for it', () => {
+    const root = document.documentElement;
+    root.style.setProperty('--color-bg-tile', 'rgb(65, 65, 65)');
+    createFixture('layout');
+    const cell = (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>('.empty-cell')!;
+    cell.style.transition = 'none';
+    const color = (): string => getComputedStyle(cell).backgroundColor;
+
+    expect(color()).not.toBe('rgb(65, 65, 65)');
+    root.classList.add('theme-empty-tiles-solid');
+    expect(color()).toBe('rgb(65, 65, 65)');
+
+    root.classList.remove('theme-empty-tiles-solid');
+    root.style.removeProperty('--color-bg-tile');
+  });
+
   it('reports the grid coordinates of the clicked cell in layout mode', () => {
     createFixture('layout');
     const clicks: { x: number; y: number }[] = [];

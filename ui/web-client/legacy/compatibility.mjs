@@ -143,6 +143,10 @@ export const ALLOWED_BELOW_FLOOR = {
  * somebody wrote down rather than something nobody noticed.
  */
 export const RENDERER_TOKENS = {
+  '--theme-image-deck': 'Nothing. The resolved sheet keeps the `none` fallback, so the deck shows the '
+    + 'background color of the theme without its picture.',
+  '--theme-image-deck-repeat': 'Nothing. It only places the picture above.',
+  '--theme-image-deck-size': 'Nothing. It only places the picture above.',
   '--widget-radius': 'render/custom-properties.ts: a rule scoped to the deck surface.',
   '--widget-scale': 'render/custom-properties.ts: folded into the same radius rule.',
   '--wb-width': 'render/widget-border.ts: written on the ring as `padding`.',
@@ -182,7 +186,8 @@ export const FLOOR_SAFE_CSS = new Set([
   'pseudo:after', 'pseudo:before', 'pseudo:first-child', 'pseudo:hover',
   'pseudo:focus', 'pseudo:disabled', 'pseudo:not', 'pseudo:root',
   ...[
-    'background', 'background-color', 'border', 'border-bottom', 'border-color', 'border-left',
+    'background', 'background-color', 'background-image', 'background-position', 'background-repeat',
+    'background-size', 'border', 'border-bottom', 'border-bottom-color', 'border-color', 'border-left',
     'border-left-color', 'border-radius', 'border-top', 'border-top-color', 'bottom', 'box-shadow',
     'box-sizing', 'color', 'color-scheme', 'content', 'cursor', 'display', 'fill', 'fill-opacity',
     'font', 'font-family', 'font-feature-settings', 'font-size', 'font-variant-numeric',

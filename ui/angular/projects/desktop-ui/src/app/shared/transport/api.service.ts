@@ -211,6 +211,14 @@ import {
   GetUserFontsResponse,
   ImportUserFontsResponse,
   DeleteUserFontResponse,
+  GetThemeResponse,
+  GetThemesResponse,
+  GetThemeTokensResponse,
+  ImportThemeResponse,
+  PreviewThemeResponse,
+  ThemeAssetKind,
+  ThemeDocument,
+  DeleteThemeResponse,
   GetUserNotificationsResponse,
   NotificationClosedEvent,
   NotificationShownEvent,
@@ -373,6 +381,7 @@ import {
   UnbindCatalogVariableRequest,
   UnbindCatalogVariableResponse,
   UninstallStoreExtensionResponse,
+  UploadThemeAssetResponse,
   ResetInstallationResponse,
   RetryKeyRingKeystoreResponse,
   UnlockKeyRingRequest,
@@ -2491,6 +2500,63 @@ export class ApiService {
 
   deleteUserFont(fontId: string): Promise<DeleteUserFontResponse> {
     return this.http('DELETE', `/api/fonts/${encodeURIComponent(fontId)}`);
+  }
+
+  getThemes(): Promise<GetThemesResponse> {
+    return this.http('GET', '/api/themes');
+  }
+
+  async importTheme(file: File): Promise<ImportThemeResponse> {
+    const form = new FormData();
+    form.append('file', file, file.name);
+
+    const response = await this.fetchWithAuth('/api/themes/import', { method: 'POST', body: form });
+    return ApiService.parseResponse<ImportThemeResponse>(response);
+  }
+
+  async exportTheme(themeId: string): Promise<{ blob: Blob; fileName: string }> {
+    const response = await this.fetchWithAuth(`/api/themes/${encodeURIComponent(themeId)}/export`, { method: 'GET' });
+    if (!response.ok) throw new Error(`Theme export failed with status ${response.status}`);
+
+    const fileName = parseContentDispositionFileName(response.headers.get('Content-Disposition'))
+      ?? `${themeId}.macroDeckTheme`;
+    return { blob: await response.blob(), fileName };
+  }
+
+  importThemeFromPath(path: string): Promise<ImportThemeResponse> {
+    return this.http('POST', '/api/themes/import-from-path', { path });
+  }
+
+  getThemeAssetUrl(file: string): string {
+    return `${this.baseUrl}/api/theme-assets/${encodeURIComponent(file)}`;
+  }
+
+  async uploadThemeAsset(file: File, kind: ThemeAssetKind): Promise<UploadThemeAssetResponse> {
+    const form = new FormData();
+    form.append('file', file, file.name);
+
+    const response = await this.fetchWithAuth(`/api/theme-assets?kind=${kind}`, { method: 'POST', body: form });
+    return ApiService.parseResponse<UploadThemeAssetResponse>(response);
+  }
+
+  getTheme(themeId: string): Promise<GetThemeResponse> {
+    return this.http('GET', `/api/themes/${encodeURIComponent(themeId)}`);
+  }
+
+  getThemeTokens(): Promise<GetThemeTokensResponse> {
+    return this.http('GET', '/api/theme-tokens');
+  }
+
+  previewTheme(document: ThemeDocument): Promise<PreviewThemeResponse> {
+    return this.http('POST', '/api/themes/preview', document);
+  }
+
+  saveTheme(document: ThemeDocument): Promise<ImportThemeResponse> {
+    return this.http('PUT', `/api/themes/${encodeURIComponent(document.id)}`, document);
+  }
+
+  deleteTheme(themeId: string): Promise<DeleteThemeResponse> {
+    return this.http('DELETE', `/api/themes/${encodeURIComponent(themeId)}`);
   }
 
   getConnectionInfo(): Promise<GetConnectionInfoResponse> {

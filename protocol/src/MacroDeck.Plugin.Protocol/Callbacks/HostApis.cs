@@ -147,12 +147,17 @@ public static class HostApis
 	/// read one. It has no <c>host.invoke</c> operations. A host that predates it pushes nothing.</summary>
 	public const string KeyboardLayout = "keyboard-layout";
 
+	/// <summary>Push-only: the theme the user chose, as <see cref="ThemeStateDto" />, a revisioned <c>host.state</c>
+	/// sent on registration and whenever the theme, its mode, the accent colour or the font changes. It has no
+	/// <c>host.invoke</c> operations. A host that predates it pushes nothing.</summary>
+	public const string Theme = "theme";
+
 	public static readonly IReadOnlyList<string> All =
 	[
 		Variables, UserVariables, Config, Deck, Scripts, Widgets, Notifications, ActionInteractions, Ui,
 		Devices, VariableValues, Layouts, FolderViews, WidgetTypes, EventBindings, ScreenSavers, Adb, Messaging,
 		IconPacks, VideoStreams, Colors, Batteries, Weather, Locale, Http, CompanionDevices, MusicPlayers,
-		DesktopNotifications, Browser, KeyboardLayout
+		DesktopNotifications, Browser, KeyboardLayout, Theme
 	];
 
 	private static readonly HashSet<string> _known = new(All, StringComparer.Ordinal);

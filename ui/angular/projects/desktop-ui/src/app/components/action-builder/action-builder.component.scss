@@ -178,7 +178,7 @@
   background-color: var(--color-accent);
   border: 1px solid var(--color-accent);
   border-radius: var(--radius-md);
-  color: #ffffff;
+  color: var(--color-on-accent);
   font-family: inherit;
   font-size: var(--text-md);
   font-weight: var(--font-semibold);
@@ -329,7 +329,7 @@
 }
 
 .event-menu-trigger.active .event-menu-count {
-  background-color: rgba(255, 255, 255, 0.18);
+  background-color: color-mix(in srgb, var(--color-on-accent) 18%, transparent);
   color: inherit;
 }
 

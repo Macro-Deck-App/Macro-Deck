@@ -71,11 +71,45 @@ $thumb-size: calc(#{$track-height} - #{2 * ($track-border + $thumb-inset)});
   width: $thumb-size;
   height: $thumb-size;
   background: #fff;
-  border-radius: 50%;
+  border-radius: var(--radius-xl-inset);
   transition: transform var(--transition-fast);
 }
 
 .ts-checked .ts-thumb {
+  background: var(--color-on-accent);
+  transform: translateX($track-width - $track-height);
+}
+
+:host-context(.theme-switches-filled) .ts-track {
+  background: var(--color-border-light);
+  border-color: transparent;
+}
+
+:host-context(.theme-switches-filled) .ts-checked .ts-track {
+  background: var(--color-accent);
+}
+
+:host-context(.theme-switches-filled) .ts-thumb {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+:host-context(.theme-switches-outlined) .ts-track {
+  background: transparent;
+  border-color: var(--color-text-muted);
+}
+
+:host-context(.theme-switches-outlined) .ts-checked .ts-track {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+:host-context(.theme-switches-outlined) .ts-thumb {
+  background: var(--color-text-secondary);
+  transform: scale(0.8);
+}
+
+:host-context(.theme-switches-outlined) .ts-checked .ts-thumb {
+  background: var(--color-on-accent);
   transform: translateX($track-width - $track-height);
 }
 

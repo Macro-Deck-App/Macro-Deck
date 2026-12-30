@@ -1,4 +1,4 @@
-import { provideZonelessChangeDetection } from '@angular/core';
+import { provideZonelessChangeDetection, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { Subject } from 'rxjs';
@@ -9,8 +9,10 @@ import {
   ICON_PACKS_CONTENT_TYPE,
   LIBRARY_CONTENT_TYPES,
   LibraryContentType,
+  THEMES_CONTENT_TYPE,
 } from '../../../domain/library-content-type';
 import { bundledTranslator, provideLocalizationTesting } from '../../../../testing/localization-test-support';
+import { themeInfo } from '../../../../testing/theme-test-support';
 import { LibraryOverviewComponent } from './library-overview.component';
 
 const FAKE_TYPES: readonly LibraryContentType[] = [
@@ -53,7 +55,11 @@ describe('LibraryOverviewComponent', () => {
     packs: unknown[] = [],
     fonts: unknown[] = [],
   ): Promise<void> {
-    const apiSpy = jasmine.createSpyObj<ApiService>('ApiService', ['getIconPacks', 'getUserFonts', 'onNotification']);
+    const apiSpy = jasmine.createSpyObj<ApiService>('ApiService', [
+      'getIconPacks', 'getUserFonts', 'getThemes', 'getAppearanceSettings', 'onNotification',
+    ], { connectionStateSignal: signal('disconnected') });
+    apiSpy.getThemes.and.resolveTo({ themes: [themeInfo(), themeInfo({ id: 'other' })] });
+    apiSpy.getAppearanceSettings.and.rejectWith(new Error('offline'));
     apiSpy.getIconPacks.and.resolveTo({ packs } as never);
     apiSpy.getUserFonts.and.resolveTo({ fonts } as never);
     apiSpy.onNotification.and.callFake(() => new Subject());
@@ -145,6 +151,14 @@ describe('LibraryOverviewComponent', () => {
 
     expect(summaries()).toEqual([
       bundledTranslator(`${AppStrings.Library.Page.FontCount}.Other`, { count: 2 }),
+    ]);
+  });
+
+  it('reports how many themes are installed', async () => {
+    await render([{ ...FAKE_TYPES[0], id: THEMES_CONTENT_TYPE, route: '/library/themes' }]);
+
+    expect(summaries()).toEqual([
+      bundledTranslator(`${AppStrings.Library.Page.ThemeCount}.Other`, { count: 2 }),
     ]);
   });
 

@@ -35,3 +35,14 @@ public interface IFontCatalog
 	{
 	}
 }
+
+public static class FontCatalogExtensions
+{
+	public static string? FindAppFontFamily(this IFontCatalog fonts, string family)
+	{
+		return fonts.GetFaces()
+			.FirstOrDefault(face => face is { RemoteRenderable: true, UserImported: false }
+				&& string.Equals(face.Family, family, StringComparison.Ordinal))
+			?.Family;
+	}
+}

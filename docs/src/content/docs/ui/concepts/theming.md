@@ -84,6 +84,43 @@ A gradient is data like any other literal: each stop is `#rrggbb` and none of th
 A view paints no background unless a stack, list, button or modifier sets one; the surface behind it
 belongs to the reader and follows its theme.
 
+## Reading the theme
+
+Roles cover colours. A view that decides something itself from the theme, such as a drawn image, another layout for
+light themes or a second colour that has to go with the background, reads it from `context.Theme`:
+
+```csharp
+var theme = new UiState<ThemeInfo?>(context.Theme.Current);
+context.Theme.Changed += (_, args) => theme.Value = args.Theme;
+
+new UiStack
+{
+    Key = "card",
+    Background = UiValue.From(() => theme.Value?.Palette.Color(ThemeColorNames.BackgroundTertiary)),
+    Children = [new UiTextRun { Key = "name", Text = "Studio mic", Size = 0.12 }],
+}
+```
+
+Put it in a `UiState` and read it in a [binding](/ui/concepts/state-and-bindings/), so the view repaints when the user picks another theme, edits it or changes the mode, the
+accent colour or the font. `Current` is `null` until Macro Deck has sent the theme, and always on a Macro Deck that
+predates it, so a view needs an answer without one.
+
+| Member | Carries |
+|---|---|
+| `Id`, `Name` | Which theme it is. Prefer the values: a user can edit a theme and make their own. |
+| `Dark`, `Light` | The colours of each mode by `ThemeColorNames`, in the literal form above. `null` for a mode the theme does not have. |
+| `Mode`, `IsDark`, `Palette` | The mode set in Macro Deck and the colours that go with it. `System` counts as dark, as on a device key. |
+| `AccentColor`, `FontFamily` | The user's own choice where there is one, otherwise the theme's. |
+| `Metrics` | Radii, spacing and type sizes of Macro Deck's own interface by `ThemeMetricNames`. |
+| `Layout` | How that interface is laid out, by `ThemeLayoutNames`, such as `navigation` with `collapsible` or `rail`. |
+
+A name missing from a dictionary means this Macro Deck does not have it. The theme's icons, images and shadows are
+not included.
+
+The theme is the one set in Macro Deck, while a web client can show the other mode and one view can be on several
+devices at once. A colour taken from `Palette` is therefore the same everywhere, and can be the wrong one on a
+device in the other mode. Keep using roles for text, and leave out a colour that should be the accent.
+
 ## Text
 
 ```csharp

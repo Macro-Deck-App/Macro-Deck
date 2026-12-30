@@ -52,7 +52,12 @@ public class ColorVariableChangedHandlerTests
 		var colors = new ColorReferenceResolver(_registry);
 		_store = new CountingPreferences();
 		_preferences
-			= new AppPreferenceService(_store, new FakeBuildEnvironment(), new FakeHostListenerState(), colors);
+			= new AppPreferenceService(_store,
+				new FakeBuildEnvironment(),
+				new FakeHostListenerState(),
+				colors,
+				null,
+				new TestThemes());
 		_provider = new ServiceCollection()
 			.AddSingleton<IAppPreferenceService>(_preferences)
 			.AddSingleton<IMediator>(_mediator)
@@ -152,6 +157,7 @@ public class ColorVariableChangedHandlerTests
 		var primary = Variable("primary", "#3366ff");
 		_folders.GetAllFolders()[0].BackgroundColor = Reference;
 		await _preferences.SetAppearance("dark", Reference);
+		await _preferences.SetTheme("macro-deck-2");
 		_index.Rebuild();
 
 		await ChangeValue(primary, "#ff0000");
@@ -161,9 +167,10 @@ public class ColorVariableChangedHandlerTests
 			var folder = _transport.Broadcasts.OfType<FolderUpdatedEvent>().Single().Folder;
 			Assert.That(folder.BackgroundColor, Is.EqualTo("#ff0000"));
 			Assert.That(folder.BackgroundColorSource, Is.EqualTo(Reference));
-			var appearance = _mediator.Published.OfType<AppearanceChangedNotification>().Single();
+			var appearance = _mediator.Published.OfType<AppearanceChangedNotification>().Single().Appearance;
 			Assert.That(appearance.AccentColor, Is.EqualTo("#ff0000"));
 			Assert.That(appearance.AccentColorSource, Is.EqualTo(Reference));
+			Assert.That(appearance.Theme?.Id, Is.EqualTo("macro-deck-2"));
 			Assert.That(_devices.Invalidations, Is.EqualTo(1));
 		});
 	}

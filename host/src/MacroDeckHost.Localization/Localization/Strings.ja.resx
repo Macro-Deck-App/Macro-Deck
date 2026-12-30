@@ -3297,6 +3297,51 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
   <data name="Errors.TemplatePreview.RenderFailed" xml:space="preserve">
     <value>テンプレートの描画に失敗しました</value>
   </data>
+  <data name="Errors.Themes.AssetsTooLarge" xml:space="preserve">
+    <value>このテーマのアイコンと画像が合計で {max} MB を超えています。</value>
+  </data>
+  <data name="Errors.Themes.ImageTooLarge" xml:space="preserve">
+    <value>画像が {max} MB を超えています。</value>
+  </data>
+  <data name="Errors.Themes.InvalidId" xml:space="preserve">
+    <value>テーマの ID がないか無効です。小文字、数字、ハイフンを使用してください。</value>
+  </data>
+  <data name="Errors.Themes.InvalidImage" xml:space="preserve">
+    <value>この画像は使用できません。PNG、JPEG、WebP、SVG のいずれかのファイルを選択してください。</value>
+  </data>
+  <data name="Errors.Themes.InvalidName" xml:space="preserve">
+    <value>テーマには {max} 文字以内の名前が必要です。</value>
+  </data>
+  <data name="Errors.Themes.InvalidPackage" xml:space="preserve">
+    <value>テーマパッケージが壊れているか、不完全です。</value>
+  </data>
+  <data name="Errors.Themes.InvalidSchemaVersion" xml:space="preserve">
+    <value>テーマのスキーマバージョンがないか無効です。</value>
+  </data>
+  <data name="Errors.Themes.NewerSchemaVersion" xml:space="preserve">
+    <value>このテーマは新しいバージョンの Macro Deck 用に作成されています。</value>
+  </data>
+  <data name="Errors.Themes.NotATheme" xml:space="preserve">
+    <value>このファイルは Macro Deck のテーマではありません。</value>
+  </data>
+  <data name="Errors.Themes.NotApplied" xml:space="preserve">
+    <value>テーマを適用できませんでした。</value>
+  </data>
+  <data name="Errors.Themes.NotDeleted" xml:space="preserve">
+    <value>テーマを削除できませんでした。</value>
+  </data>
+  <data name="Errors.Themes.NotSaved" xml:space="preserve">
+    <value>テーマを保存できませんでした。</value>
+  </data>
+  <data name="Errors.Themes.PackageTooLarge" xml:space="preserve">
+    <value>テーマパッケージが大きすぎます。</value>
+  </data>
+  <data name="Errors.Themes.ReservedId" xml:space="preserve">
+    <value>この ID は組み込みテーマのものです。テーマに別の ID を付けてください。</value>
+  </data>
+  <data name="Errors.Themes.TooLarge" xml:space="preserve">
+    <value>テーマファイルが {max} KB を超えています。</value>
+  </data>
   <data name="Errors.Variable.LoadFailed" xml:space="preserve">
     <value>変数を読み込めませんでした</value>
   </data>
@@ -15341,6 +15386,41 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
     <value>{key} キー（US 配列）</value>
     <comment>[key:string]</comment>
   </data>
+  <data name="Library.Page.ThemeCount.One" xml:space="preserve">
+    <value>{count} 件のテーマ</value>
+    <comment>[plural] Shown on a content type card in the library.</comment>
+  </data>
+  <data name="Library.Page.ThemeCount.Other" xml:space="preserve">
+    <value>{count} 件のテーマ</value>
+    <comment>[plural] Shown on a content type card in the library.</comment>
+  </data>
+  <data name="Library.Page.ThemesDescription" xml:space="preserve">
+    <value>Macro Deck と Web クライアントの外観です。</value>
+  </data>
+  <data name="Library.Themes.BuiltIn" xml:space="preserve">
+    <value>Macro Deck に付属</value>
+  </data>
+  <data name="Library.Themes.InUse" xml:space="preserve">
+    <value>使用中</value>
+  </data>
+  <data name="Library.Themes.MacroDeck2Description" xml:space="preserve">
+    <value>Macro Deck 2 に着想を得た、グレーの画面と細いサイドバーのテーマです。</value>
+  </data>
+  <data name="Library.Themes.MacroDeck3Description" xml:space="preserve">
+    <value>現在の Macro Deck の標準の外観です。</value>
+  </data>
+  <data name="Library.Themes.MacroDeckClassicDescription" xml:space="preserve">
+    <value>初代 Macro Deck を思わせる、グレーのタイルと細い白線のテーマです。</value>
+  </data>
+  <data name="Library.Themes.OpenLibrary" xml:space="preserve">
+    <value>ライブラリを開く</value>
+  </data>
+  <data name="Library.Themes.Replaced" xml:space="preserve">
+    <value>テーマ {name} を置き換えました。</value>
+  </data>
+  <data name="Library.Themes.Use" xml:space="preserve">
+    <value>使用</value>
+  </data>
   <data name="Migration.CredentialChoice.EnterKeyButton" xml:space="preserve">
     <value>復号キーを入力</value>
   </data>
@@ -15655,6 +15735,9 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
   </data>
   <data name="Nav.Store" xml:space="preserve">
     <value>ストア</value>
+  </data>
+  <data name="Nav.Themes" xml:space="preserve">
+    <value>テーマ</value>
   </data>
   <data name="Nav.Variables" xml:space="preserve">
     <value>変数</value>
@@ -17037,6 +17120,9 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
   <data name="Settings.Appearance.FontSystemDefault" xml:space="preserve">
     <value>システムの既定</value>
   </data>
+  <data name="Settings.Appearance.FontThemeDefault" xml:space="preserve">
+    <value>テーマの既定</value>
+  </data>
   <data name="Settings.Appearance.Light" xml:space="preserve">
     <value>ライト</value>
   </data>
@@ -17067,17 +17153,38 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
   <data name="Settings.Appearance.System" xml:space="preserve">
     <value>システム</value>
   </data>
+  <data name="Settings.Appearance.ThemeDeleteConfirmHeading" xml:space="preserve">
+    <value>テーマを削除しますか？</value>
+  </data>
+  <data name="Settings.Appearance.ThemeDeleteConfirmMessage" xml:space="preserve">
+    <value>テーマ {name} を削除します。使用中の場合、Macro Deck は既定のテーマに切り替わります。</value>
+  </data>
   <data name="Settings.Appearance.ThemeDescription" xml:space="preserve">
     <value>Macro Deck の見た目を選択してください。「システム」は OS の設定に従います。</value>
   </data>
   <data name="Settings.Appearance.ThemeHeading" xml:space="preserve">
     <value>テーマ</value>
   </data>
+  <data name="Settings.Appearance.ThemeImported" xml:space="preserve">
+    <value>テーマ {name} をインポートしました。</value>
+  </data>
+  <data name="Settings.Appearance.ThemeImportedWithIgnoredValues" xml:space="preserve">
+    <value>テーマ {name} をインポートしました。次の値は無効なため、基本テーマの値を使用します: {values}</value>
+  </data>
+  <data name="Settings.Appearance.ThemeLibraryDescription" xml:space="preserve">
+    <value>テーマの作成、インポート、共有はライブラリで行います。</value>
+  </data>
   <data name="Settings.Appearance.ThemeModeDescription" xml:space="preserve">
     <value>ライト、ダーク、またはシステムの設定を切り替えます。</value>
   </data>
   <data name="Settings.Appearance.ThemeModeLabel" xml:space="preserve">
     <value>テーマモード</value>
+  </data>
+  <data name="Settings.Appearance.ThemeModeUnavailable" xml:space="preserve">
+    <value>このテーマは 1 つのモードのみに対応しています。</value>
+  </data>
+  <data name="Settings.Appearance.ThemeSelectDescription" xml:space="preserve">
+    <value>Macro Deck と接続中のすべての Web クライアントで使用する色、形、レイアウトです。</value>
   </data>
   <data name="Settings.Backups.BeforeHostUpdateDescription" xml:space="preserve">
     <value>Macro Deck の更新をインストールする前に、安全のためのバックアップを作成します。</value>
@@ -20842,6 +20949,387 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
   </data>
   <data name="TemplateBuilder.Variables" xml:space="preserve">
     <value>変数</value>
+  </data>
+  <data name="ThemeEditor.Base" xml:space="preserve">
+    <value>ベース</value>
+  </data>
+  <data name="ThemeEditor.CopyName" xml:space="preserve">
+    <value>{name} のコピー</value>
+  </data>
+  <data name="ThemeEditor.Create" xml:space="preserve">
+    <value>テーマを作成</value>
+  </data>
+  <data name="ThemeEditor.DiscardMessage" xml:space="preserve">
+    <value>このテーマへの変更はまだ保存されていません。</value>
+  </data>
+  <data name="ThemeEditor.Follows" xml:space="preserve">
+    <value>{name} に連動</value>
+  </data>
+  <data name="ThemeEditor.FontAdd" xml:space="preserve">
+    <value>フォントを追加</value>
+  </data>
+  <data name="ThemeEditor.FontNotInstalled" xml:space="preserve">
+    <value>このコンピューターにはインストールされていません</value>
+  </data>
+  <data name="ThemeEditor.FontSystem" xml:space="preserve">
+    <value>システムフォントを使用</value>
+  </data>
+  <data name="ThemeEditor.FontsHint" xml:space="preserve">
+    <value>このコンピューターにインストールされている最初のフォントが使用されます。インストールされていないフォントの名前も入力できます。</value>
+  </data>
+  <data name="ThemeEditor.Group.Backgrounds" xml:space="preserve">
+    <value>背景</value>
+  </data>
+  <data name="ThemeEditor.Group.Borders" xml:space="preserve">
+    <value>枠線</value>
+  </data>
+  <data name="ThemeEditor.Group.Chips" xml:space="preserve">
+    <value>テキスト内の変数とイベント</value>
+  </data>
+  <data name="ThemeEditor.Group.Corners" xml:space="preserve">
+    <value>角の丸み</value>
+  </data>
+  <data name="ThemeEditor.Group.Icons" xml:space="preserve">
+    <value>アイコン</value>
+  </data>
+  <data name="ThemeEditor.Group.Images" xml:space="preserve">
+    <value>背景画像</value>
+  </data>
+  <data name="ThemeEditor.Group.LineHeight" xml:space="preserve">
+    <value>行の高さ</value>
+  </data>
+  <data name="ThemeEditor.Group.Shadows" xml:space="preserve">
+    <value>影</value>
+  </data>
+  <data name="ThemeEditor.Group.Sizes" xml:space="preserve">
+    <value>サイズ</value>
+  </data>
+  <data name="ThemeEditor.Group.Spacing" xml:space="preserve">
+    <value>間隔</value>
+  </data>
+  <data name="ThemeEditor.Group.Status" xml:space="preserve">
+    <value>状態の色</value>
+  </data>
+  <data name="ThemeEditor.Group.Text" xml:space="preserve">
+    <value>テキスト</value>
+  </data>
+  <data name="ThemeEditor.Group.TextSize" xml:space="preserve">
+    <value>文字サイズ</value>
+  </data>
+  <data name="ThemeEditor.Group.TextWeight" xml:space="preserve">
+    <value>文字の太さ</value>
+  </data>
+  <data name="ThemeEditor.Group.ValueTypes" xml:space="preserve">
+    <value>値の種類</value>
+  </data>
+  <data name="ThemeEditor.IconsHint" xml:space="preserve">
+    <value>画像の形だけを使用し、色はテーマに従います。ウィジェットでは標準のアイコンが使われます。</value>
+  </data>
+  <data name="ThemeEditor.IgnoredValues" xml:space="preserve">
+    <value>ファイルの次の値は Macro Deck で使用できません。保存すると削除されます: {values}</value>
+  </data>
+  <data name="ThemeEditor.ImageChoose" xml:space="preserve">
+    <value>画像を選択</value>
+  </data>
+  <data name="ThemeEditor.ImageFill" xml:space="preserve">
+    <value>領域を埋める</value>
+  </data>
+  <data name="ThemeEditor.ImageFit" xml:space="preserve">
+    <value>合わせ方</value>
+  </data>
+  <data name="ThemeEditor.ImageInLibrary" xml:space="preserve">
+    <value>ライブラリの画像</value>
+  </data>
+  <data name="ThemeEditor.ImageRepeat" xml:space="preserve">
+    <value>繰り返し</value>
+  </data>
+  <data name="ThemeEditor.ImageWhole" xml:space="preserve">
+    <value>全体を表示</value>
+  </data>
+  <data name="ThemeEditor.Inherited" xml:space="preserve">
+    <value>継承</value>
+  </data>
+  <data name="ThemeEditor.LoadFailed" xml:space="preserve">
+    <value>テーマを開けませんでした。</value>
+  </data>
+  <data name="ThemeEditor.ModeBoth" xml:space="preserve">
+    <value>ダークとライト</value>
+  </data>
+  <data name="ThemeEditor.Modes" xml:space="preserve">
+    <value>モード</value>
+  </data>
+  <data name="ThemeEditor.NewName" xml:space="preserve">
+    <value>マイテーマ</value>
+  </data>
+  <data name="ThemeEditor.NoMatches" xml:space="preserve">
+    <value>一致する設定がありません。</value>
+  </data>
+  <data name="ThemeEditor.Pair" xml:space="preserve">
+    <value>{subject}: {part}</value>
+  </data>
+  <data name="ThemeEditor.Part.Background" xml:space="preserve">
+    <value>背景</value>
+  </data>
+  <data name="ThemeEditor.Part.Border" xml:space="preserve">
+    <value>枠線</value>
+  </data>
+  <data name="ThemeEditor.Part.Color" xml:space="preserve">
+    <value>色</value>
+  </data>
+  <data name="ThemeEditor.Part.Hover" xml:space="preserve">
+    <value>ポインターの下</value>
+  </data>
+  <data name="ThemeEditor.Part.Text" xml:space="preserve">
+    <value>テキスト</value>
+  </data>
+  <data name="ThemeEditor.Part.TextOnTop" xml:space="preserve">
+    <value>上のテキスト</value>
+  </data>
+  <data name="ThemeEditor.PreviewFailed" xml:space="preserve">
+    <value>プレビューを更新できませんでした。</value>
+  </data>
+  <data name="ThemeEditor.PreviewHint" xml:space="preserve">
+    <value>プレビューにはこのテーマのアクセントカラーとフォントが表示されます。保存後は、自分で選んだアクセントカラーとフォントに戻ります。</value>
+  </data>
+  <data name="ThemeEditor.PreviewMode" xml:space="preserve">
+    <value>プレビューのモード</value>
+  </data>
+  <data name="ThemeEditor.Redo" xml:space="preserve">
+    <value>やり直す</value>
+  </data>
+  <data name="ThemeEditor.ReplaceIcon" xml:space="preserve">
+    <value>アイコン {name} を置き換え</value>
+  </data>
+  <data name="ThemeEditor.ResetValue" xml:space="preserve">
+    <value>継承した値を使用</value>
+  </data>
+  <data name="ThemeEditor.Role.BorderNormal" xml:space="preserve">
+    <value>標準</value>
+  </data>
+  <data name="ThemeEditor.Role.BorderStrong" xml:space="preserve">
+    <value>強調</value>
+  </data>
+  <data name="ThemeEditor.Role.Controls" xml:space="preserve">
+    <value>入力欄</value>
+  </data>
+  <data name="ThemeEditor.Role.Dialogs" xml:space="preserve">
+    <value>ダイアログとメニュー</value>
+  </data>
+  <data name="ThemeEditor.Role.Error" xml:space="preserve">
+    <value>エラー</value>
+  </data>
+  <data name="ThemeEditor.Role.Events" xml:space="preserve">
+    <value>イベント</value>
+  </data>
+  <data name="ThemeEditor.Role.Footer" xml:space="preserve">
+    <value>ステータスバー</value>
+  </data>
+  <data name="ThemeEditor.Role.Header" xml:space="preserve">
+    <value>タイトルバー</value>
+  </data>
+  <data name="ThemeEditor.Role.Highlight" xml:space="preserve">
+    <value>強調された領域</value>
+  </data>
+  <data name="ThemeEditor.Role.Hover" xml:space="preserve">
+    <value>ポインターの下</value>
+  </data>
+  <data name="ThemeEditor.Role.Page" xml:space="preserve">
+    <value>ページ</value>
+  </data>
+  <data name="ThemeEditor.Role.Panels" xml:space="preserve">
+    <value>サイドパネル</value>
+  </data>
+  <data name="ThemeEditor.Role.Resource" xml:space="preserve">
+    <value>リソース</value>
+  </data>
+  <data name="ThemeEditor.Role.Scrim" xml:space="preserve">
+    <value>ダイアログ背後の暗転</value>
+  </data>
+  <data name="ThemeEditor.Role.Success" xml:space="preserve">
+    <value>成功</value>
+  </data>
+  <data name="ThemeEditor.Role.Surface" xml:space="preserve">
+    <value>カードとリスト</value>
+  </data>
+  <data name="ThemeEditor.Role.System" xml:space="preserve">
+    <value>システム</value>
+  </data>
+  <data name="ThemeEditor.Role.TextMain" xml:space="preserve">
+    <value>メインテキスト</value>
+  </data>
+  <data name="ThemeEditor.Role.TextMuted" xml:space="preserve">
+    <value>控えめなテキスト</value>
+  </data>
+  <data name="ThemeEditor.Role.TextSecondary" xml:space="preserve">
+    <value>補助テキスト</value>
+  </data>
+  <data name="ThemeEditor.Role.Tiles" xml:space="preserve">
+    <value>デッキのタイル</value>
+  </data>
+  <data name="ThemeEditor.Role.Variables" xml:space="preserve">
+    <value>変数</value>
+  </data>
+  <data name="ThemeEditor.Role.Warning" xml:space="preserve">
+    <value>警告</value>
+  </data>
+  <data name="ThemeEditor.Saved" xml:space="preserve">
+    <value>テーマ {name} を保存し、適用しました。</value>
+  </data>
+  <data name="ThemeEditor.SavedNotApplied" xml:space="preserve">
+    <value>テーマは保存されましたが、適用できませんでした。もう一度保存すると再試行します。</value>
+  </data>
+  <data name="ThemeEditor.SavedWithoutValues" xml:space="preserve">
+    <value>テーマ {name} を次の値を除いて保存しました: {values}</value>
+  </data>
+  <data name="ThemeEditor.Search" xml:space="preserve">
+    <value>設定を絞り込む</value>
+  </data>
+  <data name="ThemeEditor.Shadow.AddLayer" xml:space="preserve">
+    <value>レイヤーを追加</value>
+  </data>
+  <data name="ThemeEditor.Shadow.Blur" xml:space="preserve">
+    <value>ぼかし</value>
+  </data>
+  <data name="ThemeEditor.Shadow.Horizontal" xml:space="preserve">
+    <value>水平方向のずれ</value>
+  </data>
+  <data name="ThemeEditor.Shadow.Layer" xml:space="preserve">
+    <value>レイヤー {number}</value>
+  </data>
+  <data name="ThemeEditor.Shadow.Menus" xml:space="preserve">
+    <value>メニュー</value>
+  </data>
+  <data name="ThemeEditor.Shadow.None" xml:space="preserve">
+    <value>影なし</value>
+  </data>
+  <data name="ThemeEditor.Shadow.Overlays" xml:space="preserve">
+    <value>オーバーレイ</value>
+  </data>
+  <data name="ThemeEditor.Shadow.RemoveLayer" xml:space="preserve">
+    <value>レイヤーを削除</value>
+  </data>
+  <data name="ThemeEditor.Shadow.Spread" xml:space="preserve">
+    <value>広がり</value>
+  </data>
+  <data name="ThemeEditor.Shadow.Vertical" xml:space="preserve">
+    <value>垂直方向のずれ</value>
+  </data>
+  <data name="ThemeEditor.Size.Bold" xml:space="preserve">
+    <value>太字</value>
+  </data>
+  <data name="ThemeEditor.Size.CompactControlHeight" xml:space="preserve">
+    <value>コンパクトなボタンと入力欄</value>
+  </data>
+  <data name="ThemeEditor.Size.ControlHeight" xml:space="preserve">
+    <value>ボタンと入力欄</value>
+  </data>
+  <data name="ThemeEditor.Size.ExtraLarge" xml:space="preserve">
+    <value>特大</value>
+  </data>
+  <data name="ThemeEditor.Size.ExtraSmall" xml:space="preserve">
+    <value>極小</value>
+  </data>
+  <data name="ThemeEditor.Size.Large" xml:space="preserve">
+    <value>大</value>
+  </data>
+  <data name="ThemeEditor.Size.Medium" xml:space="preserve">
+    <value>中</value>
+  </data>
+  <data name="ThemeEditor.Size.NavigationIcon" xml:space="preserve">
+    <value>ナビゲーションアイコン</value>
+  </data>
+  <data name="ThemeEditor.Size.NavigationItemHeight" xml:space="preserve">
+    <value>ナビゲーション項目</value>
+  </data>
+  <data name="ThemeEditor.Size.NavigationWidth" xml:space="preserve">
+    <value>幅の狭いナビゲーションの幅</value>
+  </data>
+  <data name="ThemeEditor.Size.Normal" xml:space="preserve">
+    <value>標準</value>
+  </data>
+  <data name="ThemeEditor.Size.Semibold" xml:space="preserve">
+    <value>セミボールド</value>
+  </data>
+  <data name="ThemeEditor.Size.Small" xml:space="preserve">
+    <value>小</value>
+  </data>
+  <data name="ThemeEditor.Size.Step" xml:space="preserve">
+    <value>段階 {step}</value>
+  </data>
+  <data name="ThemeEditor.Size.Tight" xml:space="preserve">
+    <value>狭い</value>
+  </data>
+  <data name="ThemeEditor.Title" xml:space="preserve">
+    <value>テーマエディター</value>
+  </data>
+  <data name="ThemeEditor.Trait.Bar" xml:space="preserve">
+    <value>アクセントバー</value>
+  </data>
+  <data name="ThemeEditor.Trait.Buttons" xml:space="preserve">
+    <value>ボタン</value>
+  </data>
+  <data name="ThemeEditor.Trait.Classic" xml:space="preserve">
+    <value>クラシック</value>
+  </data>
+  <data name="ThemeEditor.Trait.Collapsible" xml:space="preserve">
+    <value>展開可能</value>
+  </data>
+  <data name="ThemeEditor.Trait.CurrentPage" xml:space="preserve">
+    <value>現在のページ</value>
+  </data>
+  <data name="ThemeEditor.Trait.EmptyTiles" xml:space="preserve">
+    <value>空のタイル</value>
+  </data>
+  <data name="ThemeEditor.Trait.Flat" xml:space="preserve">
+    <value>フラット</value>
+  </data>
+  <data name="ThemeEditor.Trait.FoldersEnd" xml:space="preserve">
+    <value>デッキの後</value>
+  </data>
+  <data name="ThemeEditor.Trait.FoldersStart" xml:space="preserve">
+    <value>デッキの前</value>
+  </data>
+  <data name="ThemeEditor.Trait.Glow" xml:space="preserve">
+    <value>フォーカス時に発光</value>
+  </data>
+  <data name="ThemeEditor.Trait.ListSelection" xml:space="preserve">
+    <value>選択中のリスト項目</value>
+  </data>
+  <data name="ThemeEditor.Trait.Marked" xml:space="preserve">
+    <value>無彩色とアクセントの印</value>
+  </data>
+  <data name="ThemeEditor.Trait.Navigation" xml:space="preserve">
+    <value>ナビゲーション</value>
+  </data>
+  <data name="ThemeEditor.Trait.Outlined" xml:space="preserve">
+    <value>枠線</value>
+  </data>
+  <data name="ThemeEditor.Trait.Rail" xml:space="preserve">
+    <value>アイコンのみ</value>
+  </data>
+  <data name="ThemeEditor.Trait.Raised" xml:space="preserve">
+    <value>立体的</value>
+  </data>
+  <data name="ThemeEditor.Trait.Segments" xml:space="preserve">
+    <value>選択バー</value>
+  </data>
+  <data name="ThemeEditor.Trait.Solid" xml:space="preserve">
+    <value>塗りつぶし</value>
+  </data>
+  <data name="ThemeEditor.Trait.Subtle" xml:space="preserve">
+    <value>控えめ</value>
+  </data>
+  <data name="ThemeEditor.Trait.Switches" xml:space="preserve">
+    <value>スイッチ</value>
+  </data>
+  <data name="ThemeEditor.Trait.Tinted" xml:space="preserve">
+    <value>淡色</value>
+  </data>
+  <data name="ThemeEditor.Trait.Underlined" xml:space="preserve">
+    <value>下線</value>
+  </data>
+  <data name="ThemeEditor.Undo" xml:space="preserve">
+    <value>元に戻す</value>
   </data>
   <data name="Ui.List.JumpToLatest" xml:space="preserve">
     <value>最新へ移動</value>

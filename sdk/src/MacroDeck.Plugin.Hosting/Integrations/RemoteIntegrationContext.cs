@@ -18,6 +18,7 @@ using MacroDeck.Sdk.MusicPlayer;
 using MacroDeck.Sdk.Notifications;
 using MacroDeck.Sdk.Scripts;
 using MacroDeck.Sdk.Storage;
+using MacroDeck.Sdk.Themes;
 using MacroDeck.Sdk.Ui;
 using MacroDeck.Sdk.Variables;
 using MacroDeck.Sdk.Weather;
@@ -57,7 +58,8 @@ internal sealed class RemoteIntegrationContext(
 	RemoteDesktopNotifier? desktopNotifications = null,
 	PluginConnectionState? connectionState = null,
 	RemoteHostBrowser? browser = null,
-	RemoteKeyboardLayout? keyboardLayout = null) : IIntegrationContext
+	RemoteKeyboardLayout? keyboardLayout = null,
+	RemoteThemeApi? theme = null) : IIntegrationContext
 {
 	public IVariableApi Variables { get; } = variables;
 
@@ -108,6 +110,8 @@ internal sealed class RemoteIntegrationContext(
 
 	public IKeyboardLayoutApi KeyboardLayout { get; } =
 		keyboardLayout ?? (IKeyboardLayoutApi)UnavailableKeyboardLayout.Instance;
+
+	public IThemeApi Theme { get; } = theme?.Lifecycle ?? UnsupportedThemeApi.Instance;
 
 	public HostRateLimits RateLimits => connectionState?.Limits?.ToHostRateLimits() ?? HostRateLimits.Unknown;
 }

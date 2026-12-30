@@ -46,7 +46,7 @@ internal sealed class TilePipeline
 		Tile.SetStyle("position", "relative");
 		Tile.SetStyle("overflow", "hidden");
 		Tile.SetStyle("box-sizing", "border-box");
-		Tile.SetStyle("background", input.TransparentTile ? "transparent" : "var(--color-bg-secondary)");
+		Tile.SetStyle("background", input.TransparentTile ? "transparent" : "var(--color-bg-tile)");
 		Tile.SetStyle("color", "var(--color-text-primary)");
 		Tile.SetStyle("width", NodeScope.Px(input.Width));
 		Tile.SetStyle("height", NodeScope.Px(input.Height));

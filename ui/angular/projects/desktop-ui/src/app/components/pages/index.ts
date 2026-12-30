@@ -7,6 +7,7 @@ export * from './automations-page/automations-page.component';
 export * from './secret-approvals-page/secret-approvals-page.component';
 export * from './icon-packs-page/icon-packs-page.component';
 export * from './fonts-page/fonts-library-page.component';
+export * from './themes-page/themes-library-page.component';
 export * from './library-page/library-page.component';
 export * from './library-page/library-overview.component';
 export * from './variables-page/variables-page.component';

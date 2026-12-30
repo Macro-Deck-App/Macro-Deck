@@ -37,7 +37,7 @@
   padding: 0.3125rem var(--space-3);
   background: none;
   border: none;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md-inset);
   color: var(--color-text-secondary);
   font-family: inherit;
   font-size: var(--text-base);
@@ -65,7 +65,7 @@
   padding: 2px;
 }
 
-.seg-option:hover:not(.active) {
+.seg-option:hover:not(.active):not(:disabled) {
   color: var(--color-text-primary);
   background-color: var(--color-bg-hover);
 }
@@ -73,6 +73,20 @@
 .seg-option.active {
   background-color: var(--color-accent);
   color: var(--color-on-accent);
+}
+
+:host-context(.theme-segments-raised) .seg-option.active {
+  background-color: var(--color-bg-elevated);
+  color: var(--color-text-primary);
+}
+
+:host-context(.theme-segments-raised) .seg-option.active:not(:focus-visible) {
+  box-shadow: 0 0 0 1px var(--color-border), 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.seg-option:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
 .seg-option .icon {
@@ -119,6 +133,11 @@
 .seg-option.active .seg-badge {
   background-color: var(--color-on-accent);
   color: var(--color-accent);
+}
+
+:host-context(.theme-segments-raised) .seg-option.active .seg-badge {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
 }
 
 .seg-items {

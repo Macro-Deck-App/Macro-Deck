@@ -18,14 +18,6 @@ public class GetAppearanceSettingsRequestMessageHandler
 		GetAppearanceSettingsRequest request,
 		CancellationToken cancellationToken)
 	{
-		var settings = await _service.GetAppearance();
-
-		return new GetAppearanceSettingsResponse
-		{
-			ThemeMode = settings.ThemeMode,
-			AccentColor = settings.AccentColor,
-			AccentColorSource = settings.AccentColorSource,
-			FontFamily = settings.FontFamily
-		};
+		return AppearanceStateMessage.From<GetAppearanceSettingsResponse>(await _service.GetAppearance());
 	}
 }

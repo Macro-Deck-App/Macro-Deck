@@ -215,6 +215,15 @@ switch, so it knows no layout until the first push arrives, and never on a Macro
 the layout of the computer Macro Deck runs on, not of the one the plugin runs on. `IKeyboardLayoutApi` is also
 registered for dependency injection.
 
+### The theme
+
+`context.Theme` answers the theme the user chose in Macro Deck and raises `Changed` when it changes, see
+[Reading the theme](/ui/concepts/theming/#reading-the-theme). Out of process it comes from the revisioned `theme`
+`host.state` push, sent on registration and on every change, so `Current` is `null` until the first push arrives, and
+always on a Macro Deck that predates the push. Handlers added through `context.Theme` are released when the
+integration shuts down or initializes again. `IThemeApi` is also registered for dependency injection; handlers added
+through that one stay until you remove them.
+
 ### Pacing calls to Macro Deck
 
 Macro Deck refuses calls past a per-plugin budget with `RATE_LIMITED`, which the SDK surfaces as the

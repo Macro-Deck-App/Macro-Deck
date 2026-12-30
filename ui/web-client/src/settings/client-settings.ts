@@ -47,6 +47,7 @@ export interface SettingsTranslator {
 
 export interface AppearanceSurface {
   themeMode(): ThemeMode;
+  themeModeFixed(): boolean;
   setThemeMode(mode: ThemeMode): void;
   onChange(listener: () => void): () => void;
 }
@@ -232,6 +233,7 @@ interface OpenModal {
   licensesButton: HTMLButtonElement;
   licenses: LicensesViewer;
   themeMode: SegmentedControlHandle;
+  themeModeDescription: HTMLElement | null;
   renderMode: SegmentedControlHandle;
   iconResolution: SegmentedControlHandle | null;
   iconResolutionDescription: HTMLElement | null;
@@ -285,6 +287,12 @@ export function createClientSettings(options: ClientSettingsOptions): ClientSett
       { value: 'dark', label: text(ClientAppStrings.Settings.Appearance.Dark), icon: 'moon' },
       { value: 'system', label: text(ClientAppStrings.Settings.Appearance.System) },
     ];
+  }
+
+  function themeModeText(): string {
+    return text(options.appearance.themeModeFixed()
+      ? ClientAppStrings.Settings.Appearance.ThemeModeUnavailable
+      : ClientAppStrings.Settings.Appearance.ThemeModeDescription);
   }
 
   function renderModeOptions(): SegmentedOption[] {
@@ -551,17 +559,18 @@ export function createClientSettings(options: ClientSettingsOptions): ClientSett
     // A target whose firmware already keeps its screen lit declares `wakeLock: false`, and offering
     // a switch that does nothing is precisely the dead control the capability list exists to remove.
     const displayRows = [];
+    const themeModeRow = localizedRow(
+      localized,
+      ClientAppStrings.Settings.Appearance.ThemeModeLabel,
+      themeMode.element,
+      themeModeText);
     displayRows.push(
         localizedRow(
           localized,
           ClientAppStrings.WebClient.Rendering.Label,
           renderMode.element,
           () => text(ClientAppStrings.WebClient.Rendering.Description)),
-        localizedRow(
-          localized,
-          ClientAppStrings.Settings.Appearance.ThemeModeLabel,
-          themeMode.element,
-          () => text(ClientAppStrings.Settings.Appearance.ThemeModeDescription)),
+        themeModeRow,
     );
 
     let iconResolutionRow: HTMLElement | null = null;
@@ -668,6 +677,7 @@ export function createClientSettings(options: ClientSettingsOptions): ClientSett
       licensesButton: licensesButton.element,
       licenses: licenses,
       themeMode: themeMode,
+      themeModeDescription: description(themeModeRow),
       renderMode: renderMode,
       iconResolution: iconResolution,
       iconResolutionDescription: iconResolutionRow === null ? null : description(iconResolutionRow),
@@ -866,6 +876,8 @@ export function createClientSettings(options: ClientSettingsOptions): ClientSett
       }
     }
     modal.themeMode.setValue(options.appearance.themeMode());
+    modal.themeMode.setDisabled(options.appearance.themeModeFixed());
+    if (modal.themeModeDescription !== null) modal.themeModeDescription.textContent = themeModeText();
     renderWakeLock(modal);
     renderFullscreen(modal);
     renderSettingsButton(modal);

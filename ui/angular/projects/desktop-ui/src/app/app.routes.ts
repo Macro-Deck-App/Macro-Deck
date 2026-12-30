@@ -59,6 +59,10 @@ export const routes: Routes = [
           {
             path: 'fonts',
             loadComponent: () => import('./components/pages').then(m => m.FontsLibraryPageComponent)
+          },
+          {
+            path: 'themes',
+            loadComponent: () => import('./components/pages').then(m => m.ThemesLibraryPageComponent)
           }
         ]
       },

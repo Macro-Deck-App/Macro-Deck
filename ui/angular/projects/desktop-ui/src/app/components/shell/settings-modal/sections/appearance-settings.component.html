@@ -3,13 +3,33 @@
     [heading]="'macrodeck.app:Settings.Appearance.ThemeHeading' | translate"
     [description]="'macrodeck.app:Settings.Appearance.ThemeDescription' | translate">
     <shared-settings-row
+      [label]="'macrodeck.app:Settings.Appearance.ThemeHeading' | translate"
+      [description]="'macrodeck.app:Settings.Appearance.ThemeSelectDescription' | translate">
+      <shared-select
+        class="theme-select"
+        [options]="themeSelectOptions()"
+        [ngModel]="selectedThemeId()"
+        (ngModelChange)="onThemeChange($event)" />
+    </shared-settings-row>
+    <shared-settings-row
       [label]="'macrodeck.app:Settings.Appearance.ThemeModeLabel' | translate"
-      [description]="'macrodeck.app:Settings.Appearance.ThemeModeDescription' | translate">
+      [description]="(themeModeFixed()
+        ? 'macrodeck.app:Settings.Appearance.ThemeModeUnavailable'
+        : 'macrodeck.app:Settings.Appearance.ThemeModeDescription') | translate">
       <shared-segmented-control
         [ariaLabel]="'macrodeck.app:Settings.Appearance.ThemeModeLabel' | translate"
         [options]="themeOptions()"
         [value]="themeMode()"
+        [disabled]="themeModeFixed()"
         (valueChange)="selectMode($event)" />
+    </shared-settings-row>
+    <shared-settings-row
+      class="theme-library"
+      [label]="'macrodeck.app:Nav.Themes' | translate"
+      [description]="'macrodeck.app:Settings.Appearance.ThemeLibraryDescription' | translate">
+      <shared-button variant="secondary" (click)="openThemeLibrary()">
+        {{ 'macrodeck.app:Library.Themes.OpenLibrary' | translate }}
+      </shared-button>
     </shared-settings-row>
   </shared-settings-section>
 
@@ -23,7 +43,7 @@
         [allowVariables]="true"
         [ngModel]="accentColor()"
         (ngModelChange)="onAccentChange($event)"
-        [defaultColor]="defaultAccent">
+        [defaultColor]="defaultAccent()">
       </shared-color-picker>
     </shared-settings-row>
   </shared-settings-section>

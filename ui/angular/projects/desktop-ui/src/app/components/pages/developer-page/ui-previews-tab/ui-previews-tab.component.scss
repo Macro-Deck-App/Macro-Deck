@@ -43,7 +43,7 @@ shared-rail-page {
 .group-view {
   font-size: var(--text-sm);
   font-weight: var(--font-medium);
-  color: var(--color-text);
+  color: var(--color-text-primary);
 }
 
 .group-count {
@@ -63,7 +63,7 @@ shared-rail-page {
 .diagnostics {
   padding: var(--space-3);
   border-radius: var(--radius-md);
-  background: var(--color-surface-warning, var(--color-surface-alt));
+  background: var(--color-warning-muted);
 }
 
 .diagnostics-heading {

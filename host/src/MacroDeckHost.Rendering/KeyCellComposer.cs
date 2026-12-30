@@ -36,6 +36,8 @@ public sealed record KeyCellInput
 
 	public bool EmptyCellVisible { get; init; } = true;
 
+	public bool EmptyCellSolid { get; init; }
+
 	public bool Borders { get; init; } = true;
 
 	public bool AnimatedImages { get; init; } = true;
@@ -143,7 +145,11 @@ public static class KeyCellComposer
 		switch (input.Kind)
 		{
 			case KeyCellKind.Empty when input.EmptyCellVisible:
-				PaintEmptyCell(canvas, bounds, radius, Token(tokens, "--color-bg-secondary"));
+				PaintEmptyCell(canvas,
+					bounds,
+					radius,
+					Token(tokens, "--color-bg-tile"),
+					input.EmptyCellSolid ? 1 : EmptyCellOpacity);
 				break;
 			case KeyCellKind.Tile:
 				canvas.Save();
@@ -201,12 +207,17 @@ public static class KeyCellComposer
 			: new KeySlider(left, centreY, right, centreY, visibleLeft, visibleTop, visibleWidth, visibleHeight);
 	}
 
-	private static void PaintEmptyCell(SKCanvas canvas, SKRect bounds, float radius, SKColor color)
+	private static void PaintEmptyCell(
+		SKCanvas canvas,
+		SKRect bounds,
+		float radius,
+		SKColor color,
+		double opacity)
 	{
 		using var paint = new SKPaint
 		{
 			IsAntialias = true,
-			Color = color.WithAlpha((byte)Math.Round(color.Alpha * EmptyCellOpacity))
+			Color = color.WithAlpha((byte)Math.Round(color.Alpha * opacity))
 		};
 		canvas.DrawRoundRect(new SKRoundRect(bounds, radius, radius), paint);
 	}
@@ -229,7 +240,7 @@ public static class KeyCellComposer
 		var transparent = face?.Type is Components.Stack or Components.Button && background == "transparent";
 		var filled = face?.Type == Components.Stack && background is not null && Opaque(background)
 			|| face?.Type == Components.Button && (background is null || Opaque(background));
-		var faceColor = Token(tokens, "--color-bg-secondary");
+		var faceColor = Token(tokens, "--color-bg-tile");
 		var shape = new SKRoundRect(bounds, radius, radius);
 
 		canvas.Save();

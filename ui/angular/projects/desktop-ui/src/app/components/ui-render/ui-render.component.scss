@@ -173,51 +173,6 @@
   line-height: 1.6;
 }
 
-.config-chrome-menu {
-  display: flex;
-  flex-direction: column;
-}
-
-.config-chrome-menu-item {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  width: 100%;
-  padding: var(--space-2) 0.5rem;
-  background: transparent;
-  border: none;
-  border-radius: var(--radius-sm);
-  color: var(--color-text-secondary);
-  font-family: inherit;
-  font-size: var(--text-base);
-  text-align: start;
-  transition: background-color var(--transition-fast), color var(--transition-fast);
-
-  &:hover:not(:disabled) {
-    background-color: var(--color-bg-tertiary);
-    color: var(--color-text-primary);
-  }
-
-  &.is-danger {
-    color: var(--color-danger);
-  }
-
-  &.is-danger:hover:not(:disabled) {
-    background-color: var(--color-danger-muted);
-    color: var(--color-danger);
-  }
-
-  &:disabled {
-    opacity: 0.55;
-    cursor: not-allowed;
-  }
-}
-
-.config-chrome-menu-label {
-  @include ds.truncate;
-  flex: 1 1 auto;
-}
-
 .config-chrome-banner {
   padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-sm);
@@ -343,7 +298,7 @@
 .config-node-field.is-toggle > .config-node-label {
   font-size: var(--text-md);
   color: var(--color-text-secondary);
-  font-weight: var(--font-normal);
+  font-weight: 400;
 }
 
 .config-node-field.is-toggle > .config-node-control {

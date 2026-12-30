@@ -75,8 +75,9 @@
 /// controls line up and theme consistently.
 @mixin control-base {
   box-sizing: border-box;
-  background-color: var(--color-bg-primary);
+  background-color: var(--color-bg-control);
   border: 1px solid var(--color-border);
+  border-bottom-color: var(--field-edge, var(--color-border));
   border-radius: var(--radius-md);
   color: var(--color-text-primary);
   font-family: inherit;
@@ -98,18 +99,16 @@
 @mixin control-interactive {
   &:hover:not(:disabled):not(:focus) {
     border-color: var(--color-border-light);
+    border-bottom-color: var(--field-edge, var(--color-border-light));
   }
 
   // Selected/active state: a simple 1px outline in the runtime accent color.
+  // It replaces the global outward focus ring, which would stack on top of it.
   &:focus,
   &:focus-within {
-    border-color: var(--color-accent);
-  }
-
-  // Text controls signal focus with the accent border, so drop the global
-  // outward focus ring that would otherwise stack on top of it.
-  &:focus-visible {
-    box-shadow: none;
+    border-color: var(--field-focus-border, var(--color-accent));
+    border-bottom-color: var(--color-accent);
+    box-shadow: var(--field-focus-shadow, none);
   }
 
   &:disabled {

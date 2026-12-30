@@ -21,6 +21,7 @@ using MacroDeck.Sdk.Links;
 using MacroDeck.Sdk.Storage;
 using MacroDeck.Sdk.Messaging;
 using MacroDeck.Sdk.MusicPlayer;
+using MacroDeck.Sdk.Themes;
 using MacroDeck.Sdk.Variables;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
@@ -220,6 +221,7 @@ public sealed class PluginTestHarness : IAsyncDisposable, ICapabilityInvoker
 			services.AddSingleton<IIntegrationStorage>(context.Storage);
 			services.AddSingleton<IHostHttp>(context.Http);
 			services.AddSingleton<IKeyboardLayoutApi>(context.KeyboardLayout);
+			services.AddSingleton<IThemeApi>(context.Theme);
 			services.AddSingleton<IDesktopNotifier>(context.DesktopNotifications);
 			services.AddSingleton<IHostBrowser>(context.Browser);
 			if (services.LastOrDefault(descriptor => descriptor.ServiceType == typeof(ICompanionDeviceApi)) is not

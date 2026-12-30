@@ -447,6 +447,11 @@ internal sealed class ContractAppPreferences : IAppPreferenceService
 		throw new NotSupportedException();
 	}
 
+	public Task<AppearanceSettings> SetTheme(string themeId)
+	{
+		throw new NotSupportedException();
+	}
+
 	public Task<Guid> GetInstallationId()
 	{
 		throw new NotSupportedException();

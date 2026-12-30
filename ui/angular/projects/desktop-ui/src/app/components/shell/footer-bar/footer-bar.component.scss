@@ -8,10 +8,10 @@
   align-items: center;
   justify-content: space-between;
   padding-inline: var(--space-3);
-  border-top: 1px solid var(--color-border);
-  background-color: var(--color-bg-secondary);
+  border-top: 1px solid var(--color-border-panel);
+  background-color: var(--color-bg-footer);
   font-size: var(--text-xs);
-  color: var(--color-text-muted);
+  color: var(--color-text-footer);
 }
 
 .footer-links {

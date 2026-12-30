@@ -3297,6 +3297,51 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
   <data name="Errors.TemplatePreview.RenderFailed" xml:space="preserve">
     <value>टेम्पलेट रेंडर विफल रहा</value>
   </data>
+  <data name="Errors.Themes.AssetsTooLarge" xml:space="preserve">
+    <value>इस थीम के आइकन और चित्र कुल मिलाकर {max} MB से बड़े हैं।</value>
+  </data>
+  <data name="Errors.Themes.ImageTooLarge" xml:space="preserve">
+    <value>चित्र {max} MB से बड़ा है।</value>
+  </data>
+  <data name="Errors.Themes.InvalidId" xml:space="preserve">
+    <value>थीम की ID मौजूद नहीं है या अमान्य है। छोटे अंग्रेज़ी अक्षर, अंक और हाइफ़न का उपयोग करें।</value>
+  </data>
+  <data name="Errors.Themes.InvalidImage" xml:space="preserve">
+    <value>इस चित्र का उपयोग नहीं किया जा सकता। PNG, JPEG, WebP या SVG फ़ाइल चुनें।</value>
+  </data>
+  <data name="Errors.Themes.InvalidName" xml:space="preserve">
+    <value>थीम को ऐसा नाम चाहिए जिसकी लंबाई {max} वर्णों से अधिक न हो।</value>
+  </data>
+  <data name="Errors.Themes.InvalidPackage" xml:space="preserve">
+    <value>थीम पैकेज खराब या अधूरा है।</value>
+  </data>
+  <data name="Errors.Themes.InvalidSchemaVersion" xml:space="preserve">
+    <value>थीम का स्कीमा संस्करण मौजूद नहीं है या अमान्य है।</value>
+  </data>
+  <data name="Errors.Themes.NewerSchemaVersion" xml:space="preserve">
+    <value>यह थीम Macro Deck के नए संस्करण के लिए बनाई गई है।</value>
+  </data>
+  <data name="Errors.Themes.NotATheme" xml:space="preserve">
+    <value>यह फ़ाइल Macro Deck थीम नहीं है।</value>
+  </data>
+  <data name="Errors.Themes.NotApplied" xml:space="preserve">
+    <value>थीम लागू नहीं की जा सकी।</value>
+  </data>
+  <data name="Errors.Themes.NotDeleted" xml:space="preserve">
+    <value>थीम हटाई नहीं जा सकी।</value>
+  </data>
+  <data name="Errors.Themes.NotSaved" xml:space="preserve">
+    <value>थीम सहेजी नहीं जा सकी।</value>
+  </data>
+  <data name="Errors.Themes.PackageTooLarge" xml:space="preserve">
+    <value>थीम पैकेज बहुत बड़ा है।</value>
+  </data>
+  <data name="Errors.Themes.ReservedId" xml:space="preserve">
+    <value>यह ID एक अंतर्निहित थीम की है। अपनी थीम को अलग ID दें।</value>
+  </data>
+  <data name="Errors.Themes.TooLarge" xml:space="preserve">
+    <value>थीम फ़ाइल {max} KB से बड़ी है।</value>
+  </data>
   <data name="Errors.Variable.LoadFailed" xml:space="preserve">
     <value>वेरिएबल लोड करना विफल रहा</value>
   </data>
@@ -15341,6 +15386,41 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
     <value>{key} कुंजी (US लेआउट)</value>
     <comment>[key:string]</comment>
   </data>
+  <data name="Library.Page.ThemeCount.One" xml:space="preserve">
+    <value>{count} थीम</value>
+    <comment>[plural] Shown on a content type card in the library.</comment>
+  </data>
+  <data name="Library.Page.ThemeCount.Other" xml:space="preserve">
+    <value>थीम: {count}</value>
+    <comment>[plural] Shown on a content type card in the library.</comment>
+  </data>
+  <data name="Library.Page.ThemesDescription" xml:space="preserve">
+    <value>Macro Deck और वेब क्लाइंट का रूप।</value>
+  </data>
+  <data name="Library.Themes.BuiltIn" xml:space="preserve">
+    <value>Macro Deck में शामिल</value>
+  </data>
+  <data name="Library.Themes.InUse" xml:space="preserve">
+    <value>उपयोग में</value>
+  </data>
+  <data name="Library.Themes.MacroDeck2Description" xml:space="preserve">
+    <value>Macro Deck 2 से प्रेरित, ग्रे सतहों और संकरे साइडबार के साथ।</value>
+  </data>
+  <data name="Library.Themes.MacroDeck3Description" xml:space="preserve">
+    <value>आधुनिक Macro Deck का डिफ़ॉल्ट रूप।</value>
+  </data>
+  <data name="Library.Themes.MacroDeckClassicDescription" xml:space="preserve">
+    <value>पहले Macro Deck की याद में, ग्रे टाइलों और पतली सफ़ेद रेखाओं के साथ।</value>
+  </data>
+  <data name="Library.Themes.OpenLibrary" xml:space="preserve">
+    <value>लाइब्रेरी खोलें</value>
+  </data>
+  <data name="Library.Themes.Replaced" xml:space="preserve">
+    <value>थीम {name} बदल दी गई।</value>
+  </data>
+  <data name="Library.Themes.Use" xml:space="preserve">
+    <value>उपयोग करें</value>
+  </data>
   <data name="Migration.CredentialChoice.EnterKeyButton" xml:space="preserve">
     <value>डिक्रिप्शन कुंजी दर्ज करें</value>
   </data>
@@ -15655,6 +15735,9 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
   </data>
   <data name="Nav.Store" xml:space="preserve">
     <value>स्टोर</value>
+  </data>
+  <data name="Nav.Themes" xml:space="preserve">
+    <value>थीम</value>
   </data>
   <data name="Nav.Variables" xml:space="preserve">
     <value>वेरिएबल</value>
@@ -17037,6 +17120,9 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
   <data name="Settings.Appearance.FontSystemDefault" xml:space="preserve">
     <value>सिस्टम डिफ़ॉल्ट</value>
   </data>
+  <data name="Settings.Appearance.FontThemeDefault" xml:space="preserve">
+    <value>थीम का डिफ़ॉल्ट</value>
+  </data>
   <data name="Settings.Appearance.Light" xml:space="preserve">
     <value>लाइट</value>
   </data>
@@ -17067,17 +17153,38 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
   <data name="Settings.Appearance.System" xml:space="preserve">
     <value>सिस्टम</value>
   </data>
+  <data name="Settings.Appearance.ThemeDeleteConfirmHeading" xml:space="preserve">
+    <value>थीम हटाएँ?</value>
+  </data>
+  <data name="Settings.Appearance.ThemeDeleteConfirmMessage" xml:space="preserve">
+    <value>थीम {name} हटा दी जाएगी। अगर यह उपयोग में है, तो Macro Deck अपनी डिफ़ॉल्ट थीम पर चला जाएगा।</value>
+  </data>
   <data name="Settings.Appearance.ThemeDescription" xml:space="preserve">
     <value>Macro Deck कैसा दिखे, यह चुनें। सिस्टम आपकी ऑपरेटिंग सिस्टम की प्राथमिकता का अनुसरण करता है।</value>
   </data>
   <data name="Settings.Appearance.ThemeHeading" xml:space="preserve">
     <value>थीम</value>
   </data>
+  <data name="Settings.Appearance.ThemeImported" xml:space="preserve">
+    <value>थीम {name} आयात की गई।</value>
+  </data>
+  <data name="Settings.Appearance.ThemeImportedWithIgnoredValues" xml:space="preserve">
+    <value>थीम {name} आयात की गई। ये मान अमान्य हैं और मूल थीम से लिए गए हैं: {values}</value>
+  </data>
+  <data name="Settings.Appearance.ThemeLibraryDescription" xml:space="preserve">
+    <value>लाइब्रेरी में थीम बनाएँ, आयात करें और साझा करें।</value>
+  </data>
   <data name="Settings.Appearance.ThemeModeDescription" xml:space="preserve">
     <value>लाइट, डार्क, या अपनी सिस्टम सेटिंग के बीच स्विच करें।</value>
   </data>
   <data name="Settings.Appearance.ThemeModeLabel" xml:space="preserve">
     <value>थीम मोड</value>
+  </data>
+  <data name="Settings.Appearance.ThemeModeUnavailable" xml:space="preserve">
+    <value>यह थीम केवल एक मोड का समर्थन करती है।</value>
+  </data>
+  <data name="Settings.Appearance.ThemeSelectDescription" xml:space="preserve">
+    <value>Macro Deck और हर कनेक्टेड वेब क्लाइंट में उपयोग होने वाले रंग, आकार और लेआउट।</value>
   </data>
   <data name="Settings.Backups.BeforeHostUpdateDescription" xml:space="preserve">
     <value>Macro Deck अपडेट इंस्टॉल करने से पहले एक सुरक्षा बैकअप बनाएं।</value>
@@ -20842,6 +20949,387 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
   </data>
   <data name="TemplateBuilder.Variables" xml:space="preserve">
     <value>वेरिएबल</value>
+  </data>
+  <data name="ThemeEditor.Base" xml:space="preserve">
+    <value>आधार</value>
+  </data>
+  <data name="ThemeEditor.CopyName" xml:space="preserve">
+    <value>{name} की प्रति</value>
+  </data>
+  <data name="ThemeEditor.Create" xml:space="preserve">
+    <value>थीम बनाएँ</value>
+  </data>
+  <data name="ThemeEditor.DiscardMessage" xml:space="preserve">
+    <value>इस थीम में किए गए बदलाव अभी सहेजे नहीं गए हैं।</value>
+  </data>
+  <data name="ThemeEditor.Follows" xml:space="preserve">
+    <value>{name} के अनुसार</value>
+  </data>
+  <data name="ThemeEditor.FontAdd" xml:space="preserve">
+    <value>फ़ॉन्ट जोड़ें</value>
+  </data>
+  <data name="ThemeEditor.FontNotInstalled" xml:space="preserve">
+    <value>इस कंप्यूटर पर इंस्टॉल नहीं है</value>
+  </data>
+  <data name="ThemeEditor.FontSystem" xml:space="preserve">
+    <value>सिस्टम फ़ॉन्ट उपयोग करें</value>
+  </data>
+  <data name="ThemeEditor.FontsHint" xml:space="preserve">
+    <value>इस कंप्यूटर पर इंस्टॉल पहला फ़ॉन्ट उपयोग होता है। यहाँ इंस्टॉल न किए गए फ़ॉन्ट का नाम भी लिखा जा सकता है।</value>
+  </data>
+  <data name="ThemeEditor.Group.Backgrounds" xml:space="preserve">
+    <value>पृष्ठभूमि</value>
+  </data>
+  <data name="ThemeEditor.Group.Borders" xml:space="preserve">
+    <value>बॉर्डर</value>
+  </data>
+  <data name="ThemeEditor.Group.Chips" xml:space="preserve">
+    <value>टेक्स्ट में वेरिएबल और इवेंट</value>
+  </data>
+  <data name="ThemeEditor.Group.Corners" xml:space="preserve">
+    <value>गोल कोने</value>
+  </data>
+  <data name="ThemeEditor.Group.Icons" xml:space="preserve">
+    <value>आइकन</value>
+  </data>
+  <data name="ThemeEditor.Group.Images" xml:space="preserve">
+    <value>पृष्ठभूमि चित्र</value>
+  </data>
+  <data name="ThemeEditor.Group.LineHeight" xml:space="preserve">
+    <value>पंक्ति की ऊँचाई</value>
+  </data>
+  <data name="ThemeEditor.Group.Shadows" xml:space="preserve">
+    <value>छाया</value>
+  </data>
+  <data name="ThemeEditor.Group.Sizes" xml:space="preserve">
+    <value>आकार</value>
+  </data>
+  <data name="ThemeEditor.Group.Spacing" xml:space="preserve">
+    <value>स्पेसिंग</value>
+  </data>
+  <data name="ThemeEditor.Group.Status" xml:space="preserve">
+    <value>स्थिति के रंग</value>
+  </data>
+  <data name="ThemeEditor.Group.Text" xml:space="preserve">
+    <value>टेक्स्ट</value>
+  </data>
+  <data name="ThemeEditor.Group.TextSize" xml:space="preserve">
+    <value>टेक्स्ट का आकार</value>
+  </data>
+  <data name="ThemeEditor.Group.TextWeight" xml:space="preserve">
+    <value>टेक्स्ट की मोटाई</value>
+  </data>
+  <data name="ThemeEditor.Group.ValueTypes" xml:space="preserve">
+    <value>मान के प्रकार</value>
+  </data>
+  <data name="ThemeEditor.IconsHint" xml:space="preserve">
+    <value>चित्र का केवल आकार उपयोग होता है, रंग थीम से आता है। विजेट मानक आइकन ही रखते हैं।</value>
+  </data>
+  <data name="ThemeEditor.IgnoredValues" xml:space="preserve">
+    <value>Macro Deck फ़ाइल के इन मानों का उपयोग नहीं कर सकता। सहेजने पर ये हट जाते हैं: {values}</value>
+  </data>
+  <data name="ThemeEditor.ImageChoose" xml:space="preserve">
+    <value>चित्र चुनें</value>
+  </data>
+  <data name="ThemeEditor.ImageFill" xml:space="preserve">
+    <value>क्षेत्र भरें</value>
+  </data>
+  <data name="ThemeEditor.ImageFit" xml:space="preserve">
+    <value>फ़िट</value>
+  </data>
+  <data name="ThemeEditor.ImageInLibrary" xml:space="preserve">
+    <value>लाइब्रेरी में चित्र</value>
+  </data>
+  <data name="ThemeEditor.ImageRepeat" xml:space="preserve">
+    <value>दोहराएँ</value>
+  </data>
+  <data name="ThemeEditor.ImageWhole" xml:space="preserve">
+    <value>पूरा दिखाएँ</value>
+  </data>
+  <data name="ThemeEditor.Inherited" xml:space="preserve">
+    <value>इनहेरिट किया गया</value>
+  </data>
+  <data name="ThemeEditor.LoadFailed" xml:space="preserve">
+    <value>थीम खोली नहीं जा सकी।</value>
+  </data>
+  <data name="ThemeEditor.ModeBoth" xml:space="preserve">
+    <value>डार्क और लाइट</value>
+  </data>
+  <data name="ThemeEditor.Modes" xml:space="preserve">
+    <value>मोड</value>
+  </data>
+  <data name="ThemeEditor.NewName" xml:space="preserve">
+    <value>मेरी थीम</value>
+  </data>
+  <data name="ThemeEditor.NoMatches" xml:space="preserve">
+    <value>कोई मेल खाती सेटिंग नहीं।</value>
+  </data>
+  <data name="ThemeEditor.Pair" xml:space="preserve">
+    <value>{subject}: {part}</value>
+  </data>
+  <data name="ThemeEditor.Part.Background" xml:space="preserve">
+    <value>पृष्ठभूमि</value>
+  </data>
+  <data name="ThemeEditor.Part.Border" xml:space="preserve">
+    <value>बॉर्डर</value>
+  </data>
+  <data name="ThemeEditor.Part.Color" xml:space="preserve">
+    <value>रंग</value>
+  </data>
+  <data name="ThemeEditor.Part.Hover" xml:space="preserve">
+    <value>पॉइंटर के नीचे</value>
+  </data>
+  <data name="ThemeEditor.Part.Text" xml:space="preserve">
+    <value>टेक्स्ट</value>
+  </data>
+  <data name="ThemeEditor.Part.TextOnTop" xml:space="preserve">
+    <value>ऊपर का टेक्स्ट</value>
+  </data>
+  <data name="ThemeEditor.PreviewFailed" xml:space="preserve">
+    <value>पूर्वावलोकन अपडेट नहीं किया जा सका।</value>
+  </data>
+  <data name="ThemeEditor.PreviewHint" xml:space="preserve">
+    <value>पूर्वावलोकन इस थीम का एक्सेंट रंग और फ़ॉन्ट दिखाता है। सहेजने के बाद आपका चुना हुआ एक्सेंट रंग और फ़ॉन्ट फिर से उपयोग होता है।</value>
+  </data>
+  <data name="ThemeEditor.PreviewMode" xml:space="preserve">
+    <value>पूर्वावलोकन का मोड</value>
+  </data>
+  <data name="ThemeEditor.Redo" xml:space="preserve">
+    <value>फिर से करें</value>
+  </data>
+  <data name="ThemeEditor.ReplaceIcon" xml:space="preserve">
+    <value>आइकन {name} बदलें</value>
+  </data>
+  <data name="ThemeEditor.ResetValue" xml:space="preserve">
+    <value>इनहेरिट किया गया मान उपयोग करें</value>
+  </data>
+  <data name="ThemeEditor.Role.BorderNormal" xml:space="preserve">
+    <value>सामान्य</value>
+  </data>
+  <data name="ThemeEditor.Role.BorderStrong" xml:space="preserve">
+    <value>उभरा हुआ</value>
+  </data>
+  <data name="ThemeEditor.Role.Controls" xml:space="preserve">
+    <value>इनपुट फ़ील्ड</value>
+  </data>
+  <data name="ThemeEditor.Role.Dialogs" xml:space="preserve">
+    <value>डायलॉग और मेन्यू</value>
+  </data>
+  <data name="ThemeEditor.Role.Error" xml:space="preserve">
+    <value>त्रुटि</value>
+  </data>
+  <data name="ThemeEditor.Role.Events" xml:space="preserve">
+    <value>इवेंट</value>
+  </data>
+  <data name="ThemeEditor.Role.Footer" xml:space="preserve">
+    <value>स्थिति पट्टी</value>
+  </data>
+  <data name="ThemeEditor.Role.Header" xml:space="preserve">
+    <value>शीर्षक पट्टी</value>
+  </data>
+  <data name="ThemeEditor.Role.Highlight" xml:space="preserve">
+    <value>हाइलाइट किए गए क्षेत्र</value>
+  </data>
+  <data name="ThemeEditor.Role.Hover" xml:space="preserve">
+    <value>पॉइंटर के नीचे</value>
+  </data>
+  <data name="ThemeEditor.Role.Page" xml:space="preserve">
+    <value>पेज</value>
+  </data>
+  <data name="ThemeEditor.Role.Panels" xml:space="preserve">
+    <value>साइड पैनल</value>
+  </data>
+  <data name="ThemeEditor.Role.Resource" xml:space="preserve">
+    <value>संसाधन</value>
+  </data>
+  <data name="ThemeEditor.Role.Scrim" xml:space="preserve">
+    <value>डायलॉग के पीछे का मंद आवरण</value>
+  </data>
+  <data name="ThemeEditor.Role.Success" xml:space="preserve">
+    <value>सफलता</value>
+  </data>
+  <data name="ThemeEditor.Role.Surface" xml:space="preserve">
+    <value>कार्ड और सूचियाँ</value>
+  </data>
+  <data name="ThemeEditor.Role.System" xml:space="preserve">
+    <value>सिस्टम</value>
+  </data>
+  <data name="ThemeEditor.Role.TextMain" xml:space="preserve">
+    <value>मुख्य टेक्स्ट</value>
+  </data>
+  <data name="ThemeEditor.Role.TextMuted" xml:space="preserve">
+    <value>मंद टेक्स्ट</value>
+  </data>
+  <data name="ThemeEditor.Role.TextSecondary" xml:space="preserve">
+    <value>द्वितीयक टेक्स्ट</value>
+  </data>
+  <data name="ThemeEditor.Role.Tiles" xml:space="preserve">
+    <value>डेक टाइलें</value>
+  </data>
+  <data name="ThemeEditor.Role.Variables" xml:space="preserve">
+    <value>वेरिएबल</value>
+  </data>
+  <data name="ThemeEditor.Role.Warning" xml:space="preserve">
+    <value>चेतावनी</value>
+  </data>
+  <data name="ThemeEditor.Saved" xml:space="preserve">
+    <value>थीम {name} सहेजी गई और उपयोग में है।</value>
+  </data>
+  <data name="ThemeEditor.SavedNotApplied" xml:space="preserve">
+    <value>थीम सहेजी गई, लेकिन लागू नहीं की जा सकी। फिर से कोशिश करने के लिए दोबारा सहेजें।</value>
+  </data>
+  <data name="ThemeEditor.SavedWithoutValues" xml:space="preserve">
+    <value>थीम {name} इन मानों के बिना सहेजी गई: {values}</value>
+  </data>
+  <data name="ThemeEditor.Search" xml:space="preserve">
+    <value>सेटिंग फ़िल्टर करें</value>
+  </data>
+  <data name="ThemeEditor.Shadow.AddLayer" xml:space="preserve">
+    <value>लेयर जोड़ें</value>
+  </data>
+  <data name="ThemeEditor.Shadow.Blur" xml:space="preserve">
+    <value>ब्लर</value>
+  </data>
+  <data name="ThemeEditor.Shadow.Horizontal" xml:space="preserve">
+    <value>क्षैतिज ऑफ़सेट</value>
+  </data>
+  <data name="ThemeEditor.Shadow.Layer" xml:space="preserve">
+    <value>लेयर {number}</value>
+  </data>
+  <data name="ThemeEditor.Shadow.Menus" xml:space="preserve">
+    <value>मेन्यू</value>
+  </data>
+  <data name="ThemeEditor.Shadow.None" xml:space="preserve">
+    <value>कोई छाया नहीं</value>
+  </data>
+  <data name="ThemeEditor.Shadow.Overlays" xml:space="preserve">
+    <value>ओवरले</value>
+  </data>
+  <data name="ThemeEditor.Shadow.RemoveLayer" xml:space="preserve">
+    <value>लेयर हटाएँ</value>
+  </data>
+  <data name="ThemeEditor.Shadow.Spread" xml:space="preserve">
+    <value>फैलाव</value>
+  </data>
+  <data name="ThemeEditor.Shadow.Vertical" xml:space="preserve">
+    <value>लंबवत ऑफ़सेट</value>
+  </data>
+  <data name="ThemeEditor.Size.Bold" xml:space="preserve">
+    <value>बोल्ड</value>
+  </data>
+  <data name="ThemeEditor.Size.CompactControlHeight" xml:space="preserve">
+    <value>कॉम्पैक्ट बटन और फ़ील्ड</value>
+  </data>
+  <data name="ThemeEditor.Size.ControlHeight" xml:space="preserve">
+    <value>बटन और फ़ील्ड</value>
+  </data>
+  <data name="ThemeEditor.Size.ExtraLarge" xml:space="preserve">
+    <value>बहुत बड़ा</value>
+  </data>
+  <data name="ThemeEditor.Size.ExtraSmall" xml:space="preserve">
+    <value>बहुत छोटा</value>
+  </data>
+  <data name="ThemeEditor.Size.Large" xml:space="preserve">
+    <value>बड़ा</value>
+  </data>
+  <data name="ThemeEditor.Size.Medium" xml:space="preserve">
+    <value>मध्यम</value>
+  </data>
+  <data name="ThemeEditor.Size.NavigationIcon" xml:space="preserve">
+    <value>नेविगेशन आइकन</value>
+  </data>
+  <data name="ThemeEditor.Size.NavigationItemHeight" xml:space="preserve">
+    <value>नेविगेशन आइटम</value>
+  </data>
+  <data name="ThemeEditor.Size.NavigationWidth" xml:space="preserve">
+    <value>संकरे नेविगेशन की चौड़ाई</value>
+  </data>
+  <data name="ThemeEditor.Size.Normal" xml:space="preserve">
+    <value>सामान्य</value>
+  </data>
+  <data name="ThemeEditor.Size.Semibold" xml:space="preserve">
+    <value>अर्ध-बोल्ड</value>
+  </data>
+  <data name="ThemeEditor.Size.Small" xml:space="preserve">
+    <value>छोटा</value>
+  </data>
+  <data name="ThemeEditor.Size.Step" xml:space="preserve">
+    <value>स्तर {step}</value>
+  </data>
+  <data name="ThemeEditor.Size.Tight" xml:space="preserve">
+    <value>तंग</value>
+  </data>
+  <data name="ThemeEditor.Title" xml:space="preserve">
+    <value>थीम संपादक</value>
+  </data>
+  <data name="ThemeEditor.Trait.Bar" xml:space="preserve">
+    <value>एक्सेंट पट्टी</value>
+  </data>
+  <data name="ThemeEditor.Trait.Buttons" xml:space="preserve">
+    <value>बटन</value>
+  </data>
+  <data name="ThemeEditor.Trait.Classic" xml:space="preserve">
+    <value>क्लासिक</value>
+  </data>
+  <data name="ThemeEditor.Trait.Collapsible" xml:space="preserve">
+    <value>विस्तार योग्य</value>
+  </data>
+  <data name="ThemeEditor.Trait.CurrentPage" xml:space="preserve">
+    <value>मौजूदा पेज</value>
+  </data>
+  <data name="ThemeEditor.Trait.EmptyTiles" xml:space="preserve">
+    <value>खाली टाइलें</value>
+  </data>
+  <data name="ThemeEditor.Trait.Flat" xml:space="preserve">
+    <value>सपाट</value>
+  </data>
+  <data name="ThemeEditor.Trait.FoldersEnd" xml:space="preserve">
+    <value>डेक के बाद</value>
+  </data>
+  <data name="ThemeEditor.Trait.FoldersStart" xml:space="preserve">
+    <value>डेक से पहले</value>
+  </data>
+  <data name="ThemeEditor.Trait.Glow" xml:space="preserve">
+    <value>फ़ोकस पर चमक</value>
+  </data>
+  <data name="ThemeEditor.Trait.ListSelection" xml:space="preserve">
+    <value>चुना गया सूची आइटम</value>
+  </data>
+  <data name="ThemeEditor.Trait.Marked" xml:space="preserve">
+    <value>तटस्थ, एक्सेंट चिह्न के साथ</value>
+  </data>
+  <data name="ThemeEditor.Trait.Navigation" xml:space="preserve">
+    <value>नेविगेशन</value>
+  </data>
+  <data name="ThemeEditor.Trait.Outlined" xml:space="preserve">
+    <value>आउटलाइन</value>
+  </data>
+  <data name="ThemeEditor.Trait.Rail" xml:space="preserve">
+    <value>केवल आइकन</value>
+  </data>
+  <data name="ThemeEditor.Trait.Raised" xml:space="preserve">
+    <value>उभरा हुआ</value>
+  </data>
+  <data name="ThemeEditor.Trait.Segments" xml:space="preserve">
+    <value>विकल्प पट्टियाँ</value>
+  </data>
+  <data name="ThemeEditor.Trait.Solid" xml:space="preserve">
+    <value>भरा हुआ</value>
+  </data>
+  <data name="ThemeEditor.Trait.Subtle" xml:space="preserve">
+    <value>हल्का</value>
+  </data>
+  <data name="ThemeEditor.Trait.Switches" xml:space="preserve">
+    <value>स्विच</value>
+  </data>
+  <data name="ThemeEditor.Trait.Tinted" xml:space="preserve">
+    <value>हल्का रंग</value>
+  </data>
+  <data name="ThemeEditor.Trait.Underlined" xml:space="preserve">
+    <value>रेखांकित</value>
+  </data>
+  <data name="ThemeEditor.Undo" xml:space="preserve">
+    <value>पूर्ववत करें</value>
   </data>
   <data name="Ui.List.JumpToLatest" xml:space="preserve">
     <value>नवीनतम पर जाएं</value>

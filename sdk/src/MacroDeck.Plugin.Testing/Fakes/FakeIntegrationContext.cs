@@ -17,6 +17,7 @@ using MacroDeck.Sdk.MusicPlayer;
 using MacroDeck.Sdk.Notifications;
 using MacroDeck.Sdk.Scripts;
 using MacroDeck.Sdk.Storage;
+using MacroDeck.Sdk.Themes;
 using MacroDeck.Sdk.Ui;
 using MacroDeck.Sdk.Variables;
 using MacroDeck.Sdk.Weather;
@@ -72,6 +73,7 @@ public sealed class FakeIntegrationContext : IIntegrationContext
 		Locale = new FakeLocaleApi();
 		Http = new FakeHostHttp();
 		KeyboardLayout = new FakeKeyboardLayout();
+		Theme = new FakeThemeApi();
 		CompanionDevices = new FakeCompanionDeviceApi();
 		MusicPlayers = new FakeMusicPlayerApi();
 		DesktopNotifications = new FakeDesktopNotifier();
@@ -241,6 +243,12 @@ public sealed class FakeIntegrationContext : IIntegrationContext
 
 	/// <inheritdoc />
 	IKeyboardLayoutApi IIntegrationContext.KeyboardLayout => KeyboardLayout;
+
+	/// <summary>The theme in use - see <see cref="FakeThemeApi" />.</summary>
+	public FakeThemeApi Theme { get; }
+
+	/// <inheritdoc />
+	IThemeApi IIntegrationContext.Theme => Theme;
 
 	/// <summary>
 	/// The call budgets <see cref="IIntegrationContext.RateLimits" /> reports. Starts with the budgets a real

@@ -4,8 +4,12 @@
   // the width transition. `--sidebar-collapsed-width` is set from the component.
   --nav-icon-column: calc(var(--sidebar-collapsed-width) - 1px - 2 * var(--space-2));
   height: 100%;
-  background-color: var(--color-bg-secondary);
-  border-inline-end: 1px solid var(--color-border);
+  background-image: var(--theme-image-navigation, none);
+  background-position: center;
+  background-size: var(--theme-image-navigation-size, auto);
+  background-repeat: var(--theme-image-navigation-repeat, repeat);
+  background-color: var(--color-bg-navigation);
+  border-inline-end: 1px solid var(--color-border-panel);
   display: flex;
   flex-direction: column;
   transition: width var(--transition-slow);
@@ -38,7 +42,7 @@
 
 // Every divider spans exactly the width of the items above and below it.
 .sidebar-divider {
-  border-top: 1px solid var(--color-border);
+  border-top: 1px solid var(--color-border-panel);
 }
 
 // The one between the two sections sits outside their padding, so it carries the gutter itself.

@@ -1,11 +1,15 @@
 import { provideZonelessChangeDetection, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
+import { Router } from '@angular/router';
 import { EMPTY } from 'rxjs';
-import { ApiService } from '@shared';
+import type { UpdateAppearanceSettingsResponse } from '@macro-deck/runtime';
+import { ApiService, ThemeService, ToastService } from '@shared';
 import { SelectComponent } from '../../../forms/select/select.component';
 import { FontService } from '../../../../services/font.service';
+import { SettingsModalService } from '../../../../services/settings-modal.service';
 import { AppearanceSettingsComponent } from './appearance-settings.component';
+import { NARROW_THEME, resetThemedRoot, themeInfo } from '../../../../../testing/theme-test-support';
 import { FakeColorPalette, provideColorPaletteTesting } from '../../../../../testing/color-palette-test-support';
 
 describe('AppearanceSettingsComponent', () => {
@@ -23,8 +27,15 @@ describe('AppearanceSettingsComponent', () => {
       'onNotification',
       'getSystemFonts',
       'getFontFileUrl',
+      'getThemes',
     ], { connectionStateSignal: signal('disconnected') });
     api.onNotification.and.returnValue(EMPTY);
+    api.getThemes.and.resolveTo({
+      themes: [
+        themeInfo({ id: 'macro-deck-3', name: 'Macro Deck 3', builtIn: true }),
+        themeInfo(),
+      ],
+    });
     api.updateAppearanceSettings.and.resolveTo({ themeMode: 'dark', accentColor: '#2196F3' });
     api.getSystemFonts.and.resolveTo({
       faces: [{
@@ -47,12 +58,7 @@ describe('AppearanceSettingsComponent', () => {
   // shared document root. Left behind, it leaks into whatever specs run after
   // this one (issue #306).
   afterEach(() => {
-    const root = document.documentElement;
-    root.classList.remove('light', 'dark');
-    root.style.removeProperty('--color-accent');
-    root.style.removeProperty('--color-accent-hover');
-    root.style.removeProperty('--color-accent-muted');
-    root.style.removeProperty('--font-sans');
+    resetThemedRoot();
     localStorage.clear();
   });
 
@@ -84,7 +90,7 @@ describe('AppearanceSettingsComponent', () => {
     await fixture.whenStable();
     fixture.detectChanges();
 
-    const select = fixture.debugElement.query(By.directive(SelectComponent)).componentInstance as SelectComponent;
+    const select = fixture.debugElement.query(By.css('.font-select')).componentInstance as SelectComponent;
 
     expect(select.options.map(option => option.value)).toEqual(['', 'Inter']);
   });
@@ -105,14 +111,14 @@ describe('AppearanceSettingsComponent', () => {
     await TestBed.inject(FontService).loadSystemFonts();
     fixture.detectChanges();
 
-    const select = fixture.debugElement.query(By.directive(SelectComponent)).componentInstance as SelectComponent;
+    const select = fixture.debugElement.query(By.css('.font-select')).componentInstance as SelectComponent;
 
     expect(select.options.map(option => option.value)).toEqual(['', 'Inter']);
   });
 
   it('saves the chosen global font to the host', async () => {
     await fixture.whenStable();
-    const select = fixture.debugElement.query(By.directive(SelectComponent));
+    const select = fixture.debugElement.query(By.css('.font-select'));
 
     select.triggerEventHandler('ngModelChange', 'Inter');
 
@@ -136,6 +142,71 @@ describe('AppearanceSettingsComponent', () => {
     fixture.componentInstance.onAccentChange('#ff0000');
     expect(api.updateAppearanceSettings).toHaveBeenCalledWith(
       jasmine.objectContaining({ accentColor: '#ff0000', accentColorSource: '#ff0000' }));
+  });
+
+  describe('themes', () => {
+    async function settle(): Promise<void> {
+      await fixture.whenStable();
+      fixture.detectChanges();
+    }
+
+    function select(name: string): SelectComponent {
+      return fixture.debugElement.query(By.css(`.${name}`)).componentInstance as SelectComponent;
+    }
+
+    it('offers every theme and saves the picked one', async () => {
+      api.getAppearanceSettings.and.resolveTo({ themeMode: 'dark', accentColor: '#2196F3' });
+      await settle();
+
+      expect(select('theme-select').options.map(option => option.label)).toEqual(['Macro Deck 3', 'Mine']);
+      fixture.debugElement.query(By.css('.theme-select')).triggerEventHandler('ngModelChange', 'mine');
+      await new Promise(resolve => setTimeout(resolve));
+
+      expect(api.updateAppearanceSettings).toHaveBeenCalledWith(jasmine.objectContaining({ themeId: 'mine' }));
+    });
+
+    it('goes back to the active theme and says so when the pick was not applied', async () => {
+      const active = { ...NARROW_THEME, id: 'macro-deck-3' };
+      const appearance = { themeMode: 'dark' as const, accentColor: '#2196F3', theme: active };
+      TestBed.inject(ThemeService).theme.set(active);
+      api.getAppearanceSettings.and.resolveTo(appearance);
+      await settle();
+      const show = spyOn(TestBed.inject(ToastService), 'show');
+      const shown = () => fixture.nativeElement.querySelector('.theme-select .sel-label').textContent.trim();
+      let answer!: (response: UpdateAppearanceSettingsResponse) => void;
+      api.updateAppearanceSettings.and.returnValue(new Promise(resolve => { answer = resolve; }));
+
+      select('theme-select').pick(select('theme-select').options[1]);
+      await settle();
+      expect(shown()).toBe('Mine');
+      answer(appearance);
+      await new Promise(resolve => setTimeout(resolve));
+      await settle();
+
+      expect(shown()).toBe('Macro Deck 3');
+      expect(show).toHaveBeenCalledWith('The theme could not be applied.', { variant: 'error' });
+    });
+
+    it('explains and disables the mode while the theme has only one', async () => {
+      TestBed.inject(ThemeService).theme.set(NARROW_THEME);
+      await settle();
+
+      const modes = fixture.nativeElement.querySelectorAll('shared-segmented-control:not(.cp-mode) button');
+      expect(Array.from(modes as NodeListOf<HTMLButtonElement>).every(button => button.disabled)).toBeTrue();
+      expect(fixture.nativeElement.textContent).toContain('This theme supports only one mode.');
+      expect(select('font-select').options[0].label).toBe('Theme default');
+    });
+
+    it('leads to the themes in the Library', async () => {
+      const navigate = spyOn(TestBed.inject(Router), 'navigateByUrl').and.resolveTo(true);
+      const close = spyOn(TestBed.inject(SettingsModalService), 'close');
+      await settle();
+
+      fixture.nativeElement.querySelector('.theme-library button').click();
+
+      expect(close).toHaveBeenCalled();
+      expect(navigate).toHaveBeenCalledOnceWith('/library/themes');
+    });
   });
 
   describe('color palette', () => {

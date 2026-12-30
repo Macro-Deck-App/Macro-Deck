@@ -1,3 +1,5 @@
+import type { AccentColors } from '@macro-deck/runtime';
+
 const SENTINELS = {
   accent: '__MD_ACCENT__',
   hover: '__MD_ACCENT_HOVER__',
@@ -7,12 +9,6 @@ const SENTINELS = {
 const TEMPLATE_ID = 'md-accent-template';
 
 const STYLE_ID = 'md-accent';
-
-export interface AccentColors {
-  accent: string;
-  hover: string;
-  muted: string;
-}
 
 export function fillAccentTemplate(template: string, colors: AccentColors): string {
   return template

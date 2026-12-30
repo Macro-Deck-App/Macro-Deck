@@ -13,7 +13,7 @@
   border: none;
   border-radius: var(--radius-md);
   background: none;
-  color: var(--color-text-secondary);
+  color: var(--color-text-navigation);
   font-family: inherit;
   font-size: inherit;
   text-align: start;
@@ -33,24 +33,25 @@
 }
 
 .nav-item.active {
-  background-color: var(--color-accent-muted);
-  color: var(--color-accent);
+  background-color: var(--nav-selection-bg);
+  color: var(--nav-selection-fg);
 }
 
 .nav-item.active::before {
   content: '';
   position: absolute;
-  left: 0;
+  inset-inline-start: var(--nav-selection-start);
+  inset-inline-end: var(--nav-selection-end);
   top: 50%;
   transform: translateY(-50%);
   width: 3px;
-  height: 50%;
+  height: var(--nav-selection-height);
   border-radius: 2px;
   background-color: var(--color-accent);
 }
 
 .nav-item.active:hover {
-  background-color: var(--color-accent-muted);
+  background-color: var(--nav-selection-bg);
 }
 
 .nav-item.disabled {
@@ -60,7 +61,7 @@
 
 .nav-item.disabled:hover {
   background-color: transparent;
-  color: var(--color-text-secondary);
+  color: var(--color-text-navigation);
 }
 
 // The whole label column fades and slides out as one, on the same curve as the sidebar width, so
@@ -116,6 +117,11 @@
   justify-content: center;
   justify-self: center;
   flex-shrink: 0;
+
+  .icon {
+    width: var(--nav-icon-size);
+    height: var(--nav-icon-size);
+  }
 }
 
 // Count of what is waiting. Says what happened. The glyph beside it is a mask element, and a mask
@@ -133,7 +139,7 @@
   justify-content: center;
   border-radius: 999px;
   background-color: var(--color-danger);
-  color: #fff;
+  color: var(--color-on-accent);
   font-size: var(--text-xs);
   font-weight: var(--font-semibold);
   line-height: 1;
@@ -155,9 +161,4 @@
     border-color: var(--color-accent);
     opacity: 0.5;
   }
-}
-
-:host-context([dir='rtl']) .nav-item.active::before {
-  left: auto;
-  right: 0;
 }

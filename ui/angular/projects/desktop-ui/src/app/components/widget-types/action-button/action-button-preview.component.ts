@@ -54,8 +54,8 @@ export const EDITOR_PREVIEW_ICON_SIZE = 128;
     .preview-widget { display: block; width: 100%; height: 100%; }
     .preview-button-wrap.icon-drop-active::after {
       content: ''; position: absolute; inset: 0; z-index: 4; border-radius: inherit;
-      border: 2px dashed var(--color-accent, #6366f1);
-      background-color: color-mix(in srgb, var(--color-accent, #6366f1) 30%, transparent);
+      border: 2px dashed var(--color-accent);
+      background-color: color-mix(in srgb, var(--color-accent) 30%, transparent);
       box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35);
     }
     .preview-importing {

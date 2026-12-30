@@ -14,10 +14,9 @@ import { NavItemComponent } from './nav-item/nav-item.component';
 })
 export class SidebarComponent {
   protected readonly expandedWidth = SIDEBAR_EXPANDED_WIDTH;
-  protected readonly collapsedWidth = SIDEBAR_COLLAPSED_WIDTH;
-  protected readonly collapsedWidthCss = `${SIDEBAR_COLLAPSED_WIDTH}px`;
 
   @Input() isCollapsed = false;
+  @Input() collapsedWidth = SIDEBAR_COLLAPSED_WIDTH;
   @Input() mainItemGroups: NavItem[][] = [];
   @Input() bottomItems: NavItem[] = [];
   @Input() activeAction: string | null = null;

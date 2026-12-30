@@ -35,6 +35,7 @@ using MacroDeck.Sdk.Http;
 using MacroDeck.Sdk.Input;
 using MacroDeck.Sdk.Locale;
 using MacroDeck.Sdk.ScreenSavers;
+using MacroDeck.Sdk.Themes;
 using MacroDeckHost.Application.FolderViews;
 using MacroDeckHost.Application.ScreenSavers;
 using MacroDeckHost.Application.VideoStreams;
@@ -103,6 +104,7 @@ using MacroDeckHost.Application.Store.Issues;
 using MacroDeckHost.Application.Store.Operations;
 using MacroDeckHost.Application.Store.Reviews;
 using MacroDeckHost.Application.Store.Updates;
+using MacroDeckHost.Application.Themes;
 using MacroDeckHost.Infrastructure.Store;
 using MacroDeckHost.Infrastructure.Adb;
 using MacroDeckHost.Infrastructure.Usb.Native;
@@ -199,6 +201,7 @@ using MacroDeckHost.Application.Announcements;
 using MacroDeckHost.Application.HostLocking;
 using MacroDeckHost.Infrastructure.Announcements;
 using MacroDeckHost.Infrastructure.HostLocking;
+using MacroDeckHost.Infrastructure.Themes;
 
 namespace MacroDeckHost;
 
@@ -414,6 +417,7 @@ public class Startup
 		services.AddHostedService<IconPackInitializerBackgroundService>();
 		services.AddHostedService<IconProcessingBackgroundService>();
 		services.AddHostedService<IconMasterHashBackfillBackgroundService>();
+		services.AddHostedService<ThemeAssetCleanupBackgroundService>();
 		services.AddHostedService<LabelRenderBackgroundService>();
 		services.AddHostedService<VariableBroadcastBackgroundService>();
 		services.AddHostedService<WidgetStateEvalBackgroundService>();
@@ -465,6 +469,9 @@ public class Startup
 		services.AddScoped<IRestoreFailureNotifier, RestoreFailureNotifier>();
 		services.AddSingleton<IFontCatalog>(sp => new SkiaFontCatalog(sp.GetRequiredService<IMacroDeckPaths>()));
 		services.AddSingleton<IUserFontLibrary, FileSystemUserFontLibrary>();
+		services.AddSingleton<IThemeImageProcessor, ImageSharpThemeImageProcessor>();
+		services.AddSingleton<IThemeAssetStore, ThemeAssetStore>();
+		services.AddSingleton<IThemeCatalog, ThemeCatalog>();
 		services.AddSingleton<LabelRenderChannel>();
 		services.AddSingleton<LabelSubscriptionTracker>();
 		services.AddSingleton<LabelRenderFailureLog>();
@@ -962,6 +969,8 @@ public class Startup
 		services.AddScoped<TimeFormatResolver>();
 		services.AddSingleton<HostLocaleApi>();
 		services.AddSingleton<ILocaleApi>(provider => provider.GetRequiredService<HostLocaleApi>());
+		services.AddSingleton<HostThemeApi>();
+		services.AddSingleton<IThemeApi>(provider => provider.GetRequiredService<HostThemeApi>());
 		services.AddSingleton(_ => new ActiveKeyboardLayoutSource(KeyboardLayoutWatcherFactory.Create()));
 		services.AddSingleton<IActiveKeyboardLayoutSource>(provider
 			=> provider.GetRequiredService<ActiveKeyboardLayoutSource>());

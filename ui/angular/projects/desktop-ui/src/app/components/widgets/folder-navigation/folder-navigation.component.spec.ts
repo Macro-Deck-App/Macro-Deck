@@ -72,6 +72,35 @@ describe('FolderNavigationComponent export/import', () => {
     toasts = jasmine.createSpyObj<ToastService>('ToastService', ['show']);
   });
 
+  describe('at the start of the deck', () => {
+    beforeEach(() => document.documentElement.classList.add('theme-folders-start'));
+
+    afterEach(() => {
+      document.documentElement.classList.remove('theme-folders-start');
+      localStorage.removeItem(FOLDER_NAV_COLLAPSED_KEY);
+      document.documentElement.removeAttribute('dir');
+    });
+
+    for (const direction of ['ltr', 'rtl'] as const) {
+      it(`keeps its border and toggle on the side of the deck in ${direction}`, () => {
+        localStorage.setItem(FOLDER_NAV_COLLAPSED_KEY, 'false');
+        createComponent();
+        const fixture = TestBed.createComponent(FolderNavigationComponent);
+        fixture.detectChanges();
+        document.documentElement.dir = direction;
+        const host = fixture.nativeElement as HTMLElement;
+        const nav = getComputedStyle(host.querySelector('.folder-nav')!);
+        const title = host.querySelector('.folder-nav-title')!.getBoundingClientRect();
+        const toggle = host.querySelector('.folder-nav-toggle')!.getBoundingClientRect();
+
+        expect(getComputedStyle(host).order).toBe('-1');
+        expect(nav.borderInlineStartWidth).toBe('0px');
+        expect(nav.borderInlineEndWidth).toBe('1px');
+        expect(toggle.left < title.left).toBe(direction === 'ltr');
+      });
+    }
+  });
+
   const moveActions: Array<[FolderContextMenuAction, FolderMoveDirection]> = [
     ['move-up', 'up'],
     ['move-down', 'down'],

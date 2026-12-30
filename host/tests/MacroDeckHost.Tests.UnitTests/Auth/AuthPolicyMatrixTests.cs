@@ -707,6 +707,43 @@ public class AuthPolicyMatrixTests
 	}
 
 	[Test]
+	public async Task Themes_are_managed_by_admins_only()
+	{
+		var list = await Send(HttpMethod.Get, "/api/themes", _clientToken);
+		var import = await SendJson(HttpMethod.Post, "/api/themes/import", new { }, _clientToken);
+		var delete = await Send(HttpMethod.Delete, "/api/themes/mine", _clientToken);
+		var tokens = await Send(HttpMethod.Get, "/api/theme-tokens", _clientToken);
+		var read = await Send(HttpMethod.Get, "/api/themes/macro-deck-2", _clientToken);
+		var preview = await SendJson(HttpMethod.Post, "/api/themes/preview", new { }, _clientToken);
+		var save = await SendJson(HttpMethod.Put, "/api/themes/mine", new { }, _clientToken);
+		var export = await Send(HttpMethod.Get, "/api/themes/mine/export", _clientToken);
+		var importPath = await SendJson(HttpMethod.Post, "/api/themes/import-from-path", new { }, _clientToken);
+		var upload = await SendJson(HttpMethod.Post, "/api/theme-assets?kind=icon", new { }, _clientToken);
+		var picture = await Send(HttpMethod.Get, "/api/theme-assets/none.png", _clientToken);
+		var anonymousPicture = await Send(HttpMethod.Get, "/api/theme-assets/none.png", null);
+		var adminRead = await Send(HttpMethod.Get, "/api/themes/macro-deck-2", _adminToken);
+		var adminTokens = await Send(HttpMethod.Get, "/api/theme-tokens", _adminToken);
+		var adminList = await Send(HttpMethod.Get, "/api/themes", _adminToken);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(list.StatusCode, Is.EqualTo(HttpStatusCode.Forbidden));
+			Assert.That(import.StatusCode, Is.EqualTo(HttpStatusCode.Forbidden));
+			Assert.That(delete.StatusCode, Is.EqualTo(HttpStatusCode.Forbidden));
+			foreach (var refused in new[] { tokens, read, preview, save, export, importPath, upload })
+			{
+				Assert.That(refused.StatusCode, Is.EqualTo(HttpStatusCode.Forbidden));
+			}
+
+			Assert.That(adminList.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+			Assert.That(adminRead.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+			Assert.That(adminTokens.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+			Assert.That(picture.StatusCode, Is.EqualTo(HttpStatusCode.NotFound));
+			Assert.That(anonymousPicture.StatusCode, Is.EqualTo(HttpStatusCode.Unauthorized));
+		});
+	}
+
+	[Test]
 	public async Task The_onboarding_state_is_admin_only()
 	{
 		var get = await Send(HttpMethod.Get, "/api/settings/onboarding", _clientToken);

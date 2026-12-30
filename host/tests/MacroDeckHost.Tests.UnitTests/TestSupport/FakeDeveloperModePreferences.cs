@@ -41,6 +41,11 @@ internal sealed class FakeDeveloperModePreferences : IAppPreferenceService
 		throw new NotSupportedException();
 	}
 
+	public Task<AppearanceSettings> SetTheme(string themeId)
+	{
+		throw new NotSupportedException();
+	}
+
 	public Task<Guid> GetInstallationId()
 	{
 		throw new NotSupportedException();

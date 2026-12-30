@@ -19,6 +19,7 @@ import { HostSessionService } from '../../../services/host-session.service';
 })
 export class StatusbarComponent {
   @Input() isSidebarCollapsed = false;
+  @Input() isSidebarFixed = false;
   @Input() isConnectionPanelOpen = false;
   @Output() toggleSidebar = new EventEmitter<void>();
   @Output() toggleConnectionPanel = new EventEmitter<void>();

@@ -920,7 +920,10 @@ public sealed class DeviceKeyImageSession : IAsyncDisposable
 				if (preferences is not null)
 				{
 					var stored = await preferences.GetAppearance().WaitAsync(cancellationToken);
-					appearance = new DeviceKeyImageAppearance(stored.ThemeMode, stored.AccentColor, stored.FontFamily);
+					appearance = new DeviceKeyImageAppearance(stored.ThemeMode,
+						stored.AccentColor,
+						stored.FontFamily,
+						stored.Theme);
 				}
 			}
 			catch (Exception exception) when (exception is not OperationCanceledException)

@@ -79,6 +79,11 @@
                        LogicalName="widget-data-gauges-v1.schema.json" />
     <EmbeddedResource Include="Widgets\Schemas\widget-data-battery-v1.schema.json"
                        LogicalName="widget-data-battery-v1.schema.json" />
+    <EmbeddedResource Include="Themes\Schemas\theme-v1.schema.json" LogicalName="theme-v1.schema.json" />
+    <EmbeddedResource Include="Themes\BuiltIn\macro-deck-3.json" LogicalName="theme-macro-deck-3.json" />
+    <EmbeddedResource Include="Themes\BuiltIn\macro-deck-2.json" LogicalName="theme-macro-deck-2.json" />
+    <EmbeddedResource Include="Themes\BuiltIn\macro-deck-classic.json"
+                       LogicalName="theme-macro-deck-classic.json" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\MacroDeckHost.Domain\MacroDeckHost.Domain.csproj" />

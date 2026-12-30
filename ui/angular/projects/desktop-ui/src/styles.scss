@@ -9,6 +9,60 @@
 @use '../../../../runtime/styles/widget-border';
 @use './styles/main';
 
+:root {
+  --selection-bg: var(--color-accent-muted);
+  --selection-fg: var(--color-accent);
+  --nav-selection-bg: var(--color-accent-muted);
+  --nav-selection-fg: var(--color-accent);
+  --nav-selection-start: 0;
+  --nav-selection-end: auto;
+  --nav-selection-height: 50%;
+}
+
+.theme-list-selection-solid {
+  --selection-bg: var(--color-accent);
+  --selection-fg: var(--color-on-accent);
+}
+
+.theme-list-selection-marked {
+  --selection-bg: var(--color-bg-hover);
+  --selection-fg: var(--color-text-primary);
+  --selection-mark: linear-gradient(var(--color-accent), var(--color-accent));
+
+  &[dir='rtl'] {
+    --selection-mark-side: right;
+  }
+}
+
+.theme-nav-selection-bar {
+  --nav-selection-bg: transparent;
+  --nav-selection-fg: var(--color-text-navigation);
+  --nav-selection-start: auto;
+  --nav-selection-end: calc(-1 * var(--space-2));
+  --nav-selection-height: 100%;
+}
+
+.theme-nav-selection-solid {
+  --nav-selection-bg: var(--color-accent);
+  --nav-selection-fg: var(--color-on-accent);
+  --nav-selection-height: 0;
+}
+
+.theme-nav-selection-marked {
+  --nav-selection-bg: var(--color-bg-hover);
+  --nav-selection-fg: var(--color-text-primary);
+}
+
+.theme-fields-underlined {
+  --field-edge: var(--color-text-muted);
+  --field-focus-border: var(--color-border);
+  --field-focus-shadow: inset 0 -1px 0 var(--color-accent);
+}
+
+.theme-fields-glow {
+  --field-focus-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 35%, transparent);
+}
+
 // The shell is a fixed 100vh layout, so the document never scrolls - but WebKit still
 // rubber-bands the viewport past it on macOS and flashes the black area behind the page
 // (issue #583). Set on both html and body: the viewport takes its value from the root, and
@@ -24,7 +78,7 @@ body {
 }
 
 // Overlays paint above dialogs too, so they only make room for the Save button while no dialog is open.
-:root:has(.editor-save-fab):not(:has(.modal-overlay)) {
+:root:has(.editor-save-fab, .te-footer):not(:has(.modal-overlay)) {
   --corner-overlay-bottom: calc(var(--footer-bar-height) + var(--space-5) + var(--control-height-lg) + var(--space-2));
 }
 

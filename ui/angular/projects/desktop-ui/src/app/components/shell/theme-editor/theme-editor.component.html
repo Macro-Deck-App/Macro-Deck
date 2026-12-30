@@ -1,0 +1,373 @@
+<aside class="te-panel" [attr.aria-label]="'macrodeck.app:ThemeEditor.Title' | translate">
+  <header class="te-header">
+    <h2 class="te-title">{{ 'macrodeck.app:ThemeEditor.Title' | translate }}</h2>
+    <shared-button
+      class="te-undo"
+      variant="ghost"
+      size="icon-compact"
+      [disabled]="!editor.canUndo()"
+      [ariaLabel]="'macrodeck.app:ThemeEditor.Undo' | translate"
+      [title]="'macrodeck.app:ThemeEditor.Undo' | translate"
+      (click)="editor.undo()">
+      <span class="icon icon-undo icon-sm" aria-hidden="true"></span>
+    </shared-button>
+    <shared-button
+      class="te-redo"
+      variant="ghost"
+      size="icon-compact"
+      [disabled]="!editor.canRedo()"
+      [ariaLabel]="'macrodeck.app:ThemeEditor.Redo' | translate"
+      [title]="'macrodeck.app:ThemeEditor.Redo' | translate"
+      (click)="editor.redo()">
+      <span class="icon icon-undo icon-sm te-mirrored" aria-hidden="true"></span>
+    </shared-button>
+    <shared-button
+      class="te-close"
+      variant="ghost"
+      size="icon-compact"
+      [ariaLabel]="'macrodeck:Common.Close' | translate"
+      [title]="'macrodeck:Common.Close' | translate"
+      (click)="editor.close()">
+      <span class="icon icon-x icon-sm" aria-hidden="true"></span>
+    </shared-button>
+  </header>
+
+  <div class="te-body">
+    @if (document(); as theme) {
+      <p class="te-hint">{{ 'macrodeck.app:ThemeEditor.PreviewHint' | translate }}</p>
+      @if (editor.ignoredValues().length > 0) {
+        <p class="te-warning" role="status">
+          {{ 'macrodeck.app:ThemeEditor.IgnoredValues' | translate: { values: editor.ignoredValues().join(', ') } }}
+        </p>
+      }
+      @if (editor.previewFailed()) {
+        <p class="te-warning" role="status">{{ 'macrodeck.app:ThemeEditor.PreviewFailed' | translate }}</p>
+      }
+
+      <div class="te-fields">
+        <label class="te-field">
+          <span class="te-label">{{ 'macrodeck.app:Automations.NameFieldLabel' | translate }}</span>
+          <shared-input
+            class="te-name"
+            [autofocus]="true"
+            [inputMaxlength]="100"
+            [invalid]="theme.name.trim().length === 0"
+            [ariaLabel]="'macrodeck.app:Automations.NameFieldLabel' | translate"
+            [ngModel]="theme.name"
+            (ngModelChange)="setName($event)" />
+        </label>
+        <label class="te-field">
+          <span class="te-label">{{ 'macrodeck.app:IconPacks.AuthorFieldLabel' | translate }}</span>
+          <shared-input
+            class="te-author"
+            [inputMaxlength]="100"
+            [ariaLabel]="'macrodeck.app:IconPacks.AuthorFieldLabel' | translate"
+            [ngModel]="theme.author ?? ''"
+            (ngModelChange)="setText('author', $event)" />
+        </label>
+        <label class="te-field">
+          <span class="te-label">{{ 'macrodeck.app:IconPacks.VersionFieldLabel' | translate }}</span>
+          <shared-input
+            class="te-version"
+            placeholder="1.0.0"
+            [inputMaxlength]="64"
+            [invalid]="versionInvalid()"
+            [ariaLabel]="'macrodeck.app:IconPacks.VersionFieldLabel' | translate"
+            [ngModel]="theme.version ?? ''"
+            (ngModelChange)="setText('version', $event)" />
+        </label>
+        <label class="te-field">
+          <span class="te-label">{{ 'macrodeck.app:IconPacks.DescriptionFieldLabel' | translate }}</span>
+          <shared-input
+            class="te-description"
+            [inputMaxlength]="500"
+            [ariaLabel]="'macrodeck.app:IconPacks.DescriptionFieldLabel' | translate"
+            [ngModel]="theme.description ?? ''"
+            (ngModelChange)="setText('description', $event)" />
+        </label>
+        <div class="te-field">
+          <span class="te-label" id="te-library-image-label">{{ 'macrodeck.app:ThemeEditor.ImageInLibrary' | translate }}</span>
+          <div class="te-value te-library-image" role="group" aria-labelledby="te-library-image-label">
+            @if (libraryImageUrl(); as url) {
+              <img class="te-library-image-preview" [src]="url" alt="" />
+            }
+            <shared-button
+              variant="secondary"
+              size="compact"
+              [disabled]="editor.isUploading()"
+              (click)="libraryImageInput.click()">
+              {{ 'macrodeck.app:ThemeEditor.ImageChoose' | translate }}
+            </shared-button>
+            @if (libraryImageUrl()) {
+              <shared-button
+                class="te-library-image-remove"
+                variant="ghost"
+                size="icon-compact"
+                [ariaLabel]="'macrodeck:Common.Remove' | translate"
+                [title]="'macrodeck:Common.Remove' | translate"
+                (click)="editor.clearValue(['preview'])">
+                <span class="icon icon-x icon-sm" aria-hidden="true"></span>
+              </shared-button>
+            }
+          </div>
+          <input
+            #libraryImageInput
+            class="te-library-image-input"
+            type="file"
+            hidden
+            [accept]="imageTypes"
+            (change)="uploadLibraryImage(libraryImageInput)" />
+        </div>
+        <div class="te-field">
+          <span class="te-label">{{ 'macrodeck.app:ThemeEditor.Base' | translate }}</span>
+          <shared-select
+            class="te-base"
+            [ariaLabel]="'macrodeck.app:ThemeEditor.Base' | translate"
+            [options]="baseOptions()"
+            [ngModel]="baseId()"
+            (ngModelChange)="setBase($event)" />
+        </div>
+      </div>
+
+      @if (ready()) {
+        <shared-input
+          class="te-filter"
+          type="search"
+          [placeholder]="'macrodeck.app:ThemeEditor.Search' | translate"
+          [ariaLabel]="'macrodeck.app:ThemeEditor.Search' | translate"
+          [ngModel]="filter()"
+          (ngModelChange)="filter.set($event)" />
+
+        @if (filter().trim().length === 0) {
+          <div class="te-fields">
+            <div class="te-field">
+              <span class="te-label">
+                {{ 'macrodeck.app:ThemeEditor.Modes' | translate }}
+                @if (!ownModes()) {
+                  <span class="te-note">{{ 'macrodeck.app:ThemeEditor.Inherited' | translate }}</span>
+                }
+              </span>
+              <div class="te-value">
+                <shared-segmented-control
+                  class="te-modes"
+                  [ariaLabel]="'macrodeck.app:ThemeEditor.Modes' | translate"
+                  [options]="modesOptions()"
+                  [value]="modesValue()"
+                  (valueChange)="setModes($event)" />
+                @if (ownModes()) {
+                  <shared-button
+                    variant="ghost"
+                    size="icon-compact"
+                    [ariaLabel]="'macrodeck.app:ThemeEditor.ResetValue' | translate"
+                    [title]="'macrodeck.app:ThemeEditor.ResetValue' | translate"
+                    (click)="editor.clearValue(['modes'])">
+                    <span class="icon icon-rotate-cw icon-sm te-mirrored" aria-hidden="true"></span>
+                  </shared-button>
+                }
+              </div>
+            </div>
+            <app-theme-editor-fonts />
+          </div>
+        }
+
+        @if (traits().length > 0) {
+          <section class="te-group">
+            <h3 class="te-group-heading">{{ 'macrodeck.app:Widgets.Calendar.Config.Layout' | translate }}</h3>
+            <div class="te-fields">
+              @for (trait of traits(); track trait.name) {
+                <div class="te-field" [attr.data-token]="trait.name">
+                  <span class="te-label">
+                    {{ trait.label }}
+                    @if (!trait.own) {
+                      <span class="te-note">{{ 'macrodeck.app:ThemeEditor.Inherited' | translate }}</span>
+                    }
+                  </span>
+                  <div class="te-value">
+                    <shared-segmented-control
+                      [stretch]="true"
+                      [ariaLabel]="trait.label"
+                      [options]="trait.options"
+                      [value]="trait.value"
+                      (valueChange)="editor.setValue(trait.path, $event)" />
+                    @if (trait.own) {
+                      <shared-button
+                        class="te-reset"
+                        variant="ghost"
+                        size="icon-compact"
+                        [ariaLabel]="'macrodeck.app:ThemeEditor.ResetValue' | translate"
+                        [title]="'macrodeck.app:ThemeEditor.ResetValue' | translate"
+                        (click)="editor.clearValue(trait.path)">
+                        <span class="icon icon-rotate-cw icon-sm te-mirrored" aria-hidden="true"></span>
+                      </shared-button>
+                    }
+                  </div>
+                </div>
+              }
+            </div>
+          </section>
+        }
+
+        @if (modes().length > 1) {
+          <div class="te-preview-mode">
+            <span class="te-label">{{ 'macrodeck.app:ThemeEditor.PreviewMode' | translate }}</span>
+            <shared-segmented-control
+              [ariaLabel]="'macrodeck.app:ThemeEditor.PreviewMode' | translate"
+              [options]="previewModeOptions()"
+              [value]="editor.mode()"
+              (valueChange)="setPreviewMode($event)" />
+          </div>
+        }
+
+        @for (group of groups(); track group.id) {
+          <section class="te-group" [attr.data-group]="group.id">
+            <h3 class="te-group-heading">
+              <button
+                type="button"
+                class="te-group-toggle"
+                [attr.aria-expanded]="group.open"
+                (click)="toggleGroup(group.id)">
+                <span class="icon icon-chevron-right icon-sm te-chevron" [class.te-chevron-open]="group.open" aria-hidden="true"></span>
+                <span class="te-group-name">{{ group.heading }}</span>
+                @if (group.changed > 0) {
+                  <span class="te-count" aria-hidden="true">{{ group.changed }}</span>
+                }
+              </button>
+            </h3>
+            @if (group.open) {
+              <div class="te-rows">
+                @for (row of group.rows; track row.token) {
+                  <div class="te-row" [class.te-row-stacked]="group.kind === 'elevation'" [attr.data-token]="row.token">
+                    <span class="te-label">
+                      {{ row.label }}
+                      @if (row.note) {
+                        <span class="te-note">{{ row.note }}</span>
+                      }
+                    </span>
+                    <div class="te-value">
+                      @switch (group.kind) {
+                        @case ('metric') {
+                          <shared-input
+                            class="te-number"
+                            type="number"
+                            [min]="range(row.token).minimum"
+                            [max]="range(row.token).maximum"
+                            [step]="metricStep(row.token)"
+                            [ariaLabel]="row.label"
+                            [ngModel]="row.number"
+                            (ngModelChange)="setMetric(row, $event)" />
+                        }
+                        @case ('elevation') {
+                          <shared-button
+                            variant="add"
+                            size="compact"
+                            [disabled]="row.layers.length >= maxShadowLayers"
+                            (click)="addLayer(row)">
+                            <span class="icon icon-plus icon-sm" aria-hidden="true"></span>
+                            {{ 'macrodeck.app:ThemeEditor.Shadow.AddLayer' | translate }}
+                          </shared-button>
+                        }
+                        @default {
+                          <shared-color-picker
+                            class="te-color"
+                            resetPlacement="none"
+                            [allowAlpha]="group.kind === 'color' || row.token !== 'default'"
+                            [ariaLabel]="row.label"
+                            [ngModel]="row.color"
+                            (ngModelChange)="setColor(row.path, $event)" />
+                        }
+                      }
+                      @if (row.own) {
+                        <shared-button
+                          class="te-reset"
+                          variant="ghost"
+                          size="icon-compact"
+                          [ariaLabel]="'macrodeck.app:ThemeEditor.ResetValue' | translate"
+                          [title]="'macrodeck.app:ThemeEditor.ResetValue' | translate"
+                          (click)="editor.clearValue(row.path)">
+                          <span class="icon icon-rotate-cw icon-sm te-mirrored" aria-hidden="true"></span>
+                        </shared-button>
+                      } @else {
+                        <span class="te-reset-space" aria-hidden="true"></span>
+                      }
+                    </div>
+                    @if (group.kind === 'elevation') {
+                      @for (layer of row.layers; track $index) {
+                        <fieldset class="te-layer">
+                          <legend class="te-label">
+                            {{ 'macrodeck.app:ThemeEditor.Shadow.Layer' | translate: { number: $index + 1 } }}
+                          </legend>
+                          <shared-button
+                            class="te-layer-remove"
+                            variant="ghost"
+                            size="icon-compact"
+                            [ariaLabel]="'macrodeck.app:ThemeEditor.Shadow.RemoveLayer' | translate"
+                            [title]="'macrodeck.app:ThemeEditor.Shadow.RemoveLayer' | translate"
+                            (click)="removeLayer(row, $index)">
+                            <span class="icon icon-x icon-sm" aria-hidden="true"></span>
+                          </shared-button>
+                          @for (length of shadowLengths; track length.name) {
+                            <label class="te-layer-field">
+                              <span class="te-note">{{ length.label | translate }}</span>
+                              <shared-input
+                                type="number"
+                                [min]="length.min"
+                                [max]="maxShadowLength"
+                                [step]="1"
+                                [ariaLabel]="length.label | translate"
+                                [ngModel]="layer[length.name]"
+                                (ngModelChange)="setLayerLength(row, $index, length.name, $event)" />
+                            </label>
+                          }
+                          <shared-color-picker
+                            class="te-layer-color"
+                            resetPlacement="none"
+                            [allowAlpha]="true"
+                            [ariaLabel]="'macrodeck.app:ThemeEditor.Part.Color' | translate"
+                            [ngModel]="layer.color"
+                            (ngModelChange)="setLayerColor(row, $index, $event)" />
+                        </fieldset>
+                      } @empty {
+                        <span class="te-note">{{ 'macrodeck.app:ThemeEditor.Shadow.None' | translate }}</span>
+                      }
+                    }
+                  </div>
+                }
+              </div>
+            }
+          </section>
+        }
+
+        <app-theme-editor-assets #assets [filter]="filter()" />
+
+        @if (groups().length === 0 && traits().length === 0 && !assets.hasMatches()) {
+          <p class="te-hint">{{ 'macrodeck.app:ThemeEditor.NoMatches' | translate }}</p>
+        }
+      }
+    }
+  </div>
+
+  <footer class="te-footer">
+    <shared-button variant="secondary" (click)="editor.close()">
+      {{ 'macrodeck:Common.Close' | translate }}
+    </shared-button>
+    <shared-button
+      class="te-save"
+      variant="primary"
+      [loading]="editor.isSaving()"
+      [disabled]="!editor.canSave()"
+      (click)="editor.save()">
+      {{ 'macrodeck:Common.Save' | translate }}
+    </shared-button>
+  </footer>
+</aside>
+
+@if (editor.isConfirmingDiscard()) {
+  <shared-confirmation-modal
+    [heading]="'macrodeck.app:WidgetEditor.Page.UnsavedChangesHeading' | translate"
+    [message]="'macrodeck.app:ThemeEditor.DiscardMessage' | translate"
+    [confirmText]="'macrodeck.app:WidgetEditor.Page.DiscardChangesAction' | translate"
+    [cancelText]="'macrodeck.app:WidgetEditor.Page.KeepEditingAction' | translate"
+    [danger]="true"
+    (confirm)="editor.confirmDiscard()"
+    (cancel)="editor.cancelDiscard()" />
+}

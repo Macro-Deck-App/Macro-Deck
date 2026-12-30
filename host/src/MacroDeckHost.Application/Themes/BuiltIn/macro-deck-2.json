@@ -1,0 +1,55 @@
+{
+  "$schema": "https://schemas.macro-deck.app/theme-v1.schema.json",
+  "schemaVersion": 1,
+  "id": "macro-deck-2",
+  "name": "Macro Deck 2",
+  "author": "Macro Deck",
+  "extends": "macro-deck-3",
+  "modes": ["dark"],
+  "layout": {
+    "navigation": "rail",
+    "navigationSelection": "bar",
+    "listSelection": "solid",
+    "folders": "start",
+    "emptyTiles": "solid",
+    "switches": "classic",
+    "fields": "outlined",
+    "buttons": "flat",
+    "segments": "accent"
+  },
+  "typography": {
+    "fontFamilies": ["Tahoma", "Verdana", "DejaVu Sans", "Noto Sans"]
+  },
+  "accent": {
+    "default": "#007BFF",
+    "hover": "#0059b8",
+    "muted": {"color": "#007bff", "opacity": 0.15}
+  },
+  "metrics": {
+    "radius.small": 8,
+    "radius.medium": 8,
+    "navigation.collapsedWidth": 59,
+    "navigation.iconSize": 28
+  },
+  "variants": {
+    "dark": {
+      "colors": {
+        "background.primary": "#1c1c1c",
+        "background.secondary": "#262626",
+        "background.tertiary": "#414141",
+        "background.elevated": "#323232",
+        "background.navigation": "#414141",
+        "background.footer": "#414141",
+        "background.tile": "#414141",
+        "background.control": "#414141",
+        "border.default": "#4b4b4b",
+        "border.light": "#5a5a5a",
+        "border.panel": {"color": "#000000", "opacity": 0},
+        "text.secondary": "#c7c7c7",
+        "text.muted": "#9a9a9a",
+        "text.navigation": "#ffffff",
+        "text.footer": "#e6e6e6"
+      }
+    }
+  }
+}

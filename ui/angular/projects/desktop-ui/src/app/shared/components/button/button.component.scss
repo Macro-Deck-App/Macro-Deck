@@ -122,6 +122,15 @@
   background-color: var(--color-danger-hover);
 }
 
+:host-context(.theme-buttons-raised) .sb:is(.sb-primary, .sb-secondary, .sb-danger) {
+  --button-shadow: inset 0 0 0 1px rgba(128, 128, 128, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+  box-shadow: var(--button-shadow);
+}
+
+:host-context(.theme-buttons-raised) .sb:is(.sb-primary, .sb-secondary, .sb-danger):focus-visible {
+  box-shadow: var(--focus-ring), var(--button-shadow);
+}
+
 .sb-ghost {
   background-color: transparent;
   color: var(--color-text-secondary);

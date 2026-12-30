@@ -1,6 +1,7 @@
-<div class="shell" [style.--sidebar-collapsed-width]="collapsedSidebarWidthCss">
+<div class="shell" [style.--sidebar-collapsed-width]="collapsedSidebarWidthCss()">
   <app-statusbar
     [isSidebarCollapsed]="navService.isSidebarCollapsed()"
+    [isSidebarFixed]="navService.isSidebarFixed()"
     [isConnectionPanelOpen]="navService.isConnectionPanelOpen()"
     (toggleSidebar)="navService.toggleSidebar()"
     (toggleConnectionPanel)="navService.toggleConnectionPanel()">
@@ -9,6 +10,7 @@
   <div class="shell-content" #shellContent>
     <app-sidebar
       [isCollapsed]="navService.isSidebarCollapsed()"
+      [collapsedWidth]="navService.collapsedSidebarWidth()"
       [mainItemGroups]="navService.mainNavGroups()"
       [bottomItems]="navService.bottomNavItems()"
       [activeAction]="activeNavAction()"
@@ -23,6 +25,12 @@
     <main class="shell-main">
       <router-outlet></router-outlet>
     </main>
+
+    @if (themeEditor.isOpen()) {
+      @defer (on immediate) {
+        <app-theme-editor></app-theme-editor>
+      }
+    }
 
     <app-connection-panel
       [isOpen]="navService.isConnectionPanelOpen()"

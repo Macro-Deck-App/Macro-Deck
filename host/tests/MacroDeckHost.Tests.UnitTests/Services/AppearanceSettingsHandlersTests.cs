@@ -75,7 +75,8 @@ public class AppearanceSettingsHandlersTests
 		return new UpdateAppearanceSettingsRequestMessageHandler(service,
 			mediator ?? new RecordingMediator(),
 			new FakeFontCatalog(),
-			TestColors.None);
+			TestColors.None,
+			new TestThemes());
 	}
 
 	[Test]
@@ -218,7 +219,7 @@ public class AppearanceSettingsHandlersTests
 				{ ThemeMode = "neon", AccentColor = "#3b82f6", FontFamily = "Inter" },
 			CancellationToken.None);
 
-		var published = mediator.Published.OfType<AppearanceChangedNotification>().Single();
+		var published = mediator.Published.OfType<AppearanceChangedNotification>().Single().Appearance;
 		Assert.Multiple(() =>
 		{
 			Assert.That(published.ThemeMode, Is.EqualTo("system"));
@@ -249,7 +250,11 @@ public class AppearanceSettingsHandlersTests
 			colors);
 		var mediator = new RecordingMediator();
 		return (service,
-			new UpdateAppearanceSettingsRequestMessageHandler(service, mediator, new FakeFontCatalog(), colors),
+			new UpdateAppearanceSettingsRequestMessageHandler(service,
+				mediator,
+				new FakeFontCatalog(),
+				colors,
+				new TestThemes()),
 			mediator);
 	}
 
@@ -270,7 +275,8 @@ public class AppearanceSettingsHandlersTests
 			Assert.That(updated.AccentColorSource, Is.EqualTo(AccentReference));
 			Assert.That(reloaded.AccentColor, Is.EqualTo("#10b981"));
 			Assert.That(reloaded.AccentColorSource, Is.EqualTo(AccentReference));
-			Assert.That(mediator.Published.OfType<AppearanceChangedNotification>().Single().AccentColorSource,
+			Assert.That(
+				mediator.Published.OfType<AppearanceChangedNotification>().Single().Appearance.AccentColorSource,
 				Is.EqualTo(AccentReference));
 		});
 	}

@@ -9,4 +9,6 @@ public class UpdateAppearanceSettingsRequest
 	public string? AccentColorSource { get; set; }
 
 	public string? FontFamily { get; set; }
+
+	public string? ThemeId { get; set; }
 }

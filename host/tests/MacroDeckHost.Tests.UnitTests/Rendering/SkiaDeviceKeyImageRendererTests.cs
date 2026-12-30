@@ -2,6 +2,7 @@ using System.Text.Json;
 using MacroDeck.Sdk.Layouts;
 using MacroDeckHost.Application.Devices.Surfaces.KeyImages;
 using MacroDeckHost.Application.Rendering;
+using MacroDeckHost.Application.Themes;
 using MacroDeckHost.Infrastructure.Rendering;
 using MacroDeckHost.Tests.UnitTests.TestSupport;
 using SkiaSharp;
@@ -118,6 +119,76 @@ internal sealed class SkiaDeviceKeyImageRendererTests
 
 		var expected = renderer.Render(request).Keys.Single().Content.ToArray();
 		Assert.That(renders.SelectMany(pictures => pictures), Has.All.EqualTo(expected));
+	}
+
+	[Test]
+	public void A_theme_changes_the_key_and_the_default_theme_does_not()
+	{
+		var none = PixelOf(DeviceKeyCellKind.Background,
+			new DeviceKeyImageAppearance("dark", null, AntaCatalog.Family));
+		var macroDeck3 = PixelOf(DeviceKeyCellKind.Background,
+			new DeviceKeyImageAppearance("dark",
+				null,
+				AntaCatalog.Family,
+				BuiltInThemes.Default));
+		var macroDeck2 = PixelOf(DeviceKeyCellKind.Background, MacroDeck2("dark"));
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(macroDeck3, Is.EqualTo(none));
+			Assert.That(none, Is.EqualTo(new SKColor(0x12, 0x12, 0x12)));
+			Assert.That(macroDeck2, Is.EqualTo(new SKColor(0x1c, 0x1c, 0x1c)));
+		});
+	}
+
+	[Test]
+	public void A_dark_only_theme_stays_dark_when_light_is_wanted()
+	{
+		Assert.That(PixelOf(DeviceKeyCellKind.Background, MacroDeck2("light")),
+			Is.EqualTo(PixelOf(DeviceKeyCellKind.Background, MacroDeck2("dark"))));
+	}
+
+	[Test]
+	public void An_empty_key_is_a_hint_by_default_and_a_full_tile_where_the_theme_says_so()
+	{
+		var macroDeck3 = PixelOf(DeviceKeyCellKind.Empty,
+			new DeviceKeyImageAppearance("dark", null, AntaCatalog.Family, BuiltInThemes.Default));
+		var none = PixelOf(DeviceKeyCellKind.Empty, new DeviceKeyImageAppearance("dark", null, AntaCatalog.Family));
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(macroDeck3, Is.EqualTo(none));
+			Assert.That(none, Is.Not.EqualTo(new SKColor(0x1a, 0x1a, 0x1a)));
+			Assert.That(PixelOf(DeviceKeyCellKind.Empty, MacroDeck2("dark")),
+				Is.EqualTo(new SKColor(0x41, 0x41, 0x41)));
+		});
+	}
+
+	private static DeviceKeyImageAppearance MacroDeck2(string mode)
+	{
+		return new DeviceKeyImageAppearance(mode,
+			null,
+			AntaCatalog.Family,
+			BuiltInThemes.Resolve(BuiltInThemes.MacroDeck2));
+	}
+
+	private static SKColor PixelOf(DeviceKeyCellKind kind, DeviceKeyImageAppearance appearance)
+	{
+		using var renderer = new SkiaDeviceKeyImageRenderer(new AntaCatalog(), TestLocalization.Resolver);
+		var key = renderer.Render(new DeviceKeyImageRenderRequest
+			{
+				KeySize = new LayoutKeySize(72, 72),
+				Format = new LayoutKeyImageFormat { Encoding = KeyImageEncodings.Png },
+				Kind = kind,
+				Appearance = appearance,
+				Culture = "en",
+				TimeZone = TimeZoneInfo.Utc,
+				Now = DateTimeOffset.UnixEpoch
+			})
+			.Keys
+			.Single();
+		using var decoded = SKBitmap.Decode(key.Content.ToArray());
+		return decoded.GetPixel(36, 36);
 	}
 
 	[TestCase(240, 60, 25, true)]

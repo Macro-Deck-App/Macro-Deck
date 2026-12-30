@@ -6,8 +6,8 @@ import { SharedStoreProgressComponent } from '../store/shared-store-progress.com
 import {
   NavigationService,
   PostUpdateChangelogService,
-  SIDEBAR_COLLAPSED_WIDTH,
   SettingsModalService,
+  ThemeEditorService,
   UpdateModalService,
   isWorkspaceConstrained,
 } from '../../services';
@@ -28,6 +28,9 @@ import { OnboardingService } from '../../services/onboarding.service';
 import { ConnectionPanelComponent } from './connection-panel/connection-panel.component';
 import { NotificationPanelComponent } from './notification-panel/notification-panel.component';
 import { FooterBarComponent } from './footer-bar/footer-bar.component';
+import { ThemeEditorComponent } from './theme-editor/theme-editor.component';
+
+const THEME_EDITOR_WIDTH_REM = 24;
 
 @Component({
   selector: 'app-shell',
@@ -46,6 +49,7 @@ import { FooterBarComponent } from './footer-bar/footer-bar.component';
     NotificationPanelComponent,
     FooterBarComponent,
     SharedStoreProgressComponent,
+    ThemeEditorComponent,
   ],
   templateUrl: './shell.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -54,6 +58,7 @@ import { FooterBarComponent } from './footer-bar/footer-bar.component';
 export class ShellComponent implements AfterViewInit {
   protected readonly navService = inject(NavigationService);
   protected readonly settingsModal = inject(SettingsModalService);
+  protected readonly themeEditor = inject(ThemeEditorService);
   protected readonly updateModal = inject(UpdateModalService);
   protected readonly postUpdateChangelog = inject(PostUpdateChangelogService);
   private readonly announcements = inject(AnnouncementService);
@@ -89,17 +94,19 @@ export class ShellComponent implements AfterViewInit {
     && (this.githubStarPromptShown()
       || (this.announcements.pending() === null && this.ratingPrompt.pending() === null && this.shellIdle())));
 
-  protected readonly collapsedSidebarWidthCss = `${SIDEBAR_COLLAPSED_WIDTH}px`;
+  protected readonly collapsedSidebarWidthCss = computed(() => `${this.navService.collapsedSidebarWidth()}px`);
 
   // The full sidebar+main row: its width does not depend on the sidebar's own collapsed state,
   // so measuring it (rather than .shell-main) cannot feed back into itself.
   @ViewChild('shellContent') private shellContent?: ElementRef<HTMLElement>;
 
   private resizeObserver: ResizeObserver | null = null;
+  private contentWidth: number | null = null;
 
   constructor() {
     inject(DestroyRef).onDestroy(() => this.resizeObserver?.disconnect());
     void this.postUpdateChangelog.load();
+    effect(() => this.updateSpace(this.themeEditor.isOpen()));
     // Once on screen the announcement counts among the open modals itself, so it stays until dismissed.
     effect(() => this.announcementShown.set(this.announcementVisible()));
     effect(() => this.ratingPromptShown.set(this.ratingPromptVisible()));
@@ -125,10 +132,16 @@ export class ShellComponent implements AfterViewInit {
     if (!element) return;
 
     this.resizeObserver = new ResizeObserver(entries => {
-      const width = entries[0]?.contentRect.width ?? element.getBoundingClientRect().width;
-      const rootFontSizePx = parseFloat(getComputedStyle(document.documentElement).fontSize);
-      this.navService.setSpaceConstrained(isWorkspaceConstrained(width, rootFontSizePx));
+      this.contentWidth = entries[0]?.contentRect.width ?? element.getBoundingClientRect().width;
+      this.updateSpace(this.themeEditor.isOpen());
     });
     this.resizeObserver.observe(element);
+  }
+
+  private updateSpace(editing: boolean): void {
+    if (this.contentWidth === null) return;
+    const rootFontSizePx = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    const width = this.contentWidth - (editing ? THEME_EDITOR_WIDTH_REM * rootFontSizePx : 0);
+    this.navService.setSpaceConstrained(isWorkspaceConstrained(width, rootFontSizePx));
   }
 }

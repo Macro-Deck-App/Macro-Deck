@@ -1,7 +1,7 @@
 <aside
   class="sidebar"
   [class.collapsed]="isCollapsed"
-  [style.--sidebar-collapsed-width]="collapsedWidthCss"
+  [style.--sidebar-collapsed-width]="collapsedWidth + 'px'"
   [style.width.px]="isCollapsed ? collapsedWidth : expandedWidth">
   <nav class="sidebar-main">
     @for (group of mainItemGroups; track $index; let isLast = $last) {
