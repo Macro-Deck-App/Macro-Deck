@@ -22,7 +22,7 @@ See [License and trial](/guide/companion-app/license/).
 
 | Setting | Does |
 | --- | --- |
-| Theme | **System**, **Light** or **Dark** for the app's own screens. The deck itself looks as it is set up in Macro Deck. |
+| Theme | **System**, **Light** or **Dark** for the app's own screens. The deck itself uses the [theme](/guide/companion-app/deck/#themes) of its computer. |
 | Home screen | Rotation of the Connections screen: automatic, portrait or landscape. |
 | Deck | Rotation of every deck, unless a connection sets its own **Deck rotation**. |
 
