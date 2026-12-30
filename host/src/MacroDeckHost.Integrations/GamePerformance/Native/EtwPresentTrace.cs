@@ -384,7 +384,9 @@ internal sealed class EtwPresentTrace : IPresentSource
 			if (_session != 0)
 			{
 				InitializeProperties(_properties);
-				_ = ControlTrace(_session, null, _properties, EventTraceControlStop);
+				// Windows reuses the handle of a session somebody else stopped, so stopping by handle could
+				// end a session of another owner.
+				_ = ControlTrace(0, _sessionName, _properties, EventTraceControlStop);
 				_session = 0;
 			}
 
