@@ -36,7 +36,7 @@
       "colors": {
         "background.primary": "#1c1c1c",
         "background.secondary": "#262626",
-        "background.tertiary": "#414141",
+        "background.tertiary": "#5a5a5a",
         "background.elevated": "#323232",
         "background.navigation": "#414141",
         "background.footer": "#414141",
@@ -46,7 +46,7 @@
         "border.light": "#5a5a5a",
         "border.panel": {"color": "#000000", "opacity": 0},
         "text.secondary": "#c7c7c7",
-        "text.muted": "#9a9a9a",
+        "text.muted": "#b0b0b0",
         "text.navigation": "#ffffff",
         "text.footer": "#e6e6e6"
       }

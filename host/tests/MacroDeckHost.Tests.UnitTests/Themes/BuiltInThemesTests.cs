@@ -316,6 +316,23 @@ public partial class BuiltInThemesTests
 	[TestCase(BuiltInThemes.MacroDeck3)]
 	[TestCase(BuiltInThemes.MacroDeck2)]
 	[TestCase(BuiltInThemes.MacroDeckClassic)]
+	public void Text_and_slider_tracks_stand_out_from_a_dark_tile(string id)
+	{
+		var colors = BuiltInThemes.Resolve(id).Variants["dark"].Colors;
+		var tile = colors["background.tile"].Color;
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(Contrast(colors["text.primary"].Color, tile), Is.GreaterThanOrEqualTo(4.5));
+			Assert.That(Contrast(colors["text.secondary"].Color, tile), Is.GreaterThanOrEqualTo(3));
+			Assert.That(Contrast(colors["text.muted"].Color, tile), Is.GreaterThanOrEqualTo(3));
+			Assert.That(Contrast(colors["background.tertiary"].Color, tile), Is.GreaterThanOrEqualTo(1.1));
+		});
+	}
+
+	[TestCase(BuiltInThemes.MacroDeck3)]
+	[TestCase(BuiltInThemes.MacroDeck2)]
+	[TestCase(BuiltInThemes.MacroDeckClassic)]
 	public void A_resolved_theme_is_complete_and_free_of_css(string id)
 	{
 		var theme = BuiltInThemes.Resolve(id);
@@ -481,6 +498,21 @@ public partial class BuiltInThemesTests
 					Color(match.Groups[2].Value));
 			})
 			.ToList();
+	}
+
+	private static double Contrast(string first, string second)
+	{
+		var levels = new[] { Luminance(first), Luminance(second) };
+		return (levels.Max() + 0.05) / (levels.Min() + 0.05);
+	}
+
+	private static double Luminance(string hex)
+	{
+		var linear = new[] { 1, 3, 5 }
+			.Select(start => Convert.ToInt32(hex.Substring(start, 2), 16) / 255d)
+			.Select(value => value <= 0.04045 ? value / 12.92 : Math.Pow((value + 0.055) / 1.055, 2.4))
+			.ToArray();
+		return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2];
 	}
 
 	[GeneratedRegex(@"/\*.*?\*/", RegexOptions.Singleline)]

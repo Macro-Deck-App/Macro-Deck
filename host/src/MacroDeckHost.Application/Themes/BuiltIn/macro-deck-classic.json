@@ -52,8 +52,8 @@
         "border.default": "#5f5f5f",
         "border.light": "#767676",
         "border.panel": "#dadada",
-        "text.secondary": "#e6e6e6",
-        "text.muted": "#c8c8c8",
+        "text.secondary": "#f0f0f0",
+        "text.muted": "#dcdcdc",
         "text.navigation": "#ffffff",
         "text.footer": "#ffffff"
       }
