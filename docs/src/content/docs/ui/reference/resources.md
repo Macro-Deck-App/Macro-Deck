@@ -69,8 +69,8 @@ only approximately. An animation too large to convert is shown as its first fram
 cannot be converted at all (a frame above 32 megapixels, a result above 8 MiB or damaged bytes) is sent as
 it is and stays blank there.
 
-An animated icon from an icon pack is sent as a WebP, so its partial transparency survives, unless it was
-imported as a GIF, which stays one. The Companion app on Android 6 to 8 cannot play an animated WebP and
+An animated icon from an icon pack is sent as a WebP, whatever format it was imported from, with every delay
+of 10 ms or less written as 100 ms. The Companion app on Android 6 to 8 cannot play an animated WebP and
 gets such an icon as a GIF, with the limits above. Any other WebP reaches that app as it is.
 
 ## Registering your own images

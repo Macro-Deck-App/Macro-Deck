@@ -1,5 +1,6 @@
 using MacroDeck.Plugin.Protocol.Limits;
 using MacroDeckHost.Application.Icons;
+using MacroDeckHost.Application.Ui.Resources;
 using MacroDeckHost.Application.Widgets.Icons;
 
 namespace MacroDeckHost.Application.Widgets;
@@ -55,7 +56,7 @@ public static class WidgetIconRenditions
 	{
 		// Stills are never WebP, which Safari before 14 draws blank. An animation over maxBytes steps down
 		// in size and finally to its first frame.
-		var acceptWebp = webpAnimations && source.LosesTransparencyAsGif(reference);
+		var acceptWebp = webpAnimations && source.IsAnimated(reference);
 		foreach (var (candidate, staticFrame) in Candidates(Bucket(size)))
 		{
 			var image = await source
@@ -81,6 +82,11 @@ public static class WidgetIconRenditions
 
 			if (content.Length <= maxBytes)
 			{
+				if (acceptWebp)
+				{
+					AnimatedWebpTiming.StretchShortFrames(content);
+				}
+
 				return new WidgetIconRendition(WidgetIconRenditionStatus.Rendered,
 					content,
 					image.MediaType,

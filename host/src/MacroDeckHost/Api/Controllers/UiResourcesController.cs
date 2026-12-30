@@ -184,9 +184,17 @@ public class UiResourcesController : ControllerBase
 		}
 
 		var context = IconAppearanceContextQuery.FromRequest(HttpContext);
+		var maxHostBytes = gifAnimations
+			? HostUiResourceLimits.MaxHostIconResourceBytes
+			: HostUiResourceLimits.MaxRequestedIconBytes;
 		if (int.TryParse(size, NumberStyles.None, CultureInfo.InvariantCulture, out var requested) && requested > 0)
 		{
-			return await _sizedIcons.TryGetAsync(resourceId, requested, cancellationToken, context, gifAnimations);
+			return await _sizedIcons.TryGetAsync(resourceId,
+				requested,
+				cancellationToken,
+				context,
+				gifAnimations,
+				maxHostBytes);
 		}
 
 		return context.IsEmpty && !gifAnimations
@@ -195,7 +203,8 @@ public class UiResourcesController : ControllerBase
 				WidgetIconRenditions.DefaultSize,
 				cancellationToken,
 				context,
-				gifAnimations);
+				gifAnimations,
+				maxHostBytes);
 	}
 
 	private async Task<UiResourceContent?> Find(string resourceId, CancellationToken cancellationToken)
