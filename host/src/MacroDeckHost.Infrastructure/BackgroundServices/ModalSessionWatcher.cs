@@ -63,7 +63,7 @@ public sealed class ModalSessionWatcher : HostReadyBackgroundService
 
 	internal void OnSessionEnded(object? sender, UiSessionEndedEventArgs e)
 	{
-		// A client closes its dialog session before it settles the modal, so a plain close is routine.
+		// A client may close its dialog session without settling the modal, so a plain close is routine.
 		var level = e.Reason == UiSessionEndReason.Closed ? LogEventLevel.Debug : LogEventLevel.Information;
 
 		foreach (var modal in _coordinator.CancelForSession(e.Session.SessionId))

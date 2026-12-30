@@ -34,6 +34,10 @@ class FakeUiSessionHandle implements UiSessionHandle {
 
 const TREE: UiNode = { id: 'root', type: 'Text', properties: { text: 'Pick a duration' } } as UiNode;
 
+const ANSWER_TREE: UiNode = {
+  id: 'start', type: 'ui.stack', properties: { events: ['press'], answer: 'start' }, children: [],
+} as UiNode;
+
 describe('UiModalHostComponent', () => {
   let opened: Subject<UiModalOpenedEvent>;
   let handles: FakeUiSessionHandle[];
@@ -52,6 +56,13 @@ describe('UiModalHostComponent', () => {
     opened.next({ modalId: 'modal-1', title: 'Set countdown' as never });
     fixture.detectChanges();
     return handles[handles.length - 1];
+  }
+
+  function press(nodeId: string): void {
+    const node = html().querySelector(`[data-node-id="${nodeId}"]`) as HTMLElement;
+    for (const type of ['pointerdown', 'pointerup']) {
+      node.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, pointerId: 1, button: 0 }));
+    }
   }
 
   beforeEach(() => {
@@ -151,5 +162,30 @@ describe('UiModalHostComponent', () => {
     expect(api.completeUiModal).toHaveBeenCalledWith({ modalId: 'modal-1', cancelled: true, value: undefined });
     expect(handle.closed).toBeTrue();
     expect(notice()).toBeNull();
+  });
+
+  it('settles the waiting action with the pressed answer before it closes the dialog session', () => {
+    const handle = openModal();
+    const close = spyOn(handle, 'close').and.callThrough();
+    handle.root.set(ANSWER_TREE);
+    fixture.detectChanges();
+
+    press('start');
+
+    expect(api.completeUiModal).toHaveBeenCalledOnceWith({ modalId: 'modal-1', cancelled: false, value: 'start' });
+    expect(api.completeUiModal).toHaveBeenCalledBefore(close);
+    expect(handle.sent).toEqual([]);
+  });
+
+  it('settles the waiting action as cancelled before it closes the session of a dismissed dialog', () => {
+    const handle = openModal();
+    const close = spyOn(handle, 'close').and.callThrough();
+    handle.root.set(ANSWER_TREE);
+    fixture.detectChanges();
+
+    fixture.debugElement.query(By.directive(ModalComponent)).componentInstance.close.emit();
+
+    expect(api.completeUiModal).toHaveBeenCalledOnceWith({ modalId: 'modal-1', cancelled: true, value: undefined });
+    expect(api.completeUiModal).toHaveBeenCalledBefore(close);
   });
 });
