@@ -5,7 +5,7 @@ interface Rgb {
 }
 
 function parseHex(hex: string): Rgb | null {
-  const value = hex.replace(/^\s+|\s+$/g, '').replace('#', '');
+  const value = hex.trim().replace('#', '');
   if (value.length === 3) {
     return {
       r: parseInt(value.charAt(0) + value.charAt(0), 16),

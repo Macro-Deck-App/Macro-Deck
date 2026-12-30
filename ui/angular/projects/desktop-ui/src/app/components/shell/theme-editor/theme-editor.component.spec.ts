@@ -101,6 +101,7 @@ describe('ThemeEditorComponent', () => {
 
     editor = TestBed.inject(ThemeEditorService);
     await editor.edit('mine');
+    editor.setMode('dark');
     fixture = TestBed.createComponent(ThemeEditorComponent);
     fixture.detectChanges();
     await new Promise(resolve => setTimeout(resolve));
