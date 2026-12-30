@@ -32,30 +32,39 @@
 [![Discord Chat](https://badgen.net/discord/online-members/FNndKDN8py)](https://discord.gg/FNndKDN8py)
 ![Platforms](https://badgen.net/static/platforms/Windows%20%C2%B7%20macOS%20%C2%B7%20Linux)
 
-Macro Deck is het opensource-macropad voor Windows, macOS en Linux waarmee je volledig aanpasbare bedieningspanelen voor je workflows maakt. Deel je opstelling in met profielen en mappen en vul ze daarna met interactieve widgets, zoals actieknoppen, schuifregelaars, mediabediening, weerweergaven en meer.
+**Verander je telefoon, je tablet of je webbrowser in een bedieningspaneel voor je pc.**
 
-Gebruik Macro Deck op je telefoon, tablet of compatibele hardware om applicaties, diensten en apparaten vanaf één plek te bedienen.
+Wissel van OBS-scène, demp je microfoon, bedien je muziek en voer macro's uit met één tik. Gratis en opensource voor Windows, macOS en Linux. Geen app nodig, elke moderne browser werkt.
+
+<p align="center">
+  Downloaden voor
+  <a href="https://docs.macro-deck.app/guide/installation/#windows"><b>Windows</b></a> ·
+  <a href="https://docs.macro-deck.app/guide/installation/#macos"><b>macOS</b></a> ·
+  <a href="https://docs.macro-deck.app/guide/installation/#linux"><b>Linux</b></a>
+</p>
+
+<p align="center">
+  <a href="https://macro-deck.app/">Website</a> ·
+  <a href="https://docs.macro-deck.app/guide/">Gebruikershandleiding</a> ·
+  <a href="https://discord.macro-deck.app/">Discord</a>
+</p>
 
 <p align="center">
   <img src="../.github/images/setup.webp" alt="Een bureau met Macro Deck op de monitor, een iPad en een klein aanraakscherm, die allemaal hetzelfde deck tonen met muziek, de klok, het weer, een volumeschuifregelaar en knoppen" width="900" />
 </p>
 
-<p align="center">
-  <a href="https://macro-deck.app/"><b>Website</b></a> ·
-  <a href="https://docs.macro-deck.app/guide/installation/"><b>Downloaden</b></a> ·
-  <a href="https://docs.macro-deck.app/guide/"><b>Gebruikershandleiding</b></a> ·
-  <a href="https://discord.macro-deck.app/"><b>Discord</b></a>
-</p>
+## Installatie
 
-## Platformen
+Installeer Macro Deck op de computer die je wilt bedienen:
 
-De Macro Deck-host draait op:
+- **Windows**: installatieprogramma of portable ZIP
+- **macOS**: macOS 14 of nieuwer op een Mac met Apple-chip
+- **Linux**: APT-repository voor Debian en Ubuntu, RPM-pakket of AppImage voor andere distributies
 
-- Windows
-- macOS
-- Linux
+Alle downloads staan in de [installatiehandleiding](https://docs.macro-deck.app/guide/installation/). Open daarna het deck op je telefoon, je tablet of een ander apparaat met een browser.
 
-### Debian en Ubuntu
+<details>
+<summary>Installeren op Debian en Ubuntu met APT</summary>
 
 Macro Deck is beschikbaar via de eigen APT-repository voor 64-bits x86-systemen:
 
@@ -75,34 +84,37 @@ sudo apt install macro-deck
 ```
 
 Updates komen daarna binnen met `sudo apt upgrade`. Gebruik `Suites: beta` om ook voorlopige versies te ontvangen.
-Pakketten voor Windows, macOS en andere Linux-distributies staan in de
-[installatiehandleiding](https://docs.macro-deck.app/guide/installation/).
+
+</details>
 
 ## Wat Macro Deck anders maakt
 
-### Flexibel van opzet
+### Wat je ermee kunt doen
 
-Maak meerdere profielen, orden ze met mappen en bouw je bedieningspanelen op uit interactieve widgets. Widgets kunnen eenvoudige actieknoppen zijn of uitgebreidere bedieningselementen en weergaven, zoals schuifregelaars, mediaspelers, weerinformatie en meer.
+| Toepassing | Voorbeelden | Ingebouwde integraties |
+| --- | --- | --- |
+| Streamen | Van scène wisselen, bronnen tonen of verbergen, audio dempen, je chat volgen | OBS Studio, Streamlabs Desktop, Meld Studio, Streamer.bot, Twitch, YouTube |
+| Muziek en audio | Zien wat er speelt, pauzeren of overslaan, het volume wijzigen, je microfoon dempen | Spotify, YouTube Music Desktop App, Jellyfin, Systeem, Voicemeeter (Windows) |
+| Spraakchat | Microfoon dempen, geluid uitschakelen, een spraakkanaal binnengaan of verlaten | Discord |
+| Smart home | Lampen, rolluiken en thermostaten bedienen, scènes en scripts uitvoeren | Home Assistant |
+| Pc-bediening | Apps starten, toetsen indrukken, de muis bewegen, opdrachten uitvoeren, de computer vergrendelen of afsluiten | Systeem, Toetsenbord, Muis, AutoHotkey (Windows) |
+| Agenda en e-mail | Komende afspraken en ongelezen e-mails bekijken | Google Calendar, Outlook Calendar, E-mail (IMAP) |
 
-Automatiseer workflows en bedien ondersteunde applicaties, diensten en apparaten via ingebouwde integraties, of breid Macro Deck uit met plug-ins via de openbare plug-in-SDK en het bijbehorende protocol.
+Orden je deck in profielen en mappen en vul ze met widgets zoals knoppen, schuifregelaars, klokken en grafieken. Plug-ins uit de Macro Deck Store voegen meer integraties toe.
 
 <p align="center">
   <img src="../.github/images/deck.webp" alt="De deck-editor van Macro Deck met knoppen, een klok, een volumeschuifregelaar, het weer, een muziekspeler en een grafiek van het CPU-gebruik" width="900" />
 </p>
 
-### Webgebaseerde architectuur
+### Webclient
 
-Macro Deck is opgebouwd rond een webgebaseerde architectuur. Configureer en bedien je opstelling vanuit elke moderne browser in je netwerk, inclusief browsergebaseerde game-overlays.
+Open je deck in een browser op je telefoon, tablet of computer. Je hoeft niets op het apparaat te installeren, het moet alleen in hetzelfde netwerk zitten. De webclient werkt ook in browsergebaseerde game-overlays.
 
-De webclient kan direct als macropad worden gebruikt zonder een native companion-app te installeren. Met HTTPS ingeschakeld kan hij ook als PWA worden geïnstalleerd, als alternatief voor apparaten waarvoor geen native companion-app beschikbaar is.
-
-Native companion-apps en compatibele hardware kunnen verbinding maken met dezelfde Macro Deck-host.
+Met HTTPS ingeschakeld kun je de webclient ook als app (PWA) installeren.
 
 ### Companion-app
 
-De Macro Deck companion-app is optioneel. Het is een native alternatief voor de webclient met betere prestaties en extra functies.
-
-De companion-app is beschikbaar voor een eenmalige licentieprijs. Met een aankoop steun je direct de verdere ontwikkeling van Macro Deck.
+De Companion-app is een optionele native app voor Android en iOS. Het is een eenmalige aankoop die de ontwikkeling van Macro Deck steunt.
 
 | Platform | Downloaden |
 | --- | --- |
@@ -111,13 +123,7 @@ De companion-app is beschikbaar voor een eenmalige licentieprijs. Met een aankoo
 
 ### Een plug-in-ecosysteem met veiligheid voorop
 
-Content die via de officiële Macro Deck Store wordt verspreid, wordt vóór publicatie beoordeeld. Plug-ins, pictogrammenpakketten, sjablonen en andere ingediende content worden vóór acceptatie gecontroleerd op mogelijk schadelijk gedrag, onverwachte toegang tot gegevens en andere beveiligingsrisico's.
-
-Goedgekeurde pakketten worden gehost op de infrastructuur van Macro Deck en cryptografisch ondertekend door de Store. Macro Deck controleert deze handtekening tijdens de installatie en waarschuwt duidelijk wanneer een plug-in of ander pakket niet afkomstig is via het vertrouwde distributiekanaal van de Store.
-
-Omdat de Store het beoordeelde pakket zelf verspreidt in plaats van te vertrouwen op een download die de ontwikkelaar beheert, kan een goedgekeurd pakket niet ongemerkt door de ontwikkelaar worden vervangen of gewijzigd zonder opnieuw het Store-proces te doorlopen.
-
-Handmatige installatie en ontwikkeling van plug-ins van derden blijven mogelijk, maar pakketten buiten het vertrouwde distributiekanaal van de Store zijn duidelijk te onderscheiden van pakketten die door de Store zijn ondertekend.
+Plug-ins in de Macro Deck Store worden vóór publicatie beoordeeld en door de Store ondertekend. Macro Deck controleert de handtekening wanneer je een plug-in installeert en waarschuwt je voordat het een niet-ondertekende plug-in van elders installeert.
 
 ## Ontwikkelen voor Macro Deck
 

@@ -32,30 +32,42 @@
 [![Discord Chat](https://badgen.net/discord/online-members/FNndKDN8py)](https://discord.gg/FNndKDN8py)
 ![Platforms](https://badgen.net/static/platforms/Windows%20%C2%B7%20macOS%20%C2%B7%20Linux)
 
-Macro Deck is the open-source macro pad for Windows, macOS and Linux that lets you create fully customizable control surfaces for your workflows. Organize your setup into profiles and folders, then fill them with interactive widgets such as action buttons, sliders, media controls, weather displays and more.
+**Turn a phone, tablet, or web browser into a control surface for your PC.**
 
-Use Macro Deck from your phone, tablet or compatible hardware to control applications, services and devices from one place.
+Switch OBS scenes, mute your mic, control your music and run macros with one tap.
+Free and open source for Windows, macOS and Linux. No app required, any modern
+browser works.
+
+<p align="center">
+  Download for
+  <a href="https://docs.macro-deck.app/guide/installation/#windows"><b>Windows</b></a> ·
+  <a href="https://docs.macro-deck.app/guide/installation/#macos"><b>macOS</b></a> ·
+  <a href="https://docs.macro-deck.app/guide/installation/#linux"><b>Linux</b></a>
+</p>
+
+<p align="center">
+  <a href="https://macro-deck.app/">Website</a> ·
+  <a href="https://docs.macro-deck.app/guide/">User guide</a> ·
+  <a href="https://discord.macro-deck.app/">Discord</a>
+</p>
 
 <p align="center">
   <img src=".github/images/setup.webp" alt="A desk with Macro Deck on the monitor, an iPad and a small touch display, all showing the same deck with music, the clock, the weather, a volume slider and buttons" width="900" />
 </p>
 
-<p align="center">
-  <a href="https://macro-deck.app/"><b>Website</b></a> ·
-  <a href="https://docs.macro-deck.app/guide/installation/"><b>Download</b></a> ·
-  <a href="https://docs.macro-deck.app/guide/"><b>User guide</b></a> ·
-  <a href="https://discord.macro-deck.app/"><b>Discord</b></a>
-</p>
+## Install
 
-## Platforms
+Install Macro Deck on the computer you want to control:
 
-The Macro Deck host runs on:
+- **Windows**: installer or portable ZIP
+- **macOS**: macOS 14 or later on an Apple silicon Mac
+- **Linux**: APT repository for Debian and Ubuntu, RPM package or AppImage for other distributions
 
-- Windows
-- macOS
-- Linux
+The [installation guide](https://docs.macro-deck.app/guide/installation/) has all downloads. Then open the
+deck on your phone, tablet or any other device with a browser.
 
-### Debian and Ubuntu
+<details>
+<summary>Install on Debian and Ubuntu with APT</summary>
 
 Macro Deck is available from its APT repository for 64-bit x86 systems:
 
@@ -75,34 +87,40 @@ sudo apt install macro-deck
 ```
 
 Updates then arrive with `sudo apt upgrade`. Use `Suites: beta` to receive prereleases as well.
-Packages for Windows, macOS and other Linux distributions are listed in the
-[installation guide](https://docs.macro-deck.app/guide/installation/).
+
+</details>
 
 ## What makes Macro Deck different
 
-### Flexible by design
+### What you can do
 
-Create multiple profiles, organize them using folders and build your control surfaces from interactive widgets. Widgets can be simple action buttons or richer controls and displays such as sliders, media players, weather information and more.
+| Use case | Examples | Built-in integrations |
+| --- | --- | --- |
+| Streaming | Switch scenes, show or hide sources, mute audio, follow your chat | OBS Studio, Streamlabs Desktop, Meld Studio, Streamer.bot, Twitch, YouTube |
+| Music and audio | See what is playing, pause or skip, change the volume, mute your mic | Spotify, YouTube Music Desktop App, Jellyfin, System, Voicemeeter (Windows) |
+| Voice chat | Mute, deafen, join or leave a voice channel | Discord |
+| Smart home | Control lights, covers and thermostats, run scenes and scripts | Home Assistant |
+| PC control | Launch apps, press keys, move the mouse, run commands, lock or shut down the computer | System, Keyboard, Mouse, AutoHotkey (Windows) |
+| Calendar and email | See upcoming events and unread email | Google Calendar, Outlook Calendar, Email (IMAP) |
 
-Automate workflows and control supported applications, services and devices through built-in integrations, or extend Macro Deck with plugins using the public plugin SDK and protocol.
+Arrange your deck in profiles and folders, and fill them with widgets such as buttons, sliders, clocks and
+graphs. Plugins from the Macro Deck Store add more integrations.
 
 <p align="center">
   <img src=".github/images/deck.webp" alt="The Macro Deck deck editor with buttons, a clock, a volume slider, the weather, a music player and a CPU usage graph" width="900" />
 </p>
 
-### Web-based architecture
+### Web Client
 
-Macro Deck is built around a web-based architecture. Configure and control your setup from any modern browser on your network, including browser-based game overlays.
+Open your deck in a browser on your phone, tablet or computer. There is nothing to install on the device, it
+only has to be on the same network. The Web Client also works in browser-based game overlays.
 
-The web client can be used directly as a macro pad without installing a native companion app. With HTTPS enabled, it can also be installed as a PWA, providing an alternative for devices where a native companion app is not available.
+With HTTPS enabled, you can also install the Web Client as an app (PWA).
 
-Native companion apps and compatible hardware can connect to the same Macro Deck host.
+### Companion App
 
-### Companion app
-
-The Macro Deck companion app is optional. It is a native alternative to the web client that offers better performance and additional features.
-
-The companion app is available for a one-time license fee. Buying it directly supports the ongoing development of Macro Deck.
+The Companion App is an optional native app for Android and iOS. It is a one-time purchase and supports the
+development of Macro Deck.
 
 | Platform | Download |
 | --- | --- |
@@ -111,13 +129,9 @@ The companion app is available for a one-time license fee. Buying it directly su
 
 ### Security-first plugin ecosystem
 
-Content distributed through the official Macro Deck Store is reviewed before publication. Plugins, icon packs, templates and other submitted content are checked for potentially harmful behavior, unexpected data access and other security risks before they are accepted.
-
-Approved packages are hosted by Macro Deck infrastructure and cryptographically signed by the Store. Macro Deck verifies this signature during installation and clearly warns when a plugin or other package does not originate from the trusted Store distribution path.
-
-Because the Store distributes the reviewed package itself rather than relying on a developer-controlled download, an approved package cannot be silently replaced or modified by its developer without going through the Store process again.
-
-Manual installation and development of third-party plugins remain possible, but packages outside the trusted Store distribution path are clearly distinguishable from Store-signed packages.
+Plugins in the Macro Deck Store are reviewed before they are published, and signed by the Store. Macro Deck
+verifies the signature when you install a plugin, and warns you before it installs an unsigned one from
+elsewhere.
 
 ## Developing for Macro Deck
 

@@ -32,30 +32,39 @@
 [![Discord Chat](https://badgen.net/discord/online-members/FNndKDN8py)](https://discord.gg/FNndKDN8py)
 ![Platforms](https://badgen.net/static/platforms/Windows%20%C2%B7%20macOS%20%C2%B7%20Linux)
 
-Macro Deck 是適用於 Windows、macOS 和 Linux 的開放原始碼巨集鍵盤，可為各種工作流程建立完全可自訂的控制面板。以設定檔和資料夾整理整個配置，再於其中放入互動式小工具，例如動作按鍵、滑桿、媒體控制、天氣顯示等。
+**把手機、平板電腦或網頁瀏覽器變成電腦的控制面板。**
 
-透過手機、平板電腦或相容硬體使用 Macro Deck，在同一處控制應用程式、服務和裝置。
+輕點一下即可切換 OBS 場景、將麥克風靜音、控制音樂和執行巨集。免費且開放原始碼，適用於 Windows、macOS 和 Linux。不需安裝應用程式，任何現代瀏覽器都能使用。
+
+<p align="center">
+  下載：
+  <a href="https://docs.macro-deck.app/guide/installation/#windows"><b>Windows</b></a> ·
+  <a href="https://docs.macro-deck.app/guide/installation/#macos"><b>macOS</b></a> ·
+  <a href="https://docs.macro-deck.app/guide/installation/#linux"><b>Linux</b></a>
+</p>
+
+<p align="center">
+  <a href="https://macro-deck.app/">官方網站</a> ·
+  <a href="https://docs.macro-deck.app/guide/">使用者指南</a> ·
+  <a href="https://discord.macro-deck.app/">Discord</a>
+</p>
 
 <p align="center">
   <img src="../.github/images/setup.webp" alt="一張桌子上，螢幕、iPad 和一塊小型觸控螢幕都在執行 Macro Deck，顯示同一個面板，包含音樂、時鐘、天氣、音量滑桿和按鍵" width="900" />
 </p>
 
-<p align="center">
-  <a href="https://macro-deck.app/"><b>官方網站</b></a> ·
-  <a href="https://docs.macro-deck.app/guide/installation/"><b>下載</b></a> ·
-  <a href="https://docs.macro-deck.app/guide/"><b>使用者指南</b></a> ·
-  <a href="https://discord.macro-deck.app/"><b>Discord</b></a>
-</p>
+## 安裝
 
-## 平台
+在要控制的電腦上安裝 Macro Deck：
 
-Macro Deck 主機可在以下平台執行：
+- **Windows**：安裝程式或可攜式 ZIP
+- **macOS**：搭載 Apple 晶片的 Mac，macOS 14 或更新版本
+- **Linux**：Debian 和 Ubuntu 使用 APT 套件庫，其他發行版使用 RPM 套件或 AppImage
 
-- Windows
-- macOS
-- Linux
+所有下載項目都在[安裝指南](https://docs.macro-deck.app/guide/installation/)中。安裝後，在手機、平板電腦或其他具備瀏覽器的裝置上開啟面板。
 
-### Debian 和 Ubuntu
+<details>
+<summary>在 Debian 和 Ubuntu 上透過 APT 安裝</summary>
 
 Macro Deck 可透過其 APT 套件庫安裝，適用於 64 位元 x86 系統：
 
@@ -75,34 +84,37 @@ sudo apt install macro-deck
 ```
 
 之後透過 `sudo apt upgrade` 取得更新。使用 `Suites: beta` 還可以接收搶先版本。
-適用於 Windows、macOS 和其他 Linux 發行版的套件列於
-[安裝指南](https://docs.macro-deck.app/guide/installation/)中。
+
+</details>
 
 ## Macro Deck 的與眾不同之處
 
-### 靈活的設計
+### 可以做什麼
 
-建立多個設定檔，以資料夾加以整理，並用互動式小工具打造控制面板。小工具可以是簡單的動作按鍵，也可以是更豐富的控制項和顯示，例如滑桿、媒體播放器、天氣資訊等。
+| 用途 | 範例 | 內建整合 |
+| --- | --- | --- |
+| 直播 | 切換場景、顯示或隱藏來源、將音訊靜音、查看聊天室 | OBS Studio, Streamlabs Desktop, Meld Studio, Streamer.bot, Twitch, YouTube |
+| 音樂和音訊 | 查看正在播放的內容、暫停或跳過、調整音量、將麥克風靜音 | Spotify, YouTube Music Desktop App, Jellyfin, 系統, Voicemeeter (Windows) |
+| 語音聊天 | 麥克風靜音、拒聽、加入或離開語音頻道 | Discord |
+| 智慧家庭 | 控制燈光、窗簾和恆溫器，執行場景和指令碼 | Home Assistant |
+| 電腦控制 | 啟動應用程式、按下按鍵、移動滑鼠、執行命令、鎖定電腦或關機 | 系統, 鍵盤, 滑鼠, AutoHotkey (Windows) |
+| 行事曆和電子郵件 | 查看即將到來的行程和未讀郵件 | Google Calendar, Outlook Calendar, 電子郵件 (IMAP) |
 
-透過內建整合將工作流程自動化，並控制支援的應用程式、服務和裝置；也可以運用公開的外掛 SDK 和協定，以外掛擴充 Macro Deck。
+以設定檔和資料夾整理面板，再放入按鍵、滑桿、時鐘和圖表等小工具。Macro Deck 商店中的外掛可加入更多整合。
 
 <p align="center">
   <img src="../.github/images/deck.webp" alt="Macro Deck 面板編輯器，包含按鍵、時鐘、音量滑桿、天氣、音樂播放器和 CPU 使用率圖表" width="900" />
 </p>
 
-### 以網頁為基礎的架構
+### 網頁用戶端
 
-Macro Deck 以網頁架構為基礎打造。可在同一網路中的任何現代瀏覽器上設定和控制整個配置，包括以瀏覽器為基礎的遊戲疊加畫面。
+在手機、平板電腦或電腦的瀏覽器中開啟面板。裝置上不需安裝任何東西，只要處於同一網路即可。網頁用戶端也可在以瀏覽器為基礎的遊戲疊加畫面中使用。
 
-網頁用戶端不必安裝原生配套應用程式，即可直接當作巨集鍵盤使用。啟用 HTTPS 後，還可以將其安裝為 PWA，為沒有原生配套應用程式的裝置提供替代方案。
-
-原生配套應用程式和相容硬體可以連線到同一個 Macro Deck 主機。
+啟用 HTTPS 後，還可以將網頁用戶端安裝為應用程式 (PWA)。
 
 ### 配套應用程式
 
-Macro Deck 配套應用程式為選用項目。它是網頁用戶端的原生替代方案，效能更好，並提供更多功能。
-
-配套應用程式需支付一次性授權費用。購買即可直接支持 Macro Deck 的持續開發。
+配套應用程式是適用於 Android 和 iOS 的選用原生應用程式。只需購買一次，購買即可支持 Macro Deck 的開發。
 
 | 平台 | 下載 |
 | --- | --- |
@@ -111,13 +123,7 @@ Macro Deck 配套應用程式為選用項目。它是網頁用戶端的原生替
 
 ### 安全優先的外掛生態系
 
-透過官方 Macro Deck 商店發布的內容在上架前都會經過審查。外掛、圖示包、範本和其他提交的內容在獲准前，都會檢查是否有潛在的有害行為、非預期的資料存取和其他安全風險。
-
-核准的套件託管於 Macro Deck 的基礎設施上，並由商店進行加密簽署。Macro Deck 在安裝時會驗證此簽章；若外掛或其他套件並非來自受信任的商店發布管道，會明確發出警告。
-
-由於商店發布的是經過審查的套件本身，而不仰賴開發者控制的下載來源，因此開發者無法在未重新經過商店流程的情況下，悄悄替換或修改已核准的套件。
-
-仍然可以手動安裝和開發第三方外掛，但受信任的商店發布管道以外的套件，可與經商店簽署的套件明確區分。
+Macro Deck 商店中的外掛在上架前會經過審查，並由商店簽署。安裝外掛時，Macro Deck 會驗證簽章；安裝來自其他來源的未簽署外掛之前，會發出警告。
 
 ## 為 Macro Deck 開發
 

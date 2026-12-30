@@ -32,30 +32,39 @@
 [![Discord Chat](https://badgen.net/discord/online-members/FNndKDN8py)](https://discord.gg/FNndKDN8py)
 ![Platforms](https://badgen.net/static/platforms/Windows%20%C2%B7%20macOS%20%C2%B7%20Linux)
 
-Macro Deck est le macro pad open source pour Windows, macOS et Linux qui te permet de créer des surfaces de contrôle entièrement personnalisables pour tes workflows. Organise ta configuration en profils et en dossiers, puis remplis-les de widgets interactifs comme des boutons d'action, des curseurs, des contrôles multimédias, des affichages météo et bien plus encore.
+**Transforme ton téléphone, ta tablette ou ton navigateur web en surface de contrôle pour ton PC.**
 
-Utilise Macro Deck depuis ton téléphone, ta tablette ou un matériel compatible pour contrôler des applications, des services et des appareils depuis un seul endroit.
+Change de scène dans OBS, coupe ton micro, contrôle ta musique et lance des macros d'un simple appui. Gratuit et open source pour Windows, macOS et Linux. Aucune application requise, n'importe quel navigateur moderne convient.
+
+<p align="center">
+  Télécharger pour
+  <a href="https://docs.macro-deck.app/guide/installation/#windows"><b>Windows</b></a> ·
+  <a href="https://docs.macro-deck.app/guide/installation/#macos"><b>macOS</b></a> ·
+  <a href="https://docs.macro-deck.app/guide/installation/#linux"><b>Linux</b></a>
+</p>
+
+<p align="center">
+  <a href="https://macro-deck.app/">Site web</a> ·
+  <a href="https://docs.macro-deck.app/guide/">Guide d'utilisation</a> ·
+  <a href="https://discord.macro-deck.app/">Discord</a>
+</p>
 
 <p align="center">
   <img src="../.github/images/setup.webp" alt="Un bureau avec Macro Deck sur l'écran, un iPad et un petit écran tactile, qui affichent tous le même deck avec de la musique, l'horloge, la météo, un curseur de volume et des boutons" width="900" />
 </p>
 
-<p align="center">
-  <a href="https://macro-deck.app/"><b>Site web</b></a> ·
-  <a href="https://docs.macro-deck.app/guide/installation/"><b>Télécharger</b></a> ·
-  <a href="https://docs.macro-deck.app/guide/"><b>Guide d'utilisation</b></a> ·
-  <a href="https://discord.macro-deck.app/"><b>Discord</b></a>
-</p>
+## Installation
 
-## Plateformes
+Installe Macro Deck sur l'ordinateur que tu veux contrôler :
 
-L'hôte Macro Deck fonctionne sous :
+- **Windows** : programme d'installation ou ZIP portable
+- **macOS** : macOS 14 ou version ultérieure sur un Mac avec puce Apple
+- **Linux** : dépôt APT pour Debian et Ubuntu, paquet RPM ou AppImage pour les autres distributions
 
-- Windows
-- macOS
-- Linux
+Tous les téléchargements se trouvent dans le [guide d'installation](https://docs.macro-deck.app/guide/installation/). Ouvre ensuite le deck sur ton téléphone, ta tablette ou tout autre appareil doté d'un navigateur.
 
-### Debian et Ubuntu
+<details>
+<summary>Installer sur Debian et Ubuntu avec APT</summary>
 
 Macro Deck est disponible depuis son dépôt APT pour les systèmes x86 64 bits :
 
@@ -75,34 +84,37 @@ sudo apt install macro-deck
 ```
 
 Les mises à jour arrivent ensuite avec `sudo apt upgrade`. Utilise `Suites: beta` pour recevoir aussi les préversions.
-Les paquets pour Windows, macOS et les autres distributions Linux sont listés dans le
-[guide d'installation](https://docs.macro-deck.app/guide/installation/).
+
+</details>
 
 ## Ce qui rend Macro Deck différent
 
-### Flexible par conception
+### Ce que tu peux faire
 
-Crée plusieurs profils, organise-les à l'aide de dossiers et construis tes surfaces de contrôle à partir de widgets interactifs. Les widgets peuvent être de simples boutons d'action ou des contrôles et affichages plus riches comme des curseurs, des lecteurs multimédias, des informations météo et bien plus encore.
+| Usage | Exemples | Intégrations incluses |
+| --- | --- | --- |
+| Streaming | Changer de scène, afficher ou masquer des sources, couper le son, suivre le chat | OBS Studio, Streamlabs Desktop, Meld Studio, Streamer.bot, Twitch, YouTube |
+| Musique et audio | Voir ce qui est en cours de lecture, mettre en pause ou passer au titre suivant, régler le volume, couper le micro | Spotify, YouTube Music Desktop App, Jellyfin, Système, Voicemeeter (Windows) |
+| Chat vocal | Couper le micro ou le son entrant, rejoindre ou quitter un salon vocal | Discord |
+| Maison connectée | Contrôler les lumières, les volets et les thermostats, lancer des scènes et des scripts | Home Assistant |
+| Contrôle du PC | Lancer des applications, appuyer sur des touches, déplacer la souris, exécuter des commandes, verrouiller ou éteindre l'ordinateur | Système, Clavier, Souris, AutoHotkey (Windows) |
+| Calendrier et e-mail | Voir les événements à venir et les e-mails non lus | Google Calendar, Outlook Calendar, E-mail (IMAP) |
 
-Automatise tes workflows et contrôle les applications, services et appareils pris en charge grâce aux intégrations intégrées, ou étends Macro Deck avec des extensions en utilisant le SDK et le protocole publics pour les extensions.
+Organise ton deck en profils et en dossiers, et remplis-les de widgets comme des boutons, des curseurs, des horloges et des graphiques. Les extensions du Macro Deck Store ajoutent d'autres intégrations.
 
 <p align="center">
   <img src="../.github/images/deck.webp" alt="L'éditeur de deck de Macro Deck avec des boutons, une horloge, un curseur de volume, la météo, un lecteur de musique et un graphique d'utilisation du processeur" width="900" />
 </p>
 
-### Architecture web
+### Client web
 
-Macro Deck repose sur une architecture web. Configure et contrôle ta configuration depuis n'importe quel navigateur moderne de ton réseau, y compris les overlays de jeu basés sur un navigateur.
+Ouvre ton deck dans un navigateur sur ton téléphone, ta tablette ou ton ordinateur. Il n'y a rien à installer sur l'appareil, il doit seulement être sur le même réseau. Le client web fonctionne aussi dans les overlays de jeu basés sur un navigateur.
 
-Le client web peut être utilisé directement comme macro pad sans installer d'application Companion native. Avec HTTPS activé, il peut aussi être installé en tant que PWA, ce qui offre une alternative pour les appareils sur lesquels aucune application Companion native n'est disponible.
-
-Les applications Companion natives et le matériel compatible peuvent se connecter au même hôte Macro Deck.
+Avec HTTPS activé, tu peux aussi installer le client web comme application (PWA).
 
 ### Application Companion
 
-L'application Companion de Macro Deck est facultative. C'est une alternative native au client web qui offre de meilleures performances et des fonctionnalités supplémentaires.
-
-L'application Companion est disponible contre un prix de licence unique. L'acheter soutient directement le développement continu de Macro Deck.
+L'application Companion est une application native facultative pour Android et iOS. Elle s'achète une seule fois et soutient le développement de Macro Deck.
 
 | Plateforme | Téléchargement |
 | --- | --- |
@@ -111,13 +123,7 @@ L'application Companion est disponible contre un prix de licence unique. L'achet
 
 ### Un écosystème d'extensions axé sur la sécurité
 
-Le contenu distribué via le Macro Deck Store officiel est vérifié avant sa publication. Les extensions, packs d'icônes, modèles et autres contenus soumis sont contrôlés pour détecter tout comportement potentiellement dangereux, tout accès inattendu aux données et d'autres risques de sécurité avant d'être acceptés.
-
-Les paquets approuvés sont hébergés sur l'infrastructure de Macro Deck et signés cryptographiquement par le Store. Macro Deck vérifie cette signature lors de l'installation et avertit clairement lorsqu'une extension ou un autre paquet ne provient pas du canal de distribution de confiance du Store.
-
-Comme le Store distribue lui-même le paquet vérifié au lieu de s'appuyer sur un téléchargement contrôlé par le développeur, un paquet approuvé ne peut pas être remplacé ou modifié en silence par son développeur sans repasser par le processus du Store.
-
-L'installation manuelle et le développement d'extensions tierces restent possibles, mais les paquets situés hors du canal de distribution de confiance du Store se distinguent clairement des paquets signés par le Store.
+Les extensions du Macro Deck Store sont vérifiées avant leur publication et signées par le Store. Macro Deck contrôle la signature quand tu installes une extension et t'avertit avant d'en installer une non signée provenant d'une autre source.
 
 ## Développer pour Macro Deck
 

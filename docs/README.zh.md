@@ -32,30 +32,39 @@
 [![Discord Chat](https://badgen.net/discord/online-members/FNndKDN8py)](https://discord.gg/FNndKDN8py)
 ![Platforms](https://badgen.net/static/platforms/Windows%20%C2%B7%20macOS%20%C2%B7%20Linux)
 
-Macro Deck 是一款适用于 Windows、macOS 和 Linux 的开源宏键盘，可为各种工作流程创建完全可自定义的控制面板。用配置文件和文件夹组织整个设置，再在其中放入交互式组件，例如动作按键、滑块、媒体控制、天气显示等。
+**把手机、平板电脑或网页浏览器变成电脑的控制面板。**
 
-通过手机、平板电脑或兼容硬件使用 Macro Deck，在一处控制应用程序、服务和设备。
+轻点一下即可切换 OBS 场景、将麦克风静音、控制音乐和运行宏。免费开源，适用于 Windows、macOS 和 Linux。无需安装应用，任何现代浏览器都能使用。
+
+<p align="center">
+  下载：
+  <a href="https://docs.macro-deck.app/guide/installation/#windows"><b>Windows</b></a> ·
+  <a href="https://docs.macro-deck.app/guide/installation/#macos"><b>macOS</b></a> ·
+  <a href="https://docs.macro-deck.app/guide/installation/#linux"><b>Linux</b></a>
+</p>
+
+<p align="center">
+  <a href="https://macro-deck.app/">官网</a> ·
+  <a href="https://docs.macro-deck.app/guide/">用户指南</a> ·
+  <a href="https://discord.macro-deck.app/">Discord</a>
+</p>
 
 <p align="center">
   <img src="../.github/images/setup.webp" alt="一张桌子上，显示器、iPad 和一块小型触摸屏都在运行 Macro Deck，显示同一个面板，包含音乐、时钟、天气、音量滑块和按键" width="900" />
 </p>
 
-<p align="center">
-  <a href="https://macro-deck.app/"><b>官网</b></a> ·
-  <a href="https://docs.macro-deck.app/guide/installation/"><b>下载</b></a> ·
-  <a href="https://docs.macro-deck.app/guide/"><b>用户指南</b></a> ·
-  <a href="https://discord.macro-deck.app/"><b>Discord</b></a>
-</p>
+## 安装
 
-## 平台
+在要控制的电脑上安装 Macro Deck：
 
-Macro Deck 主机可在以下平台运行：
+- **Windows**：安装程序或便携版 ZIP
+- **macOS**：搭载 Apple 芯片的 Mac，macOS 14 或更高版本
+- **Linux**：Debian 和 Ubuntu 使用 APT 软件源，其他发行版使用 RPM 软件包或 AppImage
 
-- Windows
-- macOS
-- Linux
+所有下载都在[安装指南](https://docs.macro-deck.app/guide/installation/)中。安装后，在手机、平板电脑或其他带浏览器的设备上打开面板。
 
-### Debian 和 Ubuntu
+<details>
+<summary>在 Debian 和 Ubuntu 上通过 APT 安装</summary>
 
 Macro Deck 可通过其 APT 软件源安装，适用于 64 位 x86 系统：
 
@@ -75,34 +84,37 @@ sudo apt install macro-deck
 ```
 
 之后通过 `sudo apt upgrade` 获取更新。使用 `Suites: beta` 还可以接收预发布版本。
-适用于 Windows、macOS 和其他 Linux 发行版的软件包列在
-[安装指南](https://docs.macro-deck.app/guide/installation/)中。
+
+</details>
 
 ## Macro Deck 的与众不同之处
 
-### 灵活的设计
+### 可以做什么
 
-创建多个配置文件，用文件夹进行组织，并用交互式组件搭建控制面板。组件可以是简单的动作按键，也可以是更丰富的控件和显示，例如滑块、媒体播放器、天气信息等。
+| 用途 | 示例 | 内置集成 |
+| --- | --- | --- |
+| 直播 | 切换场景、显示或隐藏来源、将音频静音、查看聊天 | OBS Studio, Streamlabs Desktop, Meld Studio, Streamer.bot, Twitch, YouTube |
+| 音乐和音频 | 查看正在播放的内容、暂停或跳过、调节音量、将麦克风静音 | Spotify, YouTube Music Desktop App, Jellyfin, 系统, Voicemeeter (Windows) |
+| 语音聊天 | 麦克风静音、拒听、加入或离开语音频道 | Discord |
+| 智能家居 | 控制灯光、窗帘和恒温器，运行场景和脚本 | Home Assistant |
+| 电脑控制 | 启动应用、按下按键、移动鼠标、运行命令、锁定电脑或关机 | 系统, 键盘, 鼠标, AutoHotkey (Windows) |
+| 日历和电子邮件 | 查看即将到来的日程和未读邮件 | Google Calendar, Outlook Calendar, 电子邮件 (IMAP) |
 
-通过内置集成实现工作流程自动化，并控制受支持的应用程序、服务和设备；也可以借助公开的插件 SDK 和协议，用插件扩展 Macro Deck。
+用配置文件和文件夹组织面板，再放入按键、滑块、时钟和图表等组件。Macro Deck 商店中的插件可添加更多集成。
 
 <p align="center">
   <img src="../.github/images/deck.webp" alt="Macro Deck 面板编辑器，包含按键、时钟、音量滑块、天气、音乐播放器和 CPU 使用率图表" width="900" />
 </p>
 
-### 基于 Web 的架构
+### 网页客户端
 
-Macro Deck 基于 Web 架构构建。可在同一网络中的任何现代浏览器上配置和控制整个设置，包括基于浏览器的游戏叠加层。
+在手机、平板电脑或电脑的浏览器中打开面板。设备上无需安装任何东西，只需处于同一网络。网页客户端也可在基于浏览器的游戏叠加层中使用。
 
-网页客户端无需安装原生 Companion 应用即可直接用作宏键盘。启用 HTTPS 后，还可以将其安装为 PWA，为没有原生 Companion 应用的设备提供替代方案。
-
-原生 Companion 应用和兼容硬件可以连接到同一个 Macro Deck 主机。
+启用 HTTPS 后，还可以将网页客户端安装为应用 (PWA)。
 
 ### Companion 应用
 
-Macro Deck Companion 应用是可选的。它是网页客户端的原生替代方案，性能更好，并提供更多功能。
-
-Companion 应用需支付一次性许可费用。购买即可直接支持 Macro Deck 的持续开发。
+Companion 应用是适用于 Android 和 iOS 的可选原生应用。只需一次性购买，购买即可支持 Macro Deck 的开发。
 
 | 平台 | 下载 |
 | --- | --- |
@@ -111,13 +123,7 @@ Companion 应用需支付一次性许可费用。购买即可直接支持 Macro 
 
 ### 安全优先的插件生态
 
-通过官方 Macro Deck 商店分发的内容在发布前都会经过审核。插件、图标包、模板和其他提交的内容在获得批准前，都会检查是否存在潜在有害行为、意外的数据访问和其他安全风险。
-
-获批的软件包托管在 Macro Deck 的基础设施上，并由商店进行加密签名。Macro Deck 在安装时会验证该签名；如果插件或其他软件包并非来自受信任的商店分发渠道，会明确发出警告。
-
-由于商店分发的是经过审核的软件包本身，而不依赖开发者控制的下载地址，因此开发者无法在不重新经过商店流程的情况下悄悄替换或修改已获批的软件包。
-
-仍然可以手动安装和开发第三方插件，但受信任的商店分发渠道之外的软件包与经商店签名的软件包可以明确区分。
+Macro Deck 商店中的插件在发布前会经过审核，并由商店签名。安装插件时，Macro Deck 会验证签名；安装来自其他来源的未签名插件之前，会发出警告。
 
 ## 为 Macro Deck 开发
 

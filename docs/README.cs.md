@@ -32,30 +32,39 @@
 [![Discord Chat](https://badgen.net/discord/online-members/FNndKDN8py)](https://discord.gg/FNndKDN8py)
 ![Platforms](https://badgen.net/static/platforms/Windows%20%C2%B7%20macOS%20%C2%B7%20Linux)
 
-Macro Deck je open-source makro panel pro Windows, macOS a Linux, se kterým lze vytvářet plně přizpůsobitelné ovládací plochy pro vlastní pracovní postupy. Sestavu lze uspořádat do profilů a složek a ty pak naplnit interaktivními widgety, jako jsou tlačítka akcí, posuvníky, ovládání médií, zobrazení počasí a další.
+**Telefon, tablet nebo webový prohlížeč jako ovládací plocha pro počítač.**
 
-Macro Deck lze používat z telefonu, tabletu nebo kompatibilního hardwaru a ovládat tak aplikace, služby a zařízení z jednoho místa.
+Přepínání scén v OBS, ztlumení mikrofonu, ovládání hudby a spouštění maker jedním klepnutím. Zdarma a open source pro Windows, macOS a Linux. Není potřeba žádná aplikace, stačí libovolný moderní prohlížeč.
+
+<p align="center">
+  Stáhnout pro
+  <a href="https://docs.macro-deck.app/guide/installation/#windows"><b>Windows</b></a> ·
+  <a href="https://docs.macro-deck.app/guide/installation/#macos"><b>macOS</b></a> ·
+  <a href="https://docs.macro-deck.app/guide/installation/#linux"><b>Linux</b></a>
+</p>
+
+<p align="center">
+  <a href="https://macro-deck.app/">Web</a> ·
+  <a href="https://docs.macro-deck.app/guide/">Uživatelská příručka</a> ·
+  <a href="https://discord.macro-deck.app/">Discord</a>
+</p>
 
 <p align="center">
   <img src="../.github/images/setup.webp" alt="Stůl s Macro Deckem na monitoru, iPadem a malým dotykovým displejem, které všechny zobrazují stejný deck s hudbou, hodinami, počasím, posuvníkem hlasitosti a tlačítky" width="900" />
 </p>
 
-<p align="center">
-  <a href="https://macro-deck.app/"><b>Web</b></a> ·
-  <a href="https://docs.macro-deck.app/guide/installation/"><b>Stáhnout</b></a> ·
-  <a href="https://docs.macro-deck.app/guide/"><b>Uživatelská příručka</b></a> ·
-  <a href="https://discord.macro-deck.app/"><b>Discord</b></a>
-</p>
+## Instalace
 
-## Platformy
+Macro Deck se instaluje na počítač, který se má ovládat:
 
-Hostitel Macro Deck běží na:
+- **Windows**: instalátor nebo přenosný ZIP
+- **macOS**: macOS 14 nebo novější na Macu s čipem Apple
+- **Linux**: repozitář APT pro Debian a Ubuntu, balíček RPM nebo AppImage pro ostatní distribuce
 
-- Windows
-- macOS
-- Linux
+Všechny soubory ke stažení jsou v [průvodci instalací](https://docs.macro-deck.app/guide/installation/). Potom stačí otevřít deck na telefonu, tabletu nebo jiném zařízení s prohlížečem.
 
-### Debian a Ubuntu
+<details>
+<summary>Instalace na Debian a Ubuntu přes APT</summary>
 
 Macro Deck je pro 64bitové systémy x86 k dispozici ve vlastním repozitáři APT:
 
@@ -75,34 +84,37 @@ sudo apt install macro-deck
 ```
 
 Aktualizace pak přicházejí přes `sudo apt upgrade`. S `Suites: beta` se instalují i předběžné verze.
-Balíčky pro Windows, macOS a další linuxové distribuce jsou uvedeny v
-[průvodci instalací](https://docs.macro-deck.app/guide/installation/).
+
+</details>
 
 ## Čím se Macro Deck liší
 
-### Flexibilní už od základu
+### Co všechno jde ovládat
 
-Lze vytvořit více profilů, uspořádat je pomocí složek a sestavit ovládací plochy z interaktivních widgetů. Widgety mohou být jednoduchá tlačítka akcí nebo bohatší ovládací prvky a zobrazení, jako jsou posuvníky, přehrávače médií, informace o počasí a další.
+| Využití | Příklady | Vestavěné integrace |
+| --- | --- | --- |
+| Streamování | Přepínání scén, zobrazení nebo skrytí zdrojů, ztlumení zvuku, sledování chatu | OBS Studio, Streamlabs Desktop, Meld Studio, Streamer.bot, Twitch, YouTube |
+| Hudba a zvuk | Zobrazení přehrávané skladby, pozastavení nebo přeskočení, změna hlasitosti, ztlumení mikrofonu | Spotify, YouTube Music Desktop App, Jellyfin, Systém, Voicemeeter (Windows) |
+| Hlasový chat | Ztlumení mikrofonu, ohlušení, připojení k hlasovému kanálu nebo jeho opuštění | Discord |
+| Chytrá domácnost | Ovládání světel, rolet a termostatů, spouštění scén a skriptů | Home Assistant |
+| Ovládání počítače | Spouštění aplikací, stisk kláves, pohyb myší, spouštění příkazů, uzamčení nebo vypnutí počítače | Systém, Klávesnice, Myš, AutoHotkey (Windows) |
+| Kalendář a e-mail | Zobrazení nadcházejících událostí a nepřečtených e-mailů | Google Calendar, Outlook Calendar, E-mail (IMAP) |
 
-Pracovní postupy lze automatizovat a podporované aplikace, služby a zařízení ovládat prostřednictvím vestavěných integrací, nebo Macro Deck rozšířit pluginy pomocí veřejného SDK a protokolu pro pluginy.
+Deck lze uspořádat do profilů a složek a naplnit widgety, jako jsou tlačítka, posuvníky, hodiny a grafy. Další integrace přidávají pluginy z Macro Deck Store.
 
 <p align="center">
   <img src="../.github/images/deck.webp" alt="Editor decku v Macro Decku s tlačítky, hodinami, posuvníkem hlasitosti, počasím, hudebním přehrávačem a grafem využití procesoru" width="900" />
 </p>
 
-### Webová architektura
+### Webový klient
 
-Macro Deck je postaven na webové architektuře. Sestavu lze konfigurovat a ovládat z libovolného moderního prohlížeče v síti, včetně herních overlayů v prohlížeči.
+Deck se otevírá v prohlížeči na telefonu, tabletu nebo počítači. Na zařízení není potřeba nic instalovat, stačí, aby bylo ve stejné síti. Webový klient funguje i v herních overlayích v prohlížeči.
 
-Webový klient lze používat přímo jako makro panel bez instalace nativní aplikace Companion. Se zapnutým HTTPS jej lze nainstalovat také jako PWA, což je alternativa pro zařízení, pro která nativní aplikace Companion k dispozici není.
-
-K jednomu hostiteli Macro Deck se mohou připojit nativní aplikace Companion i kompatibilní hardware.
+Se zapnutým HTTPS lze webového klienta nainstalovat také jako aplikaci (PWA).
 
 ### Aplikace Companion
 
-Aplikace Companion pro Macro Deck je volitelná. Jde o nativní alternativu k webovému klientovi, která nabízí vyšší výkon a další funkce.
-
-Aplikace Companion je k dispozici za jednorázový licenční poplatek. Její koupě přímo podporuje další vývoj Macro Decku.
+Aplikace Companion je volitelná nativní aplikace pro Android a iOS. Kupuje se jednorázově a její koupě podporuje vývoj Macro Decku.
 
 | Platforma | Stažení |
 | --- | --- |
@@ -111,13 +123,7 @@ Aplikace Companion je k dispozici za jednorázový licenční poplatek. Její ko
 
 ### Ekosystém pluginů s důrazem na bezpečnost
 
-Obsah distribuovaný přes oficiální Macro Deck Store prochází před zveřejněním kontrolou. Pluginy, sady ikon, šablony a další odeslaný obsah se před přijetím kontrolují na potenciálně škodlivé chování, neočekávaný přístup k datům a další bezpečnostní rizika.
-
-Schválené balíčky jsou hostovány na infrastruktuře Macro Decku a kryptograficky podepsány Storem. Macro Deck tento podpis při instalaci ověřuje a jasně upozorní, když plugin nebo jiný balíček nepochází z důvěryhodné distribuční cesty Store.
-
-Protože Store distribuuje přímo zkontrolovaný balíček a nespoléhá na stahování řízené vývojářem, nemůže vývojář schválený balíček potichu nahradit ani upravit, aniž by znovu prošel procesem Store.
-
-Ruční instalace a vývoj pluginů třetích stran zůstávají možné, ale balíčky mimo důvěryhodnou distribuční cestu Store jsou zřetelně odlišitelné od balíčků podepsaných Storem.
+Pluginy v Macro Deck Store se před zveřejněním kontrolují a Store je podepisuje. Macro Deck podpis při instalaci pluginu ověří a před instalací nepodepsaného pluginu odjinud zobrazí upozornění.
 
 ## Vývoj pro Macro Deck
 
