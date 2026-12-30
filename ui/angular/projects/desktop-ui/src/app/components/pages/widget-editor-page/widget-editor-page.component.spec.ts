@@ -3,10 +3,16 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { ActivatedRoute, Router } from '@angular/router';
 
-import { ClockData, Folder, GridWidget, WidgetData, WidgetType } from '@macro-deck/runtime';
-import { IWidgetEditorComponent, ProfileService, ToastService, WidgetRegistryService } from '@shared';
+import { ClockData, Folder, GridWidget, StoreOperationBody, WidgetData, WidgetType } from '@macro-deck/runtime';
+import { IWidgetEditorComponent, ProfileService, ToastHostComponent, ToastService, WidgetRegistryService } from '@shared';
+import { NotificationPopupService } from '../../../shared/services/notification-popup.service';
 import { ActionCutOriginService } from '../../../services/action-cut-origin.service';
 import { FolderService, WidgetSchemaService } from '../../../services';
+import { BackupService } from '../../../services/backup.service';
+import { StoreOperationService } from '../../../services/store-operation.service';
+import { UpdateModalService } from '../../../services/update-modal.service';
+import { UpdateService } from '../../../services/update.service';
+import { SharedStoreProgressComponent } from '../../store/shared-store-progress.component';
 import { WidgetJsonEditorComponent } from '../../widgets';
 import { WidgetEditorPageComponent } from './widget-editor-page.component';
 import { provideLocalizationTesting } from '../../../../testing/localization-test-support';
@@ -1128,5 +1134,99 @@ describe('WidgetEditorPageComponent', () => {
         expect(fixture.componentInstance.hasUnsavedChanges()).toBeFalse();
       });
     });
+  });
+
+  describe('with a status overlay in the corner', () => {
+    let stage: HTMLElement;
+
+    const backingUp: StoreOperationBody = {
+      id: 'op-1', kind: 'Update', extensionKind: 'Plugin', packageId: 'app.soundbox', version: '1.0.0',
+      displayName: 'SoundBox', state: 'BackingUp', bytesDownloaded: 0, startedAt: '2026-01-01T00:00:00Z',
+      updatedAt: '2026-01-01T00:00:01Z', canRetry: false,
+    };
+
+    beforeEach(() => {
+      stage = document.createElement('div');
+      stage.style.cssText = 'position: fixed; inset: 0; display: flex; flex-direction: column;';
+      stage.innerHTML = `
+        <style>*, *::before, *::after { animation: none !important; transition: none !important; }</style>
+        <main style="flex: 1; min-height: 0;"></main>
+        <footer style="flex: none; height: var(--footer-bar-height);"></footer>`;
+      document.body.appendChild(stage);
+
+      TestBed.configureTestingModule({
+        providers: [
+          provideZonelessChangeDetection(),
+          ...provideLocalizationTesting(),
+          { provide: StoreOperationService, useValue: { all: signal([backingUp]) } },
+          { provide: BackupService, useValue: { operation: signal(null) } },
+          { provide: UpdateService, useValue: { hasBridge: false } },
+          { provide: UpdateModalService, useValue: {} },
+          { provide: NotificationPopupService, useValue: { toasts: signal([]) } },
+        ],
+      });
+    });
+
+    afterEach(() => stage.remove());
+
+    async function openEditedWidget(): Promise<ComponentFixture<WidgetEditorPageComponent>> {
+      const fixture = await createLoadedFixture();
+      // TestBed removes every element with a root id when it creates the next component.
+      fixture.nativeElement.removeAttribute('id');
+      stage.querySelector('main')!.appendChild(fixture.nativeElement);
+      editData(fixture);
+      await new Promise<void>(resolve => setTimeout(resolve, DIRTY_POLL_MS * 2));
+      await fixture.whenStable();
+      return fixture;
+    }
+
+    async function showStoreCard(): Promise<HTMLElement> {
+      const overlay = TestBed.createComponent(SharedStoreProgressComponent);
+      await overlay.whenStable();
+      return overlay.nativeElement.querySelector('.card');
+    }
+
+    async function showToast(): Promise<HTMLElement> {
+      TestBed.inject(ToastService).show('Profile exported', { durationMs: 0 });
+      const overlay = TestBed.createComponent(ToastHostComponent);
+      await overlay.whenStable();
+      return overlay.nativeElement.querySelector('.th-toast');
+    }
+
+    function distanceFromBottom(element: HTMLElement): number {
+      return window.innerHeight - element.getBoundingClientRect().bottom;
+    }
+
+    function rootLength(token: string): number {
+      const root = getComputedStyle(document.documentElement);
+      return parseFloat(root.getPropertyValue(token)) * parseFloat(root.fontSize);
+    }
+
+    for (const [name, show] of [['store progress card', showStoreCard], ['toast', showToast]] as const) {
+      it(`keeps the Save button clear of the ${name}`, async () => {
+        const fixture = await openEditedWidget();
+        const overlay = await show();
+
+        const save: HTMLElement = fixture.nativeElement.querySelector('.editor-save-fab');
+        expect(getComputedStyle(save).visibility).toBe('visible');
+        expect(distanceFromBottom(save)).toBeCloseTo(rootLength('--footer-bar-height') + rootLength('--space-5'), 0);
+        expect(overlay.getBoundingClientRect().bottom).toBeLessThanOrEqual(save.getBoundingClientRect().top);
+      });
+
+      it(`leaves the ${name} in the corner while a dialog covers the editor`, async () => {
+        const fixture = await openEditedWidget();
+        const overlay = await show();
+
+        void fixture.componentInstance.confirmNavigation();
+        await fixture.whenStable();
+
+        expect(fixture.nativeElement.querySelector('shared-confirmation-modal')).toBeTruthy();
+        expect(distanceFromBottom(overlay)).toBeCloseTo(rootLength('--space-4'), 0);
+      });
+
+      it(`leaves the ${name} in the corner without an open editor`, async () => {
+        expect(distanceFromBottom(await show())).toBeCloseTo(rootLength('--space-4'), 0);
+      });
+    }
   });
 });

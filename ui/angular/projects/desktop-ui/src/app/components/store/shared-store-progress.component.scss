@@ -3,7 +3,7 @@
 :host {
   position: fixed;
   right: var(--space-4);
-  bottom: var(--space-4);
+  bottom: var(--corner-overlay-bottom);
   z-index: var(--z-toast);
   pointer-events: none;
 }

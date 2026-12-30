@@ -1,7 +1,7 @@
 .th {
   position: fixed;
   right: var(--space-4);
-  bottom: var(--space-4);
+  bottom: var(--corner-overlay-bottom);
   left: auto;
   z-index: var(--z-toast);
   display: flex;

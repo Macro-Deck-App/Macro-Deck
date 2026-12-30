@@ -19,6 +19,15 @@ body {
   overscroll-behavior: none;
 }
 
+:root {
+  --corner-overlay-bottom: var(--space-4);
+}
+
+// Overlays paint above dialogs too, so they only make room for the Save button while no dialog is open.
+:root:has(.editor-save-fab):not(:has(.modal-overlay)) {
+  --corner-overlay-bottom: calc(var(--footer-bar-height) + var(--space-5) + var(--control-height-lg) + var(--space-2));
+}
+
 // App-only assets that aren't shared with the web client.
 .logo-icon {
   background: url("../public/images/logo.png") no-repeat center center / contain;

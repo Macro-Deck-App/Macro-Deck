@@ -130,8 +130,8 @@
 /* Home-Assistant-style floating save action, bottom right. */
 .editor-save-fab {
   position: absolute;
-  right: 1.25rem;
-  bottom: 1.25rem;
+  right: var(--space-5);
+  bottom: var(--space-5);
   filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.4));
   transform: translateY(0);
   /* `visibility` at 0s here so showing takes effect at once; the hidden rule delays it instead. */
@@ -150,7 +150,7 @@
  * button out of the tab order, and it flips only once the slide-out has played.
  */
 .editor-save-fab--hidden {
-  transform: translateY(calc(100% + 1.25rem));
+  transform: translateY(calc(100% + var(--space-5)));
   visibility: hidden;
   pointer-events: none;
   transition:

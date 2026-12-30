@@ -147,6 +147,7 @@
    * neighbour again (issue #346) - see the control-size mixin.
    */
   --control-height: 2.375rem;   /* 38px */
+  --control-height-lg: 2.75rem;   /* 44px */
 
   /*
    * Height for a *standalone* icon button - toolbars, the top status bar, notification /
