@@ -182,8 +182,40 @@ internal sealed class DiscordIntegrationTests
 			await Task.Delay(10);
 		}
 
-		signal.DrainDefinitionsFor(DiscordIntegration.IntegrationId, VariableRefreshLane.Eager);
+		await DrainConnectRefreshAsync(integration, signal, deadline);
 		return integration;
+	}
+
+	private static async Task DrainConnectRefreshAsync(
+		DiscordIntegration integration,
+		VariableRefreshSignal signal,
+		DateTime deadline)
+	{
+		var pending = new HashSet<string>(StringComparer.Ordinal);
+		foreach (var id in integration.Variables.Select(variable => variable.ResolvedId).OfType<string>())
+		{
+			if ((await integration.ReadAsync(id)).Value is not null)
+			{
+				pending.Add(id);
+			}
+		}
+
+		// The connection publishes its new state before it requests the refresh, so the request may still be due.
+		while (true)
+		{
+			pending.ExceptWith(signal.DrainDefinitionsFor(DiscordIntegration.IntegrationId, VariableRefreshLane.Eager));
+			if (pending.Count == 0)
+			{
+				return;
+			}
+
+			if (DateTime.UtcNow > deadline)
+			{
+				Assert.Fail($"Connecting never requested a refresh of {string.Join(", ", pending)}");
+			}
+
+			await Task.Delay(10);
+		}
 	}
 
 	[Test]
