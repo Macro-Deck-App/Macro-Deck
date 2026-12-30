@@ -67,7 +67,8 @@ fi
 for lib in "${libs[@]}"; do
 	echo "Removing ${lib#"$appdir"/}"
 done
-find "$appdir" -name 'libwayland*' -delete
+# Images that keep /usr/share/doc also get libwayland* directories bundled, which -delete cannot remove.
+find "$appdir" -name 'libwayland*' -prune -exec rm -rf {} +
 
 mapfile -t manifests < <(find "$appdir" -path '*/host/install-manifest.json')
 if [ "${#manifests[@]}" -gt 1 ]; then
