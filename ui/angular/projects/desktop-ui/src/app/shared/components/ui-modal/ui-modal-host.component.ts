@@ -193,10 +193,11 @@ export class UiModalHostComponent {
 
     this.modalId.set(null);
     this.title.set(null);
+
+    // Settled before the session closes: the host cancels a modal whose session ends unanswered.
+    void this.api.completeUiModal({ modalId: id, cancelled, value });
     this.handle()?.close();
     this.handle.set(null);
-
-    void this.api.completeUiModal({ modalId: id, cancelled, value });
   }
 
   // Same reason as a folder view: the widget profile has no pixel unit, so the box has to be measured.
