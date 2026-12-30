@@ -130,6 +130,7 @@ internal sealed class IntegrationLifecycleHostedService(
 		var musicPlayers = services.GetService<RemoteMusicPlayerApi>();
 		var locale = services.GetService<RemoteLocaleApi>();
 		var widgets = services.GetService<RemoteWidgetApi>();
+		var theme = services.GetService<RemoteThemeApi>();
 		try
 		{
 			// Before ShutdownAsync: an integration disposing its registrations there must not hand
@@ -140,6 +141,7 @@ internal sealed class IntegrationLifecycleHostedService(
 			musicPlayers?.ReleaseLifecycleHandlers();
 			locale?.ReleaseLifecycleHandlers();
 			widgets?.ReleaseLifecycleHandlers();
+			theme?.ReleaseLifecycleHandlers();
 			await ReleaseVideoStreamsAsync(videoStreams => videoStreams.ReleaseAllAsync(true));
 
 			if (_initialized.Count > 0)

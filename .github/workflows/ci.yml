@@ -346,6 +346,10 @@ jobs:
         working-directory: ui/angular
         run: npm run test:cursors
 
+      - name: Theme colors
+        working-directory: ui/angular
+        run: npm run test:theme-colors
+
       - name: Release feed script tests
         run: node --test ci/scripts/*.test.mjs
 

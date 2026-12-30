@@ -122,7 +122,7 @@
   margin: 0;
   color: var(--color-text-secondary);
   font-size: var(--text-base);
-  line-height: var(--leading-relaxed);
+  line-height: var(--leading-normal);
 }
 
 .plugin-install-warning,
@@ -134,7 +134,7 @@
   padding: var(--space-3);
   border-radius: var(--radius-md);
   font-size: var(--text-base);
-  line-height: var(--leading-relaxed);
+  line-height: var(--leading-normal);
 
   span {
     font-size: inherit;
@@ -185,7 +185,7 @@
     padding-inline-start: var(--space-2);
     border-inline-start: 2px solid transparent;
     font-size: var(--text-base);
-    line-height: var(--leading-relaxed);
+    line-height: var(--leading-normal);
     overflow-wrap: anywhere;
 
     &.is-warn {
@@ -206,7 +206,7 @@
   margin: 0;
   color: var(--color-text-secondary);
   font-size: var(--text-base);
-  line-height: var(--leading-relaxed);
+  line-height: var(--leading-normal);
 }
 
 .plugin-install-consent {
@@ -215,7 +215,7 @@
   align-items: flex-start;
   color: var(--color-text-secondary);
   font-size: var(--text-base);
-  line-height: var(--leading-relaxed);
+  line-height: var(--leading-normal);
   cursor: default;
 
   input {

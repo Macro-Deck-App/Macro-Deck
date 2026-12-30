@@ -64,6 +64,8 @@ internal sealed class HostStateCache
 
 	public event Action? KeyboardLayoutChanged;
 
+	public event Action? ThemeChanged;
+
 	public event Action? WidgetsChanged;
 
 	/// <summary>Applies one <c>host.state</c> push, replacing whatever was cached for its API.</summary>
@@ -140,6 +142,16 @@ internal sealed class HostStateCache
 			if (ApplyRevisioned(api, payload.Data))
 			{
 				KeyboardLayoutChanged?.Invoke();
+			}
+
+			return;
+		}
+
+		if (string.Equals(api, Protocol.Callbacks.HostApis.Theme, StringComparison.Ordinal))
+		{
+			if (ApplyRevisioned(api, payload.Data))
+			{
+				ThemeChanged?.Invoke();
 			}
 
 			return;

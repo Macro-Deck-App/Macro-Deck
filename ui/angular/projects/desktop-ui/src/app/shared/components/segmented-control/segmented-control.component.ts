@@ -55,6 +55,7 @@ export interface SegmentedOption {
       <button
         type="button"
         class="seg-option"
+        [disabled]="disabled"
         [class.icon-only]="option.icon && !option.label"
         [class.active]="!option.link && option.value === value"
         [class.seg-link]="option.link"
@@ -89,6 +90,7 @@ export class SegmentedControlComponent implements OnChanges, AfterViewInit {
   @Input() ariaLabel = '';
   @Input() stretch = false;
   @Input() tablist = false;
+  @Input() disabled = false;
   @Input() idPrefix?: string;
 
   @Output() valueChange = new EventEmitter<string>();

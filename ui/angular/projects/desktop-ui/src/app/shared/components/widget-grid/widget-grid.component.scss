@@ -8,7 +8,11 @@
   user-select: none;
   // Default: the active theme's surface color (dark grey / white). A custom
   // deck background is applied inline and overrides this in both themes.
-  background: var(--color-bg-primary);
+  background-image: var(--theme-image-deck, none);
+  background-position: center;
+  background-size: var(--theme-image-deck-size, auto);
+  background-repeat: var(--theme-image-deck-repeat, repeat);
+  background-color: var(--color-bg-primary);
   // Animate background changes (custom colour picks and theme switches).
   transition: background-color var(--transition-slow);
 }
@@ -47,6 +51,15 @@
 .empty-cell.edit-mode.outline-only:not(.drop-target) {
   background-color: transparent;
   border-style: dashed;
+}
+
+:host-context(.theme-empty-tiles-solid) .empty-cell:not(.transparent, .occupied, .drop-target, .outline-only, :hover),
+:host-context(.theme-empty-tiles-solid) .empty-cell:not(.transparent, .occupied, .drop-target, .edit-mode) {
+  background-color: var(--color-bg-tile);
+}
+
+:host-context(.theme-empty-tiles-solid) .empty-cell:not(.edit-mode, .drop-target) {
+  border-color: transparent;
 }
 
 .empty-cell.occupied {

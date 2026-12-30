@@ -14,6 +14,7 @@ public interface IMacroDeckPaths
 	string IconPacksDirectory { get; }
 	string IconStagingDirectory { get; }
 	string FontsDirectory { get; }
+	string ThemesDirectory { get; }
 	string DatabasePath { get; }
 	string ConfigDirectory { get; }
 	string LogsDirectory { get; }

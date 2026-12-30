@@ -5,6 +5,7 @@ import { AppStrings } from '@macro-deck/runtime';
 import { LocalizationService, ToastService } from '@shared';
 import { ArchiveDropKind, archiveDropKind } from '../domain/archive-drop.util';
 import { IconPackService } from './icon-pack.service';
+import { ThemeLibraryService } from './theme-library.service';
 import { shellBridge } from '../util/shell-bridge';
 
 export interface PendingFileOpen {
@@ -16,6 +17,7 @@ export interface PendingFileOpen {
 export class FileOpenService {
   private readonly router = inject(Router);
   private readonly iconPacks = inject(IconPackService);
+  private readonly themes = inject(ThemeLibraryService);
   private readonly toasts = inject(ToastService);
   private readonly localization = inject(LocalizationService);
 
@@ -63,6 +65,12 @@ export class FileOpenService {
 
       if (kind === 'iconPack') {
         await this.importIconPack(path);
+        continue;
+      }
+
+      if (kind === 'theme') {
+        await this.router.navigate(['/library/themes']);
+        await this.themes.importFromPath(path);
         continue;
       }
 

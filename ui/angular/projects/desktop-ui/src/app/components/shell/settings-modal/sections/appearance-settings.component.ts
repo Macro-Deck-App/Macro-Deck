@@ -1,8 +1,11 @@
-import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, linkedSignal, signal, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { AppStrings, parseColor, ThemeMode } from '@macro-deck/runtime';
-import { ButtonComponent, ColorPaletteService, OverlayPanelComponent, DEFAULT_ACCENT_COLOR, LocalizationService, MAX_PALETTE_COLORS, SegmentedControlComponent, SegmentedOption, SettingsRowComponent, SettingsSectionComponent, ThemeService, TranslatePipe } from '@shared';
+import { ButtonComponent, ColorPaletteService, OverlayPanelComponent, LocalizationService, MAX_PALETTE_COLORS, SegmentedControlComponent, SegmentedOption, SettingsRowComponent, SettingsSectionComponent, ThemeService, TranslatePipe } from '@shared';
 import { FontService } from '../../../../services/font.service';
+import { SettingsModalService } from '../../../../services/settings-modal.service';
+import { ThemeLibraryService } from '../../../../services/theme-library.service';
 import { ColorPickerComponent, paletteColorLabel } from '../../../forms/color-picker/color-picker.component';
 import { SelectComponent, SelectOption } from '../../../forms/select/select.component';
 import { EmptyStateComponent } from '../../../feedback/empty-state/empty-state.component';
@@ -22,11 +25,19 @@ export class AppearanceSettingsComponent {
   private readonly localization = inject(LocalizationService);
   private readonly fonts = inject(FontService);
   private readonly palette = inject(ColorPaletteService);
+  private readonly themeLibrary = inject(ThemeLibraryService);
+  private readonly settingsModal = inject(SettingsModalService);
+  private readonly router = inject(Router);
 
   readonly themeMode = this.themeService.themeMode;
   readonly accentColor = this.themeService.accentEditorValue;
-  readonly fontFamily = this.themeService.fontFamily;
-  readonly defaultAccent = DEFAULT_ACCENT_COLOR;
+  readonly themeModeFixed = this.themeService.themeModeFixed;
+  readonly fontFamily = this.themeService.fontFamilyOverride;
+  readonly defaultAccent = this.themeService.defaultAccentColor;
+  private readonly activeThemeId = computed(() => this.themeService.theme()?.id ?? null);
+  readonly selectedThemeId = linkedSignal(() => this.activeThemeId());
+  readonly themeSelectOptions = computed<SelectOption[]>(() =>
+    this.themeLibrary.themes().map(theme => ({ value: theme.id, label: theme.name })));
   readonly paletteColors = this.palette.colors;
   readonly paletteDraft = signal('#22c55e');
   readonly isAdding = signal(false);
@@ -52,12 +63,28 @@ export class AppearanceSettingsComponent {
   ]);
 
   readonly fontOptions = computed<SelectOption[]>(() => [
-    { value: '', label: this.localization.translateKey(AppStrings.Settings.Appearance.FontSystemDefault) },
+    {
+      value: '',
+      label: this.localization.translateKey(this.themeService.themeNamesFont()
+        ? AppStrings.Settings.Appearance.FontThemeDefault
+        : AppStrings.Settings.Appearance.FontSystemDefault),
+    },
     ...this.fonts.systemFamilies().map(({ family }) => ({ value: family, label: family })),
   ]);
 
   constructor() {
     void this.fonts.loadSystemFonts();
+    void this.themeLibrary.load();
+  }
+
+  async onThemeChange(themeId: string): Promise<void> {
+    this.selectedThemeId.set(themeId);
+    if (!(await this.themeLibrary.use(themeId))) this.selectedThemeId.set(this.activeThemeId());
+  }
+
+  openThemeLibrary(): void {
+    this.settingsModal.close();
+    void this.router.navigateByUrl('/library/themes');
   }
 
   selectMode(mode: string): void {

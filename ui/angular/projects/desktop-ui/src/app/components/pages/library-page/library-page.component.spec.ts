@@ -1,4 +1,4 @@
-import { Component, provideZonelessChangeDetection, ChangeDetectionStrategy } from '@angular/core';
+import { Component, provideZonelessChangeDetection, ChangeDetectionStrategy, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router, RouterOutlet, provideRouter } from '@angular/router';
 import { Subject } from 'rxjs';
@@ -6,6 +6,7 @@ import { AppStrings } from '@macro-deck/runtime';
 import { ApiService } from '@shared';
 import { LIBRARY_CONTENT_TYPES } from '../../../domain/library-content-type';
 import { bundledTranslator, provideLocalizationTesting } from '../../../../testing/localization-test-support';
+import { themeInfo } from '../../../../testing/theme-test-support';
 import { routes } from '../../../app.routes';
 
 @Component({
@@ -21,7 +22,12 @@ describe('LibraryPageComponent', () => {
   let router: Router;
 
   beforeEach(() => {
-    const apiSpy = jasmine.createSpyObj<ApiService>('ApiService', ['getIconPacks', 'getUserFonts', 'onNotification']);
+    const apiSpy = jasmine.createSpyObj<ApiService>('ApiService', [
+      'getIconPacks', 'getUserFonts', 'getThemes', 'getAppearanceSettings', 'getSystemFonts', 'onNotification',
+    ], { connectionStateSignal: signal('disconnected') });
+    apiSpy.getThemes.and.resolveTo({ themes: [themeInfo({ name: 'Sunset' })] });
+    apiSpy.getAppearanceSettings.and.rejectWith(new Error('offline'));
+    apiSpy.getSystemFonts.and.resolveTo({ faces: [] });
     apiSpy.getIconPacks.and.resolveTo({ packs: [] });
     apiSpy.getUserFonts.and.resolveTo({ fonts: [] });
     apiSpy.onNotification.and.callFake(() => new Subject());
@@ -78,6 +84,14 @@ describe('LibraryPageComponent', () => {
     expect(text()).toContain(bundledTranslator(AppStrings.Library.Fonts.EmptyTitle));
     const active = fixture.nativeElement.querySelector('.seg-option.active') as HTMLElement | null;
     expect(active?.textContent!.trim()).toBe(bundledTranslator(AppStrings.Nav.Fonts));
+  });
+
+  it('shows the installed themes under themes', async () => {
+    await open('/library/themes');
+
+    expect(fixture.nativeElement.querySelector('.theme-name').textContent.trim()).toBe('Sunset');
+    const active = fixture.nativeElement.querySelector('.seg-option.active') as HTMLElement | null;
+    expect(active?.textContent!.trim()).toBe(bundledTranslator(AppStrings.Nav.Themes));
   });
 
   it('marks the shown content type as the current one', async () => {

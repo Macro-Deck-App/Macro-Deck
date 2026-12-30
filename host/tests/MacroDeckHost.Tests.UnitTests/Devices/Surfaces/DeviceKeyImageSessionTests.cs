@@ -441,7 +441,7 @@ internal sealed class DeviceKeyImageSessionTests
 
 		_fixture.Preferences.Appearance = new AppearanceSettings("light", "#ff0000");
 		await new AppearanceChangedKeyImageHandler(_fixture.Service)
-			.Handle(new AppearanceChangedNotification("light", "#ff0000", string.Empty), CancellationToken.None);
+			.Handle(new AppearanceChangedNotification(_fixture.Preferences.Appearance), CancellationToken.None);
 		await SettleUntilAsync(() => Batches(deviceId).Count > 1, "The new appearance was never drawn.");
 
 		var second = Batches(deviceId)[1];

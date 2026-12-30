@@ -1,0 +1,87 @@
+@use '../../../../styles/index' as ds;
+
+:host {
+  display: contents;
+}
+
+.te-image {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+.te-image-preview {
+  width: 6rem;
+  height: 100%;
+  min-height: 4rem;
+  max-height: 8rem;
+  object-fit: cover;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.te-image-settings {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.te-icons-hint {
+  margin-top: var(--space-2);
+}
+
+.te-icons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+  gap: var(--space-1);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.te-icon {
+  position: relative;
+  min-width: 0;
+}
+
+.te-icon-choose {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  width: 100%;
+  padding: var(--space-2) var(--space-1);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--color-text-primary);
+  font: inherit;
+
+  &:hover:not(:disabled) {
+    background-color: var(--color-bg-hover);
+  }
+
+  &:focus-visible {
+    @include ds.focus-ring;
+  }
+}
+
+.te-icon-own .te-icon-choose {
+  border-color: var(--color-accent);
+}
+
+.te-icon-name {
+  @include ds.truncate;
+
+  max-width: 100%;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.te-icon-reset {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+}

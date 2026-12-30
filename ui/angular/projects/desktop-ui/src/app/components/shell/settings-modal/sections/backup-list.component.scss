@@ -45,7 +45,7 @@
 
 .bl-pending-restart {
   background-color: var(--color-accent);
-  color: var(--color-text-on-accent, #fff);
+  color: var(--color-on-accent);
 }
 
 .bl-pending-btn:disabled {
@@ -235,6 +235,6 @@
 }
 
 .bl-pager-position {
-  color: var(--text-secondary);
+  color: var(--color-text-secondary);
   font-size: 13px;
 }

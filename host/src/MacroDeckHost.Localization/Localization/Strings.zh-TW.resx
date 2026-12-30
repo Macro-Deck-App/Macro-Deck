@@ -3297,6 +3297,51 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
   <data name="Errors.TemplatePreview.RenderFailed" xml:space="preserve">
     <value>範本轉譯失敗</value>
   </data>
+  <data name="Errors.Themes.AssetsTooLarge" xml:space="preserve">
+    <value>此佈景主題的圖示與圖片總計超過 {max} MB。</value>
+  </data>
+  <data name="Errors.Themes.ImageTooLarge" xml:space="preserve">
+    <value>圖片超過 {max} MB。</value>
+  </data>
+  <data name="Errors.Themes.InvalidId" xml:space="preserve">
+    <value>佈景主題 ID 遺失或無效。請使用小寫字母、數字和連字號。</value>
+  </data>
+  <data name="Errors.Themes.InvalidImage" xml:space="preserve">
+    <value>無法使用此圖片。請選擇 PNG、JPEG、WebP 或 SVG 檔案。</value>
+  </data>
+  <data name="Errors.Themes.InvalidName" xml:space="preserve">
+    <value>佈景主題需要一個不超過 {max} 個字元的名稱。</value>
+  </data>
+  <data name="Errors.Themes.InvalidPackage" xml:space="preserve">
+    <value>佈景主題套件已損毀或不完整。</value>
+  </data>
+  <data name="Errors.Themes.InvalidSchemaVersion" xml:space="preserve">
+    <value>佈景主題的結構描述版本遺失或無效。</value>
+  </data>
+  <data name="Errors.Themes.NewerSchemaVersion" xml:space="preserve">
+    <value>此佈景主題是為較新版本的 Macro Deck 製作的。</value>
+  </data>
+  <data name="Errors.Themes.NotATheme" xml:space="preserve">
+    <value>此檔案不是 Macro Deck 佈景主題。</value>
+  </data>
+  <data name="Errors.Themes.NotApplied" xml:space="preserve">
+    <value>無法套用佈景主題。</value>
+  </data>
+  <data name="Errors.Themes.NotDeleted" xml:space="preserve">
+    <value>無法刪除佈景主題。</value>
+  </data>
+  <data name="Errors.Themes.NotSaved" xml:space="preserve">
+    <value>無法儲存佈景主題。</value>
+  </data>
+  <data name="Errors.Themes.PackageTooLarge" xml:space="preserve">
+    <value>佈景主題套件過大。</value>
+  </data>
+  <data name="Errors.Themes.ReservedId" xml:space="preserve">
+    <value>此 ID 屬於內建佈景主題。請為自訂佈景主題使用其他 ID。</value>
+  </data>
+  <data name="Errors.Themes.TooLarge" xml:space="preserve">
+    <value>佈景主題檔案超過 {max} KB。</value>
+  </data>
   <data name="Errors.Variable.LoadFailed" xml:space="preserve">
     <value>無法載入變數</value>
   </data>
@@ -15341,6 +15386,41 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
     <value>{key} 鍵（美式配置）</value>
     <comment>[key:string]</comment>
   </data>
+  <data name="Library.Page.ThemeCount.One" xml:space="preserve">
+    <value>{count} 個佈景主題</value>
+    <comment>[plural] Shown on a content type card in the library.</comment>
+  </data>
+  <data name="Library.Page.ThemeCount.Other" xml:space="preserve">
+    <value>{count} 個佈景主題</value>
+    <comment>[plural] Shown on a content type card in the library.</comment>
+  </data>
+  <data name="Library.Page.ThemesDescription" xml:space="preserve">
+    <value>Macro Deck 與網頁用戶端的外觀。</value>
+  </data>
+  <data name="Library.Themes.BuiltIn" xml:space="preserve">
+    <value>Macro Deck 內建</value>
+  </data>
+  <data name="Library.Themes.InUse" xml:space="preserve">
+    <value>使用中</value>
+  </data>
+  <data name="Library.Themes.MacroDeck2Description" xml:space="preserve">
+    <value>靈感來自 Macro Deck 2，採用灰色介面與窄側邊欄。</value>
+  </data>
+  <data name="Library.Themes.MacroDeck3Description" xml:space="preserve">
+    <value>現代 Macro Deck 的預設外觀。</value>
+  </data>
+  <data name="Library.Themes.MacroDeckClassicDescription" xml:space="preserve">
+    <value>向最初的 Macro Deck 致敬，採用灰色圖磚與細白線條。</value>
+  </data>
+  <data name="Library.Themes.OpenLibrary" xml:space="preserve">
+    <value>開啟程式庫</value>
+  </data>
+  <data name="Library.Themes.Replaced" xml:space="preserve">
+    <value>已取代佈景主題 {name}。</value>
+  </data>
+  <data name="Library.Themes.Use" xml:space="preserve">
+    <value>使用</value>
+  </data>
   <data name="Migration.CredentialChoice.EnterKeyButton" xml:space="preserve">
     <value>輸入解密金鑰</value>
   </data>
@@ -15655,6 +15735,9 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
   </data>
   <data name="Nav.Store" xml:space="preserve">
     <value>商店</value>
+  </data>
+  <data name="Nav.Themes" xml:space="preserve">
+    <value>佈景主題</value>
   </data>
   <data name="Nav.Variables" xml:space="preserve">
     <value>變數</value>
@@ -17037,6 +17120,9 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
   <data name="Settings.Appearance.FontSystemDefault" xml:space="preserve">
     <value>系統預設</value>
   </data>
+  <data name="Settings.Appearance.FontThemeDefault" xml:space="preserve">
+    <value>佈景主題預設</value>
+  </data>
   <data name="Settings.Appearance.Light" xml:space="preserve">
     <value>淺色</value>
   </data>
@@ -17067,17 +17153,38 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
   <data name="Settings.Appearance.System" xml:space="preserve">
     <value>系統</value>
   </data>
+  <data name="Settings.Appearance.ThemeDeleteConfirmHeading" xml:space="preserve">
+    <value>刪除佈景主題？</value>
+  </data>
+  <data name="Settings.Appearance.ThemeDeleteConfirmMessage" xml:space="preserve">
+    <value>佈景主題 {name} 將被刪除。如果正在使用該佈景主題，Macro Deck 會切換為預設佈景主題。</value>
+  </data>
   <data name="Settings.Appearance.ThemeDescription" xml:space="preserve">
     <value>選擇 Macro Deck 的外觀。「系統」會依循您作業系統的偏好設定。</value>
   </data>
   <data name="Settings.Appearance.ThemeHeading" xml:space="preserve">
     <value>佈景主題</value>
   </data>
+  <data name="Settings.Appearance.ThemeImported" xml:space="preserve">
+    <value>已匯入佈景主題 {name}。</value>
+  </data>
+  <data name="Settings.Appearance.ThemeImportedWithIgnoredValues" xml:space="preserve">
+    <value>已匯入佈景主題 {name}。以下值無效，將使用基礎佈景主題的值：{values}</value>
+  </data>
+  <data name="Settings.Appearance.ThemeLibraryDescription" xml:space="preserve">
+    <value>在程式庫中建立、匯入及分享佈景主題。</value>
+  </data>
   <data name="Settings.Appearance.ThemeModeDescription" xml:space="preserve">
     <value>在淺色、深色或系統設定之間切換。</value>
   </data>
   <data name="Settings.Appearance.ThemeModeLabel" xml:space="preserve">
     <value>佈景主題模式</value>
+  </data>
+  <data name="Settings.Appearance.ThemeModeUnavailable" xml:space="preserve">
+    <value>此佈景主題僅支援一種模式。</value>
+  </data>
+  <data name="Settings.Appearance.ThemeSelectDescription" xml:space="preserve">
+    <value>色彩、形狀和版面配置，套用於 Macro Deck 和所有已連線的網頁用戶端。</value>
   </data>
   <data name="Settings.Backups.BeforeHostUpdateDescription" xml:space="preserve">
     <value>安裝 Macro Deck 更新前建立安全備份。</value>
@@ -20842,6 +20949,387 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
   </data>
   <data name="TemplateBuilder.Variables" xml:space="preserve">
     <value>變數</value>
+  </data>
+  <data name="ThemeEditor.Base" xml:space="preserve">
+    <value>基於</value>
+  </data>
+  <data name="ThemeEditor.CopyName" xml:space="preserve">
+    <value>{name} 複本</value>
+  </data>
+  <data name="ThemeEditor.Create" xml:space="preserve">
+    <value>建立佈景主題</value>
+  </data>
+  <data name="ThemeEditor.DiscardMessage" xml:space="preserve">
+    <value>對此佈景主題的變更尚未儲存。</value>
+  </data>
+  <data name="ThemeEditor.Follows" xml:space="preserve">
+    <value>跟隨：{name}</value>
+  </data>
+  <data name="ThemeEditor.FontAdd" xml:space="preserve">
+    <value>新增字型</value>
+  </data>
+  <data name="ThemeEditor.FontNotInstalled" xml:space="preserve">
+    <value>此電腦未安裝</value>
+  </data>
+  <data name="ThemeEditor.FontSystem" xml:space="preserve">
+    <value>使用系統字型</value>
+  </data>
+  <data name="ThemeEditor.FontsHint" xml:space="preserve">
+    <value>將使用此電腦上安裝的第一種字型。也可以輸入此處未安裝的字型名稱。</value>
+  </data>
+  <data name="ThemeEditor.Group.Backgrounds" xml:space="preserve">
+    <value>背景</value>
+  </data>
+  <data name="ThemeEditor.Group.Borders" xml:space="preserve">
+    <value>框線</value>
+  </data>
+  <data name="ThemeEditor.Group.Chips" xml:space="preserve">
+    <value>文字中的變數和事件</value>
+  </data>
+  <data name="ThemeEditor.Group.Corners" xml:space="preserve">
+    <value>圓角</value>
+  </data>
+  <data name="ThemeEditor.Group.Icons" xml:space="preserve">
+    <value>圖示</value>
+  </data>
+  <data name="ThemeEditor.Group.Images" xml:space="preserve">
+    <value>背景圖片</value>
+  </data>
+  <data name="ThemeEditor.Group.LineHeight" xml:space="preserve">
+    <value>行高</value>
+  </data>
+  <data name="ThemeEditor.Group.Shadows" xml:space="preserve">
+    <value>陰影</value>
+  </data>
+  <data name="ThemeEditor.Group.Sizes" xml:space="preserve">
+    <value>尺寸</value>
+  </data>
+  <data name="ThemeEditor.Group.Spacing" xml:space="preserve">
+    <value>間距</value>
+  </data>
+  <data name="ThemeEditor.Group.Status" xml:space="preserve">
+    <value>狀態色彩</value>
+  </data>
+  <data name="ThemeEditor.Group.Text" xml:space="preserve">
+    <value>文字</value>
+  </data>
+  <data name="ThemeEditor.Group.TextSize" xml:space="preserve">
+    <value>文字大小</value>
+  </data>
+  <data name="ThemeEditor.Group.TextWeight" xml:space="preserve">
+    <value>文字粗細</value>
+  </data>
+  <data name="ThemeEditor.Group.ValueTypes" xml:space="preserve">
+    <value>值類型</value>
+  </data>
+  <data name="ThemeEditor.IconsHint" xml:space="preserve">
+    <value>僅使用圖片的形狀，色彩來自佈景主題。小工具會保留標準圖示。</value>
+  </data>
+  <data name="ThemeEditor.IgnoredValues" xml:space="preserve">
+    <value>Macro Deck 無法使用檔案中的這些值，儲存時會將其移除：{values}</value>
+  </data>
+  <data name="ThemeEditor.ImageChoose" xml:space="preserve">
+    <value>選擇圖片</value>
+  </data>
+  <data name="ThemeEditor.ImageFill" xml:space="preserve">
+    <value>填滿區域</value>
+  </data>
+  <data name="ThemeEditor.ImageFit" xml:space="preserve">
+    <value>符合方式</value>
+  </data>
+  <data name="ThemeEditor.ImageInLibrary" xml:space="preserve">
+    <value>程式庫中的圖片</value>
+  </data>
+  <data name="ThemeEditor.ImageRepeat" xml:space="preserve">
+    <value>並排</value>
+  </data>
+  <data name="ThemeEditor.ImageWhole" xml:space="preserve">
+    <value>完整顯示</value>
+  </data>
+  <data name="ThemeEditor.Inherited" xml:space="preserve">
+    <value>已繼承</value>
+  </data>
+  <data name="ThemeEditor.LoadFailed" xml:space="preserve">
+    <value>無法開啟佈景主題。</value>
+  </data>
+  <data name="ThemeEditor.ModeBoth" xml:space="preserve">
+    <value>深色和淺色</value>
+  </data>
+  <data name="ThemeEditor.Modes" xml:space="preserve">
+    <value>模式</value>
+  </data>
+  <data name="ThemeEditor.NewName" xml:space="preserve">
+    <value>我的佈景主題</value>
+  </data>
+  <data name="ThemeEditor.NoMatches" xml:space="preserve">
+    <value>沒有符合的設定。</value>
+  </data>
+  <data name="ThemeEditor.Pair" xml:space="preserve">
+    <value>{subject}：{part}</value>
+  </data>
+  <data name="ThemeEditor.Part.Background" xml:space="preserve">
+    <value>背景</value>
+  </data>
+  <data name="ThemeEditor.Part.Border" xml:space="preserve">
+    <value>框線</value>
+  </data>
+  <data name="ThemeEditor.Part.Color" xml:space="preserve">
+    <value>色彩</value>
+  </data>
+  <data name="ThemeEditor.Part.Hover" xml:space="preserve">
+    <value>指標停留</value>
+  </data>
+  <data name="ThemeEditor.Part.Text" xml:space="preserve">
+    <value>文字</value>
+  </data>
+  <data name="ThemeEditor.Part.TextOnTop" xml:space="preserve">
+    <value>上方文字</value>
+  </data>
+  <data name="ThemeEditor.PreviewFailed" xml:space="preserve">
+    <value>無法更新預覽。</value>
+  </data>
+  <data name="ThemeEditor.PreviewHint" xml:space="preserve">
+    <value>預覽會顯示此佈景主題的強調色和字型。儲存後會重新使用自訂的強調色和字型。</value>
+  </data>
+  <data name="ThemeEditor.PreviewMode" xml:space="preserve">
+    <value>預覽模式</value>
+  </data>
+  <data name="ThemeEditor.Redo" xml:space="preserve">
+    <value>重做</value>
+  </data>
+  <data name="ThemeEditor.ReplaceIcon" xml:space="preserve">
+    <value>取代圖示 {name}</value>
+  </data>
+  <data name="ThemeEditor.ResetValue" xml:space="preserve">
+    <value>使用繼承的值</value>
+  </data>
+  <data name="ThemeEditor.Role.BorderNormal" xml:space="preserve">
+    <value>一般</value>
+  </data>
+  <data name="ThemeEditor.Role.BorderStrong" xml:space="preserve">
+    <value>加強</value>
+  </data>
+  <data name="ThemeEditor.Role.Controls" xml:space="preserve">
+    <value>輸入欄位</value>
+  </data>
+  <data name="ThemeEditor.Role.Dialogs" xml:space="preserve">
+    <value>對話方塊和選單</value>
+  </data>
+  <data name="ThemeEditor.Role.Error" xml:space="preserve">
+    <value>錯誤</value>
+  </data>
+  <data name="ThemeEditor.Role.Events" xml:space="preserve">
+    <value>事件</value>
+  </data>
+  <data name="ThemeEditor.Role.Footer" xml:space="preserve">
+    <value>狀態列</value>
+  </data>
+  <data name="ThemeEditor.Role.Header" xml:space="preserve">
+    <value>標題列</value>
+  </data>
+  <data name="ThemeEditor.Role.Highlight" xml:space="preserve">
+    <value>醒目提示的區域</value>
+  </data>
+  <data name="ThemeEditor.Role.Hover" xml:space="preserve">
+    <value>指標停留</value>
+  </data>
+  <data name="ThemeEditor.Role.Page" xml:space="preserve">
+    <value>頁面</value>
+  </data>
+  <data name="ThemeEditor.Role.Panels" xml:space="preserve">
+    <value>側邊面板</value>
+  </data>
+  <data name="ThemeEditor.Role.Resource" xml:space="preserve">
+    <value>資源</value>
+  </data>
+  <data name="ThemeEditor.Role.Scrim" xml:space="preserve">
+    <value>對話方塊後方的變暗</value>
+  </data>
+  <data name="ThemeEditor.Role.Success" xml:space="preserve">
+    <value>成功</value>
+  </data>
+  <data name="ThemeEditor.Role.Surface" xml:space="preserve">
+    <value>卡片和清單</value>
+  </data>
+  <data name="ThemeEditor.Role.System" xml:space="preserve">
+    <value>系統</value>
+  </data>
+  <data name="ThemeEditor.Role.TextMain" xml:space="preserve">
+    <value>主要文字</value>
+  </data>
+  <data name="ThemeEditor.Role.TextMuted" xml:space="preserve">
+    <value>弱化文字</value>
+  </data>
+  <data name="ThemeEditor.Role.TextSecondary" xml:space="preserve">
+    <value>次要文字</value>
+  </data>
+  <data name="ThemeEditor.Role.Tiles" xml:space="preserve">
+    <value>Deck 圖磚</value>
+  </data>
+  <data name="ThemeEditor.Role.Variables" xml:space="preserve">
+    <value>變數</value>
+  </data>
+  <data name="ThemeEditor.Role.Warning" xml:space="preserve">
+    <value>警告</value>
+  </data>
+  <data name="ThemeEditor.Saved" xml:space="preserve">
+    <value>佈景主題 {name} 已儲存並正在使用。</value>
+  </data>
+  <data name="ThemeEditor.SavedNotApplied" xml:space="preserve">
+    <value>佈景主題已儲存，但無法套用。再次儲存即可重試。</value>
+  </data>
+  <data name="ThemeEditor.SavedWithoutValues" xml:space="preserve">
+    <value>佈景主題 {name} 已儲存，但不包含下列值：{values}</value>
+  </data>
+  <data name="ThemeEditor.Search" xml:space="preserve">
+    <value>篩選設定</value>
+  </data>
+  <data name="ThemeEditor.Shadow.AddLayer" xml:space="preserve">
+    <value>新增圖層</value>
+  </data>
+  <data name="ThemeEditor.Shadow.Blur" xml:space="preserve">
+    <value>模糊</value>
+  </data>
+  <data name="ThemeEditor.Shadow.Horizontal" xml:space="preserve">
+    <value>水平位移</value>
+  </data>
+  <data name="ThemeEditor.Shadow.Layer" xml:space="preserve">
+    <value>圖層 {number}</value>
+  </data>
+  <data name="ThemeEditor.Shadow.Menus" xml:space="preserve">
+    <value>選單</value>
+  </data>
+  <data name="ThemeEditor.Shadow.None" xml:space="preserve">
+    <value>無陰影</value>
+  </data>
+  <data name="ThemeEditor.Shadow.Overlays" xml:space="preserve">
+    <value>浮層</value>
+  </data>
+  <data name="ThemeEditor.Shadow.RemoveLayer" xml:space="preserve">
+    <value>移除圖層</value>
+  </data>
+  <data name="ThemeEditor.Shadow.Spread" xml:space="preserve">
+    <value>擴散</value>
+  </data>
+  <data name="ThemeEditor.Shadow.Vertical" xml:space="preserve">
+    <value>垂直位移</value>
+  </data>
+  <data name="ThemeEditor.Size.Bold" xml:space="preserve">
+    <value>粗體</value>
+  </data>
+  <data name="ThemeEditor.Size.CompactControlHeight" xml:space="preserve">
+    <value>精簡按鈕和欄位</value>
+  </data>
+  <data name="ThemeEditor.Size.ControlHeight" xml:space="preserve">
+    <value>按鈕和欄位</value>
+  </data>
+  <data name="ThemeEditor.Size.ExtraLarge" xml:space="preserve">
+    <value>特大</value>
+  </data>
+  <data name="ThemeEditor.Size.ExtraSmall" xml:space="preserve">
+    <value>特小</value>
+  </data>
+  <data name="ThemeEditor.Size.Large" xml:space="preserve">
+    <value>大</value>
+  </data>
+  <data name="ThemeEditor.Size.Medium" xml:space="preserve">
+    <value>中</value>
+  </data>
+  <data name="ThemeEditor.Size.NavigationIcon" xml:space="preserve">
+    <value>導覽圖示</value>
+  </data>
+  <data name="ThemeEditor.Size.NavigationItemHeight" xml:space="preserve">
+    <value>導覽項目</value>
+  </data>
+  <data name="ThemeEditor.Size.NavigationWidth" xml:space="preserve">
+    <value>窄導覽列的寬度</value>
+  </data>
+  <data name="ThemeEditor.Size.Normal" xml:space="preserve">
+    <value>一般</value>
+  </data>
+  <data name="ThemeEditor.Size.Semibold" xml:space="preserve">
+    <value>半粗</value>
+  </data>
+  <data name="ThemeEditor.Size.Small" xml:space="preserve">
+    <value>小</value>
+  </data>
+  <data name="ThemeEditor.Size.Step" xml:space="preserve">
+    <value>級別 {step}</value>
+  </data>
+  <data name="ThemeEditor.Size.Tight" xml:space="preserve">
+    <value>緊密</value>
+  </data>
+  <data name="ThemeEditor.Title" xml:space="preserve">
+    <value>佈景主題編輯器</value>
+  </data>
+  <data name="ThemeEditor.Trait.Bar" xml:space="preserve">
+    <value>強調列</value>
+  </data>
+  <data name="ThemeEditor.Trait.Buttons" xml:space="preserve">
+    <value>按鈕</value>
+  </data>
+  <data name="ThemeEditor.Trait.Classic" xml:space="preserve">
+    <value>經典</value>
+  </data>
+  <data name="ThemeEditor.Trait.Collapsible" xml:space="preserve">
+    <value>可展開</value>
+  </data>
+  <data name="ThemeEditor.Trait.CurrentPage" xml:space="preserve">
+    <value>目前頁面</value>
+  </data>
+  <data name="ThemeEditor.Trait.EmptyTiles" xml:space="preserve">
+    <value>空白圖磚</value>
+  </data>
+  <data name="ThemeEditor.Trait.Flat" xml:space="preserve">
+    <value>扁平</value>
+  </data>
+  <data name="ThemeEditor.Trait.FoldersEnd" xml:space="preserve">
+    <value>在 Deck 之後</value>
+  </data>
+  <data name="ThemeEditor.Trait.FoldersStart" xml:space="preserve">
+    <value>在 Deck 之前</value>
+  </data>
+  <data name="ThemeEditor.Trait.Glow" xml:space="preserve">
+    <value>聚焦時發光</value>
+  </data>
+  <data name="ThemeEditor.Trait.ListSelection" xml:space="preserve">
+    <value>選取的清單項目</value>
+  </data>
+  <data name="ThemeEditor.Trait.Marked" xml:space="preserve">
+    <value>中性色加強調標記</value>
+  </data>
+  <data name="ThemeEditor.Trait.Navigation" xml:space="preserve">
+    <value>導覽</value>
+  </data>
+  <data name="ThemeEditor.Trait.Outlined" xml:space="preserve">
+    <value>外框</value>
+  </data>
+  <data name="ThemeEditor.Trait.Rail" xml:space="preserve">
+    <value>僅圖示</value>
+  </data>
+  <data name="ThemeEditor.Trait.Raised" xml:space="preserve">
+    <value>浮起</value>
+  </data>
+  <data name="ThemeEditor.Trait.Segments" xml:space="preserve">
+    <value>選項列</value>
+  </data>
+  <data name="ThemeEditor.Trait.Solid" xml:space="preserve">
+    <value>填滿</value>
+  </data>
+  <data name="ThemeEditor.Trait.Subtle" xml:space="preserve">
+    <value>淡化</value>
+  </data>
+  <data name="ThemeEditor.Trait.Switches" xml:space="preserve">
+    <value>開關</value>
+  </data>
+  <data name="ThemeEditor.Trait.Tinted" xml:space="preserve">
+    <value>著色</value>
+  </data>
+  <data name="ThemeEditor.Trait.Underlined" xml:space="preserve">
+    <value>底線</value>
+  </data>
+  <data name="ThemeEditor.Undo" xml:space="preserve">
+    <value>復原</value>
   </data>
   <data name="Ui.List.JumpToLatest" xml:space="preserve">
     <value>跳到最新</value>

@@ -28,6 +28,8 @@ public class MacroDeckPaths : IMacroDeckPaths
 
 	public string FontsDirectory => Path.Combine(DataDirectory, "fonts");
 
+	public string ThemesDirectory => Path.Combine(DataDirectory, "themes");
+
 	public string DatabasePath => Path.Combine(DataRootDirectory, "database.db");
 
 	public string ConfigDirectory => Path.Combine(DataRootDirectory, "config");
@@ -94,6 +96,7 @@ public class MacroDeckPaths : IMacroDeckPaths
 		Directory.CreateDirectory(IconPacksDirectory);
 		Directory.CreateDirectory(IconStagingDirectory);
 		Directory.CreateDirectory(FontsDirectory);
+		Directory.CreateDirectory(ThemesDirectory);
 		Directory.CreateDirectory(ConfigDirectory);
 		Directory.CreateDirectory(LogsDirectory);
 		Directory.CreateDirectory(KeysDirectory);

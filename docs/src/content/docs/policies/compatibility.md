@@ -350,6 +350,11 @@ What did **not** need a major:
   default interface member answering `UnavailableKeyboardLayout.Instance` (no layout known), so an existing
   implementation keeps compiling. Its values come from the push-only `keyboard-layout` host API; an older host
   pushes nothing and an older SDK ignores the push.
+- [Reading the theme](/ui/concepts/theming/#reading-the-theme) added `IIntegrationContext.Theme`, a default interface
+  member answering `UnsupportedThemeApi.Instance` (no theme known), so an existing implementation keeps compiling and
+  loading, and the push-only `theme` host API, all within major `3`. An older host pushes nothing, so `Current` stays
+  `null` and the event never fires; an older SDK ignores the push. The names in `ThemeColorNames`, `ThemeMetricNames`
+  and `ThemeLayoutNames` are additive and keep their meaning; the values belong to the user's theme and can be anything.
 - `XkbNames` (`MacroDeck.Sdk.Input`) is a new SDK helper that needs no host support. Its keysym names,
   including the `U` form for a Unicode keysym without a name, and its trigger format are part of the
   contract: a name it returns for a key or keysym does not change.

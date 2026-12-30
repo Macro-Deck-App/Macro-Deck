@@ -1,0 +1,97 @@
+<div
+  class="themes-page"
+  sharedFileDrop
+  (filesDropped)="library.import($event)"
+  sharedShellDropTarget
+  [dropKinds]="['theme']"
+  (shellDropped)="importDropped($event)">
+  <header class="themes-header">
+    <div>
+      <h1 class="themes-title">{{ 'macrodeck.app:Nav.Themes' | translate }}</h1>
+      <p class="themes-subtitle">{{ 'macrodeck.app:Library.Page.ThemesDescription' | translate }}</p>
+    </div>
+    <div class="themes-header-actions">
+      <shared-button variant="secondary" [disabled]="library.isImporting()" (click)="fileInput.click()">
+        <span class="icon icon-upload icon-sm" aria-hidden="true"></span>
+        {{ 'macrodeck:Common.Import' | translate }}
+      </shared-button>
+      <shared-button variant="primary" (click)="editor.createFromActive()">
+        <span class="icon icon-plus icon-sm" aria-hidden="true"></span>
+        {{ 'macrodeck.app:ThemeEditor.Create' | translate }}
+      </shared-button>
+    </div>
+  </header>
+
+  <ul class="theme-cards">
+    @for (theme of library.themes(); track theme.id) {
+      @let active = theme.id === activeThemeId();
+      <li class="theme-card" [class.active]="active" [attr.aria-labelledby]="'theme-name-' + theme.id">
+        <app-theme-swatch [theme]="theme" />
+        <div class="theme-text">
+          <div class="theme-heading">
+            <h2 class="theme-name" [id]="'theme-name-' + theme.id">{{ theme.name }}</h2>
+            @if (theme.id === defaultThemeId) {
+              <span class="theme-tag">{{ 'macrodeck.app:IconPacks.DefaultTag' | translate }}</span>
+            }
+          </div>
+          <p class="theme-origin">{{ origin(theme) }}</p>
+          @if (theme.description) {
+            <p class="theme-description">{{ theme.description | localizedText }}</p>
+          }
+        </div>
+        <div class="theme-actions">
+          @if (active) {
+            <span class="theme-active">
+              <span class="icon icon-check icon-sm" aria-hidden="true"></span>
+              {{ 'macrodeck.app:Library.Themes.InUse' | translate }}
+            </span>
+          } @else {
+            <shared-button
+              variant="secondary"
+              size="compact"
+              [disabled]="applyingThemeId() !== null"
+              (click)="use(theme)">
+              {{ 'macrodeck.app:Library.Themes.Use' | translate }}
+            </shared-button>
+          }
+          <span class="theme-actions-gap"></span>
+          @for (action of actions(); track action.icon) {
+            @if (action.builtIn || !theme.builtIn) {
+              <shared-button
+                variant="ghost"
+                size="icon-compact"
+                [ariaLabel]="action.label"
+                [title]="action.label"
+                (click)="action.run(theme)">
+                <span class="icon icon-sm" [class]="'icon-' + action.icon" aria-hidden="true"></span>
+              </shared-button>
+            }
+          }
+        </div>
+      </li>
+    }
+  </ul>
+
+  <div class="drop-hint" aria-hidden="true">
+    <span class="icon icon-download icon-2xl"></span>
+    <span>{{ 'macrodeck:Common.Import' | translate }}</span>
+  </div>
+</div>
+
+<input
+  #fileInput
+  type="file"
+  hidden
+  multiple
+  accept=".macroDeckTheme,.macrodecktheme,.json"
+  (change)="importPicked(fileInput)" />
+
+@if (themePendingDeletion(); as theme) {
+  <shared-confirmation-modal
+    [heading]="'macrodeck.app:Settings.Appearance.ThemeDeleteConfirmHeading' | translate"
+    [message]="'macrodeck.app:Settings.Appearance.ThemeDeleteConfirmMessage' | translate: { name: theme.name }"
+    [confirmText]="'macrodeck:Common.Delete' | translate"
+    [danger]="true"
+    (confirm)="confirmDelete(theme)"
+    (cancel)="themePendingDeletion.set(null)" />
+}

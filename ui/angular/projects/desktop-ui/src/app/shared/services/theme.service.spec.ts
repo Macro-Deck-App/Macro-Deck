@@ -2,6 +2,7 @@ import { provideZonelessChangeDetection, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Observable, Subject } from 'rxjs';
 import { ApiService, ConnectionState } from '../transport';
+import { NARROW_THEME, resetThemedRoot } from '../../../testing/theme-test-support';
 import { DEFAULT_ACCENT_COLOR, DEFAULT_THEME_MODE, ThemeService, UiFontService } from './theme.service';
 
 describe('ThemeService', () => {
@@ -11,11 +12,7 @@ describe('ThemeService', () => {
 
   function resetAppearanceRoot(): void {
     localStorage.clear();
-    document.documentElement.classList.remove('light', 'dark');
-    document.documentElement.style.removeProperty('--color-accent');
-    document.documentElement.style.removeProperty('--color-accent-hover');
-    document.documentElement.style.removeProperty('--color-accent-muted');
-    document.documentElement.style.removeProperty('--font-sans');
+    resetThemedRoot();
   }
 
   afterEach(resetAppearanceRoot);
@@ -31,6 +28,7 @@ describe('ThemeService', () => {
       'onNotification',
       'getSystemFonts',
       'getFontFileUrl',
+      'getThemeAssetUrl',
     ], { connectionStateSignal: connectionState });
     apiSpy.getSystemFonts.and.resolveTo({
       faces: [{
@@ -103,6 +101,100 @@ describe('ThemeService', () => {
     } finally {
       delete window.macroDeckShell;
     }
+  });
+
+  describe('with a theme from the host', () => {
+    const themed = {
+      themeMode: 'light', accentColor: '#007BFF', fontFamily: 'Tahoma', fontFamilyOverride: '',
+      themeId: 'narrow', theme: NARROW_THEME,
+    } as const;
+    const read = (property: string) => document.documentElement.style.getPropertyValue(property);
+
+    async function load(): Promise<ThemeService> {
+      apiSpy.getAppearanceSettings.and.resolveTo(themed);
+      const service = create();
+      await service.loadFromHost();
+      TestBed.tick();
+      return service;
+    }
+
+    it('shows its values, and its one mode while keeping the wanted one', async () => {
+      const service = await load();
+
+      expect(read('--color-bg-navigation')).toBe('#202020');
+      expect(read('--color-accent-hover')).toBe('#0a0b0c');
+      expect(document.documentElement.classList).toContain('dark');
+      expect(service.themeMode()).toBe('light');
+      expect(service.themeModeFixed()).toBeTrue();
+    });
+
+    it('paints it from the cache before the host answers', async () => {
+      await load();
+      resetThemedRoot();
+      TestBed.resetTestingModule();
+      TestBed.configureTestingModule({
+        providers: [provideZonelessChangeDetection(), { provide: ApiService, useValue: apiSpy }],
+      });
+
+      create();
+      TestBed.tick();
+
+      expect(read('--color-bg-navigation')).toBe('#202020');
+    });
+
+    it('drops every value of it once the host sends a theme that cannot be read', async () => {
+      await load();
+
+      notifications.get('AppearanceChangedEvent')!
+        .next({ themeMode: 'dark', accentColor: '#2196F3', theme: { id: 'broken' } });
+      TestBed.tick();
+
+      expect(read('--color-bg-navigation')).toBe('');
+      expect(read('--radius-sm')).toBe('');
+      expect(read('--color-accent')).toBe('#2196F3');
+    });
+
+    it('does not save the font of the theme as the font of the user', async () => {
+      const service = await load();
+
+      service.setThemeMode('dark');
+
+      expect(service.fontFamily()).toBe('Tahoma');
+      expect(apiSpy.updateAppearanceSettings).toHaveBeenCalledWith(jasmine.objectContaining({ fontFamily: '' }));
+    });
+
+    it('applies a picked theme as soon as the host has accepted it', async () => {
+      const service = create();
+      apiSpy.updateAppearanceSettings.and.resolveTo(themed);
+
+      await service.selectTheme('narrow');
+      TestBed.tick();
+
+      expect(apiSpy.updateAppearanceSettings).toHaveBeenCalledWith(jasmine.objectContaining({ themeId: 'narrow' }));
+      expect(read('--color-bg-navigation')).toBe('#202020');
+    });
+
+    it('never sends the accent a theme had before it was edited as the user\'s own', async () => {
+      const service = await load();
+      apiSpy.getAppearanceSettings.and.resolveTo({ ...themed, accentColor: '#00ff00' });
+      apiSpy.updateAppearanceSettings.and.resolveTo({ ...themed, accentColor: '#00ff00' });
+
+      await service.selectTheme('narrow');
+
+      expect(apiSpy.updateAppearanceSettings.calls.mostRecent().args[0].accentColor).toBe('#00ff00');
+    });
+
+    it('gives the desktop shell the mode that is shown when the theme has only one', async () => {
+      const setAppearance = jasmine.createSpy('setAppearance').and.resolveTo();
+      window.macroDeckShell = { setAppearance } as unknown as NonNullable<Window['macroDeckShell']>;
+      try {
+        await load();
+
+        expect(setAppearance.calls.mostRecent().args).toEqual(['dark', '#007BFF']);
+      } finally {
+        delete window.macroDeckShell;
+      }
+    });
   });
 
   it('writes nothing that rescales the root font size', () => {
@@ -215,6 +307,15 @@ describe('ThemeService', () => {
     expect(service.fontFamily()).toBe('Inter');
   });
 
+  it('does not touch the stored font before the host has said what it is', () => {
+    localStorage.setItem('md.appearance.fontFamily', 'Inter');
+    const service = create();
+
+    service.setThemeMode('light');
+
+    expect(apiSpy.updateAppearanceSettings.calls.mostRecent().args[0].fontFamily).toBeUndefined();
+  });
+
   it('restores cached values for an instant pre-connection paint', () => {
     localStorage.setItem('md.appearance.themeMode', 'light');
     localStorage.setItem('md.appearance.accentColor', '#abcabc');
@@ -223,6 +324,26 @@ describe('ThemeService', () => {
 
     expect(service.themeMode()).toBe('light');
     expect(service.accentColor()).toBe('#abcabc');
+  });
+
+  it('asks the host for a picture of the theme again once the connection is back', () => {
+    const file = `${'a'.repeat(64)}.png`;
+    const requested: { src: string; onerror: (() => void) | null }[] = [];
+    spyOn(window, 'Image').and.callFake(function (this: object) {
+      requested.push(this as never);
+    } as never);
+    apiSpy.getThemeAssetUrl.and.callFake(name => `http://host/${name}`);
+    apiSpy.getAppearanceSettings.and.rejectWith(new Error('offline'));
+    const service = create();
+    service.theme.set({ ...NARROW_THEME, icons: { play: file } });
+    TestBed.tick();
+    expect(requested.map(image => image.src)).toEqual([`http://host/${file}`]);
+    requested[0].onerror!();
+
+    connectionState.set('connected');
+    TestBed.tick();
+
+    expect(requested.length).toBe(2);
   });
 
   it('reads the host colours again whenever the connection comes up', async () => {
@@ -252,5 +373,50 @@ describe('ThemeService', () => {
     const onChange = addListener.calls.mostRecent().args[0] as (event: MediaQueryListEvent) => void;
     onChange({ matches: false } as MediaQueryListEvent);
     expect(service.resolvedTheme()).toBe('light');
+  });
+
+  describe('preview', () => {
+    const stored = { ...NARROW_THEME, id: 'stored' };
+    const draft = {
+      ...NARROW_THEME,
+      id: 'preview',
+      layout: {},
+      accent: { default: { color: '#ff8800', opacity: 1 } },
+      variants: { dark: { colors: { 'background.navigation': { color: '#010203', opacity: 1 } }, elevation: {} } },
+    };
+    const read = (name: string) => document.documentElement.style.getPropertyValue(name);
+
+    it('draws the draft with its own accent and font, without storing any of it', () => {
+      const service = create();
+      service.theme.set(stored);
+      service.setAccentColor('#00ff00');
+      TestBed.tick();
+      const cached = JSON.stringify({ ...localStorage });
+
+      service.preview.set({ theme: draft, fontFamily: 'Inter', mode: 'dark' });
+      TestBed.tick();
+
+      expect(read('--color-bg-navigation')).toBe('#010203');
+      expect(read('--color-accent')).toBe('#ff8800');
+      expect(read('--font-sans')).toContain('Inter');
+      expect(service.navigationRail()).toBeFalse();
+      expect(JSON.stringify({ ...localStorage })).toBe(cached);
+      expect(service.theme()).toEqual(stored);
+    });
+
+    it('returns to the stored theme and the own accent when the preview ends', () => {
+      const service = create();
+      service.theme.set(stored);
+      service.setAccentColor('#00ff00');
+      service.preview.set({ theme: draft, fontFamily: 'Inter', mode: 'dark' });
+      TestBed.tick();
+
+      service.preview.set(null);
+      TestBed.tick();
+
+      expect(read('--color-bg-navigation')).toBe('#202020');
+      expect(read('--color-accent')).toBe('#00ff00');
+      expect(service.navigationRail()).toBeTrue();
+    });
   });
 });

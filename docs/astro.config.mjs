@@ -144,6 +144,7 @@ export default defineConfig({
 										'guide/notifications',
 										'guide/icons',
 										'guide/fonts',
+										'guide/themes',
 										'guide/devices',
 										{ label: 'Integrations and the Store', slug: 'guide/store' },
 										'guide/tips',

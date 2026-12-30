@@ -25,19 +25,21 @@ use crate::window;
 
 pub const FILE_OPEN_EVENT: &str = "file-open";
 
-pub const ARCHIVE_EXTENSIONS: [&str; 4] = [
+pub const ARCHIVE_EXTENSIONS: [&str; 5] = [
     "macrodeckprofile",
     "macrodeckfolder",
     "macrodeckwidget",
     "macrodeckiconpack",
+    "macrodecktheme",
 ];
 
-pub const OPENABLE_EXTENSIONS: [&str; 5] = [
+pub const OPENABLE_EXTENSIONS: [&str; 6] = [
     "macrodeckprofile",
     "macrodeckfolder",
     "macrodeckwidget",
     "macrodeckiconpack",
     "macrodeckplugin",
+    "macrodecktheme",
 ];
 
 #[derive(Default)]

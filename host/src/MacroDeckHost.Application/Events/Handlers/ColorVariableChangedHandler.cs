@@ -81,7 +81,7 @@ public sealed class ColorVariableChangedHandler :
 
 	public ValueTask Handle(AppearanceChangedNotification notification, CancellationToken cancellationToken)
 	{
-		_accent = new AccentSource(notification.AccentColorSource);
+		_accent = new AccentSource(notification.Appearance.AccentColorSource);
 		return ValueTask.CompletedTask;
 	}
 
@@ -214,11 +214,7 @@ public sealed class ColorVariableChangedHandler :
 		}
 
 		await scope.ServiceProvider.GetRequiredService<IMediator>()
-			.Publish(new AppearanceChangedNotification(appearance.ThemeMode,
-					appearance.AccentColor,
-					appearance.FontFamily,
-					appearance.AccentColorSource),
-				cancellationToken);
+			.Publish(new AppearanceChangedNotification(appearance), cancellationToken);
 	}
 
 	private sealed record AccentSource(string? Source);

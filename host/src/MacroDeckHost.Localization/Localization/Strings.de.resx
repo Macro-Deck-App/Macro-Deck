@@ -3297,6 +3297,51 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
   <data name="Errors.TemplatePreview.RenderFailed" xml:space="preserve">
     <value>Die Vorlage konnte nicht gerendert werden</value>
   </data>
+  <data name="Errors.Themes.AssetsTooLarge" xml:space="preserve">
+    <value>Die Symbole und Bilder dieses Designs sind zusammen größer als {max} MB.</value>
+  </data>
+  <data name="Errors.Themes.ImageTooLarge" xml:space="preserve">
+    <value>Das Bild ist größer als {max} MB.</value>
+  </data>
+  <data name="Errors.Themes.InvalidId" xml:space="preserve">
+    <value>Die ID des Designs fehlt oder ist ungültig. Verwende Kleinbuchstaben, Ziffern und Bindestriche.</value>
+  </data>
+  <data name="Errors.Themes.InvalidImage" xml:space="preserve">
+    <value>Dieses Bild kann nicht verwendet werden. Wähle eine PNG-, JPEG-, WebP- oder SVG-Datei.</value>
+  </data>
+  <data name="Errors.Themes.InvalidName" xml:space="preserve">
+    <value>Das Design braucht einen Namen mit höchstens {max} Zeichen.</value>
+  </data>
+  <data name="Errors.Themes.InvalidPackage" xml:space="preserve">
+    <value>Das Design-Paket ist beschädigt oder unvollständig.</value>
+  </data>
+  <data name="Errors.Themes.InvalidSchemaVersion" xml:space="preserve">
+    <value>Die Schemaversion des Designs fehlt oder ist ungültig.</value>
+  </data>
+  <data name="Errors.Themes.NewerSchemaVersion" xml:space="preserve">
+    <value>Dieses Design wurde für eine neuere Version von Macro Deck erstellt.</value>
+  </data>
+  <data name="Errors.Themes.NotATheme" xml:space="preserve">
+    <value>Diese Datei ist kein Macro-Deck-Design.</value>
+  </data>
+  <data name="Errors.Themes.NotApplied" xml:space="preserve">
+    <value>Das Design konnte nicht angewendet werden.</value>
+  </data>
+  <data name="Errors.Themes.NotDeleted" xml:space="preserve">
+    <value>Das Design konnte nicht gelöscht werden.</value>
+  </data>
+  <data name="Errors.Themes.NotSaved" xml:space="preserve">
+    <value>Das Design konnte nicht gespeichert werden.</value>
+  </data>
+  <data name="Errors.Themes.PackageTooLarge" xml:space="preserve">
+    <value>Das Design-Paket ist zu groß.</value>
+  </data>
+  <data name="Errors.Themes.ReservedId" xml:space="preserve">
+    <value>Diese ID gehört zu einem integrierten Design. Gib deinem Design eine eigene ID.</value>
+  </data>
+  <data name="Errors.Themes.TooLarge" xml:space="preserve">
+    <value>Die Design-Datei ist größer als {max} KB.</value>
+  </data>
   <data name="Errors.Variable.LoadFailed" xml:space="preserve">
     <value>Variablen konnten nicht geladen werden</value>
   </data>
@@ -15338,6 +15383,41 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
     <value>Taste {key} (US-Layout)</value>
     <comment>[key:string]</comment>
   </data>
+  <data name="Library.Page.ThemeCount.One" xml:space="preserve">
+    <value>{count} Design</value>
+    <comment>[plural] Shown on a content type card in the library.</comment>
+  </data>
+  <data name="Library.Page.ThemeCount.Other" xml:space="preserve">
+    <value>{count} Designs</value>
+    <comment>[plural] Shown on a content type card in the library.</comment>
+  </data>
+  <data name="Library.Page.ThemesDescription" xml:space="preserve">
+    <value>Das Aussehen von Macro Deck und dem Webclient.</value>
+  </data>
+  <data name="Library.Themes.BuiltIn" xml:space="preserve">
+    <value>In Macro Deck enthalten</value>
+  </data>
+  <data name="Library.Themes.InUse" xml:space="preserve">
+    <value>In Verwendung</value>
+  </data>
+  <data name="Library.Themes.MacroDeck2Description" xml:space="preserve">
+    <value>Inspiriert von Macro Deck 2, mit grauen Flächen und schmaler Seitenleiste.</value>
+  </data>
+  <data name="Library.Themes.MacroDeck3Description" xml:space="preserve">
+    <value>Das Standard-Aussehen des modernen Macro Deck.</value>
+  </data>
+  <data name="Library.Themes.MacroDeckClassicDescription" xml:space="preserve">
+    <value>Eine Reminiszenz an das erste Macro Deck, mit grauen Kacheln und feinen weißen Linien.</value>
+  </data>
+  <data name="Library.Themes.OpenLibrary" xml:space="preserve">
+    <value>Bibliothek öffnen</value>
+  </data>
+  <data name="Library.Themes.Replaced" xml:space="preserve">
+    <value>Das Design {name} wurde ersetzt.</value>
+  </data>
+  <data name="Library.Themes.Use" xml:space="preserve">
+    <value>Verwenden</value>
+  </data>
   <data name="Migration.CredentialChoice.EnterKeyButton" xml:space="preserve">
     <value>Entschlüsselungsschlüssel eingeben</value>
   </data>
@@ -15652,6 +15732,9 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
   </data>
   <data name="Nav.Store" xml:space="preserve">
     <value>Store</value>
+  </data>
+  <data name="Nav.Themes" xml:space="preserve">
+    <value>Designs</value>
   </data>
   <data name="Nav.Variables" xml:space="preserve">
     <value>Variablen</value>
@@ -17034,6 +17117,9 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
   <data name="Settings.Appearance.FontSystemDefault" xml:space="preserve">
     <value>Systemstandard</value>
   </data>
+  <data name="Settings.Appearance.FontThemeDefault" xml:space="preserve">
+    <value>Standard des Designs</value>
+  </data>
   <data name="Settings.Appearance.Light" xml:space="preserve">
     <value>Hell</value>
   </data>
@@ -17064,17 +17150,38 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
   <data name="Settings.Appearance.System" xml:space="preserve">
     <value>System</value>
   </data>
+  <data name="Settings.Appearance.ThemeDeleteConfirmHeading" xml:space="preserve">
+    <value>Design löschen?</value>
+  </data>
+  <data name="Settings.Appearance.ThemeDeleteConfirmMessage" xml:space="preserve">
+    <value>Das Design {name} wird gelöscht. Falls es gerade verwendet wird, wechselt Macro Deck zum Standarddesign.</value>
+  </data>
   <data name="Settings.Appearance.ThemeDescription" xml:space="preserve">
     <value>Lege fest, wie Macro Deck aussieht. „System“ folgt der Einstellung deines Betriebssystems.</value>
   </data>
   <data name="Settings.Appearance.ThemeHeading" xml:space="preserve">
     <value>Design</value>
   </data>
+  <data name="Settings.Appearance.ThemeImported" xml:space="preserve">
+    <value>Das Design {name} wurde importiert.</value>
+  </data>
+  <data name="Settings.Appearance.ThemeImportedWithIgnoredValues" xml:space="preserve">
+    <value>Das Design {name} wurde importiert. Diese Werte sind ungültig und kommen aus dem Basisdesign: {values}</value>
+  </data>
+  <data name="Settings.Appearance.ThemeLibraryDescription" xml:space="preserve">
+    <value>Erstelle, importiere und teile Designs in der Bibliothek.</value>
+  </data>
   <data name="Settings.Appearance.ThemeModeDescription" xml:space="preserve">
     <value>Wechsle zwischen Hell, Dunkel oder der Systemeinstellung.</value>
   </data>
   <data name="Settings.Appearance.ThemeModeLabel" xml:space="preserve">
     <value>Design-Modus</value>
+  </data>
+  <data name="Settings.Appearance.ThemeModeUnavailable" xml:space="preserve">
+    <value>Dieses Design unterstützt nur einen Modus.</value>
+  </data>
+  <data name="Settings.Appearance.ThemeSelectDescription" xml:space="preserve">
+    <value>Farben, Formen und Layout für Macro Deck und jeden verbundenen Web-Client.</value>
   </data>
   <data name="Settings.Backups.BeforeHostUpdateDescription" xml:space="preserve">
     <value>Vor der Installation eines Macro Deck-Updates eine Sicherungskopie erstellen.</value>
@@ -20839,6 +20946,387 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
   </data>
   <data name="TemplateBuilder.Variables" xml:space="preserve">
     <value>Variablen</value>
+  </data>
+  <data name="ThemeEditor.Base" xml:space="preserve">
+    <value>Basiert auf</value>
+  </data>
+  <data name="ThemeEditor.CopyName" xml:space="preserve">
+    <value>{name} (Kopie)</value>
+  </data>
+  <data name="ThemeEditor.Create" xml:space="preserve">
+    <value>Design erstellen</value>
+  </data>
+  <data name="ThemeEditor.DiscardMessage" xml:space="preserve">
+    <value>Deine Änderungen an diesem Design sind noch nicht gespeichert.</value>
+  </data>
+  <data name="ThemeEditor.Follows" xml:space="preserve">
+    <value>Folgt: {name}</value>
+  </data>
+  <data name="ThemeEditor.FontAdd" xml:space="preserve">
+    <value>Schrift hinzufügen</value>
+  </data>
+  <data name="ThemeEditor.FontNotInstalled" xml:space="preserve">
+    <value>Nicht auf diesem Computer installiert</value>
+  </data>
+  <data name="ThemeEditor.FontSystem" xml:space="preserve">
+    <value>Systemschrift verwenden</value>
+  </data>
+  <data name="ThemeEditor.FontsHint" xml:space="preserve">
+    <value>Verwendet wird die erste Schrift, die auf diesem Computer installiert ist. Du kannst auch den Namen einer Schrift eingeben, die hier nicht installiert ist.</value>
+  </data>
+  <data name="ThemeEditor.Group.Backgrounds" xml:space="preserve">
+    <value>Hintergründe</value>
+  </data>
+  <data name="ThemeEditor.Group.Borders" xml:space="preserve">
+    <value>Rahmen</value>
+  </data>
+  <data name="ThemeEditor.Group.Chips" xml:space="preserve">
+    <value>Variablen und Ereignisse im Text</value>
+  </data>
+  <data name="ThemeEditor.Group.Corners" xml:space="preserve">
+    <value>Abgerundete Ecken</value>
+  </data>
+  <data name="ThemeEditor.Group.Icons" xml:space="preserve">
+    <value>Symbole</value>
+  </data>
+  <data name="ThemeEditor.Group.Images" xml:space="preserve">
+    <value>Hintergrundbilder</value>
+  </data>
+  <data name="ThemeEditor.Group.LineHeight" xml:space="preserve">
+    <value>Zeilenhöhe</value>
+  </data>
+  <data name="ThemeEditor.Group.Shadows" xml:space="preserve">
+    <value>Schatten</value>
+  </data>
+  <data name="ThemeEditor.Group.Sizes" xml:space="preserve">
+    <value>Größen</value>
+  </data>
+  <data name="ThemeEditor.Group.Spacing" xml:space="preserve">
+    <value>Abstände</value>
+  </data>
+  <data name="ThemeEditor.Group.Status" xml:space="preserve">
+    <value>Statusfarben</value>
+  </data>
+  <data name="ThemeEditor.Group.Text" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="ThemeEditor.Group.TextSize" xml:space="preserve">
+    <value>Textgröße</value>
+  </data>
+  <data name="ThemeEditor.Group.TextWeight" xml:space="preserve">
+    <value>Textstärke</value>
+  </data>
+  <data name="ThemeEditor.Group.ValueTypes" xml:space="preserve">
+    <value>Wertetypen</value>
+  </data>
+  <data name="ThemeEditor.IconsHint" xml:space="preserve">
+    <value>Verwendet wird nur die Form eines Bildes, die Farbe kommt aus dem Design. Widgets behalten die Standardsymbole.</value>
+  </data>
+  <data name="ThemeEditor.IgnoredValues" xml:space="preserve">
+    <value>Diese Werte der Datei kann Macro Deck nicht verwenden. Beim Speichern werden sie entfernt: {values}</value>
+  </data>
+  <data name="ThemeEditor.ImageChoose" xml:space="preserve">
+    <value>Bild auswählen</value>
+  </data>
+  <data name="ThemeEditor.ImageFill" xml:space="preserve">
+    <value>Fläche füllen</value>
+  </data>
+  <data name="ThemeEditor.ImageFit" xml:space="preserve">
+    <value>Anpassung</value>
+  </data>
+  <data name="ThemeEditor.ImageInLibrary" xml:space="preserve">
+    <value>Bild in der Bibliothek</value>
+  </data>
+  <data name="ThemeEditor.ImageRepeat" xml:space="preserve">
+    <value>Wiederholen</value>
+  </data>
+  <data name="ThemeEditor.ImageWhole" xml:space="preserve">
+    <value>Vollständig zeigen</value>
+  </data>
+  <data name="ThemeEditor.Inherited" xml:space="preserve">
+    <value>Übernommen</value>
+  </data>
+  <data name="ThemeEditor.LoadFailed" xml:space="preserve">
+    <value>Das Design konnte nicht geöffnet werden.</value>
+  </data>
+  <data name="ThemeEditor.ModeBoth" xml:space="preserve">
+    <value>Dunkel und hell</value>
+  </data>
+  <data name="ThemeEditor.Modes" xml:space="preserve">
+    <value>Modi</value>
+  </data>
+  <data name="ThemeEditor.NewName" xml:space="preserve">
+    <value>Mein Design</value>
+  </data>
+  <data name="ThemeEditor.NoMatches" xml:space="preserve">
+    <value>Keine passenden Einstellungen.</value>
+  </data>
+  <data name="ThemeEditor.Pair" xml:space="preserve">
+    <value>{subject}: {part}</value>
+  </data>
+  <data name="ThemeEditor.Part.Background" xml:space="preserve">
+    <value>Hintergrund</value>
+  </data>
+  <data name="ThemeEditor.Part.Border" xml:space="preserve">
+    <value>Rahmen</value>
+  </data>
+  <data name="ThemeEditor.Part.Color" xml:space="preserve">
+    <value>Farbe</value>
+  </data>
+  <data name="ThemeEditor.Part.Hover" xml:space="preserve">
+    <value>Unter dem Mauszeiger</value>
+  </data>
+  <data name="ThemeEditor.Part.Text" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="ThemeEditor.Part.TextOnTop" xml:space="preserve">
+    <value>Text darauf</value>
+  </data>
+  <data name="ThemeEditor.PreviewFailed" xml:space="preserve">
+    <value>Die Vorschau konnte nicht aktualisiert werden.</value>
+  </data>
+  <data name="ThemeEditor.PreviewHint" xml:space="preserve">
+    <value>Die Vorschau zeigt Akzentfarbe und Schriftart dieses Designs. Nach dem Speichern gelten wieder deine eigene Akzentfarbe und Schriftart.</value>
+  </data>
+  <data name="ThemeEditor.PreviewMode" xml:space="preserve">
+    <value>Modus in der Vorschau</value>
+  </data>
+  <data name="ThemeEditor.Redo" xml:space="preserve">
+    <value>Wiederholen</value>
+  </data>
+  <data name="ThemeEditor.ReplaceIcon" xml:space="preserve">
+    <value>Symbol {name} ersetzen</value>
+  </data>
+  <data name="ThemeEditor.ResetValue" xml:space="preserve">
+    <value>Übernommenen Wert verwenden</value>
+  </data>
+  <data name="ThemeEditor.Role.BorderNormal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="ThemeEditor.Role.BorderStrong" xml:space="preserve">
+    <value>Betont</value>
+  </data>
+  <data name="ThemeEditor.Role.Controls" xml:space="preserve">
+    <value>Eingabefelder</value>
+  </data>
+  <data name="ThemeEditor.Role.Dialogs" xml:space="preserve">
+    <value>Dialoge und Menüs</value>
+  </data>
+  <data name="ThemeEditor.Role.Error" xml:space="preserve">
+    <value>Fehler</value>
+  </data>
+  <data name="ThemeEditor.Role.Events" xml:space="preserve">
+    <value>Ereignisse</value>
+  </data>
+  <data name="ThemeEditor.Role.Footer" xml:space="preserve">
+    <value>Statusleiste</value>
+  </data>
+  <data name="ThemeEditor.Role.Header" xml:space="preserve">
+    <value>Titelleiste</value>
+  </data>
+  <data name="ThemeEditor.Role.Highlight" xml:space="preserve">
+    <value>Hervorgehobene Bereiche</value>
+  </data>
+  <data name="ThemeEditor.Role.Hover" xml:space="preserve">
+    <value>Unter dem Mauszeiger</value>
+  </data>
+  <data name="ThemeEditor.Role.Page" xml:space="preserve">
+    <value>Seite</value>
+  </data>
+  <data name="ThemeEditor.Role.Panels" xml:space="preserve">
+    <value>Seitenleisten</value>
+  </data>
+  <data name="ThemeEditor.Role.Resource" xml:space="preserve">
+    <value>Ressource</value>
+  </data>
+  <data name="ThemeEditor.Role.Scrim" xml:space="preserve">
+    <value>Abdunklung hinter Dialogen</value>
+  </data>
+  <data name="ThemeEditor.Role.Success" xml:space="preserve">
+    <value>Erfolg</value>
+  </data>
+  <data name="ThemeEditor.Role.Surface" xml:space="preserve">
+    <value>Karten und Listen</value>
+  </data>
+  <data name="ThemeEditor.Role.System" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="ThemeEditor.Role.TextMain" xml:space="preserve">
+    <value>Haupttext</value>
+  </data>
+  <data name="ThemeEditor.Role.TextMuted" xml:space="preserve">
+    <value>Gedämpfter Text</value>
+  </data>
+  <data name="ThemeEditor.Role.TextSecondary" xml:space="preserve">
+    <value>Nebentext</value>
+  </data>
+  <data name="ThemeEditor.Role.Tiles" xml:space="preserve">
+    <value>Deck-Kacheln</value>
+  </data>
+  <data name="ThemeEditor.Role.Variables" xml:space="preserve">
+    <value>Variablen</value>
+  </data>
+  <data name="ThemeEditor.Role.Warning" xml:space="preserve">
+    <value>Warnung</value>
+  </data>
+  <data name="ThemeEditor.Saved" xml:space="preserve">
+    <value>Das Design {name} wurde gespeichert und wird verwendet.</value>
+  </data>
+  <data name="ThemeEditor.SavedNotApplied" xml:space="preserve">
+    <value>Das Design wurde gespeichert, konnte aber nicht angewendet werden. Speichere erneut, um es noch einmal zu versuchen.</value>
+  </data>
+  <data name="ThemeEditor.SavedWithoutValues" xml:space="preserve">
+    <value>Das Design {name} wurde ohne diese Werte gespeichert: {values}</value>
+  </data>
+  <data name="ThemeEditor.Search" xml:space="preserve">
+    <value>Einstellungen filtern</value>
+  </data>
+  <data name="ThemeEditor.Shadow.AddLayer" xml:space="preserve">
+    <value>Ebene hinzufügen</value>
+  </data>
+  <data name="ThemeEditor.Shadow.Blur" xml:space="preserve">
+    <value>Weichzeichnung</value>
+  </data>
+  <data name="ThemeEditor.Shadow.Horizontal" xml:space="preserve">
+    <value>Horizontaler Versatz</value>
+  </data>
+  <data name="ThemeEditor.Shadow.Layer" xml:space="preserve">
+    <value>Ebene {number}</value>
+  </data>
+  <data name="ThemeEditor.Shadow.Menus" xml:space="preserve">
+    <value>Menüs</value>
+  </data>
+  <data name="ThemeEditor.Shadow.None" xml:space="preserve">
+    <value>Kein Schatten</value>
+  </data>
+  <data name="ThemeEditor.Shadow.Overlays" xml:space="preserve">
+    <value>Überlagerungen</value>
+  </data>
+  <data name="ThemeEditor.Shadow.RemoveLayer" xml:space="preserve">
+    <value>Ebene entfernen</value>
+  </data>
+  <data name="ThemeEditor.Shadow.Spread" xml:space="preserve">
+    <value>Ausdehnung</value>
+  </data>
+  <data name="ThemeEditor.Shadow.Vertical" xml:space="preserve">
+    <value>Vertikaler Versatz</value>
+  </data>
+  <data name="ThemeEditor.Size.Bold" xml:space="preserve">
+    <value>Fett</value>
+  </data>
+  <data name="ThemeEditor.Size.CompactControlHeight" xml:space="preserve">
+    <value>Kompakte Schaltflächen und Felder</value>
+  </data>
+  <data name="ThemeEditor.Size.ControlHeight" xml:space="preserve">
+    <value>Schaltflächen und Felder</value>
+  </data>
+  <data name="ThemeEditor.Size.ExtraLarge" xml:space="preserve">
+    <value>Sehr groß</value>
+  </data>
+  <data name="ThemeEditor.Size.ExtraSmall" xml:space="preserve">
+    <value>Sehr klein</value>
+  </data>
+  <data name="ThemeEditor.Size.Large" xml:space="preserve">
+    <value>Groß</value>
+  </data>
+  <data name="ThemeEditor.Size.Medium" xml:space="preserve">
+    <value>Mittel</value>
+  </data>
+  <data name="ThemeEditor.Size.NavigationIcon" xml:space="preserve">
+    <value>Navigationssymbole</value>
+  </data>
+  <data name="ThemeEditor.Size.NavigationItemHeight" xml:space="preserve">
+    <value>Navigationseinträge</value>
+  </data>
+  <data name="ThemeEditor.Size.NavigationWidth" xml:space="preserve">
+    <value>Breite der schmalen Navigation</value>
+  </data>
+  <data name="ThemeEditor.Size.Normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="ThemeEditor.Size.Semibold" xml:space="preserve">
+    <value>Halbfett</value>
+  </data>
+  <data name="ThemeEditor.Size.Small" xml:space="preserve">
+    <value>Klein</value>
+  </data>
+  <data name="ThemeEditor.Size.Step" xml:space="preserve">
+    <value>Stufe {step}</value>
+  </data>
+  <data name="ThemeEditor.Size.Tight" xml:space="preserve">
+    <value>Eng</value>
+  </data>
+  <data name="ThemeEditor.Title" xml:space="preserve">
+    <value>Design-Editor</value>
+  </data>
+  <data name="ThemeEditor.Trait.Bar" xml:space="preserve">
+    <value>Akzentbalken</value>
+  </data>
+  <data name="ThemeEditor.Trait.Buttons" xml:space="preserve">
+    <value>Schaltflächen</value>
+  </data>
+  <data name="ThemeEditor.Trait.Classic" xml:space="preserve">
+    <value>Klassisch</value>
+  </data>
+  <data name="ThemeEditor.Trait.Collapsible" xml:space="preserve">
+    <value>Ausklappbar</value>
+  </data>
+  <data name="ThemeEditor.Trait.CurrentPage" xml:space="preserve">
+    <value>Aktuelle Seite</value>
+  </data>
+  <data name="ThemeEditor.Trait.EmptyTiles" xml:space="preserve">
+    <value>Leere Kacheln</value>
+  </data>
+  <data name="ThemeEditor.Trait.Flat" xml:space="preserve">
+    <value>Flach</value>
+  </data>
+  <data name="ThemeEditor.Trait.FoldersEnd" xml:space="preserve">
+    <value>Nach dem Deck</value>
+  </data>
+  <data name="ThemeEditor.Trait.FoldersStart" xml:space="preserve">
+    <value>Vor dem Deck</value>
+  </data>
+  <data name="ThemeEditor.Trait.Glow" xml:space="preserve">
+    <value>Leuchten bei Fokus</value>
+  </data>
+  <data name="ThemeEditor.Trait.ListSelection" xml:space="preserve">
+    <value>Ausgewählter Listeneintrag</value>
+  </data>
+  <data name="ThemeEditor.Trait.Marked" xml:space="preserve">
+    <value>Neutral mit Akzentmarke</value>
+  </data>
+  <data name="ThemeEditor.Trait.Navigation" xml:space="preserve">
+    <value>Navigation</value>
+  </data>
+  <data name="ThemeEditor.Trait.Outlined" xml:space="preserve">
+    <value>Umrandet</value>
+  </data>
+  <data name="ThemeEditor.Trait.Rail" xml:space="preserve">
+    <value>Nur Symbole</value>
+  </data>
+  <data name="ThemeEditor.Trait.Raised" xml:space="preserve">
+    <value>Erhaben</value>
+  </data>
+  <data name="ThemeEditor.Trait.Segments" xml:space="preserve">
+    <value>Auswahlleisten</value>
+  </data>
+  <data name="ThemeEditor.Trait.Solid" xml:space="preserve">
+    <value>Gefüllt</value>
+  </data>
+  <data name="ThemeEditor.Trait.Subtle" xml:space="preserve">
+    <value>Dezent</value>
+  </data>
+  <data name="ThemeEditor.Trait.Switches" xml:space="preserve">
+    <value>Schalter</value>
+  </data>
+  <data name="ThemeEditor.Trait.Tinted" xml:space="preserve">
+    <value>Getönt</value>
+  </data>
+  <data name="ThemeEditor.Trait.Underlined" xml:space="preserve">
+    <value>Unterstrichen</value>
+  </data>
+  <data name="ThemeEditor.Undo" xml:space="preserve">
+    <value>Rückgängig</value>
   </data>
   <data name="Ui.List.JumpToLatest" xml:space="preserve">
     <value>Zu den neuesten springen</value>

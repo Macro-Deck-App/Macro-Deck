@@ -43,4 +43,10 @@
     <glob pattern="*.macroDeckPlugin"/>
     <glob pattern="*.macrodeckplugin"/>
   </mime-type>
+  <mime-type type="application/vnd.macro-deck.theme">
+    <comment>Macro Deck Theme</comment>
+    <sub-class-of type="application/zip"/>
+    <glob pattern="*.macroDeckTheme"/>
+    <glob pattern="*.macrodecktheme"/>
+  </mime-type>
 </mime-info>

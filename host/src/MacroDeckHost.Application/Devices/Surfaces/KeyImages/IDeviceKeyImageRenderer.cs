@@ -1,5 +1,6 @@
 using System.Text.Json;
 using MacroDeck.Sdk.Layouts;
+using MacroDeckHost.Application.Themes;
 
 namespace MacroDeckHost.Application.Devices.Surfaces.KeyImages;
 
@@ -21,7 +22,11 @@ public enum DeviceKeyCellKind
 	Widget
 }
 
-public sealed record DeviceKeyImageAppearance(string ThemeMode, string? AccentColor, string? FontFamily);
+public sealed record DeviceKeyImageAppearance(
+	string ThemeMode,
+	string? AccentColor,
+	string? FontFamily,
+	ResolvedTheme? Theme = null);
 
 public sealed record DeviceKeyImageResource(ReadOnlyMemory<byte> Content, string MediaType, string? ContentHash = null);
 

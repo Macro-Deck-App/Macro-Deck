@@ -246,7 +246,7 @@
 
 .profile-portable-error {
   position: fixed;
-  top: var(--spacing-md, 0.8125rem);
+  top: var(--space-4);
   left: 50%;
   transform: translateX(-50%);
   // Below the shell side panels at 30: a wrapped message reaches the panel header on a narrow window.

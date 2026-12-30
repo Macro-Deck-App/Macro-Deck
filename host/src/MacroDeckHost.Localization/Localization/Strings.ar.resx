@@ -3297,6 +3297,51 @@
   <data name="Errors.TemplatePreview.RenderFailed" xml:space="preserve">
     <value>فشل عرض القالب</value>
   </data>
+  <data name="Errors.Themes.AssetsTooLarge" xml:space="preserve">
+    <value>يتجاوز مجموع حجم أيقونات هذه السمة وصورها {max} MB.</value>
+  </data>
+  <data name="Errors.Themes.ImageTooLarge" xml:space="preserve">
+    <value>حجم الصورة أكبر من {max} MB.</value>
+  </data>
+  <data name="Errors.Themes.InvalidId" xml:space="preserve">
+    <value>معرّف السمة مفقود أو غير صالح. استخدم أحرفًا إنجليزية صغيرة وأرقامًا وشرطات.</value>
+  </data>
+  <data name="Errors.Themes.InvalidImage" xml:space="preserve">
+    <value>لا يمكن استخدام هذه الصورة. اختر ملف PNG أو JPEG أو WebP أو SVG.</value>
+  </data>
+  <data name="Errors.Themes.InvalidName" xml:space="preserve">
+    <value>تحتاج السمة إلى اسم لا يتجاوز طوله الحد الأقصى للأحرف: {max}.</value>
+  </data>
+  <data name="Errors.Themes.InvalidPackage" xml:space="preserve">
+    <value>حزمة السمة تالفة أو غير مكتملة.</value>
+  </data>
+  <data name="Errors.Themes.InvalidSchemaVersion" xml:space="preserve">
+    <value>إصدار مخطط السمة مفقود أو غير صالح.</value>
+  </data>
+  <data name="Errors.Themes.NewerSchemaVersion" xml:space="preserve">
+    <value>أُنشئت هذه السمة لإصدار أحدث من Macro Deck.</value>
+  </data>
+  <data name="Errors.Themes.NotATheme" xml:space="preserve">
+    <value>هذا الملف ليس سمة Macro Deck.</value>
+  </data>
+  <data name="Errors.Themes.NotApplied" xml:space="preserve">
+    <value>تعذّر تطبيق السمة.</value>
+  </data>
+  <data name="Errors.Themes.NotDeleted" xml:space="preserve">
+    <value>تعذّر حذف السمة.</value>
+  </data>
+  <data name="Errors.Themes.NotSaved" xml:space="preserve">
+    <value>تعذّر حفظ السمة.</value>
+  </data>
+  <data name="Errors.Themes.PackageTooLarge" xml:space="preserve">
+    <value>حزمة السمة كبيرة جدًا.</value>
+  </data>
+  <data name="Errors.Themes.ReservedId" xml:space="preserve">
+    <value>ينتمي هذا المعرّف إلى سمة مضمّنة. امنح سمتك معرّفًا خاصًا بها.</value>
+  </data>
+  <data name="Errors.Themes.TooLarge" xml:space="preserve">
+    <value>حجم ملف السمة أكبر من {max} KB.</value>
+  </data>
   <data name="Errors.Variable.LoadFailed" xml:space="preserve">
     <value>تعذّر تحميل المتغيرات</value>
   </data>
@@ -15341,6 +15386,41 @@
     <value>مفتاح {key} (تخطيط US)</value>
     <comment>[key:string]</comment>
   </data>
+  <data name="Library.Page.ThemeCount.One" xml:space="preserve">
+    <value>سمة واحدة ({count})</value>
+    <comment>[plural] Shown on a content type card in the library.</comment>
+  </data>
+  <data name="Library.Page.ThemeCount.Other" xml:space="preserve">
+    <value>عدد السمات: {count}</value>
+    <comment>[plural] Shown on a content type card in the library.</comment>
+  </data>
+  <data name="Library.Page.ThemesDescription" xml:space="preserve">
+    <value>مظهر Macro Deck وعميل الويب.</value>
+  </data>
+  <data name="Library.Themes.BuiltIn" xml:space="preserve">
+    <value>مضمّنة في Macro Deck</value>
+  </data>
+  <data name="Library.Themes.InUse" xml:space="preserve">
+    <value>قيد الاستخدام</value>
+  </data>
+  <data name="Library.Themes.MacroDeck2Description" xml:space="preserve">
+    <value>مستوحاة من Macro Deck 2، بأسطح رمادية وشريط جانبي ضيق.</value>
+  </data>
+  <data name="Library.Themes.MacroDeck3Description" xml:space="preserve">
+    <value>المظهر الافتراضي لتطبيق Macro Deck الحديث.</value>
+  </data>
+  <data name="Library.Themes.MacroDeckClassicDescription" xml:space="preserve">
+    <value>تحية إلى أول إصدار من Macro Deck، بمربعات رمادية وخطوط بيضاء رفيعة.</value>
+  </data>
+  <data name="Library.Themes.OpenLibrary" xml:space="preserve">
+    <value>فتح المكتبة</value>
+  </data>
+  <data name="Library.Themes.Replaced" xml:space="preserve">
+    <value>تم استبدال السمة {name}.</value>
+  </data>
+  <data name="Library.Themes.Use" xml:space="preserve">
+    <value>استخدام</value>
+  </data>
   <data name="Migration.CredentialChoice.EnterKeyButton" xml:space="preserve">
     <value>أدخل مفتاح فك التشفير</value>
   </data>
@@ -15655,6 +15735,9 @@
   </data>
   <data name="Nav.Store" xml:space="preserve">
     <value>المتجر</value>
+  </data>
+  <data name="Nav.Themes" xml:space="preserve">
+    <value>السمات</value>
   </data>
   <data name="Nav.Variables" xml:space="preserve">
     <value>المتغيرات</value>
@@ -17037,6 +17120,9 @@
   <data name="Settings.Appearance.FontSystemDefault" xml:space="preserve">
     <value>الخط الافتراضي للنظام</value>
   </data>
+  <data name="Settings.Appearance.FontThemeDefault" xml:space="preserve">
+    <value>الافتراضي للسمة</value>
+  </data>
   <data name="Settings.Appearance.Light" xml:space="preserve">
     <value>فاتح</value>
   </data>
@@ -17067,17 +17153,38 @@
   <data name="Settings.Appearance.System" xml:space="preserve">
     <value>النظام</value>
   </data>
+  <data name="Settings.Appearance.ThemeDeleteConfirmHeading" xml:space="preserve">
+    <value>حذف السمة؟</value>
+  </data>
+  <data name="Settings.Appearance.ThemeDeleteConfirmMessage" xml:space="preserve">
+    <value>ستُحذف السمة {name}. وإذا كانت مستخدمة حاليًا، ينتقل Macro Deck إلى سمته الافتراضية.</value>
+  </data>
   <data name="Settings.Appearance.ThemeDescription" xml:space="preserve">
     <value>اختر مظهر Macro Deck. يتبع خيار النظام تفضيل نظام التشغيل لديك.</value>
   </data>
   <data name="Settings.Appearance.ThemeHeading" xml:space="preserve">
     <value>السمة</value>
   </data>
+  <data name="Settings.Appearance.ThemeImported" xml:space="preserve">
+    <value>تم استيراد السمة {name}.</value>
+  </data>
+  <data name="Settings.Appearance.ThemeImportedWithIgnoredValues" xml:space="preserve">
+    <value>تم استيراد السمة {name}. هذه القيم غير صالحة وتُؤخذ من السمة الأساسية: {values}</value>
+  </data>
+  <data name="Settings.Appearance.ThemeLibraryDescription" xml:space="preserve">
+    <value>إنشاء السمات واستيرادها ومشاركتها في المكتبة.</value>
+  </data>
   <data name="Settings.Appearance.ThemeModeDescription" xml:space="preserve">
     <value>بدّل بين الفاتح والداكن أو إعداد النظام.</value>
   </data>
   <data name="Settings.Appearance.ThemeModeLabel" xml:space="preserve">
     <value>وضع السمة</value>
+  </data>
+  <data name="Settings.Appearance.ThemeModeUnavailable" xml:space="preserve">
+    <value>تدعم هذه السمة وضعًا واحدًا فقط.</value>
+  </data>
+  <data name="Settings.Appearance.ThemeSelectDescription" xml:space="preserve">
+    <value>الألوان والأشكال والتخطيط في Macro Deck وفي كل عميل ويب متصل.</value>
   </data>
   <data name="Settings.Backups.BeforeHostUpdateDescription" xml:space="preserve">
     <value>أنشئ نسخة احتياطية للأمان قبل تثبيت تحديث Macro Deck.</value>
@@ -20842,6 +20949,387 @@
   </data>
   <data name="TemplateBuilder.Variables" xml:space="preserve">
     <value>المتغيرات</value>
+  </data>
+  <data name="ThemeEditor.Base" xml:space="preserve">
+    <value>تستند إلى</value>
+  </data>
+  <data name="ThemeEditor.CopyName" xml:space="preserve">
+    <value>نسخة من {name}</value>
+  </data>
+  <data name="ThemeEditor.Create" xml:space="preserve">
+    <value>إنشاء سمة</value>
+  </data>
+  <data name="ThemeEditor.DiscardMessage" xml:space="preserve">
+    <value>لم تُحفظ تغييرات هذه السمة بعد.</value>
+  </data>
+  <data name="ThemeEditor.Follows" xml:space="preserve">
+    <value>يتبع: {name}</value>
+  </data>
+  <data name="ThemeEditor.FontAdd" xml:space="preserve">
+    <value>إضافة خط</value>
+  </data>
+  <data name="ThemeEditor.FontNotInstalled" xml:space="preserve">
+    <value>غير مثبّت على هذا الكمبيوتر</value>
+  </data>
+  <data name="ThemeEditor.FontSystem" xml:space="preserve">
+    <value>استخدام خط النظام</value>
+  </data>
+  <data name="ThemeEditor.FontsHint" xml:space="preserve">
+    <value>يُستخدم أول خط مثبّت على هذا الكمبيوتر. ويمكن أيضًا إدخال اسم خط غير مثبّت هنا.</value>
+  </data>
+  <data name="ThemeEditor.Group.Backgrounds" xml:space="preserve">
+    <value>الخلفيات</value>
+  </data>
+  <data name="ThemeEditor.Group.Borders" xml:space="preserve">
+    <value>الحدود</value>
+  </data>
+  <data name="ThemeEditor.Group.Chips" xml:space="preserve">
+    <value>المتغيرات والأحداث في النص</value>
+  </data>
+  <data name="ThemeEditor.Group.Corners" xml:space="preserve">
+    <value>الزوايا المستديرة</value>
+  </data>
+  <data name="ThemeEditor.Group.Icons" xml:space="preserve">
+    <value>الأيقونات</value>
+  </data>
+  <data name="ThemeEditor.Group.Images" xml:space="preserve">
+    <value>صور الخلفية</value>
+  </data>
+  <data name="ThemeEditor.Group.LineHeight" xml:space="preserve">
+    <value>ارتفاع السطر</value>
+  </data>
+  <data name="ThemeEditor.Group.Shadows" xml:space="preserve">
+    <value>الظلال</value>
+  </data>
+  <data name="ThemeEditor.Group.Sizes" xml:space="preserve">
+    <value>الأحجام</value>
+  </data>
+  <data name="ThemeEditor.Group.Spacing" xml:space="preserve">
+    <value>التباعد</value>
+  </data>
+  <data name="ThemeEditor.Group.Status" xml:space="preserve">
+    <value>ألوان الحالة</value>
+  </data>
+  <data name="ThemeEditor.Group.Text" xml:space="preserve">
+    <value>النص</value>
+  </data>
+  <data name="ThemeEditor.Group.TextSize" xml:space="preserve">
+    <value>حجم النص</value>
+  </data>
+  <data name="ThemeEditor.Group.TextWeight" xml:space="preserve">
+    <value>سُمك النص</value>
+  </data>
+  <data name="ThemeEditor.Group.ValueTypes" xml:space="preserve">
+    <value>أنواع القيم</value>
+  </data>
+  <data name="ThemeEditor.IconsHint" xml:space="preserve">
+    <value>يُستخدم شكل الصورة فقط، ويأتي لونها من السمة. وتحتفظ الأدوات بالأيقونات القياسية.</value>
+  </data>
+  <data name="ThemeEditor.IgnoredValues" xml:space="preserve">
+    <value>لا يستطيع Macro Deck استخدام هذه القيم من الملف، ويؤدي الحفظ إلى إزالتها: {values}</value>
+  </data>
+  <data name="ThemeEditor.ImageChoose" xml:space="preserve">
+    <value>اختيار صورة</value>
+  </data>
+  <data name="ThemeEditor.ImageFill" xml:space="preserve">
+    <value>ملء المساحة</value>
+  </data>
+  <data name="ThemeEditor.ImageFit" xml:space="preserve">
+    <value>الملاءمة</value>
+  </data>
+  <data name="ThemeEditor.ImageInLibrary" xml:space="preserve">
+    <value>الصورة في المكتبة</value>
+  </data>
+  <data name="ThemeEditor.ImageRepeat" xml:space="preserve">
+    <value>تكرار</value>
+  </data>
+  <data name="ThemeEditor.ImageWhole" xml:space="preserve">
+    <value>عرض كامل</value>
+  </data>
+  <data name="ThemeEditor.Inherited" xml:space="preserve">
+    <value>موروث</value>
+  </data>
+  <data name="ThemeEditor.LoadFailed" xml:space="preserve">
+    <value>تعذّر فتح السمة.</value>
+  </data>
+  <data name="ThemeEditor.ModeBoth" xml:space="preserve">
+    <value>داكن وفاتح</value>
+  </data>
+  <data name="ThemeEditor.Modes" xml:space="preserve">
+    <value>الأوضاع</value>
+  </data>
+  <data name="ThemeEditor.NewName" xml:space="preserve">
+    <value>سمتي</value>
+  </data>
+  <data name="ThemeEditor.NoMatches" xml:space="preserve">
+    <value>لا توجد إعدادات مطابقة.</value>
+  </data>
+  <data name="ThemeEditor.Pair" xml:space="preserve">
+    <value>{subject}: {part}</value>
+  </data>
+  <data name="ThemeEditor.Part.Background" xml:space="preserve">
+    <value>الخلفية</value>
+  </data>
+  <data name="ThemeEditor.Part.Border" xml:space="preserve">
+    <value>الحدود</value>
+  </data>
+  <data name="ThemeEditor.Part.Color" xml:space="preserve">
+    <value>اللون</value>
+  </data>
+  <data name="ThemeEditor.Part.Hover" xml:space="preserve">
+    <value>تحت المؤشر</value>
+  </data>
+  <data name="ThemeEditor.Part.Text" xml:space="preserve">
+    <value>النص</value>
+  </data>
+  <data name="ThemeEditor.Part.TextOnTop" xml:space="preserve">
+    <value>النص فوقه</value>
+  </data>
+  <data name="ThemeEditor.PreviewFailed" xml:space="preserve">
+    <value>تعذّر تحديث المعاينة.</value>
+  </data>
+  <data name="ThemeEditor.PreviewHint" xml:space="preserve">
+    <value>تعرض المعاينة لون التمييز والخط الخاصين بهذه السمة. وبعد الحفظ يعود استخدام لون التمييز والخط المختارين في الإعدادات.</value>
+  </data>
+  <data name="ThemeEditor.PreviewMode" xml:space="preserve">
+    <value>وضع المعاينة</value>
+  </data>
+  <data name="ThemeEditor.Redo" xml:space="preserve">
+    <value>إعادة</value>
+  </data>
+  <data name="ThemeEditor.ReplaceIcon" xml:space="preserve">
+    <value>استبدال الأيقونة {name}</value>
+  </data>
+  <data name="ThemeEditor.ResetValue" xml:space="preserve">
+    <value>استخدام القيمة الموروثة</value>
+  </data>
+  <data name="ThemeEditor.Role.BorderNormal" xml:space="preserve">
+    <value>عادي</value>
+  </data>
+  <data name="ThemeEditor.Role.BorderStrong" xml:space="preserve">
+    <value>بارز</value>
+  </data>
+  <data name="ThemeEditor.Role.Controls" xml:space="preserve">
+    <value>حقول الإدخال</value>
+  </data>
+  <data name="ThemeEditor.Role.Dialogs" xml:space="preserve">
+    <value>مربعات الحوار والقوائم</value>
+  </data>
+  <data name="ThemeEditor.Role.Error" xml:space="preserve">
+    <value>خطأ</value>
+  </data>
+  <data name="ThemeEditor.Role.Events" xml:space="preserve">
+    <value>الأحداث</value>
+  </data>
+  <data name="ThemeEditor.Role.Footer" xml:space="preserve">
+    <value>شريط الحالة</value>
+  </data>
+  <data name="ThemeEditor.Role.Header" xml:space="preserve">
+    <value>شريط العنوان</value>
+  </data>
+  <data name="ThemeEditor.Role.Highlight" xml:space="preserve">
+    <value>المناطق المميّزة</value>
+  </data>
+  <data name="ThemeEditor.Role.Hover" xml:space="preserve">
+    <value>تحت المؤشر</value>
+  </data>
+  <data name="ThemeEditor.Role.Page" xml:space="preserve">
+    <value>الصفحة</value>
+  </data>
+  <data name="ThemeEditor.Role.Panels" xml:space="preserve">
+    <value>اللوحات الجانبية</value>
+  </data>
+  <data name="ThemeEditor.Role.Resource" xml:space="preserve">
+    <value>مورد</value>
+  </data>
+  <data name="ThemeEditor.Role.Scrim" xml:space="preserve">
+    <value>التعتيم خلف مربعات الحوار</value>
+  </data>
+  <data name="ThemeEditor.Role.Success" xml:space="preserve">
+    <value>نجاح</value>
+  </data>
+  <data name="ThemeEditor.Role.Surface" xml:space="preserve">
+    <value>البطاقات والقوائم</value>
+  </data>
+  <data name="ThemeEditor.Role.System" xml:space="preserve">
+    <value>النظام</value>
+  </data>
+  <data name="ThemeEditor.Role.TextMain" xml:space="preserve">
+    <value>النص الرئيسي</value>
+  </data>
+  <data name="ThemeEditor.Role.TextMuted" xml:space="preserve">
+    <value>النص الخافت</value>
+  </data>
+  <data name="ThemeEditor.Role.TextSecondary" xml:space="preserve">
+    <value>النص الثانوي</value>
+  </data>
+  <data name="ThemeEditor.Role.Tiles" xml:space="preserve">
+    <value>مربعات Deck</value>
+  </data>
+  <data name="ThemeEditor.Role.Variables" xml:space="preserve">
+    <value>المتغيرات</value>
+  </data>
+  <data name="ThemeEditor.Role.Warning" xml:space="preserve">
+    <value>تحذير</value>
+  </data>
+  <data name="ThemeEditor.Saved" xml:space="preserve">
+    <value>حُفظت السمة {name} وهي مستخدمة الآن.</value>
+  </data>
+  <data name="ThemeEditor.SavedNotApplied" xml:space="preserve">
+    <value>حُفظت السمة ولكن تعذّر تطبيقها. احفظ مجددًا لإعادة المحاولة.</value>
+  </data>
+  <data name="ThemeEditor.SavedWithoutValues" xml:space="preserve">
+    <value>تم حفظ السمة {name} من دون هذه القيم: {values}</value>
+  </data>
+  <data name="ThemeEditor.Search" xml:space="preserve">
+    <value>تصفية الإعدادات</value>
+  </data>
+  <data name="ThemeEditor.Shadow.AddLayer" xml:space="preserve">
+    <value>إضافة طبقة</value>
+  </data>
+  <data name="ThemeEditor.Shadow.Blur" xml:space="preserve">
+    <value>التمويه</value>
+  </data>
+  <data name="ThemeEditor.Shadow.Horizontal" xml:space="preserve">
+    <value>الإزاحة الأفقية</value>
+  </data>
+  <data name="ThemeEditor.Shadow.Layer" xml:space="preserve">
+    <value>الطبقة {number}</value>
+  </data>
+  <data name="ThemeEditor.Shadow.Menus" xml:space="preserve">
+    <value>القوائم</value>
+  </data>
+  <data name="ThemeEditor.Shadow.None" xml:space="preserve">
+    <value>بلا ظل</value>
+  </data>
+  <data name="ThemeEditor.Shadow.Overlays" xml:space="preserve">
+    <value>العناصر المتراكبة</value>
+  </data>
+  <data name="ThemeEditor.Shadow.RemoveLayer" xml:space="preserve">
+    <value>إزالة الطبقة</value>
+  </data>
+  <data name="ThemeEditor.Shadow.Spread" xml:space="preserve">
+    <value>الامتداد</value>
+  </data>
+  <data name="ThemeEditor.Shadow.Vertical" xml:space="preserve">
+    <value>الإزاحة الرأسية</value>
+  </data>
+  <data name="ThemeEditor.Size.Bold" xml:space="preserve">
+    <value>عريض</value>
+  </data>
+  <data name="ThemeEditor.Size.CompactControlHeight" xml:space="preserve">
+    <value>الأزرار والحقول المدمجة</value>
+  </data>
+  <data name="ThemeEditor.Size.ControlHeight" xml:space="preserve">
+    <value>الأزرار والحقول</value>
+  </data>
+  <data name="ThemeEditor.Size.ExtraLarge" xml:space="preserve">
+    <value>كبير جدًا</value>
+  </data>
+  <data name="ThemeEditor.Size.ExtraSmall" xml:space="preserve">
+    <value>صغير جدًا</value>
+  </data>
+  <data name="ThemeEditor.Size.Large" xml:space="preserve">
+    <value>كبير</value>
+  </data>
+  <data name="ThemeEditor.Size.Medium" xml:space="preserve">
+    <value>متوسط</value>
+  </data>
+  <data name="ThemeEditor.Size.NavigationIcon" xml:space="preserve">
+    <value>أيقونات التنقل</value>
+  </data>
+  <data name="ThemeEditor.Size.NavigationItemHeight" xml:space="preserve">
+    <value>عناصر التنقل</value>
+  </data>
+  <data name="ThemeEditor.Size.NavigationWidth" xml:space="preserve">
+    <value>عرض شريط التنقل الضيّق</value>
+  </data>
+  <data name="ThemeEditor.Size.Normal" xml:space="preserve">
+    <value>عادي</value>
+  </data>
+  <data name="ThemeEditor.Size.Semibold" xml:space="preserve">
+    <value>شبه عريض</value>
+  </data>
+  <data name="ThemeEditor.Size.Small" xml:space="preserve">
+    <value>صغير</value>
+  </data>
+  <data name="ThemeEditor.Size.Step" xml:space="preserve">
+    <value>المستوى {step}</value>
+  </data>
+  <data name="ThemeEditor.Size.Tight" xml:space="preserve">
+    <value>ضيّق</value>
+  </data>
+  <data name="ThemeEditor.Title" xml:space="preserve">
+    <value>محرّر السمات</value>
+  </data>
+  <data name="ThemeEditor.Trait.Bar" xml:space="preserve">
+    <value>شريط تمييز</value>
+  </data>
+  <data name="ThemeEditor.Trait.Buttons" xml:space="preserve">
+    <value>الأزرار</value>
+  </data>
+  <data name="ThemeEditor.Trait.Classic" xml:space="preserve">
+    <value>كلاسيكي</value>
+  </data>
+  <data name="ThemeEditor.Trait.Collapsible" xml:space="preserve">
+    <value>قابل للتوسيع</value>
+  </data>
+  <data name="ThemeEditor.Trait.CurrentPage" xml:space="preserve">
+    <value>الصفحة الحالية</value>
+  </data>
+  <data name="ThemeEditor.Trait.EmptyTiles" xml:space="preserve">
+    <value>المربعات الفارغة</value>
+  </data>
+  <data name="ThemeEditor.Trait.Flat" xml:space="preserve">
+    <value>مسطّح</value>
+  </data>
+  <data name="ThemeEditor.Trait.FoldersEnd" xml:space="preserve">
+    <value>بعد Deck</value>
+  </data>
+  <data name="ThemeEditor.Trait.FoldersStart" xml:space="preserve">
+    <value>قبل Deck</value>
+  </data>
+  <data name="ThemeEditor.Trait.Glow" xml:space="preserve">
+    <value>توهّج عند التركيز</value>
+  </data>
+  <data name="ThemeEditor.Trait.ListSelection" xml:space="preserve">
+    <value>عنصر القائمة المحدّد</value>
+  </data>
+  <data name="ThemeEditor.Trait.Marked" xml:space="preserve">
+    <value>محايد مع علامة تمييز</value>
+  </data>
+  <data name="ThemeEditor.Trait.Navigation" xml:space="preserve">
+    <value>التنقل</value>
+  </data>
+  <data name="ThemeEditor.Trait.Outlined" xml:space="preserve">
+    <value>بإطار</value>
+  </data>
+  <data name="ThemeEditor.Trait.Rail" xml:space="preserve">
+    <value>أيقونات فقط</value>
+  </data>
+  <data name="ThemeEditor.Trait.Raised" xml:space="preserve">
+    <value>بارز</value>
+  </data>
+  <data name="ThemeEditor.Trait.Segments" xml:space="preserve">
+    <value>أشرطة الخيارات</value>
+  </data>
+  <data name="ThemeEditor.Trait.Solid" xml:space="preserve">
+    <value>ممتلئ</value>
+  </data>
+  <data name="ThemeEditor.Trait.Subtle" xml:space="preserve">
+    <value>خافت</value>
+  </data>
+  <data name="ThemeEditor.Trait.Switches" xml:space="preserve">
+    <value>مفاتيح التبديل</value>
+  </data>
+  <data name="ThemeEditor.Trait.Tinted" xml:space="preserve">
+    <value>ملوّن خفيف</value>
+  </data>
+  <data name="ThemeEditor.Trait.Underlined" xml:space="preserve">
+    <value>بخط سفلي</value>
+  </data>
+  <data name="ThemeEditor.Undo" xml:space="preserve">
+    <value>تراجع</value>
   </data>
   <data name="Ui.List.JumpToLatest" xml:space="preserve">
     <value>الانتقال إلى الأحدث</value>

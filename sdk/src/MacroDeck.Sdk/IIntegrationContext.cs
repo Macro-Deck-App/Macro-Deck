@@ -15,6 +15,7 @@ using MacroDeck.Sdk.MusicPlayer;
 using MacroDeck.Sdk.Notifications;
 using MacroDeck.Sdk.Scripts;
 using MacroDeck.Sdk.Storage;
+using MacroDeck.Sdk.Themes;
 using MacroDeck.Sdk.Ui;
 using MacroDeck.Sdk.Variables;
 using MacroDeck.Sdk.Weather;
@@ -133,6 +134,12 @@ public interface IIntegrationContext
 	/// <see cref="UnavailableKeyboardLayout" />.
 	/// </summary>
 	IKeyboardLayoutApi KeyboardLayout => UnavailableKeyboardLayout.Instance;
+
+	/// <summary>
+	/// The theme the user chose in Macro Deck, see <see cref="IThemeApi" />. A context from a Macro Deck that predates
+	/// themes, and any implementation that does not override this member, knows no theme and never raises the event.
+	/// </summary>
+	IThemeApi Theme => UnsupportedThemeApi.Instance;
 
 	/// <summary>
 	/// The phones and tablets connected through the Companion app, see <see cref="ICompanionDeviceApi" />. In a plugin

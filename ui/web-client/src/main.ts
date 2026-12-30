@@ -5,6 +5,7 @@ import {
   iconAppearanceContext,
   randomToken,
   Strings,
+  ThemeAssets,
   UiFont,
   uiConnectionVideoStreamPort,
   uiResourceUrl,
@@ -93,6 +94,11 @@ export function start(root: HTMLElement, target: WebClientTarget = ACTIVE_TARGET
     uiFont,
     () => client.http.get<GetSystemFontsResponse>('/api/system/fonts').then(response => response.faces ?? []),
     faceId => `${hostBaseUrl()}/api/system/fonts/${encodeURIComponent(faceId)}/file`);
+  const themeAssets = new ThemeAssets(file => `${hostBaseUrl()}/api/theme-assets/${file}`);
+  appearance.useAssets(themeAssets);
+  client.connection.state.subscribe(state => {
+    if (state === 'connected') themeAssets.retry();
+  });
   const rendering = new RenderingModeStore();
   const iconResolution = new IconResolutionStore();
   const motion = new MotionPreference();

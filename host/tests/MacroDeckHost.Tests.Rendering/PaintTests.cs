@@ -20,7 +20,7 @@ public sealed class PaintTests
 	}
 
 	[Test]
-	public async Task An_empty_tile_shows_the_theme_s_secondary_background()
+	public async Task An_empty_tile_shows_the_theme_s_tile_background()
 	{
 		var renderer = new TileRenderer(Fixtures.Fonts);
 
@@ -34,10 +34,10 @@ public sealed class PaintTests
 		{
 			Assert.That(Pixel(dark, 60, 60),
 				Is.EqualTo(((byte)0x1a, (byte)0x1a, (byte)0x1a, (byte)255)),
-				"--color-bg-secondary, dark");
+				"--color-bg-tile, dark");
 			Assert.That(Pixel(light, 60, 60),
 				Is.EqualTo(((byte)0xf5, (byte)0xf5, (byte)0xf5, (byte)255)),
-				"--color-bg-secondary, light");
+				"--color-bg-tile, light");
 			await Task.CompletedTask;
 		});
 	}

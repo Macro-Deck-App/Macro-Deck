@@ -443,6 +443,22 @@ internal sealed class PluginConnection : IAsyncDisposable
 			})
 			.ConfigureAwait(false);
 		await PushLocaleAsync().ConfigureAwait(false);
+		if (_context.Theme.Current is { } theme)
+		{
+			await SendUnpromptedAsync(new ProtocolEnvelope
+				{
+					Type = MessageTypes.HostState,
+					Id = NewId(),
+					Payload = JsonSerializer.SerializeToElement(new HostStatePayload
+						{
+							Api = HostApis.Theme,
+							Data = JsonSerializer.SerializeToElement(ThemeWire.ToDto(theme, 1),
+								PluginProtocolJson.Options)
+						},
+						PluginProtocolJson.Options)
+				})
+				.ConfigureAwait(false);
+		}
 	}
 
 	private Task PushLocaleAsync()

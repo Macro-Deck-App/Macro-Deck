@@ -34,6 +34,7 @@ public class HostApiStabilityTests
 		"notifications",
 		"screensavers",
 		"scripts",
+		"theme",
 		"ui",
 		"user-variables",
 		"variable-values",
@@ -95,7 +96,8 @@ public class HostApiStabilityTests
 			[HostApis.MusicPlayers] = ["album-color"],
 			[HostApis.DesktopNotifications] = ["show"],
 			[HostApis.Browser] = ["open"],
-			[HostApis.KeyboardLayout] = []
+			[HostApis.KeyboardLayout] = [],
+			[HostApis.Theme] = []
 		};
 
 	[Test]

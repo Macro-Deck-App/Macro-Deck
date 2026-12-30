@@ -21,8 +21,15 @@
   --color-bg-tertiary:   #242424;
   --color-bg-elevated:   #2a2a2a;
   --color-bg-hover:      rgba(255, 255, 255, 0.05);
+  --color-bg-navigation: var(--color-bg-secondary);
+  --color-bg-control:    var(--color-bg-primary);
+  --color-bg-header:     var(--color-bg-secondary);
+  --color-bg-footer:     var(--color-bg-secondary);
+  --color-bg-panel:      var(--color-bg-secondary);
+  --color-bg-tile:       #1a1a1a;
 
   --color-border:        #333333;
+  --color-border-panel:  var(--color-border);
   --color-border-light:  #404040;
   /*
    * Slightly dimmed accent outline marking a selected row. Derived from
@@ -42,6 +49,8 @@
   --color-text-primary:   #ffffff;
   --color-text-secondary: #a0a0a0;
   --color-text-muted:     #666666;
+  --color-text-navigation: var(--color-text-secondary);
+  --color-text-footer:    var(--color-text-muted);
 
   /* User-selectable accent (default #2196F3). Overridden at runtime by ThemeService. */
   --color-accent:        #2196f3;
@@ -140,6 +149,9 @@
   --radius-md: 0.375rem;    /* 6px */
   --radius-lg: 0.625rem;    /* 10px */
   --radius-xl: 0.8125rem;   /* 13px */
+  --radius-md-inset: 0.3125rem; /* 5px */
+  --radius-lg-inset: 0.3125rem; /* 5px */
+  --radius-xl-inset: 0.5625rem; /* 9px */
 
   /*
    * The single-line control height. Every single-line control declares it; none derives its
@@ -161,6 +173,7 @@
    * one - one token drives both axes so the collapsed rail reads as square buttons.
    */
   --nav-item-height: 2.75rem;   /* 44px */
+  --nav-icon-size:   1.25rem;   /* 20px */
 
   /* Height of the global footer bar at the bottom of the shell, independent of the sidebar. */
   --footer-bar-height: 1.5rem;   /* 24px */
@@ -250,12 +263,21 @@ html[lang|="hi"] {
   --color-bg-tertiary:   #ebebeb;
   --color-bg-elevated:   #ffffff;
   --color-bg-hover:      rgba(0, 0, 0, 0.05);
+  --color-bg-navigation: var(--color-bg-secondary);
+  --color-bg-control:    var(--color-bg-primary);
+  --color-bg-header:     var(--color-bg-secondary);
+  --color-bg-footer:     var(--color-bg-secondary);
+  --color-bg-panel:      var(--color-bg-secondary);
+  --color-bg-tile:       #f5f5f5;
   --color-border:        #e0e0e0;
+  --color-border-panel:  var(--color-border);
   --color-border-light:  #d0d0d0;
   --color-border-overlay: rgba(0, 0, 0, 0.08);
   --color-text-primary:   #121212;
   --color-text-secondary: #666666;
   --color-text-muted:     #999999;
+  --color-text-navigation: var(--color-text-secondary);
+  --color-text-footer:    var(--color-text-muted);
   --color-danger:        #dc2626;
   --color-danger-hover:  #b91c1c;
   --color-danger-muted:  rgba(220, 38, 38, 0.1);

@@ -71,7 +71,6 @@ import { MultiSelectOption } from '../multi-select/multi-select.component';
       gap: var(--space-2);
       padding: 0.125rem 0.25rem;
       border-radius: var(--radius-sm);
-      background-color: var(--color-bg-surface, transparent);
       overflow-wrap: anywhere;
     }
     .rl-handle, .rl-handle-space { flex: 0 0 14px; display: flex; color: var(--color-text-muted); }

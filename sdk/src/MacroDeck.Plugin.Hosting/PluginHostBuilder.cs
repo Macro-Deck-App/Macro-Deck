@@ -35,6 +35,7 @@ using MacroDeck.Sdk.Companion;
 using MacroDeck.Sdk.Notifications;
 using MacroDeck.Sdk.Messaging;
 using MacroDeck.Sdk.MusicPlayer;
+using MacroDeck.Sdk.Themes;
 using MacroDeck.Sdk.Widgets;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
@@ -537,6 +538,8 @@ public sealed class PluginHostBuilder
 		Services.TryAddSingleton<IHostHttp>(provider => provider.GetRequiredService<RemoteHostHttp>());
 		Services.TryAddSingleton<RemoteKeyboardLayout>();
 		Services.TryAddSingleton<IKeyboardLayoutApi>(provider => provider.GetRequiredService<RemoteKeyboardLayout>());
+		Services.TryAddSingleton<RemoteThemeApi>();
+		Services.TryAddSingleton<IThemeApi>(provider => provider.GetRequiredService<RemoteThemeApi>());
 		Services.TryAddSingleton<RemoteCompanionDeviceApi>();
 		Services.TryAddSingleton<ICompanionDeviceApi>(provider
 			=> provider.GetRequiredService<RemoteCompanionDeviceApi>());

@@ -1398,6 +1398,38 @@ export {
   type UserFontImportStatus,
 } from './protocol/messages/fonts';
 export {
+  type DeleteThemeResponse,
+  type GetThemeResponse,
+  type GetThemesResponse,
+  type GetThemeTokensResponse,
+  type HostTheme,
+  type ImportThemeResponse,
+  type PreviewThemeResponse,
+  type ThemeAssetKind,
+  type ThemeColorInput,
+  type ThemeColorValue,
+  type ThemeDocument,
+  type ThemeImageFit,
+  type ThemeImageInput,
+  type ThemeImageValue,
+  type ThemeInfo,
+  type ThemesChangedEvent,
+  type ThemeShadowLayerInput,
+  type ThemeShadowLayerValue,
+  type ThemeVariantMode,
+  type UploadThemeAssetResponse,
+} from './protocol/messages/themes';
+export {
+  type AccentColors,
+  applyTheme,
+  isHostTheme,
+  NAVIGATION_RAIL,
+  resolveThemeMode,
+  themeAccent,
+  themeColorCss,
+} from './theme/theme';
+export { ThemeAssets } from './theme/theme-assets';
+export {
   type ApplicationIdentityKind,
   type ConnectionEndpoint,
   type DeviceSetupCertificateAuthorityInfo,

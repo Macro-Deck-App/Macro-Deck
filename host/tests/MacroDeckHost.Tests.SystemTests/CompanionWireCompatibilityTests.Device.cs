@@ -157,10 +157,14 @@ internal sealed partial class CompanionWireCompatibilityTests
 
 		await SendAsync(host, HttpMethod.Put, "/api/settings/localization", new { culture = "de" });
 		var culture = await companion.UntilAsync(frame => IsMessage(frame, "LocalizationCultureChangedEvent"));
-		await SendAsync(host, HttpMethod.Put, "/api/settings/appearance", new { themeMode = "dark" });
+		await SendAsync(host,
+			HttpMethod.Put,
+			"/api/settings/appearance",
+			new { themeMode = "dark", themeId = "macro-deck-2" });
 		var appearance = await companion.UntilAsync(frame => IsMessage(frame, "AppearanceChangedEvent"));
 		await host.InstallAsync(FixtureArtifacts.WellBehaved(ArtifactsDirectory));
 		var catalog = await companion.UntilAsync(frame => IsMessage(frame, "LocalizationCatalogChangedEvent"));
+		await ImportThemeAsync(host);
 
 		// Last, since a host the OS reports locked refuses presses once the lock screen is on.
 		await SendAsync(host, HttpMethod.Put, "/api/settings/lock-screen", new { enabled = true });
@@ -170,9 +174,10 @@ internal sealed partial class CompanionWireCompatibilityTests
 		{
 			Assert.That(culture["payload"]?.GetValueKind(), Is.Null.Or.EqualTo(JsonValueKind.Object));
 			Assert.That(catalog["payload"]?.GetValueKind(), Is.Null.Or.EqualTo(JsonValueKind.Object));
+			Assert.That(companion.Received.Where(frame => IsMessage(frame, "ThemesChangedEvent")), Is.Empty);
 
 			Assert.That((string?)appearance["payload"]?["themeMode"], Is.EqualTo("dark"), appearance.ToJsonString());
-			Assert.That(IsNullOr(appearance["payload"]?["accentColor"], JsonValueKind.String), Is.True);
+			Assert.That((string?)appearance["payload"]?["accentColor"], Is.EqualTo("#007BFF"));
 			Assert.That(IsNullOr(appearance["payload"]?["fontFamily"], JsonValueKind.String), Is.True);
 
 			Assert.That(IsKind(lockState["payload"]?["locked"], JsonValueKind.True, JsonValueKind.False),
@@ -311,6 +316,16 @@ internal sealed partial class CompanionWireCompatibilityTests
 		var family = (string?)body["results"]?[0]?["font"]?["family"];
 		Assert.That(family, Is.Not.Null, body.ToJsonString());
 		return (family!, bytes.Length);
+	}
+
+	private static async Task ImportThemeAsync(HostInstance host)
+	{
+		using var form = new MultipartFormDataContent();
+		var theme = new { schemaVersion = 1, id = "sunset", name = "Sunset", extends = "macro-deck-3" };
+		form.Add(new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(theme)), "file", "sunset.json");
+		using var response = await host.Api.PostAsync("/api/themes/import", form);
+		var body = JsonNode.Parse(await response.Content.ReadAsStringAsync())!;
+		Assert.That((bool?)body["success"], Is.True, body.ToJsonString());
 	}
 
 	private static string RepositoryRoot()

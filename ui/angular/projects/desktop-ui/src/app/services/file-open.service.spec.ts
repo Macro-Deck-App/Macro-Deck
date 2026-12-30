@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { ToastService } from '@shared';
 import { IconPackService } from './icon-pack.service';
 
+import { ThemeLibraryService } from './theme-library.service';
 import { FileOpenService } from './file-open.service';
 import { provideLocalizationTesting } from '../../testing/localization-test-support';
 
@@ -11,6 +12,7 @@ describe('FileOpenService', () => {
   let service: FileOpenService;
   let router: jasmine.SpyObj<Router>;
   let iconPacks: jasmine.SpyObj<IconPackService>;
+  let themes: jasmine.SpyObj<ThemeLibraryService>;
   let toasts: jasmine.SpyObj<ToastService>;
 
   function useShell(bridge: object | null): void {
@@ -30,6 +32,8 @@ describe('FileOpenService', () => {
     router.navigate.and.resolveTo(true);
     iconPacks = jasmine.createSpyObj<IconPackService>('IconPackService', ['restoreFromPath']);
     iconPacks.restoreFromPath.and.resolveTo('Neon');
+    themes = jasmine.createSpyObj<ThemeLibraryService>('ThemeLibraryService', ['importFromPath']);
+    themes.importFromPath.and.resolveTo();
     toasts = jasmine.createSpyObj<ToastService>('ToastService', ['show']);
 
     TestBed.configureTestingModule({
@@ -38,6 +42,7 @@ describe('FileOpenService', () => {
         ...provideLocalizationTesting(),
         { provide: Router, useValue: router },
         { provide: IconPackService, useValue: iconPacks },
+        { provide: ThemeLibraryService, useValue: themes },
         { provide: ToastService, useValue: toasts },
       ],
     });
@@ -83,6 +88,13 @@ describe('FileOpenService', () => {
     await service.accept(['/tmp/Neon.macroDeckIconPack']);
 
     expect(toasts.show).toHaveBeenCalledWith('Icon pack import failed', { variant: 'error' });
+  });
+
+  it('shows the themes and imports an opened theme', async () => {
+    await service.accept(['/tmp/Sunset.macroDeckTheme']);
+
+    expect(router.navigate).toHaveBeenCalledWith(['/library/themes']);
+    expect(themes.importFromPath).toHaveBeenCalledOnceWith('/tmp/Sunset.macroDeckTheme');
   });
 
   it('ignores a file that is not one of its archive types', async () => {

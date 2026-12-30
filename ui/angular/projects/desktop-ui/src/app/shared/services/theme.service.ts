@@ -1,15 +1,44 @@
 import { Injectable, computed, effect, inject, signal } from '@angular/core';
-import { type AppearanceChangedEvent, isColorReference, type SystemFontFace, type ThemeMode, UiFont } from '@macro-deck/runtime';
+import {
+  type AppearanceChangedEvent,
+  applyTheme,
+  type HostTheme,
+  isColorReference,
+  isHostTheme,
+  NAVIGATION_RAIL,
+  resolveThemeMode,
+  type SystemFontFace,
+  themeAccent,
+  ThemeAssets,
+  type ThemeMode,
+  UiFont,
+} from '@macro-deck/runtime';
 import { ApiService } from '../transport';
 
 export type ResolvedTheme = 'light' | 'dark';
 
+export interface ThemePreview {
+  theme: HostTheme;
+  fontFamily: string;
+  mode: ResolvedTheme;
+}
+
 const STORAGE_KEY_MODE = 'md.appearance.themeMode';
 const STORAGE_KEY_ACCENT = 'md.appearance.accentColor';
 const STORAGE_KEY_FONT = 'md.appearance.fontFamily';
+const STORAGE_KEY_THEME = 'md.appearance.theme';
 
 export const DEFAULT_THEME_MODE: ThemeMode = 'system';
 export const DEFAULT_ACCENT_COLOR = '#2196F3';
+
+function readCachedTheme(): HostTheme | null {
+  try {
+    const theme: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY_THEME) ?? 'null');
+    return isHostTheme(theme) ? theme : null;
+  } catch {
+    return null;
+  }
+}
 
 @Injectable({ providedIn: 'root' })
 export class UiFontService {
@@ -30,18 +59,31 @@ export class ThemeService {
   readonly accentColorSource = signal<string | null>(null);
   readonly accentEditorValue = computed(() => this.accentColorSource() ?? this.accentColor());
   readonly fontFamily = signal<string>('');
+  readonly fontFamilyOverride = signal<string>('');
+  readonly theme = signal<HostTheme | null>(null);
+  readonly defaultAccentColor = computed(() => themeAccent(this.theme(), DEFAULT_ACCENT_COLOR));
+  readonly themeModeFixed = computed(() => this.theme()?.modes.length === 1);
+  readonly themeNamesFont = computed(() => (this.theme()?.typography.fontFamilies.length ?? 0) > 0);
+  readonly preview = signal<ThemePreview | null>(null);
+  readonly activeTheme = computed(() => this.preview()?.theme ?? this.theme());
+  readonly navigationRail = computed(() => this.activeTheme()?.layout['navigation'] === NAVIGATION_RAIL);
 
   private readonly systemPrefersDark = signal<boolean>(true);
   private readonly uiFonts = inject(UiFontService);
   private readonly fontFaces = signal<readonly SystemFontFace[] | null>(null);
+  private readonly assets = new ThemeAssets(file => this.api.getThemeAssetUrl(file));
   private fontFacesRequested = false;
+  private fontOverrideKnown = false;
 
   readonly resolvedTheme = computed<ResolvedTheme>(() => {
+    const preview = this.preview();
+    return preview === null ? this.storedMode() : resolveThemeMode(preview.theme, preview.mode);
+  });
+
+  private readonly storedMode = computed<ResolvedTheme>(() => {
     const mode = this.themeMode();
-    if (mode === 'system') {
-      return this.systemPrefersDark() ? 'dark' : 'light';
-    }
-    return mode;
+    const wanted = mode === 'system' ? (this.systemPrefersDark() ? 'dark' : 'light') : mode;
+    return resolveThemeMode(this.theme(), wanted);
   });
 
   constructor() {
@@ -49,58 +91,81 @@ export class ThemeService {
     this.watchSystemPreference();
 
     effect(() => {
-      const theme = this.resolvedTheme();
-      const accent = this.accentColor();
-      this.applyToDom(theme, accent);
-      localStorage.setItem(STORAGE_KEY_MODE, this.themeMode());
-      localStorage.setItem(STORAGE_KEY_ACCENT, accent);
-      void window.macroDeckShell?.setAppearance?.(this.themeMode(), accent)?.catch(() => undefined);
+      const preview = this.preview();
+      const accent = preview === null
+        ? this.accentColor()
+        : themeAccent(preview.theme, DEFAULT_ACCENT_COLOR);
+      this.applyToDom(this.activeTheme(), this.resolvedTheme(), accent);
     });
 
     effect(() => {
-      const family = this.fontFamily();
+      const accent = this.accentColor();
+      const theme = this.theme();
+      localStorage.setItem(STORAGE_KEY_MODE, this.themeMode());
+      localStorage.setItem(STORAGE_KEY_ACCENT, accent);
+      if (theme === null) localStorage.removeItem(STORAGE_KEY_THEME);
+      else localStorage.setItem(STORAGE_KEY_THEME, JSON.stringify(theme));
+      const shellMode = this.themeModeFixed() ? this.storedMode() : this.themeMode();
+      void window.macroDeckShell?.setAppearance?.(shellMode, accent)?.catch(() => undefined);
+    });
+
+    effect(() => {
+      const family = this.preview()?.fontFamily ?? this.fontFamily();
       const faces = this.fontFaces();
-      localStorage.setItem(STORAGE_KEY_FONT, family);
+      localStorage.setItem(STORAGE_KEY_FONT, this.fontFamily());
       if (family && faces === null) this.requestFontFaces();
       this.uiFonts.font.apply(family, faces ?? [], faceId => this.api.getFontFileUrl(faceId));
     });
 
     this.api
       .onNotification<AppearanceChangedEvent>('AppearanceChangedEvent')
-      .subscribe(evt => this.applyServerSettings(evt.themeMode, evt.accentColor, evt.fontFamily, evt.accentColorSource));
+      .subscribe(evt => this.applyServerSettings(evt));
 
     // The one load during startup can land before there is a session to answer it, and it fails
     // quietly when it does - leaving the deck on its cached colours for the rest of the visit. Every
     // arrival at a live connection re-asks, which also picks up a change pushed while it was down.
     effect(() => {
       if (this.api.connectionStateSignal() !== 'connected') return;
+      this.assets.retry();
       void this.loadFromHost();
     });
   }
 
   async loadFromHost(): Promise<void> {
     try {
-      const settings = await this.api.getAppearanceSettings();
-      this.applyServerSettings(settings.themeMode, settings.accentColor, settings.fontFamily, settings.accentColorSource);
+      this.applyServerSettings(await this.api.getAppearanceSettings());
     } catch {
     }
   }
 
-  private applyServerSettings(
-    themeMode: ThemeMode | undefined,
-    accentColor: string | undefined,
-    fontFamily: string | undefined,
-    accentColorSource: string | undefined,
-  ): void {
-    this.themeMode.set(themeMode ?? DEFAULT_THEME_MODE);
-    this.accentColor.set(accentColor ?? DEFAULT_ACCENT_COLOR);
-    this.accentColorSource.set(accentColorSource || null);
-    if (fontFamily !== undefined) this.fontFamily.set(fontFamily);
+  private applyServerSettings(settings: Partial<AppearanceChangedEvent>): void {
+    const theme = isHostTheme(settings.theme) ? settings.theme : null;
+    this.theme.set(theme);
+    this.themeMode.set(settings.themeMode ?? DEFAULT_THEME_MODE);
+    this.accentColor.set(settings.accentColor ?? themeAccent(theme, DEFAULT_ACCENT_COLOR));
+    this.accentColorSource.set(settings.accentColorSource || null);
+    if (settings.fontFamily !== undefined) {
+      this.fontFamily.set(settings.fontFamily);
+      this.fontFamilyOverride.set(settings.fontFamilyOverride ?? settings.fontFamily);
+      this.fontOverrideKnown = true;
+    }
   }
 
   setFontFamily(family: string): void {
-    this.fontFamily.set(family);
+    this.fontFamilyOverride.set(family);
+    this.fontOverrideKnown = true;
+    if (family || !this.themeNamesFont()) this.fontFamily.set(family);
     void this.persist();
+  }
+
+  // The update carries the accent, and a stale theme accent would be stored as the user's own choice.
+  async selectTheme(themeId: string): Promise<boolean> {
+    try {
+      this.applyServerSettings(await this.api.getAppearanceSettings());
+    } catch {
+      return false;
+    }
+    return (await this.persist(undefined, themeId)) && this.theme()?.id === themeId;
   }
 
   private requestFontFaces(): void {
@@ -130,19 +195,28 @@ export class ThemeService {
 
   // A source-less update keeps a stored reference only while the colour is unchanged, so an explicit
   // pick always carries its source; a literal one detaches the reference.
-  private async persist(accentColorSource: string | undefined = this.accentColorSource() ?? undefined): Promise<void> {
+  private async persist(
+    accentColorSource: string | undefined = this.accentColorSource() ?? undefined,
+    themeId?: string,
+  ): Promise<boolean> {
     try {
       const response = await this.api.updateAppearanceSettings({
         themeMode: this.themeMode(),
         accentColor: this.accentColor(),
         accentColorSource,
-        fontFamily: this.fontFamily()
+        ...(this.fontOverrideKnown ? { fontFamily: this.fontFamilyOverride() } : {}),
+        ...(themeId === undefined ? {} : { themeId }),
       });
+      if (response && themeId !== undefined) {
+        this.applyServerSettings(response);
+        return true;
+      }
       if (response?.accentColor && isColorReference(accentColorSource) && this.accentColorSource() === accentColorSource) {
         this.accentColor.set(response.accentColor);
       }
     } catch {
     }
+    return false;
   }
 
   private restoreFromCache(): void {
@@ -155,6 +229,7 @@ export class ThemeService {
       this.accentColor.set(cachedAccent);
     }
     this.fontFamily.set(localStorage.getItem(STORAGE_KEY_FONT) ?? '');
+    this.theme.set(readCachedTheme());
   }
 
   private watchSystemPreference(): void {
@@ -168,58 +243,10 @@ export class ThemeService {
     }
   }
 
-  private applyToDom(theme: ResolvedTheme, accent: string): void {
+  private applyToDom(theme: HostTheme | null, mode: ResolvedTheme, accent: string): void {
     const root = document.documentElement;
     root.classList.remove('light', 'dark');
-    root.classList.add(theme);
-    root.style.setProperty('--color-accent', accent);
-    root.style.setProperty('--color-accent-hover', darken(accent, 0.2));
-    root.style.setProperty('--color-accent-muted', withAlpha(accent, 0.15));
+    root.classList.add(mode);
+    applyTheme(root, theme, mode, accent, this.assets);
   }
-}
-
-interface Rgb {
-  r: number;
-  g: number;
-  b: number;
-}
-
-function parseHex(hex: string): Rgb | null {
-  const value = hex.trim().replace('#', '');
-  if (value.length === 3) {
-    return {
-      r: parseInt(value[0] + value[0], 16),
-      g: parseInt(value[1] + value[1], 16),
-      b: parseInt(value[2] + value[2], 16)
-    };
-  }
-  if (value.length === 6) {
-    return {
-      r: parseInt(value.slice(0, 2), 16),
-      g: parseInt(value.slice(2, 4), 16),
-      b: parseInt(value.slice(4, 6), 16)
-    };
-  }
-  return null;
-}
-
-function toHex(channel: number): string {
-  return Math.max(0, Math.min(255, Math.round(channel))).toString(16).padStart(2, '0');
-}
-
-function darken(hex: string, amount: number): string {
-  const rgb = parseHex(hex);
-  if (!rgb) {
-    return hex;
-  }
-  const factor = 1 - amount;
-  return `#${toHex(rgb.r * factor)}${toHex(rgb.g * factor)}${toHex(rgb.b * factor)}`;
-}
-
-function withAlpha(hex: string, alpha: number): string {
-  const rgb = parseHex(hex);
-  if (!rgb) {
-    return hex;
-  }
-  return `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${alpha})`;
 }

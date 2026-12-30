@@ -3,14 +3,13 @@ using MacroDeck.Localization;
 using MacroDeck.Sdk.Layouts;
 using MacroDeckHost.Application.Devices.Surfaces.KeyImages;
 using MacroDeckHost.Application.Rendering;
+using MacroDeckHost.Application.Themes;
 using MacroDeckHost.Rendering;
 
 namespace MacroDeckHost.Infrastructure.Rendering;
 
 public sealed partial class SkiaDeviceKeyImageRenderer : IDeviceKeyImageRenderer, IDisposable
 {
-	private const string LightTheme = "light";
-
 	private const int RegularWeight = 400;
 
 	private const int NormalWidth = 5;
@@ -88,6 +87,9 @@ public sealed partial class SkiaDeviceKeyImageRenderer : IDeviceKeyImageRenderer
 				CornerRadius = request.CornerRadius,
 				Spacing = request.Spacing,
 				EmptyCellVisible = request.EmptyCellVisible,
+				EmptyCellSolid = (request.Appearance.Theme ?? BuiltInThemes.Default)
+					.Layout[ThemeLayoutTraits.EmptyTiles]
+					== ThemeLayoutTraits.Solid,
 				Borders = request.Borders,
 				AnimatedImages = request.AnimatedIcons,
 				Pressed = request.Pressed,
@@ -172,12 +174,12 @@ public sealed partial class SkiaDeviceKeyImageRenderer : IDeviceKeyImageRenderer
 		}
 	}
 
-	// A device has no colour scheme of its own, so following the system means the dark tokens.
 	private static RenderTheme ThemeOf(DeviceKeyImageAppearance appearance)
 	{
-		var theme = string.Equals(appearance.ThemeMode, LightTheme, StringComparison.OrdinalIgnoreCase)
-			? RenderTheme.Light
-			: RenderTheme.Dark;
+		var source = appearance.Theme ?? BuiltInThemes.Default;
+		var mode = source.ModeWithoutSystemScheme(appearance.ThemeMode);
+		var theme = (mode == ThemeModes.Light ? RenderTheme.Light : RenderTheme.Dark)
+			.WithTokens(ThemeRenderTokens.Of(source, mode));
 		return appearance.AccentColor is { } accent && HexColor().IsMatch(accent) ? theme.WithAccent(accent) : theme;
 	}
 

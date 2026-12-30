@@ -84,10 +84,13 @@ choose **Remove selected**. Nothing is removed until you confirm, and Macro Deck
 A plugin's hardware deck that has been away that long is ticked too, for example while its plugin is
 stopped. Removing it also removes which profile it opens with; untick it to keep that.
 
-A deck in a browser shows the theme and accent color set under **Settings > Appearance** in Macro Deck.
-Pick a **Theme mode** in the deck's own settings to give that browser a theme of its own: it keeps it,
-**System** included, and later theme changes in Macro Deck no longer change it there. Picking a theme on a
-deck changes only that browser, never Macro Deck or other devices.
+A deck in a browser shows the [theme](/guide/themes/), light or dark mode and accent color set under
+**Settings > Appearance** in Macro Deck. Pick a **Theme mode** in the deck's own settings to give that
+browser a mode of its own: it keeps it, **System** included, and later mode changes in Macro Deck no longer
+change it there. Picking a mode on a deck changes only that browser, never Macro Deck or other devices.
+The theme itself is the same everywhere. While it has only one mode, such as Macro Deck 2, every deck
+shows that mode and **Theme mode** can't be changed; a browser's own choice applies again with the next
+theme that has both.
 
 When you are signed in under **Settings > Account**, a Companion app license this computer got from a
 purchase is saved to your Macro Deck account, and your other computers signed in to it that have no

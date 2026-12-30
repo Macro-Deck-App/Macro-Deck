@@ -1,6 +1,6 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { AppStrings, Strings } from '@macro-deck/runtime';
-import { LocalizationService } from '@shared';
+import { LocalizationService, ThemeService } from '@shared';
 import { NavItem } from '../domain/navigation.interface';
 import { NotificationCenterService } from './notification-center.service';
 import { SecretApprovalService } from './secret-approval.service';
@@ -44,13 +44,20 @@ export class NavigationService {
   private readonly notificationCenter = inject(NotificationCenterService);
   private readonly localization = inject(LocalizationService);
   private readonly secretApprovals = inject(SecretApprovalService);
+  private readonly theme = inject(ThemeService);
 
   private readonly userCollapsed = signal(readPersistedCollapsed());
   private readonly spaceConstrained = signal(false);
   private readonly constraintOverride = signal(false);
 
+  readonly isSidebarFixed = this.theme.navigationRail;
+  readonly collapsedSidebarWidth = computed(() => {
+    return this.theme.activeTheme()?.metrics['navigation.collapsedWidth'] ?? SIDEBAR_COLLAPSED_WIDTH;
+  });
+
   readonly isSidebarCollapsed = computed(() => {
-    return this.userCollapsed() || (this.spaceConstrained() && !this.constraintOverride());
+    return this.isSidebarFixed()
+      || this.userCollapsed() || (this.spaceConstrained() && !this.constraintOverride());
   });
 
   readonly appVersion = signal(this.localization.translateKey(Strings.Common.Loading));
@@ -137,6 +144,7 @@ export class NavigationService {
   }
 
   toggleSidebar(): void {
+    if (this.isSidebarFixed()) return;
     if (this.isSidebarCollapsed()) {
       this.userCollapsed.set(false);
       if (this.spaceConstrained()) {

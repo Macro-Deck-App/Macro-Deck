@@ -15,6 +15,8 @@ export const ICON_PACKS_CONTENT_TYPE = 'icon-packs';
 
 export const FONTS_CONTENT_TYPE = 'fonts';
 
+export const THEMES_CONTENT_TYPE = 'themes';
+
 export const LIBRARY_CONTENT_TYPES = new InjectionToken<readonly LibraryContentType[]>(
   'library.contentTypes',
   {
@@ -33,6 +35,13 @@ export const LIBRARY_CONTENT_TYPES = new InjectionToken<readonly LibraryContentT
         labelKey: AppStrings.Nav.Fonts,
         descriptionKey: AppStrings.Library.Page.FontsDescription,
         icon: 'type',
+      },
+      {
+        id: THEMES_CONTENT_TYPE,
+        route: '/library/themes',
+        labelKey: AppStrings.Nav.Themes,
+        descriptionKey: AppStrings.Library.Page.ThemesDescription,
+        icon: 'paintbrush',
       },
     ],
   },

@@ -419,7 +419,7 @@ export const uiSliderComponent: UiComponentDefinition<UiSliderState> = {
     const diameter = sliderThumbDiameterPx(thickness);
     ctx.setStyle(thumb, 'width', px(diameter));
     ctx.setStyle(thumb, 'height', px(diameter));
-    ctx.setStyle(thumb, 'border', `${sliderThumbStrokePx(thickness)}px solid var(--color-bg-secondary)`);
+    ctx.setStyle(thumb, 'border', `${sliderThumbStrokePx(thickness)}px solid var(--color-bg-tile)`);
 
     paintSliderLevel(node, ctx);
   },

@@ -545,3 +545,12 @@ test('a pressable tile shows the hand while a value control or a dialog button s
   }
   assert.match(controls[2], /cursor:\s*default\b/);
 });
+
+test('the stylesheet nests the corners of Macro Deck 3 by the values the theme mapping derives', () => {
+  const tokens = readFileSync(path.join(HERE, 'styles', 'tokens.css'), 'utf8');
+  const pixels = name => Number(tokens.match(new RegExp(`${name}: ([0-9.]+)rem;`))?.[1]) * 16;
+
+  assert.deepEqual(
+    ['--radius-sm', '--radius-md', '--radius-lg', '--radius-xl', '--space-1'].map(pixels), [5, 6, 10, 13, 3]);
+  assert.deepEqual(['--radius-md-inset', '--radius-lg-inset', '--radius-xl-inset'].map(pixels), [5, 5, 9]);
+});

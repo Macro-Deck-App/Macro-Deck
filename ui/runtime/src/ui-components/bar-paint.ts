@@ -57,7 +57,7 @@ export function paintBarCommon<TState>(node: UiNode, ctx: UiComponentContext<TSt
     ctx.setStyle(marker, 'left', px(barMarkerLeftPx(node, ctx.box.width ?? 0, thickness)));
     ctx.setStyle(marker, 'width', px(diameter));
     ctx.setStyle(marker, 'height', px(diameter));
-    ctx.setStyle(marker, 'border', `${barMarkerStrokePx(thickness)}px solid var(--color-bg-secondary)`);
+    ctx.setStyle(marker, 'border', `${barMarkerStrokePx(thickness)}px solid var(--color-bg-tile)`);
     ctx.setStyle(marker, 'background', 'var(--color-text-primary)');
   } else {
     ctx.dropPart('barMarker');

@@ -8,7 +8,7 @@
 
 .dvi-heading {
   font-size: var(--text-sm);
-  font-weight: var(--font-weight-medium, 600);
+  font-weight: var(--font-semibold);
   color: var(--color-text-primary);
   margin: 0;
 }
@@ -48,7 +48,7 @@
 }
 
 .dvi-result-type {
-  font-size: var(--text-2xs, 0.625rem);
+  font-size: 0.625rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   background-color: var(--type-string-bg);

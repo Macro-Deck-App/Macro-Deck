@@ -3,9 +3,11 @@
     @if (isShellMacOS) {
       <div class="traffic-light-spacer" [attr.data-tauri-drag-region]="''"></div>
     }
-    <button class="toggle-btn" (click)="toggleSidebar.emit()">
-      <span class="icon icon-sidebar icon-lg" [class.rotated]="isSidebarCollapsed"></span>
-    </button>
+    @if (!isSidebarFixed) {
+      <button class="toggle-btn" (click)="toggleSidebar.emit()">
+        <span class="icon icon-sidebar icon-lg" [class.rotated]="isSidebarCollapsed"></span>
+      </button>
+    }
     @if (navigationService.isDevelopmentBuild()) {
       <span class="build-channel-badge" [attr.data-tauri-drag-region]="isShell ? '' : null">
         {{ appStrings.Shell.Statusbar.DevelopmentBuild | translate }}

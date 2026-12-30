@@ -12,7 +12,7 @@ import { OnboardingService } from '../../services/onboarding.service';
 import { PostUpdateChangelogService } from '../../services/post-update-changelog.service';
 import { SettingsModalService } from '../../services/settings-modal.service';
 import { UpdateModalService } from '../../services/update-modal.service';
-import { MIN_CONTENT_WIDTH_REM, NavigationService, SIDEBAR_EXPANDED_WIDTH } from '../../services';
+import { MIN_CONTENT_WIDTH_REM, NavigationService, SIDEBAR_EXPANDED_WIDTH, ThemeEditorService } from '../../services';
 import { ModalComponent } from '@shared';
 import { ShellComponent } from './shell.component';
 import { provideLocalizationTesting } from '../../../testing/localization-test-support';
@@ -57,6 +57,10 @@ const ratingPromptStub = {
   pending: signal<StoreRatingPromptCandidateBody | null>(null),
 };
 
+const themeEditorStub = {
+  isOpen: signal(false),
+};
+
 const githubStarPromptStub = {
   pending: signal(false),
 };
@@ -83,6 +87,7 @@ describe('ShellComponent', () => {
         { provide: AnnouncementService, useValue: announcementStub },
         { provide: StoreRatingPromptService, useValue: ratingPromptStub },
         { provide: GitHubStarPromptService, useValue: githubStarPromptStub },
+        { provide: ThemeEditorService, useValue: themeEditorStub },
       ],
     })
       .overrideComponent(ShellComponent, { set: { imports: [], schemas: [NO_ERRORS_SCHEMA] } })
@@ -122,6 +127,20 @@ describe('ShellComponent', () => {
 
     expect(sidebarEl.isCollapsed).toBeTrue();
     expect(navigationService.isSidebarCollapsed()).toBeTrue();
+  });
+
+  it('counts the open theme editor as space the page does not have', () => {
+    FakeResizeObserver.instances.at(-1)!.trigger(wideWidth());
+    fixture.detectChanges();
+    expect(navigationService.isSidebarCollapsed()).toBeFalse();
+
+    themeEditorStub.isOpen.set(true);
+    TestBed.tick();
+    expect(navigationService.isSidebarCollapsed()).toBeTrue();
+
+    themeEditorStub.isOpen.set(false);
+    TestBed.tick();
+    expect(navigationService.isSidebarCollapsed()).toBeFalse();
   });
 
   it('expands the sidebar again once the observed container reports enough width', () => {
@@ -240,6 +259,7 @@ describe('ShellComponent announcement', () => {
         { provide: AnnouncementService, useValue: announcementStub },
         { provide: StoreRatingPromptService, useValue: ratingPromptStub },
         { provide: GitHubStarPromptService, useValue: githubStarPromptStub },
+        { provide: ThemeEditorService, useValue: themeEditorStub },
       ],
     })
       .overrideComponent(ShellComponent, { set: { imports: [], schemas: [NO_ERRORS_SCHEMA] } })

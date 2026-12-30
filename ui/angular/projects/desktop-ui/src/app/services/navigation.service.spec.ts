@@ -1,4 +1,4 @@
-import { provideZonelessChangeDetection, signal } from '@angular/core';
+import { computed, provideZonelessChangeDetection, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 import { NotificationCenterService } from './notification-center.service';
@@ -11,7 +11,10 @@ import {
   SIDEBAR_COLLAPSED_KEY,
   SIDEBAR_EXPANDED_WIDTH,
 } from './navigation.service';
+import type { HostTheme } from '@macro-deck/runtime';
+import { ThemeService } from '@shared';
 import { provideLocalizationTesting } from '../../testing/localization-test-support';
+import { NARROW_THEME } from '../../testing/theme-test-support';
 
 function isolateSidebarPreference(): void {
   let storedValue: string | null = null;
@@ -69,6 +72,12 @@ const secretApprovalsStub = {
   count: signal(0),
 };
 
+const activeTheme = signal<HostTheme | null>(null);
+const themeStub = {
+  activeTheme,
+  navigationRail: computed(() => activeTheme()?.layout['navigation'] === 'rail'),
+};
+
 describe('NavigationService', () => {
   let service: NavigationService;
 
@@ -79,6 +88,7 @@ describe('NavigationService', () => {
     notificationCenterStub.hasActiveProgress.set(false);
     notificationCenterStub.badgeText.set('0');
     secretApprovalsStub.count.set(0);
+    activeTheme.set(null);
 
     TestBed.configureTestingModule({
       providers: [
@@ -86,9 +96,27 @@ describe('NavigationService', () => {
         ...provideLocalizationTesting(),
         { provide: NotificationCenterService, useValue: notificationCenterStub },
         { provide: SecretApprovalService, useValue: secretApprovalsStub },
+        { provide: ThemeService, useValue: themeStub },
       ],
     });
     service = TestBed.inject(NavigationService);
+  });
+
+  describe('with a theme that uses a navigation rail', () => {
+    it('stays collapsed at the width of the theme and returns to the state the user left', () => {
+      expect(service.isSidebarCollapsed()).toBeFalse();
+
+      activeTheme.set(NARROW_THEME);
+      service.toggleSidebar();
+      expect(service.isSidebarFixed()).toBeTrue();
+      expect(service.isSidebarCollapsed()).toBeTrue();
+      expect(service.collapsedSidebarWidth()).toBe(59);
+
+      activeTheme.set(null);
+      expect(service.isSidebarCollapsed()).toBeFalse();
+      expect(service.collapsedSidebarWidth()).toBe(64);
+      expect(localStorage.getItem(SIDEBAR_COLLAPSED_KEY)).toBeNull();
+    });
   });
 
   describe('approvals entry', () => {

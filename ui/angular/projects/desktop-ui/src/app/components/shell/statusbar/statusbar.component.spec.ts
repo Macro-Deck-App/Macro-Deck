@@ -90,6 +90,13 @@ describe('StatusbarComponent', () => {
     expect(shellFixture.nativeElement.querySelector('.build-channel-badge')).toBeNull();
   });
 
+  it('offers no toggle for a sidebar that cannot be expanded', () => {
+    fixture.componentRef.setInput('isSidebarFixed', true);
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('.icon-sidebar')).toBeNull();
+  });
+
   it('emits toggleSidebar when the toggle is clicked', () => {
     const emitted = jasmine.createSpy('toggleSidebar');
     component.toggleSidebar.subscribe(emitted);

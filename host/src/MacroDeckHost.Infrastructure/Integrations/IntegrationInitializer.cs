@@ -12,6 +12,7 @@ using MacroDeckHost.Application.Persistence;
 using MacroDeckHost.Application.Notifications;
 using MacroDeckHost.Application.Rendering;
 using MacroDeckHost.Application.Services;
+using MacroDeckHost.Application.Themes;
 using MacroDeckHost.Application.Triggers;
 using MacroDeckHost.Application.Ui.Resources;
 using MacroDeckHost.Application.Variables;
@@ -29,6 +30,7 @@ using MacroDeck.Sdk.Input;
 using MacroDeck.Sdk.Locale;
 using MacroDeck.Sdk.Notifications;
 using MacroDeck.Sdk.Scripts;
+using MacroDeck.Sdk.Themes;
 using MacroDeck.Sdk.Variables;
 using MacroDeck.Sdk.Widgets;
 using Microsoft.Extensions.DependencyInjection;
@@ -93,6 +95,7 @@ public sealed class IntegrationInitializer
 	private readonly IDesktopNotifier? _desktopNotifications;
 	private readonly HostBrowserService? _browser;
 	private readonly IKeyboardLayoutApi? _keyboardLayout;
+	private readonly IThemeApi? _theme;
 
 	private readonly ConcurrentDictionary<string, byte> _attempted = new(StringComparer.Ordinal);
 
@@ -107,6 +110,7 @@ public sealed class IntegrationInitializer
 	private readonly ConcurrentDictionary<string, InProcessColorApi> _colorApis = new(StringComparer.Ordinal);
 	private readonly ConcurrentDictionary<string, InProcessBatteryApi> _batteryApis = new(StringComparer.Ordinal);
 	private readonly ConcurrentDictionary<string, InProcessLocaleApi> _localeApis = new(StringComparer.Ordinal);
+	private readonly ConcurrentDictionary<string, InProcessThemeApi> _themeApis = new(StringComparer.Ordinal);
 
 	private readonly ConcurrentDictionary<string, InProcessMusicPlayerApi> _musicPlayerApis
 		= new(StringComparer.Ordinal);
@@ -159,10 +163,12 @@ public sealed class IntegrationInitializer
 		IWidgetDataWriter? widgetDataWriter = null,
 		ISvgUiResourceRasterizer? svgRasterizer = null,
 		HostBrowserService? browser = null,
-		IKeyboardLayoutApi? keyboardLayout = null)
+		IKeyboardLayoutApi? keyboardLayout = null,
+		IThemeApi? theme = null)
 	{
 		_browser = browser;
 		_keyboardLayout = keyboardLayout;
+		_theme = theme;
 		_widgetDataWriter = widgetDataWriter;
 		_svgRasterizer = svgRasterizer;
 		_desktopNotifications = desktopNotifications;
@@ -269,7 +275,8 @@ public sealed class IntegrationInitializer
 			RenewMusicPlayerApi(integration.Id),
 			_desktopNotifications,
 			_browser?.ForIntegration(integration.Id),
-			_keyboardLayout);
+			_keyboardLayout,
+			RenewThemeApi(integration.Id));
 
 		// IIntegration.IsInitialized has no setter, so it is the SDK's own word on whether initialization
 		// finished, not on whether it was attempted. Shutdown needs the latter to avoid leaking whatever a
@@ -367,6 +374,11 @@ public sealed class IntegrationInitializer
 		if (_localeApis.TryRemove(integrationId, out var locale))
 		{
 			locale.Dispose();
+		}
+
+		if (_themeApis.TryRemove(integrationId, out var theme))
+		{
+			theme.Dispose();
 		}
 
 		if (_musicPlayerApis.TryRemove(integrationId, out var musicPlayers))
@@ -476,6 +488,23 @@ public sealed class IntegrationInitializer
 		var locale = new InProcessLocaleApi(_locale, _logger);
 		_localeApis[integrationId] = locale;
 		return locale;
+	}
+
+	private InProcessThemeApi? RenewThemeApi(string integrationId)
+	{
+		if (_themeApis.TryRemove(integrationId, out var previous))
+		{
+			previous.Dispose();
+		}
+
+		if (_theme is null)
+		{
+			return null;
+		}
+
+		var theme = new InProcessThemeApi(_theme, _logger);
+		_themeApis[integrationId] = theme;
+		return theme;
 	}
 
 	private InProcessMusicPlayerApi? RenewMusicPlayerApi(string integrationId)

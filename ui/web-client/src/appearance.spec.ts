@@ -1,4 +1,5 @@
 import {
+  type HostTheme,
   setCustomPropertySupportForTesting,
   type SystemFontFace,
   UiFont,
@@ -120,6 +121,74 @@ describe('appearance', () => {
 
   it('starts from the default accent when nothing is cached', () => {
     expect(new Appearance().accentColor()).toBe(DEFAULT_ACCENT_COLOR);
+  });
+
+  describe('a theme from the host', () => {
+    const narrow: HostTheme = {
+      schemaVersion: 1,
+      id: 'narrow',
+      name: 'Narrow',
+      author: '',
+      modes: ['dark'],
+      layout: { navigation: 'rail' },
+      typography: { fontFamilies: ['Tahoma'] },
+      accent: { default: { color: '#007bff', opacity: 1 }, hover: { color: '#0a0b0c', opacity: 1 } },
+      metrics: { 'navigation.collapsedWidth': 59, 'radius.small': 8 },
+      variants: { dark: { colors: { 'background.navigation': { color: '#202020', opacity: 1 } }, elevation: {} } },
+    };
+    const read = (property: string) => document.documentElement.style.getPropertyValue(property);
+
+    beforeEach(() => document.documentElement.removeAttribute('style'));
+
+    it('shows its only mode, whatever this device picked, and picks up the choice again afterwards', () => {
+      const appearance = new Appearance();
+      appearance.setThemeMode('light');
+
+      appearance.applyFromHost('light', '#007BFF', '', narrow);
+      expect(theme()).toBe('dark');
+      expect(appearance.themeModeFixed()).toBe(true);
+      expect(read('--color-bg-navigation')).toBe('#202020');
+      expect(read('--color-accent-hover')).toBe('#0a0b0c');
+
+      appearance.applyFromHost('dark', '#2196F3', '');
+      expect(theme()).toBe('light');
+      expect(appearance.themeModeFixed()).toBe(false);
+      expect(read('--color-bg-navigation')).toBe('');
+    });
+
+    it('hands the theme and the shown mode to the pictures, also when it was painted before them', () => {
+      const appearance = new Appearance();
+      appearance.applyFromHost('light', '#007BFF', '', narrow);
+      const used: unknown[] = [];
+
+      appearance.useAssets({ use: (_root: HTMLElement, shown: unknown, mode: string) => used.push([shown, mode]) } as never);
+      appearance.applyFromHost('light', '#007BFF', '');
+
+      expect(used).toEqual([[narrow, 'dark'], [null, 'light']]);
+    });
+
+    it('keeps the accent chosen on this device', () => {
+      const appearance = new Appearance();
+      appearance.setAccentColor('#804020');
+
+      appearance.applyFromHost('dark', '#007BFF', '', narrow);
+
+      expect(read('--color-accent')).toBe('#804020');
+      expect(read('--color-accent-hover')).toBe('#66331a');
+    });
+
+    it('is painted from the cache, unless the cache is damaged', () => {
+      new Appearance().applyFromHost('dark', '#007BFF', '', narrow);
+      document.documentElement.removeAttribute('style');
+      new Appearance();
+      expect(read('--radius-sm')).toBe('0.5rem');
+
+      window.localStorage.setItem('md.appearance.theme', '{"id":');
+      document.documentElement.removeAttribute('style');
+      new Appearance();
+      expect(read('--radius-sm')).toBe('');
+      expect(theme()).toBe('dark');
+    });
   });
 
   describe('global font', () => {

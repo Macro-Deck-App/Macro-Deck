@@ -8,6 +8,8 @@ using MacroDeckHost.Application.Configuration;
 using MacroDeckHost.Application.Logging;
 using MacroDeckHost.Application.Network.Tls;
 using MacroDeckHost.Application.Persistence.Repositories;
+using MacroDeckHost.Application.Rendering;
+using MacroDeckHost.Application.Themes;
 using MacroDeckHost.Application.Variables.Colors;
 
 namespace MacroDeckHost.Application.Services;
@@ -19,6 +21,8 @@ public partial class AppPreferenceService : IAppPreferenceService
 	public const string AccentColorKey = "appearance.accentColor";
 
 	public const string FontFamilyKey = "appearance.fontFamily";
+
+	public const string ThemeIdKey = "appearance.themeId";
 
 	// Keyed under the historical "telemetry." prefix: the value seeds the key ring's KEK store
 	// identity, so renaming it would orphan every existing installation's encrypted key material.
@@ -121,7 +125,6 @@ public partial class AppPreferenceService : IAppPreferenceService
 	public const int MaxExtensionsRefreshIntervalMinutes = 60;
 
 	public const string DefaultThemeMode = "system";
-	public const string DefaultAccentColor = "#2196F3";
 
 	public const bool DefaultAdbUsbConnectionsEnabled = true;
 
@@ -153,6 +156,8 @@ public partial class AppPreferenceService : IAppPreferenceService
 	private readonly IBuildEnvironment _buildEnvironment;
 	private readonly IHostListenerState _listenerState;
 	private readonly IPublicTlsCertificateStore? _certificateStore;
+	private readonly IThemeCatalog? _themes;
+	private readonly IFontCatalog? _fonts;
 	private readonly IColorReferenceResolver _colors;
 
 	public AppPreferenceService(
@@ -160,35 +165,22 @@ public partial class AppPreferenceService : IAppPreferenceService
 		IBuildEnvironment buildEnvironment,
 		IHostListenerState listenerState,
 		IColorReferenceResolver colors,
-		IPublicTlsCertificateStore? certificateStore = null)
+		IPublicTlsCertificateStore? certificateStore = null,
+		IThemeCatalog? themes = null,
+		IFontCatalog? fonts = null)
 	{
 		_colors = colors;
 		_repository = repository;
 		_buildEnvironment = buildEnvironment;
 		_listenerState = listenerState;
 		_certificateStore = certificateStore;
+		_themes = themes;
+		_fonts = fonts;
 	}
 
 	public async Task<AppearanceSettings> GetAppearance()
 	{
-		var themeMode = (await _repository.GetByKey(ThemeModeKey))?.Value;
-		var accentColor = (await _repository.GetByKey(AccentColorKey))?.Value;
-		var fontFamily = (await _repository.GetByKey(FontFamilyKey))?.Value;
-
-		return PresentAppearance(NormalizeThemeMode(themeMode),
-			NormalizeAccentColor(accentColor),
-			fontFamily?.Trim() ?? string.Empty);
-	}
-
-	private AppearanceSettings PresentAppearance(string themeMode, string accentColor, string fontFamily)
-	{
-		if (!ColorReference.TryParse(accentColor, out _))
-		{
-			return new AppearanceSettings(themeMode, accentColor, fontFamily);
-		}
-
-		var resolved = RgbaColor.Parse(_colors.Resolve(accentColor))?.ToOpaqueString() ?? DefaultAccentColor;
-		return new AppearanceSettings(themeMode, resolved, fontFamily, accentColor);
+		return PresentAppearance(await GetStoredAppearance());
 	}
 
 	public async Task<AppearanceSettings> SetAppearance(
@@ -196,16 +188,57 @@ public partial class AppPreferenceService : IAppPreferenceService
 		string? accentColor,
 		string? fontFamily = null)
 	{
-		var resolved = new AppearanceSettings(NormalizeThemeMode(themeMode),
-			NormalizeAccentColor(accentColor),
-			fontFamily?.Trim() ?? (await GetAppearance()).FontFamily);
+		var current = await GetStoredAppearance();
+		var theme = current.Theme;
+		var accent = NormalizeAccentColor(accentColor);
+		var family = fontFamily?.Trim() ?? current.FontFamily;
+		var updated = new StoredAppearance(NormalizeThemeMode(themeMode),
+			string.Equals(accent, theme.AccentColor(), StringComparison.OrdinalIgnoreCase) ? string.Empty : accent,
+			current.FontFamily.Length == 0 && family == ThemeFonts.Installed(_fonts, theme) ? string.Empty : family,
+			theme);
 
-		await _repository.SetValue(ThemeModeKey, resolved.ThemeMode);
-		await _repository.SetValue(AccentColorKey, resolved.AccentColor);
-		await _repository.SetValue(FontFamilyKey, resolved.FontFamily);
+		await _repository.SetValue(ThemeModeKey, updated.ThemeMode);
+		await _repository.SetValue(AccentColorKey, updated.AccentColor);
+		await _repository.SetValue(FontFamilyKey, updated.FontFamily);
 
-		return PresentAppearance(resolved.ThemeMode, resolved.AccentColor, resolved.FontFamily);
+		return PresentAppearance(updated);
 	}
+
+	public async Task<AppearanceSettings> SetTheme(string themeId)
+	{
+		await _repository.SetValue(ThemeIdKey, themeId);
+		return await GetAppearance();
+	}
+
+	private async Task<StoredAppearance> GetStoredAppearance()
+	{
+		var themeId = (await _repository.GetByKey(ThemeIdKey))?.Value;
+		return new StoredAppearance(NormalizeThemeMode((await _repository.GetByKey(ThemeModeKey))?.Value),
+			NormalizeAccentColor((await _repository.GetByKey(AccentColorKey))?.Value),
+			(await _repository.GetByKey(FontFamilyKey))?.Value?.Trim() ?? string.Empty,
+			_themes?.Resolve(themeId) ?? BuiltInThemes.Default);
+	}
+
+	private AppearanceSettings PresentAppearance(StoredAppearance stored)
+	{
+		var themeAccent = stored.Theme.AccentColor();
+		var isReference = ColorReference.TryParse(stored.AccentColor, out _);
+		var accent = isReference
+			? RgbaColor.Parse(_colors.Resolve(stored.AccentColor))?.ToOpaqueString() ?? themeAccent
+			: stored.AccentColor;
+		return new AppearanceSettings(stored.ThemeMode,
+			accent.Length > 0 ? accent : themeAccent,
+			stored.FontFamily.Length > 0 ? stored.FontFamily : ThemeFonts.Installed(_fonts, stored.Theme),
+			isReference ? stored.AccentColor : null,
+			stored.FontFamily,
+			stored.Theme);
+	}
+
+	private sealed record StoredAppearance(
+		string ThemeMode,
+		string AccentColor,
+		string FontFamily,
+		ResolvedTheme Theme);
 
 	public async Task<Guid> GetInstallationId()
 	{
@@ -811,7 +844,7 @@ public partial class AppPreferenceService : IAppPreferenceService
 	{
 		return value is not null && (HexColorRegex().IsMatch(value) || ColorReference.TryParse(value, out _))
 			? value
-			: DefaultAccentColor;
+			: string.Empty;
 	}
 
 	// Both adb flags default to off: adb spawns external processes and, once USB connections are

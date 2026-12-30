@@ -17,6 +17,7 @@ using MacroDeck.Sdk.Companion;
 using MacroDeck.Sdk.Decks;
 using MacroDeck.Sdk.Locale;
 using MacroDeck.Sdk.Scripts;
+using MacroDeck.Sdk.Themes;
 using MacroDeck.Sdk.Widgets;
 using Mediator;
 using ILogger = Serilog.ILogger;
@@ -43,7 +44,8 @@ public sealed class HostStatePusher(
 	IShellNotificationBridge? shellNotifications = null,
 	ILocaleApi? locale = null,
 	PluginBrowserCallbacks? browser = null,
-	IActiveKeyboardLayoutSource? keyboardLayout = null) :
+	IActiveKeyboardLayoutSource? keyboardLayout = null,
+	IThemeApi? theme = null) :
 	INotificationHandler<FolderCreatedNotification>,
 	INotificationHandler<FolderUpdatedNotification>,
 	INotificationHandler<FolderDeletedNotification>,
@@ -92,6 +94,8 @@ public sealed class HostStatePusher(
 	private long _localeRevision;
 	private readonly SemaphoreSlim _keyboardLayoutPush = new(1, 1);
 	private long _keyboardLayoutRevision;
+	private readonly SemaphoreSlim _themePush = new(1, 1);
+	private long _themeRevision;
 
 	public void Dispose()
 	{
@@ -104,6 +108,7 @@ public sealed class HostStatePusher(
 		_desktopNotificationsPush.Dispose();
 		_localePush.Dispose();
 		_keyboardLayoutPush.Dispose();
+		_themePush.Dispose();
 		if (Volatile.Read(ref _subscribedToBindings) == 1)
 		{
 			if (shellNotifications is not null)
@@ -145,6 +150,11 @@ public sealed class HostStatePusher(
 			{
 				keyboardLayout.Changed -= OnKeyboardLayoutChanged;
 			}
+
+			if (theme is not null)
+			{
+				theme.Changed -= OnThemeChanged;
+			}
 		}
 	}
 
@@ -174,6 +184,11 @@ public sealed class HostStatePusher(
 			if (keyboardLayout is not null)
 			{
 				keyboardLayout.Changed += OnKeyboardLayoutChanged;
+			}
+
+			if (theme is not null)
+			{
+				theme.Changed += OnThemeChanged;
 			}
 
 			if (companionDevices is not null)
@@ -209,7 +224,8 @@ public sealed class HostStatePusher(
 			PushDesktopNotificationsAsync(pluginId, true, cancellationToken),
 			PushLocaleAsync([pluginId], cancellationToken),
 			PushBrowserAsync(pluginId, cancellationToken),
-			PushKeyboardLayoutAsync([pluginId], cancellationToken));
+			PushKeyboardLayoutAsync([pluginId], cancellationToken),
+			PushThemeAsync([pluginId], cancellationToken));
 	}
 
 	public ValueTask Handle(AdbSettingsChangedNotification notification, CancellationToken cancellationToken)
@@ -1078,6 +1094,58 @@ public sealed class HostStatePusher(
 		finally
 		{
 			_keyboardLayoutPush.Release();
+		}
+	}
+
+	private void OnThemeChanged(object? sender, ThemeChangedEventArgs args)
+	{
+		_ = BroadcastThemeAsync();
+	}
+
+	private async Task BroadcastThemeAsync()
+	{
+		try
+		{
+			var pluginIds = sessionRegistry.Snapshot()
+				.Where(session => session.State == PluginSessionState.Connected)
+				.Select(session => session.PluginId)
+				.Distinct(StringComparer.Ordinal)
+				.ToList();
+
+			await PushThemeAsync(pluginIds, CancellationToken.None);
+		}
+		catch (Exception exception) when (exception is not OutOfMemoryException)
+		{
+			logger.ForContext<HostStatePusher>().Error(exception, "Failed to push the theme to plugins");
+		}
+	}
+
+	// Same gate as the locale push: a push read before a theme change never carries a higher revision than the
+	// one read after it.
+	private async Task<bool> PushThemeAsync(IReadOnlyList<string> pluginIds, CancellationToken cancellationToken)
+	{
+		await _themePush.WaitAsync(cancellationToken);
+		try
+		{
+			if (theme?.Current is not { } current)
+			{
+				return false;
+			}
+
+			var envelope = BuildEnvelope(HostApis.Theme, ThemeWire.ToDto(current, ++_themeRevision));
+			var sent = false;
+			foreach (var pluginId in pluginIds)
+			{
+				sent |= await sessionRegistry.SendToPlugin(pluginId,
+					envelope with { Id = Guid.CreateVersion7().ToString() },
+					cancellationToken);
+			}
+
+			return sent;
+		}
+		finally
+		{
+			_themePush.Release();
 		}
 	}
 

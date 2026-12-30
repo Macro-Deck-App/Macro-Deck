@@ -11,6 +11,8 @@
 // Positioned so the side panels can overlay it from either edge. They slide over the page rather
 // than displacing it: a panel opening is not a reason for the deck underneath to reflow.
 .shell-content {
+  --theme-editor-width: 24rem;
+
   position: relative;
   display: flex;
   flex: 1;

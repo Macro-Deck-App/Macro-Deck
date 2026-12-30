@@ -43,7 +43,7 @@
 .ms-option {
   display: flex;
   padding: 0.3125rem 0.5rem;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-lg-inset);
   // An option label can be one unbreakable token - a Home Assistant entity id is
   // the reason - and its min-content width would otherwise be wider than the
   // panel. The panel scrolls on Y, so an overflow on X turns into a scrollbar

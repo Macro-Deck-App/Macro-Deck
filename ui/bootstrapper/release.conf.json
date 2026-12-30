@@ -64,6 +64,18 @@
           "identifier": "app.macro-deck.macrodeck.plugin",
           "conformsTo": ["public.data", "public.zip-archive"]
         }
+      },
+      {
+        "ext": ["macroDeckTheme"],
+        "name": "MacroDeck.Theme",
+        "description": "Macro Deck Theme",
+        "role": "Editor",
+        "rank": "Owner",
+        "mimeType": "application/vnd.macro-deck.theme",
+        "exportedType": {
+          "identifier": "app.macro-deck.macrodeck.theme",
+          "conformsTo": ["public.data", "public.zip-archive"]
+        }
       }
     ],
     "windows": {

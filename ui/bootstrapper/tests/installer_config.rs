@@ -789,12 +789,13 @@ fn installer_test_harnesses_and_ci_job_exist() {
     );
 }
 
-const FILE_ASSOCIATIONS: [(&str, &str); 5] = [
+const FILE_ASSOCIATIONS: [(&str, &str); 6] = [
     ("macroDeckProfile", "application/vnd.macro-deck.profile"),
     ("macroDeckFolder", "application/vnd.macro-deck.folder"),
     ("macroDeckWidget", "application/vnd.macro-deck.widget"),
     ("macroDeckIconPack", "application/vnd.macro-deck.icon-pack"),
     ("macroDeckPlugin", "application/vnd.macro-deck.plugin"),
+    ("macroDeckTheme", "application/vnd.macro-deck.theme"),
 ];
 
 #[test]

@@ -71,7 +71,7 @@ internal static class BarComponents
 			marker.SetStyle("left", NodeScope.Px(MarkerLeft(node, scope.Box.Width ?? 0, thickness)));
 			marker.SetStyle("width", NodeScope.Px(diameter));
 			marker.SetStyle("height", NodeScope.Px(diameter));
-			marker.SetStyle("border", $"{NodeScope.Num(stroke)}px solid var(--color-bg-secondary)");
+			marker.SetStyle("border", $"{NodeScope.Num(stroke)}px solid var(--color-bg-tile)");
 			marker.SetStyle("background", "var(--color-text-primary)");
 		}
 	}
@@ -130,7 +130,7 @@ internal static class BarComponents
 		var diameter = Math.Max(0, 2.5 * thickness - stroke);
 		thumb.SetStyle("width", NodeScope.Px(diameter));
 		thumb.SetStyle("height", NodeScope.Px(diameter));
-		thumb.SetStyle("border", $"{NodeScope.Num(stroke)}px solid var(--color-bg-secondary)");
+		thumb.SetStyle("border", $"{NodeScope.Num(stroke)}px solid var(--color-bg-tile)");
 		var level = Layouts.Level(node);
 		var start = origin is null ? 0 : Math.Min(origin.Value, level);
 		var span = origin is null ? level : Math.Abs(level - origin.Value);

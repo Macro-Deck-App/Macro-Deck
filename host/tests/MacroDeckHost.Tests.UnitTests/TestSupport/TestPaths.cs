@@ -20,6 +20,7 @@ internal sealed class TestPaths : IMacroDeckPaths
 	public string IconPacksDirectory => Path.Combine(IconsDirectory, "packs");
 	public string IconStagingDirectory => Path.Combine(IconsDirectory, "staging");
 	public string FontsDirectory => Path.Combine(DataDirectory, "fonts");
+	public string ThemesDirectory => Path.Combine(DataDirectory, "themes");
 	public string DatabasePath => Path.Combine(BaseDirectory, "database.db");
 	public string ConfigDirectory => Path.Combine(BaseDirectory, "config");
 	public string LogsDirectory => Path.Combine(BaseDirectory, "logs");

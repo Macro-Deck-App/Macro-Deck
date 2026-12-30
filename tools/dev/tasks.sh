@@ -211,7 +211,8 @@ task_test_desktop_ui() {
 		"$NPM" run test:dialog-box &&
 		"$NPM" run test:boundaries &&
 		"$NPM" run test:stacking &&
-		"$NPM" run test:cursors)
+		"$NPM" run test:cursors &&
+		"$NPM" run test:theme-colors)
 }
 
 task_build_ui() {

@@ -4,7 +4,7 @@
   gap: 8px;
   padding: 8px;
   padding-inline-end: 12px;
-  border-radius: 8px;
+  border-radius: max(0px, calc(var(--radius-lg) - 2px));
   cursor: default;
   user-select: none;
   color: var(--color-text-secondary);
@@ -26,12 +26,16 @@
 }
 
 .folder-item.selected {
-  background-color: var(--color-accent-muted);
-  color: var(--color-accent);
+  background-color: var(--selection-bg);
+  background-image: var(--selection-mark, none);
+  background-position: var(--selection-mark-side, left) center;
+  background-repeat: no-repeat;
+  background-size: 3px 50%;
+  color: var(--selection-fg);
 }
 
 .folder-item.selected:hover {
-  background-color: var(--color-accent-muted);
+  background-color: var(--selection-bg);
 }
 
 .folder-item.dragging {
@@ -76,7 +80,7 @@
   background: none;
   color: inherit;
   padding: 0;
-  border-radius: 4px;
+  border-radius: max(0px, calc(var(--radius-sm) - 1px));
   flex-shrink: 0;
 }
 
@@ -115,6 +119,10 @@
 .default-star {
   flex-shrink: 0;
   color: var(--color-accent);
+}
+
+.selected .default-star {
+  color: inherit;
 }
 
 .children {

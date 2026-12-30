@@ -1,4 +1,15 @@
-import { supportsCustomProperties, type SystemFontFace, ThemeMode, type UiFont } from '@macro-deck/runtime';
+import {
+  applyTheme,
+  type HostTheme,
+  isHostTheme,
+  resolveThemeMode,
+  supportsCustomProperties,
+  type SystemFontFace,
+  themeAccent,
+  type ThemeAssets,
+  ThemeMode,
+  type UiFont,
+} from '@macro-deck/runtime';
 import { applyAccentStyles } from './accent-styles';
 
 export type ResolvedTheme = 'light' | 'dark';
@@ -6,54 +17,12 @@ export type ResolvedTheme = 'light' | 'dark';
 const STORAGE_KEY_MODE = 'md.appearance.themeMode';
 const STORAGE_KEY_ACCENT = 'md.appearance.accentColor';
 const STORAGE_KEY_FONT = 'md.appearance.fontFamily';
+const STORAGE_KEY_THEME = 'md.appearance.theme';
 const STORAGE_KEY_DEVICE_MODE = 'macro-deck.theme-mode';
 const STORAGE_KEY_DEVICE_ACCENT = 'macro-deck.accent-color';
 
 export const DEFAULT_THEME_MODE: ThemeMode = 'system';
 export const DEFAULT_ACCENT_COLOR = '#2196F3';
-
-interface Rgb {
-  r: number;
-  g: number;
-  b: number;
-}
-
-function parseHex(hex: string): Rgb | null {
-  const value = hex.replace(/^\s+|\s+$/g, '').replace('#', '');
-  if (value.length === 3) {
-    return {
-      r: parseInt(value.charAt(0) + value.charAt(0), 16),
-      g: parseInt(value.charAt(1) + value.charAt(1), 16),
-      b: parseInt(value.charAt(2) + value.charAt(2), 16),
-    };
-  }
-  if (value.length === 6) {
-    return {
-      r: parseInt(value.slice(0, 2), 16),
-      g: parseInt(value.slice(2, 4), 16),
-      b: parseInt(value.slice(4, 6), 16),
-    };
-  }
-  return null;
-}
-
-function toHex(channel: number): string {
-  const clamped = Math.max(0, Math.min(255, Math.round(channel))).toString(16);
-  return clamped.length === 1 ? `0${clamped}` : clamped;
-}
-
-function darken(hex: string, amount: number): string {
-  const rgb = parseHex(hex);
-  if (rgb === null) return hex;
-  const factor = 1 - amount;
-  return `#${toHex(rgb.r * factor)}${toHex(rgb.g * factor)}${toHex(rgb.b * factor)}`;
-}
-
-function withAlpha(hex: string, alpha: number): string {
-  const rgb = parseHex(hex);
-  if (rgb === null) return hex;
-  return `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${alpha})`;
-}
 
 function parseThemeMode(value: string | null): ThemeMode | null {
   return value === 'light' || value === 'dark' || value === 'system' ? value : null;
@@ -70,11 +39,13 @@ function store(key: string, value: string): void {
 export class Appearance {
   private hostMode: ThemeMode = DEFAULT_THEME_MODE;
   private hostAccent = DEFAULT_ACCENT_COLOR;
+  private theme: HostTheme | null = null;
   private deviceMode: ThemeMode | null = null;
   private deviceAccent: string | null = null;
   private font = '';
   private systemPrefersDark = true;
   private readonly listeners: Array<() => void> = [];
+  private assets: ThemeAssets | undefined;
   private uiFont: UiFont | null = null;
   private fontFaces: readonly SystemFontFace[] | null = null;
   private loadFontFaces: (() => Promise<readonly SystemFontFace[]>) | null = null;
@@ -83,6 +54,11 @@ export class Appearance {
   constructor() {
     this.restoreFromCache();
     this.watchSystemPreference();
+    this.applyToDom();
+  }
+
+  useAssets(assets: ThemeAssets): void {
+    this.assets = assets;
     this.applyToDom();
   }
 
@@ -111,8 +87,12 @@ export class Appearance {
 
   resolvedTheme(): ResolvedTheme {
     const mode = this.themeMode();
-    if (mode === 'system') return this.systemPrefersDark ? 'dark' : 'light';
-    return mode;
+    const wanted = mode === 'system' ? (this.systemPrefersDark ? 'dark' : 'light') : mode;
+    return resolveThemeMode(this.theme, wanted);
+  }
+
+  themeModeFixed(): boolean {
+    return this.theme !== null && this.theme.modes.length === 1;
   }
 
   onChange(listener: () => void): () => void {
@@ -135,9 +115,10 @@ export class Appearance {
     this.applyToDom();
   }
 
-  applyFromHost(mode: ThemeMode | undefined, accent: string | undefined, fontFamily?: string): void {
+  applyFromHost(mode: ThemeMode | undefined, accent: string | undefined, fontFamily?: string, theme?: unknown): void {
     this.hostMode = mode ?? DEFAULT_THEME_MODE;
-    this.hostAccent = accent ?? DEFAULT_ACCENT_COLOR;
+    this.theme = isHostTheme(theme) ? theme : null;
+    this.hostAccent = accent ?? themeAccent(this.theme, DEFAULT_ACCENT_COLOR);
     if (fontFamily !== undefined) this.font = fontFamily;
     this.cache();
     this.applyToDom();
@@ -167,6 +148,8 @@ export class Appearance {
       window.localStorage.setItem(STORAGE_KEY_MODE, this.hostMode);
       window.localStorage.setItem(STORAGE_KEY_ACCENT, this.hostAccent);
       window.localStorage.setItem(STORAGE_KEY_FONT, this.font);
+      if (this.theme === null) window.localStorage.removeItem(STORAGE_KEY_THEME);
+      else window.localStorage.setItem(STORAGE_KEY_THEME, JSON.stringify(this.theme));
     } catch {
       // Storage refused; the theme still applies, it is just re-fetched on the next load.
     }
@@ -179,6 +162,8 @@ export class Appearance {
       this.font = window.localStorage.getItem(STORAGE_KEY_FONT) ?? '';
       this.deviceMode = parseThemeMode(window.localStorage.getItem(STORAGE_KEY_DEVICE_MODE));
       this.deviceAccent = window.localStorage.getItem(STORAGE_KEY_DEVICE_ACCENT) || null;
+      const theme: unknown = JSON.parse(window.localStorage.getItem(STORAGE_KEY_THEME) ?? 'null');
+      this.theme = isHostTheme(theme) ? theme : null;
     } catch {
       // No cache; the first paint uses the defaults and the host corrects it.
     }
@@ -206,17 +191,9 @@ export class Appearance {
     root.classList.remove('light');
     root.classList.remove('dark');
     root.classList.add(theme);
-    const accent = this.accentColor();
-    const colors = {
-      accent,
-      hover: darken(accent, 0.2),
-      muted: withAlpha(accent, 0.15),
-    };
-    root.style.setProperty('--color-accent', colors.accent);
-    root.style.setProperty('--color-accent-hover', colors.hover);
-    root.style.setProperty('--color-accent-muted', colors.muted);
-    // The three properties above are inert on the compatibility floor, where the same colours have
-    // to arrive as rules instead.
+    const colors = applyTheme(root, this.theme, theme, this.accentColor(), this.assets);
+    // The properties set above are inert on the compatibility floor, where the accent
+    // colours have to arrive as rules instead.
     if (!supportsCustomProperties()) applyAccentStyles(document, colors);
     this.applyFont();
 

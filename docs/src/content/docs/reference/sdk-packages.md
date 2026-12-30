@@ -186,6 +186,7 @@ plugins use the same contracts through `MacroDeck.Plugin.Hosting`.
 | Music and weather providers | `MacroDeck.Sdk.MusicPlayer`, `MacroDeck.Sdk.Weather` |
 | Integration issues and logging | `MacroDeck.Sdk.Issues`, `MacroDeck.Sdk.Logging` |
 | UI session providers | `MacroDeck.Sdk.Ui` - `IUiProvider` and `IUiSession` in `MacroDeck.Ui.Model` types, so a provider needs no UI framework dependency. See [Macro Deck UI](/ui/). |
+| Theme | `MacroDeck.Sdk.Themes` - `IThemeApi` reads the theme the user chose, see [Reading the theme](/ui/concepts/theming/#reading-the-theme) |
 
 Use IntelliSense for individual member contracts.
 

@@ -1,5 +1,6 @@
 import { LocalizedText } from '../../localization/localized-text';
 import { LogEntryLevel } from './logs';
+import type { HostTheme } from './themes';
 
 export type ThemeMode = 'light' | 'dark' | 'system';
 
@@ -8,6 +9,9 @@ export interface GetAppearanceSettingsResponse {
   accentColor: string;
   accentColorSource?: string;
   fontFamily?: string;
+  fontFamilyOverride?: string;
+  themeId?: string;
+  theme?: HostTheme;
 }
 
 export interface UpdateAppearanceSettingsRequest {
@@ -15,6 +19,7 @@ export interface UpdateAppearanceSettingsRequest {
   accentColor: string;
   accentColorSource?: string;
   fontFamily?: string;
+  themeId?: string;
 }
 
 export interface UpdateAppearanceSettingsResponse {
@@ -22,6 +27,9 @@ export interface UpdateAppearanceSettingsResponse {
   accentColor: string;
   accentColorSource?: string;
   fontFamily?: string;
+  fontFamilyOverride?: string;
+  themeId?: string;
+  theme?: HostTheme;
 }
 
 export interface AppearanceChangedEvent {
@@ -29,6 +37,9 @@ export interface AppearanceChangedEvent {
   accentColor: string;
   accentColorSource?: string;
   fontFamily?: string;
+  fontFamilyOverride?: string;
+  themeId?: string;
+  theme?: HostTheme;
 }
 
 export interface ColorPaletteChangedEvent {

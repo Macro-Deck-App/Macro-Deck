@@ -17,6 +17,7 @@ using MacroDeck.Sdk.MusicPlayer;
 using MacroDeck.Sdk.Notifications;
 using MacroDeck.Sdk.Scripts;
 using MacroDeck.Sdk.Storage;
+using MacroDeck.Sdk.Themes;
 using MacroDeck.Sdk.Ui;
 using MacroDeck.Sdk.Variables;
 using MacroDeck.Sdk.Weather;
@@ -53,7 +54,8 @@ public class IntegrationContext : IIntegrationContext
 		IMusicPlayerApi? musicPlayers = null,
 		IDesktopNotifier? desktopNotifications = null,
 		IHostBrowser? browser = null,
-		IKeyboardLayoutApi? keyboardLayout = null)
+		IKeyboardLayoutApi? keyboardLayout = null,
+		IThemeApi? theme = null)
 	{
 		DesktopNotifications = desktopNotifications ?? UnsupportedDesktopNotifier.Instance;
 		Browser = browser ?? UnsupportedHostBrowser.Instance;
@@ -63,6 +65,7 @@ public class IntegrationContext : IIntegrationContext
 		Storage = storage ?? UnavailableIntegrationStorage.Instance;
 		Locale = locale ?? LocalLocaleApi.Instance;
 		Http = http ?? DefaultHostHttp.Instance;
+		Theme = theme ?? UnsupportedThemeApi.Instance;
 		KeyboardLayout = keyboardLayout ?? UnavailableKeyboardLayout.Instance;
 		UiResources = uiResources ?? NoUiResources.Instance;
 		Colors = colors;
@@ -143,6 +146,8 @@ public class IntegrationContext : IIntegrationContext
 	public IHostHttp Http { get; }
 
 	public IKeyboardLayoutApi KeyboardLayout { get; }
+
+	public IThemeApi Theme { get; }
 
 	public ICompanionDeviceApi CompanionDevices { get; }
 

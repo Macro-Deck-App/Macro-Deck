@@ -1,6 +1,7 @@
 using MacroDeckHost.Application.Configuration;
 using MacroDeckHost.Application.Logging;
 using MacroDeckHost.Application.Network.Tls;
+using MacroDeckHost.Application.Themes;
 
 namespace MacroDeckHost.Application.Services;
 
@@ -8,7 +9,9 @@ public record AppearanceSettings(
 	string ThemeMode,
 	string AccentColor,
 	string FontFamily = "",
-	string? AccentColorSource = null);
+	string? AccentColorSource = null,
+	string FontFamilyOverride = "",
+	ResolvedTheme? Theme = null);
 
 public record LoggingSettings(LogEntryLevel MinimumLevel, LogEntryLevel DefaultMinimumLevel);
 
@@ -99,6 +102,8 @@ public interface IAppPreferenceService
 
 	// A null fontFamily keeps the stored one: older clients update only theme and accent.
 	Task<AppearanceSettings> SetAppearance(string? themeMode, string? accentColor, string? fontFamily = null);
+
+	Task<AppearanceSettings> SetTheme(string themeId);
 
 	Task<Guid> GetInstallationId();
 

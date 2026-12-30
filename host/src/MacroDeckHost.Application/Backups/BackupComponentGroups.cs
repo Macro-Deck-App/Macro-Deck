@@ -72,7 +72,7 @@ public static class BackupComponentGroups
 			["secret", "integration_config_entry"]),
 		new(BackupComponentGroup.AppSettings,
 			[BackupComponentGroup.Integrations],
-			[File("config/adb-state.json"), Dir("resources"), Prefix("keys/public-tls.")],
+			[File("config/adb-state.json"), Dir("resources"), Prefix("keys/public-tls."), Dir("data/themes")],
 			["app_preference"]),
 		new(BackupComponentGroup.Plugins,
 			[BackupComponentGroup.Integrations],

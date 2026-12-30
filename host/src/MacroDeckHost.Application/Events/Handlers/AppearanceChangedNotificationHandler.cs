@@ -15,13 +15,7 @@ public sealed class AppearanceChangedNotificationHandler : INotificationHandler<
 
 	public ValueTask Handle(AppearanceChangedNotification notification, CancellationToken cancellationToken)
 	{
-		var evt = new AppearanceChangedEvent
-		{
-			ThemeMode = notification.ThemeMode,
-			AccentColor = notification.AccentColor,
-			AccentColorSource = notification.AccentColorSource,
-			FontFamily = notification.FontFamily
-		};
+		var evt = AppearanceStateMessage.From<AppearanceChangedEvent>(notification.Appearance);
 		return new ValueTask(_uiTransport.Send(evt, cancellationToken));
 	}
 }

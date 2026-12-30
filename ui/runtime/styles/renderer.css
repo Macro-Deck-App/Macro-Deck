@@ -706,7 +706,7 @@
 
 .widget-dial-thumb {
   fill: var(--color-text-primary);
-  stroke: var(--color-bg-secondary);
+  stroke: var(--color-bg-tile);
 }
 
 .widget-grid,

@@ -88,3 +88,4 @@ code, protocol schemas, issue discussions or exhaustive option lists.
 - [0094 - Responsive layouts are chosen by the reader](0094-responsive-layouts-are-chosen-by-the-reader.md)
 - [0102 - First-fit layouts are chosen by measured text](0102-first-fit-layouts-are-chosen-by-measured-text.md)
 - [0115 - The host renders device key images from UI trees](0115-the-host-renders-device-key-images-from-ui-trees.md)
+- [0118 - Themes are platform-neutral data that the host resolves](0118-themes-are-platform-neutral-data-resolved-by-the-host.md)

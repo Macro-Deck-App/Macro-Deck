@@ -338,7 +338,7 @@ A failed or timed-out invoke counts as the default: the entry is stored as the f
 | `host.cancel` | plugin → host | `reason` - best-effort cancellation of a `host.invoke` |
 | `host.state` | host → plugin | `api` (required), `data` - the list a plugin's synchronous members serve from |
 
-APIs: `variables`, `user-variables`, `config`, `deck`, `scripts`, `widgets`, `notifications`, `action-interactions`, `ui`, `devices`, `variable-values`, `layouts`, `folder-views`, `widget-types`, `screensavers`, `adb`, `messaging`, `icon-packs`, `video-streams`, `colors`, `batteries`, `weather`, `locale`, `companion-devices`, `music-players`, `desktop-notifications`, `browser`, and the push-only `event-bindings` and `http`. There is no `events` api; use `event.publish`. A plugin ignores a `host.state` api it does not know.
+APIs: `variables`, `user-variables`, `config`, `deck`, `scripts`, `widgets`, `notifications`, `action-interactions`, `ui`, `devices`, `variable-values`, `layouts`, `folder-views`, `widget-types`, `screensavers`, `adb`, `messaging`, `icon-packs`, `video-streams`, `colors`, `batteries`, `weather`, `locale`, `companion-devices`, `music-players`, `desktop-notifications`, `browser`, and the push-only `event-bindings`, `http`, `keyboard-layout` and `theme`. There is no `events` api; use `event.publish`. A plugin ignores a `host.state` api it does not know.
 
 `host.state` for `config` has no `data`: it means "your config changed, re-read it". Built from the schema:
 
@@ -370,6 +370,7 @@ APIs: `variables`, `user-variables`, `config`, `deck`, `scripts`, `widgets`, `no
 | `browser` | Gated per plugin by `host:browser` and answered only in answer to the user, runs off the session's dispatch loop, at most 4 calls in flight per plugin - see [`browser`](#browser). |
 | `music-players` | Not gated: every plugin reads every provider's players. `album-color` runs off the session's dispatch loop and shares the limit of 4 artwork lookups in flight per plugin - see [`music-players`](#music-players). |
 | `http` | Push-only `host.state`, no `host.invoke` operations. `data` carries `userAgent`, the User-Agent the user configured or the host's default, sent on registration and whenever the user changes it. See [Outgoing HTTP requests](/reference/plugin-hosting/#outgoing-http-requests). |
+| `theme` | Push-only `host.state`, no `host.invoke` operations. `data` is the theme the user chose, sent to every plugin on registration and whenever the theme, its mode, the accent colour or the font changes: `revision`, `id`, `name`, `mode` (`system`, `dark` or `light`), `accentColor`, `fontFamily` (empty for the default font), `dark` and `light` with colours by name (`#rrggbb` or `#rrggbbaa`, absent for a mode the theme does not have), `metrics` with numbers by name and `layout` with option values by name. A push at or below the last applied `revision` is stale. Names may be added; ignore one you do not know. See [Reading the theme](/ui/concepts/theming/#reading-the-theme). |
 
 #### `widgets` by major
 

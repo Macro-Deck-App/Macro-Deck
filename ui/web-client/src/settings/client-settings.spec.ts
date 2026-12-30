@@ -42,6 +42,10 @@ function appearance(mode: ThemeMode = 'system') {
     themeMode() {
       return this.current;
     },
+    fixed: false,
+    themeModeFixed() {
+      return this.fixed;
+    },
     onChange: (listener: () => void) => {
       listeners.push(listener);
       return () => undefined;
@@ -752,6 +756,19 @@ describe('client settings', () => {
       option(english(ClientAppStrings.Settings.Appearance.Dark)).click();
 
       expect(fixture.appearance.setThemeMode).toHaveBeenCalledWith('dark');
+    });
+
+    it('explains and disables the mode while the theme of the host has only one', () => {
+      const fixture = create();
+      fixture.handle.open();
+      const dark = option(english(ClientAppStrings.Settings.Appearance.Dark)) as HTMLButtonElement;
+      expect(dark.disabled).toBe(false);
+
+      fixture.appearance.fixed = true;
+      fixture.appearance.notify();
+
+      expect(dark.disabled).toBe(true);
+      expect(dialog().textContent).toContain(english(ClientAppStrings.Settings.Appearance.ThemeModeUnavailable));
     });
 
     it('simplifies the deck on request', () => {

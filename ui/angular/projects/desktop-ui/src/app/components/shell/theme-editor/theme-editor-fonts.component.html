@@ -1,0 +1,89 @@
+<span class="te-label te-font-heading">
+  <span id="theme-editor-fonts-label">{{ 'macrodeck.app:Nav.Fonts' | translate }}</span>
+  @if (!own()) {
+    <span class="te-note">{{ 'macrodeck.app:ThemeEditor.Inherited' | translate }}</span>
+  }
+</span>
+@if (rows().length === 0) {
+  <span class="te-font-system">{{ 'macrodeck.app:Settings.Appearance.FontSystemDefault' | translate }}</span>
+} @else {
+  <ol class="te-font-list" aria-labelledby="theme-editor-fonts-label">
+    @for (row of rows(); track row.name) {
+      <li class="te-font">
+        <span class="te-font-text">
+          <span class="te-font-name" [sharedFontPreview]="row.faceId">{{ row.name }}</span>
+          @if (row.missing) {
+            <span class="te-note">{{ 'macrodeck.app:ThemeEditor.FontNotInstalled' | translate }}</span>
+          }
+        </span>
+        <shared-button
+              class="te-font-up"
+              variant="ghost"
+              size="icon-compact"
+              [disabled]="$first"
+              [ariaLabel]="'macrodeck.app:Forms.KeyboardSequenceEditor.MoveUp' | translate"
+              [title]="'macrodeck.app:Forms.KeyboardSequenceEditor.MoveUp' | translate"
+              (click)="move($index, -1)">
+              <span class="icon icon-arrow-up icon-sm" aria-hidden="true"></span>
+            </shared-button>
+        <shared-button
+              class="te-font-down"
+              variant="ghost"
+              size="icon-compact"
+              [disabled]="$last"
+              [ariaLabel]="'macrodeck.app:Forms.KeyboardSequenceEditor.MoveDown' | translate"
+              [title]="'macrodeck.app:Forms.KeyboardSequenceEditor.MoveDown' | translate"
+              (click)="move($index, 1)">
+              <span class="icon icon-arrow-down icon-sm" aria-hidden="true"></span>
+            </shared-button>
+        <shared-button
+              class="te-font-remove"
+              variant="ghost"
+              size="icon-compact"
+              [ariaLabel]="'macrodeck:Common.Remove' | translate"
+              [title]="'macrodeck:Common.Remove' | translate"
+              (click)="remove($index)">
+              <span class="icon icon-x icon-sm" aria-hidden="true"></span>
+            </shared-button>
+      </li>
+    }
+  </ol>
+}
+@if (!full()) {
+  <div class="te-value">
+    <shared-combobox
+      class="te-font-draft"
+      [ariaLabel]="'macrodeck.app:ThemeEditor.FontAdd' | translate"
+      [placeholder]="'macrodeck.app:ThemeEditor.FontAdd' | translate"
+      [options]="options()"
+      [clearable]="false"
+      [value]="draft()"
+      (valueChange)="draft.set($event)"
+      (keydown.enter)="add()" />
+    <shared-button class="te-font-add" variant="secondary" size="compact" [disabled]="!canAdd()" (click)="add()">
+      {{ 'macrodeck:Common.Add' | translate }}
+    </shared-button>
+  </div>
+}
+<div class="te-value">
+  <shared-button
+    class="te-font-use-system"
+    variant="ghost"
+    size="compact"
+    [disabled]="own() && rows().length === 0"
+    (click)="useSystemFont()">
+    {{ 'macrodeck.app:ThemeEditor.FontSystem' | translate }}
+  </shared-button>
+  @if (own()) {
+    <shared-button
+      class="te-reset"
+      variant="ghost"
+      size="icon-compact"
+      [ariaLabel]="'macrodeck.app:ThemeEditor.ResetValue' | translate"
+      [title]="'macrodeck.app:ThemeEditor.ResetValue' | translate"
+      (click)="reset()">
+        <span class="icon icon-rotate-cw icon-sm te-mirrored" aria-hidden="true"></span>
+        </shared-button>
+  }
+</div>
+<span class="te-note">{{ 'macrodeck.app:ThemeEditor.FontsHint' | translate }}</span>
