@@ -127,6 +127,65 @@ internal sealed class GamePerformanceIntegrationTests
 	}
 
 	[Test]
+	public async Task A_collector_that_stops_recovers_on_its_own()
+	{
+		var rig = new GamePerformanceRig(PresentSourceStart.Started);
+		await rig.StartAsync();
+		rig.Time.Advance(TimeSpan.FromHours(4));
+		rig.Source.IsRunning = false;
+
+		await rig.Integration.TickAsync(CancellationToken.None);
+
+		await Assert.MultipleAsync(async () =>
+		{
+			Assert.That(rig.Source.IsRunning, Is.True);
+			Assert.That(await rig.Integration.GetIssuesAsync(), Is.Empty);
+		});
+		await rig.Integration.ShutdownAsync();
+	}
+
+	[Test]
+	public async Task A_collector_that_cannot_restart_is_reported_and_retried_at_intervals()
+	{
+		var rig = new GamePerformanceRig(PresentSourceStart.Started,
+			PresentSourceStart.Failed,
+			PresentSourceStart.Started);
+		await rig.StartAsync();
+		rig.Time.Advance(TimeSpan.FromHours(4));
+		rig.Source.IsRunning = false;
+
+		await rig.Integration.TickAsync(CancellationToken.None);
+		await rig.Integration.TickAsync(CancellationToken.None);
+		var startsBeforeRetry = rig.Source.Starts;
+		var issues = await rig.Integration.GetIssuesAsync();
+		rig.Time.Advance(GamePerformanceIntegration.CollectorRetry);
+		await rig.Integration.TickAsync(CancellationToken.None);
+
+		await Assert.MultipleAsync(async () =>
+		{
+			Assert.That(startsBeforeRetry, Is.EqualTo(2));
+			Assert.That(issues.Select(issue => issue.Id),
+				Is.EqualTo(new[] { GamePerformanceIntegration.UnavailableIssueId }));
+			Assert.That(rig.Source.IsRunning, Is.True);
+			Assert.That(await rig.Integration.GetIssuesAsync(), Is.Empty);
+		});
+		await rig.Integration.ShutdownAsync();
+	}
+
+	[Test]
+	public async Task Missing_permission_is_not_retried_without_the_user()
+	{
+		var rig = new GamePerformanceRig(PresentSourceStart.AccessDenied);
+		await rig.StartAsync();
+		rig.Time.Advance(TimeSpan.FromHours(4));
+
+		await rig.Integration.TickAsync(CancellationToken.None);
+
+		Assert.That(rig.Source.Starts, Is.EqualTo(1));
+		await rig.Integration.ShutdownAsync();
+	}
+
+	[Test]
 	public async Task Without_a_game_only_the_running_flag_has_a_value()
 	{
 		var rig = new GamePerformanceRig();

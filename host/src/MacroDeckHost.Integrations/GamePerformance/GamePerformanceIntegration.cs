@@ -25,6 +25,8 @@ public sealed partial class GamePerformanceIntegration
 
 	internal static readonly TimeSpan TickInterval = TimeSpan.FromMilliseconds(500);
 
+	internal static readonly TimeSpan CollectorRetry = TimeSpan.FromSeconds(10);
+
 	private const string GameIconResource = "game-icon";
 	private const string PngMediaType = "image/png";
 
@@ -49,6 +51,7 @@ public sealed partial class GamePerformanceIntegration
 	private GameTracker? _tracker;
 	private CollectorAccess _access = CollectorAccess.Unavailable;
 	private bool _granted;
+	private long? _collectorAttempt;
 	private IVariableHistoryWindow? _fpsHistory;
 	private IVariableHistoryWindow? _frameTimeHistory;
 	private long? _historyAttempt;
@@ -160,6 +163,7 @@ public sealed partial class GamePerformanceIntegration
 			return;
 		}
 
+		RecoverCollector();
 		var snapshot = tracker.Tick();
 		_hub.Update(snapshot);
 		await UpdateIconAsync(context, snapshot, cancellationToken).ConfigureAwait(false);
@@ -181,6 +185,7 @@ public sealed partial class GamePerformanceIntegration
 				return CollectorAccess.Unavailable;
 			}
 
+			_collectorAttempt = _time.GetTimestamp();
 			_access = source.Start(log) switch
 			{
 				PresentSourceStart.Started => CollectorAccess.Ready,
@@ -190,6 +195,24 @@ public sealed partial class GamePerformanceIntegration
 				_ => CollectorAccess.Unavailable
 			};
 			return _access;
+		}
+	}
+
+	private void RecoverCollector()
+	{
+		lock (_collectorSync)
+		{
+			if (_source is not { IsRunning: false }
+				|| _access is not (CollectorAccess.Ready or CollectorAccess.Unavailable)
+				|| _collectorAttempt is { } attempt && _time.GetElapsedTime(attempt) < CollectorRetry)
+			{
+				return;
+			}
+
+			if (StartCollector() == CollectorAccess.Ready)
+			{
+				_logger.Information("Game performance collector restarted");
+			}
 		}
 	}
 
@@ -329,6 +352,7 @@ public sealed partial class GamePerformanceIntegration
 			_source?.Dispose();
 			_source = null;
 			_access = CollectorAccess.Unavailable;
+			_collectorAttempt = null;
 		}
 
 		_processes?.Dispose();

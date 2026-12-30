@@ -34,6 +34,54 @@ internal sealed class GamePerformanceNativeTests
 	}
 
 	[Test]
+	public void A_second_instance_leaves_the_first_one_running()
+	{
+		var log = new PresentLog(Stopwatch.Frequency);
+		using var otherInstance = StartIdleProcess();
+		try
+		{
+			using var first = new EtwPresentTrace(TraceSessionOwner.Of(otherInstance));
+			Assume.That(first.Start(log), Is.EqualTo(PresentSourceStart.Started));
+			using var second = new EtwPresentTrace();
+
+			var started = second.Start(log);
+
+			Assert.Multiple(() =>
+			{
+				Assert.That(started, Is.EqualTo(PresentSourceStart.Started));
+				Assert.That(() => first.IsRunning, Is.True.After(1500));
+				Assert.That(second.IsRunning, Is.True);
+			});
+		}
+		finally
+		{
+			otherInstance.Kill();
+		}
+	}
+
+	[Test]
+	public void A_session_left_by_an_ended_instance_is_cleaned_up()
+	{
+		var log = new PresentLog(Stopwatch.Frequency);
+		using var endedInstance = StartIdleProcess();
+		var owner = TraceSessionOwner.Of(endedInstance);
+		endedInstance.Kill();
+		endedInstance.WaitForExit();
+		using var abandoned = new EtwPresentTrace(owner);
+		Assume.That(abandoned.Start(log), Is.EqualTo(PresentSourceStart.Started));
+		using var trace = new EtwPresentTrace();
+
+		var started = trace.Start(log);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(started, Is.EqualTo(PresentSourceStart.Started));
+			Assert.That(() => abandoned.IsRunning, Is.False.After(5000, 50));
+			Assert.That(trace.IsRunning, Is.True);
+		});
+	}
+
+	[Test]
 	public void The_group_membership_can_be_read_without_elevation()
 	{
 		Assert.That(() => new WindowsPerformanceLogUsers().IsMemberOnRecord(), Throws.Nothing);
@@ -83,5 +131,13 @@ internal sealed class GamePerformanceNativeTests
 		var png = new WindowsExecutableIcons().ReadPng(notepad);
 
 		Assert.That(png?.Take(8), Is.EqualTo(new byte[] { 0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A }));
+	}
+
+	private static Process StartIdleProcess()
+	{
+		return Process.Start(new ProcessStartInfo("ping.exe", "-n 60 127.0.0.1")
+		{
+			CreateNoWindow = true, UseShellExecute = false
+		})!;
 	}
 }

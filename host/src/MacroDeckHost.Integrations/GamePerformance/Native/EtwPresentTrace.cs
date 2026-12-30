@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 using System.Security.Principal;
@@ -15,6 +16,7 @@ internal sealed class EtwPresentTrace : IPresentSource
 	private const int ErrorSuccess = 0;
 	private const int ErrorAccessDenied = 5;
 	private const int ErrorAlreadyExists = 183;
+	private const int ErrorMoreData = 234;
 
 	private const uint WnodeFlagTracedGuid = 0x00020000;
 	private const uint EventTraceRealTimeMode = 0x00000100;
@@ -39,7 +41,11 @@ internal sealed class EtwPresentTrace : IPresentSource
 	private const int BufferSizeOffset = 48;
 	private const int LogFileModeOffset = 64;
 	private const int FlushTimerOffset = 68;
+	private const int LogFileNameOffsetOffset = 112;
 	private const int LoggerNameOffsetOffset = 116;
+
+	private const int MaxQueriedSessions = 64;
+	private const int QueriedPropertiesSize = PropertiesBufferSize + MaxSessionNameChars * 2;
 
 	private const int LogFileSize = 448;
 	private const int LogFileLoggerNameOffset = 8;
@@ -76,9 +82,10 @@ internal sealed class EtwPresentTrace : IPresentSource
 
 	private readonly EventRecordCallback _callback;
 
-	// Session names are machine-wide, so each Windows user gets its own and the stale-session cleanup
-	// never stops another signed-in user's collector.
-	private readonly string _sessionName = CurrentUserSessionName();
+	// Session names are machine-wide, so each process gets its own and a second Macro Deck instance or
+	// another signed-in user never stops this collector.
+	private readonly string _userPrefix = CurrentUserPrefix();
+	private readonly string _sessionName;
 
 	private PresentLog? _log;
 	private nint _properties;
@@ -90,7 +97,13 @@ internal sealed class EtwPresentTrace : IPresentSource
 	private bool _running;
 
 	public EtwPresentTrace()
+		: this(CurrentOwner())
 	{
+	}
+
+	internal EtwPresentTrace(TraceSessionOwner owner)
+	{
+		_sessionName = owner.SessionName(_userPrefix);
 		_callback = OnEvent;
 	}
 
@@ -158,10 +171,9 @@ internal sealed class EtwPresentTrace : IPresentSource
 	private PresentSourceStart StartCore()
 	{
 		_properties = Marshal.AllocHGlobal(PropertiesBufferSize);
+		StopAbandonedSessions();
 		InitializeProperties(_properties);
 		var status = StartTrace(out _session, _sessionName, _properties);
-
-		// A session survives a crashed host, so a stale one of the same name is stopped and replaced.
 		if (status == ErrorAlreadyExists)
 		{
 			InitializeProperties(_properties);
@@ -211,6 +223,48 @@ internal sealed class EtwPresentTrace : IPresentSource
 		_thread.Start();
 		_running = true;
 		return PresentSourceStart.Started;
+	}
+
+	// A session survives a crashed host, and Windows only allows a limited number of them.
+	private void StopAbandonedSessions()
+	{
+		foreach (var name in SessionNames())
+		{
+			if (TraceSessionOwner.FromSessionName(name, _userPrefix) is { } owner && !owner.IsRunning())
+			{
+				InitializeProperties(_properties);
+				_ = ControlTrace(0, name, _properties, EventTraceControlStop);
+			}
+		}
+	}
+
+	private static List<string> SessionNames()
+	{
+		var buffer = Marshal.AllocHGlobal(MaxQueriedSessions * QueriedPropertiesSize);
+		try
+		{
+			Clear(buffer, MaxQueriedSessions * QueriedPropertiesSize);
+			var sessions = new nint[MaxQueriedSessions];
+			for (var index = 0; index < sessions.Length; index++)
+			{
+				var properties = buffer + index * QueriedPropertiesSize;
+				Marshal.WriteInt32(properties, WnodeBufferSizeOffset, QueriedPropertiesSize);
+				Marshal.WriteInt32(properties, LoggerNameOffsetOffset, PropertiesSize);
+				Marshal.WriteInt32(properties, LogFileNameOffsetOffset, PropertiesBufferSize);
+				sessions[index] = properties;
+			}
+
+			var status = QueryAllTraces(sessions, MaxQueriedSessions, out var count);
+			return status is ErrorSuccess or ErrorMoreData
+				? sessions.Take((int)Math.Min(count, MaxQueriedSessions))
+					.Select(properties => Marshal.PtrToStringUni(properties + PropertiesSize) ?? string.Empty)
+					.ToList()
+				: [];
+		}
+		finally
+		{
+			Marshal.FreeHGlobal(buffer);
+		}
 	}
 
 	private int Enable(Guid provider, ulong keyword, ushort[] eventIds)
@@ -353,10 +407,16 @@ internal sealed class EtwPresentTrace : IPresentSource
 		_thread = null;
 	}
 
-	private static string CurrentUserSessionName()
+	private static string CurrentUserPrefix()
 	{
 		using var identity = WindowsIdentity.GetCurrent();
-		return SessionNamePrefix + identity.User?.Value;
+		return $"{SessionNamePrefix}{identity.User?.Value}-";
+	}
+
+	private static TraceSessionOwner CurrentOwner()
+	{
+		using var process = Process.GetCurrentProcess();
+		return TraceSessionOwner.Of(process);
 	}
 
 	private static void InitializeProperties(nint properties)
@@ -384,6 +444,9 @@ internal sealed class EtwPresentTrace : IPresentSource
 
 	[DllImport("advapi32.dll", CharSet = CharSet.Unicode, EntryPoint = "ControlTraceW")]
 	private static extern int ControlTrace(ulong sessionHandle, string? sessionName, nint properties, uint controlCode);
+
+	[DllImport("advapi32.dll", EntryPoint = "QueryAllTracesW")]
+	private static extern int QueryAllTraces([In] nint[] properties, uint propertiesCount, out uint sessionCount);
 
 	[DllImport("advapi32.dll")]
 	private static extern int EnableTraceEx2(
