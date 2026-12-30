@@ -87,7 +87,7 @@
    cannot be the odd one out. A primary action reads as the heavier element through its accent fill
    and the wider inline padding, not through height. */
 .sb-md      { min-height: var(--control-height);         padding: var(--space-2) 1.125rem; font-size: var(--text-base); }
-.sb-lg      { min-height: 2.75rem;                       padding: var(--space-3) 1.4375rem; font-size: var(--text-lg); }
+.sb-lg      { min-height: var(--control-height-lg);      padding: var(--space-3) 1.4375rem; font-size: var(--text-lg); }
 /* icon: square button for icon-only actions - same height as sb-md */
 .sb-icon    { width: var(--control-height); height: var(--control-height); padding: 0; font-size: var(--text-base); }
 /* icon-compact: compact square for standalone icon actions (toolbars, the status bar,

@@ -62,12 +62,16 @@ internal sealed class PluginIconPackReadinessTests
 			await Task.Delay(10);
 		}
 
+		// The pack is visible before the deferred sync has written its icons; this call queues behind that sync.
+		var settled = await host.Sync.SyncAsync(PluginId, CancellationToken.None).WaitAsync(TimeSpan.FromSeconds(5));
+
 		Assert.Multiple(() =>
 		{
 			Assert.That(first.Status, Is.EqualTo(PluginIconPackSyncStatus.Skipped));
 			Assert.That(second.Status,
 				Is.EqualTo(PluginIconPackSyncStatus.Skipped),
 				"the bound is spent once, not per call");
+			Assert.That(settled.Changed, Is.False, "the deferred sync already added the pack");
 			Assert.That(host.PluginPack(PluginId, "logos"),
 				Is.Not.Null,
 				"the skipped sync runs when readiness arrives");
