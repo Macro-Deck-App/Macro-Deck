@@ -45,7 +45,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # GitHub-hosted runners: the Blacksmith Windows and macOS runners have no attended input desktop.
           - name: Windows
             runner: windows-latest
             category: Windows

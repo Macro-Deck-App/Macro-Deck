@@ -1007,6 +1007,9 @@
   <data name="Bootstrapper.Errors.RestartFailed" xml:space="preserve">
     <value>Macro Deck не удалось перезапустить. Закройте его и запустите снова, чтобы применить изменение.</value>
   </data>
+  <data name="Bootstrapper.Files.AllFilesFilter" xml:space="preserve">
+    <value>Все файлы</value>
+  </data>
   <data name="Bootstrapper.Files.OpenDialogFilter" xml:space="preserve">
     <value>Файлы</value>
   </data>

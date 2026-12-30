@@ -1007,6 +1007,9 @@
   <data name="Bootstrapper.Errors.RestartFailed" xml:space="preserve">
     <value>تعذّر على Macro Deck إعادة تشغيل نفسه. أغلقه ثم شغّله مرة أخرى لتطبيق التغيير.</value>
   </data>
+  <data name="Bootstrapper.Files.AllFilesFilter" xml:space="preserve">
+    <value>جميع الملفات</value>
+  </data>
   <data name="Bootstrapper.Files.OpenDialogFilter" xml:space="preserve">
     <value>الملفات</value>
   </data>

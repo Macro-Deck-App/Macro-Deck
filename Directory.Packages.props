@@ -75,7 +75,7 @@
     <PackageVersion Include="SoundpadConnector" Version="1.5.0" />
     <PackageVersion Include="SpotifyAPI.Web" Version="7.4.2" />
     <PackageVersion Include="TwitchLib.Api" Version="3.10.2" />
-    <PackageVersion Include="YamlDotNet" Version="16.3.0" />
+    <PackageVersion Include="YamlDotNet" Version="18.1.2" />
     <!-- MacroDeck.Plugin.Analyzers (netstandard2.0 Roslyn analyzer package). Deliberately the newest 4.x,
          not the current 5.x: referencing 5.x would make the analyzer refuse to load in any compiler or
          IDE older than what 5.x itself requires, for no benefit to a source analyzer that only needs the

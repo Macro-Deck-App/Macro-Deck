@@ -35,7 +35,7 @@ env:
 jobs:
   e2e:
     name: ${{ inputs.os == 'linux' && 'Core E2E' || format('Core E2E ({0})', inputs.os) }}
-    runs-on: ${{ fromJSON('{"linux":"blacksmith-2vcpu-ubuntu-2404","windows":"blacksmith-2vcpu-windows-2025","macos":"blacksmith-6vcpu-macos-26"}')[inputs.os] }}
+    runs-on: ${{ fromJSON('{"linux":"ubuntu-24.04","windows":"windows-2025","macos":"macos-26"}')[inputs.os] }}
     timeout-minutes: 60
     defaults:
       run:

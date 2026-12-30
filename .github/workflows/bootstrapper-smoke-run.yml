@@ -21,7 +21,7 @@ env:
 jobs:
   stage:
     name: Stage hosts
-    runs-on: blacksmith-2vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     outputs:
       version: ${{ steps.version.outputs.version }}
@@ -88,7 +88,7 @@ jobs:
       matrix:
         include:
           - os: linux
-            runner: blacksmith-2vcpu-ubuntu-2204
+            runner: ubuntu-22.04
             rid: linux-x64
           # GitHub-hosted: it runs in an interactive desktop session with a shell, which the app's tray
           # and window need to exit; on a runner without one the app never ends after app.exit.

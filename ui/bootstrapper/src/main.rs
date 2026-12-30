@@ -52,6 +52,8 @@ mod window;
 mod window_geometry;
 mod window_state;
 #[cfg(windows)]
+mod windows_file_chooser;
+#[cfg(windows)]
 mod windows_file_dialog;
 #[cfg(windows)]
 mod windows_screen_color;

@@ -1007,6 +1007,9 @@ Finder에서 Macro Deck을 응용 프로그램 폴더(또는 홈 폴더의 응�
   <data name="Bootstrapper.Errors.RestartFailed" xml:space="preserve">
     <value>Macro Deck을 다시 실행할 수 없습니다. 앱을 종료한 후 다시 시작해 변경 사항을 적용하세요.</value>
   </data>
+  <data name="Bootstrapper.Files.AllFilesFilter" xml:space="preserve">
+    <value>모든 파일</value>
+  </data>
   <data name="Bootstrapper.Files.OpenDialogFilter" xml:space="preserve">
     <value>파일</value>
   </data>
