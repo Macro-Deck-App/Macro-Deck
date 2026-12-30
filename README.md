@@ -46,7 +46,6 @@ browser works.
 </p>
 
 <p align="center">
-  <a href="https://macro-deck.app/">Try it in your browser</a> ·
   <a href="https://macro-deck.app/">Website</a> ·
   <a href="https://docs.macro-deck.app/guide/">User guide</a> ·
   <a href="https://discord.macro-deck.app/">Discord</a>

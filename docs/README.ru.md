@@ -44,7 +44,6 @@
 </p>
 
 <p align="center">
-  <a href="https://macro-deck.app/">Попробовать в браузере</a> ·
   <a href="https://macro-deck.app/">Сайт</a> ·
   <a href="https://docs.macro-deck.app/guide/">Руководство пользователя</a> ·
   <a href="https://discord.macro-deck.app/">Discord</a>

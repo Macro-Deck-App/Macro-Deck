@@ -44,7 +44,6 @@
 </p>
 
 <p align="center">
-  <a href="https://macro-deck.app/">在瀏覽器中試用</a> ·
   <a href="https://macro-deck.app/">官方網站</a> ·
   <a href="https://docs.macro-deck.app/guide/">使用者指南</a> ·
   <a href="https://discord.macro-deck.app/">Discord</a>

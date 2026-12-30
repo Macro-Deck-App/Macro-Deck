@@ -44,7 +44,6 @@ Przełączanie scen w OBS, wyciszanie mikrofonu, sterowanie muzyką i uruchamian
 </p>
 
 <p align="center">
-  <a href="https://macro-deck.app/">Wypróbuj w przeglądarce</a> ·
   <a href="https://macro-deck.app/">Strona internetowa</a> ·
   <a href="https://docs.macro-deck.app/guide/">Podręcznik użytkownika</a> ·
   <a href="https://discord.macro-deck.app/">Discord</a>

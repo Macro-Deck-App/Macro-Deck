@@ -44,7 +44,6 @@ Přepínání scén v OBS, ztlumení mikrofonu, ovládání hudby a spouštění
 </p>
 
 <p align="center">
-  <a href="https://macro-deck.app/">Vyzkoušet v prohlížeči</a> ·
   <a href="https://macro-deck.app/">Web</a> ·
   <a href="https://docs.macro-deck.app/guide/">Uživatelská příručka</a> ·
   <a href="https://discord.macro-deck.app/">Discord</a>

@@ -44,7 +44,6 @@ Ganti adegan OBS, bisukan mikrofon, kendalikan musik, dan jalankan makro dengan 
 </p>
 
 <p align="center">
-  <a href="https://macro-deck.app/">Coba di peramban</a> ·
   <a href="https://macro-deck.app/">Situs web</a> ·
   <a href="https://docs.macro-deck.app/guide/">Panduan pengguna</a> ·
   <a href="https://discord.macro-deck.app/">Discord</a>

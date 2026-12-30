@@ -44,7 +44,6 @@ Cambia de escena en OBS, silencia tu micrófono, controla tu música y ejecuta m
 </p>
 
 <p align="center">
-  <a href="https://macro-deck.app/">Pruébalo en tu navegador</a> ·
   <a href="https://macro-deck.app/">Sitio web</a> ·
   <a href="https://docs.macro-deck.app/guide/">Guía de usuario</a> ·
   <a href="https://discord.macro-deck.app/">Discord</a>

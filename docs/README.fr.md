@@ -44,7 +44,6 @@ Change de scène dans OBS, coupe ton micro, contrôle ta musique et lance des ma
 </p>
 
 <p align="center">
-  <a href="https://macro-deck.app/">Essayer dans le navigateur</a> ·
   <a href="https://macro-deck.app/">Site web</a> ·
   <a href="https://docs.macro-deck.app/guide/">Guide d'utilisation</a> ·
   <a href="https://discord.macro-deck.app/">Discord</a>

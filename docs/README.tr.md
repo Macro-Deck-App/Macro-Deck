@@ -44,7 +44,6 @@ Tek dokunuşla OBS sahnelerini değiştirin, mikrofonunuzu sessize alın, müzi�
 </p>
 
 <p align="center">
-  <a href="https://macro-deck.app/">Tarayıcıda deneyin</a> ·
   <a href="https://macro-deck.app/">Web sitesi</a> ·
   <a href="https://docs.macro-deck.app/guide/">Kullanıcı kılavuzu</a> ·
   <a href="https://discord.macro-deck.app/">Discord</a>

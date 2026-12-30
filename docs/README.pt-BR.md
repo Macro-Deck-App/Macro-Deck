@@ -44,7 +44,6 @@ Troque de cena no OBS, silencie o microfone, controle sua música e execute macr
 </p>
 
 <p align="center">
-  <a href="https://macro-deck.app/">Experimente no navegador</a> ·
   <a href="https://macro-deck.app/">Site</a> ·
   <a href="https://docs.macro-deck.app/guide/">Guia do usuário</a> ·
   <a href="https://discord.macro-deck.app/">Discord</a>

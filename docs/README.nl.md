@@ -44,7 +44,6 @@ Wissel van OBS-scène, demp je microfoon, bedien je muziek en voer macro's uit m
 </p>
 
 <p align="center">
-  <a href="https://macro-deck.app/">Probeer het in je browser</a> ·
   <a href="https://macro-deck.app/">Website</a> ·
   <a href="https://docs.macro-deck.app/guide/">Gebruikershandleiding</a> ·
   <a href="https://discord.macro-deck.app/">Discord</a>

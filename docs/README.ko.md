@@ -44,7 +44,6 @@
 </p>
 
 <p align="center">
-  <a href="https://macro-deck.app/">브라우저에서 체험하기</a> ·
   <a href="https://macro-deck.app/">웹사이트</a> ·
   <a href="https://docs.macro-deck.app/guide/">사용자 가이드</a> ·
   <a href="https://discord.macro-deck.app/">Discord</a>

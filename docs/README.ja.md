@@ -44,7 +44,6 @@ OBS のシーン切り替え、マイクのミュート、音楽の操作、マ�
 </p>
 
 <p align="center">
-  <a href="https://macro-deck.app/">ブラウザーで試す</a> ·
   <a href="https://macro-deck.app/">ウェブサイト</a> ·
   <a href="https://docs.macro-deck.app/guide/">ユーザーガイド</a> ·
   <a href="https://discord.macro-deck.app/">Discord</a>

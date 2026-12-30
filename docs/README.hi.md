@@ -44,7 +44,6 @@
 </p>
 
 <p align="center">
-  <a href="https://macro-deck.app/">अपने ब्राउज़र में आज़माएँ</a> ·
   <a href="https://macro-deck.app/">वेबसाइट</a> ·
   <a href="https://docs.macro-deck.app/guide/">उपयोगकर्ता गाइड</a> ·
   <a href="https://discord.macro-deck.app/">Discord</a>

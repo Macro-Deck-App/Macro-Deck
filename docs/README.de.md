@@ -44,7 +44,6 @@ Wechsle OBS-Szenen, schalte dein Mikrofon stumm, steuere deine Musik und führe 
 </p>
 
 <p align="center">
-  <a href="https://macro-deck.app/">Im Browser ausprobieren</a> ·
   <a href="https://macro-deck.app/">Website</a> ·
   <a href="https://docs.macro-deck.app/guide/">Benutzerhandbuch</a> ·
   <a href="https://discord.macro-deck.app/">Discord</a>
