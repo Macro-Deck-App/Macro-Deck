@@ -149,7 +149,7 @@ internal sealed class QWebChannelClientTests
 	{
 		await ConnectHandshakeAsync();
 
-		Assert.ThrowsAsync<QWebChannelException>(async () =>
+		await Assert.ThrowsAsync<QWebChannelException>(async () =>
 			await _client.InvokeAsync("meld", "doesNotExist", [], CancellationToken.None));
 
 		var receiving = _pair.ReceiveAsync();
@@ -233,7 +233,7 @@ internal sealed class QWebChannelClientTests
 		await _pair.SendAsync(
 			$$"""{"type":10,"id":{{request.RootElement.GetProperty("id").GetInt32()}},"data":null}""");
 
-		Assert.DoesNotThrowAsync(async () => await pending);
+		await Assert.DoesNotThrowAsync(async () => await pending);
 	}
 
 	[Test]
@@ -262,7 +262,7 @@ internal sealed class QWebChannelClientTests
 		await _pair.ReceiveAsync();
 		_pair.Break();
 
-		Assert.ThrowsAsync<QWebChannelException>(async () => await pending);
+		await Assert.ThrowsAsync<QWebChannelException>(async () => await pending);
 		await WaitForAsync(() => Volatile.Read(ref disconnects) == 1, "the drop to be reported");
 
 		_client.Dispose();
@@ -270,11 +270,11 @@ internal sealed class QWebChannelClientTests
 	}
 
 	[Test]
-	public void An_init_handshake_that_is_never_answered_fails_as_a_handshake_error_within_the_init_timeout()
+	public async Task An_init_handshake_that_is_never_answered_fails_as_a_handshake_error_within_the_init_timeout()
 	{
 		_pair.StallHandshake();
 
-		Assert.ThrowsAsync<QWebChannelHandshakeException>(async () =>
+		await Assert.ThrowsAsync<QWebChannelHandshakeException>(async () =>
 			await _client.ConnectAsync(_uri, CancellationToken.None).WaitAsync(TimeSpan.FromSeconds(3)));
 	}
 
@@ -283,7 +283,7 @@ internal sealed class QWebChannelClientTests
 	{
 		await ConnectHandshakeAsync();
 
-		Assert.ThrowsAsync<InvalidOperationException>(async () =>
+		await Assert.ThrowsAsync<InvalidOperationException>(async () =>
 			await _client.ConnectAsync(_uri, CancellationToken.None));
 	}
 

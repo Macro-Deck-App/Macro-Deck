@@ -120,7 +120,7 @@ internal sealed class CalendarContractTests : CapabilityContractFixture
 		};
 		var provider = await ConnectAsync(calendar);
 
-		var exception = Assert.CatchAsync<RemoteCapabilityException>(async () => await provider.GetEventsAsync("alice",
+		var exception = await Assert.CatchAsync<RemoteCapabilityException>(async () => await provider.GetEventsAsync("alice",
 			new CalendarEventQuery { From = _monday, To = _monday.AddDays(1) },
 			CancellationToken.None));
 

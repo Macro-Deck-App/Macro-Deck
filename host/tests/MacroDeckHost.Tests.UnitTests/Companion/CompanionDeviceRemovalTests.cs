@@ -152,7 +152,7 @@ internal sealed class CompanionDeviceRemovalTests
 		var handler = new CompanionDeviceRemovedHandler(harness.DeviceRegistry,
 			new LoggerConfiguration().WriteTo.Sink(sink).CreateLogger());
 
-		Assert.DoesNotThrowAsync(async () =>
+		await Assert.DoesNotThrowAsync(async () =>
 			await handler.Handle(new DeviceRemovedNotification(device), CancellationToken.None));
 		Assert.That(sink.Events.Any(e => e.Level == LogEventLevel.Error && e.Exception is InvalidOperationException),
 			Is.True);

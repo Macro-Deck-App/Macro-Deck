@@ -1097,14 +1097,14 @@ public class AuthPolicyMatrixTests
 		var ticket = await MintUiTicket();
 		var withoutProtocol = _host.GetTestServer().CreateWebSocketClient();
 		withoutProtocol.ConfigureRequest = ConfigurePublicUiWebSocketRequest;
-		var first = Assert.ThrowsAsync<InvalidOperationException>(async () =>
+		var first = await Assert.ThrowsAsync<InvalidOperationException>(async () =>
 			await withoutProtocol.ConnectAsync(new Uri($"ws://localhost{UiWebSocketProtocol.Path}?ticket={ticket}"),
 				CancellationToken.None));
 
 		var withProtocol = _host.GetTestServer().CreateWebSocketClient();
 		withProtocol.SubProtocols.Add(UiWebSocketProtocol.SubProtocol);
 		withProtocol.ConfigureRequest = ConfigurePublicUiWebSocketRequest;
-		var replay = Assert.ThrowsAsync<InvalidOperationException>(async () =>
+		var replay = await Assert.ThrowsAsync<InvalidOperationException>(async () =>
 			await withProtocol.ConnectAsync(new Uri($"ws://localhost{UiWebSocketProtocol.Path}?ticket={ticket}"),
 				CancellationToken.None));
 

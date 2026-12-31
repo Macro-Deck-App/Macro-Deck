@@ -157,7 +157,7 @@ internal sealed class FileSystemIntegrityTests
 		await cancelled.CancelAsync();
 		var action = _integration.Actions.Single(candidate => candidate.Id == "write-file");
 
-		Assert.CatchAsync<OperationCanceledException>(async () => await action.CreateExecutor()
+		await Assert.CatchAsync<OperationCanceledException>(async () => await action.CreateExecutor()
 			.ExecuteAsync(new ActionExecutionContext
 			{
 				Parameters = new Dictionary<string, object>

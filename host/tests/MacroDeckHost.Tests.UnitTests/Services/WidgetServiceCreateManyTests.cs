@@ -61,7 +61,7 @@ public class WidgetServiceCreateManyTests
 		{
 			Assert.That(created, Has.Count.EqualTo(2));
 			Assert.That(created.Select(w => w.Id).Distinct().Count(), Is.EqualTo(2));
-			Assert.That(created, Has.All.Matches<WidgetEntity>(w => w.Id != Guid.Empty));
+			Assert.That(created, Has.All.Matches<WidgetEntity>(w => w!.Id != Guid.Empty));
 			Assert.That(created, Has.All.Property(nameof(WidgetEntity.IsPinned)).False);
 			Assert.That(created.Select(w => (w.PositionX, w.PositionY)),
 				Is.EquivalentTo(new[] { (0, 0), (1, 0) }));

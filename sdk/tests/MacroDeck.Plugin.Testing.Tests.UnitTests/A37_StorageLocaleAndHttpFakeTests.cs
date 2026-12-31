@@ -47,9 +47,9 @@ public class A37StorageLocaleAndHttpFakeTests
 	}
 
 	[Test]
-	public void The_fake_refuses_the_keys_macro_deck_refuses()
+	public async Task The_fake_refuses_the_keys_macro_deck_refuses()
 	{
-		Assert.ThrowsAsync<ArgumentException>(() => new FakeIntegrationStorage().WriteAsync("../escape", "{}"));
+		await Assert.ThrowsAsync<ArgumentException>(() => new FakeIntegrationStorage().WriteAsync("../escape", "{}"));
 	}
 
 	[Test]

@@ -80,7 +80,7 @@ internal sealed class FileSystemVariablesTests
 		await cancelled.CancelAsync();
 		var action = _integration.Actions.Single(candidate => candidate.Id == "list-folder");
 
-		Assert.CatchAsync<OperationCanceledException>(() => action.CreateExecutor()
+		await Assert.CatchAsync<OperationCanceledException>(() => action.CreateExecutor()
 			.ExecuteAsync(new ActionExecutionContext
 			{
 				Parameters = new Dictionary<string, object>

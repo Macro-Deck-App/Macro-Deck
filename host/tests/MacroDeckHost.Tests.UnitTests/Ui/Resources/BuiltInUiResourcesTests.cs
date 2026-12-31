@@ -60,7 +60,7 @@ public class BuiltInUiResourcesTests
 		var hostile = """<svg xmlns="http://www.w3.org/2000/svg"><image href="https://e.com/a.png"/></svg>"""u8
 			.ToArray();
 
-		var exception = Assert.ThrowsAsync<UiResourceException>(()
+		var exception = await Assert.ThrowsAsync<UiResourceException>(()
 			=> resources.RegisterAsync("logo", hostile, "image/svg+xml"));
 
 		Assert.That(_store.TryGet(before.ResourceId, out var served), Is.True);
@@ -72,23 +72,23 @@ public class BuiltInUiResourcesTests
 	}
 
 	[Test]
-	public void A_busy_rasterizer_asks_the_integration_to_retry_later()
+	public async Task A_busy_rasterizer_asks_the_integration_to_retry_later()
 	{
 		var busy = new StubSvgRasterizer(_ => SvgRasterization.Busy);
 		var resources = new BuiltInUiResources(IntegrationId, _store, null, null, busy);
 
-		var exception = Assert.ThrowsAsync<UiResourceException>(()
+		var exception = await Assert.ThrowsAsync<UiResourceException>(()
 			=> resources.RegisterAsync("logo", _svg, "image/svg+xml"));
 
 		Assert.That(exception!.ErrorCode, Is.EqualTo(UiResourceErrorCode.RateLimited));
 	}
 
 	[Test]
-	public void Without_a_rasterizer_an_svg_is_an_unsupported_media_type()
+	public async Task Without_a_rasterizer_an_svg_is_an_unsupported_media_type()
 	{
 		var resources = Create();
 
-		Assert.ThrowsAsync<ArgumentException>(() => resources.RegisterAsync("logo", _svg, "image/svg+xml"));
+		await Assert.ThrowsAsync<ArgumentException>(() => resources.RegisterAsync("logo", _svg, "image/svg+xml"));
 	}
 
 	[Test]
@@ -134,16 +134,16 @@ public class BuiltInUiResourcesTests
 	}
 
 	[Test]
-	public void The_plugin_rules_for_names_and_media_types_apply()
+	public async Task The_plugin_rules_for_names_and_media_types_apply()
 	{
 		var resources = Create();
 
-		Assert.Multiple(() =>
+		await Assert.MultipleAsync(async () =>
 		{
-			Assert.ThrowsAsync<ArgumentException>(() => resources.RegisterAsync("not a name", _png, "image/png"));
-			Assert.ThrowsAsync<ArgumentException>(() =>
+			await Assert.ThrowsAsync<ArgumentException>(() => resources.RegisterAsync("not a name", _png, "image/png"));
+			await Assert.ThrowsAsync<ArgumentException>(() =>
 				resources.RegisterAsync("logo", "<p/>"u8.ToArray(), "text/html"));
-			Assert.ThrowsAsync<ArgumentException>(()
+			await Assert.ThrowsAsync<ArgumentException>(()
 				=> resources.RegisterAsync("empty", Array.Empty<byte>(), "image/png"));
 		});
 	}
@@ -157,7 +157,7 @@ public class BuiltInUiResourcesTests
 			await resources.RegisterAsync("r" + index, _png, "image/png");
 		}
 
-		var exception = Assert.ThrowsAsync<UiResourceException>(() =>
+		var exception = await Assert.ThrowsAsync<UiResourceException>(() =>
 			resources.RegisterAsync("one-too-many", _png, "image/png"));
 		var replaced = await resources.RegisterAsync("r0", new byte[] { 1, 2 }, "image/png");
 
@@ -209,9 +209,9 @@ public class BuiltInUiResourcesTests
 	[TestCase("widget", "missing")]
 	[TestCase("missing", "shield")]
 	[TestCase("..", "shield")]
-	public void An_unknown_bundled_icon_is_not_found(string key, string name)
+	public async Task An_unknown_bundled_icon_is_not_found(string key, string name)
 	{
-		var exception = Assert.ThrowsAsync<UiResourceException>(() => Create().GetPluginIconAsync(key, name));
+		var exception = await Assert.ThrowsAsync<UiResourceException>(() => Create().GetPluginIconAsync(key, name));
 
 		Assert.That(exception!.ErrorCode, Is.EqualTo(UiResourceErrorCode.PluginIconNotFound));
 	}
@@ -238,7 +238,7 @@ public class BuiltInUiResourcesTests
 		resources.Release();
 
 		var exception
-			= Assert.ThrowsAsync<UiResourceException>(() => resources.RegisterAsync("cover", _png, "image/png"));
+			= await Assert.ThrowsAsync<UiResourceException>(() => resources.RegisterAsync("cover", _png, "image/png"));
 		Assert.Multiple(() =>
 		{
 			Assert.That(_store.TryGet(image.ResourceId, out _), Is.False);

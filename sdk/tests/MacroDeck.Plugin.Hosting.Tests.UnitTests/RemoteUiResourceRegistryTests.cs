@@ -66,13 +66,13 @@ public class RemoteUiResourceRegistryTests
 	}
 
 	[Test]
-	public void A_host_that_still_wants_the_bytes_after_the_upload_fails_the_registration_without_looping()
+	public async Task A_host_that_still_wants_the_bytes_after_the_upload_fails_the_registration_without_looping()
 	{
 		var host = new FakeResourceHost { ForgetUploads = true };
 		var registry = new RemoteUiResourceRegistry(host, host);
 
 		var exception
-			= Assert.ThrowsAsync<UiResourceException>(() => registry.RegisterAsync("photo", _png, "image/png"));
+			= await Assert.ThrowsAsync<UiResourceException>(() => registry.RegisterAsync("photo", _png, "image/png"));
 
 		Assert.Multiple(() =>
 		{
@@ -86,24 +86,24 @@ public class RemoteUiResourceRegistryTests
 	[TestCase(ProtocolErrorCodes.RateLimited, UiResourceErrorCode.RateLimited)]
 	[TestCase(ProtocolErrorCodes.SessionNotFound, UiResourceErrorCode.Failed)]
 	[TestCase(ProtocolErrorCodes.InternalError, UiResourceErrorCode.Failed)]
-	public void A_refusal_from_the_host_surfaces_as_its_error_code(string wireCode, UiResourceErrorCode expected)
+	public async Task A_refusal_from_the_host_surfaces_as_its_error_code(string wireCode, UiResourceErrorCode expected)
 	{
 		var host = new FakeResourceHost { RefuseWith = wireCode };
 		var registry = new RemoteUiResourceRegistry(host, host);
 
 		var exception
-			= Assert.ThrowsAsync<UiResourceException>(() => registry.RegisterAsync("photo", _png, "image/png"));
+			= await Assert.ThrowsAsync<UiResourceException>(() => registry.RegisterAsync("photo", _png, "image/png"));
 
 		Assert.That(exception!.ErrorCode, Is.EqualTo(expected));
 	}
 
 	[Test]
-	public void A_host_without_resource_registration_is_reported_before_any_bytes_are_sent()
+	public async Task A_host_without_resource_registration_is_reported_before_any_bytes_are_sent()
 	{
 		var host = new FakeResourceHost { RefuseWith = ProtocolErrorCodes.CapabilityUnsupported };
 		var registry = new RemoteUiResourceRegistry(host, host);
 
-		Assert.ThrowsAsync<UiResourceException>(() => registry.RegisterAsync("photo", _png, "image/png"));
+		await Assert.ThrowsAsync<UiResourceException>(() => registry.RegisterAsync("photo", _png, "image/png"));
 
 		Assert.That(host.Uploads, Is.Empty);
 	}
@@ -114,12 +114,12 @@ public class RemoteUiResourceRegistryTests
 	[TestCase("photo", "text/html", 3)]
 	[TestCase("photo", "image/png", 0)]
 	[TestCase("photo", "image/png", ProtocolLimits.MaxUiResourceBytes + 1)]
-	public void An_invalid_registration_throws_before_anything_is_sent(string name, string mediaType, int length)
+	public async Task An_invalid_registration_throws_before_anything_is_sent(string name, string mediaType, int length)
 	{
 		var host = new FakeResourceHost();
 		var registry = new RemoteUiResourceRegistry(host, host);
 
-		Assert.ThrowsAsync<ArgumentException>(() => registry.RegisterAsync(name, new byte[length], mediaType));
+		await Assert.ThrowsAsync<ArgumentException>(() => registry.RegisterAsync(name, new byte[length], mediaType));
 
 		Assert.That(host.Invocations, Is.Zero);
 	}
@@ -197,12 +197,12 @@ public class RemoteUiResourceRegistryTests
 	[TestCase(ProtocolErrorCodes.AssetTooLarge, UiResourceErrorCode.Failed)]
 	[TestCase(ProtocolErrorCodes.RateLimited, UiResourceErrorCode.RateLimited)]
 	[TestCase(ProtocolErrorCodes.InternalError, UiResourceErrorCode.Failed)]
-	public void A_refused_bundled_icon_lookup_surfaces_as_its_error_code(string wireCode, UiResourceErrorCode expected)
+	public async Task A_refused_bundled_icon_lookup_surfaces_as_its_error_code(string wireCode, UiResourceErrorCode expected)
 	{
 		var host = new FakeIconHost { RefuseWith = wireCode };
 		var registry = new RemoteUiResourceRegistry(host, new FakeResourceHost());
 
-		var exception = Assert.ThrowsAsync<UiResourceException>(() => registry.GetPluginIconAsync("logos", "spotify"));
+		var exception = await Assert.ThrowsAsync<UiResourceException>(() => registry.GetPluginIconAsync("logos", "spotify"));
 
 		Assert.That(exception!.ErrorCode, Is.EqualTo(expected));
 	}
@@ -241,22 +241,22 @@ public class RemoteUiResourceRegistryTests
 	[TestCase(ProtocolErrorCodes.CapabilityUnsupported, UiResourceErrorCode.Unsupported)]
 	[TestCase(ProtocolErrorCodes.AssetTooLarge, UiResourceErrorCode.Failed)]
 	[TestCase(ProtocolErrorCodes.RateLimited, UiResourceErrorCode.RateLimited)]
-	public void A_refused_icon_lookup_by_id_surfaces_as_its_error_code(string wireCode, UiResourceErrorCode expected)
+	public async Task A_refused_icon_lookup_by_id_surfaces_as_its_error_code(string wireCode, UiResourceErrorCode expected)
 	{
 		var host = new FakeIconHost { RefuseWith = wireCode };
 		var registry = new RemoteUiResourceRegistry(host, new FakeResourceHost());
 
-		var exception = Assert.ThrowsAsync<UiResourceException>(() => registry.GetIconAsync(Guid.NewGuid()));
+		var exception = await Assert.ThrowsAsync<UiResourceException>(() => registry.GetIconAsync(Guid.NewGuid()));
 
 		Assert.That(exception!.ErrorCode, Is.EqualTo(expected));
 	}
 
 	[Test]
-	public void A_bundled_icon_lookup_answered_without_a_handle_fails()
+	public async Task A_bundled_icon_lookup_answered_without_a_handle_fails()
 	{
 		var registry = new RemoteUiResourceRegistry(new FakeIconHost(), new FakeResourceHost());
 
-		var exception = Assert.ThrowsAsync<UiResourceException>(() => registry.GetPluginIconAsync("logos", "spotify"));
+		var exception = await Assert.ThrowsAsync<UiResourceException>(() => registry.GetPluginIconAsync("logos", "spotify"));
 
 		Assert.That(exception!.ErrorCode, Is.EqualTo(UiResourceErrorCode.Failed));
 	}
@@ -357,12 +357,12 @@ public class RemoteUiResourceRegistryTests
 	[TestCase(ProtocolErrorCodes.RateLimited, UiResourceErrorCode.RateLimited)]
 	[TestCase(ProtocolErrorCodes.AssetTooLarge, UiResourceErrorCode.Failed)]
 	[TestCase(ProtocolErrorCodes.InvalidPayload, UiResourceErrorCode.Failed)]
-	public void Refused_artwork_surfaces_as_its_error_code(string wireCode, UiResourceErrorCode expected)
+	public async Task Refused_artwork_surfaces_as_its_error_code(string wireCode, UiResourceErrorCode expected)
 	{
 		var registry
 			= new RemoteUiResourceRegistry(new FakeArtworkHost { RefuseWith = wireCode }, new FakeResourceHost());
 
-		var exception = Assert.ThrowsAsync<UiResourceException>(()
+		var exception = await Assert.ThrowsAsync<UiResourceException>(()
 			=> registry.RegisterMusicPlayerArtworkAsync("cover", "net.example.jukebox::default", "cover-1"));
 
 		Assert.That(exception!.ErrorCode, Is.EqualTo(expected));
@@ -382,11 +382,11 @@ public class RemoteUiResourceRegistryTests
 	}
 
 	[Test]
-	public void An_artwork_answered_without_a_result_fails()
+	public async Task An_artwork_answered_without_a_result_fails()
 	{
 		var registry = new RemoteUiResourceRegistry(new FakeArtworkHost(), new FakeResourceHost());
 
-		var exception = Assert.ThrowsAsync<UiResourceException>(()
+		var exception = await Assert.ThrowsAsync<UiResourceException>(()
 			=> registry.RegisterMusicPlayerArtworkAsync("cover", "net.example.jukebox::default", "cover-1"));
 
 		Assert.That(exception!.ErrorCode, Is.EqualTo(UiResourceErrorCode.Failed));

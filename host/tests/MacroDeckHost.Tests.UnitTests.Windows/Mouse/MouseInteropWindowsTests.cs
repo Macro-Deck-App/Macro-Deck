@@ -61,11 +61,11 @@ public class MouseInteropWindowsTests
 	}
 
 	[Test]
-	public void Releasing_nothing_is_safe()
+	public async Task Releasing_nothing_is_safe()
 	{
 		var service = new MouseInputService(Provider());
 
-		Assert.DoesNotThrowAsync(async () => await service.ReleaseAllAsync());
+		await Assert.DoesNotThrowAsync(async () => await service.ReleaseAllAsync());
 		Assert.That(service.HasHeldButtons, Is.False);
 	}
 

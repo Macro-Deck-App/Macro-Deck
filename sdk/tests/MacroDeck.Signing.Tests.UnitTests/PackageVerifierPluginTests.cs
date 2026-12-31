@@ -350,7 +350,7 @@ internal sealed class PackageVerifierPluginTests
 	}
 
 	[Test]
-	public void A_cancelled_token_surfaces_as_cancellation_not_as_success_or_an_internal_error()
+	public async Task A_cancelled_token_surfaces_as_cancellation_not_as_success_or_an_internal_error()
 	{
 		using var cts = new CancellationTokenSource();
 		cts.Cancel();
@@ -358,7 +358,7 @@ internal sealed class PackageVerifierPluginTests
 		var files = new[] { new PackageArchiveFixtures.DeclaredFile("app", "content") };
 		PackageArchiveFixtures.CreatePluginArchive(packagePath, "com.example.test", "1.0.0", files);
 
-		Assert.CatchAsync<OperationCanceledException>(async () =>
+		await Assert.CatchAsync<OperationCanceledException>(async () =>
 			await VerifyAsync(packagePath, cancellationToken: cts.Token));
 	}
 

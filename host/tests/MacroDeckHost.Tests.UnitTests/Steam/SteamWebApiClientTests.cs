@@ -97,22 +97,22 @@ internal sealed class SteamWebApiClientTests
 
 	[TestCase(HttpStatusCode.Unauthorized)]
 	[TestCase(HttpStatusCode.Forbidden)]
-	public void A_rejected_key_is_reported_as_invalid(HttpStatusCode status)
+	public async Task A_rejected_key_is_reported_as_invalid(HttpStatusCode status)
 	{
 		var handler = new StubHandler(_ => new HttpResponseMessage(status));
 
-		var exception = Assert.ThrowsAsync<SteamWebApiException>(() =>
+		var exception = await Assert.ThrowsAsync<SteamWebApiException>(() =>
 			Client(handler).GetPlayerSummaryAsync(SteamId, CancellationToken.None));
 
 		Assert.That(exception!.Failure, Is.EqualTo(SteamWebFailure.InvalidKey));
 	}
 
 	[Test]
-	public void Too_many_requests_is_reported_as_rate_limiting()
+	public async Task Too_many_requests_is_reported_as_rate_limiting()
 	{
 		var handler = new StubHandler(_ => new HttpResponseMessage(HttpStatusCode.TooManyRequests));
 
-		var exception = Assert.ThrowsAsync<SteamWebApiException>(() =>
+		var exception = await Assert.ThrowsAsync<SteamWebApiException>(() =>
 			Client(handler).GetPlayerSummaryAsync(SteamId, CancellationToken.None));
 
 		Assert.That(exception!.Failure, Is.EqualTo(SteamWebFailure.RateLimited));
@@ -120,36 +120,36 @@ internal sealed class SteamWebApiClientTests
 
 	[TestCase(HttpStatusCode.InternalServerError)]
 	[TestCase(HttpStatusCode.ServiceUnavailable)]
-	public void Server_errors_are_reported_as_unavailable(HttpStatusCode status)
+	public async Task Server_errors_are_reported_as_unavailable(HttpStatusCode status)
 	{
 		var handler = new StubHandler(_ => new HttpResponseMessage(status));
 
-		var exception = Assert.ThrowsAsync<SteamWebApiException>(() =>
+		var exception = await Assert.ThrowsAsync<SteamWebApiException>(() =>
 			Client(handler).GetPlayerSummaryAsync(SteamId, CancellationToken.None));
 
 		Assert.That(exception!.Failure, Is.EqualTo(SteamWebFailure.Unavailable));
 	}
 
 	[Test]
-	public void A_body_that_is_not_json_is_reported_as_unavailable()
+	public async Task A_body_that_is_not_json_is_reported_as_unavailable()
 	{
 		var handler = new StubHandler(_ => new HttpResponseMessage(HttpStatusCode.OK)
 		{
 			Content = new StringContent("<html>maintenance</html>")
 		});
 
-		var exception = Assert.ThrowsAsync<SteamWebApiException>(() =>
+		var exception = await Assert.ThrowsAsync<SteamWebApiException>(() =>
 			Client(handler).GetPlayerSummaryAsync(SteamId, CancellationToken.None));
 
 		Assert.That(exception!.Failure, Is.EqualTo(SteamWebFailure.Unavailable));
 	}
 
 	[Test]
-	public void A_network_failure_neither_leaks_the_key_in_the_exception_nor_chains_the_original()
+	public async Task A_network_failure_neither_leaks_the_key_in_the_exception_nor_chains_the_original()
 	{
 		var handler = new StubHandler(request => throw new HttpRequestException($"failed {request.RequestUri}"));
 
-		var exception = Assert.ThrowsAsync<SteamWebApiException>(() =>
+		var exception = await Assert.ThrowsAsync<SteamWebApiException>(() =>
 			Client(handler).GetPlayerSummaryAsync(SteamId, CancellationToken.None));
 
 		Assert.Multiple(() =>

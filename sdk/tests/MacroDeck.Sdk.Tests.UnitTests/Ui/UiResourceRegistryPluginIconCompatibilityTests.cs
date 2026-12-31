@@ -14,11 +14,11 @@ namespace MacroDeck.Sdk.Tests.UnitTests.Ui;
 public class UiResourceRegistryPluginIconCompatibilityTests
 {
 	[Test]
-	public void A_registry_written_before_bundled_icons_existed_still_builds_and_reports_them_unsupported()
+	public async Task A_registry_written_before_bundled_icons_existed_still_builds_and_reports_them_unsupported()
 	{
 		IUiResourceRegistry registry = new RegistryWrittenBeforeBundledIcons();
 
-		var exception = Assert.ThrowsAsync<UiResourceException>(() => registry.GetPluginIconAsync("logos", "spotify"));
+		var exception = await Assert.ThrowsAsync<UiResourceException>(() => registry.GetPluginIconAsync("logos", "spotify"));
 
 		Assert.That(exception!.ErrorCode, Is.EqualTo(UiResourceErrorCode.Unsupported));
 	}
@@ -34,53 +34,53 @@ public class UiResourceRegistryPluginIconCompatibilityTests
 	}
 
 	[Test]
-	public void A_context_written_before_ui_resources_existed_reports_bundled_icons_unsupported()
+	public async Task A_context_written_before_ui_resources_existed_reports_bundled_icons_unsupported()
 	{
 		IIntegrationContext context = new ContextWrittenBeforeUiResources();
 
 		var exception
-			= Assert.ThrowsAsync<UiResourceException>(() => context.UiResources.GetPluginIconAsync("logos", "spotify"));
+			= await Assert.ThrowsAsync<UiResourceException>(() => context.UiResources.GetPluginIconAsync("logos", "spotify"));
 
 		Assert.That(exception!.ErrorCode, Is.EqualTo(UiResourceErrorCode.Unsupported));
 	}
 
 	[Test]
-	public void A_registry_written_before_icon_lookup_by_id_existed_still_builds_and_reports_it_unsupported()
+	public async Task A_registry_written_before_icon_lookup_by_id_existed_still_builds_and_reports_it_unsupported()
 	{
 		IUiResourceRegistry registry = new RegistryWrittenBeforeBundledIcons();
 
-		var exception = Assert.ThrowsAsync<UiResourceException>(() => registry.GetIconAsync(Guid.NewGuid()));
+		var exception = await Assert.ThrowsAsync<UiResourceException>(() => registry.GetIconAsync(Guid.NewGuid()));
 
 		Assert.That(exception!.ErrorCode, Is.EqualTo(UiResourceErrorCode.Unsupported));
 	}
 
 	[Test]
-	public void A_context_written_before_ui_resources_existed_reports_icon_lookup_by_id_unsupported()
+	public async Task A_context_written_before_ui_resources_existed_reports_icon_lookup_by_id_unsupported()
 	{
 		IIntegrationContext context = new ContextWrittenBeforeUiResources();
 
-		var exception = Assert.ThrowsAsync<UiResourceException>(() => context.UiResources.GetIconAsync(Guid.NewGuid()));
+		var exception = await Assert.ThrowsAsync<UiResourceException>(() => context.UiResources.GetIconAsync(Guid.NewGuid()));
 
 		Assert.That(exception!.ErrorCode, Is.EqualTo(UiResourceErrorCode.Unsupported));
 	}
 
 	[Test]
-	public void A_registry_written_before_music_player_artwork_existed_still_builds_and_reports_it_unsupported()
+	public async Task A_registry_written_before_music_player_artwork_existed_still_builds_and_reports_it_unsupported()
 	{
 		IUiResourceRegistry registry = new RegistryWrittenBeforeBundledIcons();
 
-		var exception = Assert.ThrowsAsync<UiResourceException>(()
+		var exception = await Assert.ThrowsAsync<UiResourceException>(()
 			=> registry.RegisterMusicPlayerArtworkAsync("cover", "net.example.jukebox::default", "cover-1"));
 
 		Assert.That(exception!.ErrorCode, Is.EqualTo(UiResourceErrorCode.Unsupported));
 	}
 
 	[Test]
-	public void A_context_written_before_ui_resources_existed_reports_music_player_artwork_unsupported()
+	public async Task A_context_written_before_ui_resources_existed_reports_music_player_artwork_unsupported()
 	{
 		IIntegrationContext context = new ContextWrittenBeforeUiResources();
 
-		var exception = Assert.ThrowsAsync<UiResourceException>(()
+		var exception = await Assert.ThrowsAsync<UiResourceException>(()
 			=> context.UiResources.RegisterMusicPlayerArtworkAsync("cover", "net.example.jukebox::default", "cover-1"));
 
 		Assert.That(exception!.ErrorCode, Is.EqualTo(UiResourceErrorCode.Unsupported));

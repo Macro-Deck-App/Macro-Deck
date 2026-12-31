@@ -110,12 +110,12 @@ public class RequestNoiseFloorTests
 		var noise = NoiseFrom(entries);
 		Assert.That(noise,
 			Has.Some.Matches<CapturedLogEntry>(entry =>
-				entry.Category.StartsWith(RequestCategory, StringComparison.Ordinal)
+				entry!.Category.StartsWith(RequestCategory, StringComparison.Ordinal)
 				&& entry.Message.Contains("Request finished", StringComparison.Ordinal)
 				&& entry.Message.Contains("/_macrodeck/health", StringComparison.Ordinal)));
 		Assert.That(noise,
 			Has.Some.Matches<CapturedLogEntry>(entry =>
-				entry.Category.StartsWith(HttpClientCategory, StringComparison.Ordinal)
+				entry!.Category.StartsWith(HttpClientCategory, StringComparison.Ordinal)
 				&& entry.Message.Contains("/_macrodeck/health", StringComparison.Ordinal)));
 	}
 

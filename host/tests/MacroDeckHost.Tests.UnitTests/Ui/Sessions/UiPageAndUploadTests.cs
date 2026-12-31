@@ -187,10 +187,10 @@ internal sealed class UiPageAndUploadTests : UiSessionFixture
 		var read = await origins.Create(PageProviderId, sessionId, "admin", "content-uploaded")
 			.ReadUploadAsync(upload.UploadId);
 
-		Assert.Multiple(() =>
+		await Assert.MultipleAsync(async () =>
 		{
 			Assert.That(read.ToArray(), Is.EqualTo(text));
-			Assert.ThrowsAsync<UiUploadNotFoundException>(() => origins
+			await Assert.ThrowsAsync<UiUploadNotFoundException>(() => origins
 				.Create(PageProviderId, otherSessionId, "admin", "content-uploaded")
 				.ReadUploadAsync(upload.UploadId));
 		});

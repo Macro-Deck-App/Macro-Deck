@@ -334,13 +334,13 @@ internal sealed class AdbActionsTests
 	}
 
 	[Test]
-	public void Before_the_integration_has_android_devices_an_action_fails_with_unavailable_and_never_throws()
+	public async Task Before_the_integration_has_android_devices_an_action_fails_with_unavailable_and_never_throws()
 	{
 		var actions = AdbActions.Create(new AdbActionServices(() => null, () => null, _health, _variables));
 		var action = actions.Single(candidate => candidate.Id == "wake");
 
 		ActionResult? result = null;
-		Assert.DoesNotThrowAsync(async () => result = await action.CreateExecutor().ExecuteAsync(Context([])));
+		await Assert.DoesNotThrowAsync(async () => result = await action.CreateExecutor().ExecuteAsync(Context([])));
 
 		Assert.Multiple(() =>
 		{

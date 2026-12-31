@@ -705,22 +705,22 @@ public partial class PluginWebSocketEndpointDispatchTests
 	}
 
 	[Test]
-	public void HandleStateUpdateAsync_With_A_Malformed_Payload_Does_Not_Throw()
+	public async Task HandleStateUpdateAsync_With_A_Malformed_Payload_Does_Not_Throw()
 	{
 		const string pluginId = "com.example.plugin";
 		var (endpoint, _, _, _, _, _) = CreateEndpointWithState(pluginId, "session-1");
 
-		Assert.DoesNotThrowAsync(async () => await endpoint.HandleStateUpdateAsync(pluginId,
+		await Assert.DoesNotThrowAsync(async () => await endpoint.HandleStateUpdateAsync(pluginId,
 			new ProtocolEnvelope { Type = MessageTypes.StateUpdate, Id = "1" },
 			CancellationToken.None));
 	}
 
 	[Test]
-	public void HandleStateUpdateAsync_For_A_Plugin_With_No_Session_Does_Not_Throw()
+	public async Task HandleStateUpdateAsync_For_A_Plugin_With_No_Session_Does_Not_Throw()
 	{
 		var (endpoint, _, _, _, _, _) = CreateEndpointWithState("com.example.plugin", "session-1");
 
-		Assert.DoesNotThrowAsync(async () => await endpoint.HandleStateUpdateAsync("com.example.unknown",
+		await Assert.DoesNotThrowAsync(async () => await endpoint.HandleStateUpdateAsync("com.example.unknown",
 			new ProtocolEnvelope
 			{
 				Type = MessageTypes.StateUpdate,
@@ -809,13 +809,13 @@ public partial class PluginWebSocketEndpointDispatchTests
 	}
 
 	[Test]
-	public void HandleCapabilityDeclareAsync_For_A_Plugin_With_No_Session_Does_Not_Throw()
+	public async Task HandleCapabilityDeclareAsync_For_A_Plugin_With_No_Session_Does_Not_Throw()
 	{
 		var (endpoint, connection, _, _, registrar, _) = CreateEndpointWithState("com.example.plugin", "session-1");
 
 		var declared = new CapabilityDeclarePayload { Capabilities = [] };
 
-		Assert.DoesNotThrowAsync(async () => await endpoint.HandleCapabilityDeclareAsync(connection,
+		await Assert.DoesNotThrowAsync(async () => await endpoint.HandleCapabilityDeclareAsync(connection,
 			"com.example.unknown",
 			new ProtocolEnvelope
 			{

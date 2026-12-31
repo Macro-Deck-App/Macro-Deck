@@ -68,14 +68,14 @@ internal sealed class MusicPlayerArtworkExtensionsTests
 	}
 
 	[Test]
-	public void Artwork_Macro_Deck_does_not_accept_throws_and_registers_nothing()
+	public async Task Artwork_Macro_Deck_does_not_accept_throws_and_registers_nothing()
 	{
 		var player = new ArtworkPlayer { ["track-1"] = new MusicPlayerArtwork(_firstCover, "application/pdf") };
 		var resources = new FakeUiResourceRegistry();
 
-		Assert.Multiple(() =>
+		await Assert.MultipleAsync(async () =>
 		{
-			Assert.ThrowsAsync<ArgumentException>(()
+			await Assert.ThrowsAsync<ArgumentException>(()
 				=> player.GetArtworkAsUiResourceAsync(resources, "now-playing-cover", "track-1"));
 			Assert.That(resources.Resources, Is.Empty);
 		});

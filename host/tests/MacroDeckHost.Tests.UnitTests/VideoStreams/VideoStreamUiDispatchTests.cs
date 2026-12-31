@@ -77,7 +77,7 @@ internal sealed class VideoStreamUiDispatchTests : UiSessionFixture
 		var open = await OpenAsync(owner, "main");
 		await _world.WaitForActiveAsync(open.SessionId);
 
-		var refused = Assert.ThrowsAsync<UiWebSocketDispatchException>(() => DispatchAsync(stranger,
+		var refused = await Assert.ThrowsAsync<UiWebSocketDispatchException>(() => DispatchAsync(stranger,
 			"KeepAliveVideoStream",
 			new KeepAliveVideoStreamRequest { SessionId = open.SessionId }));
 		await DispatchAsync(stranger, "CloseVideoStream", new CloseVideoStreamRequest { SessionId = open.SessionId });
@@ -94,11 +94,11 @@ internal sealed class VideoStreamUiDispatchTests : UiSessionFixture
 	}
 
 	[Test]
-	public void A_refusal_carries_its_code_and_a_localized_message()
+	public async Task A_refusal_carries_its_code_and_a_localized_message()
 	{
 		using var dispatcher = DispatcherFor("ui-1");
 
-		var refused = Assert.ThrowsAsync<UiWebSocketDispatchException>(() => DispatchAsync(dispatcher,
+		var refused = await Assert.ThrowsAsync<UiWebSocketDispatchException>(() => DispatchAsync(dispatcher,
 			"OpenVideoStream",
 			new OpenVideoStreamRequest
 			{

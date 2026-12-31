@@ -115,7 +115,7 @@ internal sealed class CounterexampleTests
 			// PluginTestTimeoutException, from LaunchAsync giving up on a health probe that never
 			// answers because the plugin is listening somewhere else entirely. Asserting "some
 			// exception" is the point; which concrete type is not.
-			Assert.CatchAsync<Exception>(async () => await runner.RunAsync(subject));
+			await Assert.CatchAsync<Exception>(async () => await runner.RunAsync(subject));
 		}
 		finally
 		{

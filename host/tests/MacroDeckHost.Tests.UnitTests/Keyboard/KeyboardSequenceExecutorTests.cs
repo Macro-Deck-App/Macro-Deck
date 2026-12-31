@@ -69,14 +69,14 @@ public class KeyboardSequenceExecutorTests
 	}
 
 	[Test]
-	public void Honours_cancellation()
+	public async Task Honours_cancellation()
 	{
 		using var cts = new CancellationTokenSource();
 		cts.Cancel();
 
 		var sequence = new KeyboardSequence { Steps = [new TextStep { Text = "x" }] };
 
-		Assert.ThrowsAsync<OperationCanceledException>(async () =>
+		await Assert.ThrowsAsync<OperationCanceledException>(async () =>
 			await _executor.ExecuteAsync(sequence, cancellationToken: cts.Token));
 		Assert.That(_input.Calls, Is.Empty);
 	}
@@ -207,7 +207,7 @@ public class KeyboardSequenceExecutorTests
 	}
 
 	[Test]
-	public void A_cancelled_background_sequence_still_releases_the_keys_it_held()
+	public async Task A_cancelled_background_sequence_still_releases_the_keys_it_held()
 	{
 		var (_, provider, target, executor) = BackgroundPlatform();
 		var sequence = new KeyboardSequence
@@ -220,7 +220,7 @@ public class KeyboardSequenceExecutorTests
 		};
 		using var cts = new CancellationTokenSource(TimeSpan.FromMilliseconds(100));
 
-		Assert.CatchAsync<OperationCanceledException>(() =>
+		await Assert.CatchAsync<OperationCanceledException>(() =>
 			executor.ExecuteAsync(sequence, new KeyboardTarget("code", KeyboardTargetMode.Background), cts.Token));
 
 		Assert.Multiple(() =>

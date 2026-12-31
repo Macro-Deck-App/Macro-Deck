@@ -51,11 +51,11 @@ public class IntegrationVariableRefreshTests
 	}
 
 	[Test]
-	public void A_context_without_a_binding_store_reports_bindings_as_not_supported()
+	public async Task A_context_without_a_binding_store_reports_bindings_as_not_supported()
 	{
 		var api = new IntegrationVariableApi(IntegrationId, null!);
 
-		Assert.ThrowsAsync<NotSupportedException>(() => api.BindAsync([
+		await Assert.ThrowsAsync<NotSupportedException>(() => api.BindAsync([
 			new MacroDeck.Sdk.Variables.VariableBindingRequest("a/b", "a_b", MacroDeck.Sdk.Variables.VariableType.Text)
 		]));
 	}

@@ -313,7 +313,7 @@ internal sealed class ImapIntegrationTests
 	{
 		await StartWithOneAccountAsync();
 
-		Assert.ThrowsAsync<InvalidOperationException>(() =>
+		await Assert.ThrowsAsync<InvalidOperationException>(() =>
 			_integration.GetSnapshotAsync("i0000000000000000", new EmailMessageQuery(), CancellationToken.None));
 	}
 

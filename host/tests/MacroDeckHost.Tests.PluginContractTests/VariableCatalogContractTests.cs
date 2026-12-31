@@ -119,7 +119,7 @@ internal sealed class VariableCatalogContractTests : CapabilityContractFixture
 		{
 			Assert.That(rootEntry.IsContainer, Is.True);
 			Assert.That(children.Items.Select(item => item.Id), Is.EquivalentTo(new[] { StateId, UnitId }));
-			Assert.That(children.Items, Has.All.Matches<VariableDefinition>(item => item.ParentId == EntityId));
+			Assert.That(children.Items, Has.All.Matches<VariableDefinition>(item => item!.ParentId == EntityId));
 		});
 	}
 

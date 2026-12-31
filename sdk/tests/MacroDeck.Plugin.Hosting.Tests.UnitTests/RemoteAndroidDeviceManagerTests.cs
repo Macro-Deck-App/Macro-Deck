@@ -295,7 +295,7 @@ public class RemoteAndroidDeviceManagerTests
 	}
 
 	[TestCaseSource(nameof(Failures))]
-	public void A_host_error_surfaces_as_an_AndroidDeviceException_with_a_distinct_code(
+	public async Task A_host_error_surfaces_as_an_AndroidDeviceException_with_a_distinct_code(
 		string code,
 		string? reason,
 		AndroidDeviceErrorCode expected)
@@ -309,7 +309,7 @@ public class RemoteAndroidDeviceManagerTests
 		};
 		var device = new RemoteAndroidDevice("A1", new FailingHostInvoker(error));
 
-		var exception = Assert.ThrowsAsync<AndroidDeviceException>(() => device.ExecuteShellAsync("true"));
+		var exception = await Assert.ThrowsAsync<AndroidDeviceException>(() => device.ExecuteShellAsync("true"));
 
 		Assert.That(exception!.ErrorCode, Is.EqualTo(expected));
 	}
@@ -346,7 +346,7 @@ public class RemoteAndroidDeviceManagerTests
 	}
 
 	[Test]
-	public void A_connect_the_host_could_not_complete_surfaces_as_a_command_failure()
+	public async Task A_connect_the_host_could_not_complete_surfaces_as_a_command_failure()
 	{
 		var manager = new RemoteAndroidDeviceManager(new FailingHostInvoker(new ProtocolError
 			{
@@ -358,7 +358,7 @@ public class RemoteAndroidDeviceManagerTests
 			_cache,
 			Serilog.Core.Logger.None);
 
-		var exception = Assert.ThrowsAsync<AndroidDeviceException>(() => manager.ConnectAsync("192.168.1.20:5555"));
+		var exception = await Assert.ThrowsAsync<AndroidDeviceException>(() => manager.ConnectAsync("192.168.1.20:5555"));
 
 		Assert.That(exception!.ErrorCode, Is.EqualTo(AndroidDeviceErrorCode.CommandFailed));
 	}
@@ -415,7 +415,7 @@ public class RemoteAndroidDeviceManagerTests
 	}
 
 	[Test]
-	public void A_typed_operation_against_a_host_that_predates_it_is_unsupported()
+	public async Task A_typed_operation_against_a_host_that_predates_it_is_unsupported()
 	{
 		var device = new RemoteAndroidDevice("A1",
 			new FailingHostInvoker(new ProtocolError
@@ -423,7 +423,7 @@ public class RemoteAndroidDeviceManagerTests
 				Code = ProtocolErrorCodes.CapabilityUnsupported, Message = "no operation 'key'", Retryable = false
 			}));
 
-		var exception = Assert.ThrowsAsync<AndroidDeviceException>(() => device.SendKeyAsync(AndroidKey.Home));
+		var exception = await Assert.ThrowsAsync<AndroidDeviceException>(() => device.SendKeyAsync(AndroidKey.Home));
 
 		Assert.That(exception!.ErrorCode, Is.EqualTo(AndroidDeviceErrorCode.Unsupported));
 	}

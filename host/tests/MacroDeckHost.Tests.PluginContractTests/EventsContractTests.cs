@@ -207,7 +207,7 @@ internal sealed class EventsContractTests : CapabilityContractFixture
 
 		await cts.CancelAsync();
 
-		Assert.CatchAsync<OperationCanceledException>(async () => await optionsTask);
+		await Assert.CatchAsync<OperationCanceledException>(async () => await optionsTask);
 		Assert.That(Link.SentByHost.Any(envelope => envelope.Type == MessageTypes.CapabilityCancel), Is.True);
 
 		stillRunning.TrySetResult(new DynamicOptionsResult { Options = [] });
@@ -223,7 +223,7 @@ internal sealed class EventsContractTests : CapabilityContractFixture
 			[Provider()],
 			[CapabilityKinds.Events]);
 
-		var exception = Assert.CatchAsync<RemoteCapabilityException>(async () => await InvokeRawAsync(
+		var exception = await Assert.CatchAsync<RemoteCapabilityException>(async () => await InvokeRawAsync(
 			CapabilityKinds.Events,
 			ProviderCapabilityId.LocalId,
 			CapabilityOperations.Events.Options,
@@ -247,12 +247,12 @@ internal sealed class EventsContractTests : CapabilityContractFixture
 			[Provider()],
 			[CapabilityKinds.Events]);
 
-		var unknownLocalId = Assert.CatchAsync<RemoteCapabilityException>(async () => await InvokeRawAsync(
+		var unknownLocalId = await Assert.CatchAsync<RemoteCapabilityException>(async () => await InvokeRawAsync(
 			CapabilityKinds.Events,
 			"nope",
 			CapabilityOperations.Events.Options,
 			new { eventId = "scene-changed", parameterName = "scene" }));
-		var unknownOperation = Assert.CatchAsync<RemoteCapabilityException>(async () =>
+		var unknownOperation = await Assert.CatchAsync<RemoteCapabilityException>(async () =>
 			await InvokeRawAsync(CapabilityKinds.Events, ProviderCapabilityId.LocalId, "rewind"));
 
 		Assert.Multiple(() =>

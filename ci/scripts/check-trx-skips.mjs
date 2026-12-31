@@ -42,7 +42,7 @@ function acceptedSkip(message, allowEnvironmentSkips) {
   if (ISSUE_REFERENCE.test(message)) {
     return true;
   }
-  return allowEnvironmentSkips && message.replace(/^OneTimeSetUp:\s*/, '').startsWith(ENVIRONMENT_PREFIX);
+  return allowEnvironmentSkips && message.replace(/^(?:(?:OneTimeSetUp|SetUp)\s*:\s*)+/, '').startsWith(ENVIRONMENT_PREFIX);
 }
 
 export function check(results, { allowEnvironmentSkips = false } = {}) {

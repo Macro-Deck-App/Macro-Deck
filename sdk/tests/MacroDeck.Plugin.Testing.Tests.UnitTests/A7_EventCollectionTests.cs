@@ -48,7 +48,7 @@ public class A7EventCollectionTests
 
 		Assert.That(host.Events.Published, Is.Empty);
 
-		Assert.ThrowsAsync<PluginTestTimeoutException>(async ()
+		await Assert.ThrowsAsync<PluginTestTimeoutException>(async ()
 			=> await host.Events.WaitForAsync("weather-refreshed", TimeSpan.FromMilliseconds(150)));
 
 		var outcome = await session.Actions.ExecuteAsync("publish");

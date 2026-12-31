@@ -168,7 +168,7 @@ internal sealed class IconsContractTests : CapabilityContractFixture
 		// InvokeRawAsync reaches it directly instead, the same way this kind's other direct-invoke tests do.
 		await ConnectAsync([new ThrowingIconsCapabilityHandler()], [], []);
 
-		var exception = Assert.CatchAsync<RemoteCapabilityException>(async () => await InvokeRawAsync(
+		var exception = await Assert.CatchAsync<RemoteCapabilityException>(async () => await InvokeRawAsync(
 			CapabilityKinds.Icons,
 			IconsCapabilityHandler.LocalId,
 			CapabilityOperations.Icons.Describe));
@@ -191,7 +191,7 @@ internal sealed class IconsContractTests : CapabilityContractFixture
 			() => UploadAssetAsync(AssetKinds.Icon, "image/png", bytes));
 
 		var arbitraryLocalId = await InvokeRawAsync(CapabilityKinds.Icons, "nope", CapabilityOperations.Icons.Describe);
-		var unknownOperation = Assert.CatchAsync<RemoteCapabilityException>(async () =>
+		var unknownOperation = await Assert.CatchAsync<RemoteCapabilityException>(async () =>
 			await InvokeRawAsync(CapabilityKinds.Icons, IconsCapabilityHandler.LocalId, "rewind"));
 
 		Assert.Multiple(() =>
@@ -206,7 +206,7 @@ internal sealed class IconsContractTests : CapabilityContractFixture
 	{
 		await ConnectAsync([new IconsCapabilityHandler(IconAssetSource.None)], [], []);
 
-		var exception = Assert.CatchAsync<RemoteCapabilityException>(async () => await InvokeRawAsync(
+		var exception = await Assert.CatchAsync<RemoteCapabilityException>(async () => await InvokeRawAsync(
 			CapabilityKinds.Icons,
 			IconsCapabilityHandler.LocalId,
 			CapabilityOperations.Icons.Describe));
@@ -229,7 +229,7 @@ internal sealed class IconsContractTests : CapabilityContractFixture
 			CapabilityOperations.Icons.Describe);
 		Time.Advance(ProtocolTimeouts.CapabilityInvoke);
 
-		var exception = Assert.CatchAsync<RemoteCapabilityException>(async () => await invokeTask);
+		var exception = await Assert.CatchAsync<RemoteCapabilityException>(async () => await invokeTask);
 		Assert.That(exception!.Code, Is.EqualTo(ProtocolErrorCodes.Timeout));
 	}
 
@@ -244,7 +244,7 @@ internal sealed class IconsContractTests : CapabilityContractFixture
 
 		Disconnect();
 
-		var exception = Assert.CatchAsync<RemoteCapabilityException>(async () => await InvokeRawAsync(
+		var exception = await Assert.CatchAsync<RemoteCapabilityException>(async () => await InvokeRawAsync(
 			CapabilityKinds.Icons,
 			IconsCapabilityHandler.LocalId,
 			CapabilityOperations.Icons.Describe));
@@ -270,7 +270,7 @@ internal sealed class IconsContractTests : CapabilityContractFixture
 
 		await cts.CancelAsync();
 
-		Assert.CatchAsync<OperationCanceledException>(async () => await invokeTask);
+		await Assert.CatchAsync<OperationCanceledException>(async () => await invokeTask);
 		Assert.That(Link.SentByHost.Any(envelope => envelope.Type == MessageTypes.CapabilityCancel), Is.True);
 	}
 

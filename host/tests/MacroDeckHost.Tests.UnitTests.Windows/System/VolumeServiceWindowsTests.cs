@@ -6,15 +6,15 @@ namespace MacroDeckHost.Tests.UnitTests.Windows.System;
 public class VolumeServiceWindowsTests
 {
 	[Test]
-	public void Reading_the_volume_reports_a_level_or_an_absent_endpoint()
+	public async Task Reading_the_volume_reports_a_level_or_an_absent_endpoint()
 	{
 		var service = VolumeServiceFactory.Create();
 		float? volume = null;
 		bool? muted = null;
 
 		Assert.That(service.IsSupported, Is.True);
-		Assert.DoesNotThrowAsync(async () => volume = await service.GetVolumeAsync(AudioTarget.DefaultOutput));
-		Assert.DoesNotThrowAsync(async () => muted = await service.GetMuteAsync(AudioTarget.DefaultOutput));
+		await Assert.DoesNotThrowAsync(async () => volume = await service.GetVolumeAsync(AudioTarget.DefaultOutput));
+		await Assert.DoesNotThrowAsync(async () => muted = await service.GetMuteAsync(AudioTarget.DefaultOutput));
 
 		TestContext.Out.WriteLine(volume is null && muted is null
 			? "No default audio endpoint."
@@ -34,17 +34,17 @@ public class VolumeServiceWindowsTests
 	}
 
 	[Test]
-	public void Subscribing_to_and_unsubscribing_from_volume_changes_does_not_throw()
+	public async Task Subscribing_to_and_unsubscribing_from_volume_changes_does_not_throw()
 	{
 		var service = VolumeServiceFactory.Create();
 		var handler = () =>
 		{
 		};
 
-		Assert.Multiple(() =>
+		await Assert.MultipleAsync(async () =>
 		{
 			Assert.DoesNotThrow(() => service.Changed += handler);
-			Assert.DoesNotThrowAsync(() => service.GetVolumeAsync(AudioTarget.DefaultOutput));
+			await Assert.DoesNotThrowAsync(() => service.GetVolumeAsync(AudioTarget.DefaultOutput));
 			Assert.DoesNotThrow(() => service.Changed -= handler);
 		});
 	}
@@ -60,12 +60,12 @@ public class VolumeServiceWindowsTests
 		foreach (var device in devices)
 		{
 			var target = new AudioTarget(device.Flow, device.Id);
-			Assert.Multiple(() =>
+			await Assert.MultipleAsync(async () =>
 			{
 				Assert.That(device.Id, Is.Not.Empty);
 				Assert.That(device.Name, Is.Not.Empty);
-				Assert.DoesNotThrowAsync(() => service.GetVolumeAsync(target));
-				Assert.DoesNotThrowAsync(() => service.GetMuteAsync(target));
+				await Assert.DoesNotThrowAsync(() => service.GetVolumeAsync(target));
+				await Assert.DoesNotThrowAsync(() => service.GetMuteAsync(target));
 			});
 		}
 	}

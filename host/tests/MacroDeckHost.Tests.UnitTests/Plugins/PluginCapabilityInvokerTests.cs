@@ -111,7 +111,7 @@ public class PluginCapabilityInvokerTests
 
 		_time.Advance(ProtocolTimeouts.CapabilityInvoke);
 
-		var exception = Assert.ThrowsAsync<RemoteCapabilityException>(async () => await invokeTask);
+		var exception = await Assert.ThrowsAsync<RemoteCapabilityException>(async () => await invokeTask);
 
 		Assert.Multiple(() =>
 		{
@@ -134,7 +134,7 @@ public class PluginCapabilityInvokerTests
 
 		_time.Advance(ProtocolTimeouts.CapabilityInvoke);
 
-		var exception = Assert.ThrowsAsync<RemoteCapabilityException>(async () => await invokeTask);
+		var exception = await Assert.ThrowsAsync<RemoteCapabilityException>(async () => await invokeTask);
 		Assert.Multiple(() =>
 		{
 			Assert.That(exception!.Code, Is.EqualTo(ProtocolErrorCodes.Timeout));
@@ -155,7 +155,7 @@ public class PluginCapabilityInvokerTests
 
 		await cts.CancelAsync();
 
-		Assert.ThrowsAsync<OperationCanceledException>(async () => await invokeTask);
+		await Assert.ThrowsAsync<OperationCanceledException>(async () => await invokeTask);
 
 		var cancel = connection.Sent.FirstOrDefault(e => e.Type == MessageTypes.CapabilityCancel);
 		Assert.Multiple(() =>
@@ -187,7 +187,7 @@ public class PluginCapabilityInvokerTests
 		var correlationId = connection.Sent.Single().Id;
 
 		_time.Advance(ProtocolTimeouts.CapabilityInvoke);
-		Assert.ThrowsAsync<RemoteCapabilityException>(async () => await invokeTask);
+		await Assert.ThrowsAsync<RemoteCapabilityException>(async () => await invokeTask);
 
 		var handled = _invoker.TryComplete("com.example.plugin", SuccessResult(correlationId));
 
@@ -285,7 +285,7 @@ public class PluginCapabilityInvokerTests
 		var waiting = _invoker.InvokeAsync("com.example.plugin", Request(), cts.Token);
 		await cts.CancelAsync();
 
-		Assert.ThrowsAsync<OperationCanceledException>(async () => await waiting);
+		await Assert.ThrowsAsync<OperationCanceledException>(async () => await waiting);
 
 		foreach (var invocation in Invocations(connection))
 		{
@@ -308,7 +308,7 @@ public class PluginCapabilityInvokerTests
 
 		_time.Advance(TimeSpan.FromSeconds(5));
 
-		var exception = Assert.ThrowsAsync<RemoteCapabilityException>(async () => await waiting);
+		var exception = await Assert.ThrowsAsync<RemoteCapabilityException>(async () => await waiting);
 		Assert.Multiple(() =>
 		{
 			Assert.That(exception!.Code, Is.EqualTo(ProtocolErrorCodes.RateLimited));
@@ -337,7 +337,7 @@ public class PluginCapabilityInvokerTests
 
 		_time.Advance(remaining);
 
-		var exception = Assert.ThrowsAsync<RemoteCapabilityException>(async () => await waiting);
+		var exception = await Assert.ThrowsAsync<RemoteCapabilityException>(async () => await waiting);
 		Assert.That(exception!.Code, Is.EqualTo(ProtocolErrorCodes.Timeout));
 	}
 
@@ -351,7 +351,7 @@ public class PluginCapabilityInvokerTests
 
 		_invoker.Dispose();
 
-		Assert.ThrowsAsync<ObjectDisposedException>(async () => await waiting.WaitAsync(TimeSpan.FromSeconds(10)));
+		await Assert.ThrowsAsync<ObjectDisposedException>(async () => await waiting.WaitAsync(TimeSpan.FromSeconds(10)));
 		Assert.That(Invocations(connection), Has.Count.EqualTo(ProtocolLimits.MaxConcurrentInvocations));
 	}
 
@@ -384,7 +384,7 @@ public class PluginCapabilityInvokerTests
 			new ProtocolError
 				{ Code = ProtocolErrorCodes.CapabilityUnavailable, Message = "Dropped.", Retryable = true });
 
-		var exception = Assert.ThrowsAsync<RemoteCapabilityException>(async () => await taskA);
+		var exception = await Assert.ThrowsAsync<RemoteCapabilityException>(async () => await taskA);
 		Assert.That(exception!.Code, Is.EqualTo(ProtocolErrorCodes.CapabilityUnavailable));
 		Assert.That(taskB.IsCompleted, Is.False);
 
@@ -405,6 +405,6 @@ public class PluginCapabilityInvokerTests
 
 		_invoker.TryComplete("com.example.plugin", ErrorResult(correlationId, ProtocolErrorCodes.Cancelled));
 
-		Assert.ThrowsAsync<OperationCanceledException>(async () => await invokeTask);
+		await Assert.ThrowsAsync<OperationCanceledException>(async () => await invokeTask);
 	}
 }

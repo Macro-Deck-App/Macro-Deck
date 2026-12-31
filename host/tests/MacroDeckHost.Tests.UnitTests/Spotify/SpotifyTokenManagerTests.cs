@@ -437,7 +437,7 @@ internal sealed class SpotifyTokenManagerTests
 	}
 
 	[Test]
-	public void Temporary_refresh_failures_use_capped_exponential_backoff_and_reset_after_success()
+	public async Task Temporary_refresh_failures_use_capped_exponential_backoff_and_reset_after_success()
 	{
 		var time = new ManualTimeProvider();
 		var oauth = new FakeSpotifyOAuthClient();
@@ -451,43 +451,43 @@ internal sealed class SpotifyTokenManagerTests
 			failureBackoff: TimeSpan.FromSeconds(3),
 			timeProvider: time);
 
-		Assert.ThrowsAsync<SpotifyAuthTransientException>(() => manager.EnsureValidTokenAsync(CancellationToken.None));
+		await Assert.ThrowsAsync<SpotifyAuthTransientException>(() => manager.EnsureValidTokenAsync(CancellationToken.None));
 		Assert.That(oauth.RefreshCount, Is.EqualTo(1));
 
 		var delays = new[] { 3, 6, 12, 24, 48, 60, 60 };
 		for (var i = 0; i < delays.Length; i++)
 		{
 			time.Advance(TimeSpan.FromSeconds(delays[i]) - TimeSpan.FromMilliseconds(1));
-			Assert.ThrowsAsync<SpotifyAuthTransientException>(() =>
+			await Assert.ThrowsAsync<SpotifyAuthTransientException>(() =>
 				manager.EnsureValidTokenAsync(CancellationToken.None));
 			Assert.That(oauth.RefreshCount, Is.EqualTo(i + 1));
 
 			time.Advance(TimeSpan.FromMilliseconds(1));
-			Assert.ThrowsAsync<SpotifyAuthTransientException>(() =>
+			await Assert.ThrowsAsync<SpotifyAuthTransientException>(() =>
 				manager.EnsureValidTokenAsync(CancellationToken.None));
 			Assert.That(oauth.RefreshCount, Is.EqualTo(i + 2));
 		}
 
 		time.Advance(TimeSpan.FromSeconds(60));
-		Assert.DoesNotThrowAsync(() => manager.EnsureValidTokenAsync(CancellationToken.None));
+		await Assert.DoesNotThrowAsync(() => manager.EnsureValidTokenAsync(CancellationToken.None));
 		Assert.That(oauth.RefreshCount, Is.EqualTo(9));
 
 		oauth.Results.Enqueue(FakeSpotifyOAuthClient.Unreachable());
-		Assert.ThrowsAsync<SpotifyAuthTransientException>(() =>
+		await Assert.ThrowsAsync<SpotifyAuthTransientException>(() =>
 			manager.TryRefreshRejectedAccessTokenAsync(manager.AccessToken, CancellationToken.None));
 		Assert.That(oauth.RefreshCount, Is.EqualTo(10));
 		time.Advance(TimeSpan.FromSeconds(3) - TimeSpan.FromMilliseconds(1));
-		Assert.ThrowsAsync<SpotifyAuthTransientException>(() =>
+		await Assert.ThrowsAsync<SpotifyAuthTransientException>(() =>
 			manager.TryRefreshRejectedAccessTokenAsync(manager.AccessToken, CancellationToken.None));
 		Assert.That(oauth.RefreshCount, Is.EqualTo(10));
 		time.Advance(TimeSpan.FromMilliseconds(1));
-		Assert.DoesNotThrowAsync(() =>
+		await Assert.DoesNotThrowAsync(() =>
 			manager.TryRefreshRejectedAccessTokenAsync(manager.AccessToken, CancellationToken.None));
 		Assert.That(oauth.RefreshCount, Is.EqualTo(11));
 	}
 
 	[Test]
-	public void Retry_after_is_a_lower_bound_for_the_refresh_backoff()
+	public async Task Retry_after_is_a_lower_bound_for_the_refresh_backoff()
 	{
 		var time = new ManualTimeProvider();
 		var oauth = new FakeSpotifyOAuthClient();
@@ -497,13 +497,13 @@ internal sealed class SpotifyTokenManagerTests
 			failureBackoff: TimeSpan.FromSeconds(3),
 			timeProvider: time);
 
-		Assert.ThrowsAsync<SpotifyAuthTransientException>(() => manager.EnsureValidTokenAsync(CancellationToken.None));
+		await Assert.ThrowsAsync<SpotifyAuthTransientException>(() => manager.EnsureValidTokenAsync(CancellationToken.None));
 		time.Advance(TimeSpan.FromSeconds(9));
-		Assert.ThrowsAsync<SpotifyAuthTransientException>(() => manager.EnsureValidTokenAsync(CancellationToken.None));
+		await Assert.ThrowsAsync<SpotifyAuthTransientException>(() => manager.EnsureValidTokenAsync(CancellationToken.None));
 		Assert.That(oauth.RefreshCount, Is.EqualTo(1));
 
 		time.Advance(TimeSpan.FromSeconds(1));
-		Assert.DoesNotThrowAsync(() => manager.EnsureValidTokenAsync(CancellationToken.None));
+		await Assert.DoesNotThrowAsync(() => manager.EnsureValidTokenAsync(CancellationToken.None));
 		Assert.That(oauth.RefreshCount, Is.EqualTo(2));
 	}
 

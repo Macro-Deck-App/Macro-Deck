@@ -171,9 +171,9 @@ internal sealed class AdbDeviceVariableWriterTests
 	}
 
 	[Test]
-	public void A_pre_existing_variable_with_the_same_name_never_throws()
+	public async Task A_pre_existing_variable_with_the_same_name_never_throws()
 	{
-		Assert.DoesNotThrowAsync(async () =>
+		await Assert.DoesNotThrowAsync(async () =>
 		{
 			await _variables.CreateAsync("adb_device_pixel_8_connected", VariableType.Boolean);
 			await AdbDeviceVariableWriter.HandleAsync(_variables,

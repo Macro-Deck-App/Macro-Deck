@@ -114,12 +114,12 @@ internal sealed class CompanionStateAndActionsTests
 	}
 
 	[Test]
-	public void A_report_from_a_token_without_a_device_claim_is_refused()
+	public async Task A_report_from_a_token_without_a_device_claim_is_refused()
 	{
 		var harness = new CompanionHarness();
 		using var dispatcher = Dispatcher(harness, new ClaimsPrincipal(new ClaimsIdentity([], "test")));
 
-		var refusal = Assert.ThrowsAsync<UiWebSocketDispatchException>(async () =>
+		var refusal = await Assert.ThrowsAsync<UiWebSocketDispatchException>(async () =>
 			await dispatcher.DispatchAsync("ReportCompanionState",
 				Payload(new { batteryLevelPercent = 50 }),
 				CancellationToken.None));

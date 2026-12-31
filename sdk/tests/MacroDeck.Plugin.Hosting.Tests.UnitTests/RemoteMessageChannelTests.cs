@@ -61,12 +61,12 @@ public class RemoteMessageChannelTests
 	}
 
 	[Test]
-	public void A_topic_another_participant_handles_is_refused_at_the_call_site_naming_it()
+	public async Task A_topic_another_participant_handles_is_refused_at_the_call_site_naming_it()
 	{
 		Connect();
 		_host.Reject("request", "obs.scene.current", "com.example.obs");
 
-		var exception = Assert.ThrowsAsync<MessageChannelException>(()
+		var exception = await Assert.ThrowsAsync<MessageChannelException>(()
 			=> _channel.HandleRequestsAsync("obs.scene.current", (_, _) => Task.FromResult<JsonElement?>(null)));
 
 		Assert.Multiple(() =>
@@ -77,11 +77,11 @@ public class RemoteMessageChannelTests
 	}
 
 	[Test]
-	public void An_invalid_topic_is_refused_without_asking_the_host()
+	public async Task An_invalid_topic_is_refused_without_asking_the_host()
 	{
 		Connect();
 
-		var exception = Assert.ThrowsAsync<MessageChannelException>(()
+		var exception = await Assert.ThrowsAsync<MessageChannelException>(()
 			=> _channel.HandleCommandsAsync("Not A Topic", (_, _) => Task.CompletedTask));
 
 		Assert.Multiple(() =>
@@ -157,7 +157,7 @@ public class RemoteMessageChannelTests
 
 		_channel.ReleaseLifecycleRegistrations();
 
-		Assert.DoesNotThrowAsync(()
+		await Assert.DoesNotThrowAsync(()
 			=> _channel.Lifecycle.HandleCommandsAsync("lights.toggle", (_, _) => Task.CompletedTask));
 	}
 
@@ -174,23 +174,23 @@ public class RemoteMessageChannelTests
 	}
 
 	[Test]
-	public void Publishing_without_a_connection_throws_not_connected()
+	public async Task Publishing_without_a_connection_throws_not_connected()
 	{
-		var exception = Assert.ThrowsAsync<MessageChannelException>(() => _channel.PublishAsync("obs.scene.changed"));
+		var exception = await Assert.ThrowsAsync<MessageChannelException>(() => _channel.PublishAsync("obs.scene.changed"));
 
 		Assert.That(exception!.ErrorCode, Is.EqualTo(MessageChannelErrorCode.NotConnected));
 	}
 
 	[Test]
-	public void On_a_host_without_a_message_channel_every_call_throws_unsupported()
+	public async Task On_a_host_without_a_message_channel_every_call_throws_unsupported()
 	{
 		Connect(false);
 
-		Assert.Multiple(() =>
+		await Assert.MultipleAsync(async () =>
 		{
-			Assert.That(Code(() => _channel.PublishAsync("obs.scene.changed")),
+			Assert.That(await Code(() => _channel.PublishAsync("obs.scene.changed")),
 				Is.EqualTo(MessageChannelErrorCode.Unsupported));
-			Assert.That(Code(() => _channel.SubscribeAsync("obs.*", (_, _) => Task.CompletedTask)),
+			Assert.That(await Code(() => _channel.SubscribeAsync("obs.*", (_, _) => Task.CompletedTask)),
 				Is.EqualTo(MessageChannelErrorCode.Unsupported));
 		});
 	}
@@ -223,23 +223,23 @@ public class RemoteMessageChannelTests
 	}
 
 	[Test]
-	public void A_timeout_above_thirty_seconds_is_refused()
+	public async Task A_timeout_above_thirty_seconds_is_refused()
 	{
 		Connect();
 
-		Assert.ThrowsAsync<ArgumentOutOfRangeException>(()
+		await Assert.ThrowsAsync<ArgumentOutOfRangeException>(()
 			=> _channel.RequestAsync("obs.scene.current", timeout: TimeSpan.FromSeconds(31)));
 	}
 
 	[TestCase(ProtocolErrorReasons.MessagingNoHandler, MessageChannelErrorCode.NoHandler)]
 	[TestCase(ProtocolErrorReasons.MessagingHandlerFailed, MessageChannelErrorCode.HandlerFailed)]
 	[TestCase(ProtocolErrorReasons.MessagingHandlerUnavailable, MessageChannelErrorCode.HandlerUnavailable)]
-	public void A_failed_send_reports_why(string reason, MessageChannelErrorCode expected)
+	public async Task A_failed_send_reports_why(string reason, MessageChannelErrorCode expected)
 	{
 		Connect();
 		_host.FailNextMessage(ProtocolErrorCodes.CapabilityUnavailable, reason);
 
-		Assert.That(Code(() => _channel.SendAsync("lights.toggle")), Is.EqualTo(expected));
+		Assert.That(await Code(() => _channel.SendAsync("lights.toggle")), Is.EqualTo(expected));
 	}
 
 	[Test]
@@ -360,9 +360,9 @@ public class RemoteMessageChannelTests
 		_state.MessagingAccepted = messagingAccepted;
 	}
 
-	private static MessageChannelErrorCode? Code(Func<Task> call)
+	private static async Task<MessageChannelErrorCode?> Code(Func<Task> call)
 	{
-		return Assert.ThrowsAsync<MessageChannelException>(() => call())?.ErrorCode;
+		return (await Assert.ThrowsAsync<MessageChannelException>(() => call()))?.ErrorCode;
 	}
 
 	private static MessagingDeliveryArguments Delivery(string topic, string sender = "com.example.other")

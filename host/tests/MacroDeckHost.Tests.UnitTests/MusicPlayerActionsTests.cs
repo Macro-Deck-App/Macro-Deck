@@ -269,7 +269,7 @@ internal sealed class MusicPlayerActionsTests
 			{ MusicPlayerActions.PlayTrack("app.test", _ => player, () => [new MusicPlayerInstance("p1", "Player")]) };
 
 		ActionResult? result = null;
-		Assert.DoesNotThrowAsync(async () =>
+		await Assert.DoesNotThrowAsync(async () =>
 			result = await ExecuteAsync(actions, "play-track", "track", "", null));
 
 		Assert.That(player.PlayedItem, Is.Null);
@@ -291,22 +291,22 @@ internal sealed class MusicPlayerActionsTests
 	}
 
 	[Test]
-	public void ACancelledCommand_PropagatesRatherThanReportingProviderError()
+	public async Task ACancelledCommand_PropagatesRatherThanReportingProviderError()
 	{
 		var player = new FakeMusicPlayer { ThrowOnPlay = new OperationCanceledException() };
 		var actions = MusicPlayerActions.Common(_ => player, () => [new MusicPlayerInstance("p1", "Player")]);
 
-		Assert.ThrowsAsync<OperationCanceledException>(async () => await ExecuteAsync(actions, "play"));
+		await Assert.ThrowsAsync<OperationCanceledException>(async () => await ExecuteAsync(actions, "play"));
 	}
 
 	[Test]
-	public void ACancelledItemPlay_PropagatesRatherThanReportingProviderError()
+	public async Task ACancelledItemPlay_PropagatesRatherThanReportingProviderError()
 	{
 		var player = new FakeCatalogMusicPlayer { ThrowOnPlayItem = new OperationCanceledException() };
 		var actions = new[]
 			{ MusicPlayerActions.PlayTrack("app.test", _ => player, () => [new MusicPlayerInstance("p1", "Player")]) };
 
-		Assert.ThrowsAsync<OperationCanceledException>(async () =>
+		await Assert.ThrowsAsync<OperationCanceledException>(async () =>
 			await ExecuteAsync(actions, "play-track", "track", "spotify:track:abc"));
 	}
 

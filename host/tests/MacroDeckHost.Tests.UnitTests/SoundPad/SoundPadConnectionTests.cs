@@ -32,7 +32,7 @@ public class SoundPadConnectionTests
 		await SoundPadTestSupport.WaitUntilAsync(() => connection.IsConnected);
 
 		client.HangCalls = true;
-		Assert.ThrowsAsync<SoundPadUnavailableException>(() =>
+		await Assert.ThrowsAsync<SoundPadUnavailableException>(() =>
 			connection.RunAsync(c => c.GetPlayStatusAsync(), CancellationToken.None));
 
 		client.HangCalls = false;
@@ -43,13 +43,13 @@ public class SoundPadConnectionTests
 	}
 
 	[Test]
-	public void ACommandWhileSoundPadIsClosed_FailsAsUnavailable()
+	public async Task ACommandWhileSoundPadIsClosed_FailsAsUnavailable()
 	{
 		var client = new FakeSoundPadClient { Reachable = false };
 		using var connection = new SoundPadConnection(() => client, TimeSpan.FromMinutes(1));
 		connection.Start();
 
-		Assert.ThrowsAsync<SoundPadUnavailableException>(() =>
+		await Assert.ThrowsAsync<SoundPadUnavailableException>(() =>
 			connection.RunAsync(c => c.StopSoundAsync(), CancellationToken.None, true));
 	}
 

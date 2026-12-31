@@ -43,7 +43,7 @@ public class A30UiResourceFakeTests
 		await registry.RegisterAsync("photo", _first, "image/png");
 
 		var exception
-			= Assert.ThrowsAsync<UiResourceException>(() => registry.RegisterAsync("other", _second, "image/png"));
+			= await Assert.ThrowsAsync<UiResourceException>(() => registry.RegisterAsync("other", _second, "image/png"));
 
 		Assert.Multiple(() =>
 		{
@@ -61,7 +61,7 @@ public class A30UiResourceFakeTests
 		await registry.RemoveAsync("photo");
 		await registry.RemoveAsync("never-registered");
 
-		Assert.DoesNotThrowAsync(() => registry.RegisterAsync("other", _second, "image/png"));
+		await Assert.DoesNotThrowAsync(() => registry.RegisterAsync("other", _second, "image/png"));
 	}
 
 	[Test]
@@ -147,12 +147,12 @@ public class A30UiResourceFakeTests
 
 	[TestCase("logos", "deezer")]
 	[TestCase("status", "spotify")]
-	public void An_unknown_key_or_name_is_not_found(string key, string name)
+	public async Task An_unknown_key_or_name_is_not_found(string key, string name)
 	{
 		var registry = new FakeUiResourceRegistry();
 		registry.AddPluginIcon("logos", "spotify", _first, "image/png");
 
-		var exception = Assert.ThrowsAsync<UiResourceException>(() => registry.GetPluginIconAsync(key, name));
+		var exception = await Assert.ThrowsAsync<UiResourceException>(() => registry.GetPluginIconAsync(key, name));
 
 		Assert.That(exception!.ErrorCode, Is.EqualTo(UiResourceErrorCode.PluginIconNotFound));
 	}
@@ -208,12 +208,12 @@ public class A30UiResourceFakeTests
 	}
 
 	[Test]
-	public void An_unknown_icon_id_is_not_found()
+	public async Task An_unknown_icon_id_is_not_found()
 	{
 		var registry = new FakeUiResourceRegistry();
 		registry.AddIcon(Guid.NewGuid(), _first, "image/png");
 
-		var exception = Assert.ThrowsAsync<UiResourceException>(() => registry.GetIconAsync(Guid.NewGuid()));
+		var exception = await Assert.ThrowsAsync<UiResourceException>(() => registry.GetIconAsync(Guid.NewGuid()));
 
 		Assert.That(exception!.ErrorCode, Is.EqualTo(UiResourceErrorCode.IconNotFound));
 	}
@@ -265,12 +265,12 @@ public class A30UiResourceFakeTests
 	}
 
 	[Test]
-	public void Music_player_artwork_past_the_quota_is_refused()
+	public async Task Music_player_artwork_past_the_quota_is_refused()
 	{
 		var registry = new FakeUiResourceRegistry { MaxCount = 0 };
 		registry.AddMusicPlayerArtwork("net.example.jukebox::default", "cover-1", _first, "image/png");
 
-		var exception = Assert.ThrowsAsync<UiResourceException>(()
+		var exception = await Assert.ThrowsAsync<UiResourceException>(()
 			=> registry.RegisterMusicPlayerArtworkAsync("cover", "net.example.jukebox::default", "cover-1"));
 
 		Assert.That(exception!.ErrorCode, Is.EqualTo(UiResourceErrorCode.QuotaExceeded));
@@ -279,12 +279,12 @@ public class A30UiResourceFakeTests
 	[TestCase("image/svg+xml", 3)]
 	[TestCase("application/octet-stream", 3)]
 	[TestCase("image/png", 2 * 1024 * 1024 + 1)]
-	public void Music_player_artwork_a_real_host_would_refuse_is_a_permanent_failure(string mediaType, int length)
+	public async Task Music_player_artwork_a_real_host_would_refuse_is_a_permanent_failure(string mediaType, int length)
 	{
 		var registry = new FakeUiResourceRegistry();
 		registry.AddMusicPlayerArtwork("net.example.jukebox::default", "cover-1", new byte[length], mediaType);
 
-		var exception = Assert.ThrowsAsync<UiResourceException>(()
+		var exception = await Assert.ThrowsAsync<UiResourceException>(()
 			=> registry.RegisterMusicPlayerArtworkAsync("cover", "net.example.jukebox::default", "cover-1"));
 
 		Assert.Multiple(() =>

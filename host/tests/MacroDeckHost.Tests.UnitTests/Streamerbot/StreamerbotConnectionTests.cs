@@ -392,7 +392,7 @@ internal sealed class StreamerbotConnectionTests
 	{
 		using var connection = Create();
 
-		Assert.DoesNotThrowAsync(() => connection.DoActionAsync("Shoutout", null));
+		await Assert.DoesNotThrowAsync(() => connection.DoActionAsync("Shoutout", null));
 		await Task.CompletedTask;
 	}
 

@@ -305,7 +305,7 @@ public class GaugesWidgetConfigTests
 
 		Assert.Multiple(() =>
 		{
-			Assert.That(ids, Has.All.Matches<string>(id => id.Length <= 32 && !id.Contains(' ')));
+			Assert.That(ids, Has.All.Matches<string>(id => id!.Length <= 32 && !id.Contains(' ')));
 			Assert.That(ids.Distinct().Count(), Is.EqualTo(2));
 		});
 	}

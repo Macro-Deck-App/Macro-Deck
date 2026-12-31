@@ -518,11 +518,11 @@ internal sealed class DiscordIntegrationTests
 	}
 
 	[Test]
-	public void Shutting_down_before_initializing_is_harmless()
+	public async Task Shutting_down_before_initializing_is_harmless()
 	{
 		var integration = new DiscordIntegration();
 
-		Assert.DoesNotThrowAsync(async () => await integration.ShutdownAsync());
+		await Assert.DoesNotThrowAsync(async () => await integration.ShutdownAsync());
 		Assert.DoesNotThrow(integration.Dispose);
 	}
 

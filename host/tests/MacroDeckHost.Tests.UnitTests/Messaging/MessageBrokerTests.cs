@@ -95,7 +95,7 @@ public class MessageBrokerTests
 		await using var intruder = new InProcessMessageChannel(_broker, "intruder", Serilog.Core.Logger.None);
 		await obs.HandleCommandsAsync("obs.scene.switch", (_, _) => Task.CompletedTask);
 
-		var exception = Assert.ThrowsAsync<MessageChannelException>(()
+		var exception = await Assert.ThrowsAsync<MessageChannelException>(()
 			=> intruder.HandleCommandsAsync("obs.scene.switch", (_, _) => Task.CompletedTask));
 
 		Assert.Multiple(() =>
@@ -106,9 +106,9 @@ public class MessageBrokerTests
 	}
 
 	[Test]
-	public void A_request_nobody_handles_fails_with_no_handler()
+	public async Task A_request_nobody_handles_fails_with_no_handler()
 	{
-		var exception = Assert.ThrowsAsync<MessageChannelException>(()
+		var exception = await Assert.ThrowsAsync<MessageChannelException>(()
 			=> _broker.RequestAsync("deck",
 				"obs.scene.current",
 				null,
@@ -160,12 +160,12 @@ public class MessageBrokerTests
 	}
 
 	[Test]
-	public void A_handler_that_does_not_answer_in_time_times_out()
+	public async Task A_handler_that_does_not_answer_in_time_times_out()
 	{
 		var obs = Participant("com.example.obs", requests: ["obs.scene.current"]);
 		obs.RequestGate = new TaskCompletionSource();
 
-		var exception = Assert.ThrowsAsync<MessageChannelException>(()
+		var exception = await Assert.ThrowsAsync<MessageChannelException>(()
 			=> _broker.RequestAsync("deck",
 				"obs.scene.current",
 				null,
@@ -190,7 +190,7 @@ public class MessageBrokerTests
 			.ToList();
 		await obs.WaitForRequestsAsync(MessageBroker.MaxHandlerDeliveriesInFlight);
 
-		var exception = Assert.ThrowsAsync<MessageChannelException>(()
+		var exception = await Assert.ThrowsAsync<MessageChannelException>(()
 			=> _broker.RequestAsync("deck",
 				"obs.scene.current",
 				null,
@@ -210,7 +210,7 @@ public class MessageBrokerTests
 		await using var deck = new InProcessMessageChannel(_broker, "deck", Serilog.Core.Logger.None);
 		await obs.HandleRequestsAsync("obs.scene.current", (_, _) => throw new InvalidOperationException("C:\\secret"));
 
-		var exception = Assert.ThrowsAsync<MessageChannelException>(() => deck.RequestAsync("obs.scene.current"));
+		var exception = await Assert.ThrowsAsync<MessageChannelException>(() => deck.RequestAsync("obs.scene.current"));
 
 		Assert.Multiple(() =>
 		{
@@ -228,7 +228,7 @@ public class MessageBrokerTests
 		await obs.DisposeAsync();
 
 		await using var successor = new InProcessMessageChannel(_broker, "other", Serilog.Core.Logger.None);
-		Assert.DoesNotThrowAsync(() => successor.HandleCommandsAsync("obs.scene.switch", (_, _) => Task.CompletedTask));
+		await Assert.DoesNotThrowAsync(() => successor.HandleCommandsAsync("obs.scene.switch", (_, _) => Task.CompletedTask));
 	}
 
 	private RecordingParticipant Participant(

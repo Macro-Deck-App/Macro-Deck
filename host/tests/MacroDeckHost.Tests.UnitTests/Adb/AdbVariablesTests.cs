@@ -146,7 +146,7 @@ internal sealed partial class AdbVariablesTests
 		{
 			Assert.That(_devices.Calls, Has.Count.EqualTo(3));
 			Assert.That(_devices.Calls,
-				Has.All.Matches<string>(call => call.StartsWith("GetStatus:", StringComparison.Ordinal)));
+				Has.All.Matches<string>(call => call!.StartsWith("GetStatus:", StringComparison.Ordinal)));
 		});
 	}
 

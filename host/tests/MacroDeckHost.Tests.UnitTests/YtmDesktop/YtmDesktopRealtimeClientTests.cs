@@ -65,14 +65,14 @@ internal sealed class YtmDesktopRealtimeClientTests
 
 		await _pair.SendAsync("""40/api/v1/realtime,{"sid":"s1"}""");
 
-		Assert.DoesNotThrowAsync(async () => await connecting);
+		await Assert.DoesNotThrowAsync(async () => await connecting);
 		Assert.That(_client.IsConnected, Is.True);
 	}
 
 	[Test]
-	public void ConnectAsync_times_out_when_open_never_arrives()
+	public async Task ConnectAsync_times_out_when_open_never_arrives()
 	{
-		Assert.ThrowsAsync<YtmDesktopApiException>(async () =>
+		await Assert.ThrowsAsync<YtmDesktopApiException>(async () =>
 			await _client.ConnectAsync(_uri, "tok", CancellationToken.None));
 	}
 
@@ -81,7 +81,7 @@ internal sealed class YtmDesktopRealtimeClientTests
 	{
 		await ConnectClientAsync();
 
-		Assert.ThrowsAsync<InvalidOperationException>(async () =>
+		await Assert.ThrowsAsync<InvalidOperationException>(async () =>
 			await _client.ConnectAsync(_uri, "tok", CancellationToken.None));
 	}
 
@@ -96,7 +96,7 @@ internal sealed class YtmDesktopRealtimeClientTests
 		await _pair.ReceiveAsync();
 		await _pair.SendAsync($"44/api/v1/realtime,{payload}");
 
-		Assert.ThrowsAsync<YtmDesktopAuthorizationException>(async () => await connecting);
+		await Assert.ThrowsAsync<YtmDesktopAuthorizationException>(async () => await connecting);
 	}
 
 	[Test]
@@ -108,7 +108,7 @@ internal sealed class YtmDesktopRealtimeClientTests
 		await _pair.ReceiveAsync();
 		await _pair.SendAsync("""44/api/v1/realtime,{"message":"something else"}""");
 
-		var exception = Assert.ThrowsAsync<YtmDesktopApiException>(async () => await connecting);
+		var exception = await Assert.ThrowsAsync<YtmDesktopApiException>(async () => await connecting);
 		Assert.That(exception, Is.Not.InstanceOf<YtmDesktopAuthorizationException>());
 	}
 

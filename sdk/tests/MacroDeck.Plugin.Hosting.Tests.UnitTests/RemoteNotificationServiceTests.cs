@@ -137,12 +137,12 @@ public class RemoteNotificationServiceTests
 	}
 
 	[Test]
-	public void A_host_that_predates_notifications_is_reported_as_unsupported()
+	public async Task A_host_that_predates_notifications_is_reported_as_unsupported()
 	{
 		_invoker.Failure = HostInvocationException.CreateNonRetryable(ProtocolErrorCodes.CapabilityUnsupported,
 			"The 'notifications' api has no operation 'show'.");
 
-		var exception = Assert.ThrowsAsync<NotificationException>(() =>
+		var exception = await Assert.ThrowsAsync<NotificationException>(() =>
 			_service.ShowAsync(new NotificationOptions { Title = "Hello" }));
 
 		Assert.That(exception!.ErrorCode, Is.EqualTo(NotificationErrorCode.Unsupported));
@@ -179,7 +179,7 @@ public class RemoteNotificationServiceTests
 		await _invoker.WaitForCallsAsync(1);
 		await cancellation.CancelAsync();
 
-		Assert.CatchAsync<OperationCanceledException>(async () => await wait);
+		await Assert.CatchAsync<OperationCanceledException>(async () => await wait);
 		await _invoker.WaitForCallsAsync(2);
 		Assert.That(_invoker.Calls[1].Operation, Is.EqualTo(HostOperations.Notifications.Close));
 	}

@@ -188,7 +188,7 @@ internal sealed class DisablingAnIntegrationTests
 		await _integrations.RegisterAsync(new ProvidingIntegration("com.example.plugin"), IntegrationOrigin.Plugin);
 		_integrations.SetEnabled("com.example.plugin", false);
 
-		Assert.ThrowsAsync<ArgumentException>(() =>
+		await Assert.ThrowsAsync<ArgumentException>(() =>
 			_widgetTypes.Register("com.example.plugin", ProvidingIntegration.Gauge with { DefaultData = "[1, 2]" }));
 	}
 

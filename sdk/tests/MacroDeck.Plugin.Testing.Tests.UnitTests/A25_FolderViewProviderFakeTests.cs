@@ -37,7 +37,7 @@ public class A25FolderViewProviderFakeTests
 		var context = new FakeFolderViewProviderContext();
 		await context.RegisterFolderViewAsync(View("dashboard"));
 
-		Assert.DoesNotThrowAsync(() => context.UnregisterFolderViewAsync("never-registered"));
+		await Assert.DoesNotThrowAsync(() => context.UnregisterFolderViewAsync("never-registered"));
 		Assert.That(context.FolderViews, Has.Count.EqualTo(1));
 	}
 

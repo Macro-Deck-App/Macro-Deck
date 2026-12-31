@@ -46,7 +46,7 @@ internal sealed class DiscordIpcTransportTests
 	}
 
 	[Test]
-	public void Skipping_every_endpoint_reports_discord_as_unavailable()
+	public async Task Skipping_every_endpoint_reports_discord_as_unavailable()
 	{
 		var directory = Directory.CreateTempSubdirectory("mdipc-").FullName;
 		using var scope = new EnvironmentScope
@@ -63,7 +63,7 @@ internal sealed class DiscordIpcTransportTests
 			using var listener = Listen(only);
 			using var transport = new DiscordIpcTransport();
 
-			Assert.ThrowsAsync<DiscordIpcUnavailableException>(async () =>
+			await Assert.ThrowsAsync<DiscordIpcUnavailableException>(async () =>
 				await transport.ConnectAsync(new HashSet<string>(StringComparer.Ordinal) { only },
 					CancellationToken.None));
 		}
@@ -75,7 +75,7 @@ internal sealed class DiscordIpcTransportTests
 
 	[Test]
 	[UnsupportedOSPlatform("windows")]
-	public void A_socket_that_refuses_access_is_a_denial_without_a_claimed_cause()
+	public async Task A_socket_that_refuses_access_is_a_denial_without_a_claimed_cause()
 	{
 		Assume.That(Environment.UserName, Is.Not.EqualTo("root"), "root ignores the socket's file mode");
 		var directory = Directory.CreateTempSubdirectory("mdipc-").FullName;
@@ -94,7 +94,7 @@ internal sealed class DiscordIpcTransportTests
 			File.SetUnixFileMode(only, UnixFileMode.None);
 			using var transport = new DiscordIpcTransport();
 
-			var exception = Assert.ThrowsAsync<DiscordIpcUnavailableException>(async () =>
+			var exception = await Assert.ThrowsAsync<DiscordIpcUnavailableException>(async () =>
 				await transport.ConnectAsync(new HashSet<string>(StringComparer.Ordinal), CancellationToken.None));
 
 			Assert.Multiple(() =>

@@ -257,7 +257,7 @@ internal sealed class MusicPlayerContractTests : CapabilityContractFixture
 			CancellationToken.None);
 		Time.Advance(ProtocolTimeouts.CapabilityInvoke);
 
-		var exception = Assert.CatchAsync<RemoteCapabilityException>(async () => await catalogTask);
+		var exception = await Assert.CatchAsync<RemoteCapabilityException>(async () => await catalogTask);
 		Assert.That(exception!.Code, Is.EqualTo(ProtocolErrorCodes.Timeout));
 	}
 
@@ -283,12 +283,12 @@ internal sealed class MusicPlayerContractTests : CapabilityContractFixture
 		var state = await remotePlayer.GetStateAsync(CancellationToken.None);
 		Assert.That(state.IsUnavailable, Is.True);
 
-		Assert.CatchAsync<RemoteCapabilityException>(async () =>
+		await Assert.CatchAsync<RemoteCapabilityException>(async () =>
 			await ((IMusicPlayerCatalogProvider)remotePlayer).GetCatalogAsync("a1",
 				MusicPlayerCatalogItemKind.Track,
 				null,
 				CancellationToken.None));
-		Assert.CatchAsync<RemoteCapabilityException>(async () =>
+		await Assert.CatchAsync<RemoteCapabilityException>(async () =>
 			await ((IMusicPlayerDeviceProvider)remotePlayer).GetDevicesAsync(CancellationToken.None));
 	}
 
@@ -314,7 +314,7 @@ internal sealed class MusicPlayerContractTests : CapabilityContractFixture
 
 		await cts.CancelAsync();
 
-		Assert.CatchAsync<OperationCanceledException>(async () => await stateTask);
+		await Assert.CatchAsync<OperationCanceledException>(async () => await stateTask);
 		Assert.That(Link.SentByHost.Any(envelope => envelope.Type == MessageTypes.CapabilityCancel), Is.True);
 
 		stillRunning.TrySetResult(MusicPlayerState.Disconnected);
@@ -335,7 +335,7 @@ internal sealed class MusicPlayerContractTests : CapabilityContractFixture
 			[Provider()],
 			[CapabilityKinds.MusicPlayer]);
 
-		var exception = Assert.CatchAsync<RemoteCapabilityException>(async () => await InvokeRawAsync(
+		var exception = await Assert.CatchAsync<RemoteCapabilityException>(async () => await InvokeRawAsync(
 			CapabilityKinds.MusicPlayer,
 			ProviderCapabilityId.LocalId,
 			CapabilityOperations.MusicPlayer.State,
@@ -363,12 +363,12 @@ internal sealed class MusicPlayerContractTests : CapabilityContractFixture
 			[Provider()],
 			[CapabilityKinds.MusicPlayer]);
 
-		var unknownLocalId = Assert.CatchAsync<RemoteCapabilityException>(async () => await InvokeRawAsync(
+		var unknownLocalId = await Assert.CatchAsync<RemoteCapabilityException>(async () => await InvokeRawAsync(
 			CapabilityKinds.MusicPlayer,
 			"nope",
 			CapabilityOperations.MusicPlayer.State,
 			new { instanceId = "a1" }));
-		var unknownOperation = Assert.CatchAsync<RemoteCapabilityException>(async () => await InvokeRawAsync(
+		var unknownOperation = await Assert.CatchAsync<RemoteCapabilityException>(async () => await InvokeRawAsync(
 			CapabilityKinds.MusicPlayer,
 			ProviderCapabilityId.LocalId,
 			"rewind",

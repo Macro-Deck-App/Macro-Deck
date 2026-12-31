@@ -141,7 +141,7 @@ internal sealed class UiResourceContractTests : CapabilityContractFixture
 		}
 
 		var exception
-			= Assert.ThrowsAsync<UiResourceException>(()
+			= await Assert.ThrowsAsync<UiResourceException>(()
 				=> registry.RegisterAsync("one-more", Image(99, 10), "image/png"));
 
 		Assert.That(exception!.ErrorCode, Is.EqualTo(UiResourceErrorCode.QuotaExceeded));
@@ -177,7 +177,7 @@ internal sealed class UiResourceContractTests : CapabilityContractFixture
 		var svg = """<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>"""u8.ToArray();
 
 		var exception
-			= Assert.ThrowsAsync<UiResourceException>(() => registry.RegisterAsync("logo", svg, "image/svg+xml"));
+			= await Assert.ThrowsAsync<UiResourceException>(() => registry.RegisterAsync("logo", svg, "image/svg+xml"));
 
 		Assert.Multiple(() =>
 		{
@@ -194,7 +194,7 @@ internal sealed class UiResourceContractTests : CapabilityContractFixture
 		var svg = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"/>"""u8.ToArray();
 
 		var exception
-			= Assert.ThrowsAsync<UiResourceException>(() => registry.RegisterAsync("logo", svg, "image/svg+xml"));
+			= await Assert.ThrowsAsync<UiResourceException>(() => registry.RegisterAsync("logo", svg, "image/svg+xml"));
 
 		Assert.That(exception!.ErrorCode, Is.EqualTo(UiResourceErrorCode.RateLimited));
 	}
@@ -208,7 +208,7 @@ internal sealed class UiResourceContractTests : CapabilityContractFixture
 		var svg = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"/>"""u8.ToArray();
 
 		var exception
-			= Assert.ThrowsAsync<UiResourceException>(() => registry.RegisterAsync("logo", svg, "image/svg+xml"));
+			= await Assert.ThrowsAsync<UiResourceException>(() => registry.RegisterAsync("logo", svg, "image/svg+xml"));
 
 		Assert.Multiple(() =>
 		{
@@ -226,7 +226,7 @@ internal sealed class UiResourceContractTests : CapabilityContractFixture
 		var registry = await ConnectPluginAsync();
 
 		var exception
-			= Assert.ThrowsAsync<UiResourceException>(()
+			= await Assert.ThrowsAsync<UiResourceException>(()
 				=> registry.RegisterAsync("photo", Image(1, 100), "image/png"));
 
 		Assert.Multiple(() =>
@@ -278,9 +278,9 @@ internal sealed class UiResourceContractTests : CapabilityContractFixture
 			new ArtworkImageResult(Image(2, ProtocolLimits.MaxUiResourceBytes + 1), "image/png", "\"e\"");
 		var registry = await ConnectPluginAsync();
 
-		var svg = Assert.ThrowsAsync<UiResourceException>(()
+		var svg = await Assert.ThrowsAsync<UiResourceException>(()
 			=> registry.RegisterMusicPlayerArtworkAsync("cover", "net.example.jukebox::default", "vector"));
-		var huge = Assert.ThrowsAsync<UiResourceException>(()
+		var huge = await Assert.ThrowsAsync<UiResourceException>(()
 			=> registry.RegisterMusicPlayerArtworkAsync("cover", "net.example.jukebox::default", "huge"));
 
 		Assert.Multiple(() =>
@@ -299,7 +299,7 @@ internal sealed class UiResourceContractTests : CapabilityContractFixture
 			$"The '{payload.Api}' api has no operation '{payload.Operation}'."));
 		var registry = await ConnectPluginAsync();
 
-		var exception = Assert.ThrowsAsync<UiResourceException>(()
+		var exception = await Assert.ThrowsAsync<UiResourceException>(()
 			=> registry.RegisterMusicPlayerArtworkAsync("cover", "net.example.jukebox::default", "cover-1"));
 
 		Assert.That(exception!.ErrorCode, Is.EqualTo(UiResourceErrorCode.Unsupported));

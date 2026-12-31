@@ -1006,7 +1006,7 @@ public class ConfigFlowManagerTests
 	{
 		var flowId = (await _manager.StartAsync("cf", CancellationToken.None)).FlowId;
 
-		Assert.ThrowsAsync<NotSupportedException>(() =>
+		await Assert.ThrowsAsync<NotSupportedException>(() =>
 			RunAction(_manager, flowId, "rescan", Values(("apiKey", JsonValue("super-secret-key"))), 0));
 		var submit = await _manager.SubmitAsync(flowId, "connection", Values(), [], 0, CancellationToken.None);
 

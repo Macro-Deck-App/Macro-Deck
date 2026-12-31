@@ -30,7 +30,7 @@ internal sealed class ReusabilityTests
 		foreach (var forbidden in _forbiddenAssemblyNameFragments)
 		{
 			Assert.That(referencedNames,
-				Has.None.Matches<string>(name => name.Contains(forbidden, StringComparison.OrdinalIgnoreCase)),
+				Has.None.Matches<string>(name => name!.Contains(forbidden, StringComparison.OrdinalIgnoreCase)),
 				$"MacroDeck.Plugin.Testing.dll references an assembly matching '{forbidden}', which would tie the "
 				+ "framework-agnostic conformance core to one specific test framework.");
 		}

@@ -111,7 +111,7 @@ public class A17ResumeTests
 			// forgotten by the host's own bookkeeping - see MacroDeckTestHost.CloseReplacedConnectionAsync.
 			Assert.That(host.Messages.Closes,
 				Has.Some.Matches<RecordedProtocolClose>(close =>
-					close.CloseCode == ProtocolCloseCodes.SessionReplaced));
+					close!.CloseCode == ProtocolCloseCodes.SessionReplaced));
 		});
 	}
 

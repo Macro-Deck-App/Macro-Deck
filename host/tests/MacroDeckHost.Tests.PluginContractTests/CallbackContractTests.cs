@@ -348,13 +348,13 @@ internal sealed class CallbackContractTests
 	}
 
 	[Test]
-	public void A_binding_the_host_refuses_over_the_wire_records_nothing()
+	public async Task A_binding_the_host_refuses_over_the_wire_records_nothing()
 	{
 		var request = new VariableBindingRequest("entity/light.kitchen/state", "kitchen_light", SdkVariableType.Text);
 
-		Assert.Multiple(() =>
+		await Assert.MultipleAsync(async () =>
 		{
-			Assert.ThrowsAsync<ArgumentException>(() =>
+			await Assert.ThrowsAsync<ArgumentException>(() =>
 				_context.Variables.BindAsync([request, request with { LocalResourceId = string.Empty }]));
 			Assert.That(_bindingStore.Bindings, Is.Empty);
 		});
@@ -363,7 +363,7 @@ internal sealed class CallbackContractTests
 	[Test]
 	public async Task A_weather_notice_from_a_plugin_without_the_weather_capability_is_a_no_op_over_the_wire()
 	{
-		Assert.DoesNotThrowAsync(() => _context.WeatherProvider.NotifySnapshotsChangedAsync());
+		await Assert.DoesNotThrowAsync(() => _context.WeatherProvider.NotifySnapshotsChangedAsync());
 
 		Assert.That(await _weatherTrigger.WaitAsync(TimeSpan.Zero, CancellationToken.None), Is.False);
 	}
@@ -492,9 +492,9 @@ internal sealed class CallbackContractTests
 	}
 
 	[Test]
-	public void A_plugin_cannot_open_the_history_of_a_name_that_is_not_a_variable_name()
+	public async Task A_plugin_cannot_open_the_history_of_a_name_that_is_not_a_variable_name()
 	{
-		var exception = Assert.ThrowsAsync<VariableHistoryException>(()
+		var exception = await Assert.ThrowsAsync<VariableHistoryException>(()
 			=> _context.Variables.OpenHistoryAsync("not a name!", 10));
 
 		Assert.That(exception!.ErrorCode, Is.EqualTo(VariableHistoryErrorCode.NotOwned));
@@ -917,7 +917,7 @@ internal sealed class CallbackContractTests
 		await WaitForAsync(() => notifier.IsSupported);
 
 		await notifier.ShowAsync("Hello", "World");
-		var refusal = Assert.ThrowsAsync<HostInvocationException>(() => _hostInvoker.InvokeAsync(
+		var refusal = await Assert.ThrowsAsync<HostInvocationException>(() => _hostInvoker.InvokeAsync(
 			HostApis.DesktopNotifications,
 			HostOperations.DesktopNotifications.Show,
 			new DesktopNotificationShowArguments { Title = "Hello", Message = "World" },
@@ -1213,11 +1213,11 @@ internal sealed class CallbackContractTests
 	}
 
 	[Test]
-	public void A_refused_ui_payload_comes_back_to_the_plugin_as_its_own_host_result_error()
+	public async Task A_refused_ui_payload_comes_back_to_the_plugin_as_its_own_host_result_error()
 	{
 		_uiSessions.Verdict = UiSessionIngestResult.Reject(UiSessionErrorCodes.PayloadTooLarge, "too big");
 
-		var exception = Assert.CatchAsync<HostInvocationException>(async () => await _hostInvoker.InvokeAsync(
+		var exception = await Assert.CatchAsync<HostInvocationException>(async () => await _hostInvoker.InvokeAsync(
 			HostApis.Ui,
 			HostOperations.Ui.Patch,
 			new { sessionId = "s1", patch = JsonElement.Parse("{\"fromRevision\":1,\"toRevision\":2}") },
