@@ -3,6 +3,8 @@ using MacroDeckHost.Application.Persistence.Repositories;
 using MacroDeckHost.Application.Paths;
 using MacroDeckHost.Application.Secrets;
 using MacroDeckHost.Application.Security.KeyRing;
+using MacroDeckHost.Application.Ui.Handlers;
+using MacroDeckHost.Application.Ui.Transport.Messages.Backups;
 using MacroDeckHost.Infrastructure.Backups;
 using MacroDeckHost.Infrastructure.Persistence;
 using MacroDeckHost.Infrastructure.Persistence.Repositories;
@@ -107,6 +109,25 @@ public class KeyRingWrapTriggerTests
 			Assert.That(KekEscrowStore.Exists(_paths.KeysDirectory), Is.False);
 			Assert.That(_store.Writes, Is.Zero);
 			Assert.That(_keyRing.Status.State, Is.EqualTo(KeyRingProtectionState.Unprotected));
+		});
+	}
+
+	[TestCase(false)]
+	[TestCase(true)]
+	public async Task A_create_request_wraps_the_ring_only_when_it_hands_the_key_out(bool includeKey)
+	{
+		var handler = new CreateBackupRecoveryKeyRequestMessageHandler(Recovery());
+
+		var response = await handler.Handle(new CreateBackupRecoveryKeyRequest { IncludeKey = includeKey },
+			CancellationToken.None);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(response.Success, Is.True);
+			Assert.That(response.Key is not null, Is.EqualTo(includeKey));
+			Assert.That(response.ExportedAt is not null, Is.EqualTo(includeKey));
+			Assert.That(KekEscrowStore.Exists(_paths.KeysDirectory), Is.EqualTo(includeKey));
+			Assert.That(_store.Stored is not null, Is.EqualTo(includeKey));
 		});
 	}
 

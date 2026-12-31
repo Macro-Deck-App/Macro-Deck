@@ -24,8 +24,7 @@ public sealed class KeyRingProtectionService : IKeyRingProtectionService, IDispo
 	private readonly TimeSpan _keystoreRetryWait;
 	private readonly object _retryLock = new();
 
-	// The one gate for every escrow and keystore write. BackupRecoveryKeyService cannot serve this
-	// purpose: it is registered scoped, so its own semaphore is per-scope and serialises nothing.
+	// The one gate for every escrow and keystore write, whichever service asks for it.
 	private readonly SemaphoreSlim _gate = new(1, 1);
 
 	private KeyRingProtectionPlan _plan;

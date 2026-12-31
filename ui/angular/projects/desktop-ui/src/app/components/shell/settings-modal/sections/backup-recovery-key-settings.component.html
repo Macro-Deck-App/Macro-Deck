@@ -15,21 +15,28 @@
         <span class="icon icon-alert-triangle icon-sm" aria-hidden="true"></span>
         <span>{{ 'macrodeck.app:Settings.Backups.RecoveryKeyMissingWarning' | translate }}</span>
       </p>
-      <shared-button variant="primary" [loading]="working()" (click)="requestRegenerate()">
-        {{ 'macrodeck.app:Settings.Backups.RegenerateRecoveryKeyButton' | translate }}
-      </shared-button>
+      @if (trusted()) {
+        <shared-button variant="primary" [loading]="working()" (click)="requestRegenerate()">
+          {{ 'macrodeck.app:Settings.Backups.RegenerateRecoveryKeyButton' | translate }}
+        </shared-button>
+      }
     } @else {
-      @if (!s.exportedAt) {
+      @if (!s.exportedAt && trusted()) {
         <p class="brk-warning">
           <span class="icon icon-alert-triangle icon-sm" aria-hidden="true"></span>
           <span>{{ 'macrodeck.app:Settings.Backups.RecoveryKeyNeverShownWarning' | translate }}</span>
         </p>
       }
       <shared-settings-row [label]="'macrodeck.app:Settings.Backups.RecoveryKeyRowLabel' | translate" [description]="statusLine(s)">
-        <shared-button variant="secondary" [disabled]="working()" (click)="requestReveal()">
-          {{ 'macrodeck.app:Settings.Backups.ShowRecoveryKeyButton' | translate }}
-        </shared-button>
+        @if (trusted()) {
+          <shared-button variant="secondary" [disabled]="working()" (click)="requestReveal()">
+            {{ 'macrodeck.app:Settings.Backups.ShowRecoveryKeyButton' | translate }}
+          </shared-button>
+        }
       </shared-settings-row>
+    }
+    @if (!trusted()) {
+      <p class="brk-note">{{ 'macrodeck.app:Onboarding.RecoveryKey.RevealUnavailable' | translate }}</p>
     }
   } @else {
     <shared-loading-state [message]="'macrodeck.app:Settings.Backups.RecoveryKeyLoading' | translate" />

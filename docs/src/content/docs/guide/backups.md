@@ -96,7 +96,8 @@ not fix it, so delete it and create a new one.
 
 Backups are encrypted with a recovery key. Without it, a backup can only be restored on the installation
 that made it. Show it in **Settings > Backups > Recovery key** with **Show recovery key** and keep it
-somewhere safe, separate from your backups.
+somewhere safe, separate from your backups. The key is only shown in the Macro Deck app on the computer Macro
+Deck runs on, not when you sign in from a browser.
 
 When Macro Deck shows a newly created key, the window stays open until you tick that you have stored the key
 and choose **Done**, also during the first setup.
@@ -110,9 +111,9 @@ installation stay in the list. They still need their own recovery key, and Macro
 automatically. Delete them yourself when you no longer need them.
 
 If Macro Deck can no longer read the stored recovery key, **Recovery key** says so. Choose **Create new
-recovery key** to make a new key and save it right away. Otherwise the next backup creates one, and
-**Recovery key** says that the key has never been shown. Either way, keep the new key as well: backups
-made before still need the key you saved earlier.
+recovery key** in the Macro Deck app on that computer to make a new key and save it right away. Otherwise the
+next backup creates one, and **Recovery key** says that the key has never been shown. Either way, keep the
+new key as well: backups made before still need the key you saved earlier.
 
 ## Restore a backup
 

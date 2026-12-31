@@ -86,6 +86,7 @@ export class OnboardingWizardComponent {
   protected readonly appStrings = AppStrings;
   protected readonly linkGroups = LINK_GROUPS;
 
+  protected readonly trusted = this.auth.trusted;
   protected readonly step = signal<OnboardingStep>('welcome');
   protected readonly connection = signal<GetConnectionInfoResponse | null>(null);
   protected readonly connectionLoading = signal(false);
@@ -105,7 +106,8 @@ export class OnboardingWizardComponent {
     () => this.recoveryKeySatisfiedAtEntry() || this.recoveryKeyAcknowledged());
 
   private readonly canLeaveRecoveryKeyStep = computed(() => {
-    if (this.recoveryKeySatisfied() || this.recoveryKeyActionFailed() !== 'none') {
+    // Only the desktop can see and confirm the key, so a network session is never held here.
+    if (!this.trusted() || this.recoveryKeySatisfied() || this.recoveryKeyActionFailed() !== 'none') {
       return true;
     }
     if (this.recoveryKeyLoadState() === 'failed') {
@@ -248,8 +250,6 @@ export class OnboardingWizardComponent {
       if (outcome.status === 'success') {
         this.recoveryKeyModal.set({ kind: 'keyModal', mode: 'revealed', key: outcome.key });
       } else {
-        // Reveal is loopback-only, so a remote /admin session can never get the key and must not be
-        // held here. A transient failure lands here too, which is why the reveal button stays.
         this.recoveryKeyActionFailed.set('reveal');
       }
     } finally {

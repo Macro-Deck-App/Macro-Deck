@@ -3,7 +3,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { EMPTY, Subject } from 'rxjs';
 import { DeveloperSettingsChangedEvent, LogEntryLevel } from '@macro-deck/runtime';
-import { ApiService, LocalizationService } from '@shared';
+import { ApiService, AuthService, LocalizationService } from '@shared';
 import { SettingsModalService } from '../../../services/settings-modal.service';
 import { SETTINGS_RAIL_COLLAPSED_KEY, SettingsModalComponent } from './settings-modal.component';
 import { provideColorPaletteTesting } from '../../../../testing/color-palette-test-support';
@@ -182,7 +182,7 @@ describe('SettingsModalComponent', () => {
 
     await TestBed.configureTestingModule({
       imports: [SettingsModalComponent],
-      providers: [provideZonelessChangeDetection(), ...provideColorPaletteTesting(), { provide: ApiService, useValue: api }],
+      providers: [provideZonelessChangeDetection(), ...provideColorPaletteTesting(), { provide: ApiService, useValue: api }, { provide: AuthService, useValue: { trusted: signal(true), state: signal('authenticated') } }],
     }).compileComponents();
 
     service = TestBed.inject(SettingsModalService);
