@@ -59,11 +59,11 @@
     <PackageVersion Include="Spectre.Console" Version="0.57.2" />
     <!-- TestConsole/TestConsoleInput drive that prompt's keys in unit tests without a real terminal. -->
     <PackageVersion Include="Spectre.Console.Testing" Version="0.57.2" />
-    <PackageVersion Include="coverlet.collector" Version="6.0.4" />
-    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="17.14.2" />
-    <PackageVersion Include="NUnit" Version="4.6.1" />
+    <PackageVersion Include="coverlet.collector" Version="10.1.1" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+    <PackageVersion Include="NUnit" Version="5.0.0" />
     <PackageVersion Include="NUnit.Analyzers" Version="4.16.0" />
-    <PackageVersion Include="NUnit3TestAdapter" Version="5.2.0" />
+    <PackageVersion Include="NUnit3TestAdapter" Version="6.4.0" />
     <PackageVersion Include="obs-websocket-dotnet" Version="5.7.0" />
     <PackageVersion Include="SoundpadConnector" Version="1.5.0" />
     <PackageVersion Include="SpotifyAPI.Web" Version="7.4.2" />
