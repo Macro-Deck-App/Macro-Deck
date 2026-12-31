@@ -24,7 +24,7 @@ url = "2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 percent-encoding = "2"
-reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json"] }
+reqwest = { version = "0.13", default-features = false, features = ["rustls-tls", "json"] }
 tokio = { version = "1", features = ["macros", "sync", "time"] }
 # Posts OS notifications from this bundle so the system attributes them to Macro Deck. Used
 # directly rather than through tauri-plugin-notification, which shows the toast from a detached
@@ -32,13 +32,13 @@ tokio = { version = "1", features = ["macros", "sync", "time"] }
 notify-rust = "4"
 chrono = { version = "0.4", default-features = false, features = ["clock"] }
 # The loopback secret and its HMACs.
-getrandom = "0.3"
-sha2 = "0.10"
-hmac = "0.12"
+getrandom = "0.4"
+sha2 = "0.11"
+hmac = "0.13"
 hex = "0.4"
 # Already locked through tauri-plugin-updater.
-minisign-verify = "0.2"
-base64 = "0.22"
+minisign-verify = "0.3"
+base64 = "0.23"
 
 # Sends the forced-stop SIGKILL to the host's process group rather than just its pid - see
 # kill_child in src/host.rs.
