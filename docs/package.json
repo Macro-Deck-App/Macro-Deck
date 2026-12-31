@@ -14,7 +14,7 @@
     "screenshots": "node screenshots/shoot.mjs"
   },
   "dependencies": {
-    "@astrojs/starlight": "^0.42.0",
+    "@astrojs/starlight": "^0.43.0",
     "astro": "^7.3.1",
     "astro-mermaid": "^2.1.0",
     "mermaid": "^12.2.0",
@@ -27,6 +27,6 @@
     "astro-mermaid": {
       "mermaid": "$mermaid"
     },
-    "form-data": "4.0.6"
+    "form-data": "4.0.7"
   }
 }
