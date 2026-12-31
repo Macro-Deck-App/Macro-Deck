@@ -1549,7 +1549,7 @@ internal sealed class PluginInstallerTests
 			Assert.That(result.Warnings,
 				Has.None.Matches<PluginInstallWarning>(warning =>
 					_publicationVocabulary.Any(word =>
-						warning.Code.Contains(word, StringComparison.OrdinalIgnoreCase)
+						warning!.Code.Contains(word, StringComparison.OrdinalIgnoreCase)
 						|| warning.Message.Contains(word, StringComparison.OrdinalIgnoreCase))));
 		});
 	}

@@ -133,7 +133,7 @@ internal sealed class StreamerbotClientTests
 
 		await _pair.SendAsync($$"""{ "status": "error", "id": "{{id}}", "error": "Authentication failed" }""");
 
-		var exception = Assert.ThrowsAsync<StreamerbotRequestException>(async () => await pending);
+		var exception = await Assert.ThrowsAsync<StreamerbotRequestException>(async () => await pending);
 		Assert.Multiple(() =>
 		{
 			Assert.That(exception!.Message, Does.Contain("Authentication failed"));
@@ -180,7 +180,7 @@ internal sealed class StreamerbotClientTests
 		await _pair.SendAsync(
 			$$"""{ "status": "ok", "id": "{{request.RootElement.GetProperty("id").GetString()}}" }""");
 
-		Assert.DoesNotThrowAsync(async () => await pending);
+		await Assert.DoesNotThrowAsync(async () => await pending);
 	}
 
 	[Test]
@@ -196,7 +196,7 @@ internal sealed class StreamerbotClientTests
 		await _pair.ReceiveAsync();
 		_pair.Break();
 
-		var exception = Assert.ThrowsAsync<StreamerbotRequestException>(async () => await pending);
+		var exception = await Assert.ThrowsAsync<StreamerbotRequestException>(async () => await pending);
 
 		_client.Dispose();
 		Assert.Multiple(() =>
@@ -210,7 +210,7 @@ internal sealed class StreamerbotClientTests
 	public async Task A_request_before_connecting_is_refused()
 	{
 		var exception
-			= Assert.ThrowsAsync<StreamerbotRequestException>(async () => await _client.RequestAsync("GetInfo"));
+			= await Assert.ThrowsAsync<StreamerbotRequestException>(async () => await _client.RequestAsync("GetInfo"));
 
 		Assert.Multiple(() =>
 		{

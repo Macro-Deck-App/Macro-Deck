@@ -108,7 +108,7 @@ internal sealed class EmailInboxContractTests : CapabilityContractFixture
 		};
 		var provider = await ConnectAsync(mail);
 
-		var exception = Assert.CatchAsync<RemoteCapabilityException>(async () =>
+		var exception = await Assert.CatchAsync<RemoteCapabilityException>(async () =>
 			await provider.GetSnapshotAsync("work", new EmailMessageQuery(), CancellationToken.None));
 
 		Assert.That(exception!.Message, Does.Not.Contain("hunter2"));

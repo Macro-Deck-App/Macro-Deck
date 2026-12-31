@@ -122,7 +122,7 @@ internal sealed class ObsClientTests
 			await Task.Delay(TimeSpan.FromMilliseconds(100));
 			await server.DisposeAsync();
 			await first.WaitAsync(TimeSpan.FromSeconds(10));
-			Assert.ThrowsAsync<ObsRequestException>(async () => await read);
+			await Assert.ThrowsAsync<ObsRequestException>(async () => await read);
 			await Task.Delay(TimeSpan.FromSeconds(1));
 
 			Assert.Multiple(() =>

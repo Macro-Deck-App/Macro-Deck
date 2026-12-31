@@ -50,9 +50,9 @@ internal sealed class MonitoredFolderStoreTests
 	[TestCase(0)]
 	[TestCase(1441)]
 	[TestCase(-5)]
-	public void An_interval_outside_one_minute_to_one_day_is_refused(int minutes)
+	public async Task An_interval_outside_one_minute_to_one_day_is_refused(int minutes)
 	{
-		var exception = Assert.ThrowsAsync<MonitoredFolderException>(() => _store.AddAsync("A", _folder.Root, minutes));
+		var exception = await Assert.ThrowsAsync<MonitoredFolderException>(() => _store.AddAsync("A", _folder.Root, minutes));
 
 		Assert.Multiple(() =>
 		{
@@ -79,7 +79,7 @@ internal sealed class MonitoredFolderStoreTests
 		}
 
 		var exception
-			= Assert.ThrowsAsync<MonitoredFolderException>(() => _store.AddAsync("One more", _folder.Root, 5));
+			= await Assert.ThrowsAsync<MonitoredFolderException>(() => _store.AddAsync("One more", _folder.Root, 5));
 
 		Assert.Multiple(() =>
 		{
@@ -93,7 +93,7 @@ internal sealed class MonitoredFolderStoreTests
 	{
 		var first = await _store.AddAsync("Videos", _folder.Root, 5);
 
-		var duplicate = Assert.ThrowsAsync<MonitoredFolderException>(() => _store.AddAsync("videos", _folder.Root, 5));
+		var duplicate = await Assert.ThrowsAsync<MonitoredFolderException>(() => _store.AddAsync("videos", _folder.Root, 5));
 		var updated = await _store.UpdateAsync(first.Id, "Videos", _folder.Root, 10);
 
 		Assert.Multiple(() =>
@@ -105,18 +105,18 @@ internal sealed class MonitoredFolderStoreTests
 
 	[TestCase("")]
 	[TestCase("   ")]
-	public void An_empty_name_is_refused(string name)
+	public async Task An_empty_name_is_refused(string name)
 	{
-		var exception = Assert.ThrowsAsync<MonitoredFolderException>(() => _store.AddAsync(name, _folder.Root, 5));
+		var exception = await Assert.ThrowsAsync<MonitoredFolderException>(() => _store.AddAsync(name, _folder.Root, 5));
 
 		Assert.That(exception!.Error, Is.EqualTo(MonitoredFolderError.InvalidName));
 	}
 
 	[TestCase("relative/folder")]
 	[TestCase("")]
-	public void A_path_that_is_not_a_full_path_is_refused_with_a_message(string path)
+	public async Task A_path_that_is_not_a_full_path_is_refused_with_a_message(string path)
 	{
-		var exception = Assert.ThrowsAsync<MonitoredFolderException>(() => _store.AddAsync("A", path, 5));
+		var exception = await Assert.ThrowsAsync<MonitoredFolderException>(() => _store.AddAsync("A", path, 5));
 
 		Assert.Multiple(() =>
 		{
@@ -196,7 +196,7 @@ internal sealed class MonitoredFolderStoreTests
 		using var store = new MonitoredFolderStore(_storage, Logger.None);
 		await store.LoadAsync();
 
-		var exception = Assert.ThrowsAsync<MonitoredFolderException>(() => store.AddAsync("A", _folder.Root, 5));
+		var exception = await Assert.ThrowsAsync<MonitoredFolderException>(() => store.AddAsync("A", _folder.Root, 5));
 
 		Assert.Multiple(() =>
 		{

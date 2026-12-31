@@ -224,7 +224,7 @@ internal sealed class ServiceAdvertisementBackgroundServiceTests
 		var harness = Create();
 		harness.Advertiser.FailNextPublish = true;
 
-		Assert.DoesNotThrowAsync(harness.Service.Reconcile);
+		await Assert.DoesNotThrowAsync(harness.Service.Reconcile);
 		await harness.Service.Reconcile();
 
 		Assert.That(harness.Advertiser.Published, Has.Count.EqualTo(1));

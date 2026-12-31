@@ -150,16 +150,16 @@ internal sealed class MicrosoftCalendarAccountTests
 			"""{"error":"invalid_grant","error_description":"AADSTS70000: The provided grant has expired due to it being revoked.","error_codes":[70000]}""");
 		await _harness.StartAsync();
 
-		Assert.ThrowsAsync<MicrosoftOAuthRejectedException>(() => ReadAsync(entry));
+		await Assert.ThrowsAsync<MicrosoftOAuthRejectedException>(() => ReadAsync(entry));
 		var issue = (await _harness.Integration.GetIssuesAsync()).Single();
 		var resolution = await _harness.Integration.ResolveIssueAsync(issue.Id);
 
-		Assert.Multiple(() =>
+		await Assert.MultipleAsync(async () =>
 		{
 			Assert.That(issue.Severity, Is.EqualTo(IntegrationIssueSeverity.Error));
 			Assert.That(TestLocalization.Resolve(issue.Title), Does.Contain(Email));
 			Assert.That(resolution.FollowUp, Is.EqualTo(IssueResolutionFollowUp.StartConfigFlow));
-			Assert.ThrowsAsync<MicrosoftOAuthRejectedException>(() => ReadAsync(entry));
+			await Assert.ThrowsAsync<MicrosoftOAuthRejectedException>(() => ReadAsync(entry));
 			Assert.That(_harness.Server.To(MicrosoftCalendarHarness.TokenPath),
 				Has.Count.EqualTo(1),
 				"a refused sign-in is not retried");
@@ -175,7 +175,7 @@ internal sealed class MicrosoftCalendarAccountTests
 		_harness.Server.On(r => r.Uri.AbsolutePath == MicrosoftCalendarHarness.TokenPath, status, body);
 		await _harness.StartAsync();
 
-		Assert.ThrowsAsync<MicrosoftOAuthTransientException>(() => ReadAsync(entry));
+		await Assert.ThrowsAsync<MicrosoftOAuthTransientException>(() => ReadAsync(entry));
 		Assert.That(await _harness.Integration.GetIssuesAsync(), Is.Empty);
 	}
 
@@ -201,9 +201,9 @@ internal sealed class MicrosoftCalendarAccountTests
 	}
 
 	[Test]
-	public void An_unknown_account_is_a_failure()
+	public async Task An_unknown_account_is_a_failure()
 	{
-		Assert.ThrowsAsync<InvalidOperationException>(() => _harness.Integration.GetCalendarsAsync("nope",
+		await Assert.ThrowsAsync<InvalidOperationException>(() => _harness.Integration.GetCalendarsAsync("nope",
 			CancellationToken.None));
 	}
 

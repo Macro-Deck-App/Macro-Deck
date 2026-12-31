@@ -130,7 +130,7 @@ internal sealed class VariablesContractTests : CapabilityContractFixture
 
 		await cts.CancelAsync();
 
-		Assert.CatchAsync<OperationCanceledException>(async () => await getTask);
+		await Assert.CatchAsync<OperationCanceledException>(async () => await getTask);
 		Assert.That(Link.SentByHost.Any(envelope => envelope.Type == MessageTypes.CapabilityCancel), Is.True);
 
 		stillRunning.TrySetResult(VariableReading.Unavailable);
@@ -147,7 +147,7 @@ internal sealed class VariablesContractTests : CapabilityContractFixture
 			[Variable("cpu-temp")],
 			[CapabilityKinds.Variables]);
 
-		var exception = Assert.CatchAsync<RemoteCapabilityException>(async () =>
+		var exception = await Assert.CatchAsync<RemoteCapabilityException>(async () =>
 			await InvokeRawAsync(CapabilityKinds.Variables, "cpu-temp", CapabilityOperations.Variables.Get));
 
 		Assert.Multiple(() =>
@@ -166,9 +166,9 @@ internal sealed class VariablesContractTests : CapabilityContractFixture
 			[Variable("cpu-temp")],
 			[CapabilityKinds.Variables]);
 
-		var unknownLocalId = Assert.CatchAsync<RemoteCapabilityException>(async () =>
+		var unknownLocalId = await Assert.CatchAsync<RemoteCapabilityException>(async () =>
 			await InvokeRawAsync(CapabilityKinds.Variables, "nope", CapabilityOperations.Variables.Get));
-		var unknownOperation = Assert.CatchAsync<RemoteCapabilityException>(async () =>
+		var unknownOperation = await Assert.CatchAsync<RemoteCapabilityException>(async () =>
 			await InvokeRawAsync(CapabilityKinds.Variables, "cpu-temp", "rewind"));
 
 		Assert.Multiple(() =>

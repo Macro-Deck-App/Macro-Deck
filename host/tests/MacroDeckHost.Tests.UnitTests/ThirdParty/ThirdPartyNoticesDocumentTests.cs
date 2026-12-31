@@ -24,8 +24,8 @@ public class ThirdPartyNoticesDocumentTests
 			Assert.That(textIds, Is.SubsetOf(referenced));
 			Assert.That(document.Components,
 				Has.All.Matches<ThirdPartyComponent>(component =>
-					component.Licenses.Count > 0 && component.TextIds.Count > 0));
-			Assert.That(document.Texts, Has.All.Matches<ThirdPartyText>(text => text.Content.Length > 0));
+					component!.Licenses.Count > 0 && component.TextIds.Count > 0));
+			Assert.That(document.Texts, Has.All.Matches<ThirdPartyText>(text => text!.Content.Length > 0));
 		});
 	}
 

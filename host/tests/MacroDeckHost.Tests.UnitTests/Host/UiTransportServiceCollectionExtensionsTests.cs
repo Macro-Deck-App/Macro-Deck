@@ -37,7 +37,7 @@ public class UiTransportServiceCollectionExtensionsTests
 		Assert.That(handlerDescriptors, Is.Not.Empty);
 		Assert.That(handlerDescriptors,
 			Has.Some.Matches<ServiceDescriptor>(d =>
-				d.ServiceType == typeof(IUiTransportMessageHandler<GetVersionRequest, GetVersionResponse>)));
+				d!.ServiceType == typeof(IUiTransportMessageHandler<GetVersionRequest, GetVersionResponse>)));
 	}
 
 	[Test]

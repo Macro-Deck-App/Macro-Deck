@@ -43,14 +43,14 @@ public class A11FakeIntegrationConfigTests
 	}
 
 	[Test]
-	public void SetStringAsync_and_SetSecretAsync_throw_for_an_entry_that_was_never_seeded()
+	public async Task SetStringAsync_and_SetSecretAsync_throw_for_an_entry_that_was_never_seeded()
 	{
 		var config = new FakeIntegrationConfig();
 
-		Assert.ThrowsAsync<InvalidOperationException>(async ()
+		await Assert.ThrowsAsync<InvalidOperationException>(async ()
 			=> await config.SetStringAsync(Guid.NewGuid(), "key", "value"));
 
-		Assert.ThrowsAsync<InvalidOperationException>(async ()
+		await Assert.ThrowsAsync<InvalidOperationException>(async ()
 			=> await config.SetSecretAsync(Guid.NewGuid(), "key", "value"));
 	}
 }

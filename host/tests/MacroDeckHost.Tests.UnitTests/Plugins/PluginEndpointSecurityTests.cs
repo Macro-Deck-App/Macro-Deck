@@ -552,7 +552,7 @@ public class PluginEndpointSecurityTests
 	[Test]
 	public async Task Ws_rejects_no_token_and_an_ambient_admin_jwt()
 	{
-		var noToken = Assert.ThrowsAsync<InvalidOperationException>(async () =>
+		var noToken = await Assert.ThrowsAsync<InvalidOperationException>(async () =>
 			await ConnectWebSocketAsync(_ =>
 			{
 			}));
@@ -560,7 +560,7 @@ public class PluginEndpointSecurityTests
 
 		// The ambient-admin trap: a valid admin JWT is not a plugin session token, and must not be
 		// accepted just because it authenticates successfully against *some* scheme.
-		var adminJwt = Assert.ThrowsAsync<InvalidOperationException>(async () =>
+		var adminJwt = await Assert.ThrowsAsync<InvalidOperationException>(async () =>
 			await ConnectWebSocketAsync(request => request.Headers["Authorization"] = $"Bearer {_adminToken}"));
 		Assert.That(adminJwt!.Message, Does.Contain("401"));
 	}
@@ -571,7 +571,7 @@ public class PluginEndpointSecurityTests
 		var (pluginId, secret) = await EnrollPluginAsync();
 		var session = await CreateSessionAndReadAsync(pluginId, secret);
 
-		var exception = Assert.ThrowsAsync<InvalidOperationException>(async () =>
+		var exception = await Assert.ThrowsAsync<InvalidOperationException>(async () =>
 		{
 			var client = _host.GetTestServer().CreateWebSocketClient();
 			// Deliberately no subprotocol.

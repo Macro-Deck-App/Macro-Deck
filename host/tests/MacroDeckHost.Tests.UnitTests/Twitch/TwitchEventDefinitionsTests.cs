@@ -129,7 +129,7 @@ internal sealed class TwitchEventDefinitionsTests
 				Is.EquivalentTo(new[] { "channel.chat.message", "channel.chat.clear_user_messages" }));
 			Assert.That(TwitchEventCatalog.Types,
 				Has.None.AnyOf("channel.chat.message", "channel.chat.clear_user_messages"));
-			Assert.That(feeds.Select(spec => spec.EventId), Has.None.Matches<string>(declared.Contains));
+			Assert.That(feeds.Select(spec => spec.EventId), Has.None.Matches<string>(value => declared.Contains(value!)));
 			Assert.That(feeds.Select(spec => TwitchEventCatalog.ForEvent(spec.EventId)), Is.All.Null);
 		});
 	}

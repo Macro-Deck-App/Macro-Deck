@@ -179,7 +179,7 @@ internal sealed class FeedClientTests
 		var url = new Uri($"http://127.0.0.1:{port}/feed.xml");
 
 		using var strict = new HttpClient(Handler(false));
-		var refused = Assert.ThrowsAsync<HttpRequestException>(() => strict.GetAsync(url));
+		var refused = await Assert.ThrowsAsync<HttpRequestException>(() => strict.GetAsync(url));
 
 		using var local = new HttpClient(Handler(true));
 		using var response = await local.GetAsync(url);

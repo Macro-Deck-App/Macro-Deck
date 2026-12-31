@@ -130,13 +130,13 @@ public class LabelTextServiceTests
 	}
 
 	[Test]
-	public void ResolveText_CancelledBeforeReady_Throws()
+	public async Task ResolveText_CancelledBeforeReady_Throws()
 	{
 		var service = Service(new StartupReadiness(), new VariableRegistry());
 		using var cts = new CancellationTokenSource();
 		cts.Cancel();
 
-		Assert.ThrowsAsync<TaskCanceledException>(() => ResolveText(service, Guid.NewGuid(), "off", cts.Token));
+		await Assert.ThrowsAsync<TaskCanceledException>(() => ResolveText(service, Guid.NewGuid(), "off", cts.Token));
 	}
 
 	[Test]

@@ -235,7 +235,7 @@ internal sealed class WeatherContractTests : CapabilityContractFixture
 
 		await cts.CancelAsync();
 
-		Assert.CatchAsync<OperationCanceledException>(async () => await invokeTask);
+		await Assert.CatchAsync<OperationCanceledException>(async () => await invokeTask);
 		Assert.That(Link.SentByHost.Any(envelope => envelope.Type == MessageTypes.CapabilityCancel), Is.True);
 	}
 
@@ -248,7 +248,7 @@ internal sealed class WeatherContractTests : CapabilityContractFixture
 			[Provider()],
 			[CapabilityKinds.Weather]);
 
-		var exception = Assert.CatchAsync<RemoteCapabilityException>(async () => await InvokeRawAsync(
+		var exception = await Assert.CatchAsync<RemoteCapabilityException>(async () => await InvokeRawAsync(
 			CapabilityKinds.Weather,
 			ProviderCapabilityId.LocalId,
 			CapabilityOperations.Weather.Snapshot,
@@ -275,12 +275,12 @@ internal sealed class WeatherContractTests : CapabilityContractFixture
 			[Provider()],
 			[CapabilityKinds.Weather]);
 
-		var unknownLocalId = Assert.CatchAsync<RemoteCapabilityException>(async () => await InvokeRawAsync(
+		var unknownLocalId = await Assert.CatchAsync<RemoteCapabilityException>(async () => await InvokeRawAsync(
 			CapabilityKinds.Weather,
 			"nope",
 			CapabilityOperations.Weather.Snapshot,
 			new { instanceId = "berlin" }));
-		var unknownOperation = Assert.CatchAsync<RemoteCapabilityException>(async () => await InvokeRawAsync(
+		var unknownOperation = await Assert.CatchAsync<RemoteCapabilityException>(async () => await InvokeRawAsync(
 			CapabilityKinds.Weather,
 			ProviderCapabilityId.LocalId,
 			"rewind",

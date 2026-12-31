@@ -132,7 +132,7 @@ internal sealed class ProcessTableMacOsTests
 			Assert.That(table.TryGet(exited.Id), Is.Null);
 		});
 
-		Assert.DoesNotThrowAsync(async () =>
+		await Assert.DoesNotThrowAsync(async () =>
 		{
 			await table.KillTree(exited.Id);
 			await table.KillTree(0);

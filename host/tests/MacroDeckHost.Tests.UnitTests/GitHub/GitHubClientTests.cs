@@ -137,9 +137,9 @@ internal sealed class GitHubClientTests
 		};
 		var client = GitHubTestClients.Client(handler, time);
 
-		var first = Assert.ThrowsAsync<GitHubException>(() => client.GetViewerAsync(CancellationToken.None));
+		var first = await Assert.ThrowsAsync<GitHubException>(() => client.GetViewerAsync(CancellationToken.None));
 		limited = false;
-		var held = Assert.ThrowsAsync<GitHubException>(() => client.GetViewerAsync(CancellationToken.None));
+		var held = await Assert.ThrowsAsync<GitHubException>(() => client.GetViewerAsync(CancellationToken.None));
 		var restCallsWhileHeld = handler.To("/user").Count;
 		var contributions = await client.GetContributionsAsync("octocat",
 			time.GetUtcNow().AddDays(-7),
@@ -160,7 +160,7 @@ internal sealed class GitHubClientTests
 	}
 
 	[Test]
-	public void A_secondary_rate_limit_without_retry_after_holds_the_bucket_for_a_minute()
+	public async Task A_secondary_rate_limit_without_retry_after_holds_the_bucket_for_a_minute()
 	{
 		var time = new FakeTimeProvider();
 		var handler = new GitHubHttpHandler
@@ -170,12 +170,12 @@ internal sealed class GitHubClientTests
 		};
 		var client = GitHubTestClients.Client(handler, time);
 
-		var first = Assert.ThrowsAsync<GitHubException>(() => client.GetViewerAsync(CancellationToken.None));
+		var first = await Assert.ThrowsAsync<GitHubException>(() => client.GetViewerAsync(CancellationToken.None));
 		time.Advance(TimeSpan.FromSeconds(59));
-		var stillHeld = Assert.ThrowsAsync<GitHubException>(() => client.GetViewerAsync(CancellationToken.None));
+		var stillHeld = await Assert.ThrowsAsync<GitHubException>(() => client.GetViewerAsync(CancellationToken.None));
 		var callsWhileHeld = handler.Requests.Count;
 		time.Advance(TimeSpan.FromSeconds(2));
-		Assert.ThrowsAsync<GitHubException>(() => client.GetViewerAsync(CancellationToken.None));
+		await Assert.ThrowsAsync<GitHubException>(() => client.GetViewerAsync(CancellationToken.None));
 
 		Assert.Multiple(() =>
 		{
@@ -192,11 +192,11 @@ internal sealed class GitHubClientTests
 		GitHubFailureKind.MissingPermission)]
 	[TestCase(HttpStatusCode.NotFound, """{"message":"Not Found"}""", GitHubFailureKind.NotFound)]
 	[TestCase(HttpStatusCode.BadGateway, "{}", GitHubFailureKind.Unreachable)]
-	public void Http_failures_are_classified(HttpStatusCode status, string body, GitHubFailureKind expected)
+	public async Task Http_failures_are_classified(HttpStatusCode status, string body, GitHubFailureKind expected)
 	{
 		var handler = new GitHubHttpHandler { Respond = _ => GitHubHttpHandler.Json(status, body) };
 
-		var exception = Assert.ThrowsAsync<GitHubException>(()
+		var exception = await Assert.ThrowsAsync<GitHubException>(()
 			=> GitHubTestClients.Client(handler).GetViewerAsync(CancellationToken.None));
 
 		Assert.That(exception!.Kind, Is.EqualTo(expected));

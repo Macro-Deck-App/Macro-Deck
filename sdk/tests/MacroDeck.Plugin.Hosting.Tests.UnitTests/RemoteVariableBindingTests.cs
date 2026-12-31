@@ -40,33 +40,33 @@ public class RemoteVariableBindingTests
 	}
 
 	[Test]
-	public void A_macro_deck_without_bindings_reports_them_as_not_supported()
+	public async Task A_macro_deck_without_bindings_reports_them_as_not_supported()
 	{
 		var host = new AnsweringHost(failure: HostInvocationException.CreateNonRetryable(
 			ProtocolErrorCodes.CapabilityUnsupported,
 			"no"));
 
-		Assert.ThrowsAsync<NotSupportedException>(() => new RemoteVariableApi(host).BindAsync([_kitchen]));
+		await Assert.ThrowsAsync<NotSupportedException>(() => new RemoteVariableApi(host).BindAsync([_kitchen]));
 	}
 
 	[Test]
-	public void A_binding_the_host_refuses_is_an_argument_error()
+	public async Task A_binding_the_host_refuses_is_an_argument_error()
 	{
 		var host = new AnsweringHost(failure: HostInvocationException.CreateNonRetryable(
 			ProtocolErrorCodes.InvalidPayload,
 			"bad id"));
 
-		Assert.ThrowsAsync<ArgumentException>(() => new RemoteVariableApi(host).BindAsync([_kitchen]));
+		await Assert.ThrowsAsync<ArgumentException>(() => new RemoteVariableApi(host).BindAsync([_kitchen]));
 	}
 
 	[Test]
-	public void A_name_that_is_not_canonical_is_refused_before_anything_is_sent()
+	public async Task A_name_that_is_not_canonical_is_refused_before_anything_is_sent()
 	{
 		var host = new AnsweringHost(new VariablesBindResult());
 
-		Assert.Multiple(() =>
+		await Assert.MultipleAsync(async () =>
 		{
-			Assert.ThrowsAsync<ArgumentException>(()
+			await Assert.ThrowsAsync<ArgumentException>(()
 				=> new RemoteVariableApi(host).BindAsync([_kitchen with { Name = "Kitchen Light" }]));
 			Assert.That(host.Operation, Is.Null);
 		});

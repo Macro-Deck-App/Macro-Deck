@@ -70,13 +70,13 @@ public class UpdateWidgetSchemaValidationTests
 	}
 
 	[Test]
-	public void Malformed_JSON_is_a_structured_error_not_an_exception()
+	public async Task Malformed_JSON_is_a_structured_error_not_an_exception()
 	{
 		var service = new RecordingWidgetService();
 		var handler = CreateHandler(service);
 		UpdateWidgetResponse? response = null;
 
-		Assert.DoesNotThrowAsync(async () =>
+		await Assert.DoesNotThrowAsync(async () =>
 			response = await handler.Handle(Request(WidgetTypeIds.Clock, "{\"style\":"), CancellationToken.None));
 
 		Assert.Multiple(() =>

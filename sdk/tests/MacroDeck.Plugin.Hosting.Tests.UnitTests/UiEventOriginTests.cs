@@ -121,10 +121,10 @@ public class UiEventOriginTests
 		await PressAsync(handler, "client-a");
 		var origin = await session.NextOriginAsync();
 
-		Assert.Multiple(() =>
+		await Assert.MultipleAsync(async () =>
 		{
-			Assert.ThrowsAsync<ArgumentException>(() => origin.OpenUrlAsync(new Uri("javascript:alert(1)")));
-			Assert.ThrowsAsync<ArgumentException>(() => origin.OpenUrlAsync(new Uri("file:///etc/passwd")));
+			await Assert.ThrowsAsync<ArgumentException>(() => origin.OpenUrlAsync(new Uri("javascript:alert(1)")));
+			await Assert.ThrowsAsync<ArgumentException>(() => origin.OpenUrlAsync(new Uri("file:///etc/passwd")));
 			Assert.That(host.Calls.Where(call => call.Operation == HostOperations.Ui.OriginOpenUrl), Is.Empty);
 		});
 	}

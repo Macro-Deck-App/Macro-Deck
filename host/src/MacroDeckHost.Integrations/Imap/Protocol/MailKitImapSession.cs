@@ -51,7 +51,7 @@ internal sealed class MailKitImapSession : IImapSession
 
 	public event EventHandler? MailboxChanged;
 
-	public bool SupportsIdle => _client.Capabilities.HasFlag(ImapCapabilities.Idle);
+	public bool SupportsIdle => _client.Capabilities.Contains(ImapCapability.Idle);
 
 	public int MessageCount => _folder?.Count ?? 0;
 

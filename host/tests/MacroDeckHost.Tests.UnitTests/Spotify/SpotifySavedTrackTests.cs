@@ -167,7 +167,7 @@ internal sealed class SpotifySavedTrackTests
 		await player.GetStateAsync();
 
 		bool? first = null;
-		Assert.DoesNotThrowAsync(async () => first = await player.IsCurrentItemSavedAsync());
+		await Assert.DoesNotThrowAsync(async () => first = await player.IsCurrentItemSavedAsync());
 		var checksAfterFirst = http.Requests.Count(IsCheckRequest);
 
 		player.ForgetSavedState();
@@ -225,7 +225,7 @@ internal sealed class SpotifySavedTrackTests
 		await player.GetStateAsync();
 
 		bool? result = null;
-		Assert.DoesNotThrowAsync(async () => result = await player.IsCurrentItemSavedAsync());
+		await Assert.DoesNotThrowAsync(async () => result = await player.IsCurrentItemSavedAsync());
 		Assert.That(result, Is.Null);
 	}
 

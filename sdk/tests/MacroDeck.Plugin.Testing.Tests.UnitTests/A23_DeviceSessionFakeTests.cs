@@ -195,11 +195,11 @@ public class A23DeviceSessionFakeTests
 	}
 
 	[Test]
-	public void Opening_a_session_for_an_unregistered_device_is_refused()
+	public async Task Opening_a_session_for_an_unregistered_device_is_refused()
 	{
 		var context = new FakeDeviceProviderContext();
 
-		Assert.ThrowsAsync<InvalidOperationException>(async ()
+		await Assert.ThrowsAsync<InvalidOperationException>(async ()
 			=> await context.OpenSession(new RenderingProvider(), "never-registered"));
 	}
 

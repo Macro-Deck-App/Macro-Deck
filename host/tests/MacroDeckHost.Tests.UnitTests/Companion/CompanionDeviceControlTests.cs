@@ -471,7 +471,7 @@ internal sealed class CompanionDeviceControlTests
 		var running = Run(harness, "screen-on", device, cancellation.Token);
 		var requestId = SentCommand(harness).RequestId!;
 		await cancellation.CancelAsync();
-		var thrown = Assert.CatchAsync<OperationCanceledException>(async () => await running);
+		var thrown = await Assert.CatchAsync<OperationCanceledException>(async () => await running);
 		var late = Controller(harness, device).Done(requestId);
 
 		Assert.Multiple(() =>
@@ -947,7 +947,7 @@ internal sealed class CompanionDeviceControlTests
 		var device = await ConnectRequestableAsync(harness, "screenOff");
 		harness.Transport.GroupSendGate = _ => Task.FromException(new InvalidOperationException("transport closed"));
 
-		var thrown = Assert.CatchAsync<InvalidOperationException>(async () =>
+		var thrown = await Assert.CatchAsync<InvalidOperationException>(async () =>
 			await CompanionStateAndActionsTests.ExecuteAsync(harness, "screen-off", device));
 		var claim = Controller(harness, device).Claim(SentCommand(harness).RequestId!);
 
@@ -995,7 +995,7 @@ internal sealed class CompanionDeviceControlTests
 			else
 			{
 				Assert.That(claimed, Is.InstanceOf<NotFoundResult>(), $"attempt {attempt}");
-				Assert.CatchAsync<InvalidOperationException>(async () =>
+				await Assert.CatchAsync<InvalidOperationException>(async () =>
 						await running.WaitAsync(TimeSpan.FromSeconds(5)),
 					$"attempt {attempt}");
 			}

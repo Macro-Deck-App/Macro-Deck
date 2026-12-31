@@ -261,7 +261,7 @@ public class ManifestValidationLevelTests
 				Assert.That(entrypointProblems[0].Level, Is.EqualTo(PluginManifestValidationLevel.Package));
 
 				Assert.That(result.Problems,
-					Has.None.Matches<ManifestProblem>(p => p.Pointer == $"/entrypoints/{present}/executable"));
+					Has.None.Matches<ManifestProblem>(p => p!.Pointer == $"/entrypoints/{present}/executable"));
 			});
 		}
 		finally
@@ -362,11 +362,11 @@ public class ManifestValidationLevelTests
 			{
 				Assert.That(developmentResult.Problems,
 					Has.None.Matches<ManifestProblem>(p =>
-						p.Code is "entrypoint-not-packed" or "icon-declared-not-present"));
+						p!.Code is "entrypoint-not-packed" or "icon-declared-not-present"));
 
 				Assert.That(publicationResult.Problems,
 					Has.None.Matches<ManifestProblem>(p =>
-						p.Code is "entrypoint-not-packed" or "icon-declared-not-present"));
+						p!.Code is "entrypoint-not-packed" or "icon-declared-not-present"));
 
 				// Metadata gaps alone are still enough to fail publication level.
 				Assert.That(publicationResult.ExitCode, Is.EqualTo(ExitCode.SubjectInvalid));
@@ -433,7 +433,7 @@ public class ManifestValidationLevelTests
 					Assert.That(generatedProblems, Has.Count.EqualTo(2), $"level {level}");
 					Assert.That(generatedProblems.Select(p => p.Pointer), Is.EquivalentTo(_filesAndSignaturePointers));
 					Assert.That(generatedProblems,
-						Has.All.Matches<ManifestProblem>(p => p.Severity == ManifestProblemSeverity.Warning));
+						Has.All.Matches<ManifestProblem>(p => p!.Severity == ManifestProblemSeverity.Warning));
 				});
 			}
 		}
@@ -478,7 +478,7 @@ public class ManifestValidationLevelTests
 					PluginManifestValidationLevel.Publication);
 
 			Assert.That(result.Problems,
-				Has.None.Matches<ManifestProblem>(p => p.Pointer == "/files" || p.Pointer == "/signature"));
+				Has.None.Matches<ManifestProblem>(p => p!.Pointer == "/files" || p.Pointer == "/signature"));
 		}
 		finally
 		{
@@ -560,7 +560,7 @@ public class ManifestValidationLevelTests
 				Assert.That(packageResult.ExitCode, Is.EqualTo(ExitCode.SubjectInvalid));
 				Assert.That(packageResult.Problems,
 					Has.Some.Matches<ManifestProblem>(p =>
-						p.Code == "entrypoint-layout-invalid" && p.Pointer == $"/entrypoints/{rid}/executable"));
+						p!.Code == "entrypoint-layout-invalid" && p.Pointer == $"/entrypoints/{rid}/executable"));
 
 				Assert.That(buildResult.FailureReason, Is.EqualTo(PluginBuildFailureReason.EntrypointLayoutInvalid));
 

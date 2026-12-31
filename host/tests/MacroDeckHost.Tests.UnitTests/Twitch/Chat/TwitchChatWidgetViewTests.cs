@@ -309,7 +309,7 @@ internal sealed class TwitchChatWidgetViewTests
 				Is.EqualTo(UiComponentOverflows.ClipStart));
 			Assert.That(primaryIds, Has.Count.EqualTo(5));
 			Assert.That(fallbackLines, Has.Count.EqualTo(3));
-			Assert.That(fallbackLines.Select(node => node.Id), Has.None.Matches<string>(primaryIds.Contains));
+			Assert.That(fallbackLines.Select(node => node.Id), Has.None.Matches<string>(value => primaryIds.Contains(value!)));
 			Assert.That(fallbackLines.Select(node => node.Properties[UiComponentProperties.MaxLines].GetInt32()),
 				Is.All.EqualTo(2));
 		});

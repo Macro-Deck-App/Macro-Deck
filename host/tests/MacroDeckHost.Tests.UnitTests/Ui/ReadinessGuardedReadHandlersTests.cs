@@ -158,7 +158,7 @@ public class ReadinessGuardedReadHandlersTests
 	}
 
 	[Test]
-	public void Guarded_read_is_cancellable_while_waiting()
+	public async Task Guarded_read_is_cancellable_while_waiting()
 	{
 		var readiness = new StartupReadiness();
 		var handler = new GetProfilesRequestMessageHandler(new StubProfileRegistry(), readiness);
@@ -167,7 +167,7 @@ public class ReadinessGuardedReadHandlersTests
 		var pending = handler.Handle(new GetProfilesRequest(), cancellation.Token);
 		cancellation.Cancel();
 
-		Assert.ThrowsAsync<TaskCanceledException>(async () => await pending);
+		await Assert.ThrowsAsync<TaskCanceledException>(async () => await pending);
 	}
 
 	private sealed class StubProfileRegistry : IProfileRegistry

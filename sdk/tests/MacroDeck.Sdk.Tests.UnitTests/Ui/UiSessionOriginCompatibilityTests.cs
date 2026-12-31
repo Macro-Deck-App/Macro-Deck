@@ -32,15 +32,15 @@ public class UiSessionOriginCompatibilityTests
 	}
 
 	[Test]
-	public void An_origin_written_before_links_still_refuses_a_link_that_is_not_http()
+	public async Task An_origin_written_before_links_still_refuses_a_link_that_is_not_http()
 	{
 		IUiEventOrigin origin = new OriginWrittenBeforeLinks();
 
-		Assert.Multiple(() =>
+		await Assert.MultipleAsync(async () =>
 		{
-			Assert.ThrowsAsync<ArgumentException>(() => origin.OpenUrlAsync(new Uri("javascript:alert(1)")));
-			Assert.ThrowsAsync<ArgumentException>(() => origin.OpenUrlAsync(new Uri("ftp://example.com/file")));
-			Assert.ThrowsAsync<ArgumentException>(() => origin.OpenUrlAsync(new Uri("/relative", UriKind.Relative)));
+			await Assert.ThrowsAsync<ArgumentException>(() => origin.OpenUrlAsync(new Uri("javascript:alert(1)")));
+			await Assert.ThrowsAsync<ArgumentException>(() => origin.OpenUrlAsync(new Uri("ftp://example.com/file")));
+			await Assert.ThrowsAsync<ArgumentException>(() => origin.OpenUrlAsync(new Uri("/relative", UriKind.Relative)));
 		});
 	}
 

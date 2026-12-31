@@ -62,7 +62,7 @@ internal sealed class DelegateClientTests
 			});
 
 		DelegateRunResult result = null!;
-		Assert.DoesNotThrowAsync(async () =>
+		await Assert.DoesNotThrowAsync(async () =>
 			result = await client.RunScriptAsync(_baseUrl, "token", "script-1", null, 0, null, CancellationToken.None));
 
 		Assert.Multiple(() =>
@@ -73,7 +73,7 @@ internal sealed class DelegateClientTests
 	}
 
 	[Test]
-	public void RunScriptAsync_maps_the_depth_exceeded_error_code_from_the_nested_error_object()
+	public async Task RunScriptAsync_maps_the_depth_exceeded_error_code_from_the_nested_error_object()
 	{
 		using var client = CreateClient(HttpStatusCode.OK,
 			new RunScriptResponse
@@ -84,7 +84,7 @@ internal sealed class DelegateClientTests
 				Status = ActionExecutionStatus.Failed
 			});
 
-		Assert.ThrowsAsync<DelegateDepthExceededException>(async () =>
+		await Assert.ThrowsAsync<DelegateDepthExceededException>(async () =>
 			await client.RunScriptAsync(_baseUrl, "token", "script-1", null, 10, null, CancellationToken.None));
 	}
 
@@ -307,24 +307,24 @@ internal sealed class DelegateClientTests
 	[TestCase(HttpStatusCode.NotFound, "application/json", "{}")]
 	[TestCase(HttpStatusCode.MethodNotAllowed, "application/json", "{}")]
 	[TestCase(HttpStatusCode.OK, "text/html", "<!doctype html><html></html>")]
-	public void GetSharedVariablesAsync_reports_a_host_from_before_sharing_as_unsupported(
+	public async Task GetSharedVariablesAsync_reports_a_host_from_before_sharing_as_unsupported(
 		HttpStatusCode status,
 		string mediaType,
 		string body)
 	{
 		using var client = new DelegateClient(new HttpClient(new StubHandler(status, body, mediaType)));
 
-		Assert.ThrowsAsync<DelegateSharingUnsupportedException>(() =>
+		await Assert.ThrowsAsync<DelegateSharingUnsupportedException>(() =>
 			client.GetSharedVariablesAsync(_baseUrl, "token", CancellationToken.None));
 	}
 
 	[Test]
-	public void GetSharedVariablesAsync_reports_a_locked_host_as_a_server_error_not_as_unsupported()
+	public async Task GetSharedVariablesAsync_reports_a_locked_host_as_a_server_error_not_as_unsupported()
 	{
 		using var client = new DelegateClient(new HttpClient(new StubHandler(HttpStatusCode.ServiceUnavailable,
 			"{\"error\":\"locked\"}")));
 
-		Assert.ThrowsAsync<DelegateServerErrorException>(() =>
+		await Assert.ThrowsAsync<DelegateServerErrorException>(() =>
 			client.GetSharedVariablesAsync(_baseUrl, "token", CancellationToken.None));
 	}
 

@@ -77,9 +77,9 @@ internal sealed class TwitchIntegrationTests
 	}
 
 	[Test]
-	public void Shutdown_is_safe_without_a_connection()
+	public async Task Shutdown_is_safe_without_a_connection()
 	{
-		Assert.DoesNotThrowAsync(() => _integration.ShutdownAsync());
+		await Assert.DoesNotThrowAsync(() => _integration.ShutdownAsync());
 	}
 
 	[Test]

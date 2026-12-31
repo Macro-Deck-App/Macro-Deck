@@ -21,7 +21,7 @@ const exposed = [
   'document', 'navigator', 'location', 'history', 'screen', 'WebSocket', 'MessageEvent', 'CloseEvent',
   'Event', 'EventTarget', 'CustomEvent', 'KeyboardEvent', 'MouseEvent', 'WheelEvent', 'PointerEvent',
   'Node', 'Element', 'HTMLElement', 'HTMLImageElement', 'Image', 'SVGElement', 'DOMException', 'getComputedStyle',
-  'requestAnimationFrame', 'cancelAnimationFrame', 'matchMedia', 'MutationObserver', 'CSSStyleDeclaration',
+  'requestAnimationFrame', 'cancelAnimationFrame', 'MutationObserver', 'CSSStyleDeclaration',
   'localStorage', 'sessionStorage',
 ];
 
@@ -40,3 +40,4 @@ globalThis.window = globalThis;
 globalThis.addEventListener = dom.window.addEventListener.bind(dom.window);
 globalThis.removeEventListener = dom.window.removeEventListener.bind(dom.window);
 globalThis.dispatchEvent = dom.window.dispatchEvent.bind(dom.window);
+globalThis.matchMedia = dom.window.matchMedia.bind(dom.window);

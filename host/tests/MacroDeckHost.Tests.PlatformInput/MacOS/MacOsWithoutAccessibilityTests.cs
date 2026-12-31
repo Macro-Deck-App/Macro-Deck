@@ -44,7 +44,7 @@ public sealed class MacOsWithoutAccessibilityTests
 		var action = new KeyboardInputIntegration().Actions.OfType<TypeTextActionDefinition>().Single();
 
 		ActionResult? result = null;
-		Assert.DoesNotThrowAsync(async () => result = await action.CreateExecutor()
+		await Assert.DoesNotThrowAsync(async () => result = await action.CreateExecutor()
 			.ExecuteAsync(new ActionExecutionContext
 			{
 				Parameters = new Dictionary<string, object> { ["text"] = "no permission" }

@@ -40,7 +40,7 @@ public class PluginHostBuilderConfigReloadTests
 		var builder = MacroDeckPlugin.CreatePlugin();
 
 		Assert.That(JsonSources(builder),
-			Is.Not.Empty.And.All.Matches<JsonConfigurationSource>(source => !source.ReloadOnChange));
+			Is.Not.Empty.And.All.Matches<JsonConfigurationSource>(source => !source!.ReloadOnChange));
 	}
 
 	[Test]
@@ -51,7 +51,7 @@ public class PluginHostBuilderConfigReloadTests
 		Assert.Multiple(() =>
 		{
 			Assert.That(JsonSources(builder),
-				Is.All.Matches<JsonConfigurationSource>(source => !source.ReloadOnChange));
+				Is.All.Matches<JsonConfigurationSource>(source => !source!.ReloadOnChange));
 			Assert.That(builder.Configuration["some:key"], Is.Null);
 		});
 	}
@@ -62,7 +62,7 @@ public class PluginHostBuilderConfigReloadTests
 		var builder = MacroDeckPlugin.CreatePlugin(["--hostBuilder:reloadConfigOnChange=true"]);
 
 		Assert.That(JsonSources(builder),
-			Is.Not.Empty.And.All.Matches<JsonConfigurationSource>(source => source.ReloadOnChange));
+			Is.Not.Empty.And.All.Matches<JsonConfigurationSource>(source => source!.ReloadOnChange));
 	}
 
 	[TestCase("DOTNET_hostBuilder__reloadConfigOnChange")]
@@ -74,7 +74,7 @@ public class PluginHostBuilderConfigReloadTests
 		var builder = MacroDeckPlugin.CreatePlugin();
 
 		Assert.That(JsonSources(builder),
-			Is.Not.Empty.And.All.Matches<JsonConfigurationSource>(source => source.ReloadOnChange));
+			Is.Not.Empty.And.All.Matches<JsonConfigurationSource>(source => source!.ReloadOnChange));
 	}
 
 	[Test]

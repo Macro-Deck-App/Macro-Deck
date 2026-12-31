@@ -179,7 +179,7 @@ public class WidgetLayoutConcurrencyTests
 		var service = NewScope(new ParkingSecretCloner { Passthrough = true }, folders, cache);
 
 		store.Fail = true;
-		Assert.ThrowsAsync<ProfilePersistenceException>(() => service.Create(folder.Id, Tile(0, 0)));
+		await Assert.ThrowsAsync<ProfilePersistenceException>(() => service.Create(folder.Id, Tile(0, 0)));
 		store.Fail = false;
 
 		var next = await service.Create(folder.Id, Tile(0, 0)).WaitAsync(_hangLimit);

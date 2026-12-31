@@ -64,7 +64,7 @@ internal sealed class TokenEndpointFaultTests
 	}
 
 	[TestCaseSource(nameof(TransientFaults))]
-	public void A_twitch_refresh_fault_is_transient_and_keeps_the_account(Action<FakeTokenEndpoint> fault)
+	public async Task A_twitch_refresh_fault_is_transient_and_keeps_the_account(Action<FakeTokenEndpoint> fault)
 	{
 		using var endpoint = Endpoint(fault);
 		using var client = new TwitchOAuthClient(endpoint);
@@ -76,24 +76,24 @@ internal sealed class TokenEndpointFaultTests
 			persister,
 			SilentLogger());
 
-		Assert.ThrowsAsync<TwitchOAuthTransientException>(() => provider.GetAsync(CancellationToken.None));
+		await Assert.ThrowsAsync<TwitchOAuthTransientException>(() => provider.GetAsync(CancellationToken.None));
 		Assert.That(provider.NeedsReauthorization, Is.False);
 	}
 
 	[TestCaseSource(nameof(TransientFaults))]
-	public void A_youtube_refresh_fault_is_transient_and_keeps_the_account(Action<FakeTokenEndpoint> fault)
+	public async Task A_youtube_refresh_fault_is_transient_and_keeps_the_account(Action<FakeTokenEndpoint> fault)
 	{
 		using var endpoint = Endpoint(fault);
 		using var client = new YouTubeOAuthClient(endpoint);
 		using var persister = new YouTubeTokenPersister(new RecordingIntegrationConfig(), SilentLogger());
 		using var provider = YouTubeProvider(client, persister);
 
-		Assert.ThrowsAsync<YouTubeOAuthTransientException>(() => provider.GetAsync(CancellationToken.None));
+		await Assert.ThrowsAsync<YouTubeOAuthTransientException>(() => provider.GetAsync(CancellationToken.None));
 		Assert.That(provider.NeedsReauthorization, Is.False);
 	}
 
 	[TestCaseSource(nameof(TransientFaults))]
-	public void A_google_refresh_fault_is_transient_and_keeps_the_account(Action<FakeTokenEndpoint> fault)
+	public async Task A_google_refresh_fault_is_transient_and_keeps_the_account(Action<FakeTokenEndpoint> fault)
 	{
 		using var endpoint = Endpoint(fault);
 		using var client = new GoogleOAuthClient(endpoint);
@@ -106,12 +106,12 @@ internal sealed class TokenEndpointFaultTests
 			TimeProvider.System,
 			SilentLogger());
 
-		Assert.ThrowsAsync<GoogleOAuthTransientException>(() => provider.GetAsync(CancellationToken.None));
+		await Assert.ThrowsAsync<GoogleOAuthTransientException>(() => provider.GetAsync(CancellationToken.None));
 		Assert.That(provider.NeedsReauthorization, Is.False);
 	}
 
 	[TestCaseSource(nameof(TransientFaults))]
-	public void A_microsoft_refresh_fault_is_transient_and_keeps_the_account(Action<FakeTokenEndpoint> fault)
+	public async Task A_microsoft_refresh_fault_is_transient_and_keeps_the_account(Action<FakeTokenEndpoint> fault)
 	{
 		using var endpoint = Endpoint(fault);
 		using var client = new MicrosoftOAuthClient(endpoint);
@@ -124,21 +124,21 @@ internal sealed class TokenEndpointFaultTests
 			TimeProvider.System,
 			SilentLogger());
 
-		Assert.ThrowsAsync<MicrosoftOAuthTransientException>(() => provider.GetAsync(CancellationToken.None));
+		await Assert.ThrowsAsync<MicrosoftOAuthTransientException>(() => provider.GetAsync(CancellationToken.None));
 		Assert.That(provider.NeedsReauthorization, Is.False);
 	}
 
 	[Test]
-	public void A_revoked_youtube_refresh_token_is_sent_to_google_only_once()
+	public async Task A_revoked_youtube_refresh_token_is_sent_to_google_only_once()
 	{
 		using var endpoint = new FakeTokenEndpoint().Answers(HttpStatusCode.BadRequest, InvalidGrant);
 		using var client = new YouTubeOAuthClient(endpoint);
 		using var persister = new YouTubeTokenPersister(new RecordingIntegrationConfig(), SilentLogger());
 		using var provider = YouTubeProvider(client, persister);
 
-		Assert.ThrowsAsync<YouTubeOAuthRejectedException>(() => provider.GetAsync(CancellationToken.None));
-		Assert.ThrowsAsync<YouTubeOAuthRejectedException>(() => provider.GetAsync(CancellationToken.None));
-		Assert.ThrowsAsync<YouTubeOAuthRejectedException>(() => provider.ForceRefreshAsync(CancellationToken.None));
+		await Assert.ThrowsAsync<YouTubeOAuthRejectedException>(() => provider.GetAsync(CancellationToken.None));
+		await Assert.ThrowsAsync<YouTubeOAuthRejectedException>(() => provider.GetAsync(CancellationToken.None));
+		await Assert.ThrowsAsync<YouTubeOAuthRejectedException>(() => provider.ForceRefreshAsync(CancellationToken.None));
 
 		Assert.Multiple(() =>
 		{

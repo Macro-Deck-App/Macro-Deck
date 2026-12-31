@@ -124,13 +124,13 @@ internal sealed class IntegrationStorageTests
 	[TestCase("nested/key")]
 	[TestCase("devices.json.tmp")]
 	[TestCase("devices.json.bak")]
-	public void An_invalid_key_is_refused_for_every_operation(string key)
+	public async Task An_invalid_key_is_refused_for_every_operation(string key)
 	{
-		Assert.Multiple(() =>
+		await Assert.MultipleAsync(async () =>
 		{
-			Assert.ThrowsAsync<ArgumentException>(() => Storage.ReadAsync(key));
-			Assert.ThrowsAsync<ArgumentException>(() => Storage.WriteAsync(key, "doc:x"));
-			Assert.ThrowsAsync<ArgumentException>(() => Storage.DeleteAsync(key));
+			await Assert.ThrowsAsync<ArgumentException>(() => Storage.ReadAsync(key));
+			await Assert.ThrowsAsync<ArgumentException>(() => Storage.WriteAsync(key, "doc:x"));
+			await Assert.ThrowsAsync<ArgumentException>(() => Storage.DeleteAsync(key));
 		});
 	}
 

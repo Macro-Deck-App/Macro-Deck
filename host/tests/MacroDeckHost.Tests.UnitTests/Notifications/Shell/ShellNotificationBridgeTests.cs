@@ -149,7 +149,7 @@ public class ShellNotificationBridgeTests
 
 		var poll = _bridge.WaitAsync(_hold);
 
-		Assert.ThrowsAsync<InvalidOperationException>(async () => await _bridge.WaitAsync(_hold));
+		await Assert.ThrowsAsync<InvalidOperationException>(async () => await _bridge.WaitAsync(_hold));
 
 		var dispatch = _bridge.TryDispatchAsync("Title", "Message");
 		var polled = await poll;

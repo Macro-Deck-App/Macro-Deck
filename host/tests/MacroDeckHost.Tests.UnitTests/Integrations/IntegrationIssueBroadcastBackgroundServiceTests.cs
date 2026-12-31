@@ -131,7 +131,7 @@ internal sealed class IntegrationIssueBroadcastBackgroundServiceTests
 	}
 
 	[Test]
-	public void An_integration_with_no_issues_and_never_tracked_never_sends()
+	public async Task An_integration_with_no_issues_and_never_tracked_never_sends()
 	{
 		var registry = new FakeIssueRegistry();
 		registry.Add("app.test.clean", true);
@@ -139,7 +139,7 @@ internal sealed class IntegrationIssueBroadcastBackgroundServiceTests
 		var transport = new RecordingUiTransport();
 		var service = CreateService(registry, issueService, transport);
 
-		Assert.DoesNotThrowAsync(async () =>
+		await Assert.DoesNotThrowAsync(async () =>
 		{
 			await service.Tick(CancellationToken.None);
 			await service.Tick(CancellationToken.None);

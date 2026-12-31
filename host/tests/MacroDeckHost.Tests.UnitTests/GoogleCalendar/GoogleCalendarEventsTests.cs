@@ -278,16 +278,16 @@ internal sealed class GoogleCalendarEventsTests
 	}
 
 	[Test]
-	public void A_failing_read_throws_instead_of_reporting_no_events()
+	public async Task A_failing_read_throws_instead_of_reporting_no_events()
 	{
 		_harness.Server.On(_ => true, HttpStatusCode.InternalServerError, """{"error":{"code":500}}""");
 
-		Assert.Multiple(() =>
+		await Assert.MultipleAsync(async () =>
 		{
-			Assert.ThrowsAsync<HttpRequestException>(() => ReadAsync(Primary));
-			Assert.ThrowsAsync<HttpRequestException>(() =>
+			await Assert.ThrowsAsync<HttpRequestException>(() => ReadAsync(Primary));
+			await Assert.ThrowsAsync<HttpRequestException>(() =>
 				_harness.Integration.GetCalendarsAsync(_accountId, CancellationToken.None));
-			Assert.ThrowsAsync<HttpRequestException>(() =>
+			await Assert.ThrowsAsync<HttpRequestException>(() =>
 				_harness.Integration.GetEventAsync(_accountId, Primary, "evt-1", CancellationToken.None));
 		});
 	}

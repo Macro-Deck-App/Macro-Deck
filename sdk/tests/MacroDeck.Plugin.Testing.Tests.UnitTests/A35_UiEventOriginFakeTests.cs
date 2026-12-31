@@ -69,13 +69,13 @@ public class A35UiEventOriginFakeTests
 	}
 
 	[Test]
-	public void A_link_that_is_not_http_is_refused_as_macro_deck_refuses_it()
+	public async Task A_link_that_is_not_http_is_refused_as_macro_deck_refuses_it()
 	{
 		var origin = new FakeUiEventOrigin("client-a");
 
-		Assert.Multiple(() =>
+		await Assert.MultipleAsync(async () =>
 		{
-			Assert.ThrowsAsync<ArgumentException>(() => origin.OpenUrlAsync(new Uri("javascript:alert(1)")));
+			await Assert.ThrowsAsync<ArgumentException>(() => origin.OpenUrlAsync(new Uri("javascript:alert(1)")));
 			Assert.That(origin.OpenedUrls, Is.Empty);
 		});
 	}
@@ -89,11 +89,11 @@ public class A35UiEventOriginFakeTests
 		var read = await origin.ReadUploadAsync("u1");
 		origin.RemoveUpload("u1");
 
-		Assert.Multiple(() =>
+		await Assert.MultipleAsync(async () =>
 		{
 			Assert.That(read.ToArray(), Is.EqualTo("MsgBox 1"u8.ToArray()));
-			Assert.ThrowsAsync<UiUploadNotFoundException>(() => origin.ReadUploadAsync("u1"));
-			Assert.ThrowsAsync<UiUploadNotFoundException>(() => origin.ReadUploadAsync("u2"));
+			await Assert.ThrowsAsync<UiUploadNotFoundException>(() => origin.ReadUploadAsync("u1"));
+			await Assert.ThrowsAsync<UiUploadNotFoundException>(() => origin.ReadUploadAsync("u2"));
 		});
 	}
 }

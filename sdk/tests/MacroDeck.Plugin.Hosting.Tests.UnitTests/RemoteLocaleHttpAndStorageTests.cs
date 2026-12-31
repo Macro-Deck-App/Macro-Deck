@@ -224,8 +224,8 @@ public class RemoteLocaleHttpAndStorageTests
 		{
 			Assert.That((await storage.ReadAsync("state.json")).Status,
 				Is.EqualTo(IntegrationStorageReadStatus.Missing));
-			Assert.ThrowsAsync<InvalidOperationException>(() => storage.WriteAsync("state.json", "{}"));
-			Assert.DoesNotThrowAsync(() => storage.DeleteAsync("state.json"));
+			await Assert.ThrowsAsync<InvalidOperationException>(() => storage.WriteAsync("state.json", "{}"));
+			await Assert.DoesNotThrowAsync(() => storage.DeleteAsync("state.json"));
 		});
 	}
 

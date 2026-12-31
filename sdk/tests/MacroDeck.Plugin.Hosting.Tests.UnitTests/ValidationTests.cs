@@ -73,7 +73,7 @@ public class ValidationTests
 
 		Assert.That(conflicts,
 			Has.One.Matches<Sdk.Identity.CapabilityIdConflict>(conflict
-				=> conflict.Reason.Contains("at most", StringComparison.Ordinal)));
+				=> conflict!.Reason.Contains("at most", StringComparison.Ordinal)));
 	}
 
 	[Test]

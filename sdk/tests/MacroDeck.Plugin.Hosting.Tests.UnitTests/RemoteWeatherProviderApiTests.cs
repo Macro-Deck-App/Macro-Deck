@@ -38,12 +38,12 @@ public class RemoteWeatherProviderApiTests
 
 	[TestCase(ProtocolErrorCodes.CapabilityUnsupported)]
 	[TestCase(ProtocolErrorCodes.CapabilityUnavailable)]
-	public void A_host_that_refuses_the_notice_makes_it_a_no_op(string code)
+	public async Task A_host_that_refuses_the_notice_makes_it_a_no_op(string code)
 	{
 		var host = new GatedHost { Failure = HostInvocationException.CreateNonRetryable(code, "no") };
 		host.Release();
 
-		Assert.DoesNotThrowAsync(() => new RemoteWeatherProviderApi(host).NotifySnapshotsChangedAsync());
+		await Assert.DoesNotThrowAsync(() => new RemoteWeatherProviderApi(host).NotifySnapshotsChangedAsync());
 	}
 
 	private sealed class GatedHost : IHostInvoker

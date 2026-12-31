@@ -24,8 +24,8 @@ public class IntegrationContextStorageLocaleAndHttpCompatibilityTests
 		{
 			Assert.That((await context.Storage.ReadAsync("state.json")).Status,
 				Is.EqualTo(IntegrationStorageReadStatus.Missing));
-			Assert.ThrowsAsync<InvalidOperationException>(() => context.Storage.WriteAsync("state.json", "{}"));
-			Assert.DoesNotThrowAsync(() => context.Storage.DeleteAsync("state.json"));
+			await Assert.ThrowsAsync<InvalidOperationException>(() => context.Storage.WriteAsync("state.json", "{}"));
+			await Assert.DoesNotThrowAsync(() => context.Storage.DeleteAsync("state.json"));
 		});
 	}
 

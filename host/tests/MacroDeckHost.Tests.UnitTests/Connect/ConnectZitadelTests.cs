@@ -13,21 +13,21 @@ public class ConnectZitadelTests
 	[TestCase("Errors.User.RefreshToken.Invalid")]
 	[TestCase("Errors.OIDCSession.RefreshTokenInvalid")]
 	[TestCase("Errors.User.NotActive")]
-	public void A_dead_credential_ends_the_session(string key)
+	public async Task A_dead_credential_ends_the_session(string key)
 	{
 		using var client = Client(new StubHandler(HttpStatusCode.BadRequest, Error("invalid_request", key)));
 
-		Assert.ThrowsAsync<ConnectAuthRejectedException>(() => client.Refresh("refresh-1", CancellationToken.None));
+		await Assert.ThrowsAsync<ConnectAuthRejectedException>(() => client.Refresh("refresh-1", CancellationToken.None));
 	}
 
 	[TestCase(HttpStatusCode.BadRequest, "invalid_request", "Errors.Internal")]
 	[TestCase(HttpStatusCode.BadRequest, "invalid_client", "client_id does not correspond")]
 	[TestCase(HttpStatusCode.ServiceUnavailable, "server_error", "Errors.Internal")]
-	public void An_outage_on_the_issuer_keeps_the_credential(HttpStatusCode status, string error, string key)
+	public async Task An_outage_on_the_issuer_keeps_the_credential(HttpStatusCode status, string error, string key)
 	{
 		using var client = Client(new StubHandler(status, Error(error, key)));
 
-		Assert.ThrowsAsync<ConnectAuthTransientException>(() => client.Refresh("refresh-1", CancellationToken.None));
+		await Assert.ThrowsAsync<ConnectAuthTransientException>(() => client.Refresh("refresh-1", CancellationToken.None));
 	}
 
 	[Test]

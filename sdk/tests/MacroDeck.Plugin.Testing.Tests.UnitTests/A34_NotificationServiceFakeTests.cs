@@ -41,7 +41,7 @@ public class A34NotificationServiceFakeTests
 
 		await cancellation.CancelAsync();
 
-		Assert.CatchAsync<OperationCanceledException>(async () => await asking);
+		await Assert.CatchAsync<OperationCanceledException>(async () => await asking);
 		Assert.That(service.Shown.Single().Completion.Result.CloseReason,
 			Is.EqualTo(NotificationCloseReason.Programmatic));
 	}

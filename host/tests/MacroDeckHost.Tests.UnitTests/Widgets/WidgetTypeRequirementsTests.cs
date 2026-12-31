@@ -173,7 +173,7 @@ internal sealed class WidgetTypeRequirementsTests
 	}
 
 	[TestCaseSource(nameof(_invalidRequirements))]
-	public void A_requirement_without_a_capability_or_with_a_blank_feature_is_rejected(
+	public async Task A_requirement_without_a_capability_or_with_a_blank_feature_is_rejected(
 		WidgetTypeRequirement requirement)
 	{
 		var descriptor = new WidgetTypeDescriptor("broken", LocalizedText.FromLiteral("Broken"))
@@ -181,7 +181,7 @@ internal sealed class WidgetTypeRequirementsTests
 			RequiresAnyOf = [requirement]
 		};
 
-		Assert.ThrowsAsync<ArgumentException>(() => _widgetTypes.Register("com.example.cards", descriptor));
+		await Assert.ThrowsAsync<ArgumentException>(() => _widgetTypes.Register("com.example.cards", descriptor));
 	}
 
 	[Test]

@@ -79,7 +79,7 @@ public class BackupLeftoverSweeperTests
 	}
 
 	[Test]
-	public void A_cancelled_backup_write_leaves_no_partial_file()
+	public async Task A_cancelled_backup_write_leaves_no_partial_file()
 	{
 		var provider = new LocalBackupStorageProvider(_paths);
 		var request = new BackupStorageWriteRequest("nightly" + BackupFileNames.Extension,
@@ -90,7 +90,7 @@ public class BackupLeftoverSweeperTests
 				throw new OperationCanceledException(token);
 			});
 
-		Assert.ThrowsAsync<OperationCanceledException>(() => provider.Write(request));
+		await Assert.ThrowsAsync<OperationCanceledException>(() => provider.Write(request));
 		Assert.That(Directory.EnumerateFiles(_paths.BackupsDirectory, "*" + BackupFileNames.IncompleteExtension),
 			Is.Empty);
 	}
@@ -122,13 +122,13 @@ public class BackupLeftoverSweeperTests
 	}
 
 	[Test]
-	public void An_aborted_upload_leaves_nothing_in_restore_staging()
+	public async Task An_aborted_upload_leaves_nothing_in_restore_staging()
 	{
 		using var cancellation = new CancellationTokenSource();
 		using var body = new CancellingStream(cancellation);
 		var file = new FormFile(body, 0, 1024, "file", "backup" + BackupFileNames.Extension);
 
-		Assert.ThrowsAsync<OperationCanceledException>(() =>
+		await Assert.ThrowsAsync<OperationCanceledException>(() =>
 			BackupHttp.StageUpload(file, _paths, cancellation.Token));
 		Assert.That(Directory.EnumerateFiles(_paths.RestoreStagingDirectory), Is.Empty);
 	}

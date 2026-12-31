@@ -301,7 +301,7 @@ internal sealed class DeviceSessionContractTests : CapabilityContractFixture
 		_sessionOwners.Add(foreignSessionId, "com.example.other", Guid.NewGuid());
 
 		var invoker = CreatePluginHostInvoker();
-		var interaction = Assert.ThrowsAsync<HostInvocationException>(async () => await invoker.InvokeAsync(
+		var interaction = await Assert.ThrowsAsync<HostInvocationException>(async () => await invoker.InvokeAsync(
 			HostApis.Devices,
 			HostOperations.Devices.Interaction,
 			new DevicesInteractionArguments
@@ -310,7 +310,7 @@ internal sealed class DeviceSessionContractTests : CapabilityContractFixture
 			},
 			CancellationToken.None));
 
-		var close = Assert.ThrowsAsync<HostInvocationException>(async () => await invoker.InvokeAsync(HostApis.Devices,
+		var close = await Assert.ThrowsAsync<HostInvocationException>(async () => await invoker.InvokeAsync(HostApis.Devices,
 			HostOperations.Devices.Close,
 			new DevicesCloseArguments { SessionId = foreignSessionId },
 			CancellationToken.None));
