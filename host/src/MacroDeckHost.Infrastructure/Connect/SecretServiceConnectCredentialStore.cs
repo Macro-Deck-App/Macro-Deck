@@ -13,11 +13,16 @@ namespace MacroDeckHost.Infrastructure.Connect;
 public sealed class SecretServiceConnectCredentialStore : IConnectCredentialStore
 {
 	private readonly IServiceScopeFactory _scopeFactory;
+	private readonly ConnectEndpoints _endpoints;
 	private readonly ILogger _logger;
 
-	public SecretServiceConnectCredentialStore(IServiceScopeFactory scopeFactory, ILogger logger)
+	public SecretServiceConnectCredentialStore(
+		IServiceScopeFactory scopeFactory,
+		ConnectEndpoints endpoints,
+		ILogger logger)
 	{
 		_scopeFactory = scopeFactory;
+		_endpoints = endpoints;
 		_logger = logger.ForContext<SecretServiceConnectCredentialStore>();
 	}
 
@@ -36,7 +41,7 @@ public sealed class SecretServiceConnectCredentialStore : IConnectCredentialStor
 		}
 
 		// A refresh token from another issuer can never be redeemed here, and must not be sent to try.
-		if (await ReadValue(preferences, AppPreferenceService.ConnectCredentialIssuerKey) != ConnectEndpoints.Issuer)
+		if (await ReadValue(preferences, AppPreferenceService.ConnectCredentialIssuerKey) != _endpoints.Issuer)
 		{
 			_logger.Information("Dropped a Macro Deck Connect credential issued by a previous identity provider");
 			await DropPointer(preferences, secrets, secretId.Value);
@@ -89,7 +94,7 @@ public sealed class SecretServiceConnectCredentialStore : IConnectCredentialStor
 			await preferences.SetValue(AppPreferenceService.ConnectCredentialSecretIdKey, created.ToString("D"));
 		}
 
-		await preferences.SetValue(AppPreferenceService.ConnectCredentialIssuerKey, ConnectEndpoints.Issuer);
+		await preferences.SetValue(AppPreferenceService.ConnectCredentialIssuerKey, _endpoints.Issuer);
 		await preferences.SetValue(AppPreferenceService.ConnectCredentialSubjectKey, credential.Subject);
 		await preferences.SetValue(AppPreferenceService.ConnectCredentialCachedDisplayNameKey,
 			credential.CachedDisplayName ?? string.Empty);

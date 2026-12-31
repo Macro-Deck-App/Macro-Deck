@@ -70,6 +70,7 @@ public class ConnectApiPolicyTests
 					services.AddSingleton<IConnectIdentityClient>(new FakeConnectIdentityClient(TimeProvider.System));
 					services.AddSingleton<IConnectAvatarCache>(new ConnectAvatarCache(_session,
 						paths,
+						ConnectEndpoints.Production,
 						new StubAvatarHandler(),
 						Log.Logger));
 				});

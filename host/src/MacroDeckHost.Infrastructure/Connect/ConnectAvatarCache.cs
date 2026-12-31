@@ -24,6 +24,7 @@ public sealed partial class ConnectAvatarCache : IConnectAvatarCache, IDisposabl
 
 	private readonly IConnectSessionService _sessionService;
 	private readonly string _directory;
+	private readonly ConnectEndpoints _endpoints;
 	private readonly HttpClient _http;
 	private readonly bool _ownsClient;
 	private readonly ILogger _logger;
@@ -35,30 +36,34 @@ public sealed partial class ConnectAvatarCache : IConnectAvatarCache, IDisposabl
 	public ConnectAvatarCache(
 		IConnectSessionService sessionService,
 		IMacroDeckPaths paths,
+		ConnectEndpoints endpoints,
 		IHttpClientFactory httpClientFactory,
 		ILogger logger)
-		: this(sessionService, paths, httpClientFactory.CreateClient(HttpClientName), false, logger)
+		: this(sessionService, paths, endpoints, httpClientFactory.CreateClient(HttpClientName), false, logger)
 	{
 	}
 
 	internal ConnectAvatarCache(
 		IConnectSessionService sessionService,
 		IMacroDeckPaths paths,
+		ConnectEndpoints endpoints,
 		HttpMessageHandler handler,
 		ILogger logger)
-		: this(sessionService, paths, new HttpClient(handler, false), true, logger)
+		: this(sessionService, paths, endpoints, new HttpClient(handler, false), true, logger)
 	{
 	}
 
 	private ConnectAvatarCache(
 		IConnectSessionService sessionService,
 		IMacroDeckPaths paths,
+		ConnectEndpoints endpoints,
 		HttpClient http,
 		bool ownsClient,
 		ILogger logger)
 	{
 		_sessionService = sessionService;
 		_directory = Path.Combine(paths.DataRootDirectory, DirectoryName);
+		_endpoints = endpoints;
 		_http = http;
 		_ownsClient = ownsClient;
 		_logger = logger.ForContext<ConnectAvatarCache>();
@@ -330,9 +335,9 @@ public sealed partial class ConnectAvatarCache : IConnectAvatarCache, IDisposabl
 		return _sessionService.Current.Account?.PictureUrl is { } url && IsTrusted(url) ? url : null;
 	}
 
-	private static bool IsTrusted(string? pictureUrl)
+	private bool IsTrusted(string? pictureUrl)
 	{
-		return ConnectAssetUrls.IsTrusted(pictureUrl);
+		return ConnectAssetUrls.IsTrusted(_endpoints, pictureUrl);
 	}
 
 	private static string Hash(byte[] value)

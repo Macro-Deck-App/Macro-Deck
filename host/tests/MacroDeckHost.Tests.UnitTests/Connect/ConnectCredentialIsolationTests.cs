@@ -58,6 +58,7 @@ public class ConnectCredentialIsolationTests
 
 		_provider = services.BuildServiceProvider();
 		_store = new SecretServiceConnectCredentialStore(_provider.GetRequiredService<IServiceScopeFactory>(),
+			ConnectEndpoints.Production,
 			Log.Logger);
 	}
 
@@ -88,6 +89,21 @@ public class ConnectCredentialIsolationTests
 		{
 			Assert.That(await _store.Load(), Is.Null);
 			Assert.That(FilesContaining(marker), Is.Empty);
+		});
+	}
+
+	[Test]
+	public async Task A_credential_is_only_loaded_for_the_issuer_that_saved_it()
+	{
+		await _store.Save(new ConnectCredential(Marker(), "sub-1", "Ada", null, DateTimeOffset.UnixEpoch));
+		var other = new SecretServiceConnectCredentialStore(_provider.GetRequiredService<IServiceScopeFactory>(),
+			new ConnectEndpoints("https://auth.test", "client-1"),
+			Log.Logger);
+
+		await Assert.MultipleAsync(async () =>
+		{
+			Assert.That(await other.Load(), Is.Null);
+			Assert.That(ConnectSecretRows(), Is.Zero);
 		});
 	}
 

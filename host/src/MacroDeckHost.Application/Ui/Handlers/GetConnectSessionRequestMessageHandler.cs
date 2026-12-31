@@ -10,13 +10,16 @@ public sealed class GetConnectSessionRequestMessageHandler
 {
 	private readonly IConnectSessionService _sessionService;
 	private readonly IConnectAvatarCache _avatarCache;
+	private readonly ConnectEndpoints _endpoints;
 
 	public GetConnectSessionRequestMessageHandler(
 		IConnectSessionService sessionService,
-		IConnectAvatarCache avatarCache)
+		IConnectAvatarCache avatarCache,
+		ConnectEndpoints endpoints)
 	{
 		_sessionService = sessionService;
 		_avatarCache = avatarCache;
+		_endpoints = endpoints;
 	}
 
 	// Must never trigger a refresh: this handler only reads the current snapshot. Refreshing here would
@@ -49,7 +52,7 @@ public sealed class GetConnectSessionRequestMessageHandler
 			LastSuccessfulRefreshUtc = snapshot.LastSuccessfulRefreshUtc,
 			Message = snapshot.Message,
 			SignInFailure = snapshot.SignInFailure is { } failure ? CamelCase(failure.ToString()) : null,
-			AccountManagementUrl = ConnectEndpoints.AccountManagementUrl
+			AccountManagementUrl = _endpoints.AccountManagementUrl
 		});
 	}
 

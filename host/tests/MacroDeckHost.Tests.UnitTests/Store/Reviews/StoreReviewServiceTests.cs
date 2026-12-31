@@ -26,7 +26,12 @@ internal sealed class StoreReviewServiceTests
 		_packages.Listed.Add(PackageId);
 		_session = new FakeConnectSessionService { Current = FakeConnectSessionService.SignedIn(null) };
 		_time = new FakeTimeProvider();
-		_service = new StoreReviewService(_platform, _packages, _session, StorePlatformOptions.Default, _time);
+		_service = new StoreReviewService(_platform,
+			_packages,
+			_session,
+			StorePlatformOptions.Default,
+			ConnectEndpoints.Production,
+			_time);
 	}
 
 	[Test]

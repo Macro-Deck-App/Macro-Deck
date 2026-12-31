@@ -61,7 +61,12 @@ internal sealed class StoreRatingPromptServiceTests
 			new JsonStoreTestInstallationStore(_paths, Serilog.Core.Logger.None),
 			new InstalledPluginSigners());
 		var packages = new StoreOfficialPackages(_catalog, query, _installations, options);
-		var reviews = new StoreReviewService(_platform, packages, _session, StorePlatformOptions.Default, _time);
+		var reviews = new StoreReviewService(_platform,
+			packages,
+			_session,
+			StorePlatformOptions.Default,
+			ConnectEndpoints.Production,
+			_time);
 		_prompt = new StoreRatingPromptService(packages,
 			query,
 			_installations,

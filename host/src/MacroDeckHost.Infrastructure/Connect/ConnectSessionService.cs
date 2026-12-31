@@ -33,6 +33,7 @@ public sealed class ConnectSessionService : IConnectSessionService, IAsyncDispos
 		new(RefreshResult.Rejected, null, "No Macro Deck Connect account is signed in.");
 
 	private readonly IConnectIdentityClient _identityClient;
+	private readonly ConnectEndpoints _endpoints;
 	private readonly IConnectCredentialStore _store;
 	private readonly ConnectTokenPersister _persister;
 	private readonly ConnectSignInFlow _signInFlow;
@@ -63,6 +64,7 @@ public sealed class ConnectSessionService : IConnectSessionService, IAsyncDispos
 
 	public ConnectSessionService(
 		IConnectIdentityClient identityClient,
+		ConnectEndpoints endpoints,
 		IConnectCredentialStore store,
 		ConnectTokenPersister persister,
 		ConnectSignInFlow signInFlow,
@@ -73,6 +75,7 @@ public sealed class ConnectSessionService : IConnectSessionService, IAsyncDispos
 		Func<TimeSpan, TimeSpan>? jitter = null)
 	{
 		_identityClient = identityClient;
+		_endpoints = endpoints;
 		_store = store;
 		_persister = persister;
 		_signInFlow = signInFlow;
@@ -424,7 +427,7 @@ public sealed class ConnectSessionService : IConnectSessionService, IAsyncDispos
 		try
 		{
 			var response = await _identityClient.Refresh(observed.RefreshToken, cancellationToken);
-			var claims = ConnectIdTokenReader.Read(response.IdToken, null, _timeProvider);
+			var claims = ConnectIdTokenReader.Read(response.IdToken, _endpoints, null, _timeProvider);
 			var now = _timeProvider.GetUtcNow();
 			var rotated = new ConnectCredential(response.RefreshToken,
 				claims.Subject,

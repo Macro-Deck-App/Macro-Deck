@@ -1,3 +1,4 @@
+using MacroDeckHost.Application.Connect;
 using MacroDeckHost.Infrastructure.Connect;
 using MacroDeckHost.Tests.UnitTests.Auth;
 using Serilog;
@@ -21,6 +22,7 @@ internal sealed class ConnectTestHarness : IAsyncDisposable
 		SignInDelayHandler = (_, ct) => Task.Delay(Timeout.Infinite,
 			CancellationTokenSource.CreateLinkedTokenSource(ct, _parked.Token).Token);
 		Flow = new ConnectSignInFlow(Identity,
+			ConnectEndpoints.Production,
 			Time,
 			Log.Logger,
 			(span, ct) => SignInDelayHandler(span, ct));
@@ -58,6 +60,7 @@ internal sealed class ConnectTestHarness : IAsyncDisposable
 	public ConnectSessionService CreateService()
 	{
 		var service = new ConnectSessionService(Identity,
+			ConnectEndpoints.Production,
 			Store,
 			Persister,
 			Flow,

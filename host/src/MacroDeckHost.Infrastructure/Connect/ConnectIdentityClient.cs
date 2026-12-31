@@ -16,25 +16,28 @@ public sealed class ConnectIdentityClient : IConnectIdentityClient, IDisposable
 
 	private readonly HttpClient _http;
 	private readonly bool _ownsClient;
+	private readonly ConnectEndpoints _endpoints;
 
-	public ConnectIdentityClient(IHttpClientFactory httpClientFactory)
+	public ConnectIdentityClient(IHttpClientFactory httpClientFactory, ConnectEndpoints endpoints)
 	{
 		_http = httpClientFactory.CreateClient(HttpClientName);
 		_ownsClient = false;
+		_endpoints = endpoints;
 	}
 
-	internal ConnectIdentityClient(HttpMessageHandler handler)
+	internal ConnectIdentityClient(HttpMessageHandler handler, ConnectEndpoints endpoints)
 	{
 		_http = new HttpClient(handler, false) { Timeout = TimeSpan.FromSeconds(15) };
 		_ownsClient = true;
+		_endpoints = endpoints;
 	}
 
 	public async Task<ConnectDeviceAuthorization> RequestDeviceAuthorization(CancellationToken cancellationToken)
 	{
-		using var response = await Post(ConnectEndpoints.DeviceAuthorizationEndpoint,
+		using var response = await Post(_endpoints.DeviceAuthorizationEndpoint,
 			new Dictionary<string, string>(StringComparer.Ordinal)
 			{
-				["client_id"] = ConnectEndpoints.ClientId, ["scope"] = ConnectEndpoints.Scope
+				["client_id"] = _endpoints.ClientId, ["scope"] = ConnectEndpoints.Scope
 			},
 			cancellationToken);
 
@@ -50,7 +53,7 @@ public sealed class ConnectIdentityClient : IConnectIdentityClient, IDisposable
 
 		var deviceCode = ReadString(root, "device_code");
 		var userCode = ReadString(root, "user_code");
-		var verificationUri = ReadUri(root, "verification_uri");
+		var verificationUri = ReadVerificationUri(root, "verification_uri");
 
 		if (deviceCode is null || userCode is null || verificationUri is null)
 		{
@@ -60,7 +63,7 @@ public sealed class ConnectIdentityClient : IConnectIdentityClient, IDisposable
 		return new ConnectDeviceAuthorization(deviceCode,
 			userCode,
 			verificationUri,
-			ReadUri(root, "verification_uri_complete") ?? verificationUri,
+			ReadVerificationUri(root, "verification_uri_complete") ?? verificationUri,
 			TimeSpan.FromSeconds(ReadInt(root, "expires_in") ?? 900),
 			TimeSpan.FromSeconds(ReadInt(root, "interval") ?? 5));
 	}
@@ -69,12 +72,12 @@ public sealed class ConnectIdentityClient : IConnectIdentityClient, IDisposable
 		string deviceCode,
 		CancellationToken cancellationToken)
 	{
-		using var response = await Post(ConnectEndpoints.TokenEndpoint,
+		using var response = await Post(_endpoints.TokenEndpoint,
 			new Dictionary<string, string>(StringComparer.Ordinal)
 			{
 				["grant_type"] = ConnectEndpoints.DeviceCodeGrantType,
 				["device_code"] = deviceCode,
-				["client_id"] = ConnectEndpoints.ClientId
+				["client_id"] = _endpoints.ClientId
 			},
 			cancellationToken);
 
@@ -113,12 +116,12 @@ public sealed class ConnectIdentityClient : IConnectIdentityClient, IDisposable
 
 	public async Task<ConnectTokenResponse> Refresh(string refreshToken, CancellationToken cancellationToken)
 	{
-		using var response = await Post(ConnectEndpoints.TokenEndpoint,
+		using var response = await Post(_endpoints.TokenEndpoint,
 			new Dictionary<string, string>(StringComparer.Ordinal)
 			{
 				["grant_type"] = "refresh_token",
 				["refresh_token"] = refreshToken,
-				["client_id"] = ConnectEndpoints.ClientId
+				["client_id"] = _endpoints.ClientId
 			},
 			cancellationToken);
 		var body = await ReadBody(response, cancellationToken);
@@ -142,12 +145,12 @@ public sealed class ConnectIdentityClient : IConnectIdentityClient, IDisposable
 
 	public async Task Revoke(string refreshToken, CancellationToken cancellationToken)
 	{
-		using var response = await Post(ConnectEndpoints.RevokeEndpoint,
+		using var response = await Post(_endpoints.RevokeEndpoint,
 			new Dictionary<string, string>(StringComparer.Ordinal)
 			{
 				["token"] = refreshToken,
 				["token_type_hint"] = "refresh_token",
-				["client_id"] = ConnectEndpoints.ClientId
+				["client_id"] = _endpoints.ClientId
 			},
 			cancellationToken);
 
@@ -301,13 +304,18 @@ public sealed class ConnectIdentityClient : IConnectIdentityClient, IDisposable
 		}
 	}
 
-	private static Uri? ReadUri(JsonElement root, string name)
+	private Uri? ReadVerificationUri(JsonElement root, string name)
 	{
 		return ReadString(root, name) is { Length: > 0 } value
 			&& Uri.TryCreate(value, UriKind.Absolute, out var uri)
-			&& uri.Scheme == Uri.UriSchemeHttps
+			&& (uri.Scheme == Uri.UriSchemeHttps || uri.IsLoopback && HasSchemeOfIssuer(uri))
 				? uri
 				: null;
+	}
+
+	private bool HasSchemeOfIssuer(Uri uri)
+	{
+		return uri.Scheme == new Uri(_endpoints.Issuer).Scheme;
 	}
 
 	private static string? ReadString(JsonElement root, string name)

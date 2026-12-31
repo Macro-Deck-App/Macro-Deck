@@ -17,7 +17,11 @@ public static class ConnectIdTokenReader
 
 	// Display-only claims trusted through the direct TLS channel to the token endpoint, so no JWKS check.
 	// Any decision taken off them (role gate, entitlement) makes JWKS validation required (ADR 0054).
-	public static ConnectIdTokenClaims Read(string idToken, string? expectedNonce, TimeProvider timeProvider)
+	public static ConnectIdTokenClaims Read(
+		string idToken,
+		ConnectEndpoints endpoints,
+		string? expectedNonce,
+		TimeProvider timeProvider)
 	{
 		JsonWebToken token;
 		try
@@ -29,13 +33,13 @@ public static class ConnectIdTokenReader
 			throw new ConnectAuthTransientException("Macro Deck Connect returned an unreadable id token.", ex);
 		}
 
-		if (!IssuerMatches(token.Issuer))
+		if (!IssuerMatches(token.Issuer, endpoints.Issuer))
 		{
 			throw new ConnectAuthTransientException(
-				$"The id token was issued by {token.Issuer} instead of {ConnectEndpoints.Issuer}.");
+				$"The id token was issued by {token.Issuer} instead of {endpoints.Issuer}.");
 		}
 
-		if (!token.Audiences.Contains(ConnectEndpoints.ClientId, StringComparer.Ordinal))
+		if (!token.Audiences.Contains(endpoints.ClientId, StringComparer.Ordinal))
 		{
 			throw new ConnectAuthTransientException("The id token was not issued for this client.");
 		}
@@ -65,11 +69,11 @@ public static class ConnectIdTokenReader
 			ReadClaim(token, CreatorUsernameClaim));
 	}
 
-	private static bool IssuerMatches(string? issuer)
+	private static bool IssuerMatches(string? issuer, string expected)
 	{
 		return issuer is not null
 			&& string.Equals(issuer.TrimEnd('/'),
-				ConnectEndpoints.Issuer.TrimEnd('/'),
+				expected.TrimEnd('/'),
 				StringComparison.OrdinalIgnoreCase);
 	}
 

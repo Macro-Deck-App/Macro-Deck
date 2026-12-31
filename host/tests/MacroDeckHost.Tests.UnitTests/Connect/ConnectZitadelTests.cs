@@ -7,6 +7,8 @@ namespace MacroDeckHost.Tests.UnitTests.Connect;
 
 public class ConnectZitadelTests
 {
+	private static readonly ConnectEndpoints _otherIssuer = new("https://auth.test", "client-1");
+
 	private const string ProjectId = "390578110567413087";
 	private const string Picture = "https://auth.macro-deck.app/assets/v1/org-1/users/user-1/avatar";
 
@@ -17,7 +19,8 @@ public class ConnectZitadelTests
 	{
 		using var client = Client(new StubHandler(HttpStatusCode.BadRequest, Error("invalid_request", key)));
 
-		await Assert.ThrowsAsync<ConnectAuthRejectedException>(() => client.Refresh("refresh-1", CancellationToken.None));
+		await Assert.ThrowsAsync<ConnectAuthRejectedException>(()
+			=> client.Refresh("refresh-1", CancellationToken.None));
 	}
 
 	[TestCase(HttpStatusCode.BadRequest, "invalid_request", "Errors.Internal")]
@@ -27,7 +30,8 @@ public class ConnectZitadelTests
 	{
 		using var client = Client(new StubHandler(status, Error(error, key)));
 
-		await Assert.ThrowsAsync<ConnectAuthTransientException>(() => client.Refresh("refresh-1", CancellationToken.None));
+		await Assert.ThrowsAsync<ConnectAuthTransientException>(()
+			=> client.Refresh("refresh-1", CancellationToken.None));
 	}
 
 	[Test]
@@ -37,13 +41,13 @@ public class ConnectZitadelTests
 			"Ada Lovelace",
 			Picture,
 			"ada",
-			audiences: [ConnectEndpoints.ClientId, ProjectId]);
+			audiences: [ConnectEndpoints.Production.ClientId, ProjectId]);
 		var handler = new StubHandler(HttpStatusCode.OK,
 			$$"""{"access_token":"access-2","token_type":"Bearer","refresh_token":"refresh-2","expires_in":43199,"id_token":"{{idToken}}"}""");
 		using var client = Client(handler);
 
 		var tokens = await client.Refresh("refresh-1", CancellationToken.None);
-		var claims = ConnectIdTokenReader.Read(tokens.IdToken, null, TimeProvider.System);
+		var claims = ConnectIdTokenReader.Read(tokens.IdToken, ConnectEndpoints.Production, null, TimeProvider.System);
 
 		Assert.Multiple(() =>
 		{
@@ -86,7 +90,7 @@ public class ConnectZitadelTests
 		var idToken = ConnectJwt.Create("user-1", audiences: [ProjectId]);
 
 		Assert.Throws<ConnectAuthTransientException>(() =>
-			ConnectIdTokenReader.Read(idToken, null, TimeProvider.System));
+			ConnectIdTokenReader.Read(idToken, ConnectEndpoints.Production, null, TimeProvider.System));
 	}
 
 	[Test]
@@ -95,12 +99,69 @@ public class ConnectZitadelTests
 		var idToken = ConnectJwt.Create("user-1", issuer: "https://accounts.macro-deck.app/");
 
 		Assert.Throws<ConnectAuthTransientException>(() =>
-			ConnectIdTokenReader.Read(idToken, null, TimeProvider.System));
+			ConnectIdTokenReader.Read(idToken, ConnectEndpoints.Production, null, TimeProvider.System));
 	}
 
-	private static ConnectIdentityClient Client(StubHandler handler)
+	[Test]
+	public async Task Every_sign_in_request_goes_to_the_configured_issuer_and_client()
 	{
-		return new ConnectIdentityClient(handler);
+		var handler = new StubHandler(HttpStatusCode.OK,
+			$$"""{"device_code":"device-1","user_code":"DKDK-LSVH","verification_uri":"https://auth.test/device","access_token":"access-2","refresh_token":"refresh-2","id_token":"{{ConnectJwt.Create("user-1")}}"}""");
+		using var client = Client(handler, _otherIssuer);
+
+		await client.RequestDeviceAuthorization(CancellationToken.None);
+		await client.PollDeviceToken("device-1", CancellationToken.None);
+		await client.Refresh("refresh-1", CancellationToken.None);
+		await client.Revoke("refresh-1", CancellationToken.None);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(handler.Uris,
+				Is.EqualTo(new[]
+				{
+					"https://auth.test/oauth/v2/device_authorization", "https://auth.test/oauth/v2/token",
+					"https://auth.test/oauth/v2/token", "https://auth.test/oauth/v2/revoke"
+				}));
+			Assert.That(handler.Bodies, Has.All.Contains("client_id=client-1"));
+		});
+	}
+
+	[Test]
+	public void A_production_id_token_is_refused_by_another_issuer()
+	{
+		var idToken = ConnectJwt.Create("user-1", audiences: ["client-1"]);
+
+		Assert.Throws<ConnectAuthTransientException>(() =>
+			ConnectIdTokenReader.Read(idToken, _otherIssuer, null, TimeProvider.System));
+	}
+
+	[TestCase("http://localhost:8080", "http://localhost:8080/device", true)]
+	[TestCase("https://auth.test", "http://localhost:8080/device", false)]
+	[TestCase("http://localhost:8080", "http://auth.test/device", false)]
+	public async Task An_unencrypted_verification_link_is_only_taken_from_an_issuer_on_this_machine(
+		string issuer,
+		string verificationUri,
+		bool accepted)
+	{
+		var handler = new StubHandler(HttpStatusCode.OK,
+			$$"""{"device_code":"device-1","user_code":"DKDK-LSVH","verification_uri":"{{verificationUri}}"}""");
+		using var client = Client(handler, new ConnectEndpoints(issuer, "client-1"));
+
+		if (accepted)
+		{
+			var authorization = await client.RequestDeviceAuthorization(CancellationToken.None);
+			Assert.That(authorization.VerificationUri, Is.EqualTo(new Uri(verificationUri)));
+		}
+		else
+		{
+			await Assert.ThrowsAsync<ConnectAuthTransientException>(() =>
+				client.RequestDeviceAuthorization(CancellationToken.None));
+		}
+	}
+
+	private static ConnectIdentityClient Client(StubHandler handler, ConnectEndpoints? endpoints = null)
+	{
+		return new ConnectIdentityClient(handler, endpoints ?? ConnectEndpoints.Production);
 	}
 
 	private static string Error(string error, string description)

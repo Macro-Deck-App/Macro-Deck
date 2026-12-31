@@ -16,6 +16,7 @@ public sealed class StoreReviewAvatarProxy : IStoreReviewAvatarProxy, IDisposabl
 
 	private readonly HttpClient _http;
 	private readonly bool _ownsClient;
+	private readonly ConnectEndpoints _endpoints;
 	private readonly TimeProvider _timeProvider;
 	private readonly ILogger _logger;
 	private readonly Lock _sync = new();
@@ -26,20 +27,34 @@ public sealed class StoreReviewAvatarProxy : IStoreReviewAvatarProxy, IDisposabl
 
 	private long _cachedBytes;
 
-	public StoreReviewAvatarProxy(IHttpClientFactory httpClientFactory, TimeProvider timeProvider, ILogger logger)
-		: this(httpClientFactory.CreateClient(HttpClientName), false, timeProvider, logger)
+	public StoreReviewAvatarProxy(
+		IHttpClientFactory httpClientFactory,
+		ConnectEndpoints endpoints,
+		TimeProvider timeProvider,
+		ILogger logger)
+		: this(httpClientFactory.CreateClient(HttpClientName), false, endpoints, timeProvider, logger)
 	{
 	}
 
-	internal StoreReviewAvatarProxy(HttpMessageHandler handler, TimeProvider timeProvider, ILogger logger)
-		: this(new HttpClient(handler, false), true, timeProvider, logger)
+	internal StoreReviewAvatarProxy(
+		HttpMessageHandler handler,
+		ConnectEndpoints endpoints,
+		TimeProvider timeProvider,
+		ILogger logger)
+		: this(new HttpClient(handler, false), true, endpoints, timeProvider, logger)
 	{
 	}
 
-	private StoreReviewAvatarProxy(HttpClient http, bool ownsClient, TimeProvider timeProvider, ILogger logger)
+	private StoreReviewAvatarProxy(
+		HttpClient http,
+		bool ownsClient,
+		ConnectEndpoints endpoints,
+		TimeProvider timeProvider,
+		ILogger logger)
 	{
 		_http = http;
 		_ownsClient = ownsClient;
+		_endpoints = endpoints;
 		_timeProvider = timeProvider;
 		_logger = logger.ForContext<StoreReviewAvatarProxy>();
 	}
@@ -54,7 +69,7 @@ public sealed class StoreReviewAvatarProxy : IStoreReviewAvatarProxy, IDisposabl
 
 	public async Task<StoreReviewAvatar?> Fetch(string? sourceUrl, CancellationToken cancellationToken)
 	{
-		if (!ConnectAssetUrls.IsTrusted(sourceUrl))
+		if (!ConnectAssetUrls.IsTrusted(_endpoints, sourceUrl))
 		{
 			return null;
 		}
