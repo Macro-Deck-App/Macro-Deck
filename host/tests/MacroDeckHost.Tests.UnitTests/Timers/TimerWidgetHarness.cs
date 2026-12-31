@@ -123,6 +123,19 @@ internal sealed class TimerWidgetHarness : IAsyncDisposable
 		}
 	}
 
+	// The phase changes before the variables are written and the trigger runs, so only the trigger proves
+	// that a start is complete.
+	public Task CountdownStartedAsync(int starts = 1)
+	{
+		return EventuallyAsync(() =>
+		{
+			lock (Triggers.Calls)
+			{
+				return Triggers.Calls.Count(call => call.Trigger == WidgetTriggerTypes.CountdownStarted) >= starts;
+			}
+		});
+	}
+
 	public static Task QuietPeriodAsync()
 	{
 		return Task.Delay(100);

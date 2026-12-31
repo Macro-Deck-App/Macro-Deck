@@ -27,7 +27,7 @@ public class CountdownAskModeTests
 		await _harness.PressAsync(widget, "tablet");
 		var prompt = _harness.Prompt.Calls.Single();
 		prompt.Answer.SetResult(90);
-		await TimerWidgetHarness.EventuallyAsync(() => _harness.Phase(widget) == TimerWidgetPhase.Running);
+		await _harness.CountdownStartedAsync();
 
 		Assert.Multiple(() =>
 		{
@@ -69,12 +69,12 @@ public class CountdownAskModeTests
 		var widget = await _harness.AddCountdownAsync(ask: true);
 		await _harness.PressAsync(widget, "tablet");
 		_harness.Prompt.Calls[0].Answer.SetResult(30);
-		await TimerWidgetHarness.EventuallyAsync(() => _harness.Phase(widget) == TimerWidgetPhase.Running);
+		await _harness.CountdownStartedAsync();
 		await _harness.HoldAsync(widget, "tablet");
 
 		await _harness.PressAsync(widget, "tablet");
 		_harness.Prompt.Calls[1].Answer.SetResult(5);
-		await TimerWidgetHarness.EventuallyAsync(() => _harness.Phase(widget) == TimerWidgetPhase.Running);
+		await _harness.CountdownStartedAsync(2);
 		await _harness.AdvanceAsync(TimeSpan.FromSeconds(5));
 		await _harness.PressAsync(widget, "tablet");
 		await _harness.AdvanceAsync(TimeSpan.FromSeconds(1));
@@ -95,7 +95,7 @@ public class CountdownAskModeTests
 		var widget = await _harness.AddCountdownAsync(ask: true);
 		await _harness.PressAsync(widget, "tablet");
 		_harness.Prompt.Calls[0].Answer.SetResult(45);
-		await TimerWidgetHarness.EventuallyAsync(() => _harness.Phase(widget) == TimerWidgetPhase.Running);
+		await _harness.CountdownStartedAsync();
 		await _harness.HoldAsync(widget);
 
 		await _harness.PressAsync(widget, deviceId: Guid.NewGuid());
@@ -136,7 +136,7 @@ public class CountdownAskModeTests
 		var phone = _harness.Prompt.Calls[0];
 		var tablet = _harness.Prompt.Calls[1];
 		tablet.Answer.SetResult(60);
-		await TimerWidgetHarness.EventuallyAsync(() => _harness.Phase(widget) == TimerWidgetPhase.Running);
+		await _harness.CountdownStartedAsync();
 		phone.Answer.TrySetResult(600);
 		await TimerWidgetHarness.QuietPeriodAsync();
 

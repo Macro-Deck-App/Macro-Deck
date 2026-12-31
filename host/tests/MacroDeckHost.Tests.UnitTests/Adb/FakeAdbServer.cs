@@ -45,15 +45,16 @@ internal sealed class FakeAdbServer : IAsyncDisposable
 	public async ValueTask DisposeAsync()
 	{
 		await _stopping.CancelAsync();
-		_listener.Stop();
 		try
 		{
 			await _accepting;
 		}
-		catch (Exception ex) when (ex is OperationCanceledException or SocketException or ObjectDisposedException)
+		catch (Exception ex) when (ex is OperationCanceledException or SocketException)
 		{
 		}
 
+		// Only after the loop ended: accepting on a stopped listener throws an InvalidOperationException.
+		_listener.Stop();
 		_stopping.Dispose();
 	}
 
