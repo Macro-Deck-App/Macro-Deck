@@ -48,7 +48,7 @@
     <PackageVersion Include="Serilog.Sinks.File" Version="7.0.0" />
     <!-- macrodeck-plugin CLI (sdk/src/MacroDeck.Plugin.Cli). 2.0.11 is the current GA release - the
          betas this repository does not target have a materially different SetAction/Option<T> API. -->
-    <PackageVersion Include="System.CommandLine" Version="2.0.16" />
+    <PackageVersion Include="System.CommandLine" Version="3.0.1" />
     <!-- DPAPI for the Windows key-ring KEK. Not part of the shared framework on any platform, so it
          has to come from a package even though the API is Windows-only. -->
     <PackageVersion Include="System.Security.Cryptography.ProtectedData" Version="11.0.1" />
