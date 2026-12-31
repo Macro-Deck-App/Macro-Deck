@@ -12,7 +12,7 @@ env:
   DOTNET_VERSION: 11.0.101
   # The Angular CLI declares a node floor of 22.22.3, and a bare major can resolve below it.
   NODE_VERSION: '^22.22.3'
-  RUST_TOOLCHAIN: '1.99.1'
+  RUST_TOOLCHAIN: '1.100.1'
   BUILD_CHANNEL: Production
   # Its own identifier keeps the smoke build's config dir and single-instance lock apart from an
   # installed Macro Deck on the same machine.
