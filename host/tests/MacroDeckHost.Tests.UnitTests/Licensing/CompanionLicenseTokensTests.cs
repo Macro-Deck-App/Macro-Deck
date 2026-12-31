@@ -45,7 +45,7 @@ internal sealed class CompanionLicenseTokensTests
 		var tokens = Create();
 
 		Assert.That(tokens.VerificationAvailable, Is.False);
-		Assert.ThrowsAsync<CompanionLicenseVerificationUnavailableException>(()
+		await Assert.ThrowsAsync<CompanionLicenseVerificationUnavailableException>(()
 			=> tokens.VerifyAsync(License(), false));
 		Assert.That(await tokens.VerifyAsync("", false), Is.Null);
 		Assert.That(await tokens.VerifyAsync(null, false), Is.Null);
@@ -80,7 +80,7 @@ internal sealed class CompanionLicenseTokensTests
 
 		_keys.BreakCreatedKeys();
 		_keys.Available = false;
-		Assert.ThrowsAsync<CompanionLicenseVerificationUnavailableException>(()
+		await Assert.ThrowsAsync<CompanionLicenseVerificationUnavailableException>(()
 			=> tokens.VerifyAsync(License(), false));
 
 		_keys.Available = true;

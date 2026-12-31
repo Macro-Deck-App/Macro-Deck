@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Text.Json;
 using MacroDeckHost.Integrations.Twitch.Auth;
 using MacroDeckHost.Integrations.Twitch.Connections;
+using Microsoft.Extensions.Logging.Abstractions;
 using Serilog;
 using TwitchLib.Api;
 using TwitchLib.Api.Core;
@@ -12,11 +13,13 @@ using TwitchLib.Api.Helix.Models.Channels.ModifyChannelInformation;
 using TwitchLib.Api.Helix.Models.Channels.SendChatMessage;
 using TwitchLib.Api.Helix.Models.Channels.StartCommercial;
 using TwitchLib.Api.Helix.Models.Chat;
+using TwitchLib.Api.Helix.Models.Chat.Announcement;
 using TwitchLib.Api.Helix.Models.ChannelPoints.UpdateCustomRewardRedemptionStatus;
 using TwitchLib.Api.Helix.Models.Moderation.BanUser;
 using TwitchLib.Api.Helix.Models.Polls.CreatePoll;
 using TwitchLib.Api.Helix.Models.Predictions.CreatePrediction;
 using TwitchLib.Api.Helix.Models.Streams.CreateStreamMarker;
+using TwitchLib.Api.Helix.Models.Subscriptions;
 using ChatSettingsRequest = TwitchLib.Api.Helix.Models.Chat.ChatSettings.ChatSettings;
 
 namespace MacroDeckHost.Integrations.Twitch.Protocol;
@@ -27,7 +30,7 @@ internal sealed class TwitchHelixClient : ITwitchHelixClient
 
 	private static readonly TimeSpan _rateLimitBackoff = TimeSpan.FromSeconds(2);
 
-	private static readonly TwitchHttpClient _sharedHttp = new();
+	private static readonly TwitchHttpClient _sharedHttp = new(NullLogger<TwitchHttpClient>.Instance);
 
 	private readonly TwitchAPI _api;
 	private readonly TwitchTokenProvider _tokens;
@@ -145,9 +148,13 @@ internal sealed class TwitchHelixClient : ITwitchHelixClient
 	{
 		return CallAsync(async token =>
 			{
-				var response = await _api.Helix.Subscriptions.GetBroadcasterSubscriptionsAsync(broadcasterId,
-					1,
-					accessToken: token);
+				var response = await _api.Helix.Subscriptions.GetBroadcasterSubscriptionsAsync(
+					new GetBroadcasterSubscriptionsRequest
+					{
+						BroadcasterId = broadcasterId,
+						First = 1
+					},
+					token);
 
 				return new TwitchSubscriberInfo(response?.Total, response?.Points);
 			},
@@ -306,8 +313,11 @@ internal sealed class TwitchHelixClient : ITwitchHelixClient
 			{
 				await _api.Helix.Chat.SendChatAnnouncementAsync(broadcasterId,
 					moderatorId,
-					message,
-					ParseAnnouncementColor(color),
+					new SendChatAnnouncementRequest
+					{
+						Message = message,
+						Color = ParseAnnouncementColor(color)
+					},
 					token);
 
 				return true;

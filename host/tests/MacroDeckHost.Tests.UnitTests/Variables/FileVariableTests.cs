@@ -361,7 +361,7 @@ public class FileVariableTests
 			}
 		};
 
-		Assert.ThrowsAsync<InvalidOperationException>(() => _service.SetValue(id, 5m));
+		await Assert.ThrowsAsync<InvalidOperationException>(() => _service.SetValue(id, 5m));
 		await _synchronizer.WhenIdleAsync();
 		await ChangeFileExternally(_filePath, "9");
 

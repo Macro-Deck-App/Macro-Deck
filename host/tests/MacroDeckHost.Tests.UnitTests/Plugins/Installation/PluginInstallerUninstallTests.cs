@@ -230,7 +230,7 @@ internal sealed class PluginInstallerUninstallTests
 		await Install(BuildArtifact());
 
 		PluginInstallResult? result = null;
-		Assert.DoesNotThrowAsync(async () =>
+		await Assert.DoesNotThrowAsync(async () =>
 			result = await _installer.Uninstall(PluginId, new PluginUninstallRequest()));
 
 		Assert.That(result!.Success, Is.True, result.ErrorMessage);

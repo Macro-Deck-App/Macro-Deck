@@ -288,7 +288,7 @@ internal sealed class HomeAssistantCalendarTests
 		_http.Respond("/api/calendars/calendar.holidays", "[]");
 		var accountId = await InitializeAsync("http://homeassistant.local:8123");
 
-		Assert.ThrowsAsync<HttpRequestException>(() => ReadEventsAsync(accountId));
+		await Assert.ThrowsAsync<HttpRequestException>(() => ReadEventsAsync(accountId));
 		Assert.That(_http.Requests, Has.None.Contains("calendar.holidays"));
 	}
 

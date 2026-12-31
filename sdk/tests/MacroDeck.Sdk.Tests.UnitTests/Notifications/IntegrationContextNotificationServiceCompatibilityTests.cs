@@ -12,13 +12,13 @@ namespace MacroDeck.Sdk.Tests.UnitTests.Notifications;
 public class IntegrationContextNotificationServiceCompatibilityTests
 {
 	[Test]
-	public void A_context_written_before_the_notification_service_existed_still_builds_and_reports_it_unsupported()
+	public async Task A_context_written_before_the_notification_service_existed_still_builds_and_reports_it_unsupported()
 	{
 		IIntegrationContext context = new ContextWrittenBeforeNotificationService();
 
-		var show = Assert.ThrowsAsync<NotificationException>(() =>
+		var show = await Assert.ThrowsAsync<NotificationException>(() =>
 			context.NotificationService.ShowAsync(new NotificationOptions { Title = "Hello" }));
-		var ask = Assert.ThrowsAsync<NotificationException>(() =>
+		var ask = await Assert.ThrowsAsync<NotificationException>(() =>
 			context.NotificationService.ShowForResultAsync(new NotificationOptions { Title = "Hello" }));
 
 		Assert.Multiple(() =>

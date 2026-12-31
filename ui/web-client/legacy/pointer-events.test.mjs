@@ -12,6 +12,10 @@ const POINTER_TYPES = [
 function fixture() {
   const dom = new JSDOM('<!doctype html><body><div id="outer"><button id="target"></button></div></body>');
   const { document } = dom.window;
+  // jsdom ships pointer capture; the engines this shim is for do not.
+  for (const method of ['setPointerCapture', 'releasePointerCapture', 'hasPointerCapture']) {
+    delete dom.window.Element.prototype[method];
+  }
   const uninstall = installPointerEvents(document);
   const seen = [];
   for (const type of POINTER_TYPES) {

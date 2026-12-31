@@ -61,7 +61,7 @@ public class A31VideoStreamProviderFakeTests
 		var context = new FakeVideoStreamProviderContext();
 		await context.RegisterProviderAsync(new Camera("cam"));
 
-		Assert.DoesNotThrowAsync(() => context.UnregisterProviderAsync("never-registered"));
+		await Assert.DoesNotThrowAsync(() => context.UnregisterProviderAsync("never-registered"));
 		Assert.That(context.Providers, Has.Count.EqualTo(1));
 	}
 

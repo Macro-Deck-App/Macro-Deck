@@ -127,7 +127,7 @@ describe('node modifiers', () => {
       expect(overlay).not.toBeNull();
       expect(overlay.style.borderWidth).toBe('3px');
       expect(button.style.getPropertyValue('outline')).toBe('');
-      expect(byId('field').style.getPropertyValue('outline')).toBe('3px solid #ffffff');
+      expect(byId('field').style.getPropertyValue('outline')).toBe('3px solid rgb(255, 255, 255)');
       expect(byId('field').querySelector('.widget-modifier-border')).toBeNull();
     });
 
@@ -142,7 +142,7 @@ describe('node modifiers', () => {
 
       const text = byId('text');
       expect(text.textContent).toBe('two');
-      expect(text.style.getPropertyValue('outline')).toBe('2.4px solid #ffffff');
+      expect(text.style.getPropertyValue('outline')).toBe('2.4px solid rgb(255, 255, 255)');
       expect(text.querySelector('.widget-modifier-border')).toBeNull();
       expect(byId('stack').querySelector(':scope > .widget-modifier-border')).not.toBeNull();
       expect(byId('stack').style.getPropertyValue('outline')).toBe('');
@@ -153,7 +153,7 @@ describe('node modifiers', () => {
         node('ui.list', { modifiers: { borderWidth: { basis: 0.02 }, borderColor: '#ffffff' } }, [node('ui.text', { text: 'row' })], 'list'),
       ]));
 
-      expect(byId('list').style.getPropertyValue('outline')).toBe('2.4px solid #ffffff');
+      expect(byId('list').style.getPropertyValue('outline')).toBe('2.4px solid rgb(255, 255, 255)');
       expect(byId('list').querySelector('.widget-modifier-border')).toBeNull();
     });
 
@@ -254,7 +254,7 @@ describe('node modifiers', () => {
         const overlay = subject.querySelector(':scope > .widget-modifier-border') as HTMLElement | null;
         const overlaid = ['ui.stack', 'ui.button', 'ui.layer', 'ui.transform', 'ui.modifier', 'ui.grid', 'ui.toggle', 'ui.segmented', 'ui.responsive', 'ui.first-fit'].includes(type);
         expect(overlay === null).withContext(`${type} overlay`).toBe(!overlaid);
-        if (!overlaid) expect(subject.style.getPropertyValue('outline')).withContext(type).toBe('1.2px solid #ffffff');
+        if (!overlaid) expect(subject.style.getPropertyValue('outline')).withContext(type).toBe('1.2px solid rgb(255, 255, 255)');
         else expect(overlay?.style.borderWidth).withContext(type).toBe('1.2px');
         expect(subject.style.getPropertyValue('opacity')).withContext(type).toBe('0.4');
         expect(subject.style.getPropertyValue('box-shadow')).withContext(type).toBe('');

@@ -145,7 +145,7 @@ internal sealed class MeldIntegrationTests
 		{
 			Assert.That(_integration.SupportsCatalog, Is.True);
 			Assert.That(_integration.Variables,
-				Has.All.Matches<VariableDefinition>(v => v.Materialization == VariableMaterialization.Eager));
+				Has.All.Matches<VariableDefinition>(v => v!.Materialization == VariableMaterialization.Eager));
 			Assert.That(eagerIds,
 				Has.All.Matches<string?>(id => id!.StartsWith("meld-", StringComparison.Ordinal)),
 				"an eager id that did not carry the prefix would be routed to the catalog");
@@ -264,9 +264,9 @@ internal sealed class MeldIntegrationTests
 	}
 
 	[Test]
-	public void Shutdown_is_safe_without_a_connection()
+	public async Task Shutdown_is_safe_without_a_connection()
 	{
-		Assert.DoesNotThrowAsync(() => _integration.ShutdownAsync());
+		await Assert.DoesNotThrowAsync(() => _integration.ShutdownAsync());
 		Assert.DoesNotThrow(() => _integration.Dispose());
 	}
 
@@ -281,7 +281,7 @@ internal sealed class MeldIntegrationTests
 				[MeldConfigKeys.Port] = "13376"
 			});
 
-		Assert.DoesNotThrowAsync(() => _integration.InitializeAsync(context));
+		await Assert.DoesNotThrowAsync(() => _integration.InitializeAsync(context));
 		Assert.That(_integration.IsInitialized, Is.True);
 		Assert.That((await _integration.ReadAsync("meld-is-connected", CancellationToken.None)).Value,
 			Is.EqualTo(false));

@@ -33,17 +33,17 @@ internal sealed class JiraClientTests
 	[TestCase(HttpStatusCode.BadRequest, JiraFailure.Rejected)]
 	[TestCase(HttpStatusCode.Found, JiraFailure.Incompatible)]
 	[TestCase(HttpStatusCode.ServiceUnavailable, JiraFailure.Unreachable)]
-	public void Http_failures_are_classified(HttpStatusCode status, JiraFailure expected)
+	public async Task Http_failures_are_classified(HttpStatusCode status, JiraFailure expected)
 	{
 		var handler = new RoutingHandler { ["GET /rest/api/3/myself"] = (status, "{}") };
 
-		var exception = Assert.ThrowsAsync<JiraException>(() => Client(handler).GetMyselfAsync(CancellationToken.None));
+		var exception = await Assert.ThrowsAsync<JiraException>(() => Client(handler).GetMyselfAsync(CancellationToken.None));
 
 		Assert.That(exception!.Failure, Is.EqualTo(expected));
 	}
 
 	[Test]
-	public void A_rejected_query_carries_the_reason_jira_gave()
+	public async Task A_rejected_query_carries_the_reason_jira_gave()
 	{
 		var handler = new RoutingHandler
 		{
@@ -51,7 +51,7 @@ internal sealed class JiraClientTests
 				"""{"errorMessages":["Field 'colour' does not exist."],"errors":{}}""")
 		};
 
-		var exception = Assert.ThrowsAsync<JiraException>(()
+		var exception = await Assert.ThrowsAsync<JiraException>(()
 			=> Client(handler).CountAsync("colour = red", CancellationToken.None));
 
 		Assert.Multiple(() =>
@@ -69,9 +69,9 @@ internal sealed class JiraClientTests
 		handler.RetryAfter = TimeSpan.FromSeconds(20);
 		var client = Client(handler, time);
 
-		var first = Assert.ThrowsAsync<JiraException>(() => client.GetMyselfAsync(CancellationToken.None));
+		var first = await Assert.ThrowsAsync<JiraException>(() => client.GetMyselfAsync(CancellationToken.None));
 		handler["GET /rest/api/3/myself"] = (HttpStatusCode.OK, MyselfJson);
-		var second = Assert.ThrowsAsync<JiraException>(() => client.GetMyselfAsync(CancellationToken.None));
+		var second = await Assert.ThrowsAsync<JiraException>(() => client.GetMyselfAsync(CancellationToken.None));
 		var requestsWhileBlocked = handler.Requests.Count;
 		time.Advance(TimeSpan.FromSeconds(21));
 		var myself = await client.GetMyselfAsync(CancellationToken.None);
@@ -87,14 +87,14 @@ internal sealed class JiraClientTests
 	}
 
 	[Test]
-	public void A_site_that_never_answers_times_out()
+	public async Task A_site_that_never_answers_times_out()
 	{
 		var client = new JiraClient(Settings(),
 			new HttpClient(new RoutingHandler { NeverAnswers = true }),
 			TimeSpan.FromMilliseconds(50),
 			TimeProvider.System);
 
-		var exception = Assert.ThrowsAsync<JiraException>(() => client.GetMyselfAsync(CancellationToken.None));
+		var exception = await Assert.ThrowsAsync<JiraException>(() => client.GetMyselfAsync(CancellationToken.None));
 
 		Assert.That(exception!.Failure, Is.EqualTo(JiraFailure.Timeout));
 	}

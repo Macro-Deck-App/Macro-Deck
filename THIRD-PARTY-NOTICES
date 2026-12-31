@@ -14,391 +14,386 @@ graphs of what Macro Deck ships. Do not edit it by hand.
 NuGet packages (Macro Deck host)
 ================================================================================
 
-BouncyCastle.Cryptography
-  License: MIT
-  URL: https://www.bouncycastle.org/stable/nuget/csharp/website
-  Texts: [1]
-
 Cronos
   License: MIT
   URL: https://github.com/HangfireIO/Cronos
-  Texts: [2]
+  Texts: [1]
 
 ExCSS
   License: MIT
   URL: https://github.com/TylerBrinks/ExCSS
-  Texts: [3]
+  Texts: [2]
 
 HarfBuzzSharp
   License: MIT
   URL: https://go.microsoft.com/fwlink/?linkid=868515
-  Texts: [4]
+  Texts: [3]
 
 HarfBuzzSharp.NativeAssets.Linux
   License: MIT
   URL: https://go.microsoft.com/fwlink/?linkid=868515
   Platforms: Linux
-  Texts: [4], [5]
+  Texts: [3], [4]
 
 HarfBuzzSharp.NativeAssets.macOS
   License: MIT
   URL: https://go.microsoft.com/fwlink/?linkid=868515
   Platforms: macOS
-  Texts: [4], [5]
+  Texts: [3], [4]
 
 HarfBuzzSharp.NativeAssets.Win32
   License: MIT
   URL: https://go.microsoft.com/fwlink/?linkid=868515
   Platforms: Windows
-  Texts: [4], [5]
+  Texts: [3], [4]
 
 Humanizer.Core
   License: MIT
   URL: https://github.com/Humanizr/Humanizer
-  Texts: [6]
+  Texts: [5]
 
 Json.More.Net
   License: LicenseRef-OSMF-EULA
   URL: https://github.com/json-everything/json-everything
-  Texts: [7]
+  Texts: [6]
 
 JsonPointer.Net
   License: LicenseRef-OSMF-EULA
   URL: https://github.com/json-everything/json-everything
-  Texts: [7]
+  Texts: [6]
 
 JsonSchema.Net
   License: LicenseRef-OSMF-EULA
   URL: https://github.com/json-everything/json-everything
-  Texts: [7]
+  Texts: [6]
 
 libsodium
   License: ISC
   URL: https://libsodium.org
-  Texts: [8]
+  Texts: [7]
 
 MailKit
   License: MIT
   URL: http://www.mimekit.net
-  Texts: [9]
+  Texts: [8]
 
 Mediator.Abstractions
   License: MIT
   URL: https://github.com/martinothamar/Mediator
-  Texts: [10]
+  Texts: [9]
 
 Microsoft.AspNetCore.Authentication.JwtBearer
   License: MIT
   URL: https://asp.net
-  Texts: [11], [12]
+  Texts: [10], [11]
 
 Microsoft.AspNetCore.OpenApi
   License: MIT
   URL: https://asp.net
-  Texts: [11], [12]
+  Texts: [10], [11]
 
 Microsoft.Bcl.Cryptography
   License: MIT
   URL: https://dot.net
-  Texts: [11], [13]
+  Texts: [10], [12]
 
 Microsoft.Data.Sqlite.Core
   License: MIT
   URL: https://docs.microsoft.com/dotnet/standard/data/sqlite
-  Texts: [11]
+  Texts: [10]
 
 Microsoft.EntityFrameworkCore
   License: MIT
   URL: https://docs.microsoft.com/ef/core
-  Texts: [11]
+  Texts: [10]
 
 Microsoft.EntityFrameworkCore.Abstractions
   License: MIT
   URL: https://docs.microsoft.com/ef/core
-  Texts: [11]
+  Texts: [10]
 
 Microsoft.EntityFrameworkCore.Relational
   License: MIT
   URL: https://docs.microsoft.com/ef/core
-  Texts: [11]
+  Texts: [10]
 
 Microsoft.EntityFrameworkCore.Sqlite.Core
   License: MIT
   URL: https://docs.microsoft.com/ef/core
-  Texts: [11]
+  Texts: [10]
 
 Microsoft.Extensions.AI.Abstractions
   License: MIT
   URL: https://dot.net
-  Texts: [11]
+  Texts: [10]
 
 Microsoft.Extensions.DependencyModel
   License: MIT
   URL: https://dot.net
-  Texts: [11], [13]
+  Texts: [10], [12]
 
 Microsoft.IdentityModel.Abstractions
   License: MIT
   URL: https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet
-  Texts: [11]
+  Texts: [10]
 
 Microsoft.IdentityModel.JsonWebTokens
   License: MIT
   URL: https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet
-  Texts: [11]
+  Texts: [10]
 
 Microsoft.IdentityModel.Logging
   License: MIT
   URL: https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet
-  Texts: [11]
+  Texts: [10]
 
 Microsoft.IdentityModel.Protocols
   License: MIT
   URL: https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet
-  Texts: [11]
+  Texts: [10]
 
 Microsoft.IdentityModel.Protocols.OpenIdConnect
   License: MIT
   URL: https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet
-  Texts: [11]
+  Texts: [10]
 
 Microsoft.IdentityModel.Tokens
   License: MIT
   URL: https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet
-  Texts: [11]
+  Texts: [10]
 
 Microsoft.IO.RecyclableMemoryStream
   License: MIT
   URL: https://github.com/Microsoft/Microsoft.IO.RecyclableMemoryStream
-  Texts: [11]
+  Texts: [10]
 
 Microsoft.OpenApi
   License: MIT
   URL: https://github.com/Microsoft/OpenAPI.NET
-  Texts: [11]
+  Texts: [10]
 
-MimeKit
+MimeKit.Core
   License: MIT
   URL: https://www.mimekit.net
-  Texts: [9]
+  Texts: [8]
 
 ModelContextProtocol
   License: Apache-2.0
   URL: https://csharp.sdk.modelcontextprotocol.io
-  Texts: [14]
+  Texts: [13]
 
 ModelContextProtocol.AspNetCore
   License: Apache-2.0
   URL: https://csharp.sdk.modelcontextprotocol.io
-  Texts: [14]
+  Texts: [13]
 
 ModelContextProtocol.Core
   License: Apache-2.0
   URL: https://csharp.sdk.modelcontextprotocol.io
-  Texts: [14]
+  Texts: [13]
 
 Newtonsoft.Json
   License: MIT
   URL: https://www.newtonsoft.com/json
-  Texts: [15]
+  Texts: [14]
 
 NSec.Cryptography
   License: MIT
   URL: https://nsec.rocks
-  Texts: [16], [17]
+  Texts: [15], [16]
 
 obs-websocket-dotnet
   License: MIT
   URL: https://github.com/BarRaider/obs-websocket-dotnet
-  Texts: [18]
+  Texts: [17]
 
 Scriban
   License: BSD-2-Clause
   URL: https://scriban.github.io
-  Texts: [19]
+  Texts: [18]
 
 Serilog
   License: Apache-2.0
   URL: https://serilog.net
-  Texts: [20]
+  Texts: [19]
 
 Serilog.Extensions.Hosting
   License: Apache-2.0
-  URL: https://github.com/serilog/serilog-extensions-hosting
-  Texts: [21]
+  URL: https://github.com/serilog/serilog/tree/main/src/Serilog.Extensions.Hosting
+  Texts: [20]
 
 Serilog.Extensions.Logging
   License: Apache-2.0
-  URL: https://github.com/serilog/serilog-extensions-logging
-  Texts: [21]
+  URL: https://github.com/serilog/serilog/tree/main/src/Serilog.Extensions.Logging
+  Texts: [20]
 
 Serilog.Sinks.Console
   License: Apache-2.0
   URL: https://github.com/serilog/serilog/tree/main/src/Serilog.Sinks.Console
-  Texts: [22]
+  Texts: [21]
 
 Serilog.Sinks.File
   License: Apache-2.0
-  URL: https://github.com/serilog/serilog-sinks-file
-  Texts: [22]
+  URL: https://github.com/serilog/serilog/tree/main/src/Serilog.Sinks.File
+  Texts: [21]
 
 ShimSkiaSharp
   License: MIT
   URL: https://github.com/wieslawsoltes/Svg.Skia
-  Texts: [23]
+  Texts: [22]
 
 SixLabors.ImageSharp
   License: LicenseRef-SixLabors-Split-1.0
   URL: https://github.com/SixLabors/ImageSharp
-  Texts: [24]
+  Texts: [23]
 
 SkiaSharp
   License: MIT
   URL: https://go.microsoft.com/fwlink/?linkid=868515
-  Texts: [4]
+  Texts: [3]
 
 SkiaSharp.NativeAssets.Linux.NoDependencies
   License: MIT
   URL: https://go.microsoft.com/fwlink/?linkid=868515
   Platforms: Linux
-  Texts: [4], [5]
+  Texts: [3], [4]
 
 SkiaSharp.NativeAssets.macOS
   License: MIT
   URL: https://go.microsoft.com/fwlink/?linkid=868515
   Platforms: macOS
-  Texts: [4], [5]
+  Texts: [3], [4]
 
 SkiaSharp.NativeAssets.Win32
   License: MIT
   URL: https://go.microsoft.com/fwlink/?linkid=868515
   Platforms: Windows
-  Texts: [4], [5]
+  Texts: [3], [4]
 
 SkiaSharp.Resources
   License: MIT
   URL: https://go.microsoft.com/fwlink/?linkid=868515
-  Texts: [4]
+  Texts: [3]
 
 SkiaSharp.SceneGraph
   License: MIT
   URL: https://go.microsoft.com/fwlink/?linkid=868515
-  Texts: [4]
+  Texts: [3]
 
 SkiaSharp.Skottie
   License: MIT
   URL: https://go.microsoft.com/fwlink/?linkid=868515
-  Texts: [4]
+  Texts: [3]
 
 SoundpadConnector
   License: MIT
   URL: https://github.com/medokin/soundpad-connector
-  Texts: [25]
+  Texts: [24]
 
 SpotifyAPI.Web
   License: MIT
   URL: https://github.com/JohnnyCrazy/SpotifyAPI-NET
-  Texts: [26]
+  Texts: [25]
 
 SQLite
   License: blessing
   URL: https://sqlite.org/copyright.html
-  Texts: [27]
+  Texts: [26]
 
 SQLitePCLRaw.config.e_sqlite3
   License: Apache-2.0
   URL: https://github.com/ericsink/SQLitePCL.raw
-  Texts: [28]
+  Texts: [27]
 
 SQLitePCLRaw.core
   License: Apache-2.0
   URL: https://github.com/ericsink/SQLitePCL.raw
-  Texts: [29]
+  Texts: [28]
 
 SQLitePCLRaw.provider.e_sqlite3
   License: Apache-2.0
   URL: https://github.com/ericsink/SQLitePCL.raw
-  Texts: [29]
+  Texts: [28]
 
 Svg.Animation
   License: MIT
   URL: https://github.com/wieslawsoltes/Svg.Skia
-  Texts: [23]
+  Texts: [22]
 
 Svg.Custom
   License: MS-PL
   URL: https://github.com/wieslawsoltes/Svg.Skia
-  Texts: [30]
+  Texts: [29]
 
 Svg.Model
   License: MIT
   URL: https://github.com/wieslawsoltes/Svg.Skia
-  Texts: [23]
+  Texts: [22]
 
 Svg.SceneGraph
   License: MIT
   URL: https://github.com/wieslawsoltes/Svg.Skia
-  Texts: [23]
+  Texts: [22]
 
 Svg.Skia
   License: MIT
   URL: https://github.com/wieslawsoltes/Svg.Skia
-  Texts: [23]
+  Texts: [22]
 
 System.IdentityModel.Tokens.Jwt
   License: MIT
   URL: https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet
-  Texts: [11]
+  Texts: [10]
 
 System.Reactive
   License: MIT
   URL: https://github.com/dotnet/reactive
-  Texts: [31]
+  Texts: [30]
 
 System.Security.Cryptography.ProtectedData
   License: MIT
   URL: https://dot.net
-  Texts: [11], [13]
+  Texts: [10], [12]
 
 TwitchLib.Api
   License: MIT
   URL: https://github.com/TwitchLib/TwitchLib.Api
-  Texts: [32]
+  Texts: [31]
 
 TwitchLib.Api.Core
   License: MIT
   URL: https://github.com/TwitchLib/TwitchLib.Api
-  Texts: [32]
+  Texts: [31]
 
 TwitchLib.Api.Core.Enums
   License: MIT
   URL: https://github.com/TwitchLib/TwitchLib.Api
-  Texts: [32]
+  Texts: [31]
 
 TwitchLib.Api.Core.Interfaces
   License: MIT
   URL: https://github.com/TwitchLib/TwitchLib.Api
-  Texts: [32]
+  Texts: [31]
 
 TwitchLib.Api.Core.Models
   License: MIT
   URL: https://github.com/TwitchLib/TwitchLib.Api
-  Texts: [32]
+  Texts: [31]
 
 TwitchLib.Api.Helix
   License: MIT
   URL: https://github.com/TwitchLib/TwitchLib.Api
-  Texts: [32]
+  Texts: [31]
 
 TwitchLib.Api.Helix.Models
   License: MIT
   URL: https://github.com/TwitchLib/TwitchLib.Api
-  Texts: [32]
+  Texts: [31]
 
 Websocket.Client
   License: MIT
   URL: https://github.com/Marfusios/websocket-client
-  Texts: [33]
+  Texts: [32]
 
 ================================================================================
 npm packages (configuration UI and web client)
@@ -407,402 +402,402 @@ npm packages (configuration UI and web client)
 @angular/cdk
   License: MIT
   URL: https://github.com/angular/components
-  Texts: [34]
+  Texts: [33]
 
 @angular/common
   License: MIT
   URL: https://github.com/angular/angular
-  Texts: [35]
+  Texts: [34]
 
 @angular/compiler
   License: MIT
   URL: https://github.com/angular/angular
-  Texts: [35]
+  Texts: [34]
 
 @angular/core
   License: MIT
   URL: https://github.com/angular/angular
-  Texts: [35]
+  Texts: [34]
 
 @angular/forms
   License: MIT
   URL: https://github.com/angular/angular
-  Texts: [35]
+  Texts: [34]
 
 @angular/platform-browser
   License: MIT
   URL: https://github.com/angular/angular
-  Texts: [35]
+  Texts: [34]
 
 @angular/router
   License: MIT
   URL: https://github.com/angular/angular
-  Texts: [35]
+  Texts: [34]
 
 @codemirror/autocomplete
   License: MIT
   URL: https://code.haverbeke.berlin/codemirror/autocomplete
-  Texts: [36]
+  Texts: [35]
 
 @codemirror/commands
   License: MIT
   URL: https://code.haverbeke.berlin/codemirror/commands
-  Texts: [36]
+  Texts: [35]
 
 @codemirror/lang-json
   License: MIT
   URL: https://github.com/codemirror/lang-json
-  Texts: [36]
+  Texts: [35]
 
 @codemirror/language
   License: MIT
   URL: https://code.haverbeke.berlin/codemirror/language
-  Texts: [36]
+  Texts: [35]
 
 @codemirror/lint
   License: MIT
   URL: https://code.haverbeke.berlin/codemirror/lint
-  Texts: [36]
+  Texts: [35]
 
 @codemirror/search
   License: MIT
   URL: https://code.haverbeke.berlin/codemirror/search
-  Texts: [36]
+  Texts: [35]
 
 @codemirror/state
   License: MIT
   URL: https://code.haverbeke.berlin/codemirror/state
-  Texts: [36]
+  Texts: [35]
 
 @codemirror/streamparser
   License: MIT
   URL: https://code.haverbeke.berlin/codemirror/streamparser
-  Texts: [36]
+  Texts: [35]
 
 @codemirror/view
   License: MIT
   URL: https://code.haverbeke.berlin/codemirror/view
-  Texts: [36]
+  Texts: [35]
 
 @hyperjump/json-schema-formats
   License: MIT
   URL: https://github.com/hyperjump-io/json-schema-formats
-  Texts: [37]
+  Texts: [36]
 
 @hyperjump/uri
   License: MIT
   URL: https://github.com/hyperjump-io/uri
-  Texts: [38]
+  Texts: [37]
 
 @lezer/common
   License: MIT
   URL: https://code.haverbeke.berlin/lezer/common
-  Texts: [39]
+  Texts: [38]
 
 @lezer/highlight
   License: MIT
   URL: https://code.haverbeke.berlin/lezer/highlight
-  Texts: [39]
+  Texts: [38]
 
 @lezer/json
   License: MIT
   URL: https://github.com/lezer-parser/json
-  Texts: [40]
+  Texts: [39]
 
 @lezer/lr
   License: MIT
   URL: https://code.haverbeke.berlin/lezer/lr
-  Texts: [39]
+  Texts: [38]
 
 @marijn/find-cluster-break
   License: MIT
   URL: https://code.haverbeke.berlin/marijn/find-cluster-break
-  Texts: [41]
+  Texts: [40]
 
 @sagold/json-pointer
   License: MIT
   URL: https://github.com/sagold/json-pointer
-  Texts: [42]
+  Texts: [41]
 
 @standard-schema/spec
   License: MIT
   URL: https://github.com/standard-schema/standard-schema
-  Texts: [43]
+  Texts: [42]
 
 @ungap/structured-clone
   License: ISC
   URL: https://github.com/ungap/structured-clone
-  Texts: [44]
+  Texts: [43]
 
 abort-controller
   License: MIT
   URL: https://github.com/mysticatea/abort-controller
-  Texts: [45]
+  Texts: [44]
 
 ansi-regex
   License: MIT
   URL: https://github.com/chalk/ansi-regex
-  Texts: [46]
+  Texts: [45]
 
 ansi-styles
   License: MIT
   URL: https://github.com/chalk/ansi-styles
-  Texts: [46]
+  Texts: [45]
 
 camelcase
   License: MIT
   URL: https://github.com/sindresorhus/camelcase
-  Texts: [46]
+  Texts: [45]
 
 cliui
   License: ISC
   URL: http://github.com/yargs/cliui
-  Texts: [47]
+  Texts: [46]
 
 color-convert
   License: MIT
   URL: https://github.com/Qix-/color-convert
-  Texts: [48]
+  Texts: [47]
 
 color-name
   License: MIT
   URL: https://github.com/colorjs/color-name
-  Texts: [49]
+  Texts: [48]
 
 core-js
   License: MIT
   URL: https://github.com/zloirock/core-js
-  Texts: [50]
+  Texts: [49]
 
 crelt
   License: MIT
   URL: https://code.haverbeke.berlin/marijn/crelt
-  Texts: [51]
+  Texts: [50]
 
 decamelize
   License: MIT
   URL: https://github.com/sindresorhus/decamelize
-  Texts: [52]
+  Texts: [51]
 
 dijkstrajs
   License: MIT
   URL: https://github.com/tcort/dijkstrajs
-  Texts: [53]
+  Texts: [52]
 
 emoji-regex
   License: MIT
   URL: https://github.com/mathiasbynens/emoji-regex
-  Texts: [54]
+  Texts: [53]
 
 entities
   License: BSD-2-Clause
   URL: https://github.com/fb55/entities
-  Texts: [55]
+  Texts: [54]
 
 event-target-shim
   License: MIT
   URL: https://github.com/mysticatea/event-target-shim
-  Texts: [56]
+  Texts: [55]
 
 fast-copy
   License: MIT
   URL: https://github.com/planttheidea/fast-copy
-  Texts: [57]
+  Texts: [56]
 
 fast-deep-equal
   License: MIT
   URL: https://github.com/epoberezkin/fast-deep-equal
-  Texts: [58]
+  Texts: [57]
 
 fast-uri
   License: BSD-3-Clause
   URL: https://github.com/fastify/fast-uri
-  Texts: [59]
+  Texts: [58]
 
 find-up
   License: MIT
   URL: https://github.com/sindresorhus/find-up
-  Texts: [46]
+  Texts: [45]
 
 get-caller-file
   License: ISC
   URL: https://github.com/stefanpenner/get-caller-file
-  Texts: [60]
+  Texts: [59]
 
 idn-hostname
   License: MIT
   URL: https://github.com/SorinGFS/idn-hostname
-  Texts: [61]
+  Texts: [60]
 
 is-fullwidth-code-point
   License: MIT
   URL: https://github.com/sindresorhus/is-fullwidth-code-point
-  Texts: [46]
+  Texts: [45]
 
 json-schema-library
   License: MIT
   URL: https://github.com/sagold/json-schema-library
-  Texts: [42]
+  Texts: [41]
 
 locate-path
   License: MIT
   URL: https://github.com/sindresorhus/locate-path
-  Texts: [46]
+  Texts: [45]
 
 marked
   License: MIT
   URL: https://github.com/markedjs/marked
-  Texts: [62]
+  Texts: [61]
 
 p-limit
   License: MIT
   URL: https://github.com/sindresorhus/p-limit
-  Texts: [46]
+  Texts: [45]
 
 p-locate
   License: MIT
   URL: https://github.com/sindresorhus/p-locate
-  Texts: [46]
+  Texts: [45]
 
 p-try
   License: MIT
   URL: https://github.com/sindresorhus/p-try
-  Texts: [46]
+  Texts: [45]
 
 parse5
   License: MIT
   URL: https://github.com/inikulin/parse5
-  Texts: [63]
+  Texts: [62]
 
 path-exists
   License: MIT
   URL: https://github.com/sindresorhus/path-exists
-  Texts: [46]
+  Texts: [45]
 
 performance-now
   License: MIT
   URL: https://github.com/braveg1rl/performance-now
-  Texts: [64]
+  Texts: [63]
 
 pngjs
   License: MIT
   URL: https://github.com/lukeapage/pngjs
-  Texts: [65]
+  Texts: [64]
 
 punycode
   License: MIT
   URL: https://github.com/mathiasbynens/punycode.js
-  Texts: [54]
+  Texts: [53]
 
 qrcode
   License: MIT
   URL: https://github.com/soldair/node-qrcode
-  Texts: [66]
+  Texts: [65]
 
 raf
   License: MIT
   URL: https://github.com/chrisdickinson/raf
-  Texts: [67]
+  Texts: [66]
 
 regenerator-runtime
   License: MIT
   URL: https://github.com/facebook/regenerator/tree/main/packages/runtime
-  Texts: [68]
+  Texts: [67]
 
 require-directory
   License: MIT
   URL: https://github.com/troygoode/node-require-directory
-  Texts: [69]
+  Texts: [68]
 
 require-main-filename
   License: ISC
   URL: ssh://git@github.com/yargs/require-main-filename
-  Texts: [70]
+  Texts: [69]
 
 resize-observer-polyfill
   License: MIT
   URL: https://github.com/que-etc/resize-observer-polyfill
-  Texts: [71]
+  Texts: [70]
 
 rxjs
   License: Apache-2.0
   URL: https://github.com/reactivex/rxjs
-  Texts: [72]
+  Texts: [71]
 
 set-blocking
   License: ISC
   URL: https://github.com/yargs/set-blocking
-  Texts: [70]
+  Texts: [69]
 
 string-width
   License: MIT
   URL: https://github.com/sindresorhus/string-width
-  Texts: [46]
+  Texts: [45]
 
 strip-ansi
   License: MIT
   URL: https://github.com/chalk/strip-ansi
-  Texts: [46]
+  Texts: [45]
 
 style-mod
   License: MIT
   URL: https://code.haverbeke.berlin/marijn/style-mod
-  Texts: [73]
+  Texts: [72]
 
 tslib
   License: 0BSD
   URL: https://github.com/Microsoft/tslib
-  Texts: [74]
+  Texts: [73]
 
 uuid
   License: MIT
   URL: https://github.com/uuidjs/uuid
-  Texts: [75]
+  Texts: [74]
 
 valid-url
   License: MIT
   URL: https://github.com/ogt/valid-url
-  Texts: [76]
+  Texts: [75]
 
 w3c-keyname
   License: MIT
   URL: https://github.com/marijnh/w3c-keyname
-  Texts: [77]
+  Texts: [76]
 
 whatwg-fetch
   License: MIT
   URL: https://github.com/github/fetch
-  Texts: [78]
+  Texts: [77]
 
 which-module
   License: ISC
   URL: https://github.com/nexdrew/which-module
-  Texts: [79]
+  Texts: [78]
 
 wrap-ansi
   License: MIT
   URL: https://github.com/chalk/wrap-ansi
-  Texts: [46]
+  Texts: [45]
 
 y18n
   License: ISC
   URL: https://github.com/yargs/y18n
-  Texts: [80]
+  Texts: [79]
 
 yargs
   License: MIT
   URL: https://github.com/yargs/yargs
-  Texts: [81]
+  Texts: [80]
 
 yargs-parser
   License: ISC
   URL: https://github.com/yargs/yargs-parser
-  Texts: [70]
+  Texts: [69]
 
 zod
   License: MIT
   URL: https://github.com/colinhacks/zod
-  Texts: [82]
+  Texts: [81]
 
 ================================================================================
 Rust crates (Macro Deck desktop application)
@@ -812,225 +807,231 @@ adler2
   License: MIT
   Declared: 0BSD OR MIT OR Apache-2.0
   URL: https://github.com/oyvindln/adler2
-  Texts: [83]
+  Texts: [82]
 
 aho-corasick
   License: MIT
   Declared: Unlicense OR MIT
   URL: https://github.com/BurntSushi/aho-corasick
-  Texts: [84], [85]
+  Texts: [83], [84]
 
 alloc-no-stdlib
   License: BSD-3-Clause
   URL: https://github.com/dropbox/rust-alloc-no-stdlib
-  Texts: [86]
+  Texts: [85]
 
 alloc-stdlib
   License: BSD-3-Clause
   URL: https://github.com/dropbox/rust-alloc-no-stdlib
-  Texts: [87]
+  Texts: [86]
 
 anyhow
   License: MIT
   Declared: MIT OR Apache-2.0
   URL: https://github.com/dtolnay/anyhow
-  Texts: [83]
+  Texts: [82]
 
 async-broadcast
   License: MIT
   Declared: MIT OR Apache-2.0
   URL: https://github.com/smol-rs/async-broadcast
   Platforms: Linux
-  Texts: [88]
+  Texts: [87]
 
 async-channel
   License: MIT
   Declared: Apache-2.0 OR MIT
   URL: https://github.com/smol-rs/async-channel
   Platforms: Linux
-  Texts: [83]
+  Texts: [82]
 
 async-executor
   License: MIT
   Declared: Apache-2.0 OR MIT
   URL: https://github.com/smol-rs/async-executor
   Platforms: Linux
-  Texts: [83]
+  Texts: [82]
 
 async-io
   License: MIT
   Declared: Apache-2.0 OR MIT
   URL: https://github.com/smol-rs/async-io
   Platforms: Linux
-  Texts: [83]
+  Texts: [82]
 
 async-lock
   License: MIT
   Declared: Apache-2.0 OR MIT
   URL: https://github.com/smol-rs/async-lock
   Platforms: Linux
-  Texts: [83]
+  Texts: [82]
 
 async-process
   License: MIT
   Declared: Apache-2.0 OR MIT
   URL: https://github.com/smol-rs/async-process
   Platforms: Linux
-  Texts: [83]
+  Texts: [82]
 
 async-signal
   License: MIT
   Declared: Apache-2.0 OR MIT
   URL: https://github.com/smol-rs/async-signal
   Platforms: Linux
-  Texts: [83]
+  Texts: [82]
 
 async-task
   License: MIT
   Declared: Apache-2.0 OR MIT
   URL: https://github.com/smol-rs/async-task
   Platforms: Linux
-  Texts: [83]
+  Texts: [82]
 
 atk
   License: MIT
   URL: https://github.com/gtk-rs/gtk3-rs
   Platforms: Linux
-  Texts: [89]
+  Texts: [88]
 
 atk-sys
   License: MIT
   URL: https://github.com/gtk-rs/gtk3-rs
   Platforms: Linux
-  Texts: [89]
+  Texts: [88]
 
 atomic-waker
   License: MIT
   Declared: Apache-2.0 OR MIT
   URL: https://github.com/smol-rs/atomic-waker
-  Texts: [83], [90]
+  Texts: [82], [89]
 
 base64
   License: MIT
   Declared: MIT OR Apache-2.0
   URL: https://github.com/marshallpierce/rust-base64
-  Texts: [91], [92]
+  Texts: [90], [91]
 
 bit-set
   License: MIT
   Declared: Apache-2.0 OR MIT
   URL: https://github.com/contain-rs/bit-vec
-  Texts: [93]
+  Texts: [92]
 
 bit-vec
   License: MIT
   Declared: Apache-2.0 OR MIT
   URL: https://github.com/contain-rs/bit-vec
-  Texts: [93]
+  Texts: [92]
 
 bitflags
   License: MIT
   Declared: MIT OR Apache-2.0
   URL: https://github.com/bitflags/bitflags
-  Texts: [94]
+  Texts: [93]
 
 block-buffer
   License: MIT
   Declared: MIT OR Apache-2.0
   URL: https://github.com/RustCrypto/utils
-  Texts: [95]
+  Texts: [94]
 
 block2
   License: MIT
   URL: https://github.com/madsmtm/objc2
   Platforms: macOS
-  Texts: [96]
+  Texts: [95]
 
 blocking
   License: MIT
   Declared: Apache-2.0 OR MIT
   URL: https://github.com/smol-rs/blocking
   Platforms: Linux
-  Texts: [83]
+  Texts: [82]
 
 brotli
   License: BSD-3-Clause AND MIT
   URL: https://github.com/dropbox/rust-brotli
-  Texts: [86], [97]
+  Texts: [85], [96]
 
 brotli-decompressor
   License: MIT
   Declared: BSD-3-Clause/MIT
   URL: https://github.com/dropbox/rust-brotli-decompressor
-  Texts: [86]
+  Texts: [85]
 
 bytemuck
   License: MIT
   Declared: Zlib OR Apache-2.0 OR MIT
   URL: https://github.com/Lokathor/bytemuck
-  Texts: [98]
+  Texts: [97]
 
 byteorder-lite
   License: MIT
   Declared: Unlicense OR MIT
   URL: https://github.com/image-rs/byteorder-lite
-  Texts: [85]
+  Texts: [84]
 
 bytes
   License: MIT
   URL: https://github.com/tokio-rs/bytes
-  Texts: [99]
+  Texts: [98]
 
 cairo-rs
   License: MIT
   URL: https://github.com/gtk-rs/gtk-rs-core
   Platforms: Linux
-  Texts: [89]
+  Texts: [88]
 
 cairo-sys-rs
   License: MIT
   URL: https://github.com/gtk-rs/gtk-rs-core
   Platforms: Linux
-  Texts: [89]
+  Texts: [88]
 
 camino
   License: MIT
   Declared: MIT OR Apache-2.0
   URL: https://github.com/camino-rs/camino
-  Texts: [83]
+  Texts: [82]
 
 cargo-platform
   License: MIT
   Declared: MIT OR Apache-2.0
   URL: https://github.com/rust-lang/cargo
-  Texts: [83]
+  Texts: [82]
 
 cargo_metadata
   License: MIT
   URL: https://github.com/oli-obk/cargo_metadata
-  Texts: [83]
+  Texts: [82]
 
 cfb
   License: MIT
   URL: https://github.com/mdsteele/rust-cfb
-  Texts: [100]
+  Texts: [99]
 
 cfg-if
   License: MIT
   Declared: MIT OR Apache-2.0
   URL: https://github.com/rust-lang/cfg-if
-  Texts: [101]
+  Texts: [100]
 
 chacha20
   License: MIT
   Declared: MIT OR Apache-2.0
   URL: https://github.com/RustCrypto/stream-ciphers
-  Texts: [102]
+  Texts: [101]
 
 chrono
   License: MIT
   Declared: MIT OR Apache-2.0
   URL: https://github.com/chronotope/chrono
+  Texts: [102]
+
+cmov
+  License: MIT
+  Declared: Apache-2.0 OR MIT
+  URL: https://github.com/RustCrypto/utils
   Texts: [103]
 
 concurrent-queue
@@ -1038,88 +1039,100 @@ concurrent-queue
   Declared: Apache-2.0 OR MIT
   URL: https://github.com/smol-rs/concurrent-queue
   Platforms: Linux
-  Texts: [83]
+  Texts: [82]
+
+const-oid
+  License: MIT
+  Declared: Apache-2.0 OR MIT
+  URL: https://github.com/RustCrypto/formats
+  Texts: [104]
 
 constant_time_eq
   License: MIT-0
   Declared: CC0-1.0 OR MIT-0 OR Apache-2.0
   URL: https://codeberg.org/cesarb/constant_time_eq
   Platforms: Windows
-  Texts: [104]
+  Texts: [105]
 
 cookie
   License: MIT
   Declared: MIT OR Apache-2.0
   URL: https://github.com/SergioBenitez/cookie-rs
-  Texts: [105]
+  Texts: [106]
 
 core-foundation
   License: MIT
   Declared: MIT OR Apache-2.0
   URL: https://github.com/servo/core-foundation-rs
   Platforms: macOS
-  Texts: [106]
+  Texts: [107]
 
 core-foundation-sys
   License: MIT
   Declared: MIT OR Apache-2.0
   URL: https://github.com/servo/core-foundation-rs
   Platforms: macOS
-  Texts: [106]
+  Texts: [107]
 
 core-graphics
   License: MIT
   Declared: MIT OR Apache-2.0
   URL: https://github.com/servo/core-foundation-rs
   Platforms: macOS
-  Texts: [106]
+  Texts: [107]
 
 core-graphics-types
   License: MIT
   Declared: MIT OR Apache-2.0
   URL: https://github.com/servo/core-foundation-rs
   Platforms: macOS
-  Texts: [106]
+  Texts: [107]
 
 cpufeatures
   License: MIT
   Declared: MIT OR Apache-2.0
   URL: https://github.com/RustCrypto/utils
-  Texts: [107], [108]
+  Texts: [104]
 
 crc32fast
   License: MIT
   Declared: MIT OR Apache-2.0
   URL: https://github.com/srijs/rust-crc32fast
-  Texts: [109]
+  Texts: [108]
 
 crossbeam-channel
   License: MIT
   Declared: MIT OR Apache-2.0
   URL: https://github.com/crossbeam-rs/crossbeam
-  Texts: [110], [111]
+  Texts: [109], [110]
 
 crossbeam-utils
   License: MIT
   Declared: MIT OR Apache-2.0
   URL: https://github.com/crossbeam-rs/crossbeam
-  Texts: [110]
+  Texts: [109]
 
 crypto-common
   License: MIT
   Declared: MIT OR Apache-2.0
   URL: https://github.com/RustCrypto/traits
-  Texts: [112]
+  Texts: [111]
 
 cssparser
   License: MPL-2.0
   URL: https://github.com/servo/rust-cssparser
-  Texts: [113]
+  Texts: [112]
 
 ctor
   License: MIT
   Declared: Apache-2.0 OR MIT
   URL: https://github.com/mmastrac/linktime
+  Texts: [113]
+
+ctutils
+  License: MIT
+  Declared: Apache-2.0 OR MIT
+  URL: https://github.com/RustCrypto/utils
   Texts: [114]
 
 dbus
@@ -1185,12 +1198,12 @@ dtoa
   License: MIT
   Declared: MIT OR Apache-2.0
   URL: https://github.com/dtolnay/dtoa
-  Texts: [83]
+  Texts: [82]
 
 dtoa-short
   License: MPL-2.0
   URL: https://github.com/upsuper/dtoa-short
-  Texts: [113]
+  Texts: [112]
 
 dunce
   License: MIT-0
@@ -1202,7 +1215,7 @@ dyn-clone
   License: MIT
   Declared: MIT OR Apache-2.0
   URL: https://github.com/dtolnay/dyn-clone
-  Texts: [83]
+  Texts: [82]
 
 embed_plist
   License: MIT
@@ -1215,7 +1228,7 @@ endi
   License: MIT
   URL: https://github.com/zeenix/endi
   Platforms: Linux
-  Texts: [83]
+  Texts: [82]
 
 enumflags2
   License: MIT
@@ -1234,7 +1247,7 @@ erased-serde
   License: MIT
   Declared: MIT OR Apache-2.0
   URL: https://github.com/dtolnay/erased-serde
-  Texts: [83]
+  Texts: [82]
 
 errno
   License: MIT
@@ -1248,20 +1261,20 @@ event-listener
   Declared: Apache-2.0 OR MIT
   URL: https://github.com/smol-rs/event-listener
   Platforms: Linux
-  Texts: [83]
+  Texts: [82]
 
 event-listener-strategy
   License: MIT
   Declared: Apache-2.0 OR MIT
   URL: https://github.com/smol-rs/event-listener-strategy
   Platforms: Linux
-  Texts: [83]
+  Texts: [82]
 
 fastrand
   License: MIT
   Declared: Apache-2.0 OR MIT
   URL: https://github.com/smol-rs/fastrand
-  Texts: [83]
+  Texts: [82]
 
 fdeflate
   License: MIT
@@ -1281,7 +1294,7 @@ filetime
   Declared: MIT/Apache-2.0
   URL: https://github.com/alexcrichton/filetime
   Platforms: Linux, macOS
-  Texts: [101]
+  Texts: [100]
 
 flate2
   License: MIT
@@ -1350,7 +1363,7 @@ futures-lite
   Declared: Apache-2.0 OR MIT
   URL: https://github.com/smol-rs/futures-lite
   Platforms: Linux
-  Texts: [83], [90]
+  Texts: [82], [89]
 
 futures-sink
   License: MIT
@@ -1374,126 +1387,121 @@ gdk
   License: MIT
   URL: https://github.com/gtk-rs/gtk3-rs
   Platforms: Linux
-  Texts: [89]
+  Texts: [88]
 
 gdk-pixbuf
   License: MIT
   URL: https://github.com/gtk-rs/gtk-rs-core
   Platforms: Linux
-  Texts: [89]
+  Texts: [88]
 
 gdk-pixbuf-sys
   License: MIT
   URL: https://github.com/gtk-rs/gtk-rs-core
   Platforms: Linux
-  Texts: [89]
+  Texts: [88]
 
 gdk-sys
   License: MIT
   URL: https://github.com/gtk-rs/gtk3-rs
   Platforms: Linux
-  Texts: [89]
+  Texts: [88]
 
 gdkwayland-sys
   License: MIT
   URL: https://github.com/gtk-rs/gtk3-rs
   Platforms: Linux
-  Texts: [89]
+  Texts: [88]
 
 gdkx11
   License: MIT
   URL: https://github.com/gtk-rs/gtk3-rs
   Platforms: Linux
-  Texts: [89]
+  Texts: [88]
 
 gdkx11-sys
   License: MIT
   URL: https://github.com/gtk-rs/gtk3-rs
   Platforms: Linux
-  Texts: [89]
-
-generic-array
-  License: MIT
-  URL: https://github.com/fizyk20/generic-array
-  Texts: [138]
+  Texts: [88]
 
 getrandom
   License: MIT
   Declared: MIT OR Apache-2.0
   URL: https://github.com/rust-random/getrandom
-  Texts: [139], [140], [141]
+  Texts: [138], [139], [140]
 
 gio
   License: MIT
   URL: https://github.com/gtk-rs/gtk-rs-core
   Platforms: Linux
-  Texts: [89]
+  Texts: [88]
 
 gio-sys
   License: MIT
   URL: https://github.com/gtk-rs/gtk-rs-core
   Platforms: Linux
-  Texts: [89]
+  Texts: [88]
 
 glib
   License: MIT
   URL: https://github.com/gtk-rs/gtk-rs-core
   Platforms: Linux
-  Texts: [89]
+  Texts: [88]
 
 glib-sys
   License: MIT
   URL: https://github.com/gtk-rs/gtk-rs-core
   Platforms: Linux
-  Texts: [89]
+  Texts: [88]
 
 glob
   License: MIT
   Declared: MIT OR Apache-2.0
   URL: https://github.com/rust-lang/glob
-  Texts: [94]
+  Texts: [93]
 
 gobject-sys
   License: MIT
   URL: https://github.com/gtk-rs/gtk-rs-core
   Platforms: Linux
-  Texts: [89]
+  Texts: [88]
 
 gtk
   License: MIT
   URL: https://github.com/gtk-rs/gtk3-rs
   Platforms: Linux
-  Texts: [89]
+  Texts: [88]
 
 gtk-sys
   License: MIT
   URL: https://github.com/gtk-rs/gtk3-rs
   Platforms: Linux
-  Texts: [89]
+  Texts: [88]
 
 hashbrown
   License: MIT
   Declared: MIT OR Apache-2.0
   URL: https://github.com/rust-lang/hashbrown
-  Texts: [142]
+  Texts: [141]
 
 heck
   License: MIT
   Declared: MIT OR Apache-2.0
   URL: https://github.com/withoutboats/heck
-  Texts: [143]
+  Texts: [142]
 
 hex
   License: MIT
   Declared: MIT OR Apache-2.0
   URL: https://github.com/KokaKiwi/rust-hex
-  Texts: [144]
+  Texts: [143]
 
 hmac
   License: MIT
   Declared: MIT OR Apache-2.0
   URL: https://github.com/RustCrypto/MACs
-  Texts: [118]
+  Texts: [144]
 
 html5ever
   License: MIT
@@ -1522,6 +1530,12 @@ httparse
   Declared: MIT OR Apache-2.0
   URL: https://github.com/seanmonstar/httparse
   Texts: [148]
+
+hybrid-array
+  License: MIT
+  Declared: MIT OR Apache-2.0
+  URL: https://github.com/RustCrypto/hybrid-array
+  Texts: [103]
 
 hyper
   License: MIT
@@ -1632,7 +1646,7 @@ itoa
   License: MIT
   Declared: MIT OR Apache-2.0
   URL: https://github.com/dtolnay/itoa
-  Texts: [83]
+  Texts: [82]
 
 javascriptcore-rs
   License: MIT
@@ -1700,7 +1714,7 @@ linux-raw-sys
   Declared: Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT
   URL: https://github.com/sunfishcode/linux-raw-sys
   Platforms: Linux
-  Texts: [83]
+  Texts: [82]
 
 litemap
   License: Unicode-3.0
@@ -1717,7 +1731,7 @@ log
   License: MIT
   Declared: MIT OR Apache-2.0
   URL: https://github.com/rust-lang/log
-  Texts: [94]
+  Texts: [93]
 
 lru-slab
   License: MIT
@@ -1742,7 +1756,7 @@ memchr
   License: MIT
   Declared: Unlicense OR MIT
   URL: https://github.com/BurntSushi/memchr
-  Texts: [84], [85]
+  Texts: [83], [84]
 
 memoffset
   License: MIT
@@ -1805,13 +1819,13 @@ num-traits
   License: MIT
   Declared: MIT OR Apache-2.0
   URL: https://github.com/rust-num/num-traits
-  Texts: [94]
+  Texts: [93]
 
 objc2
   License: MIT
   URL: https://github.com/madsmtm/objc2
   Platforms: macOS
-  Texts: [96]
+  Texts: [95]
 
 objc2-app-kit
   License: MIT
@@ -1838,14 +1852,14 @@ objc2-encode
   License: MIT
   URL: https://github.com/madsmtm/objc2
   Platforms: macOS
-  Texts: [96]
+  Texts: [95]
 
 objc2-exception-helper
   License: MIT
   Declared: Zlib OR Apache-2.0 OR MIT
   URL: https://github.com/madsmtm/objc2
   Platforms: macOS
-  Texts: [96]
+  Texts: [95]
 
 objc2-foundation
   License: MIT
@@ -1892,7 +1906,7 @@ once_cell
   License: MIT
   Declared: MIT OR Apache-2.0
   URL: https://github.com/matklad/once_cell
-  Texts: [83]
+  Texts: [82]
 
 open
   License: MIT
@@ -1904,7 +1918,7 @@ openssl-probe
   Declared: MIT OR Apache-2.0
   URL: https://github.com/rustls/openssl-probe
   Platforms: Linux
-  Texts: [101]
+  Texts: [100]
 
 option-ext
   License: MPL-2.0
@@ -1916,7 +1930,7 @@ ordered-stream
   Declared: MIT OR Apache-2.0
   URL: https://github.com/danieldg/ordered-stream
   Platforms: Linux
-  Texts: [83]
+  Texts: [82]
 
 osakit
   License: MIT
@@ -1929,20 +1943,20 @@ pango
   License: MIT
   URL: https://github.com/gtk-rs/gtk-rs-core
   Platforms: Linux
-  Texts: [89]
+  Texts: [88]
 
 pango-sys
   License: MIT
   URL: https://github.com/gtk-rs/gtk-rs-core
   Platforms: Linux
-  Texts: [89]
+  Texts: [88]
 
 parking
   License: MIT
   Declared: Apache-2.0 OR MIT
   URL: https://github.com/smol-rs/parking
   Platforms: Linux
-  Texts: [83], [187]
+  Texts: [82], [187]
 
 parking_lot
   License: MIT
@@ -1976,14 +1990,14 @@ pin-project-lite
   License: MIT
   Declared: Apache-2.0 OR MIT
   URL: https://github.com/taiki-e/pin-project-lite
-  Texts: [83]
+  Texts: [82]
 
 piper
   License: MIT
   Declared: MIT OR Apache-2.0
   URL: https://github.com/smol-rs/piper
   Platforms: Linux
-  Texts: [83]
+  Texts: [82]
 
 plist
   License: MIT
@@ -2001,7 +2015,7 @@ polling
   Declared: Apache-2.0 OR MIT
   URL: https://github.com/smol-rs/polling
   Platforms: Linux
-  Texts: [83]
+  Texts: [82]
 
 potential_utf
   License: Unicode-3.0
@@ -2023,7 +2037,7 @@ proc-macro2
   License: MIT
   Declared: MIT OR Apache-2.0
   URL: https://github.com/dtolnay/proc-macro2
-  Texts: [83]
+  Texts: [82]
 
 pxfm
   License: BSD-3-Clause
@@ -2058,7 +2072,7 @@ quote
   License: MIT
   Declared: MIT OR Apache-2.0
   URL: https://github.com/dtolnay/quote
-  Texts: [83]
+  Texts: [82]
 
 rand
   License: MIT
@@ -2088,19 +2102,19 @@ regex
   License: MIT
   Declared: MIT OR Apache-2.0
   URL: https://github.com/rust-lang/regex
-  Texts: [94]
+  Texts: [93]
 
 regex-automata
   License: MIT
   Declared: MIT OR Apache-2.0
   URL: https://github.com/rust-lang/regex
-  Texts: [94]
+  Texts: [93]
 
 regex-syntax
   License: MIT
   Declared: MIT OR Apache-2.0
   URL: https://github.com/rust-lang/regex
-  Texts: [94]
+  Texts: [93]
 
 reqwest
   License: MIT
@@ -2122,14 +2136,14 @@ rustc-hash
   License: MIT
   Declared: Apache-2.0 OR MIT
   URL: https://github.com/rust-lang/rustc-hash
-  Texts: [83]
+  Texts: [82]
 
 rustix
   License: MIT
   Declared: Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT
   URL: https://github.com/bytecodealliance/rustix
   Platforms: Linux, macOS
-  Texts: [83]
+  Texts: [82]
 
 rustls
   License: MIT
@@ -2171,7 +2185,7 @@ same-file
   License: MIT
   Declared: Unlicense/MIT
   URL: https://github.com/BurntSushi/same-file
-  Texts: [84], [210]
+  Texts: [83], [210]
 
 schemars
   License: MIT
@@ -2207,31 +2221,31 @@ semver
   License: MIT
   Declared: MIT OR Apache-2.0
   URL: https://github.com/dtolnay/semver
-  Texts: [83]
+  Texts: [82]
 
 serde
   License: MIT
   Declared: MIT OR Apache-2.0
   URL: https://github.com/serde-rs/serde
-  Texts: [83]
+  Texts: [82]
 
 serde-untagged
   License: MIT
   Declared: MIT OR Apache-2.0
   URL: https://github.com/dtolnay/serde-untagged
-  Texts: [83]
+  Texts: [82]
 
 serde_core
   License: MIT
   Declared: MIT OR Apache-2.0
   URL: https://github.com/serde-rs/serde
-  Texts: [83]
+  Texts: [82]
 
 serde_json
   License: MIT
   Declared: MIT OR Apache-2.0
   URL: https://github.com/serde-rs/json
-  Texts: [83]
+  Texts: [82]
 
 serde_spanned
   License: MIT
@@ -2261,7 +2275,7 @@ servo_arc
   License: MIT
   Declared: MIT OR Apache-2.0
   URL: https://github.com/servo/stylo
-  Texts: [83]
+  Texts: [82]
 
 sha2
   License: MIT
@@ -2285,7 +2299,7 @@ siphasher
   License: MIT
   Declared: MIT OR Apache-2.0
   URL: https://github.com/jedisct1/rust-siphash
-  Texts: [222], [89]
+  Texts: [222], [88]
 
 slab
   License: MIT
@@ -2302,7 +2316,7 @@ socket2
   License: MIT
   Declared: MIT OR Apache-2.0
   URL: https://github.com/rust-lang/socket2
-  Texts: [101]
+  Texts: [100]
 
 soup3
   License: MIT
@@ -2326,7 +2340,7 @@ string_cache
   License: MIT
   Declared: MIT OR Apache-2.0
   URL: https://github.com/servo/string-cache
-  Texts: [106]
+  Texts: [107]
 
 subtle
   License: BSD-3-Clause
@@ -2345,7 +2359,7 @@ syn
   Declared: MIT OR Apache-2.0
   URL: https://github.com/dtolnay/syn
   Platforms: Linux
-  Texts: [83]
+  Texts: [82]
 
 sync_wrapper
   License: Apache-2.0
@@ -2455,7 +2469,7 @@ thiserror
   License: MIT
   Declared: MIT OR Apache-2.0
   URL: https://github.com/dtolnay/thiserror
-  Texts: [83]
+  Texts: [82]
 
 time
   License: MIT
@@ -2478,7 +2492,7 @@ tinyvec
   License: MIT
   Declared: Zlib OR Apache-2.0 OR MIT
   URL: https://github.com/Lokathor/tinyvec
-  Texts: [114]
+  Texts: [113]
 
 tokio
   License: MIT
@@ -2566,13 +2580,13 @@ typed-path
   Declared: MIT OR Apache-2.0
   URL: https://github.com/chipsenkbeil/typed-path
   Platforms: Windows
-  Texts: [83]
+  Texts: [82]
 
 typeid
   License: MIT
   Declared: MIT OR Apache-2.0
   URL: https://github.com/dtolnay/typeid
-  Texts: [83]
+  Texts: [82]
 
 typenum
   License: MIT
@@ -2584,14 +2598,14 @@ unicode-ident
   License: MIT AND Unicode-3.0
   Declared: (MIT OR Apache-2.0) AND Unicode-3.0
   URL: https://github.com/dtolnay/unicode-ident
-  Texts: [83], [248]
+  Texts: [82], [248]
 
 unicode-segmentation
   License: MIT
   Declared: MIT OR Apache-2.0
   URL: https://github.com/unicode-rs/unicode-segmentation
   Platforms: Windows
-  Texts: [143]
+  Texts: [142]
 
 untrusted
   License: ISC
@@ -2631,7 +2645,7 @@ walkdir
   License: MIT
   Declared: Unlicense/MIT
   URL: https://github.com/BurntSushi/walkdir
-  Texts: [84], [85]
+  Texts: [83], [84]
 
 want
   License: MIT
@@ -2684,7 +2698,7 @@ winapi-util
   Declared: Unlicense OR MIT
   URL: https://github.com/BurntSushi/winapi-util
   Platforms: Windows
-  Texts: [84], [210]
+  Texts: [83], [210]
 
 window-vibrancy
   License: MIT
@@ -2811,13 +2825,13 @@ x11
   License: MIT
   URL: https://github.com/AltF02/x11-rs
   Platforms: Linux
-  Texts: [83]
+  Texts: [82]
 
 x11-dl
   License: MIT
   URL: https://github.com/AltF02/x11-rs
   Platforms: Linux
-  Texts: [83]
+  Texts: [82]
 
 xattr
   License: MIT
@@ -2890,7 +2904,7 @@ zlib-rs
 zmij
   License: MIT
   URL: https://github.com/dtolnay/zmij
-  Texts: [83]
+  Texts: [82]
 
 zruntime
   License: MIT
@@ -2908,7 +2922,7 @@ zvariant_utils
   License: MIT
   URL: https://github.com/z-galaxy/zbus
   Platforms: Linux
-  Texts: [83]
+  Texts: [82]
 
 ================================================================================
 Bundled assets
@@ -2918,7 +2932,7 @@ Bundled assets
   License: MIT
   URL: https://github.com/dotnet/dotnet
   Note: Bundled in the host's runtime folder, one runtime per bundled .NET major. Each runtime archive's own LICENSE.txt and ThirdPartyNotices.txt ship in that folder's notices/<version>.
-  Texts: [9]
+  Texts: [8]
 
 Android robot
   License: CC-BY-3.0
@@ -2987,25 +3001,7 @@ X Window System keysym names (keysymdef.h, XF86keysym.h)
 License and notice texts
 ================================================================================
 
-[1] BouncyCastle.Cryptography
---------------------------------------------------------------------------------
-MIT License (https://opensource.org/licenses/MIT)
-
-Copyright (c) 2000-2026 The Legion of the Bouncy Castle Inc. (https://www.bouncycastle.org).
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
-associated documentation files (the "Software"), to deal in the Software without restriction,
-including without limitation the rights to use, copy, modify, merge, publish, distribute,
-sub license, and/or sell copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions: The above copyright notice and this
-permission notice shall be included in all copies or substantial portions of the Software.
-
-**THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT
-NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
-NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
-DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT
-OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.**
-
-[2] Cronos
+[1] Cronos
 --------------------------------------------------------------------------------
 The MIT License (MIT)
 
@@ -3029,7 +3025,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-[3] ExCSS
+[2] ExCSS
 --------------------------------------------------------------------------------
 Copyright holders: Tyler Brinks
 
@@ -3053,7 +3049,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-[4] HarfBuzzSharp, HarfBuzzSharp.NativeAssets.Linux, HarfBuzzSharp.NativeAssets.macOS, HarfBuzzSharp.NativeAssets.Win32, SkiaSharp, SkiaSharp.NativeAssets.Linux.NoDependencies, SkiaSharp.NativeAssets.macOS, SkiaSharp.NativeAssets.Win32, SkiaSharp.Resources, SkiaSharp.SceneGraph, SkiaSharp.Skottie
+[3] HarfBuzzSharp, HarfBuzzSharp.NativeAssets.Linux, HarfBuzzSharp.NativeAssets.macOS, HarfBuzzSharp.NativeAssets.Win32, SkiaSharp, SkiaSharp.NativeAssets.Linux.NoDependencies, SkiaSharp.NativeAssets.macOS, SkiaSharp.NativeAssets.Win32, SkiaSharp.Resources, SkiaSharp.SceneGraph, SkiaSharp.Skottie
 --------------------------------------------------------------------------------
 Copyright (c) 2015-2016 Xamarin, Inc.
 Copyright (c) 2017-2018 Microsoft Corporation.
@@ -3075,7 +3071,7 @@ COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
 IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-[5] HarfBuzzSharp.NativeAssets.Linux, HarfBuzzSharp.NativeAssets.macOS, HarfBuzzSharp.NativeAssets.Win32, SkiaSharp.NativeAssets.Linux.NoDependencies, SkiaSharp.NativeAssets.macOS, SkiaSharp.NativeAssets.Win32
+[4] HarfBuzzSharp.NativeAssets.Linux, HarfBuzzSharp.NativeAssets.macOS, HarfBuzzSharp.NativeAssets.Win32, SkiaSharp.NativeAssets.Linux.NoDependencies, SkiaSharp.NativeAssets.macOS, SkiaSharp.NativeAssets.Win32
 --------------------------------------------------------------------------------
 THIRD-PARTY SOFTWARE NOTICES AND INFORMATION
 Do not translate or localize
@@ -5785,7 +5781,7 @@ mozzconf.h is distributed under the MPL 1.1/GPL 2.0/LGPL 2.1 tri-license.
 # END: zlib
 ################################################################################
 
-[6] Humanizer.Core
+[5] Humanizer.Core
 --------------------------------------------------------------------------------
 Copyright holders: Copyright (c) .NET Foundation and Contributors
 
@@ -5809,7 +5805,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-[7] Json.More.Net, JsonPointer.Net, JsonSchema.Net
+[6] Json.More.Net, JsonPointer.Net, JsonSchema.Net
 --------------------------------------------------------------------------------
 End User License Agreement
 
@@ -5876,7 +5872,7 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THE SOFTWARE AND BINARY RELEASE, EVEN IF ADVISED OF THE POSSIBILITY OF
 SUCH DAMAGE.
 
-[8] libsodium
+[7] libsodium
 --------------------------------------------------------------------------------
 /*
  * ISC License
@@ -5897,7 +5893,7 @@ SUCH DAMAGE.
  * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-[9] MailKit, MimeKit, .NET runtime and ASP.NET Core runtime
+[8] MailKit, MimeKit.Core, .NET runtime and ASP.NET Core runtime
 --------------------------------------------------------------------------------
 Copyright holders: .NET Foundation and Contributors
 
@@ -5921,7 +5917,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-[10] Mediator.Abstractions
+[9] Mediator.Abstractions
 --------------------------------------------------------------------------------
 MIT License
 
@@ -5945,7 +5941,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-[11] Microsoft.AspNetCore.Authentication.JwtBearer, Microsoft.AspNetCore.OpenApi, Microsoft.Bcl.Cryptography, Microsoft.Data.Sqlite.Core, Microsoft.EntityFrameworkCore, Microsoft.EntityFrameworkCore.Abstractions, Microsoft.EntityFrameworkCore.Relational, Microsoft.EntityFrameworkCore.Sqlite.Core, Microsoft.Extensions.AI.Abstractions, Microsoft.Extensions.DependencyModel, Microsoft.IdentityModel.Abstractions, Microsoft.IdentityModel.JsonWebTokens, Microsoft.IdentityModel.Logging, Microsoft.IdentityModel.Protocols, Microsoft.IdentityModel.Protocols.OpenIdConnect, Microsoft.IdentityModel.Tokens, Microsoft.IO.RecyclableMemoryStream, Microsoft.OpenApi, System.IdentityModel.Tokens.Jwt, System.Security.Cryptography.ProtectedData
+[10] Microsoft.AspNetCore.Authentication.JwtBearer, Microsoft.AspNetCore.OpenApi, Microsoft.Bcl.Cryptography, Microsoft.Data.Sqlite.Core, Microsoft.EntityFrameworkCore, Microsoft.EntityFrameworkCore.Abstractions, Microsoft.EntityFrameworkCore.Relational, Microsoft.EntityFrameworkCore.Sqlite.Core, Microsoft.Extensions.AI.Abstractions, Microsoft.Extensions.DependencyModel, Microsoft.IdentityModel.Abstractions, Microsoft.IdentityModel.JsonWebTokens, Microsoft.IdentityModel.Logging, Microsoft.IdentityModel.Protocols, Microsoft.IdentityModel.Protocols.OpenIdConnect, Microsoft.IdentityModel.Tokens, Microsoft.IO.RecyclableMemoryStream, Microsoft.OpenApi, System.IdentityModel.Tokens.Jwt, System.Security.Cryptography.ProtectedData
 --------------------------------------------------------------------------------
 Copyright holders: © Microsoft Corporation. All rights reserved.
 
@@ -5969,7 +5965,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-[12] Microsoft.AspNetCore.Authentication.JwtBearer, Microsoft.AspNetCore.OpenApi
+[11] Microsoft.AspNetCore.Authentication.JwtBearer, Microsoft.AspNetCore.OpenApi
 --------------------------------------------------------------------------------
 .NET Core uses third-party libraries or other resources that may be
 distributed under licenses different than the .NET Core software.
@@ -7099,7 +7095,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 =========================================
 
-[13] Microsoft.Bcl.Cryptography, Microsoft.Extensions.DependencyModel, System.Security.Cryptography.ProtectedData
+[12] Microsoft.Bcl.Cryptography, Microsoft.Extensions.DependencyModel, System.Security.Cryptography.ProtectedData
 --------------------------------------------------------------------------------
 .NET Runtime uses third-party libraries or other resources that may be
 distributed under licenses different than the .NET Runtime software.
@@ -8899,7 +8895,7 @@ LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE
 OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF
 ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-[14] ModelContextProtocol, ModelContextProtocol.AspNetCore, ModelContextProtocol.Core
+[13] ModelContextProtocol, ModelContextProtocol.AspNetCore, ModelContextProtocol.Core
 --------------------------------------------------------------------------------
 Copyright holders: © Model Context Protocol a Series of LF Projects, LLC.
 
@@ -9105,7 +9101,7 @@ Copyright holders: © Model Context Protocol a Series of LF Projects, LLC.
    See the License for the specific language governing permissions and
    limitations under the License.
 
-[15] Newtonsoft.Json
+[14] Newtonsoft.Json
 --------------------------------------------------------------------------------
 The MIT License (MIT)
 
@@ -9128,7 +9124,7 @@ COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
 IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-[16] NSec.Cryptography
+[15] NSec.Cryptography
 --------------------------------------------------------------------------------
 MIT License
 
@@ -9152,7 +9148,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-[17] NSec.Cryptography
+[16] NSec.Cryptography
 --------------------------------------------------------------------------------
 License Notice for libsodium
 ----------------------------
@@ -9260,7 +9256,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-[18] obs-websocket-dotnet
+[17] obs-websocket-dotnet
 --------------------------------------------------------------------------------
 MIT License
 
@@ -9284,7 +9280,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-[19] Scriban
+[18] Scriban
 --------------------------------------------------------------------------------
 Copyright holders: Alexandre Mutel
 
@@ -9311,7 +9307,7 @@ CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-[20] Serilog
+[19] Serilog
 --------------------------------------------------------------------------------
 Copyright holders: Copyright © Serilog Contributors
 
@@ -9517,7 +9513,7 @@ Copyright holders: Copyright © Serilog Contributors
    See the License for the specific language governing permissions and
    limitations under the License.
 
-[21] Serilog.Extensions.Hosting, Serilog.Extensions.Logging
+[20] Serilog.Extensions.Hosting, Serilog.Extensions.Logging
 --------------------------------------------------------------------------------
 Copyright holders: Microsoft,Serilog Contributors
 
@@ -9723,7 +9719,7 @@ Copyright holders: Microsoft,Serilog Contributors
    See the License for the specific language governing permissions and
    limitations under the License.
 
-[22] Serilog.Sinks.Console, Serilog.Sinks.File
+[21] Serilog.Sinks.Console, Serilog.Sinks.File
 --------------------------------------------------------------------------------
 Copyright holders: Serilog Contributors
 
@@ -9929,7 +9925,7 @@ Copyright holders: Serilog Contributors
    See the License for the specific language governing permissions and
    limitations under the License.
 
-[23] ShimSkiaSharp, Svg.Animation, Svg.Model, Svg.SceneGraph, Svg.Skia
+[22] ShimSkiaSharp, Svg.Animation, Svg.Model, Svg.SceneGraph, Svg.Skia
 --------------------------------------------------------------------------------
 Copyright holders: Copyright © Wiesław Šoltés 2026
 
@@ -9953,7 +9949,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-[24] SixLabors.ImageSharp
+[23] SixLabors.ImageSharp
 --------------------------------------------------------------------------------
 Six Labors Split License
 Version 1.0, June 2022
@@ -9999,7 +9995,7 @@ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
    For all other scenarios, Works in Source or Object form are licensed to You under the Six Labors Commercial License
    which may be purchased by visiting https://sixlabors.com/pricing/.
 
-[25] SoundpadConnector
+[24] SoundpadConnector
 --------------------------------------------------------------------------------
 Copyright holders: Nikodem Jaworski
 
@@ -10023,7 +10019,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-[26] SpotifyAPI.Web
+[25] SpotifyAPI.Web
 --------------------------------------------------------------------------------
 Copyright holders: Jonas Dellinger
 
@@ -10047,13 +10043,13 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-[27] SQLite
+[26] SQLite
 --------------------------------------------------------------------------------
 SQLite is Public Domain
 
 https://sqlite.org/copyright.html
 
-[28] SQLitePCLRaw.config.e_sqlite3
+[27] SQLitePCLRaw.config.e_sqlite3
 --------------------------------------------------------------------------------
 Copyright holders: Copyright 2014-2026 SourceGear, LLC
 
@@ -10259,7 +10255,7 @@ Copyright holders: Copyright 2014-2026 SourceGear, LLC
    See the License for the specific language governing permissions and
    limitations under the License.
 
-[29] SQLitePCLRaw.core, SQLitePCLRaw.provider.e_sqlite3
+[28] SQLitePCLRaw.core, SQLitePCLRaw.provider.e_sqlite3
 --------------------------------------------------------------------------------
 Copyright holders: Copyright 2014-2025 SourceGear, LLC
 
@@ -10465,7 +10461,7 @@ Copyright holders: Copyright 2014-2025 SourceGear, LLC
    See the License for the specific language governing permissions and
    limitations under the License.
 
-[30] Svg.Custom
+[29] Svg.Custom
 --------------------------------------------------------------------------------
 Copyright holders: Copyright © Wiesław Šoltés 2026
 
@@ -10507,7 +10503,7 @@ A "contributor" is any person that distributes its contribution under this licen
     which this license cannot change. To the extent permitted under your local laws, the contributors
     exclude the implied warranties of merchantability, fitness for a particular purpose and non-infringement.
 
-[31] System.Reactive
+[30] System.Reactive
 --------------------------------------------------------------------------------
 Copyright holders: Copyright (c) .NET Foundation and Contributors.
 
@@ -10531,7 +10527,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-[32] TwitchLib.Api, TwitchLib.Api.Core, TwitchLib.Api.Core.Enums, TwitchLib.Api.Core.Interfaces, TwitchLib.Api.Core.Models, TwitchLib.Api.Helix, TwitchLib.Api.Helix.Models
+[31] TwitchLib.Api, TwitchLib.Api.Core, TwitchLib.Api.Core.Enums, TwitchLib.Api.Core.Interfaces, TwitchLib.Api.Core.Models, TwitchLib.Api.Helix, TwitchLib.Api.Helix.Models
 --------------------------------------------------------------------------------
 Copyright holders: Copyright 2025
 
@@ -10555,7 +10551,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-[33] Websocket.Client
+[32] Websocket.Client
 --------------------------------------------------------------------------------
 Copyright holders: Copyright 2023 Mariusz Kotas. All rights reserved.
 
@@ -10579,7 +10575,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-[34] @angular/cdk
+[33] @angular/cdk
 --------------------------------------------------------------------------------
 The MIT License
 
@@ -10603,7 +10599,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
-[35] @angular/common, @angular/compiler, @angular/core, @angular/forms, @angular/platform-browser, @angular/router
+[34] @angular/common, @angular/compiler, @angular/core, @angular/forms, @angular/platform-browser, @angular/router
 --------------------------------------------------------------------------------
 The MIT License
 
@@ -10627,7 +10623,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
-[36] @codemirror/autocomplete, @codemirror/commands, @codemirror/lang-json, @codemirror/language, @codemirror/lint, @codemirror/search, @codemirror/state, @codemirror/streamparser, @codemirror/view
+[35] @codemirror/autocomplete, @codemirror/commands, @codemirror/lang-json, @codemirror/language, @codemirror/lint, @codemirror/search, @codemirror/state, @codemirror/streamparser, @codemirror/view
 --------------------------------------------------------------------------------
 MIT License
 
@@ -10651,7 +10647,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
-[37] @hyperjump/json-schema-formats
+[36] @hyperjump/json-schema-formats
 --------------------------------------------------------------------------------
 MIT License
 
@@ -10675,7 +10671,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-[38] @hyperjump/uri
+[37] @hyperjump/uri
 --------------------------------------------------------------------------------
 MIT License
 
@@ -10699,7 +10695,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-[39] @lezer/common, @lezer/highlight, @lezer/lr
+[38] @lezer/common, @lezer/highlight, @lezer/lr
 --------------------------------------------------------------------------------
 MIT License
 
@@ -10723,7 +10719,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
-[40] @lezer/json
+[39] @lezer/json
 --------------------------------------------------------------------------------
 MIT License
 
@@ -10747,7 +10743,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
-[41] @marijn/find-cluster-break
+[40] @marijn/find-cluster-break
 --------------------------------------------------------------------------------
 MIT License
 
@@ -10771,7 +10767,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
-[42] @sagold/json-pointer, json-schema-library
+[41] @sagold/json-pointer, json-schema-library
 --------------------------------------------------------------------------------
 MIT License
 
@@ -10783,7 +10779,7 @@ The above copyright notice and this permission notice shall be included in all c
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-[43] @standard-schema/spec
+[42] @standard-schema/spec
 --------------------------------------------------------------------------------
 MIT License
 
@@ -10807,7 +10803,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-[44] @ungap/structured-clone
+[43] @ungap/structured-clone
 --------------------------------------------------------------------------------
 ISC License
 
@@ -10825,7 +10821,7 @@ LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE
 OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
 PERFORMANCE OF THIS SOFTWARE.
 
-[45] abort-controller
+[44] abort-controller
 --------------------------------------------------------------------------------
 MIT License
 
@@ -10849,7 +10845,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-[46] ansi-regex, ansi-styles, camelcase, find-up, is-fullwidth-code-point, locate-path, p-limit, p-locate, p-try, path-exists, string-width, strip-ansi, wrap-ansi
+[45] ansi-regex, ansi-styles, camelcase, find-up, is-fullwidth-code-point, locate-path, p-limit, p-locate, p-try, path-exists, string-width, strip-ansi, wrap-ansi
 --------------------------------------------------------------------------------
 MIT License
 
@@ -10861,7 +10857,7 @@ The above copyright notice and this permission notice shall be included in all c
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-[47] cliui
+[46] cliui
 --------------------------------------------------------------------------------
 Copyright (c) 2015, Contributors
 
@@ -10878,7 +10874,7 @@ OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS,
 WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION,
 ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
-[48] color-convert
+[47] color-convert
 --------------------------------------------------------------------------------
 Copyright (c) 2011-2016 Heather Arthur <fayearthur@gmail.com>
 
@@ -10901,7 +10897,7 @@ LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
 OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-[49] color-name
+[48] color-name
 --------------------------------------------------------------------------------
 The MIT License (MIT)
 Copyright (c) 2015 Dmitry Ivanov
@@ -10912,7 +10908,7 @@ The above copyright notice and this permission notice shall be included in all c
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-[50] core-js
+[49] core-js
 --------------------------------------------------------------------------------
 Copyright (c) 2013–2025 Denis Pushkarev (zloirock.ru)
 Copyright (c) 2025–2026 CoreJS Company (core-js.io)
@@ -10935,7 +10931,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
-[51] crelt
+[50] crelt
 --------------------------------------------------------------------------------
 Copyright (C) 2020 by Marijn Haverbeke <marijn@haverbeke.berlin>
 
@@ -10957,7 +10953,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
-[52] decamelize
+[51] decamelize
 --------------------------------------------------------------------------------
 The MIT License (MIT)
 
@@ -10981,7 +10977,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
-[53] dijkstrajs
+[52] dijkstrajs
 --------------------------------------------------------------------------------
 ```
 Dijkstra path-finding functions. Adapted from the Dijkstar Python project.
@@ -11003,7 +10999,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-[54] emoji-regex, punycode
+[53] emoji-regex, punycode
 --------------------------------------------------------------------------------
 Copyright Mathias Bynens <https://mathiasbynens.be/>
 
@@ -11026,7 +11022,7 @@ LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
 OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-[55] entities
+[54] entities
 --------------------------------------------------------------------------------
 Copyright (c) Felix Böhm
 All rights reserved.
@@ -11040,7 +11036,7 @@ Redistributions in binary form must reproduce the above copyright notice, this l
 THIS IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS,
 EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-[56] event-target-shim
+[55] event-target-shim
 --------------------------------------------------------------------------------
 The MIT License (MIT)
 
@@ -11064,7 +11060,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-[57] fast-copy
+[56] fast-copy
 --------------------------------------------------------------------------------
 MIT License
 
@@ -11088,7 +11084,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-[58] fast-deep-equal
+[57] fast-deep-equal
 --------------------------------------------------------------------------------
 MIT License
 
@@ -11112,7 +11108,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-[59] fast-uri
+[58] fast-uri
 --------------------------------------------------------------------------------
 Copyright (c) 2011-2021, Gary Court until https://github.com/garycourt/uri-js/commit/a1acf730b4bba3f1097c9f52e7d9d3aba8cdcaae
 Copyright (c) 2021-present The Fastify team <https://github.com/fastify/fastify#team>
@@ -11145,7 +11141,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 The complete list of contributors can be found at:
 - https://github.com/garycourt/uri-js/graphs/contributors
 
-[60] get-caller-file
+[59] get-caller-file
 --------------------------------------------------------------------------------
 ISC License (ISC)
 Copyright 2018 Stefan Penner
@@ -11154,7 +11150,7 @@ Permission to use, copy, modify, and/or distribute this software for any purpose
 
 THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
-[61] idn-hostname
+[60] idn-hostname
 --------------------------------------------------------------------------------
 MIT License
 
@@ -11178,7 +11174,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-[62] marked
+[61] marked
 --------------------------------------------------------------------------------
 # License information
 
@@ -11225,7 +11221,7 @@ Redistribution and use in source and binary forms, with or without modification,
 
 This software is provided by the copyright holders and contributors “as is” and any express or implied warranties, including, but not limited to, the implied warranties of merchantability and fitness for a particular purpose are disclaimed. In no event shall the copyright owner or contributors be liable for any direct, indirect, incidental, special, exemplary, or consequential damages (including, but not limited to, procurement of substitute goods or services; loss of use, data, or profits; or business interruption) however caused and on any theory of liability, whether in contract, strict liability, or tort (including negligence or otherwise) arising in any way out of the use of this software, even if advised of the possibility of such damage.
 
-[63] parse5
+[62] parse5
 --------------------------------------------------------------------------------
 Copyright (c) 2013-2019 Ivan Nikulin (ifaaan@gmail.com, https://github.com/inikulin)
 
@@ -11247,7 +11243,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
-[64] performance-now
+[63] performance-now
 --------------------------------------------------------------------------------
 Copyright (c) 2013 Braveg1rl
 
@@ -11257,7 +11253,7 @@ The above copyright notice and this permission notice shall be included in all c
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-[65] pngjs
+[64] pngjs
 --------------------------------------------------------------------------------
 pngjs2 original work Copyright (c) 2015 Luke Page & Original Contributors
 pngjs derived work Copyright (c) 2012 Kuba Niegowski
@@ -11280,7 +11276,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
-[66] qrcode
+[65] qrcode
 --------------------------------------------------------------------------------
 The MIT License (MIT)
 
@@ -11292,7 +11288,7 @@ The above copyright notice and this permission notice shall be included in all c
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-[67] raf
+[66] raf
 --------------------------------------------------------------------------------
 Copyright 2013 Chris Dickinson <chris@neversaw.us>
 
@@ -11302,7 +11298,7 @@ The above copyright notice and this permission notice shall be included in all c
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-[68] regenerator-runtime
+[67] regenerator-runtime
 --------------------------------------------------------------------------------
 MIT License
 
@@ -11326,7 +11322,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-[69] require-directory
+[68] require-directory
 --------------------------------------------------------------------------------
 The MIT License (MIT)
 
@@ -11351,7 +11347,7 @@ CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
 TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-[70] require-main-filename, set-blocking, yargs-parser
+[69] require-main-filename, set-blocking, yargs-parser
 --------------------------------------------------------------------------------
 Copyright (c) 2016, Contributors
 
@@ -11368,7 +11364,7 @@ OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS,
 WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION,
 ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
-[71] resize-observer-polyfill
+[70] resize-observer-polyfill
 --------------------------------------------------------------------------------
 The MIT License (MIT)
 
@@ -11392,7 +11388,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-[72] rxjs
+[71] rxjs
 --------------------------------------------------------------------------------
                                Apache License
                          Version 2.0, January 2004
@@ -11596,7 +11592,7 @@ SOFTWARE.
  See the License for the specific language governing permissions and
  limitations under the License.
 
-[73] style-mod
+[72] style-mod
 --------------------------------------------------------------------------------
 Copyright (C) 2018 by Marijn Haverbeke <marijn@haverbeke.berlin> and others
 
@@ -11618,7 +11614,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
-[74] tslib
+[73] tslib
 --------------------------------------------------------------------------------
 Copyright (c) Microsoft Corporation.
 
@@ -11633,7 +11629,7 @@ LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR
 OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
 PERFORMANCE OF THIS SOFTWARE.
 
-[75] uuid
+[74] uuid
 --------------------------------------------------------------------------------
 The MIT License (MIT)
 
@@ -11645,7 +11641,7 @@ The above copyright notice and this permission notice shall be included in all c
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-[76] valid-url
+[75] valid-url
 --------------------------------------------------------------------------------
 Copyright (c) 2013 Odysseas Tsatalos and oDesk Corporation
 
@@ -11668,7 +11664,7 @@ LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
 OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-[77] w3c-keyname
+[76] w3c-keyname
 --------------------------------------------------------------------------------
 Copyright (C) 2016 by Marijn Haverbeke <marijn@haverbeke.berlin> and others
 
@@ -11690,7 +11686,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
-[78] whatwg-fetch
+[77] whatwg-fetch
 --------------------------------------------------------------------------------
 Copyright (c) 2014-2023 GitHub, Inc.
 
@@ -11713,7 +11709,7 @@ LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
 OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-[79] which-module
+[78] which-module
 --------------------------------------------------------------------------------
 Copyright (c) 2016, Contributors
 
@@ -11729,7 +11725,7 @@ OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
 TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
 THIS SOFTWARE.
 
-[80] y18n
+[79] y18n
 --------------------------------------------------------------------------------
 Copyright (c) 2015, Contributors
 
@@ -11745,7 +11741,7 @@ OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
 TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
 THIS SOFTWARE.
 
-[81] yargs
+[80] yargs
 --------------------------------------------------------------------------------
 MIT License
 
@@ -11769,7 +11765,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
-[82] zod
+[81] zod
 --------------------------------------------------------------------------------
 MIT License
 
@@ -11793,7 +11789,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-[83] adler2, anyhow, async-channel, async-executor, async-io, async-lock, async-process, async-signal, async-task, atomic-waker, blocking, camino, cargo-platform, cargo_metadata, concurrent-queue, dtoa, dyn-clone, endi, erased-serde, event-listener, event-listener-strategy, fastrand, futures-lite, itoa, linux-raw-sys, once_cell, ordered-stream, parking, pin-project-lite, piper, polling, proc-macro2, quote, rustc-hash, rustix, semver, serde, serde-untagged, serde_core, serde_json, servo_arc, syn, thiserror, typed-path, typeid, unicode-ident, x11, x11-dl, zmij, zvariant_utils
+[82] adler2, anyhow, async-channel, async-executor, async-io, async-lock, async-process, async-signal, async-task, atomic-waker, blocking, camino, cargo-platform, cargo_metadata, concurrent-queue, dtoa, dyn-clone, endi, erased-serde, event-listener, event-listener-strategy, fastrand, futures-lite, itoa, linux-raw-sys, once_cell, ordered-stream, parking, pin-project-lite, piper, polling, proc-macro2, quote, rustc-hash, rustix, semver, serde, serde-untagged, serde_core, serde_json, servo_arc, syn, thiserror, typed-path, typeid, unicode-ident, x11, x11-dl, zmij, zvariant_utils
 --------------------------------------------------------------------------------
 Permission is hereby granted, free of charge, to any
 person obtaining a copy of this software and associated
@@ -11819,13 +11815,13 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-[84] aho-corasick, memchr, same-file, walkdir, winapi-util
+[83] aho-corasick, memchr, same-file, walkdir, winapi-util
 --------------------------------------------------------------------------------
 This project is dual-licensed under the Unlicense and MIT licenses.
 
 You may use this code under the terms of either license.
 
-[85] aho-corasick, byteorder-lite, memchr, walkdir
+[84] aho-corasick, byteorder-lite, memchr, walkdir
 --------------------------------------------------------------------------------
 The MIT License (MIT)
 
@@ -11849,7 +11845,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
-[86] alloc-no-stdlib, brotli, brotli-decompressor
+[85] alloc-no-stdlib, brotli, brotli-decompressor
 --------------------------------------------------------------------------------
 Copyright (c) 2016 Dropbox, Inc.
 All rights reserved.
@@ -11864,7 +11860,7 @@ Redistribution and use in source and binary forms, with or without modification,
 
 THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-[87] alloc-stdlib
+[86] alloc-stdlib
 --------------------------------------------------------------------------------
 Copyright holders: Daniel Reiter Horn <danielrh@dropbox.com>
 
@@ -11895,7 +11891,7 @@ CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-[88] async-broadcast
+[87] async-broadcast
 --------------------------------------------------------------------------------
 The MIT License (MIT)
 
@@ -11919,7 +11915,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-[89] atk, atk-sys, cairo-rs, cairo-sys-rs, gdk, gdk-pixbuf, gdk-pixbuf-sys, gdk-sys, gdkwayland-sys, gdkx11, gdkx11-sys, gio, gio-sys, glib, glib-sys, gobject-sys, gtk, gtk-sys, pango, pango-sys, siphasher
+[88] atk, atk-sys, cairo-rs, cairo-sys-rs, gdk, gdk-pixbuf, gdk-pixbuf-sys, gdk-sys, gdkwayland-sys, gdkx11, gdkx11-sys, gio, gio-sys, glib, glib-sys, gobject-sys, gtk, gtk-sys, pango, pango-sys, siphasher
 --------------------------------------------------------------------------------
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -11939,7 +11935,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-[90] atomic-waker, futures-lite
+[89] atomic-waker, futures-lite
 --------------------------------------------------------------------------------
 ===============================================================================
 
@@ -11987,7 +11983,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-[91] base64
+[90] base64
 --------------------------------------------------------------------------------
 The MIT License (MIT)
 
@@ -12011,7 +12007,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
-[92] base64
+[91] base64
 --------------------------------------------------------------------------------
 The MIT License (MIT)
 
@@ -12035,7 +12031,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
-[93] bit-set, bit-vec
+[92] bit-set, bit-vec
 --------------------------------------------------------------------------------
 Copyright (c) 2023 The Rust Project Developers
 
@@ -12063,7 +12059,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-[94] bitflags, glob, log, num-traits, regex, regex-automata, regex-syntax
+[93] bitflags, glob, log, num-traits, regex, regex-automata, regex-syntax
 --------------------------------------------------------------------------------
 Copyright (c) 2014 The Rust Project Developers
 
@@ -12091,9 +12087,9 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-[95] block-buffer
+[94] block-buffer
 --------------------------------------------------------------------------------
-Copyright (c) 2018-2019 The RustCrypto Project Developers
+Copyright (c) 2018-2025 The RustCrypto Project Developers
 
 Permission is hereby granted, free of charge, to any
 person obtaining a copy of this software and associated
@@ -12119,7 +12115,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-[96] block2, objc2, objc2-encode, objc2-exception-helper
+[95] block2, objc2, objc2-encode, objc2-exception-helper
 --------------------------------------------------------------------------------
 Copyright holders: Mads Marquart <mads@marquart.dk>
 
@@ -12143,7 +12139,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-[97] brotli
+[96] brotli
 --------------------------------------------------------------------------------
 Copyright (c) 2009, 2010, 2013-2016 by the Brotli Authors.
 
@@ -12165,7 +12161,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
-[98] bytemuck
+[97] bytemuck
 --------------------------------------------------------------------------------
 MIT License
 
@@ -12177,7 +12173,7 @@ The above copyright notice and this permission notice (including the next paragr
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-[99] bytes
+[98] bytes
 --------------------------------------------------------------------------------
 Copyright (c) 2018 Carl Lerche
 
@@ -12205,7 +12201,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-[100] cfb
+[99] cfb
 --------------------------------------------------------------------------------
 MIT License
 
@@ -12229,7 +12225,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-[101] cfg-if, filetime, openssl-probe, socket2
+[100] cfg-if, filetime, openssl-probe, socket2
 --------------------------------------------------------------------------------
 Copyright (c) 2014 Alex Crichton
 
@@ -12257,7 +12253,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-[102] chacha20
+[101] chacha20
 --------------------------------------------------------------------------------
 Copyright (c) 2019-2026 The RustCrypto Project Developers
 
@@ -12285,7 +12281,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-[103] chrono
+[102] chrono
 --------------------------------------------------------------------------------
 Rust-chrono is dual-licensed under The MIT License [1] and
 Apache 2.0 License [2]. Copyright (c) 2014--2026, Kang Seonghoon and
@@ -12525,7 +12521,63 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ~~~~
 
-[104] constant_time_eq
+[103] cmov, hybrid-array
+--------------------------------------------------------------------------------
+Copyright (c) 2022-2026 The RustCrypto Project Developers
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+
+[104] const-oid, cpufeatures
+--------------------------------------------------------------------------------
+Copyright (c) 2020-2026 The RustCrypto Project Developers
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+
+[105] constant_time_eq
 --------------------------------------------------------------------------------
 Permission is hereby granted, free of charge, to any person obtaining a
 copy of this software and associated documentation files (the
@@ -12542,7 +12594,7 @@ CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
 TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-[105] cookie
+[106] cookie
 --------------------------------------------------------------------------------
 Copyright (c) 2017 Sergio Benitez
 Copyright (c) 2014 Alex Crichton
@@ -12571,7 +12623,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-[106] core-foundation, core-foundation-sys, core-graphics, core-graphics-types, string_cache
+[107] core-foundation, core-foundation-sys, core-graphics, core-graphics-types, string_cache
 --------------------------------------------------------------------------------
 Copyright (c) 2012-2013 Mozilla Foundation
 
@@ -12599,63 +12651,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-[107] cpufeatures
---------------------------------------------------------------------------------
-Copyright (c) 2020-2025 The RustCrypto Project Developers
-
-Permission is hereby granted, free of charge, to any
-person obtaining a copy of this software and associated
-documentation files (the "Software"), to deal in the
-Software without restriction, including without
-limitation the rights to use, copy, modify, merge,
-publish, distribute, sublicense, and/or sell copies of
-the Software, and to permit persons to whom the Software
-is furnished to do so, subject to the following
-conditions:
-
-The above copyright notice and this permission notice
-shall be included in all copies or substantial portions
-of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
-ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
-TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
-PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
-SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
-CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
-OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
-IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
-DEALINGS IN THE SOFTWARE.
-
-[108] cpufeatures
---------------------------------------------------------------------------------
-Copyright (c) 2020-2026 The RustCrypto Project Developers
-
-Permission is hereby granted, free of charge, to any
-person obtaining a copy of this software and associated
-documentation files (the "Software"), to deal in the
-Software without restriction, including without
-limitation the rights to use, copy, modify, merge,
-publish, distribute, sublicense, and/or sell copies of
-the Software, and to permit persons to whom the Software
-is furnished to do so, subject to the following
-conditions:
-
-The above copyright notice and this permission notice
-shall be included in all copies or substantial portions
-of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
-ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
-TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
-PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
-SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
-CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
-OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
-IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
-DEALINGS IN THE SOFTWARE.
-
-[109] crc32fast
+[108] crc32fast
 --------------------------------------------------------------------------------
 MIT License
 
@@ -12679,7 +12675,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-[110] crossbeam-channel, crossbeam-utils
+[109] crossbeam-channel, crossbeam-utils
 --------------------------------------------------------------------------------
 The MIT License (MIT)
 
@@ -12709,7 +12705,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-[111] crossbeam-channel
+[110] crossbeam-channel
 --------------------------------------------------------------------------------
 ===============================================================================
 
@@ -13304,9 +13300,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 
-[112] crypto-common
+[111] crypto-common
 --------------------------------------------------------------------------------
-Copyright (c) 2021 RustCrypto Developers
+Copyright (c) 2021-2026 RustCrypto Developers
 
 Permission is hereby granted, free of charge, to any
 person obtaining a copy of this software and associated
@@ -13332,7 +13328,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-[113] cssparser, dtoa-short
+[112] cssparser, dtoa-short
 --------------------------------------------------------------------------------
 Mozilla Public License Version 2.0
 ==================================
@@ -13708,13 +13704,41 @@ Exhibit B - "Incompatible With Secondary Licenses" Notice
   This Source Code Form is "Incompatible With Secondary Licenses", as
   defined by the Mozilla Public License, v. 2.0.
 
-[114] ctor, tinyvec
+[113] ctor, tinyvec
 --------------------------------------------------------------------------------
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
 
 The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+[114] ctutils
+--------------------------------------------------------------------------------
+Copyright (c) 2025-2026 The RustCrypto Project Developers
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
 
 [115] dbus, libdbus-sys
 --------------------------------------------------------------------------------
@@ -13784,8 +13808,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-[118] digest, hmac
+[118] digest
 --------------------------------------------------------------------------------
+Copyright (c) 2017-2025 RustCrypto Developers
 Copyright (c) 2017 Artyom Pavlov
 
 Permission is hereby granted, free of charge, to any
@@ -14611,31 +14636,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-[138] generic-array
---------------------------------------------------------------------------------
-The MIT License (MIT)
-
-Copyright (c) 2015 Bartłomiej Kamiński
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
-[139] getrandom
+[138] getrandom
 --------------------------------------------------------------------------------
 Copyright (c) 2018-2024 The rust-random Project Developers
 Copyright (c) 2014 The Rust Project Developers
@@ -14664,7 +14665,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-[140] getrandom
+[139] getrandom
 --------------------------------------------------------------------------------
 Copyright (c) 2018-2025 The rust-random Project Developers
 Copyright (c) 2014 The Rust Project Developers
@@ -14693,7 +14694,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-[141] getrandom
+[140] getrandom
 --------------------------------------------------------------------------------
 Copyright (c) 2018-2026 The rust-random Project Developers
 Copyright (c) 2014 The Rust Project Developers
@@ -14722,7 +14723,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-[142] hashbrown
+[141] hashbrown
 --------------------------------------------------------------------------------
 Copyright (c) 2016 Amanieu d'Antras
 
@@ -14750,7 +14751,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-[143] heck, unicode-segmentation
+[142] heck, unicode-segmentation
 --------------------------------------------------------------------------------
 Copyright (c) 2015 The Rust Project Developers
 
@@ -14778,7 +14779,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-[144] hex
+[143] hex
 --------------------------------------------------------------------------------
 Copyright (c) 2013-2014 The Rust Project Developers.
 Copyright (c) 2015-2020 The rust-hex Developers
@@ -14800,6 +14801,34 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+[144] hmac
+--------------------------------------------------------------------------------
+Copyright (c) 2017 Artyom Pavlov
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
 
 [145] html5ever, markup5ever, web_atoms
 --------------------------------------------------------------------------------
@@ -17720,9 +17749,10 @@ SOFTWARE.
 
 [219] sha2
 --------------------------------------------------------------------------------
-Copyright (c) 2006-2009 Graydon Hoare
-Copyright (c) 2009-2013 Mozilla Foundation
+Copyright (c) 2016-2026 The RustCrypto Project Developers
 Copyright (c) 2016 Artyom Pavlov
+Copyright (c) 2009-2013 Mozilla Foundation
+Copyright (c) 2006-2009 Graydon Hoare
 
 Permission is hereby granted, free of charge, to any
 person obtaining a copy of this software and associated

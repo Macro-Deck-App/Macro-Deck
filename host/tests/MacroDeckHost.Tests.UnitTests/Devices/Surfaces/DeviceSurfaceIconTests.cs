@@ -105,11 +105,11 @@ internal sealed class DeviceSurfaceIconTests
 	}
 
 	[Test]
-	public void An_icon_over_the_transfer_bound_is_refused_by_a_named_reason()
+	public async Task An_icon_over_the_transfer_bound_is_refused_by_a_named_reason()
 	{
 		_icons.Set("etag-1", "image/webp", new byte[ProtocolLimits.MaxAssetBytes + 1]);
 
-		var exception = Assert.ThrowsAsync<DeviceSessionException>(async ()
+		var exception = await Assert.ThrowsAsync<DeviceSessionException>(async ()
 			=> await _fixture.Service.GetIconAsync(_deviceId, _icons.IconId.ToString(), 512));
 
 		Assert.Multiple(() =>

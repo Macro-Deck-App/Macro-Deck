@@ -71,21 +71,21 @@ public class RemoteIntegrationContextTests
 	[Test]
 	public async Task Every_IIntegrationContext_member_is_a_working_proxy_not_NotSupported()
 	{
-		Assert.DoesNotThrowAsync(async () => await _context.Variables.GetAllAsync());
-		Assert.DoesNotThrowAsync(async () =>
+		await Assert.DoesNotThrowAsync(async () => await _context.Variables.GetAllAsync());
+		await Assert.DoesNotThrowAsync(async () =>
 			await _context.UserVariables.ApplyAsync("x", null, UserVariableOperation.Set, "1"));
-		Assert.DoesNotThrowAsync(async () => await _context.Config.GetEntriesAsync());
-		Assert.DoesNotThrowAsync(async () => await _context.Deck.ChangeFolderAsync("f1"));
+		await Assert.DoesNotThrowAsync(async () => await _context.Config.GetEntriesAsync());
+		await Assert.DoesNotThrowAsync(async () => await _context.Deck.ChangeFolderAsync("f1"));
 		Assert.That(() => _context.Deck.GetFolders(), Throws.Nothing);
-		Assert.DoesNotThrowAsync(async () => await _context.Scripts.RunAsync("s1"));
+		await Assert.DoesNotThrowAsync(async () => await _context.Scripts.RunAsync("s1"));
 		Assert.That(() => _context.Scripts.GetScripts(), Throws.Nothing);
-		Assert.DoesNotThrowAsync(async () => await _context.Widgets.ApplyAsync(new WidgetAppearanceRequest
+		await Assert.DoesNotThrowAsync(async () => await _context.Widgets.ApplyAsync(new WidgetAppearanceRequest
 			{ WidgetId = "w1", Patch = new WidgetAppearancePatch() }));
 		Assert.That(() => _context.Widgets.GetWidgets(), Throws.Nothing);
 		Assert.That(() => _context.Events.Publish("evt"), Throws.Nothing);
 		Assert.That(() => _context.Notifications.Notify(new UserNotificationRequest { Title = "t" }), Throws.Nothing);
 		Assert.That(() => _context.Notifications.Dismiss("key"), Throws.Nothing);
-		Assert.DoesNotThrowAsync(async () => await _context.Colors.ResolveAsync("#3366ff"));
+		await Assert.DoesNotThrowAsync(async () => await _context.Colors.ResolveAsync("#3366ff"));
 
 		// A production instance of MacroDeck.Sdk.Actions.IActionInteractions is handed out per
 		// actions/execute invocation (RemoteActionInteractions), not through IIntegrationContext -

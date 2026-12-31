@@ -190,21 +190,21 @@ internal sealed class UiWebSocketSessionMethodTests : UiSessionFixture
 	}
 
 	[Test]
-	public void A_device_connection_cannot_open_an_integration_page()
+	public async Task A_device_connection_cannot_open_an_integration_page()
 	{
 		using var dispatcher = DispatcherFor("c-device", new Claim(AuthDefaults.DeviceClaim, DeviceA));
 		var payload = JsonSerializer.SerializeToElement(
 			new object[] { new OpenPageUiSessionRequest { IntegrationId = ProviderId, PageId = "scripts" } },
 			UiWebSocketProtocol.Json);
 
-		var refused = Assert.ThrowsAsync<UiWebSocketDispatchException>(() =>
+		var refused = await Assert.ThrowsAsync<UiWebSocketDispatchException>(() =>
 			dispatcher.DispatchAsync("OpenPageUiSession", payload, CancellationToken.None));
 
 		Assert.That(refused!.Code, Is.EqualTo("forbidden"));
 	}
 
 	[Test]
-	public void A_device_connection_cannot_open_a_config_session()
+	public async Task A_device_connection_cannot_open_a_config_session()
 	{
 		using var dispatcher = DispatcherFor("c-device",
 			new Claim(AuthDefaults.DeviceClaim, DeviceA),
@@ -213,7 +213,7 @@ internal sealed class UiWebSocketSessionMethodTests : UiSessionFixture
 				{ new OpenConfigUiSessionRequest { EntryPoint = "action-config", IntegrationId = ProviderId } },
 			UiWebSocketProtocol.Json);
 
-		var refused = Assert.ThrowsAsync<UiWebSocketDispatchException>(() =>
+		var refused = await Assert.ThrowsAsync<UiWebSocketDispatchException>(() =>
 			dispatcher.DispatchAsync("OpenConfigUiSession", payload, CancellationToken.None));
 
 		Assert.That(refused!.Code, Is.EqualTo("forbidden"));

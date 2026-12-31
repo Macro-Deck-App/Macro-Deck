@@ -154,7 +154,7 @@ internal sealed class GitHubTrafficWidgetTests
 			Respond = _ => GitHubHttpHandler.Json(HttpStatusCode.Forbidden,
 				"""{"message":"Must have push access to repository"}""")
 		};
-		var refusal = Assert.ThrowsAsync<GitHubException>(() => GitHubDemandFetcher.FetchAsync(
+		var refusal = await Assert.ThrowsAsync<GitHubException>(() => GitHubDemandFetcher.FetchAsync(
 			GitHubTestClients.Client(http),
 			_views,
 			"octocat",

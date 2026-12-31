@@ -111,7 +111,7 @@ public class SetDeviceClientSettingsDispatchTests
 		var device = await SeedDevice(DeviceClientType.WebClient);
 		using var dispatcher = DispatcherFor();
 
-		var refusal = Assert.ThrowsAsync<UiWebSocketDispatchException>(async () =>
+		var refusal = await Assert.ThrowsAsync<UiWebSocketDispatchException>(async () =>
 			await Dispatch(dispatcher, new { deviceId = device.Id, settingsButtonHidden = true }));
 
 		Assert.Multiple(() =>

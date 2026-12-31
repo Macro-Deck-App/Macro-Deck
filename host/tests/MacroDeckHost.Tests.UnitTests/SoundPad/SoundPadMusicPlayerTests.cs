@@ -247,12 +247,12 @@ public class SoundPadMusicPlayerTests
 	}
 
 	[Test]
-	public void Catalog_WhenSoundPadIsClosed_Throws()
+	public async Task Catalog_WhenSoundPadIsClosed_Throws()
 	{
 		_client.Reachable = false;
 		_client.Disconnect();
 
-		Assert.ThrowsAsync<SoundPadUnavailableException>(() => _player.GetCatalogAsync(SoundPadIntegration.InstanceId,
+		await Assert.ThrowsAsync<SoundPadUnavailableException>(() => _player.GetCatalogAsync(SoundPadIntegration.InstanceId,
 			MusicPlayerCatalogItemKind.Track,
 			null,
 			CancellationToken.None));

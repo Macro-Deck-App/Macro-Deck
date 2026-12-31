@@ -220,7 +220,7 @@ public class A12VariableFakeTests
 		var api = new FakeVariableApi();
 
 		Assert.That(await api.GetByNameAsync("unknown"), Is.Null);
-		Assert.DoesNotThrowAsync(async () => await api.DeleteAsync(Guid.NewGuid()));
+		await Assert.DoesNotThrowAsync(async () => await api.DeleteAsync(Guid.NewGuid()));
 
 		var handle = await api.CreateAsync("temp", VariableType.Numeric, 5.0);
 
@@ -242,7 +242,7 @@ public class A12VariableFakeTests
 		var first = await api.BindAsync([kitchen]);
 		var second = await api.BindAsync([kitchen, kitchen with { LocalResourceId = "entity/switch.desk/state" }]);
 
-		Assert.Multiple(() =>
+		await Assert.MultipleAsync(async () =>
 		{
 			Assert.That(api.DefinitionRefreshRequests.Single(), Is.EqualTo(_refreshedIds));
 			Assert.That(api.RefreshRequests, Is.Zero);
@@ -251,7 +251,7 @@ public class A12VariableFakeTests
 				Is.EqualTo(new[] { VariableBindingOutcome.AlreadyBound, VariableBindingOutcome.Bound }));
 			Assert.That(api.Bindings.Select(binding => binding.LocalResourceId),
 				Is.EqualTo(_boundResources));
-			Assert.ThrowsAsync<ArgumentException>(() => api.BindAsync([kitchen with { Name = "Not Canonical" }]));
+			await Assert.ThrowsAsync<ArgumentException>(() => api.BindAsync([kitchen with { Name = "Not Canonical" }]));
 		});
 	}
 

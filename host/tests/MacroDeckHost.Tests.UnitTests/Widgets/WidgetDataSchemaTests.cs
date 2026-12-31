@@ -150,7 +150,7 @@ public class WidgetDataSchemaTests
 		{
 			Assert.That(problems, Is.Not.Empty, "states without 'on' must be rejected");
 			Assert.That(problems,
-				Has.Some.Matches<WidgetDataProblem>(p => p.Pointer == "/states"),
+				Has.Some.Matches<WidgetDataProblem>(p => p!.Pointer == "/states"),
 				$"expected a problem pointing at /states; got {Describe(problems)}");
 		});
 

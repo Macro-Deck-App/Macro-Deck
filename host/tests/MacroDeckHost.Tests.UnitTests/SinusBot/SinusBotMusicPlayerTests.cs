@@ -283,7 +283,7 @@ internal sealed class SinusBotMusicPlayerTests
 		var client = new FakeSinusBotClient { CommandException = new SinusBotApiException("fail") };
 		var player = Connect(client);
 
-		Assert.DoesNotThrowAsync(() => player.PlayAsync());
+		await Assert.DoesNotThrowAsync(() => player.PlayAsync());
 	}
 
 	[Test]

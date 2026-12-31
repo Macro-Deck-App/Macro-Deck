@@ -54,7 +54,7 @@ internal sealed class VoicemodClientTests
 		await _pair.SendAsync(
 			"""{"action":"registerClient","payload":{"status":{"code":401,"description":"unauthorized"}}}""");
 
-		Assert.ThrowsAsync<VoicemodAuthenticationException>(() => connect);
+		await Assert.ThrowsAsync<VoicemodAuthenticationException>(() => connect);
 		Assert.That(client.IsConnected, Is.False);
 	}
 
@@ -81,13 +81,13 @@ internal sealed class VoicemodClientTests
 	}
 
 	[Test]
-	public void No_listening_port_means_voicemod_is_unavailable()
+	public async Task No_listening_port_means_voicemod_is_unavailable()
 	{
 		using var client = new VoicemodClient((_, _)
 				=> Task.FromException<WebSocket>(new WebSocketException("refused")),
 			[59129, 20000]);
 
-		Assert.ThrowsAsync<VoicemodUnavailableException>(() => client.ConnectAsync("my-key", CancellationToken.None));
+		await Assert.ThrowsAsync<VoicemodUnavailableException>(() => client.ConnectAsync("my-key", CancellationToken.None));
 	}
 
 	[Test]
@@ -99,7 +99,7 @@ internal sealed class VoicemodClientTests
 		await _pair.ReceiveAsync();
 		_pair.Break();
 
-		Assert.ThrowsAsync<VoicemodUnavailableException>(() => connect);
+		await Assert.ThrowsAsync<VoicemodUnavailableException>(() => connect);
 	}
 
 	[Test]

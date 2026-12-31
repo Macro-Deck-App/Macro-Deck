@@ -12,7 +12,7 @@ namespace MacroDeck.Plugin.Cli.Tests.UnitTests;
 public class PluginSubjectResolverTests
 {
 	[Test]
-	public void A_directory_with_no_project_file_is_reported_without_running_a_build()
+	public async Task A_directory_with_no_project_file_is_reported_without_running_a_build()
 	{
 		var directory = Directory.CreateTempSubdirectory("macrodeck-plugin-cli-tests-empty-").FullName;
 
@@ -22,7 +22,7 @@ public class PluginSubjectResolverTests
 
 			// The no-project-file check runs synchronously, before any process is ever spawned - this must
 			// complete immediately, not after a build attempt.
-			var ex = Assert.ThrowsAsync<PluginSubjectException>(async () =>
+			var ex = await Assert.ThrowsAsync<PluginSubjectException>(async () =>
 				await PluginSubjectResolver.ResolveProjectAsync(directory, console, CancellationToken.None));
 
 			Assert.Multiple(() =>

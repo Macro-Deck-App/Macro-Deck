@@ -172,7 +172,7 @@ public class NotificationManagerTests
 	{
 		var shown = await _manager.ShowAsync(_plugin, Dialog(Ok("ok")));
 
-		var update = Assert.ThrowsAsync<NotificationException>(() =>
+		var update = await Assert.ThrowsAsync<NotificationException>(() =>
 			_manager.UpdateAsync(_otherPlugin, shown.Id, new NotificationUpdate { Title = "Hijacked" }));
 		var close = Assert.Throws<NotificationException>(() => _manager.Close(_otherPlugin, shown.Id));
 
@@ -202,27 +202,27 @@ public class NotificationManagerTests
 	}
 
 	[Test]
-	public void A_notification_needs_a_popup_or_an_inbox_entry()
+	public async Task A_notification_needs_a_popup_or_an_inbox_entry()
 	{
-		var exception = Assert.ThrowsAsync<NotificationException>(() => _manager.ShowAsync(_plugin,
+		var exception = await Assert.ThrowsAsync<NotificationException>(() => _manager.ShowAsync(_plugin,
 			new NotificationOptions { Title = "Nothing", Popup = NotificationPopup.None }));
 
 		Assert.That(exception!.ErrorCode, Is.EqualTo(NotificationErrorCode.Invalid));
 	}
 
 	[Test]
-	public void Only_a_dialog_can_carry_content()
+	public async Task Only_a_dialog_can_carry_content()
 	{
-		var exception = Assert.ThrowsAsync<NotificationException>(() => _manager.ShowAsync(_plugin,
+		var exception = await Assert.ThrowsAsync<NotificationException>(() => _manager.ShowAsync(_plugin,
 			new NotificationOptions { Title = "Form", Popup = NotificationPopup.Toast, Content = Form() }));
 
 		Assert.That(exception!.ErrorCode, Is.EqualTo(NotificationErrorCode.Invalid));
 	}
 
 	[Test]
-	public void A_dialog_without_a_way_to_close_is_refused()
+	public async Task A_dialog_without_a_way_to_close_is_refused()
 	{
-		var exception = Assert.ThrowsAsync<NotificationException>(() => _manager.ShowAsync(_plugin,
+		var exception = await Assert.ThrowsAsync<NotificationException>(() => _manager.ShowAsync(_plugin,
 			new NotificationOptions { Title = "Stuck", Popup = NotificationPopup.Dialog, Dismissible = false }));
 
 		Assert.That(exception!.ErrorCode, Is.EqualTo(NotificationErrorCode.Invalid));
@@ -364,7 +364,7 @@ public class NotificationManagerTests
 			_time.Advance(TimeSpan.FromSeconds(3));
 		}
 
-		var exception = Assert.ThrowsAsync<NotificationException>(() => _manager.ShowAsync(_plugin, Dialog(Ok("ok"))));
+		var exception = await Assert.ThrowsAsync<NotificationException>(() => _manager.ShowAsync(_plugin, Dialog(Ok("ok"))));
 
 		Assert.That(exception!.ErrorCode, Is.EqualTo(NotificationErrorCode.LimitExceeded));
 	}
@@ -390,7 +390,7 @@ public class NotificationManagerTests
 	}
 
 	[Test]
-	public void Content_larger_than_the_allowed_size_is_refused()
+	public async Task Content_larger_than_the_allowed_size_is_refused()
 	{
 		var big = new UiNode
 		{
@@ -402,7 +402,7 @@ public class NotificationManagerTests
 			}
 		};
 
-		var exception = Assert.ThrowsAsync<NotificationException>(() => _manager.ShowAsync(_plugin,
+		var exception = await Assert.ThrowsAsync<NotificationException>(() => _manager.ShowAsync(_plugin,
 			Dialog(Ok("ok")) with { Content = big }));
 
 		Assert.That(exception!.ErrorCode, Is.EqualTo(NotificationErrorCode.LimitExceeded));
@@ -520,7 +520,7 @@ public class NotificationManagerTests
 	{
 		var shown = await _manager.ShowAsync(_plugin, Dialog(Ok("ok")) with { Dismissible = false });
 
-		var exception = Assert.ThrowsAsync<NotificationException>(() =>
+		var exception = await Assert.ThrowsAsync<NotificationException>(() =>
 			_manager.UpdateAsync(_plugin, shown.Id, new NotificationUpdate { Actions = [] }));
 
 		Assert.Multiple(() =>
@@ -532,9 +532,9 @@ public class NotificationManagerTests
 
 	[TestCase(-1, null)]
 	[TestCase(1, 0)]
-	public void Progress_that_cannot_be_shown_is_refused(int processed, int? total)
+	public async Task Progress_that_cannot_be_shown_is_refused(int processed, int? total)
 	{
-		var exception = Assert.ThrowsAsync<NotificationException>(() => _manager.ShowAsync(_plugin,
+		var exception = await Assert.ThrowsAsync<NotificationException>(() => _manager.ShowAsync(_plugin,
 			new NotificationOptions { Title = "Bad", Progress = new NotificationProgress(processed, total) }));
 
 		Assert.That(exception!.ErrorCode, Is.EqualTo(NotificationErrorCode.Invalid));

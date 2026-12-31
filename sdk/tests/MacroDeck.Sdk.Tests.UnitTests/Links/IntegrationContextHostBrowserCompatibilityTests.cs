@@ -30,21 +30,21 @@ public class IntegrationContextHostBrowserCompatibilityTests
 	[TestCase("file:///etc/passwd")]
 	[TestCase("javascript:alert(1)")]
 	[TestCase("ftp://example.com/file")]
-	public void The_unsupported_browser_still_rejects_a_link_that_is_not_a_web_page(string url)
+	public async Task The_unsupported_browser_still_rejects_a_link_that_is_not_a_web_page(string url)
 	{
-		Assert.ThrowsAsync<ArgumentException>(() => UnsupportedHostBrowser.Instance.OpenAsync(new Uri(url)));
+		await Assert.ThrowsAsync<ArgumentException>(() => UnsupportedHostBrowser.Instance.OpenAsync(new Uri(url)));
 	}
 
 	[Test]
-	public void The_unsupported_browser_still_rejects_a_relative_or_missing_link_and_honours_cancellation()
+	public async Task The_unsupported_browser_still_rejects_a_relative_or_missing_link_and_honours_cancellation()
 	{
 		var browser = UnsupportedHostBrowser.Instance;
 
-		Assert.Multiple(() =>
+		await Assert.MultipleAsync(async () =>
 		{
-			Assert.ThrowsAsync<ArgumentException>(() => browser.OpenAsync(new Uri("/issue/1", UriKind.Relative)));
-			Assert.ThrowsAsync<ArgumentNullException>(() => browser.OpenAsync(null!));
-			Assert.ThrowsAsync<OperationCanceledException>(() =>
+			await Assert.ThrowsAsync<ArgumentException>(() => browser.OpenAsync(new Uri("/issue/1", UriKind.Relative)));
+			await Assert.ThrowsAsync<ArgumentNullException>(() => browser.OpenAsync(null!));
+			await Assert.ThrowsAsync<OperationCanceledException>(() =>
 				browser.OpenAsync(new Uri("https://example.com"), new CancellationToken(true)));
 		});
 	}

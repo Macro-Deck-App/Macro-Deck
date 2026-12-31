@@ -188,26 +188,26 @@ internal sealed class TwitchTokenProviderTests
 	}
 
 	[Test]
-	public void A_rejected_refresh_token_needs_a_new_authorization()
+	public async Task A_rejected_refresh_token_needs_a_new_authorization()
 	{
 		var client = new FakeTwitchOAuthClient();
 		client.RefreshResults.Enqueue(() => throw new TwitchOAuthRejectedException("Invalid refresh token"));
 		using var provider =
 			Provider(client, FakeTwitchOAuthClient.Tokens("stale", "refresh-0", TimeSpan.FromMinutes(1)));
 
-		Assert.ThrowsAsync<TwitchOAuthRejectedException>(() => provider.GetAsync(CancellationToken.None));
+		await Assert.ThrowsAsync<TwitchOAuthRejectedException>(() => provider.GetAsync(CancellationToken.None));
 		Assert.That(provider.NeedsReauthorization, Is.True);
 	}
 
 	[Test]
-	public void A_transient_refresh_failure_keeps_the_account_alive()
+	public async Task A_transient_refresh_failure_keeps_the_account_alive()
 	{
 		var client = new FakeTwitchOAuthClient();
 		client.RefreshResults.Enqueue(() => throw new TwitchOAuthTransientException("Twitch could not be reached."));
 		using var provider =
 			Provider(client, FakeTwitchOAuthClient.Tokens("stale", "refresh-0", TimeSpan.FromMinutes(1)));
 
-		Assert.ThrowsAsync<TwitchOAuthTransientException>(() => provider.GetAsync(CancellationToken.None));
+		await Assert.ThrowsAsync<TwitchOAuthTransientException>(() => provider.GetAsync(CancellationToken.None));
 		Assert.That(provider.NeedsReauthorization, Is.False);
 	}
 
@@ -219,8 +219,8 @@ internal sealed class TwitchTokenProviderTests
 		using var provider =
 			Provider(client, FakeTwitchOAuthClient.Tokens("stale", "refresh-0", TimeSpan.FromMinutes(1)));
 
-		Assert.ThrowsAsync<TwitchOAuthRejectedException>(() => provider.GetAsync(CancellationToken.None));
-		Assert.ThrowsAsync<TwitchOAuthRejectedException>(() => provider.GetAsync(CancellationToken.None));
+		await Assert.ThrowsAsync<TwitchOAuthRejectedException>(() => provider.GetAsync(CancellationToken.None));
+		await Assert.ThrowsAsync<TwitchOAuthRejectedException>(() => provider.GetAsync(CancellationToken.None));
 
 		Assert.That(client.RefreshCount, Is.EqualTo(1));
 		await Task.CompletedTask;

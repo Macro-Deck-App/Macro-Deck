@@ -13,22 +13,22 @@ namespace MacroDeck.Sdk.Tests.UnitTests.Ui;
 public class IntegrationContextUiResourcesCompatibilityTests
 {
 	[Test]
-	public void A_context_written_before_ui_resources_existed_still_builds_and_reports_them_unsupported()
+	public async Task A_context_written_before_ui_resources_existed_still_builds_and_reports_them_unsupported()
 	{
 		IIntegrationContext context = new ContextWrittenBeforeUiResources();
 
-		var exception = Assert.ThrowsAsync<UiResourceException>(()
+		var exception = await Assert.ThrowsAsync<UiResourceException>(()
 			=> context.UiResources.RegisterAsync("photo", new byte[] { 1 }, "image/png"));
 
 		Assert.That(exception!.ErrorCode, Is.EqualTo(UiResourceErrorCode.Unsupported));
 	}
 
 	[Test]
-	public void Removing_through_a_context_written_before_ui_resources_existed_reports_them_unsupported()
+	public async Task Removing_through_a_context_written_before_ui_resources_existed_reports_them_unsupported()
 	{
 		IIntegrationContext context = new ContextWrittenBeforeUiResources();
 
-		var exception = Assert.ThrowsAsync<UiResourceException>(() => context.UiResources.RemoveAsync("photo"));
+		var exception = await Assert.ThrowsAsync<UiResourceException>(() => context.UiResources.RemoveAsync("photo"));
 
 		Assert.That(exception!.ErrorCode, Is.EqualTo(UiResourceErrorCode.Unsupported));
 	}

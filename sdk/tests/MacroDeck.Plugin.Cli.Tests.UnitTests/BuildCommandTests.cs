@@ -159,14 +159,14 @@ public class BuildCommandTests
 	}
 
 	[Test]
-	public void An_executable_that_cannot_be_launched_is_a_launch_exception_not_a_platform_exception()
+	public async Task An_executable_that_cannot_be_launched_is_a_launch_exception_not_a_platform_exception()
 	{
 		// The contract both 'new' and 'build' translate: the process helper reports "could not start at all"
 		// as one neutral exception, rather than leaking a platform-specific Win32Exception that each caller
 		// would have to recognise for itself.
 		var runner = new Building.ProcessPluginBuildRunner();
 
-		var exception = Assert.ThrowsAsync<ProcessLaunchException>(() =>
+		var exception = await Assert.ThrowsAsync<ProcessLaunchException>(() =>
 			runner.RunAsync("macrodeck-definitely-not-a-real-tool", [], Path.GetTempPath(), CancellationToken.None));
 
 		Assert.That(exception!.FileName, Is.EqualTo("macrodeck-definitely-not-a-real-tool"));

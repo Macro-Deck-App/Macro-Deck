@@ -47,7 +47,7 @@ public class A5EnvelopeFieldsTests
 	}
 
 	[Test]
-	public void An_idempotency_key_longer_than_the_limit_is_rejected_by_argument_validation()
+	public async Task An_idempotency_key_longer_than_the_limit_is_rejected_by_argument_validation()
 	{
 		var integration = new TestIntegration("test.a5b")
 			.WithAction(new DelegateAction("quick", _ => Task.FromResult(ActionResult.Success())));
@@ -59,7 +59,7 @@ public class A5EnvelopeFieldsTests
 		{
 			var overlongKey = new string('k', ProtocolLimits.MaxIdempotencyKeyLength + 1);
 
-			Assert.ThrowsAsync<ArgumentException>(async () => await harness.Actions.ExecuteAsync("quick",
+			await Assert.ThrowsAsync<ArgumentException>(async () => await harness.Actions.ExecuteAsync("quick",
 				options: new CapabilityInvokeOptions { IdempotencyKey = overlongKey }));
 		}
 		finally

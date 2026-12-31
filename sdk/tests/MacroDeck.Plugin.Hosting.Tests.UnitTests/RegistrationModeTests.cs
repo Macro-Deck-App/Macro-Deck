@@ -100,7 +100,7 @@ public class RegistrationModeTests
 			Assert.That(store.CanSave, Is.False);
 		});
 
-		Assert.ThrowsAsync<NotSupportedException>(() => store.SaveAsync(credentials!));
+		await Assert.ThrowsAsync<NotSupportedException>(() => store.SaveAsync(credentials!));
 	}
 
 	[Test]

@@ -27,7 +27,7 @@ public class DiscordIpcTransportTests
 	}
 
 	[Test]
-	public void A_pipe_that_refuses_access_reports_who_owns_it()
+	public async Task A_pipe_that_refuses_access_reports_who_owns_it()
 	{
 		var name = UniqueName();
 		ServeRestricted(name);
@@ -35,7 +35,7 @@ public class DiscordIpcTransportTests
 		using var self = Process.GetCurrentProcess();
 		using var identity = WindowsIdentity.GetCurrent();
 
-		var exception = Assert.ThrowsAsync<DiscordIpcUnavailableException>(async () =>
+		var exception = await Assert.ThrowsAsync<DiscordIpcUnavailableException>(async () =>
 			await transport.ConnectAsync(new HashSet<string>(StringComparer.Ordinal), CancellationToken.None));
 
 		var denial = exception!.Denial;
@@ -52,7 +52,7 @@ public class DiscordIpcTransportTests
 	}
 
 	[Test]
-	public void A_busy_pipe_does_not_stop_the_scan()
+	public async Task A_busy_pipe_does_not_stop_the_scan()
 	{
 		var busy = UniqueName();
 		var busyServer = new NamedPipeServerStream(busy,
@@ -71,7 +71,7 @@ public class DiscordIpcTransportTests
 		ServeRestricted(restricted);
 		using var transport = new DiscordIpcTransport([busy, restricted], _connectTimeout);
 
-		var exception = Assert.ThrowsAsync<DiscordIpcUnavailableException>(async () =>
+		var exception = await Assert.ThrowsAsync<DiscordIpcUnavailableException>(async () =>
 			await transport.ConnectAsync(new HashSet<string>(StringComparer.Ordinal), CancellationToken.None));
 
 		Assert.That(exception!.Denial?.Endpoint, Is.EqualTo($@"\\.\pipe\{restricted}"));

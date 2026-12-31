@@ -369,7 +369,7 @@ public class SystemIntegrationApplicationTests
 		Volatile.Write(ref failing, false);
 		integration.SampleApplications();
 
-		Assert.DoesNotThrowAsync(() => written.Task.WaitAsync(TimeSpan.FromSeconds(5)));
+		await Assert.DoesNotThrowAsync(() => written.Task.WaitAsync(TimeSpan.FromSeconds(5)));
 	}
 
 	[Test]

@@ -731,7 +731,7 @@ internal sealed class DiscordConnectionTests
 		connection.Start();
 		await WaitForAsync(() => connection.State.IsConnected);
 
-		Assert.DoesNotThrowAsync(() => connection.SetActivityAsync(null));
+		await Assert.DoesNotThrowAsync(() => connection.SetActivityAsync(null));
 	}
 
 	[Test]

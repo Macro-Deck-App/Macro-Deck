@@ -191,7 +191,7 @@ public class FileHostIdentityKeyProviderTests
 		var reachable = false;
 		var provider = NewProvider(createKey: () => reachable ? ECDsa.Create() : new UnreachableEcdsa());
 
-		Assert.ThrowsAsync<HostIdentityUnavailableException>(async () => await provider.GetPublicKey());
+		await Assert.ThrowsAsync<HostIdentityUnavailableException>(async () => await provider.GetPublicKey());
 		Assert.Multiple(() =>
 		{
 			Assert.That(File.Exists(KeyPath), Is.True);
@@ -238,12 +238,12 @@ public class FileHostIdentityKeyProviderTests
 		File.SetUnixFileMode(KeyPath, UnixFileMode.None);
 		var provider = NewProvider();
 
-		Assert.ThrowsAsync<HostIdentityUnavailableException>(async () => await provider.GetPublicKey());
+		await Assert.ThrowsAsync<HostIdentityUnavailableException>(async () => await provider.GetPublicKey());
 		_time.Advance(FileHostIdentityKeyProvider.RetryInterval);
-		Assert.ThrowsAsync<HostIdentityUnavailableException>(async () => await provider.GetPublicKey());
+		await Assert.ThrowsAsync<HostIdentityUnavailableException>(async () => await provider.GetPublicKey());
 
 		File.SetUnixFileMode(KeyPath, UnixFileMode.UserRead | UnixFileMode.UserWrite);
-		Assert.ThrowsAsync<HostIdentityUnavailableException>(async () => await provider.GetPublicKey(),
+		await Assert.ThrowsAsync<HostIdentityUnavailableException>(async () => await provider.GetPublicKey(),
 			"no new attempt before the interval has passed");
 
 		Assert.Multiple(() =>
@@ -292,7 +292,7 @@ public class FileHostIdentityKeyProviderTests
 
 		await using (HoldLock())
 		{
-			Assert.ThrowsAsync<HostIdentityUnavailableException>(async () => await provider.GetPublicKey());
+			await Assert.ThrowsAsync<HostIdentityUnavailableException>(async () => await provider.GetPublicKey());
 		}
 
 		_time.Advance(FileHostIdentityKeyProvider.RetryInterval);
@@ -312,7 +312,7 @@ public class FileHostIdentityKeyProviderTests
 
 		await using (HoldLock())
 		{
-			Assert.ThrowsAsync<HostIdentityUnavailableException>(async () => await provider.GetPublicKey());
+			await Assert.ThrowsAsync<HostIdentityUnavailableException>(async () => await provider.GetPublicKey());
 			Assert.That(File.Exists(KeyPath), Is.False);
 		}
 

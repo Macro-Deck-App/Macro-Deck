@@ -107,14 +107,14 @@ internal sealed class YouTubeTokenProviderTests
 	}
 
 	[Test]
-	public void A_rejected_refresh_token_needs_a_new_authorization_and_is_not_retried()
+	public async Task A_rejected_refresh_token_needs_a_new_authorization_and_is_not_retried()
 	{
 		var client = new FakeOAuthClient();
 		client.RefreshResults.Enqueue(() => throw new YouTubeOAuthRejectedException("dead", "invalid_grant"));
 		using var provider = Provider(client, Tokens("stale", "refresh-0", TimeSpan.FromMinutes(1)));
 
-		Assert.ThrowsAsync<YouTubeOAuthRejectedException>(() => provider.GetAsync(CancellationToken.None));
-		Assert.ThrowsAsync<YouTubeOAuthRejectedException>(() => provider.GetAsync(CancellationToken.None));
+		await Assert.ThrowsAsync<YouTubeOAuthRejectedException>(() => provider.GetAsync(CancellationToken.None));
+		await Assert.ThrowsAsync<YouTubeOAuthRejectedException>(() => provider.GetAsync(CancellationToken.None));
 
 		Assert.Multiple(() =>
 		{
@@ -124,13 +124,13 @@ internal sealed class YouTubeTokenProviderTests
 	}
 
 	[Test]
-	public void A_transient_refresh_failure_keeps_the_account_alive()
+	public async Task A_transient_refresh_failure_keeps_the_account_alive()
 	{
 		var client = new FakeOAuthClient();
 		client.RefreshResults.Enqueue(() => throw new YouTubeOAuthTransientException("unreachable"));
 		using var provider = Provider(client, Tokens("stale", "refresh-0", TimeSpan.FromMinutes(1)));
 
-		Assert.ThrowsAsync<YouTubeOAuthTransientException>(() => provider.GetAsync(CancellationToken.None));
+		await Assert.ThrowsAsync<YouTubeOAuthTransientException>(() => provider.GetAsync(CancellationToken.None));
 		Assert.That(provider.NeedsReauthorization, Is.False);
 	}
 

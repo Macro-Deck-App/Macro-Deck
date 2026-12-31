@@ -8,15 +8,15 @@ namespace MacroDeckHost.Tests.UnitTests.Spotify;
 internal sealed class SpotifyIntegrationInstanceGuardTests
 {
 	[Test]
-	public void ReadAsync_WithoutInstances_ReportsDisconnectedInsteadOfThrowing()
+	public async Task ReadAsync_WithoutInstances_ReportsDisconnectedInsteadOfThrowing()
 	{
 		var integration = new SpotifyIntegration();
 
-		Assert.Multiple(() =>
+		await Assert.MultipleAsync(async () =>
 		{
 			foreach (var variable in integration.Variables)
 			{
-				Assert.DoesNotThrowAsync(async ()
+				await Assert.DoesNotThrowAsync(async ()
 						=> await integration.ReadAsync(variable.ResolvedId!, CancellationToken.None),
 					$"reading '{variable.Name}' must not throw while Spotify has no instances");
 			}
@@ -34,7 +34,7 @@ internal sealed class SpotifyIntegrationInstanceGuardTests
 	}
 
 	[Test]
-	public void Actions_WithoutInstances_NoOpInsteadOfThrowing()
+	public async Task Actions_WithoutInstances_NoOpInsteadOfThrowing()
 	{
 		var integration = new SpotifyIntegration();
 		var context = new ActionExecutionContext
@@ -45,11 +45,11 @@ internal sealed class SpotifyIntegrationInstanceGuardTests
 			}
 		};
 
-		Assert.Multiple(() =>
+		await Assert.MultipleAsync(async () =>
 		{
 			foreach (var action in integration.Actions)
 			{
-				Assert.DoesNotThrowAsync(() => action.CreateExecutor().ExecuteAsync(context),
+				await Assert.DoesNotThrowAsync(() => action.CreateExecutor().ExecuteAsync(context),
 					$"executing '{action.Id}' must not throw while Spotify has no instances");
 			}
 		});

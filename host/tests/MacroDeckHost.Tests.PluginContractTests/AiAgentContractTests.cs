@@ -147,7 +147,7 @@ internal sealed class AiAgentContractTests : CapabilityContractFixture
 		var agent = new TestAiAgentIntegration { ReadFailure = new HttpRequestException("password=hunter2") };
 		var integration = await ConnectAsync(agent);
 
-		var exception = Assert.CatchAsync<RemoteCapabilityException>(async () =>
+		var exception = await Assert.CatchAsync<RemoteCapabilityException>(async () =>
 			await ((IAiAgentInteractionProvider)integration).GetPendingRequestsAsync(default));
 
 		Assert.That(exception!.Message, Does.Not.Contain("hunter2"));
@@ -169,7 +169,7 @@ internal sealed class AiAgentContractTests : CapabilityContractFixture
 			Assert.That(host.Hub.Snapshot.Accounts.Single().Ref, Is.EqualTo($"{PluginId}::team"));
 		});
 
-		Assert.CatchAsync<RemoteCapabilityException>(async () =>
+		await Assert.CatchAsync<RemoteCapabilityException>(async () =>
 			await InvokeRawAsync(CapabilityKinds.AiAgentProvider,
 				ProviderCapabilityId.LocalId,
 				CapabilityOperations.AiAgentProvider.Sessions));

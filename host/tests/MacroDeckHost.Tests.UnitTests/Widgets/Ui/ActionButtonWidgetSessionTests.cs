@@ -578,8 +578,8 @@ public class ActionButtonWidgetSessionTests
 			// The label element is shared between the button and its one-step stack Fallback, so both
 			// materialized copies patch - but each is still only a "text" change, never structural.
 			Assert.That(ops, Has.Count.EqualTo(2));
-			Assert.That(ops, Has.All.Matches<UiPatchOperation>(op => op.Op == UiPatchOperations.SetProperties));
-			Assert.That(ops, Has.All.Matches<UiPatchOperation>(op => op.Properties!.Keys.SequenceEqual(_textOnly)));
+			Assert.That(ops, Has.All.Matches<UiPatchOperation>(op => op!.Op == UiPatchOperations.SetProperties));
+			Assert.That(ops, Has.All.Matches<UiPatchOperation>(op => op!.Properties!.Keys.SequenceEqual(_textOnly)));
 			Assert.That(fixture.Host.ById("actionButton.labelRow.labelBox.label").Text("text"), Is.EqualTo("Vol: 40%"));
 		});
 

@@ -29,9 +29,9 @@ public class IntegrationContextMusicPlayersCompatibilityTests
 	}
 
 	[Test]
-	public void The_unsupported_api_still_rejects_an_empty_instance_id()
+	public async Task The_unsupported_api_still_rejects_an_empty_instance_id()
 	{
-		Assert.ThrowsAsync<ArgumentException>(()
+		await Assert.ThrowsAsync<ArgumentException>(()
 			=> UnsupportedMusicPlayerApi.Instance.GetAlbumColorAsync(string.Empty));
 	}
 

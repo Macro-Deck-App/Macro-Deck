@@ -157,7 +157,7 @@ public class ConnectSessionServiceTests
 		harness.Time.Advance(TimeSpan.FromMinutes(11));
 		harness.Identity.Results.Enqueue(FakeConnectIdentityClient.Unreachable());
 
-		Assert.ThrowsAsync<ConnectAuthTransientException>(() => harness.Service.GetAccessToken());
+		await Assert.ThrowsAsync<ConnectAuthTransientException>(() => harness.Service.GetAccessToken());
 
 		var snapshot = harness.Service.Current;
 
@@ -187,7 +187,7 @@ public class ConnectSessionServiceTests
 			? FakeConnectIdentityClient.MalformedBody()
 			: FakeConnectIdentityClient.ServerError(status));
 
-		Assert.ThrowsAsync<ConnectAuthTransientException>(() => harness.Service.GetAccessToken());
+		await Assert.ThrowsAsync<ConnectAuthTransientException>(() => harness.Service.GetAccessToken());
 
 		Assert.Multiple(() =>
 		{
@@ -232,7 +232,7 @@ public class ConnectSessionServiceTests
 		};
 
 		harness.Time.Advance(TimeSpan.FromMinutes(11));
-		Assert.ThrowsAsync<ConnectAuthTransientException>(() => harness.Service.GetAccessToken());
+		await Assert.ThrowsAsync<ConnectAuthTransientException>(() => harness.Service.GetAccessToken());
 
 		await ConnectTestHarness.WaitUntil(() => harness.Service.Current.Connectivity is ConnectConnectivity.Ok,
 			"the session never came back online");
@@ -266,14 +266,14 @@ public class ConnectSessionServiceTests
 		harness.Time.Advance(TimeSpan.FromMinutes(11));
 		harness.Identity.Results.Enqueue(() => throw new ConnectAuthRejectedException(framing));
 
-		Assert.ThrowsAsync<ConnectAuthRejectedException>(() => harness.Service.GetAccessToken());
+		await Assert.ThrowsAsync<ConnectAuthRejectedException>(() => harness.Service.GetAccessToken());
 
 		var afterRejection = harness.Identity.RefreshCount;
 
 		for (var day = 0; day < 30; day++)
 		{
 			harness.Time.Advance(TimeSpan.FromDays(1));
-			Assert.ThrowsAsync<ConnectAuthRejectedException>(() => harness.Service.GetAccessToken());
+			await Assert.ThrowsAsync<ConnectAuthRejectedException>(() => harness.Service.GetAccessToken());
 		}
 
 		Assert.Multiple(() =>
@@ -297,7 +297,7 @@ public class ConnectSessionServiceTests
 		harness.Time.Advance(TimeSpan.FromMinutes(11));
 		harness.Identity.Results.Enqueue(FakeConnectIdentityClient.Suspended());
 
-		Assert.ThrowsAsync<ConnectAccountSuspendedException>(() => harness.Service.GetAccessToken());
+		await Assert.ThrowsAsync<ConnectAccountSuspendedException>(() => harness.Service.GetAccessToken());
 
 		for (var day = 0; day < 7; day++)
 		{
@@ -357,7 +357,7 @@ public class ConnectSessionServiceTests
 
 		harness.Identity.Results.Enqueue(FakeConnectIdentityClient.Unreachable());
 
-		Assert.DoesNotThrowAsync(() => harness.Service.SignOut());
+		await Assert.DoesNotThrowAsync(() => harness.Service.SignOut());
 
 		Assert.That(harness.Service.Current.Status, Is.EqualTo(ConnectAccountStatus.SignedOut));
 		Assert.That(await harness.Store.Load(), Is.Null);
@@ -401,7 +401,7 @@ public class ConnectSessionServiceTests
 		harness.Identity.DeviceAuthorizationFailure =
 			new ConnectAuthTransientException("Macro Deck Connect could not be reached.");
 
-		Assert.ThrowsAsync<ConnectAuthTransientException>(() => harness.Service.StartSignIn());
+		await Assert.ThrowsAsync<ConnectAuthTransientException>(() => harness.Service.StartSignIn());
 
 		Assert.Multiple(() =>
 		{
@@ -424,10 +424,10 @@ public class ConnectSessionServiceTests
 		await harness.Service.CompleteAsync();
 		await harness.Service.DisposeAsync();
 
-		Assert.Multiple(() =>
+		await Assert.MultipleAsync(async () =>
 		{
-			Assert.DoesNotThrowAsync(async () => await harness.Service.DisposeAsync());
-			Assert.DoesNotThrowAsync(async () => await harness.Service.CompleteAsync());
+			await Assert.DoesNotThrowAsync(async () => await harness.Service.DisposeAsync());
+			await Assert.DoesNotThrowAsync(async () => await harness.Service.CompleteAsync());
 		});
 	}
 
@@ -476,18 +476,18 @@ public class ConnectSessionServiceTests
 			await harness.Service.SignOut();
 		};
 
-		Assert.ThrowsAsync<ConnectAuthRejectedException>(() => harness.Service.GetAccessToken());
+		await Assert.ThrowsAsync<ConnectAuthRejectedException>(() => harness.Service.GetAccessToken());
 		await harness.Persister.FlushAsync();
 		var stored = await harness.Store.Load();
 
-		Assert.Multiple(() =>
+		await Assert.MultipleAsync(async () =>
 		{
 			Assert.That(harness.Service.Current.Status, Is.EqualTo(ConnectAccountStatus.SignedOut));
 			Assert.That(harness.Service.Current.Account, Is.Null);
 			Assert.That(stored, Is.Null);
 			Assert.That(harness.Store.Saved, Is.Empty);
 			Assert.That(harness.Identity.RevokedTokens, Does.Contain(rotated));
-			Assert.ThrowsAsync<ConnectAuthRejectedException>(() => harness.Service.GetAccessToken());
+			await Assert.ThrowsAsync<ConnectAuthRejectedException>(() => harness.Service.GetAccessToken());
 		});
 	}
 
@@ -503,7 +503,7 @@ public class ConnectSessionServiceTests
 			await harness.Service.SignOut();
 		};
 
-		Assert.ThrowsAsync<ConnectAuthRejectedException>(() => harness.Service.GetAccessToken());
+		await Assert.ThrowsAsync<ConnectAuthRejectedException>(() => harness.Service.GetAccessToken());
 
 		Assert.Multiple(() =>
 		{
@@ -526,7 +526,7 @@ public class ConnectSessionServiceTests
 			harness.Identity.Results.Enqueue(FakeConnectIdentityClient.Suspended());
 		};
 
-		Assert.ThrowsAsync<ConnectAuthRejectedException>(() => harness.Service.GetAccessToken());
+		await Assert.ThrowsAsync<ConnectAuthRejectedException>(() => harness.Service.GetAccessToken());
 
 		Assert.Multiple(() =>
 		{
@@ -550,7 +550,7 @@ public class ConnectSessionServiceTests
 		gate.SetResult();
 
 		await signingOut;
-		Assert.ThrowsAsync<ConnectAuthRejectedException>(() => pending);
+		await Assert.ThrowsAsync<ConnectAuthRejectedException>(() => pending);
 		var stored = await harness.Store.Load();
 
 		Assert.Multiple(() =>
@@ -584,7 +584,7 @@ public class ConnectSessionServiceTests
 		Assert.That(harness.Service.Current.Status, Is.EqualTo(ConnectAccountStatus.SignedOut));
 
 		gate.SetResult();
-		Assert.ThrowsAsync<ConnectAuthRejectedException>(() => pending);
+		await Assert.ThrowsAsync<ConnectAuthRejectedException>(() => pending);
 		await harness.Persister.FlushAsync();
 
 		Assert.That(await harness.Store.Load(), Is.Null, "the queued removal did not run after the stuck write");
@@ -603,7 +603,7 @@ public class ConnectSessionServiceTests
 			harness.Identity.Results.Enqueue(FakeConnectIdentityClient.Unreachable());
 		};
 
-		Assert.ThrowsAsync<ConnectAuthRejectedException>(() => harness.Service.GetAccessToken());
+		await Assert.ThrowsAsync<ConnectAuthRejectedException>(() => harness.Service.GetAccessToken());
 
 		Assert.Multiple(() =>
 		{

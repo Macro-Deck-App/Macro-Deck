@@ -197,6 +197,6 @@ public class VolumeActionDeviceTests
 
 		Assert.That(actions,
 			Has.All.Matches<IActionDefinition>(action =>
-				action.Parameters.Any(parameter => parameter.Name == "device" && !parameter.Required)));
+				action!.Parameters.Any(parameter => parameter.Name == "device" && !parameter.Required)));
 	}
 }

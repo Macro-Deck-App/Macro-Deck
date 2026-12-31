@@ -69,7 +69,7 @@ public class OAuthCallbackCoordinatorTests
 					.Select(m => m.Message)
 					.OfType<ConfigFlowAuthorizedNotification>()
 					.ToList(),
-				Has.Count.EqualTo(1).And.All.Matches<ConfigFlowAuthorizedNotification>(n => n.Success));
+				Has.Count.EqualTo(1).And.All.Matches<ConfigFlowAuthorizedNotification>(n => n!.Success));
 		});
 	}
 

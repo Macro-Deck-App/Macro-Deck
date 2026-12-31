@@ -186,7 +186,7 @@ public class HostLivenessHostedServiceTests
 		var builder = ManagedBuilder();
 		CreateService(builder);
 
-		Assert.DoesNotThrowAsync(() => _service.StartAsync(CancellationToken.None));
+		await Assert.DoesNotThrowAsync(() => _service.StartAsync(CancellationToken.None));
 		await AssertNeverStopsAsync();
 	}
 

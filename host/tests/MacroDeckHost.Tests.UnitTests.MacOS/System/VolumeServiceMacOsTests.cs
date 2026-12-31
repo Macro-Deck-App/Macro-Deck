@@ -33,12 +33,12 @@ public class VolumeServiceMacOsTests
 		foreach (var device in devices)
 		{
 			var target = new AudioTarget(device.Flow, device.Id);
-			Assert.Multiple(() =>
+			await Assert.MultipleAsync(async () =>
 			{
 				Assert.That(device.Id, Is.Not.Empty);
 				Assert.That(device.Name, Is.Not.Empty);
-				Assert.DoesNotThrowAsync(() => service.GetVolumeAsync(target));
-				Assert.DoesNotThrowAsync(() => service.GetMuteAsync(target));
+				await Assert.DoesNotThrowAsync(() => service.GetVolumeAsync(target));
+				await Assert.DoesNotThrowAsync(() => service.GetMuteAsync(target));
 			});
 		}
 	}

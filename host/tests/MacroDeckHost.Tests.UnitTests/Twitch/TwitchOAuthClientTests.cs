@@ -120,23 +120,23 @@ internal sealed class TwitchOAuthClientTests
 	}
 
 	[Test]
-	public void A_spent_refresh_token_is_terminal()
+	public async Task A_spent_refresh_token_is_terminal()
 	{
 		_handler.Enqueue(HttpStatusCode.Unauthorized,
 			"""{"error":"Bad Request","status":400,"message":"Invalid refresh token"}""");
 
-		Assert.ThrowsAsync<TwitchOAuthRejectedException>(() =>
+		await Assert.ThrowsAsync<TwitchOAuthRejectedException>(() =>
 			_client.RefreshAsync("client-id", "rt", CancellationToken.None));
 	}
 
 	[TestCase(HttpStatusCode.InternalServerError)]
 	[TestCase(HttpStatusCode.ServiceUnavailable)]
 	[TestCase(HttpStatusCode.TooManyRequests)]
-	public void A_server_side_refresh_failure_is_transient(HttpStatusCode status)
+	public async Task A_server_side_refresh_failure_is_transient(HttpStatusCode status)
 	{
 		_handler.Enqueue(status, string.Empty);
 
-		Assert.ThrowsAsync<TwitchOAuthTransientException>(() =>
+		await Assert.ThrowsAsync<TwitchOAuthTransientException>(() =>
 			_client.RefreshAsync("client-id", "rt", CancellationToken.None));
 	}
 
@@ -160,19 +160,19 @@ internal sealed class TwitchOAuthClientTests
 	}
 
 	[Test]
-	public void A_revoked_token_fails_validation_terminally()
+	public async Task A_revoked_token_fails_validation_terminally()
 	{
 		_handler.Enqueue(HttpStatusCode.Unauthorized, """{"status":401,"message":"invalid access token"}""");
 
-		Assert.ThrowsAsync<TwitchOAuthRejectedException>(() => _client.ValidateAsync("at", CancellationToken.None));
+		await Assert.ThrowsAsync<TwitchOAuthRejectedException>(() => _client.ValidateAsync("at", CancellationToken.None));
 	}
 
 	[Test]
-	public void An_unreadable_response_is_transient()
+	public async Task An_unreadable_response_is_transient()
 	{
 		_handler.Enqueue(HttpStatusCode.OK, "<html>gateway</html>");
 
-		Assert.ThrowsAsync<TwitchOAuthTransientException>(() =>
+		await Assert.ThrowsAsync<TwitchOAuthTransientException>(() =>
 			_client.RequestDeviceCodeAsync("client-id", "a", CancellationToken.None));
 	}
 }
