@@ -386,6 +386,36 @@ public class BackupEndpointsTests
 	}
 
 	[Test]
+	public async Task Cancelling_a_restore_while_the_next_one_is_prepared_leaves_the_next_one_pending()
+	{
+		var backupId = await CreateBackupId("restore source");
+		var body = new { backupId, components = new[] { "Profiles" } };
+		var first = await ReadJson(await Send(HttpMethod.Post, "/api/backups/restore/prepare", body));
+		var restores = _host.Services.GetRequiredService<IRestoreService>();
+		_progress.OnReport = status =>
+		{
+			if (status is { Kind: BackupOperationKind.Create, Stage: BackupOperationStage.Completed })
+			{
+				restores.Cancel(first.GetProperty("restoreId").GetGuid()).GetAwaiter().GetResult();
+			}
+		};
+
+		var second = await ReadJson(await Send(HttpMethod.Post, "/api/backups/restore/prepare", body));
+		_progress.OnReport = null;
+		var pending = restores.Pending;
+		var blocked = _host.Services.GetRequiredService<IBackupOperationGate>().RestorePending;
+		await Send(HttpMethod.Post,
+			"/api/backups/restore/cancel",
+			new { restoreId = second.GetProperty("restoreId").GetGuid() });
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(pending?.RestoreId, Is.EqualTo(second.GetProperty("restoreId").GetGuid()));
+			Assert.That(blocked, Is.True);
+		});
+	}
+
+	[Test]
 	public async Task A_restore_still_being_rolled_back_can_be_neither_cancelled_nor_replaced()
 	{
 		var backupId = await CreateBackupId("restore source");

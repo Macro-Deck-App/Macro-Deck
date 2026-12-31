@@ -39,7 +39,7 @@ public static class StagedRestoreApplier
 
 	public static StagedRestoreOutcome ApplyPending(IMacroDeckPaths paths)
 	{
-		var markerPath = Path.Combine(paths.RestoreStagingDirectory, PendingRestoreDocument.FileName);
+		var markerPath = MarkerPath(paths);
 		if (!File.Exists(markerPath))
 		{
 			return StagedRestoreOutcome.NothingPending;
@@ -108,6 +108,21 @@ public static class StagedRestoreApplier
 		return File.Exists(Path.Combine(document.StagingDirectory, JournalFileName));
 	}
 
+	public static bool IsPending(IMacroDeckPaths paths)
+	{
+		return File.Exists(MarkerPath(paths));
+	}
+
+	public static bool IsRollbackPending(IMacroDeckPaths paths)
+	{
+		return IsPending(paths) && ReadDocument(MarkerPath(paths)) is { } document && HasBegun(document);
+	}
+
+	private static string MarkerPath(IMacroDeckPaths paths)
+	{
+		return Path.Combine(paths.RestoreStagingDirectory, PendingRestoreDocument.FileName);
+	}
+
 	private static void CompleteApply(IMacroDeckPaths paths, string markerPath, PendingRestoreDocument document)
 	{
 		// The journal goes first: a marker left without it fails validation and is abandoned on the next
@@ -157,8 +172,12 @@ public static class StagedRestoreApplier
 	{
 		try
 		{
-			return JsonSerializer.Deserialize<PendingRestoreDocument>(File.ReadAllBytes(markerPath),
-				PersistenceJsonOptions.Default);
+			var document = JsonSerializer.Deserialize<PendingRestoreDocument>(File.ReadAllBytes(markerPath),
+				PersistenceJsonOptions.RejectNulls);
+
+			return document is null || document.Files.Contains(null!) || document.Tables.Contains(null!)
+				? null
+				: document;
 		}
 		catch (Exception e) when (e is JsonException or IOException or UnauthorizedAccessException)
 		{
@@ -176,9 +195,10 @@ public static class StagedRestoreApplier
 		foreach (var file in document.Files)
 		{
 			var staged = BackupArchiveLimits.ResolveInside(document.ApplyDirectory, file.RelativePath);
-			if (!BackupArchiveLimits.IsRestorableEntry(file.RelativePath, file.Component)
-				|| staged is null
-				|| BackupArchiveLimits.ResolveInside(paths.DataRootDirectory, file.RelativePath) is null)
+			if (staged is null
+				|| BackupArchiveLimits.ResolveRestorePath(paths.DataRootDirectory,
+					file.RelativePath,
+					file.Component) is null)
 			{
 				Log.Error("The staged restore names {Path} for {Component}, which a restore may not write; "
 					+ "the installation is left untouched",
@@ -572,7 +592,8 @@ public static class StagedRestoreApplier
 				return new RestoreJournal();
 			}
 
-			return JsonSerializer.Deserialize<RestoreJournal>(File.ReadAllBytes(path), PersistenceJsonOptions.Default)
+			return JsonSerializer.Deserialize<RestoreJournal>(File.ReadAllBytes(path),
+					PersistenceJsonOptions.RejectNulls)
 				?? new RestoreJournal();
 		}
 		catch (JsonException)

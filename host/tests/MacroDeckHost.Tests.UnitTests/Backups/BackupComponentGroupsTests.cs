@@ -122,6 +122,39 @@ public class BackupComponentGroupsTests
 		});
 	}
 
+	[TestCase("plugins/_staging./added/payload.dll", BackupComponentGroup.Plugins)]
+	[TestCase("plugins/_staging /added/payload.dll", BackupComponentGroup.Plugins)]
+	[TestCase("data/profiles/kitchen.json.tmp.", BackupComponentGroup.Profiles)]
+	[TestCase("data/profiles/. ./kitchen.json", BackupComponentGroup.Profiles)]
+	public void A_name_Windows_would_shorten_is_judged_by_the_short_name(string path, BackupComponentGroup group)
+	{
+		Assert.That(BackupArchiveLimits.IsRestorableEntry(path, group, true), Is.False);
+	}
+
+	[TestCase("plugins/_\uFB06aging/added/payload.dll", BackupComponentGroup.Plugins)]
+	[TestCase("plugins/_\u017Ftaging/added/payload.dll", BackupComponentGroup.Plugins)]
+	[TestCase("plugins/a\u00DFets/added/payload.dll", BackupComponentGroup.Plugins)]
+	public void A_name_with_look_alike_letters_does_not_reach_a_folder_that_is_left_out(
+		string path,
+		BackupComponentGroup group)
+	{
+		Assert.That(BackupArchiveLimits.IsRestorableEntry(path, group, false), Is.False);
+	}
+
+	[Test]
+	public void A_folder_that_ends_in_a_space_stays_restorable_and_keeps_its_name()
+	{
+		const string path = "data/icons/my pack /icon.png";
+		var root = Path.Combine(Path.GetTempPath(), "macro-deck-tests");
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(BackupArchiveLimits.IsRestorableEntry(path, BackupComponentGroup.Icons, true), Is.True);
+			Assert.That(BackupArchiveLimits.ResolveRestorePath(root, path, BackupComponentGroup.Icons),
+				Is.EqualTo(path));
+		});
+	}
+
 	private static BackupSelectionPlan ExpandAlone(BackupComponentGroup group)
 	{
 		return BackupComponentSelection.Expand([group], BackupComponentGroups.AllIds.Except([group]).ToList());

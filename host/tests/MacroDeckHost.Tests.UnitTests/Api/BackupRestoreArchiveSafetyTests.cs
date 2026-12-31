@@ -8,11 +8,18 @@ using MacroDeck.Localization.Serialization;
 using MacroDeckHost.Application.Backups;
 using MacroDeckHost.Application.Configuration;
 using MacroDeckHost.Application.Paths;
+using MacroDeckHost.Application.Security.KeyRing;
 using MacroDeckHost.Application.Services;
 using MacroDeckHost.Domain.Enums;
 using MacroDeckHost.Infrastructure.Backups;
 using MacroDeckHost.Infrastructure.Backups.Crypto;
+using MacroDeckHost.Infrastructure.Backups.Restore;
 using MacroDeckHost.Infrastructure.Persistence;
+using MacroDeckHost.Infrastructure.Security.KeyRing;
+using MacroDeckHost.Infrastructure.Security.KeyRing.Crypto;
+using MacroDeckHost.Infrastructure.Security.KeyRing.Escrow;
+using MacroDeckHost.Infrastructure.Security.KeyRing.KeyStore;
+using MacroDeckHost.Tests.UnitTests.Security.KeyRing;
 using MacroDeckHost.Tests.UnitTests.TestSupport;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
@@ -42,6 +49,7 @@ public class BackupRestoreArchiveSafetyTests
 	private string? _previousDataDir;
 	private byte[] _sourceArchive = null!;
 	private List<string> _components = null!;
+	private FakeKekStore _kekStore = null!;
 
 	[OneTimeSetUp]
 	public async Task OneTimeSetUp()
@@ -53,6 +61,7 @@ public class BackupRestoreArchiveSafetyTests
 		Environment.SetEnvironmentVariable("MACRODECK_DATA_DIR", dataDir);
 
 		DatabaseMigrationHelper.MigrateDatabase(new MacroDeckPaths());
+		_kekStore = new FakeKekStore();
 
 		_host = await new HostBuilder()
 			.ConfigureWebHost(builder =>
@@ -66,6 +75,16 @@ public class BackupRestoreArchiveSafetyTests
 					services.AddSingleton<IStartupFilter, LoopbackStartupFilter>();
 					services.RemoveAll<StartupReadiness>();
 					services.AddSingleton(CompletedStartupReadiness());
+					services.RemoveAll<IKeyRingProtectionService>();
+					services.AddSingleton<IKeyRingProtectionService>(provider => new KeyRingProtectionService(
+						provider.GetRequiredService<IMacroDeckPaths>(),
+						_kekStore,
+						new KekStoreIdentity("Macro Deck Tests", "key-ring-kek"),
+						new KeyRingKekHolder(),
+						KeyRingStartupState.Plan,
+						false,
+						TimeProvider.System,
+						Log.Logger));
 				});
 			})
 			.StartAsync();
@@ -302,6 +321,359 @@ public class BackupRestoreArchiveSafetyTests
 		var prepare = await PrepareImported(crafted);
 
 		await AssertRefused(prepare, nameof(BackupError.IncompatibleVersion));
+	}
+
+	[Test]
+	public async Task Two_names_that_are_one_file_on_this_volume_are_refused_before_anything_is_staged()
+	{
+		var crafted = Craft([
+				Entry("data/icons/md04/Twin.bin", BackupComponentGroup.Icons),
+				Entry("data/icons/md04/twin.BIN", BackupComponentGroup.Icons)
+			],
+			null);
+
+		var prepare = await PrepareImported(crafted);
+
+		if (VolumeIgnoresCase())
+		{
+			await AssertRefused(prepare, nameof(BackupError.InvalidArchive));
+			return;
+		}
+
+		try
+		{
+			Assert.That(prepare.GetProperty("success").GetBoolean(), Is.True, prepare.ToString());
+			var apply = Path.Combine(_paths.RestoreStagingDirectory,
+				prepare.GetProperty("restoreId").GetGuid().ToString("N"),
+				"apply");
+			Assert.That(Directory.GetFiles(Path.Combine(apply, Native("data/icons/md04")), "*win.*"),
+				Has.Length.EqualTo(2));
+		}
+		finally
+		{
+			await CancelIfStaged(prepare);
+		}
+	}
+
+	[TestCase("encryption")]
+	[TestCase("components")]
+	[TestCase("recoveryKeyId")]
+	[TestCase("macroDeckVersion")]
+	public async Task A_backup_whose_description_misses_a_value_is_not_imported(string member)
+	{
+		var path = await WriteCrafted(ArchiveWithoutPayload(member));
+		var before = Directory.GetFiles(_paths.BackupsDirectory);
+
+		var imported = await ReadJson(await Send(HttpMethod.Post, "/api/backups/import-path", new { path }));
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(imported.GetProperty("success").GetBoolean(), Is.False, imported.ToString());
+			Assert.That(imported.GetProperty("error").GetProperty("code").GetString(),
+				Is.EqualTo(nameof(BackupError.InvalidArchive)));
+			Assert.That(Directory.GetFiles(_paths.BackupsDirectory), Is.EquivalentTo(before));
+		});
+	}
+
+	[TestCase("encryption")]
+	[TestCase("components")]
+	public async Task A_stored_backup_that_cannot_be_read_leaves_the_others_in_the_list(string member)
+	{
+		var stored = Path.Combine(_paths.BackupsDirectory, $"broken-{Guid.NewGuid():N}{BackupFileNames.Extension}");
+		await File.WriteAllBytesAsync(stored, ArchiveWithoutPayload(member));
+		try
+		{
+			var path = await WriteCrafted(Craft([], null));
+			var imported = await ReadJson(await Send(HttpMethod.Post, "/api/backups/import-path", new { path }));
+
+			var response = await Send(HttpMethod.Get, "/api/backups");
+
+			Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+			var listed = await ReadJson(response);
+			Assert.That(listed.GetProperty("backups")
+					.EnumerateArray()
+					.Select(backup => backup.GetProperty("id").GetString()),
+				Does.Contain(imported.GetProperty("backup").GetProperty("id").GetString()));
+		}
+		finally
+		{
+			File.Delete(stored);
+		}
+	}
+
+	[Test]
+	public async Task A_confirmed_restore_that_is_cancelled_leaves_the_key_of_this_installation_stored()
+	{
+		var localKek = KeyRingKeyDerivation.CreateKek();
+		_kekStore.Seed(localKek);
+
+		var prepare = await PrepareImported(CraftWithKey());
+		Assert.That(prepare.GetProperty("success").GetBoolean(), Is.True, prepare.ToString());
+		await Send(HttpMethod.Post,
+			"/api/backups/restore/commit",
+			new { restoreId = prepare.GetProperty("restoreId").GetGuid() });
+		var afterCommit = _kekStore.Stored;
+		await CancelIfStaged(prepare);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(afterCommit, Is.EqualTo(localKek), "nothing was restored yet");
+			Assert.That(_kekStore.Stored, Is.EqualTo(localKek));
+		});
+	}
+
+	[Test]
+	public async Task A_key_the_keystore_does_not_take_does_not_stop_the_restore()
+	{
+		_kekStore.WriteFails = true;
+		try
+		{
+			var prepare = await PrepareImported(CraftWithKey());
+
+			Assert.That(prepare.GetProperty("success").GetBoolean(), Is.True, prepare.ToString());
+			await CancelIfStaged(prepare);
+		}
+		finally
+		{
+			_kekStore.WriteFails = false;
+		}
+	}
+
+	[Test]
+	public async Task A_second_restore_that_fails_leaves_the_pending_one_complete()
+	{
+		var first = await PrepareImported(CraftWithKey());
+		var key = _kekStore.StagedRestore;
+		try
+		{
+			var second = await PrepareImported(Craft([], "{"u8.ToArray()));
+
+			var pending = (await ReadJson(await Send(HttpMethod.Get, "/api/backups"))).GetProperty("pendingRestore");
+			Assert.Multiple(() =>
+			{
+				Assert.That(second.GetProperty("success").GetBoolean(), Is.False);
+				Assert.That(pending.GetProperty("restoreId").GetGuid(),
+					Is.EqualTo(first.GetProperty("restoreId").GetGuid()));
+				Assert.That(key, Is.Not.Null);
+				Assert.That(_kekStore.StagedRestore, Is.EqualTo(key));
+				Assert.That(_host.Services.GetRequiredService<IBackupOperationGate>().RestorePending, Is.True);
+			});
+		}
+		finally
+		{
+			await CancelIfStaged(first);
+		}
+
+		Assert.That(_kekStore.StagedRestore, Is.Null);
+	}
+
+	[Test]
+	public async Task A_second_restore_replaces_the_pending_one_and_its_key()
+	{
+		var first = await PrepareImported(CraftWithKey());
+		var second = await PrepareImported(Craft([], null));
+
+		try
+		{
+			Assert.Multiple(() =>
+			{
+				Assert.That(second.GetProperty("success").GetBoolean(), Is.True, second.ToString());
+				Assert.That(_kekStore.StagedRestore, Is.Null);
+				Assert.That(Directory.GetDirectories(_paths.RestoreStagingDirectory).Select(Path.GetFileName),
+					Is.EqualTo(new[] { second.GetProperty("restoreId").GetGuid().ToString("N") }));
+			});
+		}
+		finally
+		{
+			await CancelIfStaged(first);
+			await CancelIfStaged(second);
+		}
+	}
+
+	[Test]
+	public async Task A_second_restore_that_fails_after_the_pending_one_was_withdrawn_leaves_none_pending()
+	{
+		await PrepareImported(CraftWithKey());
+		var obstacle = Path.Combine(_paths.RestoreStagingDirectory, PendingRestoreDocument.FileName + ".tmp");
+		Directory.CreateDirectory(obstacle);
+		JsonElement second;
+		try
+		{
+			second = await PrepareImported(CraftWithKey());
+		}
+		finally
+		{
+			Directory.Delete(obstacle);
+		}
+
+		var pending = (await ReadJson(await Send(HttpMethod.Get, "/api/backups"))).GetProperty("pendingRestore");
+		Assert.Multiple(() =>
+		{
+			Assert.That(second.GetProperty("success").GetBoolean(), Is.False);
+			Assert.That(pending.ValueKind, Is.EqualTo(JsonValueKind.Null));
+			Assert.That(_kekStore.StagedRestore, Is.Null);
+			Assert.That(_host.Services.GetRequiredService<IBackupOperationGate>().RestorePending, Is.False);
+			Assert.That(Directory.GetFileSystemEntries(_paths.RestoreStagingDirectory), Is.Empty);
+		});
+	}
+
+	[Test]
+	public async Task A_damaged_key_file_with_a_good_copy_yields_the_key_and_is_staged_unchanged()
+	{
+		var damaged = "{\"version\":1,\"wraps\":null}"u8.ToArray();
+		var prepare = await PrepareImported(Craft([
+				Entry("keys/kek.escrow", BackupComponentGroup.Integrations) with { Content = damaged },
+				Entry("keys/kek.escrow.bak", BackupComponentGroup.Integrations) with { Content = Escrow() }
+			],
+			null));
+
+		try
+		{
+			Assert.That(prepare.GetProperty("success").GetBoolean(), Is.True, prepare.ToString());
+			var staged = Path.Combine(_paths.RestoreStagingDirectory,
+				prepare.GetProperty("restoreId").GetGuid().ToString("N"),
+				"apply",
+				"keys",
+				"kek.escrow");
+			Assert.Multiple(() =>
+			{
+				Assert.That(_kekStore.StagedRestore, Is.Not.Null);
+				Assert.That(File.ReadAllBytes(staged), Is.EqualTo(damaged));
+			});
+		}
+		finally
+		{
+			await CancelIfStaged(prepare);
+		}
+	}
+
+	[TestCase("{\"version\":1,\"wraps\":null}")]
+	[TestCase("{\"version\":1,\"wraps\":[null]}")]
+	public async Task A_backup_with_a_damaged_key_file_restores_without_that_key(string escrow)
+	{
+		var prepare = await PrepareImported(Craft([
+				Entry("keys/kek.escrow", BackupComponentGroup.Integrations) with
+				{
+					Content = Encoding.UTF8.GetBytes(escrow)
+				}
+			],
+			null));
+
+		Assert.That(prepare.GetProperty("success").GetBoolean(), Is.True, prepare.ToString());
+		await CancelIfStaged(prepare);
+	}
+
+	[TestCase(0)]
+	[TestCase(4)]
+	public async Task A_restore_without_enough_free_space_is_refused_and_leaves_nothing_behind(int megabytesFree)
+	{
+		var crafted = Craft([
+				Entry("data/icons/md04/large.bin", BackupComponentGroup.Icons) with { Content = new byte[8 << 20] }
+			],
+			null);
+		var restore = (RestoreService)_host.Services.GetRequiredService<IRestoreService>();
+		var measure = restore.AvailableFreeSpace;
+		restore.AvailableFreeSpace = _ => (long)megabytesFree << 20;
+
+		try
+		{
+			var prepare = await PrepareImported(crafted);
+
+			await AssertRefused(prepare, nameof(BackupError.InsufficientDiskSpace));
+		}
+		finally
+		{
+			restore.AvailableFreeSpace = measure;
+		}
+	}
+
+	[Test]
+	public async Task A_negative_file_size_does_not_hide_how_much_space_the_backup_needs()
+	{
+		var index = """
+					{"entries":[{"path":"data/icons/md04/missing.png","size":-4611686018427387904,"component":"Icons"}]}
+					"""u8.ToArray();
+
+		var prepare = await PrepareImported(Craft([], index));
+
+		await AssertRefused(prepare, nameof(BackupError.InvalidArchive));
+	}
+
+	[Test]
+	public async Task Inspecting_an_archive_that_lists_a_group_twice_still_lists_its_components()
+	{
+		var index = "{\"components\":[{\"id\":\"Icons\"},{\"id\":\"Icons\"}]}"u8.ToArray();
+		var path = await WriteCrafted(Craft([], index));
+
+		var inspected = await ReadJson(await Send(HttpMethod.Post, "/api/backups/inspect-path", new { path }));
+
+		Assert.That(inspected.GetProperty("success").GetBoolean(), Is.True, inspected.ToString());
+	}
+
+	[Test]
+	public async Task A_content_index_full_of_empty_entries_is_refused_without_creating_them()
+	{
+		const int entries = 4_000_000;
+		using var file = new MemoryStream();
+		using (var zip = new ZipArchive(file, ZipArchiveMode.Create, true))
+		using (var stream = zip.CreateEntry(BackupFileNames.ContentIndexEntry).Open())
+		{
+			stream.Write(Encoding.UTF8.GetBytes("{\"entries\":["
+				+ string.Join(',', Enumerable.Repeat("{}", entries))
+				+ "]}"));
+		}
+
+		using var archive = new ZipArchive(file, ZipArchiveMode.Read);
+		var before = GC.GetAllocatedBytesForCurrentThread();
+		var read = await BackupContentIndexReader.Read(archive, CancellationToken.None);
+		var allocated = GC.GetAllocatedBytesForCurrentThread() - before;
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(read.Error, Is.EqualTo(BackupError.TooLarge));
+			Assert.That(allocated, Is.LessThan(entries * 24L), "not even an empty object per entry");
+		});
+	}
+
+	private byte[] CraftWithKey()
+	{
+		return Craft([Entry("keys/kek.escrow", BackupComponentGroup.Integrations) with { Content = Escrow() }], null);
+	}
+
+	private byte[] Escrow()
+	{
+		var directory = Path.Combine(_testRoot, $"escrow-{Guid.NewGuid():N}");
+		Directory.CreateDirectory(directory);
+		new KekEscrowStore(Log.Logger, TimeProvider.System)
+			.AddWrap(directory, KeyRingKeyDerivation.CreateKek(), RecoveryKey());
+
+		return File.ReadAllBytes(KekEscrowStore.PathFor(directory));
+	}
+
+	private bool VolumeIgnoresCase()
+	{
+		var probe = Path.Combine(_testRoot, $"probe-{Guid.NewGuid():N}");
+		File.WriteAllText(probe, string.Empty);
+
+		return File.Exists(Path.Combine(_testRoot, Path.GetFileName(probe).ToUpperInvariant()));
+	}
+
+	private byte[] ArchiveWithoutPayload(string emptyMember)
+	{
+		using var source = new MemoryStream(_sourceArchive);
+		var manifest = new BackupArchiveReader().ReadManifest(source)!;
+		manifest.BackupId = Guid.NewGuid();
+		var json = JsonSerializer.SerializeToNode(manifest, PersistenceJsonOptions.Default)!;
+		json[emptyMember] = null;
+
+		using var output = new MemoryStream();
+		using (var outer = new ZipArchive(output, ZipArchiveMode.Create, true))
+		using (var stream = outer.CreateEntry(BackupFileNames.ManifestEntry).Open())
+		{
+			stream.Write(Encoding.UTF8.GetBytes(json.ToJsonString()));
+		}
+
+		return output.ToArray();
 	}
 
 	private async Task AssertRefused(JsonElement prepare, string expectedCode)

@@ -850,6 +850,25 @@ public class StagedRestoreApplierTests
 
 	private string MarkerPath => Path.Combine(_paths.RestoreStagingDirectory, PendingRestoreDocument.FileName);
 
+	[TestCase("{\"stagingDirectory\":null}")]
+	[TestCase("{\"files\":null}")]
+	[TestCase("{\"files\":[null]}")]
+	[TestCase("{\"components\":null}")]
+	public void An_incomplete_restore_request_is_dropped_and_the_start_goes_on(string marker)
+	{
+		Write("data/profiles/kitchen.json", "before");
+		File.WriteAllText(MarkerPath, marker);
+
+		var outcome = StagedRestoreApplier.ApplyPending(_paths);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(outcome, Is.EqualTo(StagedRestoreOutcome.Abandoned));
+			Assert.That(Read("data/profiles/kitchen.json"), Is.EqualTo("before"));
+			Assert.That(File.Exists(MarkerPath), Is.False);
+		});
+	}
+
 	private PendingRestoreDocument Stage(
 		BackupComponentGroup[] components,
 		params (string Path, string Content)[] files)

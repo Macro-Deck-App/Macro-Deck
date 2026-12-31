@@ -3,6 +3,7 @@ using MacroDeckHost.Application.Paths;
 using MacroDeckHost.Application.Security.KeyRing;
 using MacroDeckHost.Domain.Common;
 using MacroDeckHost.Infrastructure.Backups.Crypto;
+using MacroDeckHost.Infrastructure.Backups.Restore;
 using MacroDeckHost.Infrastructure.Security.KeyRing.Crypto;
 using MacroDeckHost.Infrastructure.Security.KeyRing.Escrow;
 using MacroDeckHost.Infrastructure.Security.KeyRing.KeyStore;
@@ -32,6 +33,7 @@ public sealed class KeyRingProtectionService : IKeyRingProtectionService, IDispo
 	private bool _recoveryKeyExported;
 	private Task<KeyRingKeystoreReadOutcome>? _retryRead;
 	private bool _retryReadObserved;
+	private Task _stagedEntryCall = Task.CompletedTask;
 
 	public KeyRingProtectionService(
 		IMacroDeckPaths paths,
@@ -129,7 +131,7 @@ public sealed class KeyRingProtectionService : IKeyRingProtectionService, IDispo
 					return Result.Fail(KeyRingProtectionError.EscrowUnreadable);
 				}
 
-				var stored = _store.Write(_identity, kek);
+				var stored = _store.Write(CurrentIdentity(), kek);
 				if (!stored.Stored)
 				{
 					// Availability only says the backend loaded, not that it can answer - libsecret
@@ -284,7 +286,7 @@ public sealed class KeyRingProtectionService : IKeyRingProtectionService, IDispo
 					return Result.Fail(KeyRingProtectionError.RecoveryKeyInvalid);
 				}
 
-				var stored = _store.Write(_identity, kek);
+				var stored = _store.Write(CurrentIdentity(), kek);
 				if (!stored.Stored)
 				{
 					_logger.Error("Could not store the recovered key in the {Backend} keystore: {Reason}",
@@ -347,19 +349,83 @@ public sealed class KeyRingProtectionService : IKeyRingProtectionService, IDispo
 		}
 	}
 
-	public Result<KeyRingProtectionError> AdoptKek(ReadOnlyMemory<byte> kek)
+	public async Task<Result<KeyRingProtectionError>> StageRestoredKek(ReadOnlyMemory<byte> kek)
 	{
-		var stored = _store.Write(_identity, kek.Span);
-		if (stored.Stored)
+		var copy = kek.ToArray();
+		await _gate.WaitAsync();
+		try
 		{
-			return Result.Ok<KeyRingProtectionError>();
+			var stored = await ChangeStagedEntry(identity => _store.Write(identity, copy));
+			if (stored.Stored)
+			{
+				return Result.Ok<KeyRingProtectionError>();
+			}
+
+			_logger.Warning("Could not store the key of the staged restore in the {Backend} keystore: {Reason}",
+				_store.Backend,
+				stored.Reason);
+		}
+		catch (Exception e)
+		{
+			_logger.Warning(e,
+				"Could not store the key of the staged restore in the {Backend} keystore",
+				_store.Backend);
+		}
+		finally
+		{
+			// A call that ran into the time limit still reads the copy.
+			_ = _stagedEntryCall.ContinueWith(_ => CryptographicOperations.ZeroMemory(copy), TaskScheduler.Default);
+			_gate.Release();
 		}
 
-		_logger.Error("Could not store the restored key encryption key in the {Backend} keystore: {Reason}",
-			_store.Backend,
-			stored.Reason);
-
 		return Result.Fail(KeyRingProtectionError.KeystoreUnavailable);
+	}
+
+	public async Task DiscardRestoredKek()
+	{
+		await _gate.WaitAsync();
+		try
+		{
+			var removed = await ChangeStagedEntry(identity =>
+				_store.Delete(identity) == KekStoreStatus.Unavailable
+					? KekStoreWriteResult.Failed("the keystore did not delete it")
+					: KekStoreWriteResult.Ok());
+			if (!removed.Stored)
+			{
+				_logger.Warning("Kept the key of a discarded restore in the {Backend} keystore: {Reason}",
+					_store.Backend,
+					removed.Reason);
+			}
+		}
+		catch (Exception e)
+		{
+			// A leftover entry opens nothing but the key ring of that restore, and the next one replaces it.
+			_logger.Warning(e,
+				"Could not remove the key of a discarded restore from the {Backend} keystore",
+				_store.Backend);
+		}
+		finally
+		{
+			_gate.Release();
+		}
+	}
+
+	private async Task<KekStoreWriteResult> ChangeStagedEntry(Func<KekStoreIdentity, KekStoreWriteResult> change)
+	{
+		// A call that ran into the time limit can still land and would undo a newer one.
+		await Task.WhenAny(_stagedEntryCall).WaitAsync(_keystoreRetryWait, _timeProvider);
+		if (StagedRestoreApplier.IsRollbackPending(_paths))
+		{
+			return KekStoreWriteResult.Failed("a restore is still being rolled back");
+		}
+
+		var ringKekId = _holder.KekId ?? _plan.RingKekId;
+		var call = Task.Run(() => StagedKek.Release(_store, _identity, ringKekId)
+			? change(_identity.ForStagedRestore())
+			: KekStoreWriteResult.Failed("it is still the only key that opens the current key ring"));
+		_stagedEntryCall = call;
+
+		return await call.WaitAsync(_keystoreRetryWait, _timeProvider);
 	}
 
 	public async Task<KeyRingKeystoreRetryOutcome> RetryKeystore(CancellationToken cancellationToken = default)
@@ -377,7 +443,8 @@ public sealed class KeyRingProtectionService : IKeyRingProtectionService, IDispo
 			if (_retryRead is null || _retryRead.IsCompleted && !_retryReadObserved)
 			{
 				var ringKekId = _plan.RingKekId;
-				_retryRead = KeyRingKeystoreRead.Evaluate(Task.Run(() => _store.Read(_identity)), ringKekId);
+				_retryRead = KeyRingKeystoreRead.Evaluate(Task.Run(() => StagedKek.Read(_store, _identity, ringKekId)),
+					ringKekId);
 			}
 
 			_retryReadObserved = true;
@@ -418,6 +485,12 @@ public sealed class KeyRingProtectionService : IKeyRingProtectionService, IDispo
 	public void Dispose()
 	{
 		_gate.Dispose();
+	}
+
+	// The next start brings the previous key ring back, so its key must survive in the regular entry.
+	private KekStoreIdentity CurrentIdentity()
+	{
+		return StagedRestoreApplier.IsRollbackPending(_paths) ? _identity.ForStagedRestore() : _identity;
 	}
 
 	private void TryDeleteEscrow()

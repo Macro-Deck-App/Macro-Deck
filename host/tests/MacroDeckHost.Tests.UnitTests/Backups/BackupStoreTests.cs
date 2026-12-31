@@ -1,4 +1,5 @@
 using System.IO.Compression;
+using System.Text.Json.Nodes;
 using MacroDeckHost.Application.Backups;
 using MacroDeckHost.Domain.Enums;
 using MacroDeckHost.Infrastructure.Backups.Crypto;
@@ -574,6 +575,74 @@ public class BackupStoreTests
 			Assert.That(second.SizeBytes, Is.EqualTo(first.SizeBytes));
 			Assert.That(restored["data/scripts/a.json"], Is.EqualTo(content));
 		});
+	}
+
+	[Test]
+	public async Task A_store_whose_description_misses_a_value_still_opens()
+	{
+		var content = _harness.Seed("data/scripts/a.json", 40 * 1024);
+		var first = await _harness.Backup();
+		var description = Path.Combine(_harness.StoreFolders().Single(), BackupFileNames.StoreDocumentName);
+		var json = JsonNode.Parse(File.ReadAllText(description))!;
+		json["salt"] = null;
+		File.WriteAllText(description, json.ToJsonString());
+
+		var restored = await _harness.ReadAll(first);
+
+		Assert.That(restored["data/scripts/a.json"], Is.EqualTo(content));
+	}
+
+	[Test]
+	public async Task A_backup_whose_description_misses_a_value_is_not_listed_but_nothing_it_needs_is_removed()
+	{
+		_harness.Seed("data/scripts/one.json", 30 * 1024);
+		var first = await _harness.Backup();
+		var incomplete = await WriteIncompleteCopy(first);
+		_harness.Seed("data/scripts/one.json", 30 * 1024);
+		var second = await _harness.Backup();
+		var before = _harness.ObjectFiles();
+
+		await _harness.Service.Delete(first.BackupId);
+
+		var listed = await _harness.Catalog.List();
+		Assert.Multiple(() =>
+		{
+			Assert.That(File.Exists(incomplete), Is.True);
+			Assert.That(_harness.ObjectFiles(), Is.EquivalentTo(before));
+			Assert.That(listed.Select(backup => backup.BackupId), Is.EqualTo(new[] { second.BackupId }));
+		});
+	}
+
+	[Test]
+	public async Task A_damaged_list_of_imported_backups_does_not_hide_the_backups()
+	{
+		_harness.Seed("data/scripts/one.json", 1024);
+		var backup = await _harness.Backup();
+		File.WriteAllText(Path.Combine(_harness.Paths.BackupsDirectory, "imported-backups.json"),
+			"{\"backupIds\":null}");
+
+		var listed = await _harness.Catalog.List();
+
+		Assert.That(listed.Select(item => item.BackupId), Is.EqualTo(new[] { backup.BackupId }));
+	}
+
+	private async Task<string> WriteIncompleteCopy(BackupDescriptor backup)
+	{
+		using var store = await _harness.Store.OpenActive(_harness.Provider,
+			_harness.Keys.Current,
+			CancellationToken.None);
+		var manifest = await _harness.Store.ReadManifest(_harness.Provider, backup.StorageId, CancellationToken.None);
+		var index = await _harness.Store.ReadIndex(store, backup.StorageId, CancellationToken.None);
+		manifest!.BackupId = Guid.NewGuid();
+		manifest.Components = null!;
+		var written = await BackupContentStore.WriteSnapshot(store,
+			manifest,
+			index,
+			_harness.Paths.BackupsDirectory,
+			CancellationToken.None);
+
+		return Path.Combine(_harness.Paths.BackupsDirectory,
+			written.StorageId.Replace('/', Path.DirectorySeparatorChar));
 	}
 
 	[Test]

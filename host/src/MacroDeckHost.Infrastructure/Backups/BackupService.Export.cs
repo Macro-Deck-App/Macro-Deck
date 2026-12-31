@@ -63,7 +63,7 @@ public sealed partial class BackupService
 					"The backup is too large to be saved as one file.");
 			}
 
-			if (AvailableFreeSpace(exportsDirectory) < (long)(contentBytes * 1.2))
+			if (!VolumeSpace.Holds(AvailableFreeSpace(exportsDirectory), contentBytes))
 			{
 				return FailExport(operationId,
 					backupId,

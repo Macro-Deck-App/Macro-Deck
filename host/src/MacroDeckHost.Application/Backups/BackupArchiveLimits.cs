@@ -1,3 +1,4 @@
+using System.Text;
 using MacroDeckHost.Domain.Enums;
 
 namespace MacroDeckHost.Application.Backups;
@@ -51,10 +52,33 @@ public static class BackupArchiveLimits
 
 	public static bool IsRestorableEntry(string? path, BackupComponentGroup component)
 	{
-		return IsSafeEntryPath(path)
-			&& !BackupComponentGroups.IsExcluded(path!)
-			&& !BackupComponentGroups.IsSidecar(path!)
-			&& BackupComponentGroups.Owner(path!) == component;
+		return IsRestorableEntry(path, component, OperatingSystem.IsWindows());
+	}
+
+	// Windows can drop dots and spaces at the end of a name, so the rules also have to hold for the name
+	// without them. Only the rules use that form, a folder that really ends in a space keeps its name.
+	public static bool IsRestorableEntry(string? path, BackupComponentGroup component, bool windowsNames)
+	{
+		return MayRestore(path, component)
+			&& (!windowsNames
+				|| MayRestore(string.Join('/', path!.Split('/').Select(segment => segment.TrimEnd('.', ' '))),
+					component));
+	}
+
+	/// <summary>
+	/// The path, relative to <paramref name="root"/>, that the file system really uses for an entry, or
+	/// null when a restore may not write there.
+	/// </summary>
+	public static string? ResolveRestorePath(string root, string? path, BackupComponentGroup component)
+	{
+		if (!IsRestorableEntry(path, component) || ResolveInside(root, path) is not { } resolved)
+		{
+			return null;
+		}
+
+		var relative = resolved[FullRoot(root).Length..].Replace(Path.DirectorySeparatorChar, '/');
+
+		return IsRestorableEntry(relative, component) ? relative : null;
 	}
 
 	public static string? ResolveInside(string root, string? relativePath)
@@ -64,9 +88,42 @@ public static class BackupArchiveLimits
 			return null;
 		}
 
-		var fullRoot = Path.TrimEndingDirectorySeparator(Path.GetFullPath(root)) + Path.DirectorySeparatorChar;
+		var fullRoot = FullRoot(root);
 		var full = Path.GetFullPath(Path.Combine(fullRoot, relativePath.Replace('/', Path.DirectorySeparatorChar)));
 
 		return full.StartsWith(fullRoot, StringComparison.Ordinal) ? full : null;
+	}
+
+	private static string FullRoot(string root)
+	{
+		return Path.TrimEndingDirectorySeparator(Path.GetFullPath(root)) + Path.DirectorySeparatorChar;
+	}
+
+	private static bool MayRestore(string? path, BackupComponentGroup component)
+	{
+		return IsSafeEntryPath(path)
+			&& !IsLeftOut(path!)
+			&& !IsLeftOut(FoldLetters(path!))
+			&& BackupComponentGroups.Owner(path!) == component;
+	}
+
+	private static bool IsLeftOut(string path)
+	{
+		return BackupComponentGroups.IsExcluded(path) || BackupComponentGroups.IsSidecar(path);
+	}
+
+	// APFS opens a folder also under look-alike letters, for example a ligature instead of two letters.
+	private static string FoldLetters(string path)
+	{
+		try
+		{
+			return path.Normalize(NormalizationForm.FormKC)
+				.Replace("\u00DF", "ss", StringComparison.Ordinal)
+				.Replace("\u1E9E", "ss", StringComparison.Ordinal);
+		}
+		catch (ArgumentException)
+		{
+			return path;
+		}
 	}
 }
