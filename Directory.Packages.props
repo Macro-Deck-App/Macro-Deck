@@ -67,7 +67,7 @@
     <PackageVersion Include="obs-websocket-dotnet" Version="5.7.0" />
     <PackageVersion Include="SoundpadConnector" Version="1.5.0" />
     <PackageVersion Include="SpotifyAPI.Web" Version="7.4.2" />
-    <PackageVersion Include="TwitchLib.Api" Version="3.10.2" />
+    <PackageVersion Include="TwitchLib.Api" Version="3.11.0" />
     <PackageVersion Include="YamlDotNet" Version="18.1.2" />
     <!-- MacroDeck.Plugin.Analyzers (netstandard2.0 Roslyn analyzer package). Deliberately the newest 4.x,
          not the current 5.x: referencing 5.x would make the analyzer refuse to load in any compiler or
