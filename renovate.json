@@ -167,6 +167,7 @@
         "Microsoft.Bcl.Cryptography",
         "Microsoft.Extensions.DependencyInjection.Abstractions",
         "Microsoft.Extensions.Http",
+        "Serilog.Extensions.Hosting",
         "System.Security.Cryptography.Pkcs"
       ],
       "matchCurrentVersion": "/^10\\./",
