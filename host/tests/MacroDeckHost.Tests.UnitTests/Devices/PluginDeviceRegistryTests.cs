@@ -95,7 +95,8 @@ public class PluginDeviceRegistryTests
 			_presence,
 			new FakeIntegrationRegistry(),
 			TestScreenSaverProviders.Registry(),
-			new DeviceSessionGuard());
+			new DeviceSessionGuard(),
+			new AccessTokenCutoff());
 	}
 
 	private static DeviceIcon Icon(int length = 100, string contentType = DeviceIcon.Png)

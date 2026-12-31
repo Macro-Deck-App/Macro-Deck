@@ -90,7 +90,8 @@ public static class BackupDtoMapper
 			Availability = state.Availability.ToString(),
 			KeyId = state.KeyId,
 			CreatedAt = state.CreatedAt,
-			ExportedAt = state.ExportedAt
+			ExportedAt = state.ExportedAt,
+			ChangedByRestore = state.ChangedByRestore
 		};
 	}
 
@@ -103,6 +104,7 @@ public static class BackupDtoMapper
 			KeyId = state.KeyId,
 			CreatedAt = state.CreatedAt,
 			ExportedAt = state.ExportedAt,
+			ChangedByRestore = state.ChangedByRestore,
 			Key = key
 		};
 	}

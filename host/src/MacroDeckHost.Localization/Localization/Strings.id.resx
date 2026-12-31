@@ -937,7 +937,7 @@
     <value>Terjadwal</value>
   </data>
   <data name="Backup.Warning.AccountsWithoutIntegrations" xml:space="preserve">
-    <value>Akun dan perangkat dipulihkan tanpa integrasi dan rahasia. Jika cadangan dibuat di komputer lain atau sudah lama, semua orang akan keluar dan perangkat perlu dipasangkan ulang.</value>
+    <value>Akun dan perangkat dipulihkan tanpa integrasi dan rahasia. Jika cadangan dibuat di komputer lain atau sudah lama, perangkat perlu dipasangkan ulang.</value>
   </data>
   <data name="Backup.Warning.AccountsWithoutProfiles" xml:space="preserve">
     <value>Akun dan perangkat dipulihkan tanpa profil. Perangkat yang mengarah ke profil awal yang sudah tidak ada akan kembali ke profil bawaan.</value>
@@ -15846,6 +15846,12 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
     <value>Cadangan sudah disimpan, tetapi {count} file tidak dapat dibaca dan tidak termasuk di dalamnya. Tutup program yang menggunakannya, lalu buat cadangan lagi.</value>
     <comment>[plural]</comment>
   </data>
+  <data name="Notifications.Backup.RecoveryKeyChanged" xml:space="preserve">
+    <value>Kunci pemulihan berubah</value>
+  </data>
+  <data name="Notifications.Backup.RecoveryKeyChangedMessage" xml:space="preserve">
+    <value>Cadangan yang dipulihkan membawa kunci pemulihan lain. Buka pengaturan cadangan di aplikasi Macro Deck pada komputer tempat aplikasi berjalan untuk membuat kunci baru atau mempertahankan kunci ini.</value>
+  </data>
   <data name="Notifications.Backup.RestoreFailed" xml:space="preserve">
     <value>Pemulihan gagal</value>
   </data>
@@ -17270,6 +17276,9 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
   <data name="Settings.Backups.KeepLatestLabel" xml:space="preserve">
     <value>Simpan terbaru</value>
   </data>
+  <data name="Settings.Backups.KeepRecoveryKeyButton" xml:space="preserve">
+    <value>Pertahankan kunci ini</value>
+  </data>
   <data name="Settings.Backups.ListLoading" xml:space="preserve">
     <value>Memuat cadangan...</value>
   </data>
@@ -17315,6 +17324,9 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
   </data>
   <data name="Settings.Backups.PreviousPage" xml:space="preserve">
     <value>Sebelumnya</value>
+  </data>
+  <data name="Settings.Backups.RecoveryKeyChangedWarning" xml:space="preserve">
+    <value>Cadangan yang dipulihkan membawa kunci pemulihan lain, dan cadangan baru menggunakan kunci itu. Kunci yang terakhir Anda simpan tidak dapat membukanya. Buat kunci pemulihan baru, atau pertahankan kunci ini jika sudah disimpan.</value>
   </data>
   <data name="Settings.Backups.RecoveryKeyDescription" xml:space="preserve">
     <value>Kunci terpisah yang memungkinkan cadangan dipulihkan tanpa kunci enkripsi milik instalasi ini.</value>
@@ -17378,6 +17390,9 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
   </data>
   <data name="Settings.Backups.RestoreConfirmMessage" xml:space="preserve">
     <value>Ini akan menimpa data yang dipilih di instalasi ini dengan isi cadangan. Tindakan ini tidak dapat dibatalkan.</value>
+  </data>
+  <data name="Settings.Backups.RestoreSignsOut" xml:space="preserve">
+    <value>Setelah pemulihan, semua perangkat dan browser akan keluar. Masuk lagi dengan nama pengguna dan kata sandi dari cadangan.</value>
   </data>
   <data name="Settings.Backups.RevealConfirmHeading" xml:space="preserve">
     <value>Tampilkan kunci pemulihan?</value>

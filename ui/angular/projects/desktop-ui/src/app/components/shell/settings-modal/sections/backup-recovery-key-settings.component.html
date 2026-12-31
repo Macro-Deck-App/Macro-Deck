@@ -19,7 +19,20 @@
         {{ 'macrodeck.app:Settings.Backups.RegenerateRecoveryKeyButton' | translate }}
       </shared-button>
     } @else {
-      @if (!s.exportedAt) {
+      @if (s.changedByRestore && trusted()) {
+        <p class="brk-warning">
+          <span class="icon icon-alert-triangle icon-sm" aria-hidden="true"></span>
+          <span>{{ 'macrodeck.app:Settings.Backups.RecoveryKeyChangedWarning' | translate }}</span>
+        </p>
+        <div class="brk-actions">
+          <shared-button variant="primary" [loading]="working()" (click)="requestRegenerate()">
+            {{ 'macrodeck.app:Settings.Backups.RegenerateRecoveryKeyButton' | translate }}
+          </shared-button>
+          <shared-button variant="secondary" [disabled]="working()" (click)="keepKey()">
+            {{ 'macrodeck.app:Settings.Backups.KeepRecoveryKeyButton' | translate }}
+          </shared-button>
+        </div>
+      } @else if (!s.exportedAt) {
         <p class="brk-warning">
           <span class="icon icon-alert-triangle icon-sm" aria-hidden="true"></span>
           <span>{{ 'macrodeck.app:Settings.Backups.RecoveryKeyNeverShownWarning' | translate }}</span>

@@ -1,9 +1,9 @@
-import { provideZonelessChangeDetection } from '@angular/core';
+import { provideZonelessChangeDetection, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { EMPTY } from 'rxjs';
-import { BackupSummary } from '@macro-deck/runtime';
-import { ApiService, ToastService } from '@shared';
+import { BackupComponentGroup, BackupSummary } from '@macro-deck/runtime';
+import { ApiService, AuthService, ToastService } from '@shared';
 import { BackupRestoreModalComponent } from '../../../backup/backup-restore-modal/backup-restore-modal.component';
 import { BackupService } from '../../../../services/backup.service';
 import { BackupsSettingsComponent } from './backups-settings.component';
@@ -77,6 +77,7 @@ describe('BackupsSettingsComponent', () => {
       providers: [
         provideZonelessChangeDetection(),
         { provide: ApiService, useValue: api },
+        { provide: AuthService, useValue: { trusted: signal(true) } },
         { provide: ToastService, useValue: toastSpy },
       ],
     });
@@ -545,6 +546,27 @@ describe('BackupsSettingsComponent', () => {
         backupId: 'f', components: ['Plugins', 'Integrations'], recoveryKey: 'the-right-key',
       });
     });
+
+    for (const { components, signsOut } of [
+      { components: ['Accounts', 'Profiles'] as BackupComponentGroup[], signsOut: true },
+      { components: ['Profiles'] as BackupComponentGroup[], signsOut: false },
+    ]) {
+      it(`${signsOut ? 'warns' : 'does not warn'} that everyone is signed out when restoring ${components.join(', ')}`, async () => {
+        fixture = await create();
+        answerInspect();
+
+        await fixture.componentInstance.onRestoreRequested(foreign);
+        await settle();
+        await submitRecoveryKey('the-right-key');
+
+        const pickModal = fixture.debugElement.query(By.directive(BackupRestoreModalComponent));
+        (pickModal.componentInstance as BackupRestoreModalComponent).confirmed.emit(components);
+        fixture.detectChanges();
+
+        const text = fixture.nativeElement.querySelector('shared-confirmation-modal').textContent as string;
+        expect(text.includes('Every device and browser is signed out')).toBe(signsOut);
+      });
+    }
 
     it('does not claim the recovery key changes when the restore leaves the secrets alone', async () => {
       fixture = await create();

@@ -55,7 +55,14 @@ public sealed class BackupRecoveryKeyService : IBackupRecoveryKeyService, IDispo
 		var keyId = BackupKeyDerivation.DeriveKeyId(key);
 		CryptographicOperations.ZeroMemory(key);
 
-		return new BackupRecoveryKeyState(BackupRecoveryKeyAvailability.Available, keyId, createdAt, exportedAt);
+		var accepted = await AcceptedKeyId();
+		var changedByRestore = accepted is not null && !string.Equals(accepted, keyId, StringComparison.Ordinal);
+
+		return new BackupRecoveryKeyState(BackupRecoveryKeyAvailability.Available,
+			keyId,
+			createdAt,
+			exportedAt,
+			changedByRestore);
 	}
 
 	public async Task<Result<byte[], BackupError>> EnsureCreated(CancellationToken cancellationToken = default)
@@ -84,6 +91,7 @@ public sealed class BackupRecoveryKeyService : IBackupRecoveryKeyService, IDispo
 			var key = RandomNumberGenerator.GetBytes(BackupRecoveryKeyFormat.KeyBytes);
 			await StoreNewSecret(FormatKey(key));
 			await _preferences.SetValue(AppPreferenceService.BackupRecoveryKeyCreatedAtKey, FormatTimestamp());
+			await AcceptKey(key);
 
 			// The key the user saved no longer opens new backups, so the replacement must read as never shown
 			// rather than inherit the old key's exported state.
@@ -193,11 +201,44 @@ public sealed class BackupRecoveryKeyService : IBackupRecoveryKeyService, IDispo
 			}
 
 			await _preferences.SetValue(AppPreferenceService.BackupRecoveryKeyExportedAtKey, string.Empty);
+			await AcceptKey(key);
 
 			_logger.Information("Backup recovery key was regenerated, new key id {KeyId}",
 				BackupKeyDerivation.DeriveKeyId(key));
 
 			return Result.Ok<string, BackupError>(formatted);
+		}
+		finally
+		{
+			_creationGate.Release();
+		}
+	}
+
+	public async Task RememberBeforeRestore(CancellationToken cancellationToken = default)
+	{
+		await _creationGate.WaitAsync(cancellationToken);
+		try
+		{
+			// A restored key the user has not decided about yet must not count as accepted.
+			if (await AcceptedKeyId() is null)
+			{
+				await AcceptStoredKey(cancellationToken);
+			}
+		}
+		finally
+		{
+			_creationGate.Release();
+		}
+	}
+
+	public async Task<Result<BackupError>> Keep(CancellationToken cancellationToken = default)
+	{
+		await _creationGate.WaitAsync(cancellationToken);
+		try
+		{
+			return await AcceptStoredKey(cancellationToken)
+				? Result.Ok<BackupError>()
+				: Result.Fail(BackupError.RecoveryKeyMissing);
 		}
 		finally
 		{
@@ -223,6 +264,33 @@ public sealed class BackupRecoveryKeyService : IBackupRecoveryKeyService, IDispo
 		// Reported through the key ring status rather than failing the export: the user has their key
 		// in hand either way, which is the outcome that matters here.
 		_logger.Warning("The key ring could not be protected ({Error})", protection.Error);
+	}
+
+	private async Task<string?> AcceptedKeyId()
+	{
+		var value = (await _preferences.GetByKey(AppPreferenceService.BackupAcceptedRecoveryKeyIdKey))?.Value;
+
+		return string.IsNullOrEmpty(value) ? null : value;
+	}
+
+	private async Task<bool> AcceptStoredKey(CancellationToken cancellationToken)
+	{
+		var resolved = await Resolve(cancellationToken);
+		if (!resolved.Success)
+		{
+			return false;
+		}
+
+		await AcceptKey(resolved.Data!);
+		CryptographicOperations.ZeroMemory(resolved.Data!);
+
+		return true;
+	}
+
+	private Task AcceptKey(byte[] key)
+	{
+		return _preferences.SetValue(AppPreferenceService.BackupAcceptedRecoveryKeyIdKey,
+			BackupKeyDerivation.DeriveKeyId(key));
 	}
 
 	private async Task StoreNewSecret(string formatted)

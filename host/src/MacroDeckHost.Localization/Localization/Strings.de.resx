@@ -937,7 +937,7 @@
     <value>Geplant</value>
   </data>
   <data name="Backup.Warning.AccountsWithoutIntegrations" xml:space="preserve">
-    <value>Konten und Geräte werden ohne Integrationen und Zugangsdaten wiederhergestellt. Stammt die Sicherung von einem anderen Computer oder ist sie älter, werden alle abgemeldet und Geräte müssen neu gekoppelt werden.</value>
+    <value>Konten und Geräte werden ohne Integrationen und Zugangsdaten wiederhergestellt. Stammt die Sicherung von einem anderen Computer oder ist sie älter, müssen Geräte neu gekoppelt werden.</value>
   </data>
   <data name="Backup.Warning.AccountsWithoutProfiles" xml:space="preserve">
     <value>Konten und Geräte werden ohne Profile wiederhergestellt. Ein Gerät, das auf ein nicht mehr vorhandenes Startprofil verweist, fällt auf das Standardprofil zurück.</value>
@@ -15843,6 +15843,12 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
     <value>Die Sicherung wurde gespeichert, aber {count} Dateien konnten nicht gelesen werden und fehlen darin. Schließe die Programme, die sie verwenden, und erstelle die Sicherung erneut.</value>
     <comment>[plural]</comment>
   </data>
+  <data name="Notifications.Backup.RecoveryKeyChanged" xml:space="preserve">
+    <value>Wiederherstellungsschlüssel geändert</value>
+  </data>
+  <data name="Notifications.Backup.RecoveryKeyChangedMessage" xml:space="preserve">
+    <value>Eine wiederhergestellte Sicherung hat einen anderen Wiederherstellungsschlüssel mitgebracht. Öffne die Sicherungseinstellungen in der Macro Deck-App auf dem Computer, auf dem sie läuft, um einen neuen Schlüssel zu erstellen oder diesen zu behalten.</value>
+  </data>
   <data name="Notifications.Backup.RestoreFailed" xml:space="preserve">
     <value>Wiederherstellung fehlgeschlagen</value>
   </data>
@@ -17267,6 +17273,9 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
   <data name="Settings.Backups.KeepLatestLabel" xml:space="preserve">
     <value>Neueste behalten</value>
   </data>
+  <data name="Settings.Backups.KeepRecoveryKeyButton" xml:space="preserve">
+    <value>Diesen Schlüssel behalten</value>
+  </data>
   <data name="Settings.Backups.ListLoading" xml:space="preserve">
     <value>Sicherungen werden geladen …</value>
   </data>
@@ -17312,6 +17321,9 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
   </data>
   <data name="Settings.Backups.PreviousPage" xml:space="preserve">
     <value>Zurück</value>
+  </data>
+  <data name="Settings.Backups.RecoveryKeyChangedWarning" xml:space="preserve">
+    <value>Eine wiederhergestellte Sicherung hat einen anderen Wiederherstellungsschlüssel mitgebracht, und neue Sicherungen verwenden ihn. Der zuletzt von dir gespeicherte Schlüssel öffnet sie nicht. Erstelle einen neuen Wiederherstellungsschlüssel oder behalte diesen, wenn du ihn gespeichert hast.</value>
   </data>
   <data name="Settings.Backups.RecoveryKeyDescription" xml:space="preserve">
     <value>Ein separater Schlüssel, mit dem eine Sicherung ohne den eigenen Verschlüsselungsschlüssel dieser Installation wiederhergestellt werden kann.</value>
@@ -17375,6 +17387,9 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
   </data>
   <data name="Settings.Backups.RestoreConfirmMessage" xml:space="preserve">
     <value>Dadurch werden die ausgewählten Daten auf dieser Installation durch den Inhalt der Sicherung überschrieben. Dies kann nicht rückgängig gemacht werden.</value>
+  </data>
+  <data name="Settings.Backups.RestoreSignsOut" xml:space="preserve">
+    <value>Nach der Wiederherstellung sind alle Geräte und Browser abgemeldet. Melde dich mit dem Benutzernamen und Passwort aus der Sicherung wieder an.</value>
   </data>
   <data name="Settings.Backups.RevealConfirmHeading" xml:space="preserve">
     <value>Wiederherstellungsschlüssel anzeigen?</value>

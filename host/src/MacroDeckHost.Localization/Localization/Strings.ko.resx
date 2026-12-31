@@ -937,7 +937,7 @@
     <value>예약됨</value>
   </data>
   <data name="Backup.Warning.AccountsWithoutIntegrations" xml:space="preserve">
-    <value>계정 및 기기는 연동 및 비밀 값 없이 복원됩니다. 백업이 다른 컴퓨터에서 만들어졌거나 오래된 경우 모든 사용자가 로그아웃되고 기기를 다시 페어링해야 합니다.</value>
+    <value>계정 및 기기는 연동 및 비밀 값 없이 복원됩니다. 백업이 다른 컴퓨터에서 만들어졌거나 오래된 경우 기기를 다시 페어링해야 합니다.</value>
   </data>
   <data name="Backup.Warning.AccountsWithoutProfiles" xml:space="preserve">
     <value>계정 및 기기는 프로필 없이 복원됩니다. 더 이상 존재하지 않는 시작 프로필을 가리키는 기기는 기본값으로 대체됩니다.</value>
@@ -15846,6 +15846,12 @@ Macro Deck 웹사이트에서 다운로드한 후 설치한 AppImage, DEB 또는
     <value>백업이 저장되었지만 파일 {count}개를 읽을 수 없어 백업에 포함되지 않았습니다. 해당 파일을 사용 중인 프로그램을 닫은 후 백업을 다시 만드세요.</value>
     <comment>[plural]</comment>
   </data>
+  <data name="Notifications.Backup.RecoveryKeyChanged" xml:space="preserve">
+    <value>복구 키가 변경됨</value>
+  </data>
+  <data name="Notifications.Backup.RecoveryKeyChangedMessage" xml:space="preserve">
+    <value>복원한 백업 때문에 복구 키가 다른 키로 바뀌었습니다. Macro Deck이 실행 중인 컴퓨터의 앱에서 백업 설정을 열어 새 키를 만들거나 이 키를 유지하세요.</value>
+  </data>
   <data name="Notifications.Backup.RestoreFailed" xml:space="preserve">
     <value>복원에 실패했습니다</value>
   </data>
@@ -17270,6 +17276,9 @@ Macro Deck 웹사이트에서 다운로드한 후 설치한 AppImage, DEB 또는
   <data name="Settings.Backups.KeepLatestLabel" xml:space="preserve">
     <value>최근 보관</value>
   </data>
+  <data name="Settings.Backups.KeepRecoveryKeyButton" xml:space="preserve">
+    <value>이 키 유지</value>
+  </data>
   <data name="Settings.Backups.ListLoading" xml:space="preserve">
     <value>백업을 불러오는 중...</value>
   </data>
@@ -17315,6 +17324,9 @@ Macro Deck 웹사이트에서 다운로드한 후 설치한 AppImage, DEB 또는
   </data>
   <data name="Settings.Backups.PreviousPage" xml:space="preserve">
     <value>이전</value>
+  </data>
+  <data name="Settings.Backups.RecoveryKeyChangedWarning" xml:space="preserve">
+    <value>복원한 백업 때문에 복구 키가 다른 키로 바뀌었으며, 새 백업은 그 키를 사용합니다. 마지막으로 저장한 키로는 열 수 없습니다. 새 복구 키를 만들거나, 이 키를 저장해 두었다면 그대로 유지하세요.</value>
   </data>
   <data name="Settings.Backups.RecoveryKeyDescription" xml:space="preserve">
     <value>이 설치의 자체 암호화 키 없이도 백업을 복원할 수 있게 하는 별도의 키입니다.</value>
@@ -17378,6 +17390,9 @@ Macro Deck 웹사이트에서 다운로드한 후 설치한 AppImage, DEB 또는
   </data>
   <data name="Settings.Backups.RestoreConfirmMessage" xml:space="preserve">
     <value>선택한 데이터가 백업 내용으로 이 설치에서 덮어써집니다. 이 작업은 되돌릴 수 없습니다.</value>
+  </data>
+  <data name="Settings.Backups.RestoreSignsOut" xml:space="preserve">
+    <value>복원 후 모든 기기와 브라우저가 로그아웃됩니다. 백업에 있는 사용자 이름과 비밀번호로 다시 로그인하세요.</value>
   </data>
   <data name="Settings.Backups.RevealConfirmHeading" xml:space="preserve">
     <value>복구 키를 표시하시겠습니까?</value>

@@ -134,6 +134,19 @@ icons. Clear what you do not want to replace. If you leave out one of integratio
 accounts and the backup was made on another computer or some time ago, everyone may be signed out, devices
 may have to be paired again, or HTTPS may have to be set up again.
 
+Restoring **Accounts and devices** brings back the username and password from the backup, even if you changed
+them since. Every device and browser is signed out, including those you signed in after the backup, so sign
+in again with that username and password. The Macro Deck app on the computer it runs on opens without signing
+in, and AI clients you connected keep their access. A device you removed after the backup is in the list
+again, but has no access until someone signs in on it.
+
+Restoring **Integrations and secrets** also brings back the recovery key from that time. If you made a new
+recovery key since, Macro Deck tells you after the restore. In the Macro Deck app on that computer, open
+**Settings > Backups > Recovery key** and choose **Create new recovery key**, or **Keep this key** if you
+still have the earlier key. Keep your other recovery keys as well: backups made with them still need them.
+
+Restoring **Plugins** brings back Developer tokens you revoked after the backup. Revoke them again.
+
 A backup from another computer that was made with a version before Macro Deck 3.0.0-beta.5 has no pairing
 key, so devices have to be paired again after restoring it.
 

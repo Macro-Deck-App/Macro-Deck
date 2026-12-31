@@ -280,6 +280,16 @@ internal sealed class FakeRecoveryKeys : IBackupRecoveryKeyService
 		throw new NotSupportedException();
 	}
 
+	public Task RememberBeforeRestore(CancellationToken cancellationToken = default)
+	{
+		throw new NotSupportedException();
+	}
+
+	public Task<Result<BackupError>> Keep(CancellationToken cancellationToken = default)
+	{
+		throw new NotSupportedException();
+	}
+
 	public bool TryParseExportedKey(string? text, out byte[] key)
 	{
 		try

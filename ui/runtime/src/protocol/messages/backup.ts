@@ -151,10 +151,16 @@ export interface GetBackupRecoveryKeyStateResponse {
   keyId?: string;
   createdAt?: string;
   exportedAt?: string;
+  changedByRestore?: boolean;
 }
 
 export interface RevealBackupRecoveryKeyRequest {
   confirm: boolean;
+}
+
+export interface RegenerateBackupRecoveryKeyRequest {
+  confirm: boolean;
+  acknowledgeExistingBackupsBecomeUnreadable: boolean;
 }
 
 export interface BackupRecoveryKeyResponse extends ResultResponse {
@@ -162,6 +168,7 @@ export interface BackupRecoveryKeyResponse extends ResultResponse {
   keyId?: string;
   createdAt?: string;
   exportedAt?: string;
+  changedByRestore?: boolean;
   key?: string;
 }
 

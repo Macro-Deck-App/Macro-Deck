@@ -99,11 +99,13 @@ public static class BackupComponentGroups
 			[]),
 		new(BackupComponentGroup.Accounts,
 			[BackupComponentGroup.Profiles, BackupComponentGroup.Integrations],
-			[File("keys/auth-signing.key"), File("keys/host-identity.key")],
+			[File(AuthSigningKeyPath), File("keys/host-identity.key")],
 			["app_user", "refresh_token", "device"])
 	];
 
 	public const string RecoveryKeyPreferencePrefix = "backups.recoveryKey";
+
+	public const string AuthSigningKeyPath = "keys/auth-signing.key";
 
 	/// <summary>
 	/// Preference keys and the recovery key row are never overwritten by a restore of the app settings; the
@@ -125,6 +127,8 @@ public static class BackupComponentGroups
 		"storeRatingPrompt.",
 		"githubStarPrompt.",
 		"identity.",
+		"auth.",
+		"backups.acceptedRecoveryKey",
 		"connect."
 	];
 

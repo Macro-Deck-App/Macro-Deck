@@ -937,7 +937,7 @@
     <value>Gepland</value>
   </data>
   <data name="Backup.Warning.AccountsWithoutIntegrations" xml:space="preserve">
-    <value>Accounts en apparaten worden hersteld zonder integraties en geheimen. Als de back-up op een andere computer of een tijd geleden is gemaakt, wordt iedereen afgemeld en moeten apparaten opnieuw worden gekoppeld.</value>
+    <value>Accounts en apparaten worden hersteld zonder integraties en geheimen. Als de back-up op een andere computer of een tijd geleden is gemaakt, moeten apparaten opnieuw worden gekoppeld.</value>
   </data>
   <data name="Backup.Warning.AccountsWithoutProfiles" xml:space="preserve">
     <value>Accounts en apparaten worden hersteld zonder profielen. Een apparaat dat naar een opstartprofiel verwijst dat niet meer bestaat, valt terug op het standaardprofiel.</value>
@@ -15846,6 +15846,12 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
     <value>De back-up is opgeslagen, maar {count} bestanden konden niet worden gelezen en ontbreken erin. Sluit de programma's die ze gebruiken en maak de back-up opnieuw.</value>
     <comment>[plural]</comment>
   </data>
+  <data name="Notifications.Backup.RecoveryKeyChanged" xml:space="preserve">
+    <value>Herstelsleutel gewijzigd</value>
+  </data>
+  <data name="Notifications.Backup.RecoveryKeyChangedMessage" xml:space="preserve">
+    <value>Een herstelde back-up heeft een andere herstelsleutel meegebracht. Open de back-upinstellingen in de Macro Deck-app op de computer waarop die draait om een nieuwe sleutel te maken of deze te behouden.</value>
+  </data>
   <data name="Notifications.Backup.RestoreFailed" xml:space="preserve">
     <value>Terugzetten mislukt</value>
   </data>
@@ -17270,6 +17276,9 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
   <data name="Settings.Backups.KeepLatestLabel" xml:space="preserve">
     <value>Laatste bewaren</value>
   </data>
+  <data name="Settings.Backups.KeepRecoveryKeyButton" xml:space="preserve">
+    <value>Deze sleutel behouden</value>
+  </data>
   <data name="Settings.Backups.ListLoading" xml:space="preserve">
     <value>Back-ups laden...</value>
   </data>
@@ -17315,6 +17324,9 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
   </data>
   <data name="Settings.Backups.PreviousPage" xml:space="preserve">
     <value>Vorige</value>
+  </data>
+  <data name="Settings.Backups.RecoveryKeyChangedWarning" xml:space="preserve">
+    <value>Een herstelde back-up heeft een andere herstelsleutel meegebracht en nieuwe back-ups gebruiken die. De sleutel die je het laatst hebt opgeslagen, opent ze niet. Maak een nieuwe herstelsleutel of behoud deze als je hem hebt opgeslagen.</value>
   </data>
   <data name="Settings.Backups.RecoveryKeyDescription" xml:space="preserve">
     <value>Een aparte sleutel waarmee een back-up kan worden hersteld zonder de eigen versleutelingssleutel van deze installatie.</value>
@@ -17378,6 +17390,9 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
   </data>
   <data name="Settings.Backups.RestoreConfirmMessage" xml:space="preserve">
     <value>Dit overschrijft de geselecteerde gegevens op deze installatie met wat er in de back-up staat. Dit kan niet ongedaan worden gemaakt.</value>
+  </data>
+  <data name="Settings.Backups.RestoreSignsOut" xml:space="preserve">
+    <value>Na het herstel zijn alle apparaten en browsers afgemeld. Meld je opnieuw aan met de gebruikersnaam en het wachtwoord uit de back-up.</value>
   </data>
   <data name="Settings.Backups.RevealConfirmHeading" xml:space="preserve">
     <value>Herstelsleutel tonen?</value>
