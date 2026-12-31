@@ -232,9 +232,8 @@ public class KeyRingWrapTriggerTests
 		});
 	}
 
-	// Data Protection captures its encryptor when the key manager is built, so a key it rotates during
-	// the session that first wrapped the ring lands readable. Nothing else notices: the ring already
-	// counts as protected, so it has to be finished rather than migrated again.
+	// Nothing else notices such a file: the ring already counts as protected, so it has to be finished
+	// rather than migrated again.
 	[Test]
 	public async Task A_key_left_readable_on_a_protected_ring_is_wrapped_on_the_next_start()
 	{

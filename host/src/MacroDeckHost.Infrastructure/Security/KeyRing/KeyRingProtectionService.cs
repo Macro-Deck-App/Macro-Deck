@@ -133,11 +133,15 @@ public sealed class KeyRingProtectionService : IKeyRingProtectionService, IDispo
 				if (!stored.Stored)
 				{
 					// Availability only says the backend loaded, not that it can answer - libsecret
-					// installed with no session bus reaches exactly here. The escrow written a moment
-					// ago protects nothing now, so it does not stay on disk.
+					// installed with no session bus reaches exactly here. Without a held key the escrow
+					// written a moment ago protects nothing, so it does not stay on disk.
 					_logger.Error("Could not store the key encryption key ({Reason}); leaving the key ring as it is",
 						stored.Reason);
-					TryDeleteEscrow();
+					if (!_holder.HasKek)
+					{
+						TryDeleteEscrow();
+					}
+
 					_plan = _plan with { UnprotectedReason = KeyRingUnprotectedReason.NoKeystore };
 
 					return Result.Fail(KeyRingProtectionError.KeystoreUnavailable);

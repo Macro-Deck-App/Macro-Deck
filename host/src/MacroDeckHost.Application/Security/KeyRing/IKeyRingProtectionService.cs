@@ -105,8 +105,7 @@ public interface IKeyRingProtectionService
 
 	/// <summary>
 	/// Wraps any key file still readable on an already-protected ring. Needs no recovery key, because the
-	/// key encryption key is already in hand - which matters, since the usual cause is a key Data
-	/// Protection rotated in a session that became protected after its provider was built.
+	/// key encryption key is already in hand. The usual cause is a migration that did not finish.
 	/// </summary>
 	Task<Result<KeyRingProtectionError>> RewrapPending(CancellationToken cancellationToken = default);
 
