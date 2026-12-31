@@ -27,7 +27,7 @@
     "es-check": "^9.6.4",
     "esbuild": "^0.28.2",
     "jasmine": "^7.1.0",
-    "jasmine-core": "~7.0.2",
+    "jasmine-core": "~7.1.0",
     "jsdom": "^30.0.1",
     "postcss": "^8.5.28",
     "raf": "^3.4.1",
