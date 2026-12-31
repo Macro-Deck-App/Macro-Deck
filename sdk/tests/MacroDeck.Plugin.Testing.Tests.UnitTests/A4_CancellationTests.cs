@@ -113,7 +113,7 @@ public class A4CancellationTests
 		// which proves nothing about the reply this invocation actually got.
 		Assert.That(repliesBefore, Is.EqualTo(1));
 
-		Assert.DoesNotThrowAsync(async () => await session.CancelAsync(outcome.CorrelationId));
+		await Assert.DoesNotThrowAsync(async () => await session.CancelAsync(outcome.CorrelationId));
 
 		// No cancel reply is sent for an unknown/already-answered correlation - give a well-behaving
 		// plugin a moment to (incorrectly) reply if it were going to, then confirm it did not.

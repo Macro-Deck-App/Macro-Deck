@@ -102,7 +102,7 @@ public class ShutdownRegressionTests
 		// The supervisor's grace period starts here.
 		var stop = lifecycle.StopAsync(CancellationToken.None);
 
-		Assert.DoesNotThrowAsync(async () => await stop.WaitAsync(_smallestGracefulBudget),
+		await Assert.DoesNotThrowAsync(async () => await stop.WaitAsync(_smallestGracefulBudget),
 			"Shutdown was still waiting on a host.invoke the dropped connection can never answer.");
 
 		Assert.Multiple(() =>
@@ -147,7 +147,7 @@ public class ShutdownRegressionTests
 
 		var stop = lifecycle.StopAsync(CancellationToken.None);
 
-		Assert.DoesNotThrowAsync(async () => await stop.WaitAsync(_smallestGracefulBudget));
+		await Assert.DoesNotThrowAsync(async () => await stop.WaitAsync(_smallestGracefulBudget));
 		Assert.Multiple(() =>
 		{
 			Assert.That(provider.Closes,

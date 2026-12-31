@@ -26,11 +26,11 @@ public class VolumeServiceLinuxTests
 	}
 
 	[Test]
-	public void Listing_devices_does_not_throw_without_an_audio_server()
+	public async Task Listing_devices_does_not_throw_without_an_audio_server()
 	{
 		var service = VolumeServiceFactory.Create();
 
-		Assert.DoesNotThrowAsync(() => service.GetDevicesAsync());
+		await Assert.DoesNotThrowAsync(() => service.GetDevicesAsync());
 	}
 
 	[Test]

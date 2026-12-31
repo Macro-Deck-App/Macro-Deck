@@ -40,7 +40,7 @@ public class RemoteVariableRefreshTests
 	}
 
 	[Test]
-	public void A_macro_deck_without_the_request_makes_it_a_no_op()
+	public async Task A_macro_deck_without_the_request_makes_it_a_no_op()
 	{
 		var host = new GatedHost
 		{
@@ -48,7 +48,7 @@ public class RemoteVariableRefreshTests
 		};
 		host.Release();
 
-		Assert.DoesNotThrowAsync(() => new RemoteVariableApi(host).RequestRefreshAsync());
+		await Assert.DoesNotThrowAsync(() => new RemoteVariableApi(host).RequestRefreshAsync());
 	}
 
 	[Test]
@@ -138,7 +138,7 @@ public class RemoteVariableRefreshTests
 	}
 
 	[Test]
-	public void A_definition_refresh_against_a_macro_deck_without_refresh_is_a_no_op()
+	public async Task A_definition_refresh_against_a_macro_deck_without_refresh_is_a_no_op()
 	{
 		var host = new GatedHost
 		{
@@ -146,7 +146,7 @@ public class RemoteVariableRefreshTests
 		};
 		host.Release();
 
-		Assert.DoesNotThrowAsync(() => new RemoteVariableApi(host).RequestDefinitionRefreshAsync(["muted"]));
+		await Assert.DoesNotThrowAsync(() => new RemoteVariableApi(host).RequestDefinitionRefreshAsync(["muted"]));
 	}
 
 	[Test]

@@ -153,7 +153,7 @@ internal sealed class PluginSetupGateTests
 		var hold = _gate.HoldAsync(PluginId, cancellation.Token);
 		await cancellation.CancelAsync();
 
-		Assert.ThrowsAsync(Is.InstanceOf<OperationCanceledException>(), async () => await hold.WaitAsync(_promptly));
+		await Assert.ThrowsAsync(Is.InstanceOf<OperationCanceledException>(), async () => await hold.WaitAsync(_promptly));
 		Assert.That(_holds.IsHeld(PluginId), Is.False);
 	}
 

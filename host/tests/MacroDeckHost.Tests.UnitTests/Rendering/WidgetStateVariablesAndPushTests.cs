@@ -109,7 +109,7 @@ public class WidgetStateVariablesAndPushTests
 
 		await reconciler.Reconcile(widget.Id);
 		Assert.That(await harness.Service.GetByScope(VariableScope.Widget, widget.Id.ToString()),
-			Has.Some.Matches<VariableEntity>(v => v.Name == "state"),
+			Has.Some.Matches<VariableEntity>(v => v!.Name == "state"),
 			"precondition: vars.state exists while State Mode is on");
 
 		widget.Data = "{}"; // State Mode disabled

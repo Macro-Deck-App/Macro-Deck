@@ -225,9 +225,9 @@ internal sealed class MicrosoftCalendarEventsTests
 				"""{"error":{"code":"TooManyRequests","message":"Please retry again later."}}""",
 				TimeSpan.FromSeconds(30)));
 
-		Assert.CatchAsync<HttpRequestException>(() => ReadAsync(["cal-1"]));
+		await Assert.CatchAsync<HttpRequestException>(() => ReadAsync(["cal-1"]));
 		_harness.Time.Advance(TimeSpan.FromSeconds(10));
-		Assert.CatchAsync<HttpRequestException>(() => ReadAsync(["cal-1"]));
+		await Assert.CatchAsync<HttpRequestException>(() => ReadAsync(["cal-1"]));
 		var whileWaiting = _harness.Server.Requests.Count;
 
 		_harness.Events("cal-1", Event("e", "2026-01-05T09:00:00.0000000", "2026-01-05T10:00:00.0000000"));
@@ -283,13 +283,13 @@ internal sealed class MicrosoftCalendarEventsTests
 	}
 
 	[Test]
-	public void Losing_access_to_every_calendar_fails_the_read()
+	public async Task Losing_access_to_every_calendar_fails_the_read()
 	{
 		_harness.Server.On(r => r.Uri.AbsolutePath.Contains("/calendarView", StringComparison.Ordinal),
 			HttpStatusCode.Forbidden,
 			"""{"error":{"code":"ErrorAccessDenied","message":"Access is denied."}}""");
 
-		Assert.ThrowsAsync<HttpRequestException>(() => ReadAsync(["cal-1", "cal-3"]));
+		await Assert.ThrowsAsync<HttpRequestException>(() => ReadAsync(["cal-1", "cal-3"]));
 	}
 
 	[Test]

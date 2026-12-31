@@ -174,7 +174,7 @@ internal sealed class TwitchAccountManagerTests
 		AddAccount("111", "streamer", "Streamer", expiresAt: DateTimeOffset.UtcNow.AddMinutes(-1));
 
 		await manager.ReloadAsync(_config);
-		Assert.ThrowsAsync<TwitchOAuthRejectedException>(() =>
+		await Assert.ThrowsAsync<TwitchOAuthRejectedException>(() =>
 			manager.Connections[0].Tokens.GetAsync(CancellationToken.None));
 
 		var issues = manager.Issues();

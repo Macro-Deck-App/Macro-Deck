@@ -266,7 +266,7 @@ internal sealed class PluginManifestRequirementsTests
 		Assert.That(violations.Select(violation => violation.Pointer), Is.EquivalentTo(_publicationGapPointers));
 		Assert.That(violations,
 			Has.All.Matches<PluginManifestRequirementViolation>(violation =>
-				violation.RequiredBy == PluginManifestValidationLevel.Publication));
+				violation!.RequiredBy == PluginManifestValidationLevel.Publication));
 		Assert.That(violations.Select(violation => violation.Pointer), Has.None.EqualTo("/publisher/name"));
 	}
 
@@ -367,10 +367,10 @@ internal sealed class PluginManifestRequirementsTests
 			Assert.That(violations.Select(violation => violation.Pointer), Is.EquivalentTo(_filesAndSignaturePointers));
 			Assert.That(violations,
 				Has.All.Matches<PluginManifestRequirementViolation>(violation =>
-					violation.Requirement == PluginManifestFieldRequirement.Generated));
+					violation!.Requirement == PluginManifestFieldRequirement.Generated));
 			Assert.That(violations,
 				Has.None.Matches<PluginManifestRequirementViolation>(violation =>
-					violation.Requirement is PluginManifestFieldRequirement.Runtime
+					violation!.Requirement is PluginManifestFieldRequirement.Runtime
 						or PluginManifestFieldRequirement.Publication));
 		});
 	}

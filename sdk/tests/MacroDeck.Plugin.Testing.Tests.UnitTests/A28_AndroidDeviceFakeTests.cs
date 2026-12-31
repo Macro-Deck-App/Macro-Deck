@@ -48,7 +48,7 @@ public class A28AndroidDeviceFakeTests
 
 	[TestCase(AndroidDeviceAccess.AdbNotEnabled, AndroidDeviceErrorCode.AdbNotEnabled)]
 	[TestCase(AndroidDeviceAccess.AdbNotAllowed, AndroidDeviceErrorCode.AdbNotAllowed)]
-	public void Without_access_the_devices_are_hidden_and_every_operation_is_refused(
+	public async Task Without_access_the_devices_are_hidden_and_every_operation_is_refused(
 		AndroidDeviceAccess access,
 		AndroidDeviceErrorCode expected)
 	{
@@ -57,12 +57,12 @@ public class A28AndroidDeviceFakeTests
 
 		manager.SetAccess(access);
 
-		Assert.Multiple(() =>
+		await Assert.MultipleAsync(async () =>
 		{
 			Assert.That(manager.Devices, Is.Empty);
-			Assert.That(Assert.ThrowsAsync<AndroidDeviceException>(() => device.GetBatteryStateAsync())!.ErrorCode,
+			Assert.That((await Assert.ThrowsAsync<AndroidDeviceException>(() => device.GetBatteryStateAsync()))!.ErrorCode,
 				Is.EqualTo(expected));
-			Assert.That(Assert.ThrowsAsync<AndroidDeviceException>(() => device.ExecuteShellAsync("true"))!.ErrorCode,
+			Assert.That((await Assert.ThrowsAsync<AndroidDeviceException>(() => device.ExecuteShellAsync("true")))!.ErrorCode,
 				Is.EqualTo(expected));
 		});
 	}
@@ -179,13 +179,13 @@ public class A28AndroidDeviceFakeTests
 	}
 
 	[Test]
-	public void A_typed_operation_is_refused_like_every_other_without_access()
+	public async Task A_typed_operation_is_refused_like_every_other_without_access()
 	{
 		var manager = new FakeAndroidDeviceManager();
 		var device = manager.AddDevice("A1");
 		manager.SetAccess(AndroidDeviceAccess.AdbNotEnabled);
 
-		var exception = Assert.ThrowsAsync<AndroidDeviceException>(() => device.SendKeyAsync(AndroidKey.Home));
+		var exception = await Assert.ThrowsAsync<AndroidDeviceException>(() => device.SendKeyAsync(AndroidKey.Home));
 
 		Assert.That(exception!.ErrorCode, Is.EqualTo(AndroidDeviceErrorCode.AdbNotEnabled));
 	}

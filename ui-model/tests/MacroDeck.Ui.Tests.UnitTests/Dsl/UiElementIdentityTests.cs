@@ -263,9 +263,9 @@ public class UiElementIdentityTests
 			Assert.That(ids, Does.Contain("headers.alpha.name"));
 			Assert.That(ids, Does.Contain("headers.beta.name"));
 			Assert.That(ids, Does.Contain("headers.gamma.name"));
-			Assert.That(ids, Has.None.Matches<string>(id => id.StartsWith("headers.0", StringComparison.Ordinal)));
-			Assert.That(ids, Has.None.Matches<string>(id => id.StartsWith("headers.1", StringComparison.Ordinal)));
-			Assert.That(ids, Has.None.Matches<string>(id => id.StartsWith("headers.2", StringComparison.Ordinal)));
+			Assert.That(ids, Has.None.Matches<string>(id => id!.StartsWith("headers.0", StringComparison.Ordinal)));
+			Assert.That(ids, Has.None.Matches<string>(id => id!.StartsWith("headers.1", StringComparison.Ordinal)));
+			Assert.That(ids, Has.None.Matches<string>(id => id!.StartsWith("headers.2", StringComparison.Ordinal)));
 		});
 
 		// The same removal against a live view, so the id stability above is asserted of the node instances that

@@ -201,7 +201,7 @@ public class FlowExecutorTests
 			Assert.That(result.ErrorCode, Is.Null);
 			Assert.That(result.Actions, Has.Count.EqualTo(2));
 			Assert.That(result.Actions,
-				Has.All.Matches<ActionExecutionOutcome>(o => o.Status == ActionOutcomeStatus.Succeeded));
+				Has.All.Matches<ActionExecutionOutcome>(o => o!.Status == ActionOutcomeStatus.Succeeded));
 		});
 	}
 
@@ -1111,7 +1111,7 @@ public class FlowExecutorTests
 						   """;
 
 		FlowExecutionResult result = null!;
-		Assert.DoesNotThrowAsync(async () =>
+		await Assert.DoesNotThrowAsync(async () =>
 			result = await _executor.ExecuteAsync(new FlowExecutionRequest
 				{
 					FlowsSource = widgetData,

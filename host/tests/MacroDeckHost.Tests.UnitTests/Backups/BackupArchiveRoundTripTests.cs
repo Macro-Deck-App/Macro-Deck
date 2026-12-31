@@ -191,7 +191,7 @@ public class BackupArchiveRoundTripTests
 		using var archive = new MemoryStream(WithWrongChecksum(await WriteArchive(), BackupFileNames.PayloadEntry));
 		var payloadPath = Path.Combine(_paths.BaseDirectory, "payload.zip");
 
-		var thrown = Assert.ThrowsAsync<BackupCryptoException>(() =>
+		var thrown = await Assert.ThrowsAsync<BackupCryptoException>(() =>
 			new BackupArchiveReader().DecryptPayload(archive, _recoveryKey, payloadPath));
 
 		Assert.That(thrown!.Result, Is.EqualTo(BackupDecryptResult.Corrupt));

@@ -169,7 +169,7 @@ public class WidgetStateServiceTests
 		var fixture = new Fixture(widget, vars: Cpu("95"));
 
 		WidgetStateResolution? result = null;
-		Assert.DoesNotThrowAsync(async () => result = await fixture.Service.Resolve(widget.Id));
+		await Assert.DoesNotThrowAsync(async () => result = await fixture.Service.Resolve(widget.Id));
 
 		Assert.Multiple(() =>
 		{

@@ -76,7 +76,7 @@ public class RemoteDesktopNotifierTests
 	[TestCase(ProtocolErrorCodes.DesktopNotificationsNotAllowed)]
 	[TestCase(ProtocolErrorCodes.CapabilityUnsupported)]
 	[TestCase(ProtocolErrorCodes.Timeout)]
-	public void A_refused_or_failed_notification_completes_without_throwing(string code)
+	public async Task A_refused_or_failed_notification_completes_without_throwing(string code)
 	{
 		var notifier = new RemoteDesktopNotifier(
 			new FailingHostInvoker(new ProtocolError { Code = code, Message = "no", Retryable = false }),
@@ -84,16 +84,16 @@ public class RemoteDesktopNotifierTests
 			Serilog.Core.Logger.None);
 		Push(true);
 
-		Assert.DoesNotThrowAsync(() => notifier.ShowAsync("Hello", "World"));
+		await Assert.DoesNotThrowAsync(() => notifier.ShowAsync("Hello", "World"));
 	}
 
 	[Test]
-	public void A_cancelled_call_throws()
+	public async Task A_cancelled_call_throws()
 	{
 		var notifier = new RemoteDesktopNotifier(_invoker, _cache, Serilog.Core.Logger.None);
 		Push(true);
 
-		Assert.ThrowsAsync<OperationCanceledException>(() =>
+		await Assert.ThrowsAsync<OperationCanceledException>(() =>
 			notifier.ShowAsync("Hello", "World", new CancellationToken(true)));
 	}
 

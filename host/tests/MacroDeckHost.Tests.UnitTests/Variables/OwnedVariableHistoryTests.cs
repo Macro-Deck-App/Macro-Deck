@@ -88,11 +88,11 @@ internal sealed class OwnedVariableHistoryTests
 	}
 
 	[Test]
-	public void An_integration_without_history_reports_it_as_unsupported()
+	public async Task An_integration_without_history_reports_it_as_unsupported()
 	{
 		var api = new IntegrationVariableApi(Owner, null!);
 
-		var exception = Assert.ThrowsAsync<VariableHistoryException>(() => api.OpenHistoryAsync(Name, 10));
+		var exception = await Assert.ThrowsAsync<VariableHistoryException>(() => api.OpenHistoryAsync(Name, 10));
 
 		Assert.That(exception!.ErrorCode, Is.EqualTo(VariableHistoryErrorCode.Unsupported));
 	}

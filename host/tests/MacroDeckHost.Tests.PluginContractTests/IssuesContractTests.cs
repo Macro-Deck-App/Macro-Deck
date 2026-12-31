@@ -131,7 +131,7 @@ internal sealed class IssuesContractTests : CapabilityContractFixture
 
 		await cts.CancelAsync();
 
-		Assert.CatchAsync<OperationCanceledException>(async () => await listTask);
+		await Assert.CatchAsync<OperationCanceledException>(async () => await listTask);
 		Assert.That(Link.SentByHost.Any(envelope => envelope.Type == MessageTypes.CapabilityCancel), Is.True);
 
 		stillRunning.TrySetResult([]);
@@ -148,7 +148,7 @@ internal sealed class IssuesContractTests : CapabilityContractFixture
 			[Provider()],
 			[CapabilityKinds.Issues]);
 
-		var exception = Assert.CatchAsync<RemoteCapabilityException>(async () =>
+		var exception = await Assert.CatchAsync<RemoteCapabilityException>(async () =>
 			await InvokeRawAsync(CapabilityKinds.Issues,
 				ProviderCapabilityId.LocalId,
 				CapabilityOperations.Issues.List));
@@ -168,9 +168,9 @@ internal sealed class IssuesContractTests : CapabilityContractFixture
 			[Provider()],
 			[CapabilityKinds.Issues]);
 
-		var unknownLocalId = Assert.CatchAsync<RemoteCapabilityException>(async () =>
+		var unknownLocalId = await Assert.CatchAsync<RemoteCapabilityException>(async () =>
 			await InvokeRawAsync(CapabilityKinds.Issues, "nope", CapabilityOperations.Issues.List));
-		var unknownOperation = Assert.CatchAsync<RemoteCapabilityException>(async () =>
+		var unknownOperation = await Assert.CatchAsync<RemoteCapabilityException>(async () =>
 			await InvokeRawAsync(CapabilityKinds.Issues, ProviderCapabilityId.LocalId, "rewind"));
 
 		Assert.Multiple(() =>

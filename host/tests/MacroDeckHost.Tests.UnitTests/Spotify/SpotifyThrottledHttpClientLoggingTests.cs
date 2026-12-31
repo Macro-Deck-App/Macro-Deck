@@ -79,7 +79,7 @@ internal sealed class SpotifyThrottledHttpClientLoggingTests
 
 		using (SpotifyRequestScope.Poll())
 		{
-			Assert.ThrowsAsync<SpotifyThrottledException>(async () =>
+			await Assert.ThrowsAsync<SpotifyThrottledException>(async () =>
 				await throttled.DoRequest(new StubRequest(), CancellationToken.None));
 		}
 

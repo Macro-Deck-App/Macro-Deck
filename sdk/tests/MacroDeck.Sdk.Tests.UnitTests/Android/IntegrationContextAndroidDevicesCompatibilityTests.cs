@@ -13,7 +13,7 @@ namespace MacroDeck.Sdk.Tests.UnitTests.Android;
 public class IntegrationContextAndroidDevicesCompatibilityTests
 {
 	[Test]
-	public void A_context_written_before_android_devices_existed_offers_no_adb_and_never_raises()
+	public async Task A_context_written_before_android_devices_existed_offers_no_adb_and_never_raises()
 	{
 		IIntegrationContext context = new ContextWrittenBeforeAndroidDevices();
 		var raised = false;
@@ -23,7 +23,7 @@ public class IntegrationContextAndroidDevicesCompatibilityTests
 		devices.DeviceConnected += (_, _) => raised = true;
 		devices.DeviceDisconnected += (_, _) => raised = true;
 		devices.DeviceStateChanged += (_, _) => raised = true;
-		var connect = Assert.ThrowsAsync<AndroidDeviceException>(() => devices.ConnectAsync("192.168.1.20:5555"));
+		var connect = await Assert.ThrowsAsync<AndroidDeviceException>(() => devices.ConnectAsync("192.168.1.20:5555"));
 
 		Assert.Multiple(() =>
 		{

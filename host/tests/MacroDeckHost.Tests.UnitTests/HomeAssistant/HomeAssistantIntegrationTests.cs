@@ -330,10 +330,10 @@ internal sealed class HomeAssistantIntegrationTests
 	}
 
 	[Test]
-	public void Shutdown_is_safe_twice_and_without_ever_having_connected()
+	public async Task Shutdown_is_safe_twice_and_without_ever_having_connected()
 	{
-		Assert.DoesNotThrowAsync(() => _integration.ShutdownAsync());
-		Assert.DoesNotThrowAsync(() => _integration.ShutdownAsync());
+		await Assert.DoesNotThrowAsync(() => _integration.ShutdownAsync());
+		await Assert.DoesNotThrowAsync(() => _integration.ShutdownAsync());
 		Assert.DoesNotThrow(() => _integration.Dispose());
 	}
 
@@ -357,7 +357,7 @@ internal sealed class HomeAssistantIntegrationTests
 				Has.All.EqualTo(HomeAssistantIntegration.IntegrationId));
 			Assert.That(store.Load(),
 				Has.All.Matches<Domain.Entities.VariableBinding>(b =>
-					b.MigratedFrom == HomeAssistantWatchedEntityMigration.MigratedFromId));
+					b!.MigratedFrom == HomeAssistantWatchedEntityMigration.MigratedFromId));
 		});
 
 		var migrated

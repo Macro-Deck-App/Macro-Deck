@@ -107,15 +107,15 @@ public class RemoteHostBrowserTests
 	}
 
 	[Test]
-	public void A_link_that_is_not_a_web_page_or_a_cancelled_call_throws_without_asking_the_host()
+	public async Task A_link_that_is_not_a_web_page_or_a_cancelled_call_throws_without_asking_the_host()
 	{
 		var browser = new RemoteHostBrowser(_invoker, _cache, Serilog.Core.Logger.None);
 		Push(true);
 
-		Assert.Multiple(() =>
+		await Assert.MultipleAsync(async () =>
 		{
-			Assert.ThrowsAsync<ArgumentException>(() => browser.OpenAsync(new Uri("file:///etc/passwd")));
-			Assert.ThrowsAsync<OperationCanceledException>(() =>
+			await Assert.ThrowsAsync<ArgumentException>(() => browser.OpenAsync(new Uri("file:///etc/passwd")));
+			await Assert.ThrowsAsync<OperationCanceledException>(() =>
 				browser.OpenAsync(_page, new CancellationToken(true)));
 			Assert.That(_invoker.LastApi, Is.Null);
 		});

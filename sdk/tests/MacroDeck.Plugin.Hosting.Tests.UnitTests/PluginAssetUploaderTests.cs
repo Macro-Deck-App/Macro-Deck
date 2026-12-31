@@ -160,7 +160,7 @@ public class PluginAssetUploaderTests
 
 		var oversized = new byte[ProtocolLimits.MaxAssetBytes + 1];
 
-		Assert.ThrowsAsync<AssetUploadException>(async ()
+		await Assert.ThrowsAsync<AssetUploadException>(async ()
 			=> await uploader.UploadAsync(AssetKinds.Icon, "image/png", oversized, CancellationToken.None));
 
 		socket.CloseFromHost(1000);
@@ -178,7 +178,7 @@ public class PluginAssetUploaderTests
 		var begin = await socket.NextAsync(MessageTypes.AssetBegin);
 		Reject(socket, begin);
 
-		Assert.ThrowsAsync<AssetUploadException>(async () => await uploadTask);
+		await Assert.ThrowsAsync<AssetUploadException>(async () => await uploadTask);
 
 		socket.CloseFromHost(1000);
 		await run;
@@ -201,7 +201,7 @@ public class PluginAssetUploaderTests
 
 		time.Advance(ProtocolTimeouts.AssetUpload);
 
-		Assert.ThrowsAsync<AssetUploadException>(async () => await uploadTask);
+		await Assert.ThrowsAsync<AssetUploadException>(async () => await uploadTask);
 
 		socket.CloseFromHost(1000);
 		await run;
@@ -219,7 +219,7 @@ public class PluginAssetUploaderTests
 		await socket.NextAsync(MessageTypes.AssetBegin);
 		await cts.CancelAsync();
 
-		Assert.CatchAsync<OperationCanceledException>(async () => await uploadTask);
+		await Assert.CatchAsync<OperationCanceledException>(async () => await uploadTask);
 
 		socket.CloseFromHost(1000);
 		await run;

@@ -191,7 +191,7 @@ public class RemoteColorApiTests
 			await _api.WatchAsync("#000000", (_, _) => Task.CompletedTask);
 		}
 
-		Assert.ThrowsAsync<InvalidOperationException>(() => _api.WatchAsync("#000000", (_, _) => Task.CompletedTask));
+		await Assert.ThrowsAsync<InvalidOperationException>(() => _api.WatchAsync("#000000", (_, _) => Task.CompletedTask));
 	}
 
 	[Test]

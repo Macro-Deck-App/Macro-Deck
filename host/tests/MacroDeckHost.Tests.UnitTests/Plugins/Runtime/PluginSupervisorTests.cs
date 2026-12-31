@@ -1240,7 +1240,7 @@ internal sealed class PluginSupervisorTests
 		var supervisor = CreateSupervisor();
 
 		PluginSupervisorResult? result = null;
-		Assert.DoesNotThrowAsync(async () => result = await supervisor.Start(PluginId));
+		await Assert.DoesNotThrowAsync(async () => result = await supervisor.Start(PluginId));
 
 		Assert.Multiple(() =>
 		{

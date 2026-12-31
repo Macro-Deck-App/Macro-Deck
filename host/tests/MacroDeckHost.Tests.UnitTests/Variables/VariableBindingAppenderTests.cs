@@ -59,37 +59,37 @@ public class VariableBindingAppenderTests
 	}
 
 	[Test]
-	public void An_invalid_name_records_nothing()
+	public async Task An_invalid_name_records_nothing()
 	{
 		var store = new MemoryBindingStore();
 
-		Assert.Multiple(() =>
+		await Assert.MultipleAsync(async () =>
 		{
-			Assert.ThrowsAsync<ArgumentException>(() => new VariableBindingAppender(store)
+			await Assert.ThrowsAsync<ArgumentException>(() => new VariableBindingAppender(store)
 				.AppendAsync(HomeAssistant, [_desk, _kitchen with { Name = "Kitchen Light" }]));
 			Assert.That(store.Bindings, Is.Empty);
 		});
 	}
 
 	[Test]
-	public void An_unreadable_store_is_never_overwritten()
+	public async Task An_unreadable_store_is_never_overwritten()
 	{
 		var store = new MemoryBindingStore { Readable = false };
 
-		Assert.Multiple(() =>
+		await Assert.MultipleAsync(async () =>
 		{
-			Assert.ThrowsAsync<InvalidOperationException>(() =>
+			await Assert.ThrowsAsync<InvalidOperationException>(() =>
 				new VariableBindingAppender(store).AppendAsync(HomeAssistant, [_kitchen]));
 			Assert.That(store.Saves, Is.Zero);
 		});
 	}
 
 	[Test]
-	public void A_failed_save_is_reported()
+	public async Task A_failed_save_is_reported()
 	{
 		var store = new MemoryBindingStore { Writable = false };
 
-		Assert.ThrowsAsync<InvalidOperationException>(() =>
+		await Assert.ThrowsAsync<InvalidOperationException>(() =>
 			new VariableBindingAppender(store).AppendAsync(HomeAssistant, [_kitchen]));
 	}
 

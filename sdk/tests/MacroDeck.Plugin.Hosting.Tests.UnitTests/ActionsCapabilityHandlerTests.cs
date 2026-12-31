@@ -401,7 +401,7 @@ public class ActionsCapabilityHandlerTests
 			.InvokeAsync(Invocation("pick", services: services), CancellationToken.None);
 		await host.Called.WaitAsync(TimeSpan.FromSeconds(5));
 
-		Assert.ThrowsAsync<TimeoutException>(() => execute.WaitAsync(TimeSpan.FromMilliseconds(200)));
+		await Assert.ThrowsAsync<TimeoutException>(() => execute.WaitAsync(TimeSpan.FromMilliseconds(200)));
 
 		host.Release();
 		var result = await execute.WaitAsync(TimeSpan.FromSeconds(5));

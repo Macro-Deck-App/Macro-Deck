@@ -115,13 +115,13 @@ public class InProcessAndroidDeviceTypedOperationsTests
 	[TestCase(AdbFailureCode.InvalidParameter, AndroidDeviceErrorCode.InvalidArgument)]
 	[TestCase(AdbFailureCode.CommandFailed, AndroidDeviceErrorCode.CommandFailed)]
 	[TestCase(AdbFailureCode.Unsupported, AndroidDeviceErrorCode.Unsupported)]
-	public void An_adb_failure_throws_the_matching_error_code_and_message(
+	public async Task An_adb_failure_throws_the_matching_error_code_and_message(
 		AdbFailureCode failure,
 		AndroidDeviceErrorCode expected)
 	{
 		_adb.ExecuteResult = Result.Fail<AdbFailureCode>(failure, "failure detail");
 
-		var exception = Assert.ThrowsAsync<AndroidDeviceException>(() => Phone.SendKeyAsync(AndroidKey.Home));
+		var exception = await Assert.ThrowsAsync<AndroidDeviceException>(() => Phone.SendKeyAsync(AndroidKey.Home));
 
 		Assert.Multiple(() =>
 		{
@@ -169,7 +169,7 @@ public class InProcessAndroidDeviceTypedOperationsTests
 
 		await Phone.SendKeyAsync(AndroidKey.Wakeup);
 		await Phone.RebootAsync();
-		var shell = Assert.ThrowsAsync<AndroidDeviceException>(() => Phone.ExecuteShellAsync("reboot"));
+		var shell = await Assert.ThrowsAsync<AndroidDeviceException>(() => Phone.ExecuteShellAsync("reboot"));
 
 		Assert.Multiple(() =>
 		{

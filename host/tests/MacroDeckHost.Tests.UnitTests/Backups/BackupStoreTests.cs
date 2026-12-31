@@ -444,7 +444,7 @@ public class BackupStoreTests
 		BackupCryptoException? readFailure;
 		await using (var source = opened.Data!)
 		{
-			readFailure = Assert.ThrowsAsync<BackupCryptoException>(() => source.OpenEntry(
+			readFailure = await Assert.ThrowsAsync<BackupCryptoException>(() => source.OpenEntry(
 				source.Index.Entries.Single(entry => entry.Path == "data/scripts/shared.json"),
 				default));
 		}

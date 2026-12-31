@@ -981,7 +981,7 @@ internal sealed class StoreRegistryRefresherTests
 		await fixture.ManifestRequested.Task.WaitAsync(TimeSpan.FromSeconds(10));
 		var waiting = refresher.Refresh();
 		await leaving.CancelAsync();
-		Assert.CatchAsync<OperationCanceledException>(async () => await abandoned);
+		await Assert.CatchAsync<OperationCanceledException>(async () => await abandoned);
 		fixture.ManifestHold.SetResult();
 		var result = await waiting;
 
@@ -1079,7 +1079,7 @@ internal sealed class StoreRegistryRefresherTests
 		await fixture.ManifestRequested.Task.WaitAsync(TimeSpan.FromSeconds(10));
 
 		Assert.DoesNotThrow(refresher.Dispose);
-		Assert.CatchAsync<OperationCanceledException>(async () => await pending);
+		await Assert.CatchAsync<OperationCanceledException>(async () => await pending);
 		Assert.Multiple(() =>
 		{
 			Assert.That(_tracker.Current!.State, Is.EqualTo(StoreRegistryRefreshRunState.Cancelled));
@@ -1204,7 +1204,7 @@ internal sealed class StoreRegistryRefresherTests
 		await _time.WaitForScheduleAsync(armed).WaitAsync(TimeSpan.FromSeconds(10));
 
 		Assert.DoesNotThrow(refresher.Dispose);
-		Assert.CatchAsync<OperationCanceledException>(async () => await pending);
+		await Assert.CatchAsync<OperationCanceledException>(async () => await pending);
 		Assert.Multiple(() =>
 		{
 			Assert.That(_tracker.Current!.State, Is.EqualTo(StoreRegistryRefreshRunState.Cancelled));
@@ -1228,7 +1228,7 @@ internal sealed class StoreRegistryRefresherTests
 		var abandoned = refresher.Refresh(leaving.Token);
 		await _time.WaitForScheduleAsync(armed).WaitAsync(TimeSpan.FromSeconds(10));
 		await leaving.CancelAsync();
-		Assert.CatchAsync<OperationCanceledException>(async () => await abandoned);
+		await Assert.CatchAsync<OperationCanceledException>(async () => await abandoned);
 		switched = true;
 		_time.Advance(TimeSpan.FromSeconds(30));
 		await Eventually(() => _mediator.Published.Count > before);

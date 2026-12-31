@@ -57,15 +57,15 @@ public class WidgetTypeRegistryTests
 
 		await Assert.MultipleAsync(async () =>
 		{
-			Assert.ThrowsAsync<WidgetTypeQuotaExceededException>(() =>
+			await Assert.ThrowsAsync<WidgetTypeQuotaExceededException>(() =>
 				_registry.Register("com.example.gauges", Type("one-too-many")));
 			Assert.That(_registry.IsRegistered("com.example.gauges::one-too-many"), Is.False);
 			Assert.That(_mediator.Published, Has.Count.EqualTo(published));
-			Assert.DoesNotThrowAsync(() => _registry.Register("com.example.gauges", Type("type-0")));
-			Assert.DoesNotThrowAsync(() => _registry.Register("com.example.other", Type("type-0")));
+			await Assert.DoesNotThrowAsync(() => _registry.Register("com.example.gauges", Type("type-0")));
+			await Assert.DoesNotThrowAsync(() => _registry.Register("com.example.other", Type("type-0")));
 
 			await _registry.Unregister("com.example.gauges", "type-1");
-			Assert.DoesNotThrowAsync(() => _registry.Register("com.example.gauges", Type("one-too-many")));
+			await Assert.DoesNotThrowAsync(() => _registry.Register("com.example.gauges", Type("one-too-many")));
 		});
 	}
 
@@ -75,9 +75,9 @@ public class WidgetTypeRegistryTests
 	}
 
 	[Test]
-	public void A_default_short_press_action_without_an_action_id_is_rejected()
+	public async Task A_default_short_press_action_without_an_action_id_is_rejected()
 	{
-		Assert.ThrowsAsync<ArgumentException>(() => _registry.Register("com.example.gauges",
+		await Assert.ThrowsAsync<ArgumentException>(() => _registry.Register("com.example.gauges",
 			new WidgetTypeDescriptor("gauge", LocalizedText.FromLiteral("Gauge"))
 			{
 				DefaultShortPressAction = new WidgetDefaultAction(" ")

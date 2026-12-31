@@ -99,7 +99,7 @@ internal sealed class ActionModalContractTests : UiContractFixture
 			Assert.That(attach.SurfaceKind, Is.EqualTo(UiSurfaceKinds.Dialog));
 			Assert.That(attach.SessionMode, Is.EqualTo(UiSessionModes.Exclusive));
 			Assert.That(UiTransport.MessagesFor<UiSessionTreeUpdatedEvent>("c1"),
-				Has.All.Matches<UiSessionTreeUpdatedEvent>(delivered => delivered.Revision == tree.Revision),
+				Has.All.Matches<UiSessionTreeUpdatedEvent>(delivered => delivered!.Revision == tree.Revision),
 				"The client was shown a tree the plugin did not publish.");
 		});
 	}

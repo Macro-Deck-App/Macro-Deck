@@ -484,7 +484,7 @@ public class VideoStreamProviderCapabilityHandlerTests
 	}
 
 	[Test]
-	public void A_host_rejection_reaches_the_provider_as_a_video_stream_exception()
+	public async Task A_host_rejection_reaches_the_provider_as_a_video_stream_exception()
 	{
 		_fixture.Invoker.Fail = call => call.Operation == HostOperations.VideoStreams.StreamsChanged
 			? HostInvocationException.From(new ProtocolError
@@ -497,7 +497,7 @@ public class VideoStreamProviderCapabilityHandlerTests
 			})
 			: null;
 
-		var thrown = Assert.ThrowsAsync<VideoStreamException>(() => _fixture.Context.NotifyStreamsChangedAsync("cam"));
+		var thrown = await Assert.ThrowsAsync<VideoStreamException>(() => _fixture.Context.NotifyStreamsChangedAsync("cam"));
 
 		Assert.That(thrown!.ErrorCode, Is.EqualTo(VideoStreamErrorCode.UnknownProvider));
 	}
@@ -528,7 +528,7 @@ public class VideoStreamProviderCapabilityHandlerTests
 		_fixture.Invoker.Fail = call
 			=> call.Operation == HostOperations.VideoStreams.SessionUpdate ? RateLimited() : null;
 
-		var thrown = Assert.ThrowsAsync<VideoStreamException>(() =>
+		var thrown = await Assert.ThrowsAsync<VideoStreamException>(() =>
 			_fixture.Context.UpdateSessionAsync("s1", VideoStreamSessionState.Reconnecting));
 
 		Assert.Multiple(() =>
@@ -671,13 +671,13 @@ public class VideoStreamProviderCapabilityHandlerTests
 		var registration = await old.Context.RegisterProviderAsync(new TestVideoProvider());
 		var described = Describe(await old.InvokeAsync(CapabilityOperations.VideoStreamProvider.Describe));
 
-		Assert.Multiple(() =>
+		await Assert.MultipleAsync(async () =>
 		{
 			Assert.That(registration.QualifiedId, Is.Empty);
 			Assert.That(registration.ProviderId, Is.Empty);
 			Assert.That(described.Providers, Is.Empty);
-			Assert.DoesNotThrowAsync(() => old.Context.NotifyStreamsChangedAsync("cam"));
-			Assert.DoesNotThrowAsync(() => old.Context.UnregisterProviderAsync("cam"));
+			await Assert.DoesNotThrowAsync(() => old.Context.NotifyStreamsChangedAsync("cam"));
+			await Assert.DoesNotThrowAsync(() => old.Context.UnregisterProviderAsync("cam"));
 		});
 	}
 

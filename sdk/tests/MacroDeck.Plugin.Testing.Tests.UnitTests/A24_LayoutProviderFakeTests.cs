@@ -44,7 +44,7 @@ public class A24LayoutProviderFakeTests
 		var context = new FakeLayoutProviderContext();
 		await context.RegisterLayoutAsync(Layout("xl", 4, 8));
 
-		Assert.DoesNotThrowAsync(() => context.UnregisterLayoutAsync("never-registered"));
+		await Assert.DoesNotThrowAsync(() => context.UnregisterLayoutAsync("never-registered"));
 
 		Assert.That(context.Layouts, Has.Count.EqualTo(1));
 	}
@@ -61,24 +61,24 @@ public class A24LayoutProviderFakeTests
 	}
 
 	[Test]
-	public void An_empty_id_throws()
+	public async Task An_empty_id_throws()
 	{
 		var context = new FakeLayoutProviderContext();
 
-		Assert.ThrowsAsync<ArgumentException>(() => context.RegisterLayoutAsync(Layout("", 4, 8)));
+		await Assert.ThrowsAsync<ArgumentException>(() => context.RegisterLayoutAsync(Layout("", 4, 8)));
 	}
 
 	[Test]
-	public void An_empty_name_throws()
+	public async Task An_empty_name_throws()
 	{
 		var context = new FakeLayoutProviderContext();
 		var layout = new LayoutDescriptor("xl", "", []);
 
-		Assert.ThrowsAsync<ArgumentException>(() => context.RegisterLayoutAsync(layout));
+		await Assert.ThrowsAsync<ArgumentException>(() => context.RegisterLayoutAsync(layout));
 	}
 
 	[Test]
-	public void A_duplicated_region_id_within_one_layout_throws()
+	public async Task A_duplicated_region_id_within_one_layout_throws()
 	{
 		var context = new FakeLayoutProviderContext();
 		var layout = new LayoutDescriptor("xl",
@@ -88,7 +88,7 @@ public class A24LayoutProviderFakeTests
 				new LayoutRegion { Id = "region", Kind = LayoutRegionKinds.Pedal, Count = 1 }
 			]);
 
-		Assert.ThrowsAsync<ArgumentException>(() => context.RegisterLayoutAsync(layout));
+		await Assert.ThrowsAsync<ArgumentException>(() => context.RegisterLayoutAsync(layout));
 	}
 
 	[Test]

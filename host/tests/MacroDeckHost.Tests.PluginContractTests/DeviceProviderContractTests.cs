@@ -170,7 +170,7 @@ internal sealed class DeviceProviderContractTests : CapabilityContractFixture
 
 		foreach (var operation in CapabilityOperations.For(CapabilityKinds.DeviceProvider))
 		{
-			Assert.DoesNotThrowAsync(async () => await InvokeRawAsync(CapabilityKinds.DeviceProvider,
+			await Assert.DoesNotThrowAsync(async () => await InvokeRawAsync(CapabilityKinds.DeviceProvider,
 					ProviderCapabilityId.LocalId,
 					operation),
 				$"'{operation}' has no case in the handler.");

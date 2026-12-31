@@ -394,7 +394,7 @@ internal sealed class ActionsContractTests : CapabilityContractFixture
 
 		await cts.CancelAsync();
 
-		Assert.CatchAsync<OperationCanceledException>(async () => await executeTask);
+		await Assert.CatchAsync<OperationCanceledException>(async () => await executeTask);
 		Assert.That(Link.SentByHost.Any(envelope => envelope.Type == MessageTypes.CapabilityCancel), Is.True);
 
 		stillRunning.TrySetResult(ActionResult.Success());
@@ -432,9 +432,9 @@ internal sealed class ActionsContractTests : CapabilityContractFixture
 			[Action("play")],
 			[CapabilityKinds.Actions]);
 
-		var unknownLocalId = Assert.CatchAsync<RemoteCapabilityException>(async () =>
+		var unknownLocalId = await Assert.CatchAsync<RemoteCapabilityException>(async () =>
 			await InvokeRawAsync(CapabilityKinds.Actions, "nope", CapabilityOperations.Actions.Execute));
-		var unknownOperation = Assert.CatchAsync<RemoteCapabilityException>(async () =>
+		var unknownOperation = await Assert.CatchAsync<RemoteCapabilityException>(async () =>
 			await InvokeRawAsync(CapabilityKinds.Actions, "play", "rewind"));
 
 		Assert.Multiple(() =>

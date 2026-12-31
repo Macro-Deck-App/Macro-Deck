@@ -51,7 +51,7 @@ public class A15ProcessLaunchTests
 			["MACRODECK_MISBEHAVE"] = "exit-immediately"
 		};
 
-		var exception = Assert.ThrowsAsync<PluginProcessExitedException>(async () => await host.LaunchAsync(spec));
+		var exception = await Assert.ThrowsAsync<PluginProcessExitedException>(async () => await host.LaunchAsync(spec));
 
 		Assert.That(exception, Is.Not.Null);
 		Assert.That(exception!.Message, Does.Contain("3"));

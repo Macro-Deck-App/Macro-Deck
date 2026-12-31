@@ -70,7 +70,7 @@ internal sealed class PluginInstallerInspectTests
 		var unsigned = await Inspect(BuildArtifact(), PluginTrustResult.Of(PluginTrustVerdict.Unsigned));
 
 		Assert.That(unsigned.Warnings,
-			Has.None.Matches<PluginInstallWarning>(w => w.Severity == PluginInstallWarningSeverity.Blocking));
+			Has.None.Matches<PluginInstallWarning>(w => w!.Severity == PluginInstallWarningSeverity.Blocking));
 	}
 
 	[Test]

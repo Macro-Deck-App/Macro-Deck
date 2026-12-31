@@ -93,7 +93,7 @@ internal sealed class DiscordRpcClientTests
 		await client.ConnectAsync("1", CancellationToken.None);
 
 		var exception
-			= Assert.ThrowsAsync<DiscordRpcException>(async () => await client.SendCommandAsync("AUTHENTICATE"));
+			= await Assert.ThrowsAsync<DiscordRpcException>(async () => await client.SendCommandAsync("AUTHENTICATE"));
 
 		Assert.Multiple(() =>
 		{
@@ -110,7 +110,7 @@ internal sealed class DiscordRpcClientTests
 		using var client = new DiscordRpcClient(() => transport);
 		await client.ConnectAsync("1", CancellationToken.None);
 
-		var exception = Assert.ThrowsAsync<DiscordRpcException>(async () => await client.SendCommandAsync("AUTHORIZE"));
+		var exception = await Assert.ThrowsAsync<DiscordRpcException>(async () => await client.SendCommandAsync("AUTHORIZE"));
 
 		Assert.That(exception!.IsScopeProblem, Is.True);
 	}
@@ -126,7 +126,7 @@ internal sealed class DiscordRpcClientTests
 		using var client = new DiscordRpcClient(() => transport);
 		await client.ConnectAsync("1", CancellationToken.None);
 
-		var exception = Assert.ThrowsAsync<DiscordRpcException>(async () => await client.SendCommandAsync("AUTHORIZE"));
+		var exception = await Assert.ThrowsAsync<DiscordRpcException>(async () => await client.SendCommandAsync("AUTHORIZE"));
 
 		Assert.That(exception!.IsScopeProblem, Is.True);
 	}
@@ -216,7 +216,7 @@ internal sealed class DiscordRpcClientTests
 		await WaitForAsync(() => transport.Commands.Any(c => c.Command == "GET_VOICE_SETTINGS"));
 		transport.Close();
 
-		Assert.ThrowsAsync<DiscordRpcException>(async () => await pending);
+		await Assert.ThrowsAsync<DiscordRpcException>(async () => await pending);
 	}
 
 	[Test]
@@ -230,17 +230,17 @@ internal sealed class DiscordRpcClientTests
 		transport.Push(DiscordRpcOpcode.Frame,
 			"""{"cmd":"DISPATCH","evt":"ERROR","data":{"code":4000,"message":"Invalid client id"}}""");
 
-		var exception = Assert.ThrowsAsync<DiscordRpcException>(async () => await connecting);
+		var exception = await Assert.ThrowsAsync<DiscordRpcException>(async () => await connecting);
 		Assert.That(exception!.Message, Is.EqualTo("Invalid client id"));
 	}
 
 	[Test]
-	public void Sending_before_connecting_fails_fast()
+	public async Task Sending_before_connecting_fails_fast()
 	{
 		var transport = new FakeDiscordIpcTransport();
 		using var client = new DiscordRpcClient(() => transport);
 
-		Assert.ThrowsAsync<DiscordRpcException>(async () => await client.SendCommandAsync("GET_GUILDS"));
+		await Assert.ThrowsAsync<DiscordRpcException>(async () => await client.SendCommandAsync("GET_GUILDS"));
 	}
 
 	[Test]

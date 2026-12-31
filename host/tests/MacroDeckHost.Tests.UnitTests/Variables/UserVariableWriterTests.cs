@@ -439,7 +439,7 @@ public class UserVariableWriterTests
 		await Assert.MultipleAsync(async () =>
 		{
 			Assert.That(result.Status, Is.EqualTo(UserVariableCreateStatus.UnknownWidget));
-			Assert.That(await _service.GetAll(), Has.None.Matches<VariableEntity>(v => v.Name == "count"));
+			Assert.That(await _service.GetAll(), Has.None.Matches<VariableEntity>(v => v!.Name == "count"));
 		});
 	}
 
@@ -451,7 +451,7 @@ public class UserVariableWriterTests
 		await Assert.MultipleAsync(async () =>
 		{
 			Assert.That(result.Status, Is.EqualTo(UserVariableCreateStatus.UnknownWidget));
-			Assert.That(await _service.GetAll(), Has.None.Matches<VariableEntity>(v => v.Name == "count"));
+			Assert.That(await _service.GetAll(), Has.None.Matches<VariableEntity>(v => v!.Name == "count"));
 		});
 	}
 
@@ -479,7 +479,7 @@ public class UserVariableWriterTests
 		await Assert.MultipleAsync(async () =>
 		{
 			Assert.That(result.Status, Is.EqualTo(UserVariableCreateStatus.InvalidValue));
-			Assert.That(await _service.GetAll(), Has.None.Matches<VariableEntity>(v => v.Name == "count"));
+			Assert.That(await _service.GetAll(), Has.None.Matches<VariableEntity>(v => v!.Name == "count"));
 		});
 	}
 

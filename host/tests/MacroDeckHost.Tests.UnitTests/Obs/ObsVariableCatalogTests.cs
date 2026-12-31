@@ -303,7 +303,7 @@ internal sealed class ObsVariableCatalogTests
 		var containerId = await InputContainerIdAsync(provider, runtime.Id, "Mic Aux");
 
 		List<VariableDefinition> leaves = [];
-		Assert.DoesNotThrowAsync(async () => leaves = await DiscoverAllAsync(provider, containerId));
+		await Assert.DoesNotThrowAsync(async () => leaves = await DiscoverAllAsync(provider, containerId));
 
 		var settingLeaves = leaves.Where(l => l.DisplayName.Literal is "font" or "tags" or "opt").ToList();
 		Assert.That(settingLeaves, Has.Count.EqualTo(3));

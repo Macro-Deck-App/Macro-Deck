@@ -105,9 +105,9 @@ public class InProcessAndroidDeviceManagerTests
 		_lock.IsLocked = true;
 		var device = _manager.Devices.Single();
 
-		var shell = Assert.ThrowsAsync<AndroidDeviceException>(()
+		var shell = await Assert.ThrowsAsync<AndroidDeviceException>(()
 			=> device.ExecuteShellAsync("getprop ro.build.characteristics"));
-		var connect = Assert.ThrowsAsync<AndroidDeviceException>(() => _manager.ConnectAsync("192.168.1.20:5555"));
+		var connect = await Assert.ThrowsAsync<AndroidDeviceException>(() => _manager.ConnectAsync("192.168.1.20:5555"));
 		var battery = await device.GetBatteryStateAsync();
 
 		Assert.Multiple(() =>
@@ -144,11 +144,11 @@ public class InProcessAndroidDeviceManagerTests
 	}
 
 	[Test]
-	public void A_failed_adb_call_throws_the_matching_error_code()
+	public async Task A_failed_adb_call_throws_the_matching_error_code()
 	{
 		_operations.Battery = Result.Fail<AdbBatteryReading, AdbFailureCode>(AdbFailureCode.DeviceOffline, "offline");
 
-		var failure = Assert.ThrowsAsync<AndroidDeviceException>(()
+		var failure = await Assert.ThrowsAsync<AndroidDeviceException>(()
 			=> _manager.Devices.Single().GetBatteryStateAsync());
 
 		Assert.That(failure!.ErrorCode, Is.EqualTo(AndroidDeviceErrorCode.DeviceOffline));

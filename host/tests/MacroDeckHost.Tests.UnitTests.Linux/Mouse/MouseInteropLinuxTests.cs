@@ -37,11 +37,11 @@ public class MouseInteropLinuxTests
 	}
 
 	[Test]
-	public void Releasing_nothing_is_safe_even_when_unsupported()
+	public async Task Releasing_nothing_is_safe_even_when_unsupported()
 	{
 		var service = new MouseInputService(Provider());
 
-		Assert.DoesNotThrowAsync(async () => await service.ReleaseAllAsync());
+		await Assert.DoesNotThrowAsync(async () => await service.ReleaseAllAsync());
 	}
 
 	[Test]

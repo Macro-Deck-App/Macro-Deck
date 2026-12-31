@@ -671,7 +671,7 @@ public class ActionButtonWidgetConfigTests
 
 		host.ById($"states.{Guid.Empty:N}.appearance.labelPicker").Change("1");
 
-		Assert.That(DescendantIds(host.Root), Has.All.Matches<string>(id => id.Length <= 128));
+		Assert.That(DescendantIds(host.Root), Has.All.Matches<string>(id => id!.Length <= 128));
 	}
 
 	[Test]
@@ -712,7 +712,7 @@ public class ActionButtonWidgetConfigTests
 
 		Assert.Multiple(() =>
 		{
-			Assert.That(DescendantIds(host.Root), Has.All.Matches<string>(id => id.Length <= 128));
+			Assert.That(DescendantIds(host.Root), Has.All.Matches<string>(id => id!.Length <= 128));
 			Assert.That(DescendantIds(host.Root), Is.Unique);
 		});
 	}
@@ -734,7 +734,7 @@ public class ActionButtonWidgetConfigTests
 		{
 			Assert.That(HasSuffix(host, ".duplicateLabel"), Is.True);
 			Assert.That(HasSuffix(host, ".replaceLabel"), Is.True);
-			Assert.That(DescendantIds(host.Root), Has.All.Matches<string>(id => id.Length <= 128));
+			Assert.That(DescendantIds(host.Root), Has.All.Matches<string>(id => id!.Length <= 128));
 		});
 	}
 

@@ -328,7 +328,7 @@ public class VariableCatalogCapabilityHandlerTests
 		var malformed = Invocation(CapabilityOperations.Variables.Subscribe, new { notIds = "nope" });
 
 		CapabilityInvocationResult? result = null;
-		Assert.DoesNotThrowAsync(async () => result = await handler.InvokeAsync(malformed, CancellationToken.None));
+		await Assert.DoesNotThrowAsync(async () => result = await handler.InvokeAsync(malformed, CancellationToken.None));
 
 		Assert.Multiple(() =>
 		{

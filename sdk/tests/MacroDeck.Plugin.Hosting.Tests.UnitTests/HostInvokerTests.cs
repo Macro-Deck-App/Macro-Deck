@@ -102,7 +102,7 @@ public class HostInvokerTests
 			Error = new ProtocolError { Code = "SOME_WIRE_CODE", Message = "boom", Retryable = false }
 		});
 
-		var exception = Assert.CatchAsync<HostInvocationException>(async () => await invokeTask);
+		var exception = await Assert.CatchAsync<HostInvocationException>(async () => await invokeTask);
 
 		Assert.That(exception!.Code, Is.EqualTo("SOME_WIRE_CODE"));
 
@@ -125,7 +125,7 @@ public class HostInvokerTests
 		var hostInvoke = await socket.NextAsync(MessageTypes.HostInvoke);
 		time.Advance(ProtocolTimeouts.DefaultRequest);
 
-		var exception = Assert.CatchAsync<HostInvocationException>(async () => await invokeTask);
+		var exception = await Assert.CatchAsync<HostInvocationException>(async () => await invokeTask);
 
 		Assert.Multiple(() =>
 		{
@@ -152,7 +152,7 @@ public class HostInvokerTests
 		var hostInvoke = await socket.NextAsync(MessageTypes.HostInvoke);
 		await cts.CancelAsync();
 
-		Assert.CatchAsync<OperationCanceledException>(async () => await invokeTask);
+		await Assert.CatchAsync<OperationCanceledException>(async () => await invokeTask);
 
 		var cancel = await socket.NextAsync(MessageTypes.HostCancel);
 		Assert.That(cancel.CorrelationId, Is.EqualTo(hostInvoke.Id));
@@ -182,7 +182,7 @@ public class HostInvokerTests
 		await run;
 
 		// Bounded, so a regression fails the test rather than hanging it.
-		var exception = Assert.CatchAsync<HostInvocationException>(async ()
+		var exception = await Assert.CatchAsync<HostInvocationException>(async ()
 			=> await invokeTask.WaitAsync(TimeSpan.FromSeconds(5)));
 
 		Assert.Multiple(() =>
@@ -257,7 +257,7 @@ public class HostInvokerTests
 			Payload = FakePluginSocket.Payload(new HostResultPayload())
 		});
 
-		Assert.DoesNotThrowAsync(async () => await invokeTask);
+		await Assert.DoesNotThrowAsync(async () => await invokeTask);
 
 		socket.CloseFromHost(1000);
 		await run;

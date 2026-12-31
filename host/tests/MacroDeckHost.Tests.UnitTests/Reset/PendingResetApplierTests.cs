@@ -231,7 +231,7 @@ public class PendingResetApplierTests
 		MoveAside("database.db");
 		await using var held = HoldLock();
 
-		Assert.ThrowsAsync<IOException>(Apply);
+		await Assert.ThrowsAsync<IOException>(Apply);
 	}
 
 	[Test]
