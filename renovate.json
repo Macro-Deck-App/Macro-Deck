@@ -8,11 +8,12 @@
   ],
   "timezone": "Europe/Berlin",
   "schedule": [
-    "* 7-8 * * 0"
+    "* 0-7 * * *"
   ],
   "minimumReleaseAge": "14 days",
-  "prConcurrentLimit": 5,
+  "prConcurrentLimit": 20,
   "prHourlyLimit": 0,
+  "platformAutomerge": false,
   "branchPrefix": "chore/renovate-",
   "lockFileMaintenance": {
     "enabled": true,
@@ -28,7 +29,8 @@
     "labels": [
       "dependencies",
       "security"
-    ]
+    ],
+    "automerge": false
   },
   "customManagers": [
     {
@@ -68,13 +70,6 @@
       "enabled": false
     },
     {
-      "description": "The .NET SDK pins in global.json and the workflows move together on their own, never bundled with packages.",
-      "matchPackageNames": [
-        "dotnet-sdk"
-      ],
-      "groupName": "dotnet sdk"
-    },
-    {
       "description": "ASP.NET Core, EF Core and Microsoft.Extensions all ship from the same .NET release train and have to move together.",
       "matchManagers": [
         "nuget"
@@ -84,7 +79,9 @@
         "Microsoft.EntityFrameworkCore**",
         "Microsoft.Extensions.**",
         "Microsoft.IdentityModel.**",
-        "System.Security.Cryptography.ProtectedData"
+        "System.Security.Cryptography.ProtectedData",
+        "Microsoft.Bcl.Cryptography",
+        "dotnet-ef"
       ],
       "groupName": "dotnet runtime packages"
     },
@@ -120,11 +117,12 @@
       "allowedVersions": "<10.0.0"
     },
     {
-      "description": "SkiaSharp ships every native asset package in lockstep, and Svg.Skia binds to one SkiaSharp major.",
+      "description": "SkiaSharp ships every native asset package in lockstep, HarfBuzzSharp is versioned with it, and Svg.Skia binds to one SkiaSharp major.",
       "matchManagers": [
         "nuget"
       ],
       "matchPackageNames": [
+        "HarfBuzzSharp",
         "SkiaSharp**",
         "Svg.Skia"
       ],
@@ -150,12 +148,23 @@
       "allowedVersions": "<5.2.0"
     },
     {
+      "description": "HarfBuzzSharp 8 is the line SkiaSharp 3 is built with; it moves with the SkiaSharp 4 migration.",
+      "matchManagers": [
+        "nuget"
+      ],
+      "matchPackageNames": [
+        "HarfBuzzSharp"
+      ],
+      "allowedVersions": "<9.0.0"
+    },
+    {
       "description": "Directory.Packages.props keeps these on the .NET 10 band for plugin-facing packages (PluginTargetFramework) so an SDK update never moves a .NET 10 plugin onto 11.x packages. Only the 10.x entries are held; the 11.x entries for the host keep updating.",
       "matchManagers": [
         "nuget"
       ],
       "matchPackageNames": [
         "Microsoft.AspNetCore.DataProtection.Abstractions",
+        "Microsoft.Bcl.Cryptography",
         "Microsoft.Extensions.DependencyInjection.Abstractions",
         "Microsoft.Extensions.Http",
         "System.Security.Cryptography.Pkcs"
@@ -309,15 +318,6 @@
     },
     {
       "matchManagers": [
-        "npm"
-      ],
-      "matchFileNames": [
-        "docs/package.json"
-      ],
-      "groupName": "docs site"
-    },
-    {
-      "matchManagers": [
         "cargo"
       ],
       "matchUpdateTypes": [
@@ -327,48 +327,155 @@
       "description": "Cargo.toml keeps bare requirements on purpose, so most crates only move in Cargo.lock; this covers the 0.x ones that do need a manifest edit."
     },
     {
-      "description": "One PR a week for every patch bump across all managers. Lockstep groups stay consistent because their patches land in this same PR.",
+      "description": "One PR per ecosystem for patch bumps, merged once CI is green, so a broken patch only holds up its own ecosystem. A group only automerges when every update in it may, so anything that needs a review gets its own group further down.",
+      "matchManagers": [
+        "nuget"
+      ],
       "matchUpdateTypes": [
         "patch"
       ],
-      "groupName": "all patch updates"
+      "groupName": "NuGet patch updates",
+      "automerge": true
     },
     {
-      "description": "Tauri's npm CLI and its Rust crates ship as one release; a split bump breaks the bootstrapper build.",
+      "matchManagers": [
+        "npm"
+      ],
+      "matchUpdateTypes": [
+        "patch"
+      ],
+      "groupName": "npm patch updates",
+      "automerge": true
+    },
+    {
+      "matchManagers": [
+        "cargo"
+      ],
+      "matchUpdateTypes": [
+        "patch"
+      ],
+      "groupName": "Rust patch updates",
+      "automerge": true
+    },
+    {
+      "description": "Test tooling and build-only analyzers never ship, and the suites that use them are the check.",
+      "matchPackageNames": [
+        "NUnit",
+        "NUnit.**",
+        "NUnit3TestAdapter",
+        "Microsoft.NET.Test.Sdk",
+        "coverlet.collector",
+        "Microsoft.CodeAnalysis.Analyzers",
+        "@playwright/test",
+        "jasmine",
+        "jasmine-core",
+        "@types/jasmine",
+        "karma",
+        "karma-*",
+        "jsdom"
+      ],
+      "matchUpdateTypes": [
+        "minor"
+      ],
+      "automerge": true
+    },
+    {
+      "matchManagers": [
+        "npm"
+      ],
+      "matchFileNames": [
+        "docs/package.json"
+      ],
+      "groupName": "docs site"
+    },
+    {
+      "description": "The docs build checks links and the OpenAPI pages, and nothing here ships with the app.",
+      "matchManagers": [
+        "npm"
+      ],
+      "matchFileNames": [
+        "docs/package.json"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "automerge": true
+    },
+    {
+      "description": "The .NET SDK pins in global.json and the workflows move together on their own, never bundled with packages. They pick the runtime the host bundles, so they are merged by hand.",
+      "matchPackageNames": [
+        "dotnet-sdk"
+      ],
+      "groupName": "dotnet sdk",
+      "automerge": false
+    },
+    {
+      "description": "Tauri's npm CLI and its Rust crates ship as one release; a split bump breaks the bootstrapper build. Merged by hand: the updater and the installers are not covered by pull request CI.",
       "matchPackageNames": [
         "@tauri-apps/**",
         "tauri",
         "tauri-build",
         "tauri-plugin-**"
       ],
-      "groupName": "tauri"
+      "groupName": "tauri",
+      "automerge": false
+    },
+    {
+      "description": "These crates share types with the versions tauri locks; bump them with tauri, not on their own. Their own group keeps the approval from holding back the other crates.",
+      "matchManagers": [
+        "cargo"
+      ],
+      "matchPackageNames": [
+        "windows",
+        "webview2-com",
+        "gtk"
+      ],
+      "matchUpdateTypes": [
+        "major",
+        "minor"
+      ],
+      "groupName": "tauri-bound crates",
+      "dependencyDashboardApproval": true
     },
     {
       "matchManagers": [
         "github-actions"
       ],
-      "groupName": "github actions"
+      "groupName": "github actions",
+      "description": "Third-party actions run next to the signing and publishing secrets, and the release workflows do not run on pull requests, so these are merged by hand."
     },
     {
-      "description": "Lock file maintenance for every workspace and manager lands in one PR; this has to come after the file-scoped groups above so it overrides them.",
+      "description": "GitHub's own actions, pinned to digests.",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchPackageNames": [
+        "actions/**"
+      ],
+      "groupName": "github first-party actions"
+    },
+    {
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchPackageNames": [
+        "actions/**"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "digest",
+        "pinDigest"
+      ],
+      "automerge": true
+    },
+    {
+      "description": "Lock file maintenance for every workspace and manager lands in one PR; this has to come after the file-scoped groups above so it overrides them. Merged by hand: it usually needs regenerated third-party notices.",
       "matchUpdateTypes": [
         "lockFileMaintenance"
       ],
       "groupName": "lock file maintenance"
-    },
-    {
-      "description": "The windows crate major is dictated by whatever tauri locks; bump it with tauri, not on its own.",
-      "matchManagers": [
-        "cargo"
-      ],
-      "matchPackageNames": [
-        "windows"
-      ],
-      "dependencyDashboardApproval": true,
-      "matchUpdateTypes": [
-        "major",
-        "minor"
-      ]
     }
   ],
   "labels": [
