@@ -462,9 +462,8 @@ pub fn sync_tray_update(app: &AppHandle, version: Option<&str>) {
             if badge_changed {
                 // Plain set_icon drops the template flag on macOS, and the menu bar then
                 // stops recolouring the icon for light, dark and the highlighted state.
-                let result = tray_icon(version.is_some()).and_then(|icon| {
-                    tray.set_icon_with_as_template(Some(icon), cfg!(target_os = "macos"))
-                });
+                let result = tray_icon(version.is_some())
+                    .and_then(|icon| tray.set_icon_templated(Some(icon)));
                 if let Err(error) = result {
                     logging::error(&format!("[tray] could not update the icon: {error}"));
                 }
@@ -479,8 +478,7 @@ pub fn setup_tray(app: &AppHandle) -> tauri::Result<()> {
     let icon = tray_icon(false)?;
 
     let mut builder = TrayIconBuilder::with_id(TRAY_ID)
-        .icon(icon)
-        .icon_as_template(cfg!(target_os = "macos"))
+        .icon_templated(icon)
         .tooltip(TRAY_TOOLTIP)
         .menu(&menu)
         .on_menu_event(|app, event| match event.id().as_ref() {
@@ -559,7 +557,7 @@ mod tests {
     #[test]
     fn the_tray_icon_is_never_replaced_without_its_template_flag() {
         assert!(!production_source().contains(".set_icon("));
-        assert!(production_source().contains(".set_icon_with_as_template("));
+        assert!(production_source().contains(".set_icon_templated("));
     }
 
     #[test]
