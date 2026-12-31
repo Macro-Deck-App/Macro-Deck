@@ -74,9 +74,24 @@ Store ratings, reviews and review entitlements come from the Macro Deck Platform
 packages from the official registry. The host is the only Platform client: it attaches the Connect
 token, and it claims the entitlements for installed official packages whenever the account signs in
 and after each install. The desktop UI reads ratings through the host's REST API, separately from
-the catalog, so an unreachable Platform hides ratings without affecting browsing or installing. A
-development build can point the host at another Platform with `MACRO_DECK_PLATFORM_URL` (https, or
-http on loopback only); production builds ignore it.
+the catalog, so an unreachable Platform hides ratings without affecting browsing or installing.
+
+A development build can use another Platform, such as a staging system. Production builds ignore these
+variables:
+
+| Variable | Value |
+| --- | --- |
+| `MACRO_DECK_PLATFORM_URL` | Address of the Platform API |
+| `MACRO_DECK_CONNECT_ISSUER` | Issuer of Macro Deck Connect |
+| `MACRO_DECK_CONNECT_CLIENT_ID` | Client ID of the host at that issuer |
+| `MACRO_DECK_PLATFORM_ACCESS_TOKEN` | Optional. Sent as a header with every request to that Platform, and nowhere else |
+
+Both addresses must be https, or http on loopback. The first three belong together: if one of them is
+missing, or any value is invalid or names a production host, the host logs a warning and uses production
+for everything, so a production sign-in never reaches another Platform. Changing the issuer signs the
+account out; a separate data directory (`MACRO_DECK_DATA_DIRECTORY`) keeps both sign-ins. Store packages
+always come from the configured registry, not from the Platform. The rules live in
+[`PlatformEnvironment`](../host/src/MacroDeckHost.Application/Connect/PlatformEnvironment.cs).
 
 ## Background work
 

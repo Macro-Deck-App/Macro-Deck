@@ -197,7 +197,7 @@ public class ConnectSignInFlowTests
 		{
 			Time = new ManualTimeProvider();
 			Identity = new FakeConnectIdentityClient(Time) { DeviceAuthorization = _authorization };
-			Flow = new ConnectSignInFlow(Identity, Time, Log.Logger, Delay);
+			Flow = new ConnectSignInFlow(Identity, ConnectEndpoints.Production, Time, Log.Logger, Delay);
 		}
 
 		public ManualTimeProvider Time { get; }

@@ -888,6 +888,20 @@ public class Startup
 		services.AddHostedService<StoreWithdrawalNotificationBackgroundService>();
 		services.AddHostedService<StoreRegistryRefreshBroadcastBackgroundService>();
 
+		var platformEnvironment = PlatformEnvironment.FromProcess(BuildConfig.Channel);
+		if (platformEnvironment.Problem is { } problem)
+		{
+			Serilog.Log.ForContext<Startup>()
+				.Warning(
+					"The Macro Deck Platform settings are incomplete or invalid, using production for everything ({Problem})",
+					problem);
+		}
+
+		services.AddSingleton(platformEnvironment);
+		services.AddSingleton(sp => sp.GetRequiredService<PlatformEnvironment>().Platform);
+		services.AddSingleton(sp => sp.GetRequiredService<PlatformEnvironment>().Connect);
+		services.AddTransient<PlatformAccessTokenHandler>();
+
 		services.AddHttpClient(ConnectIdentityClient.HttpClientName,
 				client =>
 				{
@@ -901,10 +915,12 @@ public class Startup
 		services.AddSingleton<IConnectSuspensionFloor, ConnectSuspensionFloor>();
 		services.AddSingleton<ConnectTokenPersister>();
 		services.AddSingleton(sp => new ConnectSignInFlow(sp.GetRequiredService<IConnectIdentityClient>(),
+			sp.GetRequiredService<ConnectEndpoints>(),
 			sp.GetRequiredService<TimeProvider>(),
 			sp.GetRequiredService<Serilog.ILogger>()));
 		services.AddSingleton<IConnectSignInFlow>(sp => sp.GetRequiredService<ConnectSignInFlow>());
 		services.AddSingleton(sp => new ConnectSessionService(sp.GetRequiredService<IConnectIdentityClient>(),
+			sp.GetRequiredService<ConnectEndpoints>(),
 			sp.GetRequiredService<IConnectCredentialStore>(),
 			sp.GetRequiredService<ConnectTokenPersister>(),
 			sp.GetRequiredService<ConnectSignInFlow>(),
@@ -916,10 +932,7 @@ public class Startup
 		services.AddHostedService<ConnectSessionBackgroundService>();
 		services.AddHostedService<Connect.ConnectSessionNotifier>();
 
-		services.AddSingleton(StorePlatformOptions.Resolve(BuildConfig.Channel,
-			Environment.GetEnvironmentVariable(StorePlatformOptions.BaseUrlEnvironmentVariable)));
-		services.AddHttpClient(StorePlatformClient.HttpClientName)
-			.ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler { AllowAutoRedirect = false });
+		AddPlatformHttpClient(services, StorePlatformClient.HttpClientName);
 		services.AddHttpClient(StoreReviewAvatarProxy.HttpClientName)
 			.ConfigureHttpClient(client => client.Timeout = TimeSpan.FromSeconds(15))
 			.ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler { AllowAutoRedirect = false });
@@ -999,14 +1012,11 @@ public class Startup
 		services.AddSingleton(provider => new CompanionLicenseTokens(CompanionLicenseTokens.ProductionKeys,
 			provider.GetRequiredService<Serilog.ILogger>(),
 			provider.GetRequiredService<TimeProvider>()));
-		services.AddHttpClient(PlatformLicenseClient.HttpClientName)
-			.ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler { AllowAutoRedirect = false });
+		AddPlatformHttpClient(services, PlatformLicenseClient.HttpClientName);
 		services.AddSingleton<IPlatformLicenseClient, PlatformLicenseClient>();
-		services.AddHttpClient(PlatformLicenseAccountClient.HttpClientName)
-			.ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler { AllowAutoRedirect = false });
+		AddPlatformHttpClient(services, PlatformLicenseAccountClient.HttpClientName);
 		services.AddSingleton<IPlatformLicenseAccountClient, PlatformLicenseAccountClient>();
-		services.AddHttpClient(PlatformAnnouncementClient.HttpClientName)
-			.ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler { AllowAutoRedirect = false });
+		AddPlatformHttpClient(services, PlatformAnnouncementClient.HttpClientName);
 		services.AddSingleton<IPlatformAnnouncementClient, PlatformAnnouncementClient>();
 		services.AddSingleton<IAnnouncementService, AnnouncementService>();
 		services.AddHostedService<AnnouncementRefreshBackgroundService>();
@@ -1281,6 +1291,13 @@ public class Startup
 		{
 			services.Remove(descriptor);
 		}
+	}
+
+	private static void AddPlatformHttpClient(IServiceCollection services, string name)
+	{
+		services.AddHttpClient(name)
+			.ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler { AllowAutoRedirect = false })
+			.AddHttpMessageHandler<PlatformAccessTokenHandler>();
 	}
 
 	private static void SeedDeviceSessions(IServiceProvider services)

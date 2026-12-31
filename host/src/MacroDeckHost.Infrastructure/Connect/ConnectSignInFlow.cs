@@ -36,6 +36,7 @@ public sealed class ConnectSignInFlow : IConnectSignInFlow, IAsyncDisposable
 	private const int TransientFailureBudget = 5;
 
 	private readonly IConnectIdentityClient _identityClient;
+	private readonly ConnectEndpoints _endpoints;
 	private readonly TimeProvider _timeProvider;
 	private readonly Func<TimeSpan, CancellationToken, Task> _delay;
 	private readonly ILogger _logger;
@@ -45,11 +46,13 @@ public sealed class ConnectSignInFlow : IConnectSignInFlow, IAsyncDisposable
 
 	public ConnectSignInFlow(
 		IConnectIdentityClient identityClient,
+		ConnectEndpoints endpoints,
 		TimeProvider timeProvider,
 		ILogger logger,
 		Func<TimeSpan, CancellationToken, Task>? delay = null)
 	{
 		_identityClient = identityClient;
+		_endpoints = endpoints;
 		_timeProvider = timeProvider;
 		_logger = logger.ForContext<ConnectSignInFlow>();
 		_delay = delay ?? ((span, ct) => Task.Delay(span, ct));
@@ -202,7 +205,7 @@ public sealed class ConnectSignInFlow : IConnectSignInFlow, IAsyncDisposable
 		{
 			// No nonce: the device grant has no authorization request to bind one to, so the id token is
 			// validated exactly like the one a refresh returns.
-			var claims = ConnectIdTokenReader.Read(tokens.IdToken, null, _timeProvider);
+			var claims = ConnectIdTokenReader.Read(tokens.IdToken, _endpoints, null, _timeProvider);
 			attempt.Completion.TrySetResult(new ConnectSignInOutcome(ConnectSignInResult.Completed,
 				tokens,
 				claims,

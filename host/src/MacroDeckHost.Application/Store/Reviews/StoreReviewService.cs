@@ -86,6 +86,7 @@ public sealed class StoreReviewService : IStoreReviewService
 	private readonly IStoreOfficialPackages _packages;
 	private readonly IConnectSessionService _session;
 	private readonly StorePlatformOptions _options;
+	private readonly ConnectEndpoints _endpoints;
 	private readonly TimeProvider _timeProvider;
 	private readonly ConcurrentDictionary<string, CachedRating> _ratings = new(StringComparer.Ordinal);
 	private long _ratingsUnavailableUntilTicks;
@@ -99,12 +100,14 @@ public sealed class StoreReviewService : IStoreReviewService
 		IStoreOfficialPackages packages,
 		IConnectSessionService session,
 		StorePlatformOptions options,
+		ConnectEndpoints endpoints,
 		TimeProvider timeProvider)
 	{
 		_platform = platform;
 		_packages = packages;
 		_session = session;
 		_options = options;
+		_endpoints = endpoints;
 		_timeProvider = timeProvider;
 	}
 
@@ -645,7 +648,7 @@ public sealed class StoreReviewService : IStoreReviewService
 		};
 	}
 
-	private static StoreReviewBody ToBody(StorePlatformReview review)
+	private StoreReviewBody ToBody(StorePlatformReview review)
 	{
 		return new StoreReviewBody
 		{
@@ -654,7 +657,7 @@ public sealed class StoreReviewService : IStoreReviewService
 			Title = review.Title,
 			Body = review.Body,
 			AuthorDisplayName = review.Author.DisplayName,
-			AuthorAvatarUrl = ConnectAssetUrls.IsTrusted(review.Author.AvatarUrl)
+			AuthorAvatarUrl = ConnectAssetUrls.IsTrusted(_endpoints, review.Author.AvatarUrl)
 				? $"{AvatarRoute}?src={Uri.EscapeDataString(review.Author.AvatarUrl!)}"
 				: null,
 			CreatedAt = review.CreatedAt,

@@ -36,8 +36,8 @@ license per user, not per device.
 
 **Platform client and developer mode.** `PlatformLicenseClient` posts a purchase proof to
 `api.macro-deck.app` (`POST api/v1/companion-licenses`). `google-play` and `app-store` proofs are sent, and
-`app-store-legacy` proofs of kind `appTransaction` (with `legacyKind`), which only the Macro Deck 2 app submits. The base URL can be redirected with `MACRO_DECK_PLATFORM_URL` in
-Development-channel builds only, for example to Platform mock mode or staging, which sign with `test-2026`.
+`app-store-legacy` proofs of kind `appTransaction` (with `legacyKind`), which only the Macro Deck 2 app submits. The base URL can be redirected with `MACRO_DECK_PLATFORM_URL`,
+together with the Connect sign-in settings ([architecture](../architecture.md#cloud-identity)), in Development-channel builds only, for example to Platform mock mode or staging, which sign with `test-2026`.
 A promo code is redeemed in the desktop app: the host posts it to `POST api/v1/companion-licenses/promo-code` with the
 signed-in account's token and stores the returned `promo-code` license like any other. The host does not call it while a
 purchased license is stored, so a code is never spent without effect.

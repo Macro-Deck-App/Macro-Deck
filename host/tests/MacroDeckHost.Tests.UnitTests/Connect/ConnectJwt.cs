@@ -13,13 +13,13 @@ internal static class ConnectJwt
 		string? preferredUsername = null,
 		string? nonce = null,
 		DateTimeOffset? expires = null,
-		string issuer = ConnectEndpoints.Issuer,
+		string? issuer = null,
 		string[]? audiences = null)
 	{
 		var payload = new Dictionary<string, object?>(StringComparer.Ordinal)
 		{
-			["iss"] = issuer,
-			["aud"] = audiences ?? [ConnectEndpoints.ClientId],
+			["iss"] = issuer ?? ConnectEndpoints.Production.Issuer,
+			["aud"] = audiences ?? [ConnectEndpoints.Production.ClientId],
 			["sub"] = subject,
 			["exp"] = (expires ?? DateTimeOffset.UtcNow.AddYears(10)).ToUnixTimeSeconds()
 		};

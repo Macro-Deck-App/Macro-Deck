@@ -1,5 +1,6 @@
 using System.Net;
 using System.Net.Http.Headers;
+using MacroDeckHost.Application.Connect;
 using MacroDeckHost.Application.Paths;
 using MacroDeckHost.Infrastructure.Connect;
 using Serilog;
@@ -215,7 +216,7 @@ public class ConnectAvatarCacheTests
 
 	private ConnectAvatarCache Cache()
 	{
-		return new ConnectAvatarCache(_session, _paths, _handler, Log.Logger);
+		return new ConnectAvatarCache(_session, _paths, ConnectEndpoints.Production, _handler, Log.Logger);
 	}
 
 	private static async Task<byte[]?> Bytes(ConnectAvatarCache cache)

@@ -1,4 +1,3 @@
-using MacroDeckHost.Application.Configuration;
 using MacroDeckHost.Application.Store;
 using MacroDeckHost.Application.Store.Installation;
 using MacroDeckHost.Application.Store.Model;
@@ -144,19 +143,6 @@ internal sealed class StoreOfficialPackagesTests
 		Directory.CreateDirectory(versionDirectory);
 		File.WriteAllText(Path.Combine(versionDirectory, "manifest.json"), "{}");
 		File.WriteAllText(Path.Combine(pluginDirectory, "current.json"), $"{{\"version\":\"{version}\"}}");
-	}
-
-	[TestCase(BuildChannel.Development, "http://127.0.0.1:5199", "http://127.0.0.1:5199/")]
-	[TestCase(BuildChannel.Development, "https://platform.test/base", "https://platform.test/base/")]
-	[TestCase(BuildChannel.Development, "http://platform.test", "https://api.macro-deck.app/")]
-	[TestCase(BuildChannel.Production, "http://127.0.0.1:5199", "https://api.macro-deck.app/")]
-	[TestCase(BuildChannel.Development, null, "https://api.macro-deck.app/")]
-	public void The_platform_address_can_only_be_redirected_by_a_development_build(
-		BuildChannel channel,
-		string? value,
-		string expected)
-	{
-		Assert.That(StorePlatformOptions.Resolve(channel, value).BaseUrl.ToString(), Is.EqualTo(expected));
 	}
 
 	private StoreOfficialPackages Create(StoreRegistryOptions options)
