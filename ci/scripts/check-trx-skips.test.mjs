@@ -63,6 +63,13 @@ test('an environment skip is accepted only when allowed', () => {
   assert.equal(run(content, '--allow-environment-skips'), 0);
 });
 
+test('NUnit 5: an environment skip is accepted only when allowed', () => {
+  const content = trx(result('A', 'Passed'), result('B', 'NotExecuted', 'OneTimeSetUp: SetUp : Environment: Accessibility granted'));
+
+  assert.equal(run(content), 1);
+  assert.equal(run(content, '--allow-environment-skips'), 0);
+});
+
 test('a failed test is not a skip and leaves the pass/fail verdict to dotnet test', () => {
   assert.deepEqual(check(readResults(trx(result('A', 'Failed', 'boom')))).problems, []);
 });
