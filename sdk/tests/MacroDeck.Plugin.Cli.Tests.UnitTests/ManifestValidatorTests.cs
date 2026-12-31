@@ -56,7 +56,7 @@ public class ManifestValidatorTests
 				// this command runs - not merely "something failed".
 				Assert.That(result.Problems,
 					Has.Some.Matches<ManifestProblem>(problem =>
-						problem.Severity == ManifestProblemSeverity.Error
+						problem!.Severity == ManifestProblemSeverity.Error
 						&& problem.Message.Contains("not a valid plugin id", StringComparison.OrdinalIgnoreCase)));
 			});
 		}
@@ -122,17 +122,17 @@ public class ManifestValidatorTests
 				Assert.That(distinctCodes, Has.Count.GreaterThanOrEqualTo(4));
 
 				// The id: reader-reported, kebab-cased from PluginManifestError.InvalidPluginId.
-				Assert.That(errors, Has.Some.Matches<ManifestProblem>(p => p.Code == "invalid-plugin-id"));
+				Assert.That(errors, Has.Some.Matches<ManifestProblem>(p => p!.Code == "invalid-plugin-id"));
 
 				// The name: schema minLength on an empty string, pointing at /name.
-				Assert.That(errors, Has.Some.Matches<ManifestProblem>(p => p.Pointer == "/name"));
+				Assert.That(errors, Has.Some.Matches<ManifestProblem>(p => p!.Pointer == "/name"));
 
 				// The version: not SemVer, pointing at /version.
 				Assert.That(errors,
-					Has.Some.Matches<ManifestProblem>(p => p.Code == "invalid-version" && p.Pointer == "/version"));
+					Has.Some.Matches<ManifestProblem>(p => p!.Code == "invalid-version" && p.Pointer == "/version"));
 
 				// The entrypoints: schema minProperties on an empty object, pointing at /entrypoints.
-				Assert.That(errors, Has.Some.Matches<ManifestProblem>(p => p.Pointer == "/entrypoints"));
+				Assert.That(errors, Has.Some.Matches<ManifestProblem>(p => p!.Pointer == "/entrypoints"));
 			});
 		}
 		finally
@@ -191,7 +191,7 @@ public class ManifestValidatorTests
 				Assert.That(result.ExitCode, Is.EqualTo(ExitCode.SubjectInvalid));
 				Assert.That(result.Problems,
 					Has.None.Matches<ManifestProblem>(p =>
-						p.Pointer?.StartsWith("/entrypoints", StringComparison.Ordinal) == true),
+						p!.Pointer?.StartsWith("/entrypoints", StringComparison.Ordinal) == true),
 					"a legal, present entrypoint must not be reported as a problem");
 				Assert.That(result.Problems.Count(p => p.Severity == ManifestProblemSeverity.Error),
 					Is.EqualTo(1),
@@ -218,7 +218,7 @@ public class ManifestValidatorTests
 				Assert.That(result.ExitCode, Is.EqualTo(ExitCode.SubjectInvalid));
 				Assert.That(result.Problems,
 					Has.Some.Matches<ManifestProblem>(p =>
-						p.Severity == ManifestProblemSeverity.Error
+						p!.Severity == ManifestProblemSeverity.Error
 						&& p.Code == "invalid-version"
 						&& p.Message.Contains("not-a-version")));
 			});
@@ -245,7 +245,7 @@ public class ManifestValidatorTests
 			Assert.Multiple(() =>
 			{
 				Assert.That(result.Valid, Is.True);
-				Assert.That(result.Problems, Has.None.Matches<ManifestProblem>(p => p.Code == "invalid-version"));
+				Assert.That(result.Problems, Has.None.Matches<ManifestProblem>(p => p!.Code == "invalid-version"));
 			});
 		}
 		finally

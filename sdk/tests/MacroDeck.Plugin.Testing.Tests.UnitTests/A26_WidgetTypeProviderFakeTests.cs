@@ -48,7 +48,7 @@ public class A26WidgetTypeProviderFakeTests
 		var context = new FakeWidgetTypeProviderContext();
 		await context.RegisterWidgetTypeAsync(Type("gauge"));
 
-		Assert.DoesNotThrowAsync(() => context.UnregisterWidgetTypeAsync("never-registered"));
+		await Assert.DoesNotThrowAsync(() => context.UnregisterWidgetTypeAsync("never-registered"));
 		Assert.That(context.WidgetTypes, Has.Count.EqualTo(1));
 	}
 

@@ -549,7 +549,7 @@ internal sealed class MeldConnectionTests
 
 		var completed = await Task.WhenAny(pending, Task.Delay(TimeSpan.FromSeconds(2)));
 		Assert.That(completed, Is.SameAs(pending), "Dispose must not leave a pending confirmation hanging");
-		Assert.DoesNotThrowAsync(async () => await pending);
+		await Assert.DoesNotThrowAsync(async () => await pending);
 	}
 
 	[Test]

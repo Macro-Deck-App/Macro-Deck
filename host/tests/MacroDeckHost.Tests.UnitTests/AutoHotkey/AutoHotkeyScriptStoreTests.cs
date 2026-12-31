@@ -71,10 +71,10 @@ internal sealed class AutoHotkeyScriptStoreTests
 		_storage.Put(AutoHotkeyScriptStore.IndexKey, "{ broken");
 		using var store = await LoadAsync(_storage);
 
-		Assert.Multiple(() =>
+		await Assert.MultipleAsync(async () =>
 		{
 			Assert.That(store.IsReadOnly, Is.True);
-			Assert.ThrowsAsync<AutoHotkeyLibraryException>(() => store.CreateAsync("New"));
+			await Assert.ThrowsAsync<AutoHotkeyLibraryException>(() => store.CreateAsync("New"));
 			Assert.That(_storage.Documents[AutoHotkeyScriptStore.IndexKey], Is.EqualTo("{ broken"));
 		});
 	}
@@ -87,7 +87,7 @@ internal sealed class AutoHotkeyScriptStoreTests
 		_storage.MakeUnreadable(AutoHotkeyScriptStore.SourceKey(broken.Id));
 
 		var source = await _store.ReadSourceAsync(broken.Id);
-		var error = Assert.ThrowsAsync<AutoHotkeyLibraryException>(() => _store.SaveSourceAsync(broken.Id, "x"));
+		var error = await Assert.ThrowsAsync<AutoHotkeyLibraryException>(() => _store.SaveSourceAsync(broken.Id, "x"));
 		await _store.SaveSourceAsync(healthy.Id, "c");
 		var renamed = await _store.RenameAsync(broken.Id, "Still listed");
 
@@ -166,11 +166,11 @@ internal sealed class AutoHotkeyScriptStoreTests
 	}
 
 	[Test]
-	public void Import_rejects_files_over_one_mebibyte_and_invalid_utf8()
+	public async Task Import_rejects_files_over_one_mebibyte_and_invalid_utf8()
 	{
-		var tooLarge = Assert.ThrowsAsync<AutoHotkeyLibraryException>(() =>
+		var tooLarge = await Assert.ThrowsAsync<AutoHotkeyLibraryException>(() =>
 			_store.ImportAsync("big.ahk", new byte[AutoHotkeyScriptStore.MaxSourceBytes + 1], "fallback"));
-		var notUtf8 = Assert.ThrowsAsync<AutoHotkeyLibraryException>(() =>
+		var notUtf8 = await Assert.ThrowsAsync<AutoHotkeyLibraryException>(() =>
 			_store.ImportAsync("latin1.ahk", new byte[] { 0x61, 0xE4, 0x62 }, "fallback"));
 
 		Assert.Multiple(() =>

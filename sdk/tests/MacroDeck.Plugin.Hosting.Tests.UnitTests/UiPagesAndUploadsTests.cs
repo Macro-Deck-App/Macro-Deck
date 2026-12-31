@@ -103,7 +103,7 @@ public class UiPagesAndUploadsTests
 		await OpenAndRaiseAsync(handler);
 		var origin = await session.NextOriginAsync();
 
-		Assert.ThrowsAsync<UiUploadNotFoundException>(() => origin.ReadUploadAsync("u1"));
+		await Assert.ThrowsAsync<UiUploadNotFoundException>(() => origin.ReadUploadAsync("u1"));
 	}
 
 	[Test]
@@ -118,7 +118,7 @@ public class UiPagesAndUploadsTests
 		await OpenAndRaiseAsync(handler);
 		var origin = await session.NextOriginAsync();
 
-		Assert.ThrowsAsync<NotSupportedException>(() => origin.ReadUploadAsync("u1"));
+		await Assert.ThrowsAsync<NotSupportedException>(() => origin.ReadUploadAsync("u1"));
 	}
 
 	private static UiCapabilityHandler Handler(

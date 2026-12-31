@@ -69,11 +69,11 @@ internal sealed class HomeAssistantClientTests
 	}
 
 	[Test]
-	public void An_auth_invalid_response_throws_and_names_the_reason()
+	public async Task An_auth_invalid_response_throws_and_names_the_reason()
 	{
 		var connecting = _client.ConnectAsync(_uri, "wrong-token", CancellationToken.None);
 
-		var exception = Assert.ThrowsAsync<HomeAssistantAuthenticationException>(async () =>
+		var exception = await Assert.ThrowsAsync<HomeAssistantAuthenticationException>(async () =>
 		{
 			await _pair.SendAsync(AuthRequired);
 			await _pair.ReceiveAsync();
@@ -85,11 +85,11 @@ internal sealed class HomeAssistantClientTests
 	}
 
 	[Test]
-	public void A_socket_that_drops_mid_handshake_is_distinguishable_from_a_rejected_token()
+	public async Task A_socket_that_drops_mid_handshake_is_distinguishable_from_a_rejected_token()
 	{
 		var connecting = _client.ConnectAsync(_uri, "the-token", CancellationToken.None);
 
-		var exception = Assert.CatchAsync<Exception>(async () =>
+		var exception = await Assert.CatchAsync<Exception>(async () =>
 		{
 			await _pair.SendAsync(AuthRequired);
 			await _pair.ReceiveAsync();
@@ -103,11 +103,11 @@ internal sealed class HomeAssistantClientTests
 	}
 
 	[Test]
-	public void A_silent_socket_times_out_rather_than_hanging_forever()
+	public async Task A_silent_socket_times_out_rather_than_hanging_forever()
 	{
 		var connecting = _client.ConnectAsync(_uri, "the-token", CancellationToken.None);
 
-		Assert.ThrowsAsync<HomeAssistantRequestException>(async () => await connecting);
+		await Assert.ThrowsAsync<HomeAssistantRequestException>(async () => await connecting);
 	}
 
 	[Test]
@@ -166,7 +166,7 @@ internal sealed class HomeAssistantClientTests
 		await _pair.SendAsync(
 			$$"""{ "type": "result", "id": {{id}}, "success": false, "error": { "code": "not_found", "message": "Entity not found" } }""");
 
-		var exception = Assert.ThrowsAsync<HomeAssistantRequestException>(async () => await pending);
+		var exception = await Assert.ThrowsAsync<HomeAssistantRequestException>(async () => await pending);
 		Assert.Multiple(() =>
 		{
 			Assert.That(exception!.Code, Is.EqualTo("not_found"));
@@ -230,7 +230,7 @@ internal sealed class HomeAssistantClientTests
 		var id = await NextRequestIdAsync();
 		await _pair.SendAsync($$"""{ "type": "pong", "id": {{id}} }""");
 
-		Assert.DoesNotThrowAsync(async () => await pending);
+		await Assert.DoesNotThrowAsync(async () => await pending);
 	}
 
 	[Test]
@@ -247,8 +247,8 @@ internal sealed class HomeAssistantClientTests
 		await NextRequestIdAsync();
 		_pair.Break();
 
-		Assert.ThrowsAsync<HomeAssistantRequestException>(async () => await first);
-		Assert.ThrowsAsync<HomeAssistantRequestException>(async () => await second);
+		await Assert.ThrowsAsync<HomeAssistantRequestException>(async () => await first);
+		await Assert.ThrowsAsync<HomeAssistantRequestException>(async () => await second);
 
 		// The read loop faults the pending commands before it raises the event.
 		var stopwatch = Stopwatch.StartNew();
@@ -272,7 +272,7 @@ internal sealed class HomeAssistantClientTests
 		var id = await NextRequestIdAsync();
 		await _pair.SendAsync($$"""{ "type": "result", "id": {{id}}, "success": true, "result": {} }""");
 
-		Assert.DoesNotThrowAsync(async () => await pending);
+		await Assert.DoesNotThrowAsync(async () => await pending);
 	}
 
 	[Test]

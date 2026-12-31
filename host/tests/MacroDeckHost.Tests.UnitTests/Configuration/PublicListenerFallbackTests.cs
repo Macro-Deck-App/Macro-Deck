@@ -48,12 +48,12 @@ public class PublicListenerFallbackTests
 	}
 
 	[Test]
-	public void A_bare_ListenAnyIP_on_a_held_port_throws_on_start()
+	public async Task A_bare_ListenAnyIP_on_a_held_port_throws_on_start()
 	{
 		using var held = HoldPortOnAny();
 		var heldPort = ((IPEndPoint)held.LocalEndPoint!).Port;
 
-		Assert.ThrowsAsync<IOException>(async () =>
+		await Assert.ThrowsAsync<IOException>(async () =>
 		{
 			using var host = await StartMinimalHostAsync(options =>
 			{

@@ -69,17 +69,17 @@ public class A19ManualClockTests
 	}
 
 	[Test]
-	public void
+	public async Task
 		Wait_UntilAsync_throws_PluginTestTimeoutException_naming_the_reason_when_the_condition_never_becomes_true()
 	{
-		var exception = Assert.ThrowsAsync<PluginTestTimeoutException>(async ()
+		var exception = await Assert.ThrowsAsync<PluginTestTimeoutException>(async ()
 			=> await Wait.UntilAsync(() => false, TimeSpan.FromMilliseconds(150), "xyz"));
 
 		Assert.That(exception!.Message, Does.Contain("xyz"));
 	}
 
 	[Test]
-	public void Wait_UntilAsync_returns_without_throwing_once_the_condition_becomes_true()
+	public async Task Wait_UntilAsync_returns_without_throwing_once_the_condition_becomes_true()
 	{
 		var flag = false;
 		_ = Task.Run(async () =>
@@ -88,6 +88,6 @@ public class A19ManualClockTests
 			flag = true;
 		});
 
-		Assert.DoesNotThrowAsync(async () => await Wait.UntilAsync(() => flag, TimeSpan.FromSeconds(5)));
+		await Assert.DoesNotThrowAsync(async () => await Wait.UntilAsync(() => flag, TimeSpan.FromSeconds(5)));
 	}
 }

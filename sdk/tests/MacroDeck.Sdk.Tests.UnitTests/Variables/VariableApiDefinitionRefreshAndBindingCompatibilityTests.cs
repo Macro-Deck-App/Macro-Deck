@@ -26,11 +26,11 @@ public class VariableApiDefinitionRefreshAndBindingCompatibilityTests
 	}
 
 	[Test]
-	public void Binding_on_an_api_written_before_it_reports_it_as_not_supported()
+	public async Task Binding_on_an_api_written_before_it_reports_it_as_not_supported()
 	{
 		IVariableApi api = new ApiWrittenBeforeDefinitionRefresh();
 
-		Assert.ThrowsAsync<NotSupportedException>(() =>
+		await Assert.ThrowsAsync<NotSupportedException>(() =>
 			api.BindAsync([new VariableBindingRequest("entity/light.kitchen/state", "kitchen", VariableType.Text)]));
 	}
 

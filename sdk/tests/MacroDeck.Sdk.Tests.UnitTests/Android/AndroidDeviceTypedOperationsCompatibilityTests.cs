@@ -6,21 +6,21 @@ namespace MacroDeck.Sdk.Tests.UnitTests.Android;
 public class AndroidDeviceTypedOperationsCompatibilityTests
 {
 	[Test]
-	public void An_old_device_refuses_every_typed_operation_as_unsupported()
+	public async Task An_old_device_refuses_every_typed_operation_as_unsupported()
 	{
 		IAndroidDevice device = new DeviceWrittenBeforeTypedOperations();
 
-		Assert.Multiple(() =>
+		await Assert.MultipleAsync(async () =>
 		{
-			AssertUnsupported(() => device.SendKeyAsync(AndroidKey.Home));
-			AssertUnsupported(() => device.TapAsync(1, 2));
-			AssertUnsupported(() => device.SwipeAsync(1, 2, 3, 4, TimeSpan.FromMilliseconds(300)));
-			AssertUnsupported(() => device.InputTextAsync("hello"));
-			AssertUnsupported(() => device.StartAppAsync("com.example.app"));
-			AssertUnsupported(() => device.ForceStopAppAsync("com.example.app"));
-			AssertUnsupported(() => device.OpenUriAsync("https://example.com"));
-			AssertUnsupported(() => device.RebootAsync());
-			AssertUnsupported(() => device.CaptureScreenshotAsync());
+			await AssertUnsupported(() => device.SendKeyAsync(AndroidKey.Home));
+			await AssertUnsupported(() => device.TapAsync(1, 2));
+			await AssertUnsupported(() => device.SwipeAsync(1, 2, 3, 4, TimeSpan.FromMilliseconds(300)));
+			await AssertUnsupported(() => device.InputTextAsync("hello"));
+			await AssertUnsupported(() => device.StartAppAsync("com.example.app"));
+			await AssertUnsupported(() => device.ForceStopAppAsync("com.example.app"));
+			await AssertUnsupported(() => device.OpenUriAsync("https://example.com"));
+			await AssertUnsupported(() => device.RebootAsync());
+			await AssertUnsupported(() => device.CaptureScreenshotAsync());
 		});
 	}
 
@@ -72,9 +72,9 @@ public class AndroidDeviceTypedOperationsCompatibilityTests
 		});
 	}
 
-	private static void AssertUnsupported(Func<Task> operation)
+	private static async Task AssertUnsupported(Func<Task> operation)
 	{
-		var exception = Assert.ThrowsAsync<AndroidDeviceException>(() => operation());
+		var exception = await Assert.ThrowsAsync<AndroidDeviceException>(() => operation());
 		Assert.That(exception!.ErrorCode, Is.EqualTo(AndroidDeviceErrorCode.Unsupported));
 	}
 

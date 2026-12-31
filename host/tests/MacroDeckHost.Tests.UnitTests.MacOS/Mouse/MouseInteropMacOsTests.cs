@@ -66,20 +66,20 @@ public class MouseInteropMacOsTests
 	}
 
 	[Test]
-	public void Releasing_nothing_is_safe()
+	public async Task Releasing_nothing_is_safe()
 	{
 		var service = new MouseInputService(Provider());
 
-		Assert.DoesNotThrowAsync(async () => await service.ReleaseAllAsync());
+		await Assert.DoesNotThrowAsync(async () => await service.ReleaseAllAsync());
 		Assert.That(service.HasHeldButtons, Is.False);
 	}
 
 	[Test]
-	public void A_zero_notch_scroll_resolves_the_scroll_wheel_entry_point_without_posting()
+	public async Task A_zero_notch_scroll_resolves_the_scroll_wheel_entry_point_without_posting()
 	{
 		var service = new MouseInputService(Provider());
 
-		Assert.DoesNotThrowAsync(async () => await service.ScrollAsync(ScrollAxis.Vertical, 0));
+		await Assert.DoesNotThrowAsync(async () => await service.ScrollAsync(ScrollAxis.Vertical, 0));
 	}
 
 	[Test]

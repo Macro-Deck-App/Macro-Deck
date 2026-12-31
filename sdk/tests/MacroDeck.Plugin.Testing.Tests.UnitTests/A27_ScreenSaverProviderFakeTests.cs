@@ -37,7 +37,7 @@ public class A27ScreenSaverProviderFakeTests
 		var context = new FakeScreenSaverProviderContext();
 		await context.RegisterScreenSaverAsync(ScreenSaver("clock"));
 
-		Assert.DoesNotThrowAsync(() => context.UnregisterScreenSaverAsync("never-registered"));
+		await Assert.DoesNotThrowAsync(() => context.UnregisterScreenSaverAsync("never-registered"));
 		Assert.That(context.ScreenSavers, Has.Count.EqualTo(1));
 	}
 

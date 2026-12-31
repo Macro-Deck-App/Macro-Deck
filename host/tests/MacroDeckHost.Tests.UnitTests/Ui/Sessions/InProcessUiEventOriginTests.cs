@@ -113,12 +113,12 @@ internal sealed class InProcessUiEventOriginTests : UiSessionFixture
 
 		var delivered = await _session.Origin!.OpenUrlAsync(new Uri("https://example.com/article"));
 
-		Assert.Multiple(() =>
+		await Assert.MultipleAsync(async () =>
 		{
 			Assert.That(delivered, Is.True);
 			Assert.That(MessagesFor<UiOpenUrlEvent>(Connection).Single().Url,
 				Is.EqualTo("https://example.com/article"));
-			Assert.ThrowsAsync<ArgumentException>(() => _session.Origin.OpenUrlAsync(new Uri("javascript:alert(1)")));
+			await Assert.ThrowsAsync<ArgumentException>(() => _session.Origin.OpenUrlAsync(new Uri("javascript:alert(1)")));
 		});
 	}
 

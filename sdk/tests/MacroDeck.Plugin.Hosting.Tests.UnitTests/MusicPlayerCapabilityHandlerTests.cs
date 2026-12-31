@@ -253,7 +253,7 @@ public class MusicPlayerCapabilityHandlerTests
 		var throwingHandler
 			= new MusicPlayerCapabilityHandler([throwingIntegration], TestMetadata.Default, new FakeAssetUploader());
 
-		Assert.ThrowsAsync<InvalidOperationException>(async () => await throwingHandler.InvokeAsync(Invocation(
+		await Assert.ThrowsAsync<InvalidOperationException>(async () => await throwingHandler.InvokeAsync(Invocation(
 				ProviderCapabilityId.LocalId,
 				CapabilityOperations.MusicPlayer.Catalog,
 				new { instanceId = "a1", kind = "Track" }),
@@ -288,7 +288,7 @@ public class MusicPlayerCapabilityHandlerTests
 		var throwingHandler
 			= new MusicPlayerCapabilityHandler([throwingIntegration], TestMetadata.Default, new FakeAssetUploader());
 
-		Assert.ThrowsAsync<InvalidOperationException>(async () => await throwingHandler.InvokeAsync(Invocation(
+		await Assert.ThrowsAsync<InvalidOperationException>(async () => await throwingHandler.InvokeAsync(Invocation(
 				ProviderCapabilityId.LocalId,
 				CapabilityOperations.MusicPlayer.Devices,
 				new { instanceId = "a1" }),

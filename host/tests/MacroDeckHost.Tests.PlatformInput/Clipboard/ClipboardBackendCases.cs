@@ -86,7 +86,7 @@ public abstract class ClipboardBackendCases
 		var files = await Backend.ReadKindsAsync(CancellationToken.None);
 		await Backend.SetImageAsync(image, CancellationToken.None);
 		var picture = await Backend.ReadKindsAsync(CancellationToken.None);
-		var refused = Assert.ThrowsAsync<ClipboardException>(() => Backend.SetImageAsync(fake, CancellationToken.None));
+		var refused = await Assert.ThrowsAsync<ClipboardException>(() => Backend.SetImageAsync(fake, CancellationToken.None));
 		await Backend.ClearAsync(CancellationToken.None);
 		var cleared = await Backend.ReadKindsAsync(CancellationToken.None);
 		var clearedText = await Backend.ReadTextAsync(1000, CancellationToken.None);

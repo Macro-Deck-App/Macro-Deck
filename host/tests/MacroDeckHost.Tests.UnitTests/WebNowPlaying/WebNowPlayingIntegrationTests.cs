@@ -216,14 +216,14 @@ internal sealed class WebNowPlayingIntegrationTests
 		var state = await Player(integration).GetStateAsync();
 		var connected = (await integration.ReadAsync(WebNowPlayingVariables.IsConnectedId)).Value;
 
-		Assert.Multiple(() =>
+		await Assert.MultipleAsync(async () =>
 		{
 			Assert.That(state.IsConnected, Is.True);
 			Assert.That(state.IsUnavailable, Is.False);
 			Assert.That(state.PlaybackState, Is.EqualTo(PlaybackState.Stopped));
 			Assert.That(state.TrackName, Is.Null);
 			Assert.That(connected, Is.EqualTo(false));
-			Assert.DoesNotThrowAsync(() => Player(integration).TogglePlayPauseAsync());
+			await Assert.DoesNotThrowAsync(() => Player(integration).TogglePlayPauseAsync());
 		});
 	}
 
@@ -282,7 +282,7 @@ internal sealed class WebNowPlayingIntegrationTests
 	{
 		using var integration = await StartAsync();
 
-		Assert.ThrowsAsync<WebSocketException>(() => ConnectAsync(integration, origin));
+		await Assert.ThrowsAsync<WebSocketException>(() => ConnectAsync(integration, origin));
 	}
 
 	[Test]

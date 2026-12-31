@@ -244,14 +244,14 @@ public class RemoteWidgetDataAndHistoryTests
 	}
 
 	[Test]
-	public void A_widget_data_write_that_fails_for_another_reason_throws_as_every_host_call_does()
+	public async Task A_widget_data_write_that_fails_for_another_reason_throws_as_every_host_call_does()
 	{
 		var host = new ScriptedHost
 		{
 			Failure = HostInvocationException.CreateNonRetryable(ProtocolErrorCodes.InternalError, "disk")
 		};
 
-		Assert.ThrowsAsync<HostInvocationException>(()
+		await Assert.ThrowsAsync<HostInvocationException>(()
 			=> Widgets(host).SetWidgetDataAsync("w1", JsonSerializer.SerializeToElement(new { count = 1 })));
 	}
 
@@ -297,25 +297,25 @@ public class RemoteWidgetDataAndHistoryTests
 	}
 
 	[Test]
-	public void A_macro_deck_without_variable_history_reports_it_as_unsupported()
+	public async Task A_macro_deck_without_variable_history_reports_it_as_unsupported()
 	{
 		var host = new ScriptedHost { Failure = Unsupported() };
 
-		var exception = Assert.ThrowsAsync<VariableHistoryException>(()
+		var exception = await Assert.ThrowsAsync<VariableHistoryException>(()
 			=> new RemoteVariableApi(host).OpenHistoryAsync("viewer_count", 40));
 
 		Assert.That(exception!.ErrorCode, Is.EqualTo(VariableHistoryErrorCode.Unsupported));
 	}
 
 	[Test]
-	public void A_name_that_is_not_the_plugins_own_variable_is_reported_as_not_owned()
+	public async Task A_name_that_is_not_the_plugins_own_variable_is_reported_as_not_owned()
 	{
 		var host = new ScriptedHost
 		{
 			Failure = HostInvocationException.CreateNonRetryable(ProtocolErrorCodes.InvalidPayload, "not yours")
 		};
 
-		var exception = Assert.ThrowsAsync<VariableHistoryException>(()
+		var exception = await Assert.ThrowsAsync<VariableHistoryException>(()
 			=> new RemoteVariableApi(host).OpenHistoryAsync("someone_elses_count", 40));
 
 		Assert.That(exception!.ErrorCode, Is.EqualTo(VariableHistoryErrorCode.NotOwned));

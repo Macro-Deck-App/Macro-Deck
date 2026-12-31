@@ -63,50 +63,50 @@ internal sealed class DiscordIpcFramingTests
 	}
 
 	[Test]
-	public void A_truncated_header_is_a_protocol_error_not_a_clean_close()
+	public async Task A_truncated_header_is_a_protocol_error_not_a_clean_close()
 	{
 		using var stream = new MemoryStream([1, 0, 0]);
 
-		Assert.ThrowsAsync<DiscordIpcProtocolException>(async () =>
+		await Assert.ThrowsAsync<DiscordIpcProtocolException>(async () =>
 			await DiscordIpcFraming.ReadFrameAsync(stream, CancellationToken.None));
 	}
 
 	[Test]
-	public void A_truncated_payload_is_a_protocol_error()
+	public async Task A_truncated_payload_is_a_protocol_error()
 	{
 		using var stream = new MemoryStream();
 		stream.Write(Header(DiscordRpcOpcode.Frame, 16));
 		stream.Write([1, 2, 3]);
 		stream.Position = 0;
 
-		Assert.ThrowsAsync<DiscordIpcProtocolException>(async () =>
+		await Assert.ThrowsAsync<DiscordIpcProtocolException>(async () =>
 			await DiscordIpcFraming.ReadFrameAsync(stream, CancellationToken.None));
 	}
 
 	[Test]
-	public void An_oversized_length_is_rejected_before_allocating()
+	public async Task An_oversized_length_is_rejected_before_allocating()
 	{
 		using var stream = new MemoryStream(Header(DiscordRpcOpcode.Frame, DiscordIpcFraming.MaxPayloadLength + 1));
 
-		Assert.ThrowsAsync<DiscordIpcProtocolException>(async () =>
+		await Assert.ThrowsAsync<DiscordIpcProtocolException>(async () =>
 			await DiscordIpcFraming.ReadFrameAsync(stream, CancellationToken.None));
 	}
 
 	[Test]
-	public void A_negative_length_is_rejected()
+	public async Task A_negative_length_is_rejected()
 	{
 		using var stream = new MemoryStream(Header(DiscordRpcOpcode.Frame, -1));
 
-		Assert.ThrowsAsync<DiscordIpcProtocolException>(async () =>
+		await Assert.ThrowsAsync<DiscordIpcProtocolException>(async () =>
 			await DiscordIpcFraming.ReadFrameAsync(stream, CancellationToken.None));
 	}
 
 	[Test]
-	public void An_unknown_opcode_is_rejected()
+	public async Task An_unknown_opcode_is_rejected()
 	{
 		using var stream = new MemoryStream(Header((DiscordRpcOpcode)99, 0));
 
-		Assert.ThrowsAsync<DiscordIpcProtocolException>(async () =>
+		await Assert.ThrowsAsync<DiscordIpcProtocolException>(async () =>
 			await DiscordIpcFraming.ReadFrameAsync(stream, CancellationToken.None));
 	}
 

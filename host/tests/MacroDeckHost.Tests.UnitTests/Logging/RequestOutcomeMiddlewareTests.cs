@@ -47,7 +47,7 @@ public class RequestOutcomeMiddlewareTests
 	}
 
 	[Test]
-	public void A_Request_Whose_Pipeline_Throws_Is_Still_Logged()
+	public async Task A_Request_Whose_Pipeline_Throws_Is_Still_Logged()
 	{
 		var sink = new CollectingSink();
 		using var logger = new LoggerConfiguration()
@@ -65,7 +65,7 @@ public class RequestOutcomeMiddlewareTests
 			}
 		};
 
-		Assert.ThrowsAsync<InvalidOperationException>(() => middleware.Invoke(httpContext));
+		await Assert.ThrowsAsync<InvalidOperationException>(() => middleware.Invoke(httpContext));
 
 		Assert.That(sink.Events, Has.Count.EqualTo(1));
 		Assert.Multiple(() =>

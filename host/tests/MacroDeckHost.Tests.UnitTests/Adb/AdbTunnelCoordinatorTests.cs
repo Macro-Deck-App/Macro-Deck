@@ -187,7 +187,7 @@ public class AdbTunnelCoordinatorTests
 		var createCalls = runner.Invocations.Where(argv => argv.Contains("reverse") && !argv.Contains("--list"))
 			.ToList();
 		Assert.That(createCalls, Is.Not.Empty);
-		Assert.That(createCalls, Has.All.Matches<IReadOnlyList<string>>(argv => argv.Contains("--no-rebind")));
+		Assert.That(createCalls, Has.All.Matches<IReadOnlyList<string>>(argv => argv!.Contains("--no-rebind")));
 	}
 
 	[Test]

@@ -25,15 +25,15 @@ public class IntegrationContextDesktopNotificationsCompatibilityTests
 	}
 
 	[Test]
-	public void The_unsupported_notifier_still_honours_cancellation_and_rejects_null_text()
+	public async Task The_unsupported_notifier_still_honours_cancellation_and_rejects_null_text()
 	{
 		var desktop = UnsupportedDesktopNotifier.Instance;
 
-		Assert.Multiple(() =>
+		await Assert.MultipleAsync(async () =>
 		{
-			Assert.ThrowsAsync<OperationCanceledException>(() =>
+			await Assert.ThrowsAsync<OperationCanceledException>(() =>
 				desktop.ShowAsync("Hello", "World", new CancellationToken(true)));
-			Assert.ThrowsAsync<ArgumentNullException>(() => desktop.ShowAsync(null!, "World"));
+			await Assert.ThrowsAsync<ArgumentNullException>(() => desktop.ShowAsync(null!, "World"));
 		});
 	}
 

@@ -35,7 +35,7 @@ public class PluginWebSocketConnectionTests
 		// so advancing the fake clock here is deterministic and needs no real wait.
 		clock.Advance(ProtocolTimeouts.DefaultRequest);
 
-		Assert.ThrowsAsync<OperationCanceledException>(async () => await sendTask);
+		await Assert.ThrowsAsync<OperationCanceledException>(async () => await sendTask);
 		Assert.That(pair.Host.State, Is.EqualTo(WebSocketState.Aborted));
 	}
 

@@ -8,11 +8,11 @@ namespace MacroDeck.Sdk.Tests.UnitTests.Variables;
 public class VariableApiHistoryCompatibilityTests
 {
 	[Test]
-	public void History_on_an_api_written_before_it_is_reported_as_unsupported()
+	public async Task History_on_an_api_written_before_it_is_reported_as_unsupported()
 	{
 		IVariableApi api = new VariableApiWrittenBeforeHistory();
 
-		var exception = Assert.ThrowsAsync<VariableHistoryException>(() => api.OpenHistoryAsync("viewer_count", 40));
+		var exception = await Assert.ThrowsAsync<VariableHistoryException>(() => api.OpenHistoryAsync("viewer_count", 40));
 
 		Assert.That(exception!.ErrorCode, Is.EqualTo(VariableHistoryErrorCode.Unsupported));
 	}

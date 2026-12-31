@@ -39,12 +39,12 @@ internal sealed class AdGuardHomeClientTests
 	[TestCase(HttpStatusCode.NotFound, AdGuardHomeConnection.Incompatible)]
 	[TestCase(HttpStatusCode.UnsupportedMediaType, AdGuardHomeConnection.Incompatible)]
 	[TestCase(HttpStatusCode.InternalServerError, AdGuardHomeConnection.Unreachable)]
-	public void Http_failures_are_classified(HttpStatusCode status, AdGuardHomeConnection expected)
+	public async Task Http_failures_are_classified(HttpStatusCode status, AdGuardHomeConnection expected)
 	{
 		var handler = new RoutingHandler { ["GET /control/status"] = (status, "nope") };
 
 		var exception
-			= Assert.ThrowsAsync<AdGuardHomeException>(() => Client(handler).GetStatusAsync(CancellationToken.None));
+			= await Assert.ThrowsAsync<AdGuardHomeException>(() => Client(handler).GetStatusAsync(CancellationToken.None));
 
 		Assert.That(exception!.Failure, Is.EqualTo(expected));
 	}
@@ -52,24 +52,24 @@ internal sealed class AdGuardHomeClientTests
 	[TestCase("<html>login</html>")]
 	[TestCase("""{"running":true}""")]
 	[TestCase("""{"protection_enabled":"yes","running":true,"version":"x"}""")]
-	public void A_response_that_is_not_the_adguard_api_is_incompatible(string body)
+	public async Task A_response_that_is_not_the_adguard_api_is_incompatible(string body)
 	{
 		var handler = new RoutingHandler { ["GET /control/status"] = (HttpStatusCode.OK, body) };
 
 		var exception
-			= Assert.ThrowsAsync<AdGuardHomeException>(() => Client(handler).GetStatusAsync(CancellationToken.None));
+			= await Assert.ThrowsAsync<AdGuardHomeException>(() => Client(handler).GetStatusAsync(CancellationToken.None));
 
 		Assert.That(exception!.Failure, Is.EqualTo(AdGuardHomeConnection.Incompatible));
 	}
 
 	[Test]
-	public void A_server_that_never_answers_times_out()
+	public async Task A_server_that_never_answers_times_out()
 	{
 		var client = new AdGuardHomeClient(Settings(),
 			new HttpClient(new RoutingHandler { NeverAnswers = true }),
 			TimeSpan.FromMilliseconds(50));
 
-		var exception = Assert.ThrowsAsync<AdGuardHomeException>(() => client.GetStatusAsync(CancellationToken.None));
+		var exception = await Assert.ThrowsAsync<AdGuardHomeException>(() => client.GetStatusAsync(CancellationToken.None));
 
 		Assert.That(exception!.Failure, Is.EqualTo(AdGuardHomeConnection.Timeout));
 	}
@@ -148,11 +148,11 @@ internal sealed class AdGuardHomeClientTests
 	}
 
 	[Test]
-	public void An_unsupported_command_endpoint_is_incompatible()
+	public async Task An_unsupported_command_endpoint_is_incompatible()
 	{
 		var handler = new RoutingHandler { ["POST /control/protection"] = (HttpStatusCode.MethodNotAllowed, "") };
 
-		var exception = Assert.ThrowsAsync<AdGuardHomeException>(() =>
+		var exception = await Assert.ThrowsAsync<AdGuardHomeException>(() =>
 			Client(handler).SetProtectionAsync(true, null, CancellationToken.None));
 
 		Assert.That(exception!.Failure, Is.EqualTo(AdGuardHomeConnection.Incompatible));

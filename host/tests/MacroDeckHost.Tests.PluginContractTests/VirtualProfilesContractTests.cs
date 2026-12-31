@@ -158,7 +158,7 @@ internal sealed class VirtualProfilesContractTests : CapabilityContractFixture
 
 		Time.Advance(ProtocolTimeouts.CapabilityInvoke);
 
-		Assert.DoesNotThrowAsync(async () => await interactionTask);
+		await Assert.DoesNotThrowAsync(async () => await interactionTask);
 	}
 
 	[Test]
@@ -174,7 +174,7 @@ internal sealed class VirtualProfilesContractTests : CapabilityContractFixture
 		Disconnect();
 
 		var provider = (IProfileProvider)integration;
-		Assert.DoesNotThrowAsync(async ()
+		await Assert.DoesNotThrowAsync(async ()
 			=> await provider.HandleWidgetInteractionAsync(string.Empty,
 				"main",
 				"play",
@@ -200,7 +200,7 @@ internal sealed class VirtualProfilesContractTests : CapabilityContractFixture
 
 		await cts.CancelAsync();
 
-		Assert.CatchAsync<OperationCanceledException>(async () => await invokeTask);
+		await Assert.CatchAsync<OperationCanceledException>(async () => await invokeTask);
 		Assert.That(Link.SentByHost.Any(envelope => envelope.Type == MessageTypes.CapabilityCancel), Is.True);
 	}
 
@@ -214,7 +214,7 @@ internal sealed class VirtualProfilesContractTests : CapabilityContractFixture
 			[Provider()],
 			[CapabilityKinds.VirtualProfiles]);
 
-		var exception = Assert.CatchAsync<RemoteCapabilityException>(async () => await InvokeRawAsync(
+		var exception = await Assert.CatchAsync<RemoteCapabilityException>(async () => await InvokeRawAsync(
 			CapabilityKinds.VirtualProfiles,
 			ProviderCapabilityId.LocalId,
 			CapabilityOperations.VirtualProfiles.WidgetInteraction,
@@ -238,11 +238,11 @@ internal sealed class VirtualProfilesContractTests : CapabilityContractFixture
 			[Provider()],
 			[CapabilityKinds.VirtualProfiles]);
 
-		var unknownLocalId = Assert.CatchAsync<RemoteCapabilityException>(async () => await InvokeRawAsync(
+		var unknownLocalId = await Assert.CatchAsync<RemoteCapabilityException>(async () => await InvokeRawAsync(
 			CapabilityKinds.VirtualProfiles,
 			"nope",
 			CapabilityOperations.VirtualProfiles.Profiles));
-		var unknownOperation = Assert.CatchAsync<RemoteCapabilityException>(async () => await InvokeRawAsync(
+		var unknownOperation = await Assert.CatchAsync<RemoteCapabilityException>(async () => await InvokeRawAsync(
 			CapabilityKinds.VirtualProfiles,
 			ProviderCapabilityId.LocalId,
 			"rewind"));

@@ -30,7 +30,7 @@ internal sealed class BackgroundServiceFailureTests
 		await host.StartAsync();
 		try
 		{
-			Assert.ThrowsAsync<InvalidOperationException>(() => failing.ExecuteTask!);
+			await Assert.ThrowsAsync<InvalidOperationException>(() => failing.ExecuteTask!);
 
 			await Task.WhenAny(Task.Delay(Timeout.Infinite, lifetime.ApplicationStopping),
 				Task.Delay(TimeSpan.FromSeconds(2)));

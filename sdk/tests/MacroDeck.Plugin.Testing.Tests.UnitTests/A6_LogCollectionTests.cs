@@ -38,7 +38,7 @@ public class A6LogCollectionTests
 		Assert.Multiple(() =>
 		{
 			Assert.That(atLeastWarning, Has.Count.EqualTo(2));
-			Assert.That(atLeastWarning, Has.None.Matches<CollectedLogEvent>(e => e.Level == LogLevels.Information));
+			Assert.That(atLeastWarning, Has.None.Matches<CollectedLogEvent>(e => e!.Level == LogLevels.Information));
 		});
 
 		var berlin = harness.Logs.WithProperty("Location", "Berlin");
@@ -80,7 +80,7 @@ public class A6LogCollectionTests
 		{
 		});
 
-		var exception = Assert.ThrowsAsync<PluginTestTimeoutException>(async () => await harness.Logs.WaitForAsync(
+		var exception = await Assert.ThrowsAsync<PluginTestTimeoutException>(async () => await harness.Logs.WaitForAsync(
 			logEvent => logEvent.Message.Contains("never going to appear", StringComparison.Ordinal),
 			TimeSpan.FromMilliseconds(150)));
 

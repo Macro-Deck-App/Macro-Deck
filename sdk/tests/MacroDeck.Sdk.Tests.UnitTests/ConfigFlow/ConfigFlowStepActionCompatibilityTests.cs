@@ -12,10 +12,10 @@ public class ConfigFlowStepActionCompatibilityTests
 
 		var start = await flow.StartAsync(null!, CancellationToken.None);
 
-		Assert.Multiple(() =>
+		await Assert.MultipleAsync(async () =>
 		{
 			Assert.That(start.NextStep!.Actions, Is.Empty);
-			Assert.ThrowsAsync<NotSupportedException>(() => flow.RunActionAsync("step",
+			await Assert.ThrowsAsync<NotSupportedException>(() => flow.RunActionAsync("step",
 				"rescan",
 				new Dictionary<string, object?>(),
 				null!,

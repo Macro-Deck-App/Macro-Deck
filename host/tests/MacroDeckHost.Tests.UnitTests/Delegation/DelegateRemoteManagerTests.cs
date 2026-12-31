@@ -76,7 +76,7 @@ internal sealed class DelegateRemoteManagerTests
 		_client.For(baseUrl).Password = "rotated-elsewhere";
 
 		ActionResult result = null!;
-		Assert.DoesNotThrowAsync(async () => result = await RunAction("script-1"));
+		await Assert.DoesNotThrowAsync(async () => result = await RunAction("script-1"));
 
 		Assert.Multiple(() =>
 		{

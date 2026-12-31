@@ -51,22 +51,22 @@ internal sealed class YouTubeOAuthClientTests
 	}
 
 	[Test]
-	public void A_device_request_rate_limit_is_transient()
+	public async Task A_device_request_rate_limit_is_transient()
 	{
 		_handler.Enqueue(HttpStatusCode.Forbidden,
 			"""{"error_code":"rate_limit_exceeded","error":"rate_limit_exceeded"}""");
 
-		Assert.ThrowsAsync<YouTubeOAuthTransientException>(() =>
+		await Assert.ThrowsAsync<YouTubeOAuthTransientException>(() =>
 			_client.RequestDeviceCodeAsync("client-id", CancellationToken.None));
 	}
 
 	[Test]
-	public void A_device_request_for_an_unknown_client_is_rejected()
+	public async Task A_device_request_for_an_unknown_client_is_rejected()
 	{
 		_handler.Enqueue(HttpStatusCode.Unauthorized,
 			"""{"error":"invalid_client","error_description":"The OAuth client was not found."}""");
 
-		var error = Assert.ThrowsAsync<YouTubeOAuthRejectedException>(() =>
+		var error = await Assert.ThrowsAsync<YouTubeOAuthRejectedException>(() =>
 			_client.RequestDeviceCodeAsync("client-id", CancellationToken.None));
 
 		Assert.That(error!.ErrorCode, Is.EqualTo("invalid_client"));
@@ -129,20 +129,20 @@ internal sealed class YouTubeOAuthClientTests
 	[TestCase(HttpStatusCode.InternalServerError)]
 	[TestCase(HttpStatusCode.ServiceUnavailable)]
 	[TestCase(HttpStatusCode.TooManyRequests)]
-	public void A_server_side_poll_failure_is_transient(HttpStatusCode status)
+	public async Task A_server_side_poll_failure_is_transient(HttpStatusCode status)
 	{
 		_handler.Enqueue(status, string.Empty);
 
-		Assert.ThrowsAsync<YouTubeOAuthTransientException>(() =>
+		await Assert.ThrowsAsync<YouTubeOAuthTransientException>(() =>
 			_client.PollTokenAsync("client-id", "secret", "device-code", CancellationToken.None));
 	}
 
 	[Test]
-	public void An_unreachable_google_is_transient()
+	public async Task An_unreachable_google_is_transient()
 	{
 		_handler.EnqueueFailure(new HttpRequestException("no route"));
 
-		Assert.ThrowsAsync<YouTubeOAuthTransientException>(() =>
+		await Assert.ThrowsAsync<YouTubeOAuthTransientException>(() =>
 			_client.PollTokenAsync("client-id", "secret", "device-code", CancellationToken.None));
 	}
 
@@ -181,11 +181,11 @@ internal sealed class YouTubeOAuthClientTests
 
 	[TestCase(HttpStatusCode.BadRequest, "invalid_grant")]
 	[TestCase(HttpStatusCode.Unauthorized, "invalid_client")]
-	public void A_dead_refresh_token_or_client_is_rejected(HttpStatusCode status, string code)
+	public async Task A_dead_refresh_token_or_client_is_rejected(HttpStatusCode status, string code)
 	{
 		_handler.Enqueue(status, $$"""{"error":"{{code}}","error_description":"Token has been expired or revoked."}""");
 
-		var error = Assert.ThrowsAsync<YouTubeOAuthRejectedException>(() =>
+		var error = await Assert.ThrowsAsync<YouTubeOAuthRejectedException>(() =>
 			_client.RefreshAsync("client-id", "secret", "1//old", CancellationToken.None));
 
 		Assert.That(error!.ErrorCode, Is.EqualTo(code));
@@ -194,20 +194,20 @@ internal sealed class YouTubeOAuthClientTests
 	[TestCase(HttpStatusCode.InternalServerError)]
 	[TestCase(HttpStatusCode.BadGateway)]
 	[TestCase(HttpStatusCode.TooManyRequests)]
-	public void A_server_side_refresh_failure_is_transient(HttpStatusCode status)
+	public async Task A_server_side_refresh_failure_is_transient(HttpStatusCode status)
 	{
 		_handler.Enqueue(status, "<html>oops</html>");
 
-		Assert.ThrowsAsync<YouTubeOAuthTransientException>(() =>
+		await Assert.ThrowsAsync<YouTubeOAuthTransientException>(() =>
 			_client.RefreshAsync("client-id", "secret", "1//old", CancellationToken.None));
 	}
 
 	[Test]
-	public void An_unreachable_google_during_refresh_is_transient()
+	public async Task An_unreachable_google_during_refresh_is_transient()
 	{
 		_handler.EnqueueFailure(new HttpRequestException("no route"));
 
-		Assert.ThrowsAsync<YouTubeOAuthTransientException>(() =>
+		await Assert.ThrowsAsync<YouTubeOAuthTransientException>(() =>
 			_client.RefreshAsync("client-id", "secret", "1//old", CancellationToken.None));
 	}
 }

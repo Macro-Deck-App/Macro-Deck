@@ -18,22 +18,22 @@ internal sealed class RemoteUiSessionPointerMoveTests
 
 	[TestCase(ProtocolErrorCodes.RateLimited)]
 	[TestCase(ProtocolErrorCodes.Timeout)]
-	public void A_busy_or_slow_plugin_drops_a_pointer_move_instead_of_failing_the_session(string code)
+	public async Task A_busy_or_slow_plugin_drops_a_pointer_move_instead_of_failing_the_session(string code)
 	{
 		var provider = new RemoteUiSessionProvider("com.example.pad", new FailingInvoker(code));
 
-		Assert.DoesNotThrowAsync(() =>
+		await Assert.DoesNotThrowAsync(() =>
 			provider.DispatchEventAsync("s1", Command(UiComponentEvents.PointerMove), CancellationToken.None));
 	}
 
 	[TestCase(UiComponentEvents.PointerUp, ProtocolErrorCodes.RateLimited)]
 	[TestCase(UiComponentEvents.Press, ProtocolErrorCodes.Timeout)]
 	[TestCase(UiComponentEvents.PointerMove, ProtocolErrorCodes.QueueOverflow)]
-	public void Any_other_event_or_failure_still_reaches_the_broker(string name, string code)
+	public async Task Any_other_event_or_failure_still_reaches_the_broker(string name, string code)
 	{
 		var provider = new RemoteUiSessionProvider("com.example.pad", new FailingInvoker(code));
 
-		Assert.ThrowsAsync<RemoteCapabilityException>(() =>
+		await Assert.ThrowsAsync<RemoteCapabilityException>(() =>
 			provider.DispatchEventAsync("s1", Command(name), CancellationToken.None));
 	}
 

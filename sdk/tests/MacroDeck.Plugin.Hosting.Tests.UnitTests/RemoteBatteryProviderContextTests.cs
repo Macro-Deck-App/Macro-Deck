@@ -76,7 +76,7 @@ public class RemoteBatteryProviderContextTests
 			.. Enumerable.Range(0, BatteryLimits.MaxDevicesPerProvider).Select(index => Device($"d{index}"))
 		]);
 
-		Assert.DoesNotThrowAsync(() => _context.PublishAsync(Device("d0", 10)));
+		await Assert.DoesNotThrowAsync(() => _context.PublishAsync(Device("d0", 10)));
 	}
 
 	[Test]
@@ -194,7 +194,7 @@ public class RemoteBatteryProviderContextTests
 		await _context.PublishAsync(Device("a"));
 		_host.Failures.Enqueue(code);
 
-		Assert.DoesNotThrowAsync(() => _context.ResetAsync());
+		await Assert.DoesNotThrowAsync(() => _context.ResetAsync());
 
 		_state.RaiseConnected(true);
 		await Task.Delay(100);

@@ -67,7 +67,7 @@ public sealed class MacOsClipboardTests
 		var files = await _backend.ReadKindsAsync(CancellationToken.None);
 		await _backend.SetImageAsync(image, CancellationToken.None);
 		var picture = await _backend.ReadKindsAsync(CancellationToken.None);
-		var refused = Assert.ThrowsAsync<ClipboardException>(()
+		var refused = await Assert.ThrowsAsync<ClipboardException>(()
 			=> _backend.SetImageAsync(fake, CancellationToken.None));
 		await _backend.ClearAsync(CancellationToken.None);
 		var cleared = await _backend.ReadKindsAsync(CancellationToken.None);

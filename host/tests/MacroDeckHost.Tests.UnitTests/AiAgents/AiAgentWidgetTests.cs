@@ -335,7 +335,7 @@ public class AiAgentWidgetTests
 			Assert.That(Texts(Wide(widget)), Has.Some.Contains("25"));
 			Assert.That(Texts(Narrow(widget)),
 				Has.Some.Matches<string>(text
-					=> text.StartsWith('1') && text.EndsWith(" pages", StringComparison.Ordinal)));
+					=> text!.StartsWith('1') && text.EndsWith(" pages", StringComparison.Ordinal)));
 		});
 	}
 

@@ -16,11 +16,11 @@ public class UiPagesAndUploadsCompatibilityTests
 	}
 
 	[Test]
-	public void An_origin_written_before_uploads_reports_that_it_cannot_read_one()
+	public async Task An_origin_written_before_uploads_reports_that_it_cannot_read_one()
 	{
 		IUiEventOrigin origin = new OriginWrittenBeforeUploads();
 
-		Assert.ThrowsAsync<NotSupportedException>(() => origin.ReadUploadAsync("upload-1"));
+		await Assert.ThrowsAsync<NotSupportedException>(() => origin.ReadUploadAsync("upload-1"));
 	}
 
 	private sealed class ProviderWrittenBeforePages : IUiProvider

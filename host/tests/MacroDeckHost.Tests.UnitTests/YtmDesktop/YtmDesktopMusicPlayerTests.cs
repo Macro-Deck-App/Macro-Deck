@@ -198,7 +198,7 @@ internal sealed class YtmDesktopMusicPlayerTests
 	{
 		_api.CommandException = new YtmDesktopApiException("nope", HttpStatusCode.ServiceUnavailable);
 
-		Assert.DoesNotThrowAsync(async () => await _player.NextAsync());
+		await Assert.DoesNotThrowAsync(async () => await _player.NextAsync());
 		await Task.CompletedTask;
 	}
 

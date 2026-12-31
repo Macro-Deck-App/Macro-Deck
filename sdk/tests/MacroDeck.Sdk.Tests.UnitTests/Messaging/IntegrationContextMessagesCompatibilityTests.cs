@@ -13,12 +13,12 @@ namespace MacroDeck.Sdk.Tests.UnitTests.Messaging;
 public class IntegrationContextMessagesCompatibilityTests
 {
 	[Test]
-	public void A_context_written_before_the_message_channel_existed_still_builds_and_reports_it_unsupported()
+	public async Task A_context_written_before_the_message_channel_existed_still_builds_and_reports_it_unsupported()
 	{
 		IIntegrationContext context = new ContextWrittenBeforeMessaging();
 
 		var exception
-			= Assert.ThrowsAsync<MessageChannelException>(() => context.Messages.PublishAsync("obs.scene.changed"));
+			= await Assert.ThrowsAsync<MessageChannelException>(() => context.Messages.PublishAsync("obs.scene.changed"));
 
 		Assert.That(exception!.ErrorCode, Is.EqualTo(MessageChannelErrorCode.Unsupported));
 	}

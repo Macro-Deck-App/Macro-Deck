@@ -45,7 +45,7 @@ public class A29MessagingFakeTests
 		channel.RespondTo("lights.state", _ => Json("on"));
 
 		var reply = await channel.RequestAsync("lights.state");
-		var exception = Assert.ThrowsAsync<MessageChannelException>(() => channel.SendAsync("lights.toggle"));
+		var exception = await Assert.ThrowsAsync<MessageChannelException>(() => channel.SendAsync("lights.toggle"));
 
 		Assert.Multiple(() =>
 		{

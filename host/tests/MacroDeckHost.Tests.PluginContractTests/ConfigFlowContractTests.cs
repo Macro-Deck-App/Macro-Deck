@@ -203,7 +203,7 @@ internal sealed class ConfigFlowContractTests : CapabilityContractFixture
 		var context = new TestConfigFlowContext();
 		var start = await flow.StartAsync(context, CancellationToken.None);
 
-		var exception = Assert.CatchAsync<RemoteCapabilityException>(async () => await flow.RunActionAsync("step",
+		var exception = await Assert.CatchAsync<RemoteCapabilityException>(async () => await flow.RunActionAsync("step",
 			"rescan",
 			new Dictionary<string, object?>(),
 			context,
@@ -313,7 +313,7 @@ internal sealed class ConfigFlowContractTests : CapabilityContractFixture
 		await flow.StartAsync(context, CancellationToken.None);
 		await ((IAsyncDisposable)flow).DisposeAsync();
 
-		var exception = Assert.CatchAsync<RemoteCapabilityException>(async ()
+		var exception = await Assert.CatchAsync<RemoteCapabilityException>(async ()
 			=> await flow.SubmitAsync("step", new Dictionary<string, object?>(), context, CancellationToken.None));
 		Assert.That(exception!.Code, Is.EqualTo(ProtocolErrorCodes.CapabilityUnavailable));
 	}
@@ -341,7 +341,7 @@ internal sealed class ConfigFlowContractTests : CapabilityContractFixture
 			ProviderCapabilityId.LocalId,
 			CapabilityOperations.ConfigFlow.Describe);
 
-		var exception = Assert.CatchAsync<RemoteCapabilityException>(async ()
+		var exception = await Assert.CatchAsync<RemoteCapabilityException>(async ()
 			=> await flow.SubmitAsync("step", new Dictionary<string, object?>(), context, CancellationToken.None));
 		Assert.That(exception!.Code, Is.EqualTo(ProtocolErrorCodes.CapabilityUnavailable));
 	}
@@ -363,7 +363,7 @@ internal sealed class ConfigFlowContractTests : CapabilityContractFixture
 		var startTask = flow.StartAsync(new TestConfigFlowContext(), CancellationToken.None);
 		Time.Advance(ProtocolTimeouts.CapabilityInvoke);
 
-		var exception = Assert.CatchAsync<RemoteCapabilityException>(async () => await startTask);
+		var exception = await Assert.CatchAsync<RemoteCapabilityException>(async () => await startTask);
 		Assert.That(exception!.Code, Is.EqualTo(ProtocolErrorCodes.Timeout));
 	}
 
@@ -390,7 +390,7 @@ internal sealed class ConfigFlowContractTests : CapabilityContractFixture
 
 		Disconnect();
 
-		var exception = Assert.CatchAsync<RemoteCapabilityException>(async ()
+		var exception = await Assert.CatchAsync<RemoteCapabilityException>(async ()
 			=> await flow.StartAsync(new TestConfigFlowContext(), CancellationToken.None));
 		Assert.That(exception!.Code, Is.EqualTo(ProtocolErrorCodes.CapabilityUnavailable));
 	}
@@ -415,7 +415,7 @@ internal sealed class ConfigFlowContractTests : CapabilityContractFixture
 
 		await cts.CancelAsync();
 
-		Assert.CatchAsync<OperationCanceledException>(async () => await invokeTask);
+		await Assert.CatchAsync<OperationCanceledException>(async () => await invokeTask);
 		Assert.That(Link.SentByHost.Any(envelope => envelope.Type == MessageTypes.CapabilityCancel), Is.True);
 	}
 
@@ -429,7 +429,7 @@ internal sealed class ConfigFlowContractTests : CapabilityContractFixture
 			[Provider()],
 			[CapabilityKinds.ConfigFlow]);
 
-		var exception = Assert.CatchAsync<RemoteCapabilityException>(async () => await InvokeRawAsync(
+		var exception = await Assert.CatchAsync<RemoteCapabilityException>(async () => await InvokeRawAsync(
 			CapabilityKinds.ConfigFlow,
 			ProviderCapabilityId.LocalId,
 			CapabilityOperations.ConfigFlow.FlowStart,
@@ -453,12 +453,12 @@ internal sealed class ConfigFlowContractTests : CapabilityContractFixture
 			[Provider()],
 			[CapabilityKinds.ConfigFlow]);
 
-		var unknownLocalId = Assert.CatchAsync<RemoteCapabilityException>(async () => await InvokeRawAsync(
+		var unknownLocalId = await Assert.CatchAsync<RemoteCapabilityException>(async () => await InvokeRawAsync(
 			CapabilityKinds.ConfigFlow,
 			"nope",
 			CapabilityOperations.ConfigFlow.FlowAbandon,
 			new { sessionId = "session-1" }));
-		var unknownOperation = Assert.CatchAsync<RemoteCapabilityException>(async () => await InvokeRawAsync(
+		var unknownOperation = await Assert.CatchAsync<RemoteCapabilityException>(async () => await InvokeRawAsync(
 			CapabilityKinds.ConfigFlow,
 			ProviderCapabilityId.LocalId,
 			"rewind",

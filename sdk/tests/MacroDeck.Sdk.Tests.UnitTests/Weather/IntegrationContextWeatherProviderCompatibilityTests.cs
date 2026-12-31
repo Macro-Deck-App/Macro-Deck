@@ -12,11 +12,11 @@ namespace MacroDeck.Sdk.Tests.UnitTests.Weather;
 public class IntegrationContextWeatherProviderCompatibilityTests
 {
 	[Test]
-	public void A_context_written_before_weather_notices_existed_still_builds_and_ignores_them()
+	public async Task A_context_written_before_weather_notices_existed_still_builds_and_ignores_them()
 	{
 		IIntegrationContext context = new ContextWrittenBeforeWeatherNotices();
 
-		Assert.DoesNotThrowAsync(() => context.WeatherProvider.NotifySnapshotsChangedAsync());
+		await Assert.DoesNotThrowAsync(() => context.WeatherProvider.NotifySnapshotsChangedAsync());
 	}
 
 	private sealed class ContextWrittenBeforeWeatherNotices : IIntegrationContext

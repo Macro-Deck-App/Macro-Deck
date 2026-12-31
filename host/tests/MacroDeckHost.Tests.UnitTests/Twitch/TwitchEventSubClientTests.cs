@@ -145,12 +145,12 @@ internal sealed class TwitchEventSubClientTests
 	}
 
 	[Test]
-	public void A_socket_that_dies_before_the_welcome_fails_the_connect()
+	public async Task A_socket_that_dies_before_the_welcome_fails_the_connect()
 	{
 		var connect = _client.ConnectAsync(_endpoint, CancellationToken.None);
 		_pair.Break();
 
-		Assert.ThrowsAsync<TwitchEventSubException>(async () => await connect.WaitAsync(TimeSpan.FromSeconds(5)));
+		await Assert.ThrowsAsync<TwitchEventSubException>(async () => await connect.WaitAsync(TimeSpan.FromSeconds(5)));
 	}
 
 	[Test]
@@ -158,7 +158,7 @@ internal sealed class TwitchEventSubClientTests
 	{
 		await ConnectAsync();
 
-		Assert.ThrowsAsync<InvalidOperationException>(() => _client.ConnectAsync(_endpoint, CancellationToken.None));
+		await Assert.ThrowsAsync<InvalidOperationException>(() => _client.ConnectAsync(_endpoint, CancellationToken.None));
 	}
 
 	private async Task ConnectAsync()

@@ -128,14 +128,14 @@ public class RemoteVariableSinkTests
 	/// logged rather than propagate out of either member.
 	/// </summary>
 	[Test]
-	public void A_transport_failure_does_not_propagate_out_of_publish()
+	public async Task A_transport_failure_does_not_propagate_out_of_publish()
 	{
 		var invoker = new ThrowingInvoker();
 		var sink = Sink(invoker, Subscribed("a"));
 
-		Assert.DoesNotThrowAsync(async () =>
+		await Assert.DoesNotThrowAsync(async () =>
 			await sink.PublishAsync([VariableValue.Of("a", "on")], CancellationToken.None));
-		Assert.DoesNotThrowAsync(async () => await sink.InvalidateCatalogAsync(CancellationToken.None));
+		await Assert.DoesNotThrowAsync(async () => await sink.InvalidateCatalogAsync(CancellationToken.None));
 	}
 
 	private static IReadOnlyList<string> SentIds(RecordedCall call)

@@ -63,11 +63,11 @@ internal sealed class JellyfinClientTests
 	}
 
 	[Test]
-	public void A_rejected_token_is_reported_as_an_authentication_failure()
+	public async Task A_rejected_token_is_reported_as_an_authentication_failure()
 	{
 		var client = Client(new RecordingHandler(string.Empty, HttpStatusCode.Unauthorized));
 
-		Assert.ThrowsAsync<JellyfinAuthenticationException>(() => client.GetSessionsAsync(CancellationToken.None));
+		await Assert.ThrowsAsync<JellyfinAuthenticationException>(() => client.GetSessionsAsync(CancellationToken.None));
 	}
 
 	[Test]
@@ -129,7 +129,7 @@ internal sealed class JellyfinClientTests
 		await pair.ReceiveAsync();
 		await pair.SendAsync("""{"MessageType":"ForceKeepAlive","Data":60}""");
 
-		Assert.ThrowsAsync<JellyfinSocketException>(async () => await run.WaitAsync(TimeSpan.FromSeconds(5)));
+		await Assert.ThrowsAsync<JellyfinSocketException>(async () => await run.WaitAsync(TimeSpan.FromSeconds(5)));
 	}
 
 	private static JellyfinClient Client(RecordingHandler handler, string baseUrl = "http://media.local:8096")

@@ -104,8 +104,8 @@ public class PluginHostBuilderManifestTests
 
 		Assert.Multiple(() =>
 		{
-			Assert.That(exception!.Problems, Has.One.Matches<string>(problem => problem.Contains("name")));
-			Assert.That(exception!.Problems, Has.One.Matches<string>(problem => problem.Contains("version")));
+			Assert.That(exception!.Problems, Has.One.Matches<string>(problem => problem!.Contains("name")));
+			Assert.That(exception!.Problems, Has.One.Matches<string>(problem => problem!.Contains("version")));
 		});
 	}
 
@@ -285,7 +285,7 @@ public class PluginHostBuilderManifestTests
 				  """)
 			.Build());
 
-		Assert.That(exception!.Problems, Has.One.Matches<string>(problem => problem.Contains("128")));
+		Assert.That(exception!.Problems, Has.One.Matches<string>(problem => problem!.Contains("128")));
 	}
 
 	[Test]
@@ -301,7 +301,7 @@ public class PluginHostBuilderManifestTests
 				""")
 			.Build());
 
-		Assert.That(exception!.Problems, Has.One.Matches<string>(problem => problem.Contains("control character")));
+		Assert.That(exception!.Problems, Has.One.Matches<string>(problem => problem!.Contains("control character")));
 	}
 
 	[Test]

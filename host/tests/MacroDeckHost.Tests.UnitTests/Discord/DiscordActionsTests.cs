@@ -215,7 +215,7 @@ internal sealed class DiscordActionsTests
 		var action = DiscordActions.Create(() => connection, new StubWebhookClient())
 			.Single(a => a.Id == "noise-suppression");
 
-		Assert.DoesNotThrowAsync(() => action.CreateExecutor().ExecuteAsync(Context()));
+		await Assert.DoesNotThrowAsync(() => action.CreateExecutor().ExecuteAsync(Context()));
 	}
 
 	[Test]

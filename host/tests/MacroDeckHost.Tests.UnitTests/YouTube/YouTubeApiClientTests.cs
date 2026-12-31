@@ -262,11 +262,11 @@ internal sealed class YouTubeApiClientTests
 	}
 
 	[Test]
-	public void A_quota_exceeded_answer_is_reported_and_pauses_the_budget()
+	public async Task A_quota_exceeded_answer_is_reported_and_pauses_the_budget()
 	{
 		_handler.Enqueue(HttpStatusCode.Forbidden, QuotaExceededBody);
 
-		var error = Assert.ThrowsAsync<YouTubeApiException>(() =>
+		var error = await Assert.ThrowsAsync<YouTubeApiException>(() =>
 			_client.ListBroadcastsAsync(YouTubeBroadcastStatus.Active, CancellationToken.None));
 
 		Assert.Multiple(() =>
@@ -294,12 +294,12 @@ internal sealed class YouTubeApiClientTests
 
 	[TestCase("rateLimitExceeded")]
 	[TestCase("userRequestsExceedRateLimit")]
-	public void A_rate_limit_is_not_an_exhausted_quota(string reason)
+	public async Task A_rate_limit_is_not_an_exhausted_quota(string reason)
 	{
 		_handler.Enqueue(HttpStatusCode.Forbidden,
 			$$$"""{"error":{"code":403,"message":"slow","errors":[{"domain":"youtube.api","reason":"{{{reason}}}"}]}}""");
 
-		var error = Assert.ThrowsAsync<YouTubeApiException>(() =>
+		var error = await Assert.ThrowsAsync<YouTubeApiException>(() =>
 			_client.ListChatMessagesAsync("chat", null, CancellationToken.None));
 
 		Assert.Multiple(() =>
@@ -327,13 +327,13 @@ internal sealed class YouTubeApiClientTests
 	}
 
 	[Test]
-	public void A_token_refused_after_the_refresh_is_not_retried_again()
+	public async Task A_token_refused_after_the_refresh_is_not_retried_again()
 	{
 		const string unauthorized
 			= """{"error":{"code":401,"message":"Invalid Credentials","status":"UNAUTHENTICATED"}}""";
 		_handler.Enqueue(HttpStatusCode.Unauthorized, unauthorized).Enqueue(HttpStatusCode.Unauthorized, unauthorized);
 
-		var error = Assert.ThrowsAsync<YouTubeApiException>(() =>
+		var error = await Assert.ThrowsAsync<YouTubeApiException>(() =>
 			_client.ListBroadcastsAsync(YouTubeBroadcastStatus.Active, CancellationToken.None));
 
 		Assert.Multiple(() =>
@@ -346,20 +346,20 @@ internal sealed class YouTubeApiClientTests
 
 	[TestCase(HttpStatusCode.InternalServerError)]
 	[TestCase(HttpStatusCode.ServiceUnavailable)]
-	public void A_server_error_is_transient(HttpStatusCode status)
+	public async Task A_server_error_is_transient(HttpStatusCode status)
 	{
 		_handler.Enqueue(status, string.Empty);
 
-		Assert.ThrowsAsync<YouTubeTransientException>(() =>
+		await Assert.ThrowsAsync<YouTubeTransientException>(() =>
 			_client.GetVideoAsync("v1", CancellationToken.None));
 	}
 
 	[Test]
-	public void An_unreachable_api_is_transient()
+	public async Task An_unreachable_api_is_transient()
 	{
 		_handler.EnqueueFailure(new HttpRequestException("no route"));
 
-		Assert.ThrowsAsync<YouTubeTransientException>(() =>
+		await Assert.ThrowsAsync<YouTubeTransientException>(() =>
 			_client.GetMyChannelAsync(CancellationToken.None));
 	}
 

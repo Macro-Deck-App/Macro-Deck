@@ -349,14 +349,14 @@ internal sealed partial class CompanionLicenseServiceTests
 	}
 
 	[Test]
-	public void A_sync_from_a_token_without_a_device_claim_is_refused()
+	public async Task A_sync_from_a_token_without_a_device_claim_is_refused()
 	{
 		var fixture = new Fixture();
 		using var dispatcher = CompanionStateAndActionsTests.Dispatcher(fixture.Harness,
 			new ClaimsPrincipal(new ClaimsIdentity([], "test")),
 			fixture.Service);
 
-		var refusal = Assert.ThrowsAsync<UiWebSocketDispatchException>(async () =>
+		var refusal = await Assert.ThrowsAsync<UiWebSocketDispatchException>(async () =>
 			await dispatcher.DispatchAsync("SyncCompanionLicense",
 				CompanionStateAndActionsTests.Payload(new { trialDeviceId = "device-a", trialStarted = true }),
 				CancellationToken.None));
