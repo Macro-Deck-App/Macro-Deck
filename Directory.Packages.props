@@ -43,9 +43,9 @@
     <PackageVersion Include="SkiaSharp.Skottie" Version="3.119.4" />
     <PackageVersion Include="Svg.Skia" Version="5.1.1" />
     <PackageVersion Include="Serilog" Version="4.4.1" />
-    <PackageVersion Include="Serilog.Extensions.Hosting" Version="10.0.0" />
+    <PackageVersion Include="Serilog.Extensions.Hosting" Version="11.0.1" />
     <PackageVersion Include="Serilog.Sinks.Console" Version="6.1.1" />
-    <PackageVersion Include="Serilog.Sinks.File" Version="7.0.0" />
+    <PackageVersion Include="Serilog.Sinks.File" Version="8.0.0" />
     <!-- macrodeck-plugin CLI (sdk/src/MacroDeck.Plugin.Cli). 2.0.11 is the current GA release - the
          betas this repository does not target have a materially different SetAction/Option<T> API. -->
     <PackageVersion Include="System.CommandLine" Version="2.0.15" />
