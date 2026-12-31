@@ -224,12 +224,12 @@ Serilog
 
 Serilog.Extensions.Hosting
   License: Apache-2.0
-  URL: https://github.com/serilog/serilog-extensions-hosting
+  URL: https://github.com/serilog/serilog/tree/main/src/Serilog.Extensions.Hosting
   Texts: [21]
 
 Serilog.Extensions.Logging
   License: Apache-2.0
-  URL: https://github.com/serilog/serilog-extensions-logging
+  URL: https://github.com/serilog/serilog/tree/main/src/Serilog.Extensions.Logging
   Texts: [21]
 
 Serilog.Sinks.Console
@@ -239,7 +239,7 @@ Serilog.Sinks.Console
 
 Serilog.Sinks.File
   License: Apache-2.0
-  URL: https://github.com/serilog/serilog-sinks-file
+  URL: https://github.com/serilog/serilog/tree/main/src/Serilog.Sinks.File
   Texts: [22]
 
 ShimSkiaSharp
