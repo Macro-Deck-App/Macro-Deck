@@ -206,8 +206,9 @@ public class IconProcessingBackgroundServiceTests
 		var batchId = result.Data!.Id;
 
 		await _service.StartAsync(CancellationToken.None);
-		await WaitUntil(()
-			=> _harness.BatchTracker.Get(batchId) is null && _harness.Cache.GetIconsByBatchId(batchId).All(IsTerminal));
+		await WaitUntil(() => _harness.BatchTracker.Get(batchId) is null
+			&& _harness.Cache.GetIconsByBatchId(batchId).All(IsTerminal)
+			&& _harness.Storage.EnumerateStagedBatchIds().Count == 0);
 
 		var icons = _harness.Cache.GetIconsByPackId(pack.Id);
 		var play = icons.Single(icon => icon.OriginalFileName == "icons.zip/media/play.png");

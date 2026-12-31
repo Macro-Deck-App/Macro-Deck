@@ -150,11 +150,10 @@ internal sealed class AiAgentVariablePublisherTests
 	[Test]
 	public async Task Open_requests_and_sessions_are_counted_per_agent_and_across_all_agents()
 	{
-		await WaitUntil(() => ValueOf(Agent("codex", CodexId, "open_questions")) is 1m);
-
+		// The publisher can write several snapshots while the hub catches up, so the first counts can be partial.
 		await Assert.MultipleAsync(() =>
 		{
-			Assert.That(Counts(suffix => $"ai_agents_{suffix}"),
+			Assert.That(() => Counts(suffix => $"ai_agents_{suffix}"),
 				Is.EquivalentTo(new Dictionary<string, object?>
 				{
 					["open_requests"] = 5m,
@@ -162,8 +161,8 @@ internal sealed class AiAgentVariablePublisherTests
 					["open_questions"] = 2m,
 					["running_sessions"] = 2m,
 					["waiting_sessions"] = 1m
-				}));
-			Assert.That(Counts(suffix => Agent("claude_code", ClaudeId, suffix)),
+				}).After(5000, 10));
+			Assert.That(() => Counts(suffix => Agent("claude_code", ClaudeId, suffix)),
 				Is.EquivalentTo(new Dictionary<string, object?>
 				{
 					["open_requests"] = 4m,
@@ -171,7 +170,7 @@ internal sealed class AiAgentVariablePublisherTests
 					["open_questions"] = 1m,
 					["running_sessions"] = 1m,
 					["waiting_sessions"] = 1m
-				}));
+				}).After(5000, 10));
 			Assert.That(Variable(Agent("claude_code", ClaudeId, "open_requests"))!.OwnerIntegrationId,
 				Is.EqualTo(ClaudeId));
 			Assert.That(Variable("ai_agents_open_requests")!.OwnerIntegrationId,

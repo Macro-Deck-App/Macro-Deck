@@ -151,6 +151,8 @@ internal sealed class UiPageAndUploadTests : UiSessionFixture
 	{
 		var sessionId = await OpenPageAsync();
 		Attach(sessionId, "connection-1", string.Empty);
+		// Advancing the clock past the provider timeout ends a session that still waits for its first tree.
+		await WaitForMessagesAsync("connection-1", 1, "The page never received its tree.");
 		var upload = _uploads.Add(sessionId, "editor", string.Empty, "x"u8.ToArray()).Upload!;
 
 		Time.Advance(TimeSpan.FromMinutes(5) - TimeSpan.FromSeconds(1));

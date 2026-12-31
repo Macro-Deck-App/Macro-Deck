@@ -2743,12 +2743,16 @@ mod tests {
 
     #[test]
     fn a_listening_port_is_not_free_even_when_nothing_accepts_on_it() {
-        let listener = std::net::TcpListener::bind(("127.0.0.1", 0)).unwrap();
-        let port = listener.local_addr().unwrap().port();
-        assert!(!is_port_free(port));
+        // Other tests spawn processes, and a child holds the listening socket until its exec closes it.
+        let freed_on_close = (0..100).any(|_| {
+            let listener = std::net::TcpListener::bind(("127.0.0.1", 0)).unwrap();
+            let port = listener.local_addr().unwrap().port();
+            assert!(!is_port_free(port));
 
-        drop(listener);
-        assert!(is_port_free(port));
+            drop(listener);
+            is_port_free(port)
+        });
+        assert!(freed_on_close);
     }
 
     #[test]
@@ -2997,20 +3001,28 @@ mod tests {
 
     #[cfg(unix)]
     fn stand_in_host(script: &str) -> Child {
+        use std::io::{BufRead, BufReader};
         use std::os::unix::process::CommandExt;
-        Command::new("sh")
+        let mut child = Command::new("sh")
             .args(["-c", script])
             .process_group(0)
+            .stdout(std::process::Stdio::piped())
             .spawn()
-            .unwrap()
+            .unwrap();
+        let mut ready = String::new();
+        BufReader::new(child.stdout.as_mut().unwrap())
+            .read_line(&mut ready)
+            .unwrap();
+        assert_eq!(ready, "ready\n");
+        child
     }
 
     #[cfg(unix)]
     #[test]
     fn a_host_that_handles_sigterm_stops_without_a_kill() {
-        let mut child = stand_in_host("trap 'exit 7' TERM; while :; do sleep 0.05; done");
+        let mut child =
+            stand_in_host("trap 'exit 7' TERM; echo ready; while :; do sleep 0.05; done");
         let pid = child.id();
-        std::thread::sleep(Duration::from_millis(200));
         let exited = Arc::new(Mutex::new(None));
 
         let stopped = tauri::async_runtime::block_on(term_then_wait(Some(pid), || {
@@ -3029,9 +3041,8 @@ mod tests {
     #[cfg(unix)]
     #[test]
     fn a_host_that_ignores_sigterm_is_left_for_the_kill() {
-        let mut child = stand_in_host("trap '' TERM; while :; do sleep 0.05; done");
+        let mut child = stand_in_host("trap '' TERM; echo ready; while :; do sleep 0.05; done");
         let pid = child.id();
-        std::thread::sleep(Duration::from_millis(200));
 
         let stopped = tauri::async_runtime::block_on(term_then_wait(Some(pid), || async { false }));
 

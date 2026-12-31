@@ -190,13 +190,19 @@ internal sealed class StreamerbotClientTests
 		await _client.ConnectAsync(_uri, CancellationToken.None);
 
 		var disconnects = 0;
-		_client.Disconnected += (_, _) => Interlocked.Increment(ref disconnects);
+		var disconnected = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+		_client.Disconnected += (_, _) =>
+		{
+			Interlocked.Increment(ref disconnects);
+			disconnected.TrySetResult();
+		};
 
 		var pending = _client.RequestAsync("GetActions");
 		await _pair.ReceiveAsync();
 		_pair.Break();
 
 		var exception = await Assert.ThrowsAsync<StreamerbotRequestException>(async () => await pending);
+		await disconnected.Task.WaitAsync(TimeSpan.FromSeconds(5));
 
 		_client.Dispose();
 		Assert.Multiple(() =>
