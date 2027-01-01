@@ -7,7 +7,6 @@ using MacroDeckHost.Domain.Common;
 using MacroDeckHost.Domain.Enums;
 using MacroDeckHost.Infrastructure.Backups.Crypto;
 using MacroDeckHost.Infrastructure.Backups.Store;
-using System.Collections.Concurrent;
 using MacroDeckHost.Application.Security.KeyRing;
 using MacroDeckHost.Infrastructure.Security.KeyRing.Escrow;
 using MacroDeckHost.Infrastructure.Persistence;
@@ -17,7 +16,7 @@ using ILogger = Serilog.ILogger;
 
 namespace MacroDeckHost.Infrastructure.Backups.Restore;
 
-public sealed class RestoreService : IRestoreService
+public sealed class RestoreService : IRestoreService, IDisposable
 {
 	private static readonly TimeSpan _leaseTimeout = TimeSpan.FromSeconds(60);
 	private const double DecryptShare = 0.5;
@@ -36,10 +35,7 @@ public sealed class RestoreService : IRestoreService
 	private readonly IKeyRingProtectionService _keyRing;
 	private readonly ILogger _logger;
 	private readonly Lock _pendingSync = new();
-
-	// Held between Prepare and Commit only, and never written to the staging directory: a plaintext key
-	// beside the ring it protects would defeat the point of wrapping the ring at all.
-	private readonly ConcurrentDictionary<Guid, byte[]> _stagedKeks = new();
+	private readonly SemaphoreSlim _pendingGate = new(1, 1);
 
 	private PendingRestoreInfo? _cachedPending;
 	private bool _pendingLoaded;
@@ -71,9 +67,11 @@ public sealed class RestoreService : IRestoreService
 		_scopeFactory = scopeFactory;
 		_time = time;
 		_pendingStore = new DurableJsonFile("pending restore",
-			PersistenceJsonOptions.Default,
+			PersistenceJsonOptions.RejectNulls,
 			logger.ForContext<RestoreService>());
 	}
+
+	internal Func<string, long> AvailableFreeSpace { get; set; } = VolumeSpace.Available;
 
 	public PendingRestoreInfo? Pending
 	{
@@ -131,6 +129,7 @@ public sealed class RestoreService : IRestoreService
 		var token = cancellation.Token;
 		var restoreId = Guid.NewGuid();
 		string? stagingDirectory = null;
+		byte[]? archiveKek = null;
 		var succeeded = false;
 
 		try
@@ -149,7 +148,13 @@ public sealed class RestoreService : IRestoreService
 
 			ReportStatus(operationId, BackupOperationStage.Validating, request.BackupId);
 
-			var decryptShare = BackupContentStore.IsSnapshot(descriptor.StorageId) ? 0 : DecryptShare;
+			var isSnapshot = BackupContentStore.IsSnapshot(descriptor.StorageId);
+			if (!isSnapshot && !HasSpaceFor(descriptor.SizeBytes))
+			{
+				return FailForSpace(operationId, request.BackupId);
+			}
+
+			var decryptShare = isSnapshot ? 0 : DecryptShare;
 			var decrypted = 0L;
 			var opened = await _sources.Open(descriptor,
 				request.RecoveryKey,
@@ -190,6 +195,21 @@ public sealed class RestoreService : IRestoreService
 				var total = selected.Sum(source.LengthOf) + (tables.Count > 0 ? source.DatabaseLength : 0);
 				var extracted = 0L;
 
+				var targets = ResolveTargets(selected, stagingDirectory);
+				if (!targets.Success)
+				{
+					return Refuse(operationId, request.BackupId, targets.Error!.Value, targets.ErrorMessage);
+				}
+
+				// The safety backup removes its database copy before the tables are swapped, so only the larger
+				// of the two is needed on top. What it stores for good is checked when it is created.
+				var afterwards = Math.Max(proceedWithoutSafetyBackup ? 0 : FileLength(_paths.DatabasePath),
+					tables.Count > 0 ? BytesToApply(source.DatabaseLength) : 0);
+				if (!HasSpaceFor(total + afterwards))
+				{
+					return FailForSpace(operationId, request.BackupId);
+				}
+
 				void Extracted(long read)
 				{
 					extracted += read;
@@ -200,16 +220,16 @@ public sealed class RestoreService : IRestoreService
 						total);
 				}
 
-				var filesResult = await ExtractFiles(source, selected, applyDirectory, Extracted, token);
+				var filesResult = await ExtractFiles(source, targets.Data!, applyDirectory, Extracted, token);
 				if (!filesResult.Success)
 				{
-					return filesResult.Error == BackupError.TooLarge
-						? Refuse(operationId, request.BackupId, BackupError.TooLarge, filesResult.ErrorMessage)
+					return filesResult.Error is BackupError.InvalidArchive or BackupError.TooLarge
+						? Refuse(operationId, request.BackupId, filesResult.Error.Value, filesResult.ErrorMessage)
 						: Fail(operationId, request.BackupId, filesResult.Error!.Value, filesResult.ErrorMessage);
 				}
 
 				files = filesResult.Data!;
-				StashArchiveKek(restoreId, applyDirectory, source.RecoveryKey);
+				archiveKek = OpenArchiveKek(applyDirectory, source.RecoveryKey);
 
 				if (tables.Count > 0)
 				{
@@ -278,6 +298,11 @@ public sealed class RestoreService : IRestoreService
 				return Fail(operationId, request.BackupId, safetyBackup.Error!.Value, safetyBackup.ErrorMessage);
 			}
 
+			if (!HasSpaceFor(BytesToApply(databasePath)))
+			{
+				return FailForSpace(operationId, request.BackupId);
+			}
+
 			var stagedAt = _time.GetUtcNow();
 			var components = selection.Effective.ToList();
 			var document = new PendingRestoreDocument
@@ -293,15 +318,16 @@ public sealed class RestoreService : IRestoreService
 				Tables = tables
 			};
 
-			_pendingStore.Write(MarkerPath(), document);
-
 			var info = new PendingRestoreInfo(restoreId, request.BackupId, stagedAt, components);
-			SetCachedPending(info);
+			if (!await MakePending(document, info, archiveKek))
+			{
+				return Fail(operationId, request.BackupId, BackupError.RestoreStagingFailed, null);
+			}
 
-			await PublishPendingChanged(info, cancellationToken);
+			succeeded = true;
+			await PublishPendingChanged(info, CancellationToken.None);
 
 			ReportStatus(operationId, BackupOperationStage.Completed, request.BackupId);
-			succeeded = true;
 
 			return Result.Ok<PreparedRestore, BackupError>(new PreparedRestore(restoreId,
 				request.BackupId,
@@ -341,68 +367,107 @@ public sealed class RestoreService : IRestoreService
 		{
 			ReleaseLease();
 
+			if (archiveKek is not null)
+			{
+				CryptographicOperations.ZeroMemory(archiveKek);
+			}
+
 			if (!succeeded)
 			{
 				// Prepare marks the restore pending before the safety backup runs, so any failure after that
 				// point has to clear it again or the host refuses every backup until it is restarted.
-				_gate.RestorePending = false;
+				_gate.RestorePending = Pending is not null;
 
 				if (stagingDirectory is not null)
 				{
 					TryDeleteDirectory(stagingDirectory);
 				}
-
-				// A restore that never reached Commit leaves no key behind in memory.
-				if (!_gate.RestorePending && _stagedKeks.TryRemove(restoreId, out var abandoned))
-				{
-					CryptographicOperations.ZeroMemory(abandoned);
-				}
 			}
 		}
 	}
 
-	/// <summary>
-	/// Recovers the archive's key encryption key from the escrow that travelled with it, while the
-	/// recovery key the user supplied for the archive is still in hand. Held in memory only: writing it
-	/// into the staging directory would put a plaintext key beside the ring it protects. Restoring onto
-	/// a machine whose keystore knows nothing about this installation would otherwise come up locked and
-	/// ask for the very key that was just typed.
-	/// </summary>
-	private void StashArchiveKek(Guid restoreId, string applyDirectory, byte[] recoveryKey)
+	// An earlier restore gives way only here, where nothing but these writes can fail. All restores share
+	// one keystore entry, so its marker is gone before that entry changes.
+	private async Task<bool> MakePending(PendingRestoreDocument document, PendingRestoreInfo info, byte[]? archiveKek)
 	{
-		var stagedKeys = Path.Combine(applyDirectory, "keys");
-		if (!KekEscrowStore.Exists(stagedKeys))
-		{
-			return;
-		}
-
-		var (result, kek) = new KekEscrowStore(_logger, _time).TryOpen(stagedKeys, recoveryKey);
-		if (result == KekEscrowResult.Ok && kek is not null)
-		{
-			_stagedKeks[restoreId] = kek;
-		}
-	}
-
-	private void ApplyStashedKek(Guid restoreId)
-	{
-		if (!_stagedKeks.TryRemove(restoreId, out var kek))
-		{
-			return;
-		}
-
+		await _pendingGate.WaitAsync();
 		try
 		{
-			// A failure here is not fatal: the restore still proceeds and the next boot offers the
-			// unlock gate, which is the designed safety net rather than a dead end.
-			if (!_keyRing.AdoptKek(kek).Success)
+			var earlier = _pendingStore.Read<PendingRestoreDocument>(MarkerPath(), false);
+			if (earlier is not null && !await Withdraw(earlier))
 			{
-				_logger.Warning("The restored key encryption key could not be stored; the host will start locked");
+				_logger.Warning("The restore {RestoreId} is still pending and could not be withdrawn",
+					earlier.RestoreId);
+
+				return false;
 			}
+
+			try
+			{
+				if (archiveKek is not null)
+				{
+					await _keyRing.StageRestoredKek(archiveKek);
+				}
+
+				_pendingStore.Write(MarkerPath(), document);
+			}
+			catch
+			{
+				await Withdraw(document);
+				if (earlier is not null)
+				{
+					await PublishPendingChanged(null, CancellationToken.None);
+				}
+
+				throw;
+			}
+
+			SetCachedPending(info);
+			_gate.RestorePending = true;
+
+			return true;
 		}
 		finally
 		{
-			CryptographicOperations.ZeroMemory(kek);
+			_pendingGate.Release();
 		}
+	}
+
+	// Recovered while the recovery key for the archive is still in hand, otherwise the restored host would
+	// start locked and ask for the key that was just typed. Nothing in the staging directory may change.
+	private byte[]? OpenArchiveKek(string applyDirectory, byte[] recoveryKey)
+	{
+		var stagedKeys = Path.Combine(applyDirectory, "keys");
+		var (result, kek) = new KekEscrowStore(_logger, _time).TryOpen(stagedKeys, recoveryKey, false);
+
+		return result == KekEscrowResult.Ok ? kek : null;
+	}
+
+	private bool HasSpaceFor(long bytes)
+	{
+		var available = Math.Min(AvailableFreeSpace(_paths.RestoreStagingDirectory),
+			AvailableFreeSpace(_paths.DataRootDirectory));
+
+		return VolumeSpace.Holds(available, bytes);
+	}
+
+	// The database grows by the restored rows while the old ones stay in it, and until the swap is
+	// committed the write-ahead log holds the same pages once more.
+	private long BytesToApply(string? databasePath)
+	{
+		return databasePath is null ? 0 : BytesToApply(FileLength(databasePath));
+	}
+
+	private long BytesToApply(long archiveDatabaseLength)
+	{
+		return FileLength(_paths.DatabasePath) + 2 * archiveDatabaseLength;
+	}
+
+	private static long FileLength(string path)
+	{
+		var info = new FileInfo(path);
+
+		return info.Exists ? info.Length : 0;
 	}
 
 	public Task<Result<CommitRestoreResult, BackupError>> Commit(
@@ -416,8 +481,6 @@ public sealed class RestoreService : IRestoreService
 				"No matching pending restore was found."));
 		}
 
-		ApplyStashedKek(restoreId);
-
 		var requested = _restart.Request("restore");
 		var availability = _restart.Availability;
 
@@ -428,55 +491,130 @@ public sealed class RestoreService : IRestoreService
 
 	public async Task<Result<BackupError>> Cancel(Guid restoreId, CancellationToken cancellationToken = default)
 	{
-		var markerPath = MarkerPath();
-		var document = _pendingStore.Read<PendingRestoreDocument>(markerPath, false);
-		if (document is null || document.RestoreId != restoreId)
+		await _pendingGate.WaitAsync(cancellationToken);
+		try
 		{
-			return Result.Fail(BackupError.NotFound, "No matching pending restore was found.");
-		}
+			var document = _pendingStore.Read<PendingRestoreDocument>(MarkerPath(), false);
+			if (document is null || document.RestoreId != restoreId)
+			{
+				return Result.Fail(BackupError.NotFound, "No matching pending restore was found.");
+			}
 
-		// Its staging directory holds the original files until the next start finishes rolling it back.
-		if (StagedRestoreApplier.HasBegun(document))
+			// Its staging folder can hold the only copy of the original files, which the next start puts back.
+			if (StagedRestoreApplier.HasBegun(document))
+			{
+				return Result.Fail(BackupError.RestorePending);
+			}
+
+			if (!await Withdraw(document))
+			{
+				return Result.Fail(BackupError.RestoreStagingFailed);
+			}
+
+			_gate.RestorePending = false;
+		}
+		finally
 		{
-			return Result.Fail(BackupError.RestorePending);
+			_pendingGate.Release();
 		}
-
-		_pendingStore.Delete(markerPath);
-		TryDeleteDirectory(document.StagingDirectory);
-
-		_gate.RestorePending = false;
-		SetCachedPending(null);
 
 		await PublishPendingChanged(null, cancellationToken);
 
 		return Result.Ok<BackupError>();
 	}
 
+	public void Dispose()
+	{
+		_pendingGate.Dispose();
+	}
+
+	// Its key is only removed once the marker is gone, a restore that still runs at the next start needs it.
+	private async Task<bool> Withdraw(PendingRestoreDocument document)
+	{
+		_pendingStore.Delete(MarkerPath());
+		if (File.Exists(MarkerPath()))
+		{
+			return false;
+		}
+
+		SetCachedPending(null);
+		TryDeleteDirectory(document.StagingDirectory);
+		await _keyRing.DiscardRestoredKek();
+
+		return true;
+	}
+
+	// Two entries that end up as one file would silently lose one of them, so they are refused. On a volume
+	// that tells upper and lower case apart they are two files and both are restored.
+	private Result<List<RestoreTarget>, BackupError> ResolveTargets(
+		List<BackupContentEntry> entries,
+		string stagingDirectory)
+	{
+		var targets = new List<RestoreTarget>(entries.Count);
+		var seen = new HashSet<string>(IgnoresCase(stagingDirectory) || IgnoresCase(_paths.DataRootDirectory)
+			? StringComparer.OrdinalIgnoreCase
+			: StringComparer.Ordinal);
+
+		foreach (var entry in entries)
+		{
+			var path = BackupArchiveLimits.ResolveRestorePath(_paths.DataRootDirectory, entry.Path, entry.Component);
+			if (path is null || !seen.Add(path))
+			{
+				return Result.Fail<List<RestoreTarget>, BackupError>(BackupError.InvalidArchive,
+					$"The archive entry '{entry.Path}' is not a file of its own in the data folder.");
+			}
+
+			targets.Add(new RestoreTarget(entry, path));
+		}
+
+		return Result.Ok<List<RestoreTarget>, BackupError>(targets);
+	}
+
+	private static bool IgnoresCase(string directory)
+	{
+		var name = $"case-probe-{Guid.NewGuid():N}";
+		using var probe = new FileStream(Path.Combine(directory, name),
+			FileMode.CreateNew,
+			FileAccess.Write,
+			FileShare.ReadWrite | FileShare.Delete,
+			1,
+			FileOptions.DeleteOnClose);
+
+		return File.Exists(Path.Combine(directory, name.ToUpperInvariant()));
+	}
+
 	private static async Task<Result<List<PendingRestoreFile>, BackupError>> ExtractFiles(
 		IBackupContentSource source,
-		IReadOnlyList<BackupContentEntry> entries,
+		List<RestoreTarget> targets,
 		string applyDirectory,
 		Action<long> extracted,
 		CancellationToken cancellationToken)
 	{
 		var files = new List<PendingRestoreFile>();
 
-		foreach (var entry in entries)
+		foreach (var (entry, path) in targets)
 		{
 			cancellationToken.ThrowIfCancellationRequested();
 
-			var targetPath = BackupArchiveLimits.ResolveInside(applyDirectory, entry.Path);
+			var targetPath = BackupArchiveLimits.ResolveInside(applyDirectory, path);
 			if (targetPath is null)
 			{
 				return Result.Fail<List<PendingRestoreFile>, BackupError>(BackupError.InvalidArchive,
 					$"The archive entry '{entry.Path}' points outside the restore folder.");
 			}
 
+			// The name comparison cannot know every rule of the volume, for example how it treats accents.
+			if (File.Exists(targetPath))
+			{
+				return Result.Fail<List<PendingRestoreFile>, BackupError>(BackupError.InvalidArchive,
+					$"The archive entry '{entry.Path}' falls on a file another entry already wrote.");
+			}
+
 			Directory.CreateDirectory(Path.GetDirectoryName(targetPath)!);
 
 			string? digest;
 			await using (var content = await source.OpenEntry(entry, cancellationToken))
-			await using (var target = new FileStream(targetPath, FileMode.Create, FileAccess.Write, FileShare.None))
+			await using (var target = new FileStream(targetPath, FileMode.CreateNew, FileAccess.Write, FileShare.None))
 			{
 				digest = await CopyBounded(content, target, source.LengthOf(entry), extracted, cancellationToken);
 			}
@@ -496,7 +634,7 @@ public sealed class RestoreService : IRestoreService
 
 			files.Add(new PendingRestoreFile
 			{
-				RelativePath = entry.Path,
+				RelativePath = path,
 				Sha256 = digest,
 				Component = entry.Component
 			});
@@ -652,6 +790,13 @@ public sealed class RestoreService : IRestoreService
 		{
 			_advanced(value);
 		}
+	}
+
+	private sealed record RestoreTarget(BackupContentEntry Entry, string Path);
+
+	private Result<PreparedRestore, BackupError> FailForSpace(Guid operationId, Guid backupId)
+	{
+		return Fail(operationId, backupId, BackupError.InsufficientDiskSpace, null);
 	}
 
 	private Result<PreparedRestore, BackupError> Fail(

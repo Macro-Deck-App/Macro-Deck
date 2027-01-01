@@ -243,8 +243,14 @@ public static class PendingResetApplier
 		try
 		{
 			// A locked keychain or wallet can hold this call on a password prompt.
-			var status = await Task.Run(() => createKekStore().Delete(identity)).WaitAsync(_keystoreDeadline);
-			if (status == KekStoreStatus.Unavailable)
+			var deleted = await Task.Run(() =>
+				{
+					var store = createKekStore();
+
+					return (Current: store.Delete(identity), Staged: store.Delete(identity.ForStagedRestore()));
+				})
+				.WaitAsync(_keystoreDeadline);
+			if (deleted.Current == KekStoreStatus.Unavailable || deleted.Staged == KekStoreStatus.Unavailable)
 			{
 				Log.Warning("The system keystore did not delete the key of the reset installation");
 			}

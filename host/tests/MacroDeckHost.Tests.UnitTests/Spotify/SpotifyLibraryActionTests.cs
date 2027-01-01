@@ -361,12 +361,45 @@ internal sealed class SpotifyLibraryActionTests
 	}
 
 	[Test]
-	public async Task PlaylistMembership_reports_not_in_playlist_for_a_playlist_without_the_track()
+	public async Task PlaylistMembership_finds_the_playing_track_in_the_item_field()
 	{
 		var http = new StubSpotifyHttpClient
 		{
 			Handler = request => IsPlaylistItemsRequest(request)
-				? Json(HttpStatusCode.OK, PlaylistWithOtherTrackJson)
+				? Json(HttpStatusCode.OK, PlaylistWithPlayingTrackInItemJson)
+				: Json(HttpStatusCode.OK, PlayingTrackJson)
+		};
+		var player = await PlayingPlayerAsync(http);
+
+		var snapshot = await State(PlaylistMembershipAction(player), "pl-1");
+
+		Assert.That(snapshot!.ActiveStateId, Is.EqualTo("in-playlist"));
+	}
+
+	[Test]
+	public async Task PlaylistMembership_finds_the_playing_episode_in_the_item_field()
+	{
+		var http = new StubSpotifyHttpClient
+		{
+			Handler = request => IsPlaylistItemsRequest(request)
+				? Json(HttpStatusCode.OK, PlaylistWithPlayingEpisodeInItemJson)
+				: Json(HttpStatusCode.OK, PlayingEpisodeJson)
+		};
+		var player = await PlayingPlayerAsync(http);
+
+		var snapshot = await State(PlaylistMembershipAction(player), "pl-1");
+
+		Assert.That(snapshot!.ActiveStateId, Is.EqualTo("in-playlist"));
+	}
+
+	[TestCase(PlaylistWithOtherTrackJson)]
+	[TestCase(PlaylistWithOtherTrackInItemJson)]
+	public async Task PlaylistMembership_reports_not_in_playlist_for_a_playlist_without_the_track(string playlistJson)
+	{
+		var http = new StubSpotifyHttpClient
+		{
+			Handler = request => IsPlaylistItemsRequest(request)
+				? Json(HttpStatusCode.OK, playlistJson)
 				: Json(HttpStatusCode.OK, PlayingTrackJson)
 		};
 		var player = await PlayingPlayerAsync(http);
@@ -420,6 +453,27 @@ internal sealed class SpotifyLibraryActionTests
 	private const string PlaylistWithOtherTrackJson =
 		"""
 		{ "items": [ { "track": { "type": "track", "id": "track-9", "uri": "spotify:track:track-9",
+		    "name": "Track Nine", "duration_ms": 200000, "artists": [], "album": { "name": "Album", "images": [] } } } ],
+		  "limit": 100, "offset": 0, "total": 1 }
+		""";
+
+	private const string PlaylistWithPlayingTrackInItemJson =
+		"""
+		{ "items": [ { "item": { "type": "track", "id": "track-1", "uri": "spotify:track:track-1",
+		    "name": "Track One", "duration_ms": 200000, "artists": [], "album": { "name": "Album", "images": [] } } } ],
+		  "limit": 100, "offset": 0, "total": 1 }
+		""";
+
+	private const string PlaylistWithPlayingEpisodeInItemJson =
+		"""
+		{ "items": [ { "item": { "type": "episode", "id": "episode-1", "uri": "spotify:episode:episode-1",
+		    "name": "Episode One", "duration_ms": 200000, "images": [] } } ],
+		  "limit": 100, "offset": 0, "total": 1 }
+		""";
+
+	private const string PlaylistWithOtherTrackInItemJson =
+		"""
+		{ "items": [ { "item": { "type": "track", "id": "track-9", "uri": "spotify:track:track-9",
 		    "name": "Track Nine", "duration_ms": 200000, "artists": [], "album": { "name": "Album", "images": [] } } } ],
 		  "limit": 100, "offset": 0, "total": 1 }
 		""";

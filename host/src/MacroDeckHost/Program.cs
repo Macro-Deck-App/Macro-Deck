@@ -217,8 +217,8 @@ public static class Program
 			}
 
 			// How the key ring is protected has to be settled before the provider is built, and the
-			// provider is built before the container exists. Nothing here decrypts or writes.
-			var keyRingPlan = ResolveKeyRingProtection(paths, preferences);
+			// provider is built before the container exists. Only the key of a restore moves.
+			var keyRingPlan = ResolveKeyRingProtection(paths, preferences, restoreOutcome);
 			if (PendingResetApplier.DiscardUnlessLocked(paths, keyRingPlan.Mode))
 			{
 				HostStartupFacts.ResetFailed = true;
@@ -379,7 +379,8 @@ public static class Program
 
 	private static KeyRingProtectionPlan ResolveKeyRingProtection(
 		MacroDeckPaths paths,
-		IReadOnlyDictionary<string, string> preferences)
+		IReadOnlyDictionary<string, string> preferences,
+		StagedRestoreOutcome restoreOutcome)
 	{
 		var store = KekStoreFactory.Create();
 		var portable = MacroDeckDataRootResolver.IsPortable(DataRootEnvironment.Current());
@@ -421,6 +422,11 @@ public static class Program
 				+ "locked and waiting for its password; starting locked",
 				store.Backend,
 				deadline.TotalSeconds);
+		}
+
+		using (StartupHeartbeat.Start(Console.Out, StartupHeartbeat.Interval))
+		{
+			StagedKek.Settle(paths, store, identity, plan, restoreOutcome, _keystoreReadDeadline);
 		}
 
 		string? scratchKeys = null;

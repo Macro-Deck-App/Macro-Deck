@@ -1,9 +1,9 @@
-import { provideZonelessChangeDetection } from '@angular/core';
+import { provideZonelessChangeDetection, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { EMPTY } from 'rxjs';
 import { BackupSummary } from '@macro-deck/runtime';
-import { ApiService, ToastService } from '@shared';
+import { ApiService, AuthService, ToastService } from '@shared';
 import { BackupRestoreModalComponent } from '../../../backup/backup-restore-modal/backup-restore-modal.component';
 import { BackupService } from '../../../../services/backup.service';
 import { BackupsSettingsComponent } from './backups-settings.component';
@@ -77,6 +77,7 @@ describe('BackupsSettingsComponent', () => {
       providers: [
         provideZonelessChangeDetection(),
         { provide: ApiService, useValue: api },
+        { provide: AuthService, useValue: { trusted: signal(true) } },
         { provide: ToastService, useValue: toastSpy },
       ],
     });

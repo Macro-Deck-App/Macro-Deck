@@ -76,12 +76,11 @@ public sealed partial class BackupService : IBackupService
 		_time = time;
 		_logger = logger.ForContext<BackupService>();
 		_importedStore = new DurableJsonFile("imported backups",
-			PersistenceJsonOptions.Default,
+			PersistenceJsonOptions.RejectNulls,
 			_logger);
 	}
 
-	internal Func<string, long> AvailableFreeSpace { get; set; } = path =>
-		new DriveInfo(Path.GetPathRoot(Path.GetFullPath(path)) ?? path).AvailableFreeSpace;
+	internal Func<string, long> AvailableFreeSpace { get; set; } = VolumeSpace.Available;
 
 	public async Task<Result<BackupDescriptor, BackupError>> Create(
 		CreateBackupRequest request,
@@ -133,7 +132,7 @@ public sealed partial class BackupService : IBackupService
 					"The data folder holds more files than a backup can.");
 			}
 
-			if (AvailableFreeSpace(stagingDirectory) < (long)(FileLength(_paths.DatabasePath) * 1.2))
+			if (!VolumeSpace.Holds(AvailableFreeSpace(stagingDirectory), FileLength(_paths.DatabasePath)))
 			{
 				return Fail(operationId,
 					request.Trigger,
@@ -167,7 +166,7 @@ public sealed partial class BackupService : IBackupService
 					"The data folder holds more files than a backup can.");
 			}
 
-			if (AvailableFreeSpace(stagingDirectory) < (long)(work.NewBytes * 1.2))
+			if (!VolumeSpace.Holds(AvailableFreeSpace(stagingDirectory), work.NewBytes))
 			{
 				return Fail(operationId,
 					request.Trigger,
@@ -337,7 +336,8 @@ public sealed partial class BackupService : IBackupService
 			}
 			catch (BackupStoreException e)
 			{
-				return Result.Fail<BackupInspection, BackupError>(e.Error, e.Message);
+				return Result.Fail<BackupInspection, BackupError>(e.Error,
+					e.Error == BackupError.InsufficientDiskSpace ? null : e.Message);
 			}
 
 			var name = source.FilePath is not null
@@ -724,6 +724,12 @@ public sealed partial class BackupService : IBackupService
 		CancellationToken cancellationToken)
 	{
 		Directory.CreateDirectory(_paths.RestoreStagingDirectory);
+		if (!VolumeSpace.Holds(AvailableFreeSpace(_paths.RestoreStagingDirectory), archive.Length))
+		{
+			throw new BackupStoreException(BackupError.InsufficientDiskSpace,
+				"Not enough free space is available to open the backup.");
+		}
+
 		var tempPath = Path.Combine(_paths.RestoreStagingDirectory, Guid.NewGuid().ToString("N") + ".tmp");
 
 		try
