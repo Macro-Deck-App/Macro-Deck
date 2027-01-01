@@ -114,6 +114,7 @@ describe('ThemeEditorComponent', () => {
     sessionStorage.removeItem('macro-deck.theme-editor');
     TestBed.resetTestingModule();
     resetThemedRoot();
+    localStorage.clear();
   });
 
   it('shows the inherited value and offers a reset only for a value of the theme itself', () => {

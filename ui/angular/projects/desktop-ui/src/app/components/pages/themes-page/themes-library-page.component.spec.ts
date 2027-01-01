@@ -80,6 +80,7 @@ describe('ThemesLibraryPageComponent', () => {
   afterEach(() => {
     TestBed.resetTestingModule();
     resetThemedRoot();
+    localStorage.clear();
   });
 
   it('shows every theme with where it comes from and which one is in use', async () => {
