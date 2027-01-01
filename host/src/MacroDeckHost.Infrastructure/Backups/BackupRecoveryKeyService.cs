@@ -7,7 +7,6 @@ using MacroDeckHost.Application.Security.KeyRing;
 using MacroDeckHost.Application.Services;
 using MacroDeckHost.Domain.Common;
 using MacroDeckHost.Domain.Enums;
-using MacroDeckHost.Infrastructure.Backups.Crypto;
 using ILogger = Serilog.ILogger;
 
 namespace MacroDeckHost.Infrastructure.Backups;
@@ -54,7 +53,7 @@ public sealed class BackupRecoveryKeyService : IBackupRecoveryKeyService
 			return new BackupRecoveryKeyState(BackupRecoveryKeyAvailability.Missing, null, createdAt, exportedAt);
 		}
 
-		var keyId = BackupKeyDerivation.DeriveKeyId(key);
+		var keyId = BackupRecoveryKeys.IdOf(key);
 		CryptographicOperations.ZeroMemory(key);
 
 		var accepted = await AcceptedKeyId();
@@ -90,7 +89,7 @@ public sealed class BackupRecoveryKeyService : IBackupRecoveryKeyService
 				}
 			}
 
-			var key = RandomNumberGenerator.GetBytes(BackupRecoveryKeyFormat.KeyBytes);
+			var key = RandomNumberGenerator.GetBytes(BackupRecoveryKeys.KeyBytes);
 
 			// Cleared before the key is replaced: the user saved the old one, and a failure in between must
 			// not leave a key nobody has seen marked as saved.
@@ -99,14 +98,14 @@ public sealed class BackupRecoveryKeyService : IBackupRecoveryKeyService
 				await _preferences.SetValue(AppPreferenceService.BackupRecoveryKeyExportedAtKey, string.Empty);
 			}
 
-			await StoreNewSecret(FormatKey(key));
+			await StoreNewSecret(BackupRecoveryKeys.Export(key));
 			await _preferences.SetValue(AppPreferenceService.BackupRecoveryKeyCreatedAtKey, FormatTimestamp());
 			await AcceptKey(key);
 
 			if (preference is not null)
 			{
 				_logger.Warning("The stored backup recovery key could not be read and was replaced by {KeyId}",
-					BackupKeyDerivation.DeriveKeyId(key));
+					BackupRecoveryKeys.IdOf(key));
 			}
 
 			return Result.Ok<byte[], BackupError>(key);
@@ -141,10 +140,10 @@ public sealed class BackupRecoveryKeyService : IBackupRecoveryKeyService
 		}
 
 		var key = resolved.Data!;
-		var formatted = FormatKey(key);
+		var formatted = BackupRecoveryKeys.Export(key);
 		await _preferences.SetValue(AppPreferenceService.BackupRecoveryKeyExportedAtKey, FormatTimestamp());
 
-		_logger.Information("Backup recovery key {KeyId} was exported", BackupKeyDerivation.DeriveKeyId(key));
+		_logger.Information("Backup recovery key {KeyId} was exported", BackupRecoveryKeys.IdOf(key));
 
 		await ProtectKeyRing(key, cancellationToken);
 
@@ -183,8 +182,8 @@ public sealed class BackupRecoveryKeyService : IBackupRecoveryKeyService
 					"The recovery key cannot be regenerated while the key ring is locked.");
 			}
 
-			var key = RandomNumberGenerator.GetBytes(BackupRecoveryKeyFormat.KeyBytes);
-			var formatted = FormatKey(key);
+			var key = RandomNumberGenerator.GetBytes(BackupRecoveryKeys.KeyBytes);
+			var formatted = BackupRecoveryKeys.Export(key);
 
 			// Escrowed before the stored secret is replaced, and alongside the existing wrap rather
 			// than over it: until the replacement has been exported the old key is still the only one
@@ -211,7 +210,7 @@ public sealed class BackupRecoveryKeyService : IBackupRecoveryKeyService
 			await AcceptKey(key);
 
 			_logger.Information("Backup recovery key was regenerated, new key id {KeyId}",
-				BackupKeyDerivation.DeriveKeyId(key));
+				BackupRecoveryKeys.IdOf(key));
 
 			return Result.Ok<string, BackupError>(formatted);
 		}
@@ -255,7 +254,7 @@ public sealed class BackupRecoveryKeyService : IBackupRecoveryKeyService
 
 	public bool TryParseExportedKey(string? text, out byte[] key)
 	{
-		return BackupRecoveryKeyFormat.TryParseExported(text, out key);
+		return BackupRecoveryKeys.TryParse(text, out key);
 	}
 
 	private async Task ProtectKeyRing(byte[] key, CancellationToken cancellationToken)
@@ -297,7 +296,7 @@ public sealed class BackupRecoveryKeyService : IBackupRecoveryKeyService
 	private Task AcceptKey(byte[] key)
 	{
 		return _preferences.SetValue(AppPreferenceService.BackupAcceptedRecoveryKeyIdKey,
-			BackupKeyDerivation.DeriveKeyId(key));
+			BackupRecoveryKeys.IdOf(key));
 	}
 
 	private async Task StoreNewSecret(string formatted)
@@ -320,15 +319,7 @@ public sealed class BackupRecoveryKeyService : IBackupRecoveryKeyService
 			return null;
 		}
 
-		if (formatted is null)
-		{
-			return null;
-		}
-
-		var key = new byte[BackupRecoveryKeyFormat.KeyBytes];
-		Span<byte> checksum = stackalloc byte[BackupRecoveryKeyFormat.ChecksumBytes];
-
-		return BackupRecoveryKeyFormat.TryParse(formatted, key, checksum, out _) ? key : null;
+		return BackupRecoveryKeys.TryParse(formatted, out var key) ? key : null;
 	}
 
 	private async Task<DateTimeOffset?> ReadTimestamp(string key)
@@ -346,13 +337,5 @@ public sealed class BackupRecoveryKeyService : IBackupRecoveryKeyService
 	private string FormatTimestamp()
 	{
 		return _timeProvider.GetUtcNow().ToString("O", CultureInfo.InvariantCulture);
-	}
-
-	private static string FormatKey(ReadOnlySpan<byte> key)
-	{
-		Span<byte> checksum = stackalloc byte[BackupRecoveryKeyFormat.ChecksumBytes];
-		BackupKeyDerivation.DeriveChecksum(key, checksum);
-
-		return BackupRecoveryKeyFormat.Format(key, checksum);
 	}
 }

@@ -12,21 +12,27 @@ public sealed class BackupWorkProgress
 
 	private readonly long _totalBytes;
 	private readonly int _totalFiles;
+	private readonly double _scanShare;
 
 	private long _scanned;
 	private long _scannedFiles;
 	private long _newBytes;
+	private long _newFiles;
 	private long _written;
 	private long _validated;
-	private long _newFiles;
 	private long _storedFiles;
 	private bool _scanComplete;
 	private double _fraction;
 
-	public BackupWorkProgress(long totalBytes, int totalFiles = 0)
+	// What is new is known only after the scan, so the expectation decides how much of the bar the scan gets.
+	public BackupWorkProgress(long totalBytes, int totalFiles, long expectedNewBytes, int expectedNewFiles)
 	{
 		_totalBytes = Math.Max(0, totalBytes);
 		_totalFiles = Math.Max(0, totalFiles);
+
+		var scan = ScanWork(_totalBytes, _totalFiles);
+		var save = SaveWork(expectedNewBytes, expectedNewFiles);
+		_scanShare = scan + save > 0 ? scan / (scan + save) : 0;
 	}
 
 	public long TotalBytes => _totalBytes;
@@ -37,9 +43,11 @@ public sealed class BackupWorkProgress
 
 	public long Written => _written;
 
+	public long Validated => _validated;
+
 	public double Fraction => _fraction;
 
-	public long Validated => _validated;
+	public bool ScanComplete => _scanComplete;
 
 	public double Scan(long bytes)
 	{
@@ -55,15 +63,11 @@ public sealed class BackupWorkProgress
 		return Update();
 	}
 
-	public void AddNew(long bytes)
-	{
-		_newBytes += bytes;
-		_newFiles++;
-	}
-
-	public double CompleteScan()
+	public double CompleteScan(long newBytes, int newFiles)
 	{
 		_scanComplete = true;
+		_newBytes = newBytes;
+		_newFiles = newFiles;
 
 		return Update();
 	}
@@ -91,56 +95,38 @@ public sealed class BackupWorkProgress
 
 	private double Update()
 	{
-		var scanTotal = Math.Max(_totalBytes, _scanned);
-		var scanFiles = _scanComplete ? _scannedFiles : Math.Max(_totalFiles, _scannedFiles);
-		var expectedNew = ExpectedNewBytes(scanTotal);
-		var expectedFiles = ExpectedNewFiles(scanTotal, scanFiles);
-		var total = scanTotal
-			+ ScanFileCost * scanFiles
-			+ (WriteCost + ValidateCost) * expectedNew
-			+ FileCost * expectedFiles;
-		var done = _scanned
-			+ ScanFileCost * _scannedFiles
-			+ WriteCost * Math.Min(_written, expectedNew)
-			+ ValidateCost * Math.Min(_validated, expectedNew)
-			+ FileCost * Math.Min(_storedFiles, expectedFiles);
+		var fraction = _scanComplete
+			? _scanShare + (1 - _scanShare) * Saved()
+			: _scanShare * Share(ScanWork(_scanned, _scannedFiles), ScanWork(_totalBytes, _totalFiles));
 
-		// The estimate of the new bytes moves while the scan runs. What was shown never goes back.
-		var fraction = total > 0 ? Math.Clamp(done / total, 0, 1) : 0;
+		// A file that grows while it is read counts for more than planned. What was shown never goes back.
 		_fraction = Math.Max(_fraction, fraction);
 
 		return _fraction;
 	}
 
-	private double ExpectedNewBytes(long scanTotal)
+	private double Saved()
 	{
-		if (_scanComplete)
-		{
-			return Math.Max(_newBytes, Math.Max(_written, _validated));
-		}
+		var total = SaveWork(_newBytes, _newFiles);
+		var done = WriteCost * Math.Min(_written, _newBytes)
+			+ ValidateCost * Math.Min(_validated, _newBytes)
+			+ FileCost * Math.Min(_storedFiles, _newFiles);
 
-		if (_scanned == 0)
-		{
-			return scanTotal;
-		}
-
-		return _newBytes + (double)(scanTotal - _scanned) * _newBytes / _scanned;
+		return total > 0 ? Share(done, total) : 1;
 	}
 
-	// Counted by files where the caller reports them: a large unchanged file read first says nothing
-	// about how many of the small files after it are new.
-	private double ExpectedNewFiles(long scanTotal, long scanFiles)
+	private static double ScanWork(long bytes, long files)
 	{
-		if (_scanComplete)
-		{
-			return Math.Max(_newFiles, _storedFiles);
-		}
+		return bytes + ScanFileCost * files;
+	}
 
-		if (_scannedFiles > 0)
-		{
-			return (double)_newFiles * scanFiles / _scannedFiles;
-		}
+	private static double SaveWork(long bytes, long files)
+	{
+		return (WriteCost + ValidateCost) * bytes + FileCost * files;
+	}
 
-		return _scanned == 0 ? 0 : (double)_newFiles * scanTotal / _scanned;
+	private static double Share(double done, double total)
+	{
+		return total > 0 ? Math.Clamp(done / total, 0, 1) : 0;
 	}
 }

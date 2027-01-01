@@ -5,13 +5,7 @@ namespace MacroDeckHost.Application.Backups;
 
 public static class BackupArchiveLimits
 {
-	public const int MaxOuterEntries = 8;
-
-	public const int MaxManifestBytes = 256 * 1024;
-
 	public const long MaxContentIndexBytes = 64L << 20;
-
-	public const long MaxPayloadBytes = 32L << 30;
 
 	public const int MaxInnerEntries = 200_000;
 

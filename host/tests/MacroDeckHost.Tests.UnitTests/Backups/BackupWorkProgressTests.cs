@@ -7,24 +7,23 @@ public class BackupWorkProgressTests
 {
 	private const long File = 1_000_000;
 
-	[TestCase(0, TestName = "The_fraction_only_rises_and_ends_at_one(nothing is new)")]
-	[TestCase(3, TestName = "The_fraction_only_rises_and_ends_at_one(some content is new)")]
-	[TestCase(10, TestName = "The_fraction_only_rises_and_ends_at_one(everything is new)")]
-	public void The_fraction_only_rises_and_ends_at_one(int newFiles)
+	[TestCase(0, 0, TestName = "The_fraction_only_rises_and_ends_at_one(nothing is new)")]
+	[TestCase(3, 3, TestName = "The_fraction_only_rises_and_ends_at_one(some content is new)")]
+	[TestCase(10, 10, TestName = "The_fraction_only_rises_and_ends_at_one(everything is new)")]
+	[TestCase(0, 10, TestName = "The_fraction_only_rises_and_ends_at_one(more is new than expected)")]
+	[TestCase(10, 0, TestName = "The_fraction_only_rises_and_ends_at_one(less is new than expected)")]
+	public void The_fraction_only_rises_and_ends_at_one(int expectedNewFiles, int newFiles)
 	{
-		var work = new BackupWorkProgress(10 * File);
+		var work = new BackupWorkProgress(10 * File, 10, expectedNewFiles * File, expectedNewFiles);
 		var fractions = new List<double>();
 
 		for (var index = 0; index < 10; index++)
 		{
+			fractions.Add(work.ScanFile());
 			fractions.Add(work.Scan(File));
-			if (index >= 10 - newFiles)
-			{
-				work.AddNew(File);
-			}
 		}
 
-		fractions.Add(work.CompleteScan());
+		fractions.Add(work.CompleteScan(newFiles * File, newFiles));
 		for (var index = 0; index < newFiles; index++)
 		{
 			fractions.Add(work.Write(File));
@@ -49,16 +48,10 @@ public class BackupWorkProgressTests
 	{
 		const int smallFiles = 2000;
 		const long small = 1024;
-		var work = new BackupWorkProgress(100 * File + smallFiles * small);
-		for (var index = 0; index < smallFiles; index++)
-		{
-			work.Scan(small);
-			work.AddNew(small);
-		}
-
-		work.Scan(100 * File);
-		work.AddNew(100 * File);
-		work.CompleteScan();
+		const long total = 100 * File + smallFiles * small;
+		var work = new BackupWorkProgress(total, smallFiles + 1, total, smallFiles + 1);
+		work.Scan(total);
+		work.CompleteScan(total, smallFiles + 1);
 		work.Write(100 * File);
 		var afterLargeFile = work.CompleteFile();
 		var steps = new List<double>();
@@ -83,17 +76,19 @@ public class BackupWorkProgressTests
 	{
 		const int smallFiles = 2000;
 		const long small = 4;
-		var work = new BackupWorkProgress(100 * File + smallFiles * small, smallFiles + 1);
+		var work = new BackupWorkProgress(100 * File + smallFiles * small,
+			smallFiles + 1,
+			smallFiles * small,
+			smallFiles);
 		work.Scan(100 * File);
 		var afterLargeFile = work.ScanFile();
 		for (var index = 0; index < smallFiles; index++)
 		{
 			work.Scan(small);
-			work.AddNew(small);
 			work.ScanFile();
 		}
 
-		var afterScan = work.CompleteScan();
+		var afterScan = work.CompleteScan(smallFiles * small, smallFiles);
 		var steps = new List<double>();
 		for (var index = 0; index < smallFiles; index++)
 		{
@@ -113,13 +108,13 @@ public class BackupWorkProgressTests
 	[Test]
 	public void A_backup_with_one_small_new_file_is_almost_done_when_the_scan_ends()
 	{
-		var work = new BackupWorkProgress(1000 * File);
-		work.AddNew(File / 100);
+		var work = new BackupWorkProgress(1000 * File, 1000, File / 100, 1);
 		for (var index = 0; index < 1000; index++)
 		{
 			work.Scan(File);
+			work.ScanFile();
 		}
 
-		Assert.That(work.CompleteScan(), Is.GreaterThan(0.95));
+		Assert.That(work.CompleteScan(File / 100, 1), Is.GreaterThan(0.95));
 	}
 }

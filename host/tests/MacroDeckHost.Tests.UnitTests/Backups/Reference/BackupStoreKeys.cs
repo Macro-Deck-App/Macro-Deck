@@ -1,6 +1,6 @@
 using System.Security.Cryptography;
 
-namespace MacroDeckHost.Infrastructure.Backups.Store;
+namespace MacroDeckHost.Tests.UnitTests.Backups.Reference;
 
 public sealed class BackupStoreKeys : IDisposable
 {

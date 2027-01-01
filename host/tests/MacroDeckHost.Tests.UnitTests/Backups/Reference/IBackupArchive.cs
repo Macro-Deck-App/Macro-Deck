@@ -1,28 +1,6 @@
-using MacroDeckHost.Domain.Enums;
+using MacroDeckHost.Application.Backups;
 
-namespace MacroDeckHost.Application.Backups;
-
-public sealed record BackupArchiveSource(
-	string RelativePath,
-	BackupComponentGroup Component,
-	Func<CancellationToken, ValueTask<Stream>> Open);
-
-public sealed record BackupArchiveWriteRequest(
-	BackupArchiveManifest Manifest,
-	IReadOnlyList<BackupArchiveSource> Files,
-	Func<CancellationToken, ValueTask<Stream>> OpenDatabase,
-	IReadOnlyList<BackupSkippedEntry> Skipped,
-	IProgress<long>? BytesProcessed = null,
-	IProgress<int>? EntriesProcessed = null);
-
-public interface IBackupArchiveWriter
-{
-	Task<BackupContentIndex> Write(
-		Stream destination,
-		BackupArchiveWriteRequest request,
-		ReadOnlyMemory<byte> recoveryKey,
-		CancellationToken cancellationToken = default);
-}
+namespace MacroDeckHost.Tests.UnitTests.Backups.Reference;
 
 public interface IBackupArchiveReader
 {

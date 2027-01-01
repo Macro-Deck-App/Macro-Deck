@@ -1,8 +1,9 @@
 using MacroDeckHost.Application.Backups;
 using MacroDeckHost.Domain.Common;
 using MacroDeckHost.Domain.Enums;
-using MacroDeckHost.Infrastructure.Backups.Crypto;
 using MacroDeckHost.Infrastructure.Backups.Store;
+using SecureSnapshot;
+using SecureSnapshot.Archives;
 
 namespace MacroDeckHost.Infrastructure.Backups;
 
@@ -21,7 +22,7 @@ public sealed partial class BackupService
 			return Result.Fail(BackupError.NotFound, "The backup was not found.");
 		}
 
-		if (!BackupContentStore.IsSnapshot(descriptor.StorageId))
+		if (!BackupSnapshotStores.IsSnapshot(descriptor.StorageId))
 		{
 			return Result.Ok<BackupError>();
 		}
@@ -79,13 +80,30 @@ public sealed partial class BackupService
 
 			await using (var archive = new FileStream(partialPath, FileMode.Create, FileAccess.Write, FileShare.None))
 			{
-				await _archiveWriter.Write(archive,
-					new BackupArchiveWriteRequest(ExportManifest(source.Manifest),
-						[.. source.Index.Entries.Select(entry => ExportSource(source, entry))],
-						ct => Guarded(() => source.OpenDatabase(ct)),
-						source.Index.Skipped,
-						written),
-					source.RecoveryKey,
+				using var key = BackupRecoveryKeys.Open(source.RecoveryKey);
+				await BackupArchive.WriteAsync(archive,
+					new ArchiveWriteRequest
+					{
+						Manifest = BackupDocuments.ToLibrary(ExportManifest(source.Manifest)),
+						Files =
+						[
+							BackupDocuments.DatabaseSource(source.Index.Database?.SchemaVersion ?? string.Empty,
+								ct => Guarded(() => source.OpenDatabase(ct))),
+							.. source.Index.Entries.Select(entry => ExportSource(source, entry))
+						],
+						Skipped =
+						[
+							.. source.Index.Skipped.Select(skipped => new SkippedEntry
+							{
+								Path = skipped.Path,
+								Reason = skipped.Reason
+							})
+						],
+						CompleteIndex = BackupDocuments.CompleteIndex,
+						Limits = BackupFormat.Limits,
+						BytesProcessed = written
+					},
+					key,
 					token);
 			}
 
@@ -112,9 +130,9 @@ public sealed partial class BackupService
 
 			return cancelled;
 		}
-		catch (BackupCryptoException e)
+		catch (SecureSnapshotException e)
 		{
-			return FailExport(operationId, backupId, MapCryptoError(e.Result), e.Message);
+			return FailExport(operationId, backupId, BackupErrors.Of(e), e.Message);
 		}
 		catch (BackupStoreException e)
 		{
@@ -145,7 +163,7 @@ public sealed partial class BackupService
 			? descriptor.Name
 			: descriptor.Name + BackupFileNames.Extension;
 
-		if (BackupContentStore.IsSnapshot(descriptor.StorageId))
+		if (BackupSnapshotStores.IsSnapshot(descriptor.StorageId))
 		{
 			return await OpenPreparedExport(backupId, fileName, cancellationToken);
 		}
@@ -207,20 +225,22 @@ public sealed partial class BackupService
 		}
 	}
 
-	private static BackupArchiveSource ExportSource(IBackupContentSource source, BackupContentEntry entry)
+	// Required, so content the store cannot hand out fails the export instead of thinning it.
+	private static SnapshotSource ExportSource(BackupContentSource source, BackupContentEntry entry)
 	{
-		return new BackupArchiveSource(entry.Path, entry.Component, ct => Guarded(() => source.OpenEntry(entry, ct)));
+		return BackupDocuments.FileSource(entry.Path,
+			entry.Component,
+			ct => Guarded(() => source.OpenEntry(entry, ct)),
+			true);
 	}
 
-	// The archive writer leaves out a file it cannot open. That suits a live data folder, not a
-	// backup: content the store cannot hand out fails the export instead of thinning it.
 	private static async ValueTask<Stream> Guarded(Func<Task<Stream>> open)
 	{
 		try
 		{
 			return await open();
 		}
-		catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+		catch (Exception e) when (e is not BackupStoreException and (IOException or UnauthorizedAccessException))
 		{
 			throw new BackupStoreException(BackupError.StorageFailure, e.Message);
 		}

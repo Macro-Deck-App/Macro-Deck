@@ -74,7 +74,7 @@ public sealed class UnlockKeyRingRequestMessageHandler
 
 		// Parsed through the format helpers rather than IBackupRecoveryKeyService, which reads the
 		// database through the very protector that is unavailable while the ring is locked.
-		if (!BackupRecoveryKeyFormat.TryParseExported(request.RecoveryKey, out var key))
+		if (!BackupRecoveryKeys.TryParse(request.RecoveryKey, out var key))
 		{
 			return Failure(KeyRingDtoMapper.ToTransportError(KeyRingProtectionError.RecoveryKeyInvalid));
 		}

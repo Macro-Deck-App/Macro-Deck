@@ -314,7 +314,7 @@ public class KeyRingWrapTriggerTests
 
 	private static byte[] Parse(string? exported)
 	{
-		Assert.That(BackupRecoveryKeyFormat.TryParseExported(exported, out var key), Is.True);
+		Assert.That(BackupRecoveryKeys.TryParse(exported, out var key), Is.True);
 
 		return key;
 	}

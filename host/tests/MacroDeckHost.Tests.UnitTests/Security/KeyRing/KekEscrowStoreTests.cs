@@ -2,7 +2,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
-using MacroDeckHost.Infrastructure.Backups.Crypto;
+using MacroDeckHost.Application.Backups;
 using MacroDeckHost.Infrastructure.Security.KeyRing.Crypto;
 using MacroDeckHost.Infrastructure.Security.KeyRing.Escrow;
 using Serilog;
@@ -37,7 +37,7 @@ public class KekEscrowStoreTests
 	public void A_wrapped_key_comes_back_byte_for_byte_with_the_recovery_key_that_wrapped_it()
 	{
 		var kek = KeyRingKeyDerivation.CreateKek();
-		var recoveryKey = RandomNumberGenerator.GetBytes(BackupKeyDerivation.RecoveryKeyBytes);
+		var recoveryKey = RandomNumberGenerator.GetBytes(BackupRecoveryKeys.KeyBytes);
 
 		_store.AddWrap(_keysDirectory, kek, recoveryKey);
 		var (result, recovered) = _store.TryOpen(_keysDirectory, recoveryKey);
@@ -55,10 +55,10 @@ public class KekEscrowStoreTests
 		var kek = KeyRingKeyDerivation.CreateKek();
 		_store.AddWrap(_keysDirectory,
 			kek,
-			RandomNumberGenerator.GetBytes(BackupKeyDerivation.RecoveryKeyBytes));
+			RandomNumberGenerator.GetBytes(BackupRecoveryKeys.KeyBytes));
 
 		var (result, recovered) = _store.TryOpen(_keysDirectory,
-			RandomNumberGenerator.GetBytes(BackupKeyDerivation.RecoveryKeyBytes));
+			RandomNumberGenerator.GetBytes(BackupRecoveryKeys.KeyBytes));
 
 		Assert.Multiple(() =>
 		{
@@ -74,8 +74,8 @@ public class KekEscrowStoreTests
 	public void Both_the_old_and_the_new_recovery_key_open_the_escrow_until_it_is_pruned()
 	{
 		var kek = KeyRingKeyDerivation.CreateKek();
-		var oldKey = RandomNumberGenerator.GetBytes(BackupKeyDerivation.RecoveryKeyBytes);
-		var newKey = RandomNumberGenerator.GetBytes(BackupKeyDerivation.RecoveryKeyBytes);
+		var oldKey = RandomNumberGenerator.GetBytes(BackupRecoveryKeys.KeyBytes);
+		var newKey = RandomNumberGenerator.GetBytes(BackupRecoveryKeys.KeyBytes);
 
 		_store.AddWrap(_keysDirectory, kek, oldKey);
 		_store.AddWrap(_keysDirectory, kek, newKey);
@@ -92,12 +92,12 @@ public class KekEscrowStoreTests
 	public void Pruning_keeps_the_named_key_working_and_stops_the_superseded_one()
 	{
 		var kek = KeyRingKeyDerivation.CreateKek();
-		var oldKey = RandomNumberGenerator.GetBytes(BackupKeyDerivation.RecoveryKeyBytes);
-		var newKey = RandomNumberGenerator.GetBytes(BackupKeyDerivation.RecoveryKeyBytes);
+		var oldKey = RandomNumberGenerator.GetBytes(BackupRecoveryKeys.KeyBytes);
+		var newKey = RandomNumberGenerator.GetBytes(BackupRecoveryKeys.KeyBytes);
 		_store.AddWrap(_keysDirectory, kek, oldKey);
 		_store.AddWrap(_keysDirectory, kek, newKey);
 
-		var result = _store.PruneExcept(_keysDirectory, BackupKeyDerivation.DeriveKeyId(newKey));
+		var result = _store.PruneExcept(_keysDirectory, BackupRecoveryKeys.IdOf(newKey));
 
 		Assert.Multiple(() =>
 		{
@@ -113,11 +113,11 @@ public class KekEscrowStoreTests
 	public void Pruning_to_a_key_that_has_no_wrap_is_refused_rather_than_emptying_the_escrow()
 	{
 		var kek = KeyRingKeyDerivation.CreateKek();
-		var wrapped = RandomNumberGenerator.GetBytes(BackupKeyDerivation.RecoveryKeyBytes);
+		var wrapped = RandomNumberGenerator.GetBytes(BackupRecoveryKeys.KeyBytes);
 		_store.AddWrap(_keysDirectory, kek, wrapped);
-		var stranger = RandomNumberGenerator.GetBytes(BackupKeyDerivation.RecoveryKeyBytes);
+		var stranger = RandomNumberGenerator.GetBytes(BackupRecoveryKeys.KeyBytes);
 
-		var result = _store.PruneExcept(_keysDirectory, BackupKeyDerivation.DeriveKeyId(stranger));
+		var result = _store.PruneExcept(_keysDirectory, BackupRecoveryKeys.IdOf(stranger));
 
 		Assert.Multiple(() =>
 		{
@@ -130,7 +130,7 @@ public class KekEscrowStoreTests
 	public void Wrapping_the_same_recovery_key_twice_leaves_one_wrap_that_still_opens()
 	{
 		var kek = KeyRingKeyDerivation.CreateKek();
-		var recoveryKey = RandomNumberGenerator.GetBytes(BackupKeyDerivation.RecoveryKeyBytes);
+		var recoveryKey = RandomNumberGenerator.GetBytes(BackupRecoveryKeys.KeyBytes);
 
 		_store.AddWrap(_keysDirectory, kek, recoveryKey);
 		_store.AddWrap(_keysDirectory, kek, recoveryKey);
@@ -146,7 +146,7 @@ public class KekEscrowStoreTests
 	public void A_missing_escrow_is_reported_as_missing_rather_than_as_a_wrong_key()
 	{
 		var (result, recovered) = _store.TryOpen(_keysDirectory,
-			RandomNumberGenerator.GetBytes(BackupKeyDerivation.RecoveryKeyBytes));
+			RandomNumberGenerator.GetBytes(BackupRecoveryKeys.KeyBytes));
 
 		Assert.Multiple(() =>
 		{
@@ -159,7 +159,7 @@ public class KekEscrowStoreTests
 	public void An_escrow_written_by_a_newer_version_is_refused_rather_than_half_read()
 	{
 		var kek = KeyRingKeyDerivation.CreateKek();
-		var recoveryKey = RandomNumberGenerator.GetBytes(BackupKeyDerivation.RecoveryKeyBytes);
+		var recoveryKey = RandomNumberGenerator.GetBytes(BackupRecoveryKeys.KeyBytes);
 		_store.AddWrap(_keysDirectory, kek, recoveryKey);
 
 		BumpVersion(KekEscrowStore.PathFor(_keysDirectory));
@@ -170,7 +170,7 @@ public class KekEscrowStoreTests
 	[Test]
 	public void A_wrap_moved_from_another_escrow_does_not_open()
 	{
-		var recoveryKey = RandomNumberGenerator.GetBytes(BackupKeyDerivation.RecoveryKeyBytes);
+		var recoveryKey = RandomNumberGenerator.GetBytes(BackupRecoveryKeys.KeyBytes);
 		_store.AddWrap(_keysDirectory, KeyRingKeyDerivation.CreateKek(), recoveryKey);
 		var foreign = _store.Read(_keysDirectory)!.Wraps.Single();
 
@@ -193,7 +193,7 @@ public class KekEscrowStoreTests
 		File.WriteAllText(path, "{ damaged");
 		File.WriteAllText(path + ".bak", "{ damaged too");
 		var kek = KeyRingKeyDerivation.CreateKek();
-		var recoveryKey = RandomNumberGenerator.GetBytes(BackupKeyDerivation.RecoveryKeyBytes);
+		var recoveryKey = RandomNumberGenerator.GetBytes(BackupRecoveryKeys.KeyBytes);
 
 		var result = _store.AddWrap(_keysDirectory, kek, recoveryKey);
 
@@ -211,7 +211,7 @@ public class KekEscrowStoreTests
 	[Test]
 	public void A_new_wrap_sets_aside_an_escrow_written_by_a_newer_version()
 	{
-		var recoveryKey = RandomNumberGenerator.GetBytes(BackupKeyDerivation.RecoveryKeyBytes);
+		var recoveryKey = RandomNumberGenerator.GetBytes(BackupRecoveryKeys.KeyBytes);
 		var kek = KeyRingKeyDerivation.CreateKek();
 		_store.AddWrap(_keysDirectory, kek, recoveryKey);
 		var path = KekEscrowStore.PathFor(_keysDirectory);
@@ -237,7 +237,7 @@ public class KekEscrowStoreTests
 		{
 			result = _store.AddWrap(_keysDirectory,
 				KeyRingKeyDerivation.CreateKek(),
-				RandomNumberGenerator.GetBytes(BackupKeyDerivation.RecoveryKeyBytes));
+				RandomNumberGenerator.GetBytes(BackupRecoveryKeys.KeyBytes));
 		}
 
 		Assert.Multiple(() =>

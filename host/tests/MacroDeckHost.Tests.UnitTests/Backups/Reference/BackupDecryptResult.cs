@@ -1,4 +1,4 @@
-namespace MacroDeckHost.Infrastructure.Backups.Crypto;
+namespace MacroDeckHost.Tests.UnitTests.Backups.Reference;
 
 public enum BackupDecryptResult
 {

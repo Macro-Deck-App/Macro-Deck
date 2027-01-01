@@ -1,7 +1,6 @@
 using System.Security.Cryptography;
-using MacroDeckHost.Infrastructure.Backups.Crypto;
 
-namespace MacroDeckHost.Infrastructure.Backups.Store;
+namespace MacroDeckHost.Tests.UnitTests.Backups.Reference;
 
 public sealed class VerifyingReadStream : Stream
 {

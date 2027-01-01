@@ -1,10 +1,9 @@
 using System.IO.Compression;
 using System.Text.Json;
 using MacroDeckHost.Application.Backups;
-using MacroDeckHost.Infrastructure.Backups.Crypto;
 using MacroDeckHost.Infrastructure.Persistence;
 
-namespace MacroDeckHost.Infrastructure.Backups.Store;
+namespace MacroDeckHost.Tests.UnitTests.Backups.Reference;
 
 public static class BackupSnapshotFile
 {
@@ -27,13 +26,13 @@ public static class BackupSnapshotFile
 
 		using var outer = new ZipArchive(destination, ZipArchiveMode.Create, true);
 
-		var manifestEntry = outer.CreateEntry(BackupFileNames.ManifestEntry, CompressionLevel.Optimal);
+		var manifestEntry = outer.CreateEntry(ReferenceFormat.ManifestEntry, CompressionLevel.Optimal);
 		await using (var manifestStream = manifestEntry.Open())
 		{
 			await manifestStream.WriteAsync(manifestBytes, cancellationToken);
 		}
 
-		var payloadEntry = outer.CreateEntry(BackupFileNames.PayloadEntry, CompressionLevel.NoCompression);
+		var payloadEntry = outer.CreateEntry(ReferenceFormat.PayloadEntry, CompressionLevel.NoCompression);
 		await using var payloadStream = payloadEntry.Open();
 		await using var encryptor = BackupPayloadCrypto.CreateEncryptor(payloadStream,
 			snapshotKey.Span,
@@ -42,7 +41,7 @@ public static class BackupSnapshotFile
 
 		using (var inner = new ZipArchive(encryptor, ZipArchiveMode.Create, true))
 		{
-			var entry = inner.CreateEntry(BackupFileNames.ContentIndexEntry, CompressionLevel.Optimal);
+			var entry = inner.CreateEntry(ReferenceFormat.ContentIndexEntry, CompressionLevel.Optimal);
 			await using var stream = entry.Open();
 			await stream.WriteAsync(indexBytes, cancellationToken);
 		}

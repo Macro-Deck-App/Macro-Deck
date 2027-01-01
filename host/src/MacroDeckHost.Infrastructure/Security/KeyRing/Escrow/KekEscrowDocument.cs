@@ -3,7 +3,7 @@ namespace MacroDeckHost.Infrastructure.Security.KeyRing.Escrow;
 public sealed class KekEscrowWrap
 {
 	/// <summary>
-	/// <c>BackupKeyDerivation.DeriveKeyId</c> of the recovery key that opens this wrap - the same id the
+	/// <c>BackupRecoveryKeys.IdOf</c> of the recovery key that opens this wrap - the same id the
 	/// backup settings screen shows. It is what lets a superseded wrap be pruned without opening it.
 	/// </summary>
 	public string RecoveryKeyId { get; set; } = string.Empty;

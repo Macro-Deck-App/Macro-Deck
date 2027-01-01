@@ -1,21 +1,36 @@
 using MacroDeckHost.Application.Backups;
+using MacroDeckHost.Infrastructure.Backups.Store;
+using SecureSnapshot.Archives;
 
 namespace MacroDeckHost.Tests.UnitTests.Backups;
 
 internal static class ArchiveRequests
 {
-	public static BackupArchiveWriteRequest FromPlan(
+	public static async Task<byte[]> Write(
 		BackupArchiveManifest manifest,
 		BackupSnapshotPlan plan,
-		string databaseCopyPath)
+		string databaseCopyPath,
+		byte[] recoveryKey)
 	{
-		return new BackupArchiveWriteRequest(manifest,
-			[
-				.. plan.Files.Select(file => new BackupArchiveSource(file.RelativePath,
-					file.Component,
-					_ => ValueTask.FromResult<Stream>(File.OpenRead(file.AbsolutePath))))
-			],
-			_ => ValueTask.FromResult<Stream>(File.OpenRead(databaseCopyPath)),
-			plan.Skipped);
+		using var key = BackupRecoveryKeys.Open(recoveryKey);
+		using var destination = new MemoryStream();
+		await BackupArchive.WriteAsync(destination,
+			new ArchiveWriteRequest
+			{
+				Manifest = BackupDocuments.ToLibrary(manifest),
+				Files =
+				[
+					BackupDocuments.DatabaseSource(string.Empty,
+						_ => ValueTask.FromResult<Stream>(File.OpenRead(databaseCopyPath))),
+					.. plan.Files.Select(file => BackupDocuments.FileSource(file.RelativePath,
+						file.Component,
+						_ => ValueTask.FromResult<Stream>(File.OpenRead(file.AbsolutePath))))
+				],
+				CompleteIndex = BackupDocuments.CompleteIndex,
+				Limits = BackupFormat.Limits
+			},
+			key);
+
+		return destination.ToArray();
 	}
 }

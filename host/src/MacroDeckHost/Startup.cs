@@ -1187,12 +1187,10 @@ public class Startup
 		services.AddSingleton<IBackupProgressReporter, BackupProgressReporter>();
 		services.AddSingleton<IBackupOperationCancellation, BackupOperationCancellation>();
 		services.AddSingleton<IBackupSnapshotSource, BackupSnapshotSource>();
-		services.AddSingleton<IBackupArchiveWriter, BackupArchiveWriter>();
-		services.AddSingleton<IBackupArchiveReader, BackupArchiveReader>();
 		services.AddSingleton<IBackupStorageProvider, LocalBackupStorageProvider>();
 		services.AddSingleton<IBackupStorageRegistry, BackupStorageRegistry>();
 		services.AddSingleton<BackupHealthRegistry>();
-		services.AddSingleton<BackupContentStore>();
+		services.AddSingleton<BackupSnapshotStores>();
 		services.AddSingleton<BackupContentSources>();
 		services.AddSingleton<IBackupCatalog, BackupCatalog>();
 		services.AddSingleton<IBackupRetentionPolicy, KeepLatestBackupRetentionPolicy>();

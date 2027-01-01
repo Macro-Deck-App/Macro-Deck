@@ -2,8 +2,10 @@ using MacroDeckHost.Application.Backups;
 using MacroDeckHost.Application.Backups.Storage;
 using MacroDeckHost.Domain.Common;
 using MacroDeckHost.Domain.Enums;
-using MacroDeckHost.Infrastructure.Backups.Crypto;
 using MacroDeckHost.Infrastructure.Backups.Store;
+using SecureSnapshot;
+using SecureSnapshot.Archives;
+using SecureSnapshot.Store;
 
 namespace MacroDeckHost.Infrastructure.Backups;
 
@@ -42,7 +44,7 @@ public sealed partial class BackupService
 		{
 			ReportVerify(operationId, BackupOperationStage.Preparing, backupId);
 
-			var result = BackupContentStore.IsSnapshot(descriptor.StorageId)
+			var result = BackupSnapshotStores.IsSnapshot(descriptor.StorageId)
 				? await VerifySnapshot(operationId, provider, descriptor, recoveryKey, token)
 				: await VerifyArchive(operationId, provider, descriptor, recoveryKey, token);
 			if (!result.Success)
@@ -89,7 +91,7 @@ public sealed partial class BackupService
 		}
 
 		await using var archive = opened.Data!;
-		var manifest = _archiveReader.ReadManifest(archive);
+		var manifest = await BackupDocuments.ReadManifest(archive, cancellationToken);
 		if (manifest is null)
 		{
 			return Unreadable(descriptor.BackupId);
@@ -111,14 +113,15 @@ public sealed partial class BackupService
 
 		try
 		{
-			await _archiveReader.DecryptPayload(archive, key.Data!, Stream.Null, read, cancellationToken);
+			using var libraryKey = BackupRecoveryKeys.Open(key.Data!);
+			await BackupArchive.VerifyAsync(archive, libraryKey, BackupFormat.Limits, read, cancellationToken);
 		}
-		catch (BackupCryptoException e) when (e.Result is BackupDecryptResult.TooLarge
-			or BackupDecryptResult.UnsupportedAlgorithm)
+		catch (SecureSnapshotException e) when (e.Error is SecureSnapshotError.TooLarge
+			or SecureSnapshotError.Unsupported)
 		{
-			return Result.Fail<BackupVerification, BackupError>(MapCryptoError(e.Result), e.Message);
+			return Result.Fail<BackupVerification, BackupError>(BackupErrors.Of(e), e.Message);
 		}
-		catch (BackupCryptoException)
+		catch (SecureSnapshotException)
 		{
 			// The key is the one the archive names, so a wrap that does not open is a changed file.
 			return Unreadable(descriptor.BackupId);
@@ -136,62 +139,72 @@ public sealed partial class BackupService
 		string? recoveryKey,
 		CancellationToken cancellationToken)
 	{
-		var manifest = await _store.ReadManifest(provider, descriptor.StorageId, cancellationToken);
-		var storeId = BackupContentStore.StoreIdOf(descriptor.StorageId);
-		var location = storeId is null
-			? null
-			: await BackupContentStore.Find(provider, storeId.Value, cancellationToken);
-		if (manifest is null || location?.Document is null)
+		var opened = await provider.OpenRead(descriptor.StorageId, cancellationToken);
+		if (!opened.Success)
+		{
+			return Result.Fail<BackupVerification, BackupError>(opened.Error!.Value, opened.ErrorMessage);
+		}
+
+		BackupArchiveManifest? manifest;
+		await using (var file = opened.Data!)
+		{
+			manifest = await BackupDocuments.ReadManifest(file, cancellationToken);
+		}
+
+		if (manifest is null)
 		{
 			return Unreadable(descriptor.BackupId);
 		}
 
-		var key = await _sources.ResolveRecoveryKey(manifest, recoveryKey, cancellationToken);
-		if (!key.Success)
+		var resolved = await _sources.ResolveRecoveryKey(manifest, recoveryKey, cancellationToken);
+		if (!resolved.Success)
 		{
-			return Result.Fail<BackupVerification, BackupError>(key.Error!.Value, key.ErrorMessage);
+			return Result.Fail<BackupVerification, BackupError>(resolved.Error!.Value, resolved.ErrorMessage);
 		}
 
-		using var store = BackupContentStore.Open(location, key.Data!);
-		if (store is null)
+		using var store = _stores.Open(new BackupStorageAdapter(provider)
 		{
-			return Unreadable(descriptor.BackupId);
-		}
+			DeleteFailed = e => _logger.Warning(e, "Damaged content of a backup could not be removed")
+		});
+		using var key = BackupRecoveryKeys.Open(resolved.Data!);
+		var total = 0L;
+		var read = new ByteCounter(processed => ReportVerify(operationId,
+			BackupOperationStage.Validating,
+			descriptor.BackupId,
+			total > 0 ? Math.Clamp((double)processed / total, 0, 1) : 0,
+			Math.Min(processed, total),
+			total));
 
-		BackupContentIndex index;
+		SnapshotVerification verified;
 		try
 		{
-			index = await _store.ReadIndex(store, descriptor.StorageId, cancellationToken);
+			await using (var content = await store.OpenSnapshotAsync(descriptor.StorageId, key, cancellationToken))
+			{
+				total = content.Index.Entries.DistinctBy(entry => entry.ContentId).Sum(entry => entry.Size);
+			}
+
+			verified = await store.VerifySnapshotAsync(descriptor.StorageId, key, read, cancellationToken);
 		}
-		catch (BackupCryptoException)
+		catch (SecureSnapshotException e) when (e.Error is SecureSnapshotError.TooLarge
+			or SecureSnapshotError.Unsupported)
+		{
+			return Result.Fail<BackupVerification, BackupError>(BackupErrors.Of(e), e.Message);
+		}
+		catch (SecureSnapshotException)
+		{
+			return Unreadable(descriptor.BackupId);
+		}
+		catch (ArgumentException e) when (BackupErrors.IsUnaddressable(e))
 		{
 			return Unreadable(descriptor.BackupId);
 		}
 
-		var objects = await BackupContentStore.ListObjects(store, cancellationToken);
-		var contents = ContentOf(index);
-		var total = contents.Values.Sum();
-		var processed = 0L;
-		var damaged = new HashSet<string>(StringComparer.Ordinal);
-		var buffer = new byte[81_920];
-
-		foreach (var (contentId, size) in contents)
+		if (!verified.IsReadable)
 		{
-			cancellationToken.ThrowIfCancellationRequested();
-
-			if (!objects.ContainsKey(contentId))
-			{
-				damaged.Add(contentId);
-			}
-			else if (!await ReadsBack(store, contentId, size, buffer, Advance, cancellationToken))
-			{
-				// Removed so the next backup stores the content again instead of trusting what is there.
-				damaged.Add(contentId);
-				await provider.Delete(store.ObjectStorageId(contentId), cancellationToken);
-			}
+			return Unreadable(descriptor.BackupId);
 		}
 
-		if (damaged.Count == 0)
+		if (verified.IsIntact)
 		{
 			_health.Clear(descriptor.BackupId);
 
@@ -201,84 +214,35 @@ public sealed partial class BackupService
 				false));
 		}
 
-		foreach (var snapshot in (await _store.ReadContents(store, cancellationToken)).Snapshots)
+		var damaged = verified.DamagedEntries.Select(entry => entry.ContentId!).ToHashSet(StringComparer.Ordinal);
+		_health.MarkDamaged(descriptor.BackupId, damaged);
+
+		// The damaged content is already deleted, so every backup that lost it is marked even after a cancel.
+		foreach (var storageId in verified.AffectedSnapshots.Where(id => id != descriptor.StorageId))
 		{
-			var affected = ContentOf(snapshot.Index).Keys.Where(damaged.Contains).ToList();
-			if (affected.Count > 0)
-			{
-				_health.MarkDamaged(snapshot.Manifest.BackupId, affected);
-			}
+			await MarkDamaged(store, storageId, key, damaged);
 		}
 
-		_health.MarkDamaged(descriptor.BackupId, damaged);
 		await _catalog.Invalidate();
-
-		var damagedFiles = index.Entries.Count(entry => entry.ContentId is { } id && damaged.Contains(id))
-			+ (index.Database?.ContentId is { } databaseId && damaged.Contains(databaseId) ? 1 : 0);
 
 		return Result.Ok<BackupVerification, BackupError>(new BackupVerification(descriptor.BackupId,
 			false,
-			damagedFiles,
+			verified.DamagedEntries.Count,
 			false));
-
-		void Advance(int read)
-		{
-			processed += read;
-			ReportVerify(operationId,
-				BackupOperationStage.Validating,
-				descriptor.BackupId,
-				total > 0 ? Math.Clamp((double)processed / total, 0, 1) : 0,
-				Math.Min(processed, total),
-				total);
-		}
 	}
 
-	private static async Task<bool> ReadsBack(
-		OpenBackupStore store,
-		string contentId,
-		long size,
-		byte[] buffer,
-		Action<int> advance,
-		CancellationToken cancellationToken)
+	private async Task MarkDamaged(SnapshotStore store, string storageId, RecoveryKey key, HashSet<string> damaged)
 	{
 		try
 		{
-			await using var stream = await BackupContentStore.OpenObject(store, contentId, size, cancellationToken);
-			while (true)
-			{
-				var read = await stream.ReadAsync(buffer, cancellationToken);
-				if (read == 0)
-				{
-					return true;
-				}
-
-				advance(read);
-			}
+			await using var content = await store.OpenSnapshotAsync(storageId, key, CancellationToken.None);
+			_health.MarkDamaged(content.Manifest.BackupId,
+				content.Index.Entries.Select(entry => entry.ContentId!).Where(damaged.Contains));
 		}
-		catch (BackupCryptoException)
+		catch (Exception e) when (e is SecureSnapshotException or IOException or UnauthorizedAccessException)
 		{
-			return false;
+			_logger.Warning(e, "The backup {StorageId} lost content and could not be marked as damaged", storageId);
 		}
-	}
-
-	private static Dictionary<string, long> ContentOf(BackupContentIndex index)
-	{
-		var contents = new Dictionary<string, long>(StringComparer.Ordinal);
-
-		if (index.Database is { ContentId: { } databaseId } database)
-		{
-			contents[databaseId] = database.Size;
-		}
-
-		foreach (var entry in index.Entries)
-		{
-			if (entry.ContentId is { } contentId)
-			{
-				contents[contentId] = entry.Size;
-			}
-		}
-
-		return contents;
 	}
 
 	private Result<BackupVerification, BackupError> Unreadable(Guid backupId)
