@@ -144,6 +144,9 @@
         [danger]="true"
         (confirm)="confirmRestore()"
         (cancel)="closeModal()">
+        @if (m.components.includes('Accounts')) {
+          <p class="bks-notice">{{ 'macrodeck.app:Settings.Backups.RestoreSignsOut' | translate }}</p>
+        }
         @if (m.adoptsRecoveryKey) {
           <p class="bks-notice">{{ 'macrodeck.app:Settings.Backups.RestoreAdoptsRecoveryKey' | translate }}</p>
         }

@@ -305,6 +305,7 @@ import {
   RestartAdbServerResponse,
   RestartApplicationRequest,
   RestartApplicationResponse,
+  RegenerateBackupRecoveryKeyRequest,
   RevealBackupRecoveryKeyRequest,
   RevealSecretResponse,
   RevokePluginTokenResponse,
@@ -2845,6 +2846,14 @@ export class ApiService {
 
   revealBackupRecoveryKey(request: RevealBackupRecoveryKeyRequest): Promise<BackupRecoveryKeyResponse> {
     return this.http('POST', '/api/backups/recovery-key/reveal', request);
+  }
+
+  regenerateBackupRecoveryKey(request: RegenerateBackupRecoveryKeyRequest): Promise<BackupRecoveryKeyResponse> {
+    return this.http('POST', '/api/backups/recovery-key/regenerate', request);
+  }
+
+  keepBackupRecoveryKey(): Promise<BackupRecoveryKeyResponse> {
+    return this.http('POST', '/api/backups/recovery-key/keep');
   }
 
   getBackupStatus(): Promise<GetBackupStatusResponse> {

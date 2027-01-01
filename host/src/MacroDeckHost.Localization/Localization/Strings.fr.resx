@@ -938,7 +938,7 @@
     <value>Planifiée</value>
   </data>
   <data name="Backup.Warning.AccountsWithoutIntegrations" xml:space="preserve">
-    <value>Les comptes et appareils sont restaurés sans les intégrations et les secrets. Si la sauvegarde a été faite sur un autre ordinateur ou il y a un certain temps, tout le monde est déconnecté et les appareils doivent être associés à nouveau.</value>
+    <value>Les comptes et appareils sont restaurés sans les intégrations et les secrets. Si la sauvegarde a été faite sur un autre ordinateur ou il y a un certain temps, les appareils doivent être associés à nouveau.</value>
   </data>
   <data name="Backup.Warning.AccountsWithoutProfiles" xml:space="preserve">
     <value>Les comptes et appareils sont restaurés sans les profils. Un appareil pointant vers un profil de démarrage qui n'existe plus revient au profil par défaut.</value>
@@ -15845,6 +15845,12 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
     <value>La sauvegarde a été enregistrée, mais {count} fichiers n'ont pas pu être lus et n'y figurent pas. Ferme les programmes qui les utilisent, puis crée à nouveau la sauvegarde.</value>
     <comment>[plural]</comment>
   </data>
+  <data name="Notifications.Backup.RecoveryKeyChanged" xml:space="preserve">
+    <value>Clé de récupération modifiée</value>
+  </data>
+  <data name="Notifications.Backup.RecoveryKeyChangedMessage" xml:space="preserve">
+    <value>Une sauvegarde restaurée a apporté une autre clé de récupération. Ouvre les paramètres de sauvegarde dans l'application Macro Deck sur l'ordinateur où elle s'exécute pour créer une nouvelle clé ou garder celle-ci.</value>
+  </data>
   <data name="Notifications.Backup.RestoreFailed" xml:space="preserve">
     <value>Échec de la restauration</value>
   </data>
@@ -17269,6 +17275,9 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
   <data name="Settings.Backups.KeepLatestLabel" xml:space="preserve">
     <value>Conserver les dernières</value>
   </data>
+  <data name="Settings.Backups.KeepRecoveryKeyButton" xml:space="preserve">
+    <value>Garder cette clé</value>
+  </data>
   <data name="Settings.Backups.ListLoading" xml:space="preserve">
     <value>Chargement des sauvegardes...</value>
   </data>
@@ -17314,6 +17323,9 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
   </data>
   <data name="Settings.Backups.PreviousPage" xml:space="preserve">
     <value>Précédent</value>
+  </data>
+  <data name="Settings.Backups.RecoveryKeyChangedWarning" xml:space="preserve">
+    <value>Une sauvegarde restaurée a apporté une autre clé de récupération, et les nouvelles sauvegardes l'utilisent. La dernière clé que tu as enregistrée ne les ouvre pas. Crée une nouvelle clé de récupération, ou garde celle-ci si tu l'as enregistrée.</value>
   </data>
   <data name="Settings.Backups.RecoveryKeyDescription" xml:space="preserve">
     <value>Une clé distincte permettant de restaurer une sauvegarde sans la clé de chiffrement propre à cette installation.</value>
@@ -17377,6 +17389,9 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
   </data>
   <data name="Settings.Backups.RestoreConfirmMessage" xml:space="preserve">
     <value>Cela écrase les données sélectionnées sur cette installation par celles de la sauvegarde. Cette action est irréversible.</value>
+  </data>
+  <data name="Settings.Backups.RestoreSignsOut" xml:space="preserve">
+    <value>Après la restauration, tous les appareils et navigateurs sont déconnectés. Reconnecte-toi avec le nom d'utilisateur et le mot de passe de la sauvegarde.</value>
   </data>
   <data name="Settings.Backups.RevealConfirmHeading" xml:space="preserve">
     <value>Afficher la clé de récupération ?</value>
@@ -27914,6 +27929,33 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
   </data>
   <data name="Mcp.Extension.Description" xml:space="preserve">
     <value>Permet à Claude de travailler avec ta configuration Macro Deck sur cet ordinateur : consulter et créer des boutons, des dossiers et des automatisations, et exécuter des actions. Claude ne voit jamais tes secrets.</value>
+  </data>
+  <data name="Mcp.ImageUpload.FileLabel" xml:space="preserve">
+    <value>Image (SVG, PNG, JPEG, WebP ou GIF, {max} Mo maximum)</value>
+  </data>
+  <data name="Mcp.ImageUpload.InvalidMessage" xml:space="preserve">
+    <value>Il a déjà été utilisé ou a expiré. Demandes-en un nouveau au client IA.</value>
+  </data>
+  <data name="Mcp.ImageUpload.Lead" xml:space="preserve">
+    <value>{client} demande une image, par exemple pour une icône ou un thème.</value>
+  </data>
+  <data name="Mcp.ImageUpload.MissingFile" xml:space="preserve">
+    <value>Choisis une image.</value>
+  </data>
+  <data name="Mcp.ImageUpload.NotStored" xml:space="preserve">
+    <value>L'image n'a pas pu être enregistrée. Demande au client IA de réessayer.</value>
+  </data>
+  <data name="Mcp.ImageUpload.PageTitle" xml:space="preserve">
+    <value>Ajouter une image</value>
+  </data>
+  <data name="Mcp.ImageUpload.SavedHeading" xml:space="preserve">
+    <value>Image ajoutée</value>
+  </data>
+  <data name="Mcp.ImageUpload.SubmitAction" xml:space="preserve">
+    <value>Ajouter l'image</value>
+  </data>
+  <data name="Mcp.ImageUpload.Unusable" xml:space="preserve">
+    <value>Macro Deck ne peut pas utiliser cette image. Choisis un fichier SVG, PNG, JPEG, WebP ou GIF, ou une version plus simple.</value>
   </data>
   <data name="Mcp.SecretEntry.EmptyValue" xml:space="preserve">
     <value>Saisis une valeur.</value>

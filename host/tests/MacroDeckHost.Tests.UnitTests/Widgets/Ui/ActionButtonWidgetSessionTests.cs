@@ -450,6 +450,31 @@ public class ActionButtonWidgetSessionTests
 	}
 
 	[Test]
+	public async Task An_icon_that_was_missing_shows_once_it_is_ready()
+	{
+		var iconId = Guid.NewGuid();
+		var icons = new FakeWidgetIconResources();
+		icons.FailingIconIds.Add(iconId.ToString());
+		var signals = new RaceableRenderSignals();
+		var withIcon = TwoStateData.Replace("\"appearance\":{\"label\":\"Off\",\"backgroundColor\":\"#111111\"}",
+			$"\"appearance\":{{\"label\":\"Off\",\"backgroundColor\":\"#111111\",\"iconId\":\"{iconId}\"}}");
+		var fixture = Build(withIcon, true, iconResources: icons, renderSignals: signals);
+		fixture.Signals.RaiseDataChanged(new WidgetEntity
+			{ Id = _widgetId, Type = WidgetTypeIds.ActionButton, Data = withIcon });
+		await fixture.Session.WaitForIconResolutionAsync();
+
+		icons.FailingIconIds.Clear();
+		signals.RaiseIconInvalidated(iconId);
+		await fixture.Session.WaitForIconResolutionAsync();
+		await fixture.Host.SettleAsync();
+
+		Assert.That(fixture.Host.ById("actionButton").Property("source")!.Value.GetProperty("resourceId").GetString(),
+			Is.EqualTo($"resource-{iconId}"));
+
+		await fixture.Session.DisposeAsync();
+	}
+
+	[Test]
 	public async Task An_open_preview_follows_its_stored_widgets_provider_icon_change()
 	{
 		var scopeWidgetId = Guid.NewGuid();

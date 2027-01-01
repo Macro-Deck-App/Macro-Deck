@@ -23,6 +23,7 @@ mod host_error_window;
 mod host_job;
 mod host_process;
 mod host_supervisor;
+mod http;
 mod install_integrity;
 mod install_state;
 mod launch_handoff;

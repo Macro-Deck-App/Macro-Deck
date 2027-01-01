@@ -937,7 +937,7 @@
     <value>排程</value>
   </data>
   <data name="Backup.Warning.AccountsWithoutIntegrations" xml:space="preserve">
-    <value>還原帳戶與裝置時不會還原整合與機密。如果備份來自另一台電腦或建立時間較早，所有人都會被登出，裝置需要重新配對。</value>
+    <value>還原帳戶與裝置時不會還原整合與機密。如果備份來自另一台電腦或建立時間較早，裝置需要重新配對。</value>
   </data>
   <data name="Backup.Warning.AccountsWithoutProfiles" xml:space="preserve">
     <value>還原帳戶與裝置時不會還原設定檔。指向已不存在之啟動設定檔的裝置，會改用預設設定檔。</value>
@@ -15846,6 +15846,12 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
     <value>備份已儲存，但有 {count} 個檔案無法讀取，未包含在備份中。請關閉正在使用相關檔案的程式，然後重新建立備份。</value>
     <comment>[plural]</comment>
   </data>
+  <data name="Notifications.Backup.RecoveryKeyChanged" xml:space="preserve">
+    <value>復原金鑰已變更</value>
+  </data>
+  <data name="Notifications.Backup.RecoveryKeyChangedMessage" xml:space="preserve">
+    <value>還原的備份帶來了另一個復原金鑰。請在執行 Macro Deck 的電腦上開啟 Macro Deck 應用程式的備份設定，建立新金鑰或保留此金鑰。</value>
+  </data>
   <data name="Notifications.Backup.RestoreFailed" xml:space="preserve">
     <value>還原失敗</value>
   </data>
@@ -17270,6 +17276,9 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
   <data name="Settings.Backups.KeepLatestLabel" xml:space="preserve">
     <value>保留最新</value>
   </data>
+  <data name="Settings.Backups.KeepRecoveryKeyButton" xml:space="preserve">
+    <value>保留此金鑰</value>
+  </data>
   <data name="Settings.Backups.ListLoading" xml:space="preserve">
     <value>正在載入備份...</value>
   </data>
@@ -17315,6 +17324,9 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
   </data>
   <data name="Settings.Backups.PreviousPage" xml:space="preserve">
     <value>上一頁</value>
+  </data>
+  <data name="Settings.Backups.RecoveryKeyChangedWarning" xml:space="preserve">
+    <value>還原的備份帶來了另一個復原金鑰，新的備份會使用該金鑰。上次儲存的金鑰無法開啟這些備份。請建立新的復原金鑰；如果已儲存目前的金鑰，也可以保留它。</value>
   </data>
   <data name="Settings.Backups.RecoveryKeyDescription" xml:space="preserve">
     <value>一把獨立的金鑰，可讓備份在不使用此安裝自身加密金鑰的情況下還原。</value>
@@ -17378,6 +17390,9 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
   </data>
   <data name="Settings.Backups.RestoreConfirmMessage" xml:space="preserve">
     <value>這將以備份中的內容覆寫此安裝上所選的資料。此操作無法復原。</value>
+  </data>
+  <data name="Settings.Backups.RestoreSignsOut" xml:space="preserve">
+    <value>還原後，所有裝置與瀏覽器都會被登出。請使用備份中的使用者名稱與密碼重新登入。</value>
   </data>
   <data name="Settings.Backups.RevealConfirmHeading" xml:space="preserve">
     <value>要顯示復原金鑰嗎？</value>
@@ -27936,6 +27951,33 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
   </data>
   <data name="Mcp.Extension.Description" xml:space="preserve">
     <value>讓 Claude 使用這部電腦上的 Macro Deck 設定：檢視和建立按鈕、資料夾和自動化，並執行動作。Claude 永遠看不到機密。</value>
+  </data>
+  <data name="Mcp.ImageUpload.FileLabel" xml:space="preserve">
+    <value>圖片（SVG、PNG、JPEG、WebP 或 GIF，最大 {max} MB）</value>
+  </data>
+  <data name="Mcp.ImageUpload.InvalidMessage" xml:space="preserve">
+    <value>此連結已使用過或已過期。請讓 AI 用戶端提供新連結。</value>
+  </data>
+  <data name="Mcp.ImageUpload.Lead" xml:space="preserve">
+    <value>{client} 需要一張圖片，例如用於圖示或佈景主題。</value>
+  </data>
+  <data name="Mcp.ImageUpload.MissingFile" xml:space="preserve">
+    <value>請選擇圖片。</value>
+  </data>
+  <data name="Mcp.ImageUpload.NotStored" xml:space="preserve">
+    <value>無法儲存圖片。請讓 AI 用戶端再試一次。</value>
+  </data>
+  <data name="Mcp.ImageUpload.PageTitle" xml:space="preserve">
+    <value>新增圖片</value>
+  </data>
+  <data name="Mcp.ImageUpload.SavedHeading" xml:space="preserve">
+    <value>已新增圖片</value>
+  </data>
+  <data name="Mcp.ImageUpload.SubmitAction" xml:space="preserve">
+    <value>新增圖片</value>
+  </data>
+  <data name="Mcp.ImageUpload.Unusable" xml:space="preserve">
+    <value>Macro Deck 無法使用此圖片。請選擇 SVG、PNG、JPEG、WebP 或 GIF 檔案，或較簡單的版本。</value>
   </data>
   <data name="Mcp.SecretEntry.EmptyValue" xml:space="preserve">
     <value>請輸入一個值。</value>

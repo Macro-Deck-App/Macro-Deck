@@ -4,7 +4,7 @@ import { AuthService, ButtonComponent, LocalizationService, SettingsRowComponent
 import { RecoveryKeyModalComponent } from '../../../backup/recovery-key-modal/recovery-key-modal.component';
 import { LoadingStateComponent } from '../../../feedback/loading-state/loading-state.component';
 import { ConfirmationModalComponent } from '../../../overlay/confirmation-modal/confirmation-modal.component';
-import { BackupService } from '../../../../services/backup.service';
+import { BackupRecoveryKeyCreateOutcome, BackupService } from '../../../../services/backup.service';
 
 type RecoveryKeyModalState =
   | { kind: 'none' }
@@ -51,7 +51,9 @@ export class BackupRecoveryKeySettingsComponent {
   async createKey(): Promise<void> {
     this.working.set(true);
     try {
-      const outcome = await this.backupService.createRecoveryKey();
+      const outcome: BackupRecoveryKeyCreateOutcome = this.state()?.changedByRestore
+        ? await this.backupService.regenerateRecoveryKey()
+        : await this.backupService.createRecoveryKey();
       if (outcome.status === 'success') {
         this.modal.set({ kind: 'keyModal', mode: 'created', key: outcome.key });
       } else if (outcome.status === 'error') {
@@ -92,6 +94,18 @@ export class BackupRecoveryKeySettingsComponent {
   async confirmRegenerate(): Promise<void> {
     this.modal.set({ kind: 'none' });
     await this.createKey();
+  }
+
+  async keepKey(): Promise<void> {
+    this.working.set(true);
+    try {
+      const result = await this.backupService.keepRecoveryKey();
+      if (!result.ok) {
+        this.toastService.show(result.error, { variant: 'error' });
+      }
+    } finally {
+      this.working.set(false);
+    }
   }
 
   closeModal(): void {

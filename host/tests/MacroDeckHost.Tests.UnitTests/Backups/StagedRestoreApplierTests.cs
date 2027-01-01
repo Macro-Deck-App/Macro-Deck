@@ -193,7 +193,9 @@ public class StagedRestoreApplierTests
 
 		Assert.Multiple(() =>
 		{
-			Assert.That(Read("keys/auth-signing.key"), Is.EqualTo("restored-signing"));
+			Assert.That(Exists("keys/auth-signing.key"),
+				Is.False,
+				"neither key may stay, or access tokens from the backup or from before the restore keep working");
 			Assert.That(Read("keys/host-identity.key"),
 				Is.EqualTo("current-identity"),
 				"an archive from before the identity key existed must not unpair every device");

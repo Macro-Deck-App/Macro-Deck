@@ -30,7 +30,10 @@ public sealed record McpChangeResult(
 	bool Applied,
 	Guid? BatchId,
 	IReadOnlyList<McpProblem> Problems,
-	IReadOnlyDictionary<string, string> CreatedIds);
+	IReadOnlyDictionary<string, string> CreatedIds,
+	IReadOnlyList<McpReusedIcon>? Reused = null);
+
+public sealed record McpReusedIcon(string Id, string Name);
 
 public static class McpChangeOps
 {
@@ -54,6 +57,9 @@ public static class McpProblemCodes
 	public const string ForeignSecretRef = "FOREIGN_SECRET_REF";
 	public const string ApplyFailed = "APPLY_FAILED";
 	public const string EntityChangedSince = "ENTITY_CHANGED_SINCE";
+	public const string ReadOnly = "READ_ONLY";
+	public const string InvalidImage = "INVALID_IMAGE";
+	public const string StillProcessing = "STILL_PROCESSING";
 }
 
 public static class McpConfirmationKinds

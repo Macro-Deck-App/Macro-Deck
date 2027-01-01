@@ -938,7 +938,7 @@
     <value>Zaplanowano</value>
   </data>
   <data name="Backup.Warning.AccountsWithoutIntegrations" xml:space="preserve">
-    <value>Konta i urządzenia są przywracane bez integracji i danych poufnych. Jeśli kopia zapasowa pochodzi z innego komputera lub jest starsza, wszyscy zostaną wylogowani, a urządzenia trzeba będzie sparować ponownie.</value>
+    <value>Konta i urządzenia są przywracane bez integracji i danych poufnych. Jeśli kopia zapasowa pochodzi z innego komputera lub jest starsza, urządzenia trzeba będzie sparować ponownie.</value>
   </data>
   <data name="Backup.Warning.AccountsWithoutProfiles" xml:space="preserve">
     <value>Konta i urządzenia są przywracane bez profili. Urządzenie wskazujące profil startowy, który już nie istnieje, wraca do profilu domyślnego.</value>
@@ -15845,6 +15845,12 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
     <value>Kopia zapasowa została zapisana, ale brakuje w niej plików, których nie udało się odczytać (liczba: {count}). Zamknij programy, które ich używają, i utwórz kopię zapasową ponownie.</value>
     <comment>[plural]</comment>
   </data>
+  <data name="Notifications.Backup.RecoveryKeyChanged" xml:space="preserve">
+    <value>Zmieniono klucz odzyskiwania</value>
+  </data>
+  <data name="Notifications.Backup.RecoveryKeyChangedMessage" xml:space="preserve">
+    <value>Przywrócona kopia zapasowa przyniosła inny klucz odzyskiwania. Otwórz ustawienia kopii zapasowych w aplikacji Macro Deck na komputerze, na którym działa, aby utworzyć nowy klucz lub zachować ten.</value>
+  </data>
   <data name="Notifications.Backup.RestoreFailed" xml:space="preserve">
     <value>Przywracanie nie powiodło się</value>
   </data>
@@ -17269,6 +17275,9 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
   <data name="Settings.Backups.KeepLatestLabel" xml:space="preserve">
     <value>Zachowaj najnowsze</value>
   </data>
+  <data name="Settings.Backups.KeepRecoveryKeyButton" xml:space="preserve">
+    <value>Zachowaj ten klucz</value>
+  </data>
   <data name="Settings.Backups.ListLoading" xml:space="preserve">
     <value>Wczytywanie kopii zapasowych...</value>
   </data>
@@ -17314,6 +17323,9 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
   </data>
   <data name="Settings.Backups.PreviousPage" xml:space="preserve">
     <value>Wstecz</value>
+  </data>
+  <data name="Settings.Backups.RecoveryKeyChangedWarning" xml:space="preserve">
+    <value>Przywrócona kopia zapasowa przyniosła inny klucz odzyskiwania i nowe kopie zapasowe używają właśnie jego. Ostatnio zapisany klucz ich nie otworzy. Utwórz nowy klucz odzyskiwania albo zachowaj ten, jeśli jest zapisany.</value>
   </data>
   <data name="Settings.Backups.RecoveryKeyDescription" xml:space="preserve">
     <value>Osobny klucz umożliwiający przywrócenie kopii zapasowej bez własnego klucza szyfrowania tej instalacji.</value>
@@ -17377,6 +17389,9 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
   </data>
   <data name="Settings.Backups.RestoreConfirmMessage" xml:space="preserve">
     <value>Spowoduje to nadpisanie wybranych danych w tej instalacji zawartością kopii zapasowej. Tej operacji nie można cofnąć.</value>
+  </data>
+  <data name="Settings.Backups.RestoreSignsOut" xml:space="preserve">
+    <value>Po przywróceniu wszystkie urządzenia i przeglądarki zostaną wylogowane. Zaloguj się ponownie nazwą użytkownika i hasłem z kopii zapasowej.</value>
   </data>
   <data name="Settings.Backups.RevealConfirmHeading" xml:space="preserve">
     <value>Pokazać klucz odzyskiwania?</value>
@@ -27914,6 +27929,33 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
   </data>
   <data name="Mcp.Extension.Description" xml:space="preserve">
     <value>Pozwala Claude pracować z konfiguracją Macro Deck na tym komputerze: przeglądać i tworzyć przyciski, foldery i automatyzacje oraz uruchamiać akcje. Claude nigdy nie widzi sekretów.</value>
+  </data>
+  <data name="Mcp.ImageUpload.FileLabel" xml:space="preserve">
+    <value>Obraz (SVG, PNG, JPEG, WebP lub GIF, do {max} MB)</value>
+  </data>
+  <data name="Mcp.ImageUpload.InvalidMessage" xml:space="preserve">
+    <value>Link został już użyty lub wygasł. Poproś klienta AI o nowy.</value>
+  </data>
+  <data name="Mcp.ImageUpload.Lead" xml:space="preserve">
+    <value>{client} prosi o obraz, na przykład do ikony lub motywu.</value>
+  </data>
+  <data name="Mcp.ImageUpload.MissingFile" xml:space="preserve">
+    <value>Wybierz obraz.</value>
+  </data>
+  <data name="Mcp.ImageUpload.NotStored" xml:space="preserve">
+    <value>Nie udało się zapisać obrazu. Poproś klienta AI o ponowną próbę.</value>
+  </data>
+  <data name="Mcp.ImageUpload.PageTitle" xml:space="preserve">
+    <value>Dodaj obraz</value>
+  </data>
+  <data name="Mcp.ImageUpload.SavedHeading" xml:space="preserve">
+    <value>Dodano obraz</value>
+  </data>
+  <data name="Mcp.ImageUpload.SubmitAction" xml:space="preserve">
+    <value>Dodaj obraz</value>
+  </data>
+  <data name="Mcp.ImageUpload.Unusable" xml:space="preserve">
+    <value>Macro Deck nie może użyć tego obrazu. Wybierz plik SVG, PNG, JPEG, WebP lub GIF albo jego prostszą wersję.</value>
   </data>
   <data name="Mcp.SecretEntry.EmptyValue" xml:space="preserve">
     <value>Wprowadź wartość.</value>

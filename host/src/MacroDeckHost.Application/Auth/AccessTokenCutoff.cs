@@ -12,7 +12,20 @@ public sealed class AccessTokenCutoff
 
 	public void Set(DateTime utcNow)
 	{
-		Interlocked.Exchange(ref _cutoffSeconds, UnixSeconds(utcNow));
+		// Tokens issued while the cutoff lies ahead of the clock carry the second after it, so it only moves on.
+		var now = UnixSeconds(utcNow);
+		var current = Interlocked.Read(ref _cutoffSeconds);
+		while (true)
+		{
+			var next = current == Unset ? now : Math.Max(now, current + 1);
+			var seen = Interlocked.CompareExchange(ref _cutoffSeconds, next, current);
+			if (seen == current)
+			{
+				return;
+			}
+
+			current = seen;
+		}
 	}
 
 	public DateTime IssuedAtFor(DateTime utcNow)

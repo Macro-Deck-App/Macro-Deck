@@ -937,7 +937,7 @@
     <value>مجدولة</value>
   </data>
   <data name="Backup.Warning.AccountsWithoutIntegrations" xml:space="preserve">
-    <value>تُستعاد الحسابات والأجهزة دون التكاملات والأسرار. إذا أُنشئت النسخة الاحتياطية على كمبيوتر آخر أو منذ مدة، فسيُسجَّل خروج الجميع ويجب إقران الأجهزة من جديد.</value>
+    <value>تُستعاد الحسابات والأجهزة دون التكاملات والأسرار. إذا أُنشئت النسخة الاحتياطية على كمبيوتر آخر أو منذ مدة، فيجب إقران الأجهزة من جديد.</value>
   </data>
   <data name="Backup.Warning.AccountsWithoutProfiles" xml:space="preserve">
     <value>تُستعاد الحسابات والأجهزة دون ملفات تعريف. الجهاز الذي يشير إلى ملف تعريف بدء غير موجود يعود إلى الملف الافتراضي.</value>
@@ -15846,6 +15846,12 @@
     <value>حُفظت النسخة الاحتياطية، لكن تعذّرت قراءة بعض الملفات ({count}) ولم تُضمَّن فيها. أغلق البرامج التي تستخدمها، ثم أنشئ النسخة الاحتياطية مرة أخرى.</value>
     <comment>[plural]</comment>
   </data>
+  <data name="Notifications.Backup.RecoveryKeyChanged" xml:space="preserve">
+    <value>تغيّر مفتاح الاستعادة</value>
+  </data>
+  <data name="Notifications.Backup.RecoveryKeyChangedMessage" xml:space="preserve">
+    <value>جلبت نسخة احتياطية مستعادة مفتاح استعادة آخر. افتح إعدادات النسخ الاحتياطي في تطبيق Macro Deck على الكمبيوتر الذي يعمل عليه لإنشاء مفتاح جديد أو الاحتفاظ بهذا المفتاح.</value>
+  </data>
   <data name="Notifications.Backup.RestoreFailed" xml:space="preserve">
     <value>فشلت الاستعادة</value>
   </data>
@@ -17270,6 +17276,9 @@
   <data name="Settings.Backups.KeepLatestLabel" xml:space="preserve">
     <value>الاحتفاظ بالأحدث</value>
   </data>
+  <data name="Settings.Backups.KeepRecoveryKeyButton" xml:space="preserve">
+    <value>الاحتفاظ بهذا المفتاح</value>
+  </data>
   <data name="Settings.Backups.ListLoading" xml:space="preserve">
     <value>جارٍ تحميل النسخ الاحتياطية...</value>
   </data>
@@ -17315,6 +17324,9 @@
   </data>
   <data name="Settings.Backups.PreviousPage" xml:space="preserve">
     <value>السابق</value>
+  </data>
+  <data name="Settings.Backups.RecoveryKeyChangedWarning" xml:space="preserve">
+    <value>جلبت نسخة احتياطية مستعادة مفتاح استعادة آخر، والنسخ الاحتياطية الجديدة تستخدمه. آخر مفتاح حفظته لا يفتحها. أنشئ مفتاح استعادة جديدًا، أو احتفظ بهذا المفتاح إذا كنت قد حفظته.</value>
   </data>
   <data name="Settings.Backups.RecoveryKeyDescription" xml:space="preserve">
     <value>مفتاح منفصل يتيح استعادة نسخة احتياطية دون مفتاح التشفير الخاص بهذا التثبيت.</value>
@@ -17378,6 +17390,9 @@
   </data>
   <data name="Settings.Backups.RestoreConfirmMessage" xml:space="preserve">
     <value>ستستبدل هذه العملية البيانات المحددة على هذا التثبيت بما في النسخة الاحتياطية. لا يمكن التراجع عن ذلك.</value>
+  </data>
+  <data name="Settings.Backups.RestoreSignsOut" xml:space="preserve">
+    <value>بعد الاستعادة، يُسجَّل خروج جميع الأجهزة والمتصفحات. سجّل الدخول من جديد باسم المستخدم وكلمة المرور الموجودين في النسخة الاحتياطية.</value>
   </data>
   <data name="Settings.Backups.RevealConfirmHeading" xml:space="preserve">
     <value>هل تريد إظهار مفتاح الاستعادة؟</value>
@@ -27936,6 +27951,33 @@
   </data>
   <data name="Mcp.Extension.Description" xml:space="preserve">
     <value>يتيح لـ Claude العمل مع إعداد Macro Deck على هذا الكمبيوتر: عرض الأزرار والمجلدات والأتمتة وإنشاؤها وتشغيل الإجراءات. لا يرى Claude أسرارك أبدًا.</value>
+  </data>
+  <data name="Mcp.ImageUpload.FileLabel" xml:space="preserve">
+    <value>الصورة (SVG أو PNG أو JPEG أو WebP أو GIF، حتى {max} MB)</value>
+  </data>
+  <data name="Mcp.ImageUpload.InvalidMessage" xml:space="preserve">
+    <value>تم استخدامه بالفعل أو انتهت صلاحيته. اطلب رابطًا جديدًا من عميل الذكاء الاصطناعي.</value>
+  </data>
+  <data name="Mcp.ImageUpload.Lead" xml:space="preserve">
+    <value>يطلب {client} صورة، لأيقونة أو سمة مثلًا.</value>
+  </data>
+  <data name="Mcp.ImageUpload.MissingFile" xml:space="preserve">
+    <value>اختر صورة.</value>
+  </data>
+  <data name="Mcp.ImageUpload.NotStored" xml:space="preserve">
+    <value>تعذر حفظ الصورة. اطلب من عميل الذكاء الاصطناعي المحاولة مرة أخرى.</value>
+  </data>
+  <data name="Mcp.ImageUpload.PageTitle" xml:space="preserve">
+    <value>إضافة صورة</value>
+  </data>
+  <data name="Mcp.ImageUpload.SavedHeading" xml:space="preserve">
+    <value>تمت إضافة الصورة</value>
+  </data>
+  <data name="Mcp.ImageUpload.SubmitAction" xml:space="preserve">
+    <value>إضافة الصورة</value>
+  </data>
+  <data name="Mcp.ImageUpload.Unusable" xml:space="preserve">
+    <value>لا يمكن لـ Macro Deck استخدام هذه الصورة. اختر ملف SVG أو PNG أو JPEG أو WebP أو GIF، أو نسخة أبسط منها.</value>
   </data>
   <data name="Mcp.SecretEntry.EmptyValue" xml:space="preserve">
     <value>أدخل قيمة.</value>

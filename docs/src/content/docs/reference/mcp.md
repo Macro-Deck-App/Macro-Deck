@@ -162,10 +162,10 @@ Read-only. What can be built.
 
 | Argument | Type | |
 | --- | --- | --- |
-| `kind` | `actions` \| `events` \| `widgetTypes` | Optional; all three when omitted |
+| `kind` | `actions` \| `events` \| `widgetTypes` \| `theme` | Optional; the first three when omitted |
 | `integrationId` | string | Optional; only entries of this integration or provider |
 
-Result: `{ contractVersion, actions?, events?, widgetTypes? }`.
+Result: `{ contractVersion, actions?, events?, widgetTypes?, theme? }`.
 
 - `actions[]`: `{ integrationId, actionId, integration, name, description, riskCategory, policy, parameters[] }`.
   `riskCategory` is the action's declared category (`none`, `scripts`, `programs`, `input`, `network`,
@@ -173,6 +173,10 @@ Result: `{ contractVersion, actions?, events?, widgetTypes? }`.
   `ask-first` or `off`.
 - `events[]`: `{ id, providerId, provider, name, description, deliveryKind, configurationParameters[], payloadParameters[] }`
 - `widgetTypes[]`: `{ type, providerId, name, description, defaultData, dataSchema }`
+- `theme`: `{ colors[], derivedColors, accent[], elevations[], metrics, layout, icons[], imageSlots[], imageFits[], modes[], baseThemes[], example }`,
+  everything a theme document can set. `metrics` gives the range of each size, `layout` the choices of each
+  layout option, `baseThemes` the themes a document can extend. `example` is a document `apply_changes`
+  accepts as it is. What each part changes is described in [Themes](/guide/themes/#make-your-own-theme).
 - `parameters[]`: `{ name, type, label, description, required, secret, default, options[]?, children[]? }`.
   `default` is always `null` for a secret parameter.
 
@@ -184,11 +188,22 @@ Read-only.
 
 | Argument | Type | |
 | --- | --- | --- |
-| `entity` | `profiles` \| `folders` \| `widgets` \| `automations` \| `scripts` \| `variables` | Required |
+| `entity` | `profiles` \| `folders` \| `widgets` \| `automations` \| `scripts` \| `variables` \| `iconPacks` \| `icons` \| `themes` | Required |
 | `profileId` | string | Optional; folders or widgets of this profile |
 | `folderId` | string | Optional; widgets of this folder |
+| `iconPackId` | string | Optional; icons of this icon pack |
+| `search` | string | Optional; icons with this text in their name |
+| `offset`, `limit` | number | Optional; the part of the matching icons to return. `limit` is 1 to 500, 100 by default |
 
-Result: `{ entity, items[] }`. Automations and scripts are listed without their flows; use `get`.
+Result: `{ entity, items[], total? }`. Automations and scripts are listed without their flows, themes without
+their document; use `get`. `total` is there for icons and counts every match.
+
+- `iconPacks`: `{ id, name, description, author, version, readOnly, isDefault, iconCount }`. Packs from the Store
+  or a plugin are `readOnly`.
+- `icons`: `{ id, iconPackId, name, readOnly, state, error, isAnimated, width, height, reference }`. `reference` is
+  what widget data takes as an icon, for example as the `icon` of a button. `state` is `ready` once the icon can be
+  shown.
+- `themes`: `{ id, name, author, version, description, builtIn, inUse }`.
 
 ### get
 
@@ -200,7 +215,8 @@ Read-only.
 | `id` | string | Required |
 
 Result: `{ entity, item, secretBlocks[] }`. A widget carries its `data` (including action flows), an
-automation or a script its `flows`. `secretBlocks[]` is `{ blockId, approved }` for every block that uses a
+automation or a script its `flows`. A theme carries its `document`, what it sets itself, and `resolved`, every
+value it ends up with. `secretBlocks[]` is `{ blockId, approved }` for every block that uses a
 secret: a block the user has not approved yet does not run its secret. Error `NOT_FOUND` when there is no
 such entry.
 
@@ -226,6 +242,43 @@ local network.
 | `SECRET_ENTRY_DECLINED` | The user declined to open the page |
 | `SECRET_ENTRY_EXPIRED` | The page was not submitted in time, or the request is no longer valid |
 
+### add_image
+
+Hands the host a picture for an icon or a theme: SVG, PNG, JPEG, WebP or GIF, recognized by its content.
+
+| Argument | Type | |
+| --- | --- | --- |
+| `svg` | string | The picture as SVG text, up to 2 MiB |
+| `base64` | string | The picture file as Base64, up to 2 MiB |
+
+Result: `{ imageId, uploadUrl, expiresAt }`. With neither argument the picture is still missing, and
+`uploadUrl` is a one-time link, `<origin>/mcp/upload/<id>`, valid for 10 minutes:
+
+- the client sends the raw file with `PUT` and gets `{ imageId, expiresAt }`, or `{ error: { code, message } }`
+  with status `400`, `404` or `413`;
+- or the user opens the link in a browser and chooses a file there.
+
+A file sent this way can be up to 64 MiB. A picture that cannot be used leaves the link open for another try.
+The link itself is the permission to upload, so it needs no token; it follows the same `Origin` and
+[network access](#network-access) rules as `/mcp`.
+
+An `imageId` works only for the token it was made for, for one hour. A token can hold 100 pictures and 256 MiB
+at a time. Revoking the token removes its pictures and links.
+
+The host never reads a file path and never downloads an address a client names, also not one inside an SVG:
+such a reference draws nothing. Error `INVALID_IMAGE` when the picture cannot be used, `UPLOAD_UNAVAILABLE` when
+no link can be made.
+
+### view_image
+
+Read-only. Returns a picture as an MCP image block (`image/png`), an animation as its first frame.
+
+| Argument | Type | |
+| --- | --- | --- |
+| `kind` | `icon` \| `themeImage` \| `image` | Required |
+| `id` | string | The icon id, the file name in a theme document, or the `imageId` from `add_image` |
+| `size` | number, 16-1024 | Optional; the longest edge in pixels, 256 by default |
+
 ### apply_changes
 
 Writes a batch of changes. Everything is validated before anything is written; with `dryRun` nothing is
@@ -244,15 +297,39 @@ written at all.
 | `automation` | `name`, `description`, `enabled`, `flows` (array) | same | yes |
 | `script` | `name`, `description`, `flows` (array), `inputs`, `runsOnWidget` | same | yes |
 | `variable` | `name`, `scope` (`global`, `script`, `automation`), `scopeRefId`, `type`, `value` (string, number or boolean) | `value` | yes |
+| `iconPack` | `name`, `description`, `author` | same | yes, with its icons |
+| `icon` | `iconPackId`, `name` and one of `svg`, `base64`, `imageId` | `name` | yes |
+| `theme` | `name`, `document` (object), `copyOf`, `use` | `name`, `document`, `use` | yes |
 
 A `create` may carry `ref`, for example `"r1"`. A later change of the same batch names that object as
 `"@r1"` in any id field, including ids inside widget data and flows. Moving a widget to another folder,
 and changing an object created in the same batch, are not supported in `macrodeck-mcp/1`.
 
-Result: `{ valid, applied, batchId?, problems[], confirmations[], createdIds }`, where
+Result: `{ valid, applied, batchId?, problems[], confirmations[], createdIds, reused? }`, where
 `problems[]` is `{ index, path, code, message }` and `confirmations[]` is `{ index, kind, detail }`.
 If any change fails while the batch is applied, the changes already applied are reverted and
 `applied` is `false`.
+
+Icon packs and icons:
+
+- Packs from the Store or a plugin cannot be changed (`READ_ONLY`), and the default pack cannot be deleted.
+- A pack holds the same picture once. Adding it again returns the icon that is already there: `reused[]` is
+  `{ id, name }` for each of them, and `undo` leaves them alone.
+- The host waits up to 30 seconds for new icons to be processed. A picture that turns out to be unusable reverts
+  the batch with `INVALID_IMAGE`; an icon that needs longer stays and appears once it is ready.
+
+Themes:
+
+- `document` is a theme as JSON, as `get` returns it and the `example` in `catalog` shows it. `id` and
+  `schemaVersion` can be left out: the host makes the id.
+- `copyOf` starts from another theme. A copy of a built-in theme extends it.
+- On `update`, `document` is a JSON merge patch (RFC 7396): what it does not name stays, `null` removes a value.
+- A picture is named by its `imageId` where a theme file names a file: in `icons`, `preview` and
+  `variants.<mode>.images.<slot>.file`. Theme pictures can be up to 8 MiB each and 30 MiB per theme.
+- A value the host cannot use fails the batch with its path, unlike a theme file the user imports, where it is
+  skipped.
+- `use: true` switches Macro Deck to the theme. It is the only change a built-in theme accepts; every other is
+  refused with `READ_ONLY`.
 
 Rules the batch is checked against:
 
@@ -280,7 +357,8 @@ Reverts a batch: created objects are deleted, changed ones get their previous st
 come back with their original ids and their secrets. An object changed after the batch is left as it is
 and reported as `ENTITY_CHANGED_SINCE`. A restored folder becomes the start folder again only while the
 profile still has the start folder the batch left; a start folder picked after the batch stays and is reported
-the same way. Result: `{ undone, batchId, problems[] }`.
+the same way. Deleted icons come back with their pictures. A theme goes back to its previous values, and a switch
+to another theme is undone only while that theme is still in use. Result: `{ undone, batchId, problems[] }`.
 
 The host keeps the last 20 batches of all clients that delete nothing. Batches that delete something
 are kept apart and are not pushed out by those: the last 100 of them, each for up to 30 days, so an
@@ -382,7 +460,7 @@ provider makes for another reason in that window is refused too, and a write an 
 | `FOREIGN_SECRET_REF` | A secret reference this client did not create |
 | `CONFIRMATION_DECLINED`, `CONFIRMATION_PENDING`, `CONFIRMATION_UNAVAILABLE` | See [Action policy](#action-policy) |
 | `VARIABLE_APPROVAL_REQUIRED` | See [Variables and attribution](#variables-and-attribution) |
-| `REF_UNRESOLVED`, `ACTION_NOT_FOUND`, `PARAMETER_REQUIRED`, `EVENT_NOT_FOUND`, `WIDGET_TYPE_NOT_FOUND`, `INVALID_DATA`, `UNSUPPORTED`, `APPLY_FAILED`, `ENTITY_CHANGED_SINCE` | Problems reported by `apply_changes` and `undo` |
+| `REF_UNRESOLVED`, `ACTION_NOT_FOUND`, `PARAMETER_REQUIRED`, `EVENT_NOT_FOUND`, `WIDGET_TYPE_NOT_FOUND`, `INVALID_DATA`, `UNSUPPORTED`, `APPLY_FAILED`, `ENTITY_CHANGED_SINCE`, `READ_ONLY`, `INVALID_IMAGE`, `STILL_PROCESSING` | Problems reported by `apply_changes` and `undo` |
 
 ## See also
 

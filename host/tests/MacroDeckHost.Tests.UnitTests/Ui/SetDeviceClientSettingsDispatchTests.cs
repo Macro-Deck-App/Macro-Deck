@@ -48,7 +48,8 @@ public class SetDeviceClientSettingsDispatchTests
 			new ProviderDevicePresenceTracker(),
 			new FakeIntegrationRegistry(),
 			TestScreenSaverProviders.Registry(),
-			new DeviceSessionGuard());
+			new DeviceSessionGuard(),
+			new AccessTokenCutoff());
 		_handler = new SetDeviceClientSettingsRequestMessageHandler(_devices, service);
 	}
 

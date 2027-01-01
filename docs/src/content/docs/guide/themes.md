@@ -54,6 +54,9 @@ while its window stays open.
 While you edit, the preview shows the accent color and font of the theme. After saving, your own ones win
 again as described above.
 
+An [AI client](/guide/ai-clients/) connected to Macro Deck can also make a theme for you. You can edit it here like
+any other of your themes.
+
 ## Manage your themes
 
 **Library > Themes** shows every theme with a small preview, or with the picture its author chose. Pick one for

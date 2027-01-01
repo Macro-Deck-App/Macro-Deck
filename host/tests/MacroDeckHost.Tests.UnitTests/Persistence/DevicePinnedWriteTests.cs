@@ -150,6 +150,7 @@ public class DevicePinnedWriteTests
 			new ProviderDevicePresenceTracker(),
 			new FakeIntegrationRegistry(),
 			TestScreenSaverProviders.Registry(),
-			new DeviceSessionGuard());
+			new DeviceSessionGuard(),
+			new AccessTokenCutoff());
 	}
 }

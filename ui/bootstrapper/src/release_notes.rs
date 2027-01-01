@@ -59,7 +59,7 @@ pub(crate) fn parse(status: u16, body: &str) -> ReleaseNotes {
 // Unauthenticated on purpose: no token may ship in the app, and the public API allows 60 requests
 // per hour and address, which is why automatic checks reuse the notes of a version already fetched.
 pub(crate) async fn fetch(version: &str, app_version: &str) -> ReleaseNotes {
-    let Ok(client) = reqwest::Client::builder()
+    let Ok(client) = crate::http::client_builder()
         .timeout(FETCH_TIMEOUT)
         .user_agent(format!("MacroDeck/{app_version}"))
         .build()

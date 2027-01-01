@@ -132,7 +132,11 @@ public class DeviceRepository : IDeviceRepository
 
 	public async Task<IReadOnlyList<DeviceEntity>> GetStale(DateTime lastSeenBefore)
 	{
-		return await _context.Devices.Where(d => d.LastSeenAt < lastSeenBefore).ToListAsync();
+		// A restore ends every session, so a device of an old backup gets the same time to sign in again.
+		return await _context.Devices
+			.Where(d => d.LastSeenAt < lastSeenBefore
+				&& (d.SessionsRevokedAt == null || d.SessionsRevokedAt < lastSeenBefore))
+			.ToListAsync();
 	}
 
 	public Task DeleteMany(IReadOnlyCollection<Guid> ids)

@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace MacroDeckHost.Mcp.Tools;
 
@@ -6,7 +7,9 @@ public sealed record McpCatalogResult(
 	string ContractVersion,
 	IReadOnlyList<McpActionInfo>? Actions,
 	IReadOnlyList<McpEventInfo>? Events,
-	IReadOnlyList<McpWidgetTypeInfo>? WidgetTypes);
+	IReadOnlyList<McpWidgetTypeInfo>? WidgetTypes,
+	[property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+	McpThemeCatalog? Theme = null);
 
 public sealed record McpActionInfo(
 	string IntegrationId,

@@ -101,7 +101,7 @@ pub fn run() -> i32 {
 
 // Proxy variables must not apply: every request goes to 127.0.0.1 and carries the bearer token.
 fn http_client() -> reqwest::Result<reqwest::Client> {
-    reqwest::Client::builder()
+    crate::http::client_builder()
         .no_proxy()
         .connect_timeout(CONNECT_TIMEOUT)
         .build()

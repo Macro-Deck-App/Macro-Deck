@@ -694,7 +694,7 @@ internal sealed class ActionButtonWidgetSession : IUiSession, IOriginAwareUiSess
 	/// </summary>
 	private void OnIconInvalidated(Guid iconId)
 	{
-		bool changed;
+		bool stillReferenced;
 
 		lock (_viewSync)
 		{
@@ -706,16 +706,14 @@ internal sealed class ActionButtonWidgetSession : IUiSession, IOriginAwareUiSess
 				return;
 			}
 
-			var stillReferenced = _configState.Peek()
+			stillReferenced = _configState.Peek()
 				.AllIconReferences()
 				.Any(reference => IsIconPackMatch(reference, iconId));
 
 			var current = _iconResourcesState.Peek();
 			var stillResolved = current.Keys.Any(reference => IsIconPackMatch(reference, iconId));
 
-			changed = stillReferenced && stillResolved;
-
-			if (changed)
+			if (stillReferenced && stillResolved)
 			{
 				var withoutStale = current.Where(pair => !IsIconPackMatch(pair.Key, iconId))
 					.ToDictionary(pair => pair.Key, pair => pair.Value);
@@ -727,7 +725,8 @@ internal sealed class ActionButtonWidgetSession : IUiSession, IOriginAwareUiSess
 			}
 		}
 
-		if (changed)
+		// Also for an icon that was not there before: it may have come back, or just become ready.
+		if (stillReferenced)
 		{
 			ScheduleIconResolution();
 		}

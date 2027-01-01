@@ -19,5 +19,7 @@ public sealed class RestoreFailureBackgroundService : HostReadyBackgroundService
 		await using var scope = _scopeFactory.CreateAsyncScope();
 		var notifier = scope.ServiceProvider.GetRequiredService<IRestoreFailureNotifier>();
 		await notifier.NotifyIfFailed(stoppingToken);
+
+		await scope.ServiceProvider.GetRequiredService<IRecoveryKeyChangeNotifier>().NotifyIfChanged(stoppingToken);
 	}
 }

@@ -1,8 +1,13 @@
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace MacroDeckHost.Mcp.Tools;
 
-public sealed record McpListResult(string Entity, IReadOnlyList<JsonElement> Items);
+public sealed record McpListResult(
+	string Entity,
+	IReadOnlyList<JsonElement> Items,
+	[property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+	int? Total = null);
 
 public sealed record McpGetResult(string Entity, JsonElement? Item, IReadOnlyList<McpSecretBlockStatus> SecretBlocks);
 
