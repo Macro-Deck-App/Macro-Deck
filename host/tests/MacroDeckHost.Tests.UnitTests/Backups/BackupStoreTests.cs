@@ -4,6 +4,7 @@ using MacroDeckHost.Application.Backups;
 using MacroDeckHost.Domain.Enums;
 using MacroDeckHost.Infrastructure.Backups.Crypto;
 using MacroDeckHost.Infrastructure.Backups.Store;
+using MacroDeckHost.Tests.UnitTests.TestSupport;
 
 namespace MacroDeckHost.Tests.UnitTests.Backups;
 
@@ -17,7 +18,7 @@ public class BackupStoreTests
 	[SetUp]
 	public void SetUp()
 	{
-		_harness = new BackupStoreHarness();
+		_harness = new BackupStoreHarness(TestLocalization.Resolver);
 	}
 
 	[TearDown]
@@ -223,6 +224,35 @@ public class BackupStoreTests
 			Assert.That(verified.Data!.Healthy, Is.True);
 			Assert.That(_harness.ObjectFiles(), Has.Count.EqualTo(3), "the next backup finishes the cleanup");
 			Assert.That(third.SizeBytes, Is.EqualTo(second.SizeBytes));
+		});
+	}
+
+	[TestCase("RAISE(IGNORE)")]
+	[TestCase("RAISE(ABORT, 'refused')")]
+	public async Task A_backup_whose_account_credential_cannot_be_removed_is_not_made(string refusal)
+	{
+		_harness.Execute($"""
+						  CREATE TABLE secret (s_id TEXT PRIMARY KEY, s_kind INTEGER NOT NULL);
+						  INSERT INTO secret VALUES ('credential', {(int)SecretKind.ConnectCredential});
+						  CREATE TRIGGER keep_secret BEFORE DELETE ON secret BEGIN SELECT {refusal}; END;
+						  """);
+
+		var result = await _harness.Service.Create(new CreateBackupRequest(BackupTrigger.Manual));
+		var listed = await _harness.Catalog.List();
+		const string localized = "Der Sicherungs-Snapshot konnte nicht erstellt werden";
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(result.Error, Is.EqualTo(BackupError.SnapshotFailed));
+			Assert.That(result.ErrorMessage, Is.EqualTo(localized));
+			Assert.That(_harness.Progress.Reports[^1].ErrorMessage, Is.EqualTo(localized));
+			Assert.That(_harness.Progress.Reports[^1].Stage, Is.EqualTo(BackupOperationStage.Failed));
+			Assert.That(listed, Is.Empty);
+			Assert.That(_harness.ObjectFiles(), Is.Empty);
+			Assert.That(Directory.EnumerateFiles(_harness.Paths.BackupsDirectory,
+					"database.db*",
+					SearchOption.AllDirectories),
+				Is.Empty);
 		});
 	}
 

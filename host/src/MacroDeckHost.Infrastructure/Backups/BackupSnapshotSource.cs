@@ -8,6 +8,8 @@ namespace MacroDeckHost.Infrastructure.Backups;
 
 public sealed class BackupSnapshotSource : IBackupSnapshotSource
 {
+	private const int SqliteFull = 13;
+
 	private static readonly TimeSpan _busyTimeout = TimeSpan.FromSeconds(10);
 
 	private readonly IMacroDeckPaths _paths;
@@ -54,6 +56,22 @@ public sealed class BackupSnapshotSource : IBackupSnapshotSource
 
 	public async Task<string> CopyDatabase(string destinationPath, CancellationToken cancellationToken = default)
 	{
+		try
+		{
+			return await CopyAndStrip(destinationPath, cancellationToken);
+		}
+		catch (SqliteException e)
+		{
+			throw new BackupSnapshotException(e.SqliteErrorCode == SqliteFull
+					? BackupError.InsufficientDiskSpace
+					: BackupError.SnapshotFailed,
+				$"The database snapshot failed: {e.Message}",
+				e);
+		}
+	}
+
+	private async Task<string> CopyAndStrip(string destinationPath, CancellationToken cancellationToken)
+	{
 		await using var source = new SqliteConnection(Unpooled(_paths.DatabasePath));
 		await using var destination = new SqliteConnection(Unpooled(destinationPath));
 
@@ -78,26 +96,56 @@ public sealed class BackupSnapshotSource : IBackupSnapshotSource
 		return destinationPath;
 	}
 
-	// The Macro Deck Connect credential is bound to the machine that signed in: it must never travel in an
-	// archive, so it is deleted from the snapshot copy - never from the live database - before anything
-	// can archive it. Unconditional by design; no setting may turn this off.
+	// The account credential is bound to the machine that signed in. It is removed from the copy, never from
+	// the live database, and a copy that may still hold it must not be archived. No setting may turn this off.
 	private static async Task StripConnectCredential(SqliteConnection destination, CancellationToken ct)
 	{
-		await using var command = destination.CreateCommand();
-		command.CommandText = """
-							  DELETE FROM secret WHERE s_kind = $kind;
-							  DELETE FROM app_preference WHERE ap_key LIKE 'connect.%';
-							  """;
-		command.Parameters.AddWithValue("$kind", (int)SecretKind.ConnectCredential);
+		(string Table, string Filter)[] credentialRows =
+		[
+			("secret", $"s_kind = {(int)SecretKind.ConnectCredential}"),
+			("app_preference", "ap_key LIKE 'connect.%'")
+		];
 
-		try
+		await Execute(destination, "PRAGMA secure_delete=ON;", ct);
+
+		var stripped = new List<(string Table, string Filter)>();
+		foreach (var rows in credentialRows)
 		{
-			await command.ExecuteNonQueryAsync(ct);
+			if (await Count(destination, $"sqlite_master WHERE type = 'table' AND name = '{rows.Table}'", ct) == 0)
+			{
+				continue;
+			}
+
+			await Execute(destination, $"DELETE FROM {rows.Table} WHERE {rows.Filter};", ct);
+			stripped.Add(rows);
 		}
-		catch (SqliteException)
+
+		// Free space copied from the live database holds bytes of earlier credentials, which only a rebuild drops.
+		await Execute(destination, "VACUUM;", ct);
+
+		foreach (var rows in stripped)
 		{
-			// A snapshot taken before either table existed has nothing to strip.
+			if (await Count(destination, $"{rows.Table} WHERE {rows.Filter}", ct) != 0)
+			{
+				throw new BackupSnapshotException(BackupError.SnapshotFailed,
+					$"The account credential could not be removed from the table '{rows.Table}' of the snapshot.");
+			}
 		}
+	}
+
+	private static async Task Execute(SqliteConnection connection, string sql, CancellationToken ct)
+	{
+		await using var command = connection.CreateCommand();
+		command.CommandText = sql;
+		await command.ExecuteNonQueryAsync(ct);
+	}
+
+	private static async Task<long> Count(SqliteConnection connection, string rows, CancellationToken ct)
+	{
+		await using var command = connection.CreateCommand();
+		command.CommandText = $"SELECT COUNT(*) FROM {rows};";
+
+		return (long)(await command.ExecuteScalarAsync(ct))!;
 	}
 
 	// BackupDatabase does not retry a busy database the way Microsoft.Data.Sqlite commands do; SQLite's own

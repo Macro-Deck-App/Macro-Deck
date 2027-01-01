@@ -62,8 +62,8 @@ public class ConnectSignInFlowTests
 		fixture.Identity.PollResults.Enqueue(new ConnectDevicePollResult(ConnectDevicePollStatus.Pending));
 		fixture.Identity.PollResults.Enqueue(new ConnectDevicePollResult(ConnectDevicePollStatus.Success));
 
-		await fixture.Flow.Begin();
-		await fixture.Flow.WaitForOutcome();
+		var attempt = await fixture.Flow.BeginAttempt();
+		await attempt.Outcome;
 
 		Assert.That(fixture.Delays, Is.EqualTo(new[] { TimeSpan.FromSeconds(7), TimeSpan.FromSeconds(7) }));
 	}
@@ -75,8 +75,8 @@ public class ConnectSignInFlowTests
 		fixture.Identity.PollResults.Enqueue(new ConnectDevicePollResult(ConnectDevicePollStatus.SlowDown));
 		fixture.Identity.PollResults.Enqueue(new ConnectDevicePollResult(ConnectDevicePollStatus.Success));
 
-		await fixture.Flow.Begin();
-		var outcome = await fixture.Flow.WaitForOutcome();
+		var attempt = await fixture.Flow.BeginAttempt();
+		var outcome = await attempt.Outcome;
 
 		Assert.Multiple(() =>
 		{
@@ -93,8 +93,8 @@ public class ConnectSignInFlowTests
 		await using var fixture = new Fixture();
 		fixture.Identity.PollResults.Enqueue(new ConnectDevicePollResult(ConnectDevicePollStatus.Denied));
 
-		await fixture.Flow.Begin();
-		var outcome = await fixture.Flow.WaitForOutcome();
+		var attempt = await fixture.Flow.BeginAttempt();
+		var outcome = await attempt.Outcome;
 
 		Assert.Multiple(() =>
 		{
@@ -109,8 +109,8 @@ public class ConnectSignInFlowTests
 		await using var fixture = new Fixture();
 		fixture.Identity.PollResults.Enqueue(new ConnectDevicePollResult(ConnectDevicePollStatus.Expired));
 
-		await fixture.Flow.Begin();
-		var outcome = await fixture.Flow.WaitForOutcome();
+		var attempt = await fixture.Flow.BeginAttempt();
+		var outcome = await attempt.Outcome;
 
 		Assert.Multiple(() =>
 		{
@@ -124,13 +124,13 @@ public class ConnectSignInFlowTests
 	{
 		await using var fixture = new Fixture();
 
-		var start = await fixture.Flow.Begin();
-		var outcome = await fixture.Flow.WaitForOutcome();
+		var attempt = await fixture.Flow.BeginAttempt();
+		var outcome = await attempt.Outcome;
 
 		Assert.Multiple(() =>
 		{
 			Assert.That(outcome.Result, Is.EqualTo(ConnectSignInResult.Expired));
-			Assert.That(fixture.Time.Now, Is.GreaterThanOrEqualTo(start.ExpiresAtUtc));
+			Assert.That(fixture.Time.Now, Is.GreaterThanOrEqualTo(attempt.Start.ExpiresAtUtc));
 		});
 	}
 
@@ -142,8 +142,8 @@ public class ConnectSignInFlowTests
 		fixture.Identity.Picture = "https://auth.macro-deck.app/assets/v1/org-1/users/user-1/avatar";
 		fixture.Identity.PollResults.Enqueue(new ConnectDevicePollResult(ConnectDevicePollStatus.Success));
 
-		await fixture.Flow.Begin();
-		var outcome = await fixture.Flow.WaitForOutcome();
+		var attempt = await fixture.Flow.BeginAttempt();
+		var outcome = await attempt.Outcome;
 
 		Assert.Multiple(() =>
 		{
@@ -162,8 +162,8 @@ public class ConnectSignInFlowTests
 		fixture.Identity.PollFailure =
 			new ConnectAuthTransientException("Macro Deck Connect could not be reached.");
 
-		await fixture.Flow.Begin();
-		var outcome = await fixture.Flow.WaitForOutcome();
+		var attempt = await fixture.Flow.BeginAttempt();
+		var outcome = await attempt.Outcome;
 
 		Assert.Multiple(() =>
 		{
@@ -177,17 +177,65 @@ public class ConnectSignInFlowTests
 	{
 		await using var fixture = new Fixture();
 
-		await fixture.Flow.Begin();
+		var attempt = await fixture.Flow.BeginAttempt();
 		await fixture.Flow.Cancel();
 		var polledWhenCancelled = fixture.Identity.PollCount;
 
-		var outcome = await fixture.Flow.WaitForOutcome();
+		var outcome = await attempt.Outcome;
 		await Task.Delay(50);
 
 		Assert.Multiple(() =>
 		{
 			Assert.That(outcome.Result, Is.EqualTo(ConnectSignInResult.Cancelled));
 			Assert.That(fixture.Identity.PollCount, Is.EqualTo(polledWhenCancelled));
+		});
+	}
+
+	[Test]
+	public async Task Tokens_that_arrive_after_the_attempt_was_cancelled_are_revoked()
+	{
+		await using var fixture = new Fixture();
+		var polling = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+		var answered = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+		fixture.Identity.PollResults.Enqueue(new ConnectDevicePollResult(ConnectDevicePollStatus.Success));
+		fixture.Identity.BeforePollAnswer = () =>
+		{
+			polling.TrySetResult();
+			return answered.Task;
+		};
+
+		var attempt = await fixture.Flow.BeginAttempt();
+		await polling.Task;
+		var cancelling = fixture.Flow.Cancel();
+		answered.SetResult();
+		await cancelling;
+		await ConnectTestHarness.WaitUntil(() => fixture.Identity.RevokeCount > 0,
+			"the credential nobody waited for stayed valid");
+		var outcome = await attempt.Outcome;
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(outcome.Result, Is.EqualTo(ConnectSignInResult.Cancelled));
+			Assert.That(fixture.Identity.RevokedTokens, Is.EqualTo(new[] { fixture.Identity.CurrentRefreshToken }));
+		});
+	}
+
+	[Test]
+	public async Task Tokens_whose_id_token_cannot_be_read_are_revoked()
+	{
+		await using var fixture = new Fixture();
+		fixture.Identity.PollResults.Enqueue(new ConnectDevicePollResult(ConnectDevicePollStatus.Success,
+			new ConnectTokenResponse("access", "unreadable-session", "not a token", TimeSpan.FromMinutes(10))));
+
+		var attempt = await fixture.Flow.BeginAttempt();
+		var outcome = await attempt.Outcome;
+		await ConnectTestHarness.WaitUntil(() => fixture.Identity.RevokeCount > 0,
+			"the unusable credential stayed valid");
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(outcome.Result, Is.EqualTo(ConnectSignInResult.Failed));
+			Assert.That(fixture.Identity.RevokedTokens, Is.EqualTo(new[] { "unreadable-session" }));
 		});
 	}
 

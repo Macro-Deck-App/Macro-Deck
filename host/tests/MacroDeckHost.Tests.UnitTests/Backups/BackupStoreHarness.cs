@@ -1,6 +1,7 @@
 using System.Collections.Concurrent;
 using System.Reflection;
 using System.Security.Cryptography;
+using MacroDeck.Localization;
 using MacroDeckHost.Application.Backups;
 using MacroDeckHost.Application.Backups.Storage;
 using MacroDeckHost.Application.Services;
@@ -22,11 +23,11 @@ internal sealed class BackupStoreHarness : IDisposable
 {
 	private readonly ServiceProvider _services;
 
-	public BackupStoreHarness()
+	public BackupStoreHarness(ILocalizationResolver? localization = null)
 	{
 		Paths = new TestPaths();
 		Paths.EnsureDirectoriesExist();
-		CreateDatabase();
+		Execute("CREATE TABLE app_preference (ap_key TEXT PRIMARY KEY, ap_value TEXT);");
 
 		Keys = new FakeRecoveryKeys();
 		Provider = new FaultingProvider(new LocalBackupStorageProvider(Paths));
@@ -40,6 +41,7 @@ internal sealed class BackupStoreHarness : IDisposable
 			.AddSingleton<IBackupRecoveryKeyService>(Keys)
 			.AddSingleton(preferences)
 			.AddSingleton<IPublisher>(new NullPublisher())
+			.AddSingleton(localization ?? new LocalizationResolver(new LocalizationCatalogRegistry()))
 			.BuildServiceProvider();
 		var scopes = _services.GetRequiredService<IServiceScopeFactory>();
 		var logger = new LoggerConfiguration().CreateLogger();
@@ -176,23 +178,23 @@ internal sealed class BackupStoreHarness : IDisposable
 		return Path.Combine(Paths.BackupsDirectory, backup.StorageId.Replace('/', Path.DirectorySeparatorChar));
 	}
 
-	public void Dispose()
-	{
-		Gate.Dispose();
-		_services.Dispose();
-		SqliteConnection.ClearAllPools();
-		Paths.Cleanup();
-	}
-
-	private void CreateDatabase()
+	public void Execute(string sql)
 	{
 		using var connection = new SqliteConnection(new SqliteConnectionStringBuilder
 			{ DataSource = Paths.DatabasePath, Pooling = false }.ToString());
 		connection.Open();
 
 		using var command = connection.CreateCommand();
-		command.CommandText = "CREATE TABLE app_preference (ap_key TEXT PRIMARY KEY, ap_value TEXT);";
+		command.CommandText = sql;
 		command.ExecuteNonQuery();
+	}
+
+	public void Dispose()
+	{
+		Gate.Dispose();
+		_services.Dispose();
+		SqliteConnection.ClearAllPools();
+		Paths.Cleanup();
 	}
 
 	// DispatchProxy derives from this type at run time, so it cannot be sealed.
@@ -206,6 +208,7 @@ internal sealed class BackupStoreHarness : IDisposable
 			return targetMethod!.Name switch
 			{
 				nameof(IAppPreferenceService.GetInstallationId) => Task.FromResult(Harness.InstallationId),
+				nameof(IAppPreferenceService.GetLocalization) => Task.FromResult(new LocalizationSettings("de")),
 				nameof(IAppPreferenceService.GetBackups) => Task.FromResult(new BackupSettings("Never",
 					"03:00",
 					DayOfWeek.Monday,

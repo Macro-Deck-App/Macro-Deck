@@ -6,6 +6,7 @@ using MacroDeckHost.Application.Backups.Storage;
 using MacroDeckHost.Application.Events;
 using MacroDeckHost.Application.Paths;
 using MacroDeckHost.Application.Services;
+using MacroDeckHost.Application.Ui.Handlers;
 using MacroDeckHost.Domain.Common;
 using MacroDeckHost.Domain.Enums;
 using MacroDeckHost.Infrastructure.Backups.Crypto;
@@ -245,6 +246,12 @@ public sealed partial class BackupService : IBackupService
 			}
 
 			return cancelled;
+		}
+		catch (BackupSnapshotException e)
+		{
+			_logger.Error(e, "The database could not be prepared for backup {BackupId}", backupId);
+
+			return Fail(operationId, request.Trigger, backupId, e.Error, await UserFacingReason(e.Error));
 		}
 		catch (BackupCryptoException e)
 		{
@@ -522,6 +529,21 @@ public sealed partial class BackupService : IBackupService
 		return trigger is BackupTrigger.BeforeHostUpdate or BackupTrigger.BeforeRestore
 			? await _gate.Acquire(BackupOperationKind.Create, trigger, _waitingTriggerTimeout, cancellationToken)
 			: _gate.TryAcquire(BackupOperationKind.Create, trigger);
+	}
+
+	private async Task<string?> UserFacingReason(BackupError error)
+	{
+		try
+		{
+			return await ActiveLocalization.Resolve(_scopeFactory, BackupDtoMapper.DefaultMessage(error));
+		}
+		catch (Exception e)
+		{
+			// The language is read from the database whose copy just failed, and the failure must still be reported.
+			_logger.Warning(e, "The reason of a failed backup could not be localized");
+
+			return null;
+		}
 	}
 
 	private Result<BackupDescriptor, BackupError> Fail(

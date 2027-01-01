@@ -11,7 +11,6 @@ internal sealed class FakeConnectIdentityClient : IConnectIdentityClient
 	private readonly TimeProvider _time;
 	private readonly Dictionary<string, Issued> _issued = new(StringComparer.Ordinal);
 
-	private bool _chainDead;
 	private int _refreshes;
 	private int _deviceAuthorizations;
 	private int _polls;
@@ -36,6 +35,10 @@ internal sealed class FakeConnectIdentityClient : IConnectIdentityClient
 	public Func<Task>? BeforeRefresh { get; set; }
 
 	public Func<Task>? AfterRefresh { get; set; }
+
+	public Func<Task>? BeforePollAnswer { get; set; }
+
+	public Func<Task>? BeforeRevoke { get; set; }
 
 	public bool Stall { get; set; }
 
@@ -90,7 +93,7 @@ internal sealed class FakeConnectIdentityClient : IConnectIdentityClient
 		{
 			lock (_sync)
 			{
-				return !_chainDead;
+				return IssuedRefreshTokens.Count > 0 && !_issued[IssuedRefreshTokens[^1]].Authorization.Revoked;
 			}
 		}
 	}
@@ -116,6 +119,11 @@ internal sealed class FakeConnectIdentityClient : IConnectIdentityClient
 
 		await Gate(cancellationToken);
 
+		if (BeforePollAnswer is { } hook)
+		{
+			await hook();
+		}
+
 		if (PollFailure is { } failure)
 		{
 			throw failure;
@@ -139,8 +147,7 @@ internal sealed class FakeConnectIdentityClient : IConnectIdentityClient
 
 		lock (_sync)
 		{
-			_chainDead = false;
-			return scripted with { Tokens = scripted.Tokens ?? Mint() };
+			return scripted with { Tokens = scripted.Tokens ?? Mint(new Authorization()) };
 		}
 	}
 
@@ -169,20 +176,20 @@ internal sealed class FakeConnectIdentityClient : IConnectIdentityClient
 		ConnectTokenResponse issued;
 		lock (_sync)
 		{
-			if (_chainDead)
-			{
-				throw new ConnectAuthRejectedException("invalid_grant: the authorization was revoked.");
-			}
-
 			if (!_issued.TryGetValue(refreshToken, out var state))
 			{
 				throw new ConnectAuthRejectedException("invalid_grant: unknown refresh token.");
 			}
 
+			if (state.Authorization.Revoked)
+			{
+				throw new ConnectAuthRejectedException("invalid_grant: the authorization was revoked.");
+			}
+
 			if (state.Redeemed)
 			{
 				// Replaying a redeemed refresh token revokes the whole authorization on the real server.
-				_chainDead = true;
+				state.Authorization.Revoked = true;
 				throw new ConnectAuthRejectedException("invalid_grant: the refresh token was already redeemed.");
 			}
 
@@ -192,7 +199,7 @@ internal sealed class FakeConnectIdentityClient : IConnectIdentityClient
 			}
 
 			state.Redeemed = true;
-			issued = Mint();
+			issued = Mint(state.Authorization);
 		}
 
 		if (AfterRefresh is { } after)
@@ -203,21 +210,27 @@ internal sealed class FakeConnectIdentityClient : IConnectIdentityClient
 		return issued;
 	}
 
-	public Task Revoke(string refreshToken, CancellationToken cancellationToken)
+	public async Task Revoke(string refreshToken, CancellationToken cancellationToken)
 	{
+		if (BeforeRevoke is { } hook)
+		{
+			await hook().WaitAsync(cancellationToken);
+		}
+
 		Interlocked.Increment(ref _revokes);
 		lock (_sync)
 		{
 			RevokedTokens.Add(refreshToken);
-			_chainDead = true;
+			if (_issued.TryGetValue(refreshToken, out var state))
+			{
+				state.Authorization.Revoked = true;
+			}
 		}
 
 		if (Dequeue() is { } scripted)
 		{
 			scripted();
 		}
-
-		return Task.CompletedTask;
 	}
 
 	public static Func<ConnectTokenResponse> Unreachable()
@@ -261,7 +274,7 @@ internal sealed class FakeConnectIdentityClient : IConnectIdentityClient
 		lock (_sync)
 		{
 			var token = $"refresh-{++_minted}";
-			_issued[token] = new Issued(issuedAt + _refreshTokenLifetime);
+			_issued[token] = new Issued(new Authorization(), issuedAt + _refreshTokenLifetime);
 			IssuedRefreshTokens.Add(token);
 
 			return new ConnectCredential(token, Subject, DisplayName, Picture, issuedAt);
@@ -284,11 +297,11 @@ internal sealed class FakeConnectIdentityClient : IConnectIdentityClient
 		}
 	}
 
-	private ConnectTokenResponse Mint()
+	private ConnectTokenResponse Mint(Authorization authorization)
 	{
 		var now = _time.GetUtcNow();
 		var token = $"refresh-{++_minted}";
-		_issued[token] = new Issued(now + _refreshTokenLifetime);
+		_issued[token] = new Issued(authorization, now + _refreshTokenLifetime);
 		IssuedRefreshTokens.Add(token);
 
 		return new ConnectTokenResponse($"access-{_minted}",
@@ -302,12 +315,21 @@ internal sealed class FakeConnectIdentityClient : IConnectIdentityClient
 			_accessTokenLifetime);
 	}
 
+	// One per sign-in, like the issuer's own sessions: ending one leaves the others alone.
+	private sealed class Authorization
+	{
+		public bool Revoked { get; set; }
+	}
+
 	private sealed class Issued
 	{
-		public Issued(DateTimeOffset expiresAt)
+		public Issued(Authorization authorization, DateTimeOffset expiresAt)
 		{
+			Authorization = authorization;
 			ExpiresAt = expiresAt;
 		}
+
+		public Authorization Authorization { get; }
 
 		public DateTimeOffset ExpiresAt { get; }
 

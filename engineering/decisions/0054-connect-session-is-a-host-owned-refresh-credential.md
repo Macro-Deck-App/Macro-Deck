@@ -86,7 +86,13 @@ arrives over a direct TLS channel from the issuer's token endpoint, and it is us
 name and an avatar.
 
 Backups never carry the credential. It is removed from the database snapshot before the archive is
-written, and `connect.` preference keys are refused on restore.
+written, the snapshot is rebuilt so that no bytes of it stay in free space, and a snapshot that cannot be
+cleaned or checked fails the backup. `connect.` preference keys are refused on restore.
+
+The shown state and the held credential always agree. A sign-in that is cancelled, declined or expires while
+an account is signed in returns to that account. A completed one replaces it, and the replaced credential is
+revoked once the new one is stored. A revocation that fails is repeated while the host keeps
+running, but not after a restart.
 
 ## Consequences
 

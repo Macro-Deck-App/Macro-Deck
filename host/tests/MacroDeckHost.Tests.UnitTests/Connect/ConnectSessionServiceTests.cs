@@ -613,6 +613,473 @@ public class ConnectSessionServiceTests
 		});
 	}
 
+	[TestCase(ConnectDevicePollStatus.Denied, ConnectSignInFailure.Denied)]
+	[TestCase(ConnectDevicePollStatus.Expired, ConnectSignInFailure.Expired)]
+	public async Task A_new_sign_in_that_fails_keeps_the_account_that_was_signed_in(
+		ConnectDevicePollStatus answer,
+		ConnectSignInFailure failure)
+	{
+		await using var harness = new ConnectTestHarness();
+		await SignedIn(harness);
+		harness.SignInDelayHandler = (_, _) => Task.CompletedTask;
+		harness.Identity.PollResults.Enqueue(new ConnectDevicePollResult(answer));
+
+		await harness.Service.StartSignIn();
+
+		await ConnectTestHarness.WaitUntil(() => harness.Service.Current.SignInFailure == failure,
+			"the failed sign-in was never reported");
+		await StillSignedIn(harness);
+	}
+
+	[Test]
+	public async Task A_new_sign_in_that_is_cancelled_keeps_the_account_that_was_signed_in()
+	{
+		await using var harness = new ConnectTestHarness();
+		await SignedIn(harness);
+
+		await harness.Service.StartSignIn();
+		await harness.Service.CancelSignIn();
+
+		await SignInEnded(harness);
+		await StillSignedIn(harness);
+	}
+
+	[Test]
+	public async Task A_cancelled_sign_in_shows_a_suspended_account_as_suspended_again()
+	{
+		await using var harness = new ConnectTestHarness();
+		await SignedIn(harness);
+		harness.Identity.Results.Enqueue(FakeConnectIdentityClient.Suspended());
+		await Assert.ThrowsAsync<ConnectAccountSuspendedException>(() => harness.Service.GetAccessToken());
+		var suspended = harness.Service.Current;
+
+		await harness.Service.StartSignIn();
+		await harness.Service.CancelSignIn();
+
+		await SignInEnded(harness);
+		Assert.That(harness.Service.Current, Is.EqualTo(suspended));
+	}
+
+	[Test]
+	public async Task A_cancelled_first_sign_in_ends_signed_out()
+	{
+		await using var harness = new ConnectTestHarness();
+		await harness.Service.Initialize();
+
+		await harness.Service.StartSignIn();
+		await harness.Service.CancelSignIn();
+
+		await ConnectTestHarness.WaitUntil(() => harness.Service.Current.Status is ConnectAccountStatus.SignedOut,
+			"the cancelled sign-in never ended");
+		Assert.That(harness.Service.Current.Account, Is.Null);
+	}
+
+	[Test]
+	public async Task A_sign_in_started_right_after_a_cancelled_one_can_be_completed()
+	{
+		await using var harness = new ConnectTestHarness();
+		await harness.Service.Initialize();
+
+		for (var i = 0; i < 25; i++)
+		{
+			var pending = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+			harness.SignInDelayHandler = (_, ct) => pending.Task.WaitAsync(ct);
+			await harness.Service.StartSignIn();
+			await harness.Service.CancelSignIn();
+			await SignIn(harness);
+			await harness.Service.SignOut();
+		}
+	}
+
+	[Test]
+	public async Task A_completed_sign_in_ends_the_session_it_replaces_once_the_new_one_is_stored()
+	{
+		await using var harness = new ConnectTestHarness();
+		await SignedIn(harness);
+		var replaced = harness.Identity.CurrentRefreshToken!;
+		string? storedAtRevocation = null;
+		harness.Identity.BeforeRevoke = async ()
+			=> storedAtRevocation = (await harness.Store.Load())?.RefreshToken;
+
+		await SignIn(harness);
+		var current = harness.Identity.CurrentRefreshToken;
+		await ConnectTestHarness.WaitUntil(() => harness.Identity.RevokeCount > 0,
+			"the replaced credential was never revoked");
+
+		harness.Time.Advance(TimeSpan.FromHours(1));
+		await harness.Service.GetAccessToken();
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(storedAtRevocation, Is.EqualTo(current), "the old session ended before the new one was safe");
+			Assert.That(harness.Identity.RevokedTokens, Is.EqualTo(new[] { replaced }));
+			Assert.That(harness.Service.Current.Status, Is.EqualTo(ConnectAccountStatus.SignedIn));
+		});
+	}
+
+	[Test]
+	public async Task A_replaced_credential_that_cannot_be_revoked_does_not_disturb_the_new_session()
+	{
+		await using var harness = new ConnectTestHarness();
+		await SignedIn(harness);
+		harness.Identity.Results.Enqueue(FakeConnectIdentityClient.Unreachable());
+
+		await SignIn(harness);
+		await ConnectTestHarness.WaitUntil(() => harness.Identity.RevokeCount > 0,
+			"the replaced credential was never revoked");
+		var stored = await harness.Store.Load();
+
+		await Assert.MultipleAsync(async () =>
+		{
+			Assert.That(harness.Service.Current.Status, Is.EqualTo(ConnectAccountStatus.SignedIn));
+			Assert.That(stored!.RefreshToken, Is.EqualTo(harness.Identity.CurrentRefreshToken));
+			await Assert.DoesNotThrowAsync(() => harness.Service.GetAccessToken());
+		});
+	}
+
+	[Test]
+	public async Task A_sign_in_that_cannot_be_stored_leaves_the_stored_credential_valid()
+	{
+		await using var harness = new ConnectTestHarness();
+		await SignedIn(harness);
+		harness.Store.FailNextSave = true;
+
+		await SignIn(harness);
+		await harness.Service.CompleteAsync();
+
+		var restarted = harness.CreateService();
+		await restarted.Initialize();
+
+		await Assert.MultipleAsync(async () =>
+		{
+			Assert.That(harness.Identity.RevokedTokens, Is.Empty);
+			Assert.That(restarted.Current.Status, Is.EqualTo(ConnectAccountStatus.SignedIn));
+			await Assert.DoesNotThrowAsync(() => restarted.GetAccessToken());
+		});
+	}
+
+	[Test]
+	public async Task A_refresh_of_the_replaced_credential_does_not_touch_the_new_session()
+	{
+		await using var harness = new ConnectTestHarness();
+		await SignedIn(harness);
+		string? rotated = null;
+		string? current = null;
+		harness.Identity.AfterRefresh = async () =>
+		{
+			harness.Identity.AfterRefresh = null;
+			rotated = harness.Identity.CurrentRefreshToken;
+			await SignIn(harness);
+			current = harness.Identity.CurrentRefreshToken;
+		};
+
+		await Assert.ThrowsAsync<ConnectAuthRejectedException>(() => harness.Service.GetAccessToken());
+		await harness.Service.CompleteAsync();
+		var stored = await harness.Store.Load();
+
+		await Assert.MultipleAsync(async () =>
+		{
+			Assert.That(harness.Identity.RevokedTokens, Does.Contain(rotated).And.Not.Contain(current));
+			Assert.That(stored!.RefreshToken, Is.EqualTo(current));
+			Assert.That(harness.Service.Current.Status, Is.EqualTo(ConnectAccountStatus.SignedIn));
+			await Assert.DoesNotThrowAsync(() => harness.Service.GetAccessToken());
+		});
+	}
+
+	[Test]
+	public async Task Signing_out_while_a_completed_sign_in_is_being_stored_leaves_nothing_behind()
+	{
+		await using var harness = new ConnectTestHarness();
+		await SignedIn(harness);
+		var replaced = harness.Identity.CurrentRefreshToken;
+		var gate = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+		harness.Store.Gate = gate;
+		harness.SignInDelayHandler = (_, _) => Task.CompletedTask;
+		harness.Identity.PollResults.Enqueue(new ConnectDevicePollResult(ConnectDevicePollStatus.Success));
+
+		await harness.Service.StartSignIn();
+		await harness.Store.SaveEntered.Task;
+		var signingOut = harness.Service.SignOut();
+		gate.SetResult();
+		await signingOut;
+		await harness.Service.CompleteAsync();
+		var stored = await harness.Store.Load();
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(harness.Service.Current, Is.EqualTo(ConnectSessionSnapshot.SignedOut));
+			Assert.That(stored, Is.Null);
+			Assert.That(harness.Identity.RevokedTokens,
+				Is.EquivalentTo(new[] { replaced, harness.Identity.CurrentRefreshToken }));
+		});
+	}
+
+	[Test]
+	public async Task A_sign_in_completed_while_a_sign_out_is_still_revoking_is_shown_as_signed_in()
+	{
+		await using var harness = new ConnectTestHarness();
+		await SignedIn(harness);
+		harness.Identity.BeforeRevoke = async () =>
+		{
+			harness.Identity.BeforeRevoke = null;
+			await SignIn(harness);
+		};
+
+		await harness.Service.SignOut();
+		await harness.Persister.FlushAsync();
+		var stored = await harness.Store.Load();
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(stored?.RefreshToken, Is.EqualTo(harness.Identity.CurrentRefreshToken));
+			Assert.That(harness.Service.Current.Status, Is.EqualTo(ConnectAccountStatus.SignedIn));
+		});
+	}
+
+	[Test]
+	public async Task A_connection_that_recovers_during_a_sign_in_is_shown_when_the_sign_in_is_cancelled()
+	{
+		await using var harness = new ConnectTestHarness();
+		await SignedIn(harness);
+		var retry = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+		harness.DelayHandler = (_, ct) => retry.Task.WaitAsync(ct);
+		harness.Identity.Results.Enqueue(FakeConnectIdentityClient.Unreachable());
+		await Assert.ThrowsAsync<ConnectAuthTransientException>(() => harness.Service.GetAccessToken());
+
+		await harness.Service.StartSignIn();
+		retry.SetResult();
+		await ConnectTestHarness.WaitUntil(() => harness.Store.Saved.Count == 1, "the retry never succeeded");
+		await harness.Persister.FlushAsync();
+		Assert.That(harness.Service.Current.Status,
+			Is.EqualTo(ConnectAccountStatus.SigningIn),
+			"the refresh hid the code the user is confirming");
+		await harness.Service.CancelSignIn();
+		await SignInEnded(harness);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(harness.Service.Current.Status, Is.EqualTo(ConnectAccountStatus.SignedIn));
+			Assert.That(harness.Service.Current.Connectivity, Is.EqualTo(ConnectConnectivity.Ok));
+			Assert.That(harness.Service.Current.OfflineSince, Is.Null);
+		});
+	}
+
+	[TestCase(true, ConnectAccountStatus.Suspended)]
+	[TestCase(false, ConnectAccountStatus.SignedOut)]
+	public async Task A_session_that_changes_during_a_sign_in_is_shown_as_it_is_when_the_sign_in_is_cancelled(
+		bool suspended,
+		ConnectAccountStatus expected)
+	{
+		await using var harness = new ConnectTestHarness();
+		await SignedIn(harness);
+		harness.Identity.BeforeRefresh = async () =>
+		{
+			await harness.Service.StartSignIn();
+			harness.Identity.Results.Enqueue(suspended
+				? FakeConnectIdentityClient.Suspended()
+				: FakeConnectIdentityClient.InvalidGrant());
+		};
+
+		await Assert.CatchAsync(() => harness.Service.GetAccessToken());
+		await harness.Service.CancelSignIn();
+		await SignInEnded(harness);
+		await harness.Persister.FlushAsync();
+		var stored = await harness.Store.Load();
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(harness.Service.Current.Status, Is.EqualTo(expected));
+			Assert.That(stored, suspended ? Is.Not.Null : Is.Null);
+		});
+	}
+
+	[Test]
+	public async Task A_second_sign_in_cancelled_while_the_first_is_being_stored_shows_the_new_account()
+	{
+		await using var harness = new ConnectTestHarness();
+		await SignedIn(harness);
+		harness.Identity.Subject = "another-account";
+		var gate = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+		harness.Store.Gate = gate;
+		harness.SignInDelayHandler = (_, _) => Task.CompletedTask;
+		harness.Identity.PollResults.Enqueue(new ConnectDevicePollResult(ConnectDevicePollStatus.Success));
+		await harness.Service.StartSignIn();
+		await harness.Store.SaveEntered.Task;
+
+		harness.SignInDelayHandler = (_, ct) => Task.Delay(Timeout.Infinite, ct);
+		await harness.Service.StartSignIn();
+		await harness.Service.CancelSignIn();
+		await SignInEnded(harness);
+		gate.SetResult();
+		await harness.Service.CompleteAsync();
+		var stored = await harness.Store.Load();
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(harness.Service.Current.Status, Is.EqualTo(ConnectAccountStatus.SignedIn));
+			Assert.That(harness.Service.Current.Account?.Subject, Is.EqualTo("another-account"));
+			Assert.That(stored?.Subject, Is.EqualTo("another-account"));
+		});
+	}
+
+	[Test]
+	public async Task A_replaced_credential_is_revoked_even_when_storing_the_new_one_takes_longer_than_the_wait()
+	{
+		await using var harness = new ConnectTestHarness();
+		await SignedIn(harness);
+		var replaced = harness.Identity.CurrentRefreshToken;
+		var gate = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+		harness.Store.Gate = gate;
+		harness.SignInDelayHandler = (_, _) => Task.CompletedTask;
+		harness.Identity.PollResults.Enqueue(new ConnectDevicePollResult(ConnectDevicePollStatus.Success));
+
+		await harness.Service.StartSignIn();
+		await ConnectTestHarness.WaitUntil(() =>
+			{
+				harness.Time.Advance(TimeSpan.FromSeconds(16));
+				return harness.Service.Current.Status == ConnectAccountStatus.SignedIn;
+			},
+			"the sign-in waited for the slow write without a bound");
+		Assert.That(harness.Identity.RevokedTokens, Is.Empty, "the store still holds the old credential");
+		gate.SetResult();
+		await ConnectTestHarness.WaitUntil(() => harness.Identity.RevokeCount > 0,
+			"the replaced credential was never revoked");
+
+		Assert.That(harness.Identity.RevokedTokens, Is.EqualTo(new[] { replaced }));
+	}
+
+	[Test]
+	public async Task A_replaced_credential_is_revoked_once_a_later_write_succeeds()
+	{
+		await using var harness = new ConnectTestHarness();
+		await SignedIn(harness);
+		var replaced = harness.Identity.CurrentRefreshToken;
+		harness.Store.FailNextSave = true;
+		await SignIn(harness);
+
+		harness.Time.Advance(TimeSpan.FromHours(1));
+		await harness.Service.GetAccessToken();
+		await ConnectTestHarness.WaitUntil(() => harness.Identity.RevokeCount > 0,
+			"the replaced credential was never revoked");
+
+		Assert.That(harness.Identity.RevokedTokens, Is.EqualTo(new[] { replaced }));
+	}
+
+	[Test]
+	public async Task Shutting_down_does_not_wait_for_a_revocation_that_gets_no_answer()
+	{
+		await using var harness = new ConnectTestHarness();
+		await SignedIn(harness);
+		var revoking = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+		harness.Identity.BeforeRevoke = () =>
+		{
+			revoking.TrySetResult();
+			return Task.Delay(Timeout.Infinite);
+		};
+		await SignIn(harness);
+		await revoking.Task;
+
+		await harness.Service.CompleteAsync().WaitAsync(TimeSpan.FromSeconds(10));
+
+		Assert.That((await harness.Store.Load())?.RefreshToken, Is.EqualTo(harness.Identity.CurrentRefreshToken));
+	}
+
+	[Test]
+	public async Task A_revocation_that_failed_is_repeated_with_the_next_stored_credential()
+	{
+		await using var harness = new ConnectTestHarness();
+		var replaced = await SignedIn(harness);
+		harness.Identity.Results.Enqueue(FakeConnectIdentityClient.Unreachable());
+		await SignIn(harness);
+		await ConnectTestHarness.WaitUntil(() => harness.Identity.RevokeCount > 0,
+			"the replaced credential was never revoked");
+
+		await ConnectTestHarness.WaitUntil(async () =>
+			{
+				harness.Time.Advance(TimeSpan.FromHours(1));
+				await harness.Service.GetAccessToken();
+				return harness.Identity.RevokeCount > 1;
+			},
+			"the failed revocation was forgotten");
+
+		Assert.That(harness.Identity.RevokedTokens,
+			Is.EqualTo(new[] { replaced.RefreshToken, replaced.RefreshToken }));
+	}
+
+	[Test]
+	public async Task A_caller_that_gives_up_on_a_sign_out_does_not_leave_the_credential_valid()
+	{
+		await using var harness = new ConnectTestHarness();
+		var credential = await SignedIn(harness);
+		using var caller = new CancellationTokenSource();
+		var revoking = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+		var answered = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+		harness.Identity.BeforeRevoke = () =>
+		{
+			revoking.TrySetResult();
+			return answered.Task;
+		};
+
+		var signingOut = harness.Service.SignOut(caller.Token);
+		await revoking.Task;
+		await caller.CancelAsync();
+		answered.SetResult();
+		await signingOut;
+
+		Assert.That(harness.Identity.RevokedTokens, Is.EqualTo(new[] { credential.RefreshToken }));
+	}
+
+	[Test]
+	public async Task A_sign_in_approved_while_shutting_down_is_stored_or_revoked()
+	{
+		await using var harness = new ConnectTestHarness();
+		await harness.Service.Initialize();
+		var polling = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+		var answered = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+		harness.Identity.BeforePollAnswer = () =>
+		{
+			polling.TrySetResult();
+			return answered.Task;
+		};
+		harness.SignInDelayHandler = (_, _) => Task.CompletedTask;
+		harness.Identity.PollResults.Enqueue(new ConnectDevicePollResult(ConnectDevicePollStatus.Success));
+		await harness.Service.StartSignIn();
+		await polling.Task;
+
+		var stopping = harness.Service.CompleteAsync();
+		answered.SetResult();
+		await stopping;
+
+		await ConnectTestHarness.WaitUntil(async () =>
+				harness.Identity.CurrentRefreshToken is { } issued
+				&& (harness.Identity.RevokedTokens.Contains(issued)
+					|| (await harness.Store.Load())?.RefreshToken == issued),
+			"the approved credential stayed valid without anybody holding it");
+	}
+
+	private static Task SignInEnded(ConnectTestHarness harness)
+	{
+		return ConnectTestHarness.WaitUntil(() => harness.Service.Current.Status is not ConnectAccountStatus.SigningIn,
+			"the sign-in never ended");
+	}
+
+	private static async Task StillSignedIn(ConnectTestHarness harness)
+	{
+		var stored = await harness.Store.Load();
+		var restarted = harness.CreateService();
+		await restarted.Initialize();
+
+		await Assert.MultipleAsync(async () =>
+		{
+			Assert.That(harness.Service.Current.Status, Is.EqualTo(ConnectAccountStatus.SignedIn));
+			Assert.That(harness.Service.Current.Account?.Subject, Is.EqualTo(harness.Identity.Subject));
+			Assert.That(stored, Is.Not.Null);
+			Assert.That(harness.Identity.RevokedTokens, Is.Empty);
+			Assert.That(restarted.Current.Status, Is.EqualTo(ConnectAccountStatus.SignedIn));
+			await Assert.DoesNotThrowAsync(() => harness.Service.GetAccessToken());
+		});
+	}
+
 	private static async Task<ConnectCredential> SignedIn(ConnectTestHarness harness)
 	{
 		var credential = harness.Identity.SeedCredential(harness.Time.Now);
