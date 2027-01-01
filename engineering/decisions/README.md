@@ -74,6 +74,7 @@ code, protocol schemas, issue discussions or exhaustive option lists.
 - [0112 - A trusted plugin id stays with its publisher](0112-a-trusted-plugin-id-stays-with-its-publisher.md)
 - [0116 - Plugins open host browser pages only in answer to the user](0116-plugins-open-host-browser-pages-only-in-answer-to-the-user.md)
 - [0117 - Backups are snapshots over a content store that keeps each content once](0117-backups-are-snapshots-over-a-content-store.md)
+- [0119 - Signatures become hybrid JWS documents carried in the manifest](0119-signatures-become-hybrid-jws-documents-in-the-manifest.md) (proposed)
 
 ## Macro Deck UI
 
