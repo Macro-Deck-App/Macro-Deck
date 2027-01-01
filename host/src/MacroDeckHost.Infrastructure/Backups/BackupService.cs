@@ -1,4 +1,3 @@
-using System.IO.Compression;
 using System.Runtime.InteropServices;
 using MacroDeckHost.Application.Backups;
 using MacroDeckHost.Application.Backups.Retention;
@@ -9,11 +8,12 @@ using MacroDeckHost.Application.Services;
 using MacroDeckHost.Application.Ui.Handlers;
 using MacroDeckHost.Domain.Common;
 using MacroDeckHost.Domain.Enums;
-using MacroDeckHost.Infrastructure.Backups.Crypto;
 using MacroDeckHost.Infrastructure.Backups.Store;
 using MacroDeckHost.Infrastructure.Persistence;
 using Mediator;
 using Microsoft.Extensions.DependencyInjection;
+using SecureSnapshot;
+using SecureSnapshot.Store;
 using ILogger = Serilog.ILogger;
 
 namespace MacroDeckHost.Infrastructure.Backups;
@@ -28,12 +28,10 @@ public sealed partial class BackupService : IBackupService
 	private readonly IBackupOperationCancellation _cancellation;
 	private readonly IBackupProgressReporter _progress;
 	private readonly IBackupSnapshotSource _snapshotSource;
-	private readonly IBackupArchiveWriter _archiveWriter;
-	private readonly IBackupArchiveReader _archiveReader;
 	private readonly IBackupStorageRegistry _storageRegistry;
 	private readonly IBackupCatalog _catalog;
 	private readonly IBackupRetentionService _retention;
-	private readonly BackupContentStore _store;
+	private readonly BackupSnapshotStores _stores;
 	private readonly BackupContentSources _sources;
 	private readonly BackupHealthRegistry _health;
 	private readonly IMacroDeckPaths _paths;
@@ -47,12 +45,10 @@ public sealed partial class BackupService : IBackupService
 		IBackupOperationCancellation cancellation,
 		IBackupProgressReporter progress,
 		IBackupSnapshotSource snapshotSource,
-		IBackupArchiveWriter archiveWriter,
-		IBackupArchiveReader archiveReader,
 		IBackupStorageRegistry storageRegistry,
 		IBackupCatalog catalog,
 		IBackupRetentionService retention,
-		BackupContentStore store,
+		BackupSnapshotStores stores,
 		BackupContentSources sources,
 		BackupHealthRegistry health,
 		IMacroDeckPaths paths,
@@ -64,12 +60,10 @@ public sealed partial class BackupService : IBackupService
 		_cancellation = cancellation;
 		_progress = progress;
 		_snapshotSource = snapshotSource;
-		_archiveWriter = archiveWriter;
-		_archiveReader = archiveReader;
 		_storageRegistry = storageRegistry;
 		_catalog = catalog;
 		_retention = retention;
-		_store = store;
+		_stores = stores;
 		_sources = sources;
 		_health = health;
 		_paths = paths;
@@ -124,7 +118,7 @@ public sealed partial class BackupService : IBackupService
 			Directory.CreateDirectory(stagingDirectory);
 			var provider = _storageRegistry.Primary;
 			var plan = _snapshotSource.Plan();
-			if (plan.Files.Count > BackupArchiveLimits.MaxFiles)
+			if (plan.Files.Count + plan.Skipped.Count > BackupArchiveLimits.MaxFiles)
 			{
 				return Fail(operationId,
 					request.Trigger,
@@ -147,27 +141,52 @@ public sealed partial class BackupService : IBackupService
 			var databaseCopyPath = Path.Combine(stagingDirectory, "database.db");
 			await _snapshotSource.CopyDatabase(databaseCopyPath, token);
 			var schemaVersion = _snapshotSource.ReadSchemaVersion(databaseCopyPath);
-			var work = new BackupWorkProgress(plan.TotalBytes + FileLength(databaseCopyPath), plan.Files.Count + 1);
-			var run = new CreateRun(operationId, request.Trigger, backupId, stagingDirectory, work);
+			var databaseBytes = FileLength(databaseCopyPath);
+			var (expectedBytes, expectedFiles) = await ExpectNewContent(plan, databaseBytes, token);
+			var run = new CreateRun(operationId,
+				request.Trigger,
+				backupId,
+				new BackupWorkProgress(plan.TotalBytes + databaseBytes,
+					plan.Files.Count + 1,
+					expectedBytes,
+					expectedFiles));
 
-			using var store = await _store.OpenActive(provider, recoveryKey, token);
-			var contents = await _store.ReadContents(store, token);
-			var stored = new StoredContent(contents.Recorded, await BackupContentStore.ListObjects(store, token));
+			var manifest = BuildManifest(backupId,
+				request,
+				installationId,
+				recoveryKey,
+				schemaVersion,
+				_time.GetUtcNow());
+			var libraryManifest = BackupDocuments.ToLibrary(manifest);
+			var skippedFiles = 0;
 
-			var items = await Scan(run, plan, databaseCopyPath, store, stored, token);
-			var skipped = plan.Skipped.ToList();
-			work.CompleteScan();
-
-			if (IndexIsTooLarge(items))
+			using var key = BackupRecoveryKeys.Open(recoveryKey);
+			using var store = _stores.Open(new BackupStorageAdapter(provider)
 			{
-				return Fail(operationId,
-					request.Trigger,
-					backupId,
-					BackupError.TooLarge,
-					"The data folder holds more files than a backup can.");
-			}
+				ContentWritten = contentId => ContentWritten(run, contentId),
+				ContentOpened = contentId => ContentReadBack(run, contentId)
+			});
+			await using var draft = await store.PrepareSnapshotAsync(new SnapshotRequest
+				{
+					Manifest = libraryManifest,
+					Files = ContentOf(run, plan, databaseCopyPath, schemaVersion),
+					CompleteIndex = index =>
+					{
+						// Without new content nothing is read back, and the stage would never be reported.
+						ReportValidate(run, run.Work.Fraction);
+						manifest.CreatedAt = _time.GetUtcNow();
+						manifest.ContentBytes = index.Entries.Sum(entry => entry.Size);
+						libraryManifest.CreatedAt = manifest.CreatedAt;
+						BackupDocuments.SetContentBytes(libraryManifest, manifest.ContentBytes.Value);
+						BackupDocuments.CompleteIndex(index);
+						skippedFiles = index.Skipped.Count + run.LeftOut;
+					}
+				},
+				key,
+				new ByteStep(read => ReportScan(run, run.Work.Scan(read))),
+				token);
 
-			if (!VolumeSpace.Holds(AvailableFreeSpace(stagingDirectory), work.NewBytes))
+			if (!VolumeSpace.Holds(AvailableFreeSpace(stagingDirectory), draft.NewBytes))
 			{
 				return Fail(operationId,
 					request.Trigger,
@@ -176,35 +195,21 @@ public sealed partial class BackupService : IBackupService
 					"Not enough free space is available to store the backup.");
 			}
 
-			var written = await WriteNewContent(run, items, store, stored, token);
-			await ValidateNewContent(run, written, store, token);
-
-			var contentIndex = BuildIndex(items, skipped, schemaVersion);
-			var manifest = BuildManifest(backupId,
-				request,
-				installationId,
-				recoveryKey,
-				schemaVersion,
-				_time.GetUtcNow());
-			manifest.ContentBytes = contentIndex.Entries.Sum(entry => entry.Size) + (contentIndex.Database?.Size ?? 0);
-
-			// The snapshot file is what makes the backup exist. Everything it names is stored and read
-			// back by now, so a run that stops before this line leaves only content nothing refers to.
-			var snapshot
-				= await BackupContentStore.WriteSnapshot(store, manifest, contentIndex, stagingDirectory, token);
-			_health.Healed(written.Keys);
+			ReportSave(run, run.Work.CompleteScan(draft.NewBytes, draft.NewObjects));
+			var snapshot = await draft.CommitAsync(new ByteStep(read => ReportSave(run, run.Work.Write(read))), token);
+			_health.Healed(run.Written.Keys);
 			await _catalog.Invalidate();
 
 			var descriptor = new BackupDescriptor(manifest.BackupId,
 				provider.ProviderId,
 				snapshot.StorageId,
-				Path.GetFileNameWithoutExtension(snapshot.Name),
+				DisplayName(snapshot.StorageId),
 				manifest.CreatedAt,
 				manifest.Trigger,
 				manifest.MacroDeckVersion,
 				manifest.FormatVersion,
 				manifest.Encryption.Version,
-				manifest.ContentBytes.Value,
+				manifest.ContentBytes ?? draft.ContentBytes,
 				provider.Capabilities.IsRemote,
 				true,
 				false,
@@ -216,15 +221,15 @@ public sealed partial class BackupService : IBackupService
 				request.Trigger,
 				backupId,
 				100,
-				work.TotalBytes,
-				work.TotalBytes,
+				run.Work.TotalBytes,
+				run.Work.TotalBytes,
 				1);
 
 			// The backup is stored and reported Completed: a cancel arriving now must not turn it into a failure.
 			await PublishListChanged("created", CancellationToken.None);
-			if (contentIndex.Skipped.Count > 0)
+			if (skippedFiles > 0)
 			{
-				await PublishIncomplete(backupId, contentIndex.Skipped.Count);
+				await PublishIncomplete(backupId, skippedFiles);
 			}
 
 			await _retention.Apply(CancellationToken.None);
@@ -253,9 +258,9 @@ public sealed partial class BackupService : IBackupService
 
 			return Fail(operationId, request.Trigger, backupId, e.Error, await UserFacingReason(e.Error));
 		}
-		catch (BackupCryptoException e)
+		catch (SecureSnapshotException e)
 		{
-			return Fail(operationId, request.Trigger, backupId, MapCryptoError(e.Result), e.Message);
+			return Fail(operationId, request.Trigger, backupId, BackupErrors.Of(e), e.Message);
 		}
 		catch (BackupStoreException e)
 		{
@@ -296,7 +301,7 @@ public sealed partial class BackupService : IBackupService
 		var (stream, provider) = opened.Data!;
 		await using (stream)
 		{
-			var manifest = _archiveReader.ReadManifest(stream);
+			var manifest = await BackupDocuments.ReadManifest(stream, cancellationToken);
 			if (manifest is null)
 			{
 				return Result.Fail<BackupInspection, BackupError>(BackupError.InvalidArchive);
@@ -311,7 +316,7 @@ public sealed partial class BackupService : IBackupService
 			var recoveryKeyService = scope.ServiceProvider.GetRequiredService<IBackupRecoveryKeyService>();
 			var resolved = await recoveryKeyService.Resolve(cancellationToken);
 			var localKey = resolved.Success ? resolved.Data : null;
-			var localKeyId = localKey is not null ? BackupKeyDerivation.DeriveKeyId(localKey) : null;
+			var localKeyId = localKey is not null ? BackupRecoveryKeys.IdOf(localKey) : null;
 			var recoveryKeyRequired = localKeyId is null
 				|| !string.Equals(manifest.RecoveryKeyId, localKeyId, StringComparison.Ordinal);
 
@@ -336,10 +341,6 @@ public sealed partial class BackupService : IBackupService
 				components = effectiveKey is null
 					? DeclaredComponents(manifest)
 					: await ReadComponents(source, provider, stream, effectiveKey, manifest, cancellationToken);
-			}
-			catch (BackupCryptoException e)
-			{
-				return Result.Fail<BackupInspection, BackupError>(MapCryptoError(e.Result), e.Message);
 			}
 			catch (BackupStoreException e)
 			{
@@ -385,7 +386,7 @@ public sealed partial class BackupService : IBackupService
 		var (stream, _) = opened.Data!;
 		await using (stream)
 		{
-			var manifest = _archiveReader.ReadManifest(stream);
+			var manifest = await BackupDocuments.ReadManifest(stream, cancellationToken);
 			if (manifest is null)
 			{
 				return Result.Fail<BackupDescriptor, BackupError>(BackupError.InvalidArchive);
@@ -470,7 +471,7 @@ public sealed partial class BackupService : IBackupService
 		_health.Clear(backupId);
 		DeletePreparedExport(backupId);
 
-		if (BackupContentStore.IsSnapshot(descriptor.StorageId))
+		if (BackupSnapshotStores.IsSnapshot(descriptor.StorageId))
 		{
 			await TryCleanupStores(provider);
 		}
@@ -509,9 +510,9 @@ public sealed partial class BackupService : IBackupService
 
 		try
 		{
-			await _store.Cleanup(provider, recoveryKey, CancellationToken.None);
+			await _stores.Cleanup(provider, recoveryKey, CancellationToken.None);
 		}
-		catch (Exception e) when (e is IOException or UnauthorizedAccessException or BackupStoreException)
+		catch (Exception e) when (e is IOException or UnauthorizedAccessException or SecureSnapshotException)
 		{
 			_logger.Warning(e, "The backup stores were not cleaned up");
 		}
@@ -627,21 +628,6 @@ public sealed partial class BackupService : IBackupService
 		}
 	}
 
-	private sealed class ByteStep : IProgress<long>
-	{
-		private readonly Action<long> _advanced;
-
-		public ByteStep(Action<long> advanced)
-		{
-			_advanced = advanced;
-		}
-
-		public void Report(long value)
-		{
-			_advanced(value);
-		}
-	}
-
 	private async Task<Result<ResolvedSource, BackupError>> OpenSource(
 		BackupSourceRef source,
 		CancellationToken cancellationToken)
@@ -694,79 +680,60 @@ public sealed partial class BackupService : IBackupService
 		BackupArchiveManifest manifest,
 		CancellationToken cancellationToken)
 	{
-		var index = provider is not null
-			&& source.StorageId is { } storageId
-			&& BackupContentStore.IsSnapshot(storageId)
-				? await ReadSnapshotIndex(provider, storageId, key, cancellationToken)
-				: await ReadArchiveIndex(archive, key, cancellationToken);
-		if (index is null)
-		{
-			return DeclaredComponents(manifest);
-		}
-
-		var byId = index.Components.ToDictionary(component => component.Id);
-
-		return
-		[
-			.. manifest.Components.Select(id => byId.TryGetValue(id, out var component)
-				? new BackupComponentGroupInfo(id,
-					component.EntryCount,
-					component.ByteSize,
-					BackupComponentGroups.Definition(id).Requires)
-				: new BackupComponentGroupInfo(id, 0, 0, BackupComponentGroups.Definition(id).Requires))
-		];
-	}
-
-	private async Task<BackupContentIndex> ReadSnapshotIndex(
-		IBackupStorageProvider provider,
-		string storageId,
-		byte[] key,
-		CancellationToken cancellationToken)
-	{
-		var storeId = BackupContentStore.StoreIdOf(storageId);
-		var location = storeId is null
-			? null
-			: await BackupContentStore.Find(provider, storeId.Value, cancellationToken);
-		if (location?.Document is null)
-		{
-			throw new BackupStoreException(BackupError.IntegrityFailure,
-				"The store this backup belongs to cannot be read.");
-		}
-
-		using var store = BackupContentStore.Open(location, key)
-			?? throw new BackupStoreException(BackupError.RecoveryKeyInvalid,
-				"The backup could not be opened with this recovery key.");
-
-		return await _store.ReadIndex(store, storageId, cancellationToken);
-	}
-
-	private async Task<BackupContentIndex?> ReadArchiveIndex(
-		Stream archive,
-		byte[] key,
-		CancellationToken cancellationToken)
-	{
-		Directory.CreateDirectory(_paths.RestoreStagingDirectory);
-		if (!VolumeSpace.Holds(AvailableFreeSpace(_paths.RestoreStagingDirectory), archive.Length))
-		{
-			throw new BackupStoreException(BackupError.InsufficientDiskSpace,
-				"Not enough free space is available to open the backup.");
-		}
-
-		var tempPath = Path.Combine(_paths.RestoreStagingDirectory, Guid.NewGuid().ToString("N") + ".tmp");
-
+		Result<BackupContent, BackupError> opened;
+		var isSnapshot = false;
+		var workDirectory = Path.Combine(_paths.RestoreStagingDirectory, Guid.NewGuid().ToString("N"));
 		try
 		{
-			await _archiveReader.DecryptPayload(archive, key, tempPath, cancellationToken: cancellationToken);
+			if (provider is not null && source.StorageId is { } storageId && BackupSnapshotStores.IsSnapshot(storageId))
+			{
+				isSnapshot = true;
+				opened = await _sources.OpenSnapshot(provider, storageId, key, cancellationToken);
+			}
+			else
+			{
+				Directory.CreateDirectory(_paths.RestoreStagingDirectory);
+				if (!VolumeSpace.Holds(AvailableFreeSpace(_paths.RestoreStagingDirectory), archive.Length))
+				{
+					throw new BackupStoreException(BackupError.InsufficientDiskSpace,
+						"Not enough free space is available to open the backup.");
+				}
 
-			using var payload = new FileStream(tempPath, FileMode.Open, FileAccess.Read, FileShare.Read);
-			using var zip = new ZipArchive(payload, ZipArchiveMode.Read);
-			var read = await BackupContentIndexReader.Read(zip, cancellationToken);
+				opened = await BackupContentSources.OpenArchive(archive, key, workDirectory, null, cancellationToken);
+			}
 
-			return read.Success ? read.Data : null;
+			if (!opened.Success)
+			{
+				// An archive whose content list cannot be used still says which groups it holds.
+				return !isSnapshot
+					&& (opened.Error == BackupError.InvalidArchive
+						|| opened.Error == BackupError.TooLarge
+						&& await BackupContentSources.IsAuthentic(archive, key, cancellationToken))
+						? DeclaredComponents(manifest)
+						: throw new BackupStoreException(opened.Error!.Value, opened.ErrorMessage ?? string.Empty);
+			}
+
+			await using var content = opened.Data!;
+			if (BackupDocuments.FromLibrary(content.Index) is not { } index)
+			{
+				return DeclaredComponents(manifest);
+			}
+
+			var byId = index.Components.ToDictionary(component => component.Id);
+
+			return
+			[
+				.. manifest.Components.Select(id => byId.TryGetValue(id, out var component)
+					? new BackupComponentGroupInfo(id,
+						component.EntryCount,
+						component.ByteSize,
+						BackupComponentGroups.Definition(id).Requires)
+					: new BackupComponentGroupInfo(id, 0, 0, BackupComponentGroups.Definition(id).Requires))
+			];
 		}
 		finally
 		{
-			TryDeleteFile(tempPath);
+			TryDeleteDirectory(workDirectory);
 		}
 	}
 
@@ -826,7 +793,7 @@ public sealed partial class BackupService : IBackupService
 			CreatedAt = createdAt,
 			Trigger = request.Trigger,
 			InstallationId = installationId,
-			RecoveryKeyId = BackupKeyDerivation.DeriveKeyId(recoveryKey.Span),
+			RecoveryKeyId = BackupRecoveryKeys.IdOf(recoveryKey.Span),
 			Note = request.Note,
 			HostPlatform = RuntimeInformation.RuntimeIdentifier,
 			DatabaseSchemaVersion = schemaVersion,
@@ -841,18 +808,6 @@ public sealed partial class BackupService : IBackupService
 			.. manifest.Components.Select(id =>
 				new BackupComponentGroupInfo(id, 0, 0, BackupComponentGroups.Definition(id).Requires))
 		];
-	}
-
-	private static BackupError MapCryptoError(BackupDecryptResult result)
-	{
-		return result switch
-		{
-			BackupDecryptResult.WrongKey => BackupError.RecoveryKeyInvalid,
-			BackupDecryptResult.Corrupt or BackupDecryptResult.Truncated => BackupError.IntegrityFailure,
-			BackupDecryptResult.UnsupportedAlgorithm => BackupError.UnsupportedEncryption,
-			BackupDecryptResult.TooLarge => BackupError.TooLarge,
-			_ => BackupError.InvalidArchive
-		};
 	}
 
 	private static string DisplayName(string storageId)

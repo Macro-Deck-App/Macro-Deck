@@ -1,7 +1,6 @@
 using System.Security.Cryptography;
-using MacroDeckHost.Application.Backups;
 
-namespace MacroDeckHost.Infrastructure.Backups.Crypto;
+namespace MacroDeckHost.Tests.UnitTests.Backups.Reference;
 
 /// <summary>
 /// The recovery key is 256 uniformly random bits, so there is nothing for a password KDF to stretch.

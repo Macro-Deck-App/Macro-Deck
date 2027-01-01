@@ -1,350 +1,188 @@
 using System.Text;
-using System.Text.Json;
 using MacroDeckHost.Application.Backups;
 using MacroDeckHost.Domain.Enums;
 using MacroDeckHost.Infrastructure.Backups.Store;
-using MacroDeckHost.Infrastructure.Persistence;
+using SecureSnapshot;
 
 namespace MacroDeckHost.Infrastructure.Backups;
 
 public sealed partial class BackupService
 {
-	private async Task<List<ContentItem>> Scan(
+	private async Task<(long Bytes, int Files)> ExpectNewContent(
+		BackupSnapshotPlan plan,
+		long databaseBytes,
+		CancellationToken cancellationToken)
+	{
+		// Only backups made with the current recovery key share a store, and content, with the next one.
+		var previous = (await _catalog.List(cancellationToken))
+			.Where(backup => backup.DecryptableLocally && BackupSnapshotStores.IsSnapshot(backup.StorageId))
+			.Select(backup => (DateTimeOffset?)backup.CreatedAt)
+			.Max();
+		if (previous is not { } since)
+		{
+			return (plan.TotalBytes + databaseBytes, plan.Files.Count + 1);
+		}
+
+		var changed = plan.Files
+			.Select(file => new FileInfo(file.AbsolutePath))
+			.Where(file => file.Exists && file.LastWriteTimeUtc > since.UtcDateTime)
+			.ToList();
+
+		return (changed.Sum(file => file.Length) + databaseBytes, changed.Count + 1);
+	}
+
+	private List<SnapshotSource> ContentOf(
 		CreateRun run,
 		BackupSnapshotPlan plan,
 		string databaseCopyPath,
-		OpenBackupStore store,
-		StoredContent stored,
-		CancellationToken cancellationToken)
+		string schemaVersion)
 	{
-		var items = new List<ContentItem>(plan.Files.Count + 1)
+		var sources = new List<SnapshotSource>(plan.Files.Count + plan.Skipped.Count + 1)
 		{
-			new(databaseCopyPath, BackupFileNames.DatabaseEntry, null)
+			BackupDocuments.DatabaseSource(schemaVersion,
+				_ => ValueTask.FromResult<Stream>(OpenDatabaseCopy(run, databaseCopyPath)))
 		};
-		items.AddRange(plan.Files.Select(file
-			=> new ContentItem(file.AbsolutePath, file.RelativePath, file.Component)));
 
-		var counted = new HashSet<string>(StringComparer.Ordinal);
-		var buffer = new byte[81_920];
+		var files = plan.Files
+			.Select(file => (Path: StoredPath(file.RelativePath), File: (BackupSnapshotFile?)file))
+			.Concat(plan.Skipped.Select(skipped => (Path: StoredPath(skipped.Path), File: (BackupSnapshotFile?)null)))
+			.ToList();
+		var folders = files
+			.Where(item => BackupArchiveLimits.IsSafeEntryPath(item.Path))
+			.SelectMany(item => FoldersOf(item.Path))
+			.ToHashSet(StringComparer.Ordinal);
+		var taken = new HashSet<string>(StringComparer.Ordinal);
 
-		foreach (var item in items)
+		foreach (var (path, file) in files)
 		{
-			cancellationToken.ThrowIfCancellationRequested();
-
-			var source = OpenContent(item);
-			if (source is null)
+			// Names with a backslash on macOS and Linux read as folders here and can collide with real ones.
+			if (!BackupArchiveLimits.IsSafeEntryPath(path) || folders.Contains(path) || !taken.Add(path))
 			{
+				_logger.Warning("The file {Path} has a name a backup cannot hold and was left out", path);
+				run.LeftOut++;
 				continue;
 			}
 
-			await using (source)
-			{
-				using var hash = store.Keys.CreateContentIdHash();
-				while (true)
-				{
-					var read = await source.ReadAsync(buffer, cancellationToken);
-					if (read == 0)
-					{
-						break;
-					}
-
-					item.Size += read;
-					hash.AppendData(buffer, 0, read);
-					ReportProgress(run,
-						BackupOperationStage.CreatingSnapshot,
-						run.Work.Scan(read),
-						run.Work.Scanned,
-						run.Work.TotalBytes);
-				}
-
-				item.ContentId = Convert.ToHexStringLower(hash.GetHashAndReset());
-			}
-
-			EnsureWithinLimit(item);
-
-			if (stored.TryGet(item.ContentId, out var storedLength))
-			{
-				item.StoredLength = storedLength;
-			}
-			else if (counted.Add(item.ContentId))
-			{
-				run.Work.AddNew(item.Size);
-			}
-
-			ReportProgress(run,
-				BackupOperationStage.CreatingSnapshot,
-				run.Work.ScanFile(),
-				run.Work.Scanned,
-				run.Work.TotalBytes);
+			// A source that cannot be opened is how the library records a file as skipped.
+			sources.Add(file is null
+				? new SnapshotSource(path, _ => throw new IOException("The file could not be read."))
+				: BackupDocuments.FileSource(path,
+					file.Component,
+					_ => ValueTask.FromResult<Stream>(OpenFile(run, file.AbsolutePath))));
 		}
 
-		return items;
+		return sources;
 	}
 
-	private async Task<Dictionary<string, WrittenContent>> WriteNewContent(
-		CreateRun run,
-		List<ContentItem> items,
-		OpenBackupStore store,
-		StoredContent stored,
-		CancellationToken cancellationToken)
+	// Windows allows half a surrogate pair in a name, which no text encoding can hold.
+	private static string StoredPath(string path)
 	{
-		var written = new Dictionary<string, WrittenContent>(StringComparer.Ordinal);
-		var stagedPath = Path.Combine(run.StagingDirectory, "object.tmp");
-		ReportProgress(run, BackupOperationStage.Saving, run.Work.Fraction, 0, run.Work.NewBytes);
-
-		foreach (var item in items)
-		{
-			if (item.Skipped || item.StoredLength is not null)
-			{
-				continue;
-			}
-
-			cancellationToken.ThrowIfCancellationRequested();
-
-			if (written.TryGetValue(item.ContentId, out var known))
-			{
-				item.StoredLength = known.StoredLength;
-				continue;
-			}
-
-			var source = OpenContent(item);
-			if (source is null)
-			{
-				continue;
-			}
-
-			await using (source)
-			await using (var staged = new FileStream(stagedPath, FileMode.Create, FileAccess.Write, FileShare.None))
-			{
-				// A file that changed since the scan is stored as it reads now, under the id of that content.
-				(item.ContentId, item.Size) = await BackupObjectCodec.Encode(source,
-					staged,
-					store.Keys,
-					item.Compress,
-					new ByteStep(read => ReportProgress(run,
-						BackupOperationStage.Saving,
-						run.Work.Write(read),
-						run.Work.Written,
-						run.Work.NewBytes)),
-					cancellationToken);
-				await staged.FlushAsync(cancellationToken);
-
-				// Flushed to the disk before it gets its final name: a file that is listed in the store
-				// is a file that is complete, also after a power cut.
-				staged.Flush(true);
-			}
-
-			EnsureWithinLimit(item);
-
-			if (written.TryGetValue(item.ContentId, out known))
-			{
-				item.StoredLength = known.StoredLength;
-			}
-			else if (stored.TryGet(item.ContentId, out var storedLength))
-			{
-				item.StoredLength = storedLength;
-			}
-			else
-			{
-				item.StoredLength
-					= await BackupContentStore.WriteObject(store, item.ContentId, stagedPath, cancellationToken);
-				written[item.ContentId] = new WrittenContent(item.Size, item.StoredLength.Value);
-				ReportProgress(run,
-					BackupOperationStage.Saving,
-					run.Work.CompleteFile(),
-					run.Work.Written,
-					run.Work.NewBytes);
-			}
-		}
-
-		return written;
+		return Encoding.UTF8.GetString(Encoding.UTF8.GetBytes(path));
 	}
 
-	private async Task ValidateNewContent(
-		CreateRun run,
-		Dictionary<string, WrittenContent> written,
-		OpenBackupStore store,
-		CancellationToken cancellationToken)
+	private static IEnumerable<string> FoldersOf(string path)
 	{
-		var buffer = new byte[81_920];
-
-		ReportProgress(run, BackupOperationStage.Validating, run.Work.Fraction, 0, run.Work.NewBytes);
-
-		foreach (var (contentId, content) in written)
+		for (var end = path.LastIndexOf('/'); end > 0; end = path.LastIndexOf('/', end - 1))
 		{
-			cancellationToken.ThrowIfCancellationRequested();
-
-			await using var stream
-				= await BackupContentStore.OpenObject(store, contentId, content.Size, cancellationToken);
-			while (true)
-			{
-				var read = await stream.ReadAsync(buffer, cancellationToken);
-				if (read == 0)
-				{
-					break;
-				}
-
-				ReportProgress(run,
-					BackupOperationStage.Validating,
-					run.Work.Validate(read),
-					run.Work.Validated,
-					run.Work.NewBytes);
-			}
+			yield return path[..end];
 		}
 	}
 
-	private static FileStream? OpenContent(ContentItem item)
+	private FileStream OpenDatabaseCopy(CreateRun run, string path)
 	{
 		try
 		{
-			return File.OpenRead(item.SourcePath);
+			return OpenFile(run, path);
 		}
-		catch (IOException e) when (item.Component is null && BackupFileLockedException.IsLockViolation(e))
+		catch (IOException e) when (BackupFileLockedException.IsLockViolation(e))
 		{
-			throw new BackupFileLockedException(item.SourcePath, e);
-		}
-		catch (Exception e) when (item.Component is not null && e is IOException or UnauthorizedAccessException)
-		{
-			item.Skipped = true;
-
-			return null;
+			throw new BackupFileLockedException(path, e);
 		}
 	}
 
-	private static void EnsureWithinLimit(ContentItem item)
+	private FileStream OpenFile(CreateRun run, string path)
 	{
-		if (item.Size > BackupArchiveLimits.MaxSingleEntryBytes)
+		var opened = File.OpenRead(path);
+		if (!run.Work.ScanComplete)
 		{
-			throw new BackupStoreException(BackupError.TooLarge,
-				$"The file '{item.RelativePath}' is too large for a backup.");
+			ReportScan(run, run.Work.ScanFile());
+		}
+
+		return opened;
+	}
+
+	private void ReportScan(CreateRun run, double fraction)
+	{
+		ReportProgress(run,
+			BackupOperationStage.CreatingSnapshot,
+			fraction,
+			run.Work.Scanned,
+			run.Work.TotalBytes);
+	}
+
+	private void ReportSave(CreateRun run, double fraction)
+	{
+		ReportProgress(run, BackupOperationStage.Saving, fraction, run.Work.Written, run.Work.NewBytes);
+	}
+
+	private void ContentWritten(CreateRun run, string contentId)
+	{
+		run.Written[contentId] = run.Work.Written - run.AssignedBytes;
+		run.AssignedBytes = run.Work.Written;
+		ReportSave(run, run.Work.CompleteFile());
+	}
+
+	private void ContentReadBack(CreateRun run, string contentId)
+	{
+		ReportValidate(run, run.Work.Validate(run.Written.GetValueOrDefault(contentId)));
+	}
+
+	private void ReportValidate(CreateRun run, double fraction)
+	{
+		ReportProgress(run,
+			BackupOperationStage.Validating,
+			fraction,
+			run.Work.Validated,
+			run.Work.NewBytes);
+	}
+
+	private sealed class ByteStep : IProgress<long>
+	{
+		private readonly Action<long> _advanced;
+
+		public ByteStep(Action<long> advanced)
+		{
+			_advanced = advanced;
+		}
+
+		public void Report(long value)
+		{
+			_advanced(value);
 		}
 	}
 
-	private static BackupContentIndex BuildIndex(
-		List<ContentItem> items,
-		List<BackupSkippedEntry> skipped,
-		string schemaVersion)
+	private sealed class CreateRun
 	{
-		var index = new BackupContentIndex { Skipped = skipped };
-
-		foreach (var item in items)
+		public CreateRun(Guid operationId, BackupTrigger trigger, Guid backupId, BackupWorkProgress work)
 		{
-			if (item.Skipped)
-			{
-				index.Skipped.Add(new BackupSkippedEntry { Path = item.RelativePath, Reason = "unreadable" });
-			}
-			else if (item.Component is { } component)
-			{
-				index.Entries.Add(new BackupContentEntry
-				{
-					Path = item.RelativePath,
-					Size = item.Size,
-					Component = component,
-					ContentId = item.ContentId,
-					StoredLength = item.StoredLength
-				});
-			}
-			else
-			{
-				index.Database = new BackupDatabaseInfo
-				{
-					Size = item.Size,
-					SchemaVersion = schemaVersion,
-					ContentId = item.ContentId,
-					StoredLength = item.StoredLength
-				};
-			}
+			OperationId = operationId;
+			Trigger = trigger;
+			BackupId = backupId;
+			Work = work;
 		}
 
-		index.Components =
-		[
-			.. index.Entries
-				.GroupBy(entry => entry.Component)
-				.Select(group => new BackupComponentEntry
-				{
-					Id = group.Key,
-					EntryCount = group.Count(),
-					ByteSize = group.Sum(entry => entry.Size),
-					Tables = [.. BackupComponentGroups.Definition(group.Key).Tables]
-				})
-		];
+		public Guid OperationId { get; }
 
-		return index;
-	}
+		public BackupTrigger Trigger { get; }
 
-	private static bool IndexIsTooLarge(List<ContentItem> items)
-	{
-		var bound = items.Sum(item => 6L * Encoding.UTF8.GetByteCount(item.RelativePath) + 400);
-		if (bound <= BackupArchiveLimits.MaxContentIndexBytes)
-		{
-			return false;
-		}
+		public Guid BackupId { get; }
 
-		foreach (var item in items)
-		{
-			item.StoredLength ??= long.MaxValue;
-		}
+		public BackupWorkProgress Work { get; }
 
-		var index = BuildIndex(items, [], string.Empty);
-		var size = JsonSerializer.SerializeToUtf8Bytes(index, PersistenceJsonOptions.Default).LongLength;
+		public Dictionary<string, long> Written { get; } = new(StringComparer.Ordinal);
 
-		foreach (var item in items)
-		{
-			if (item.StoredLength == long.MaxValue)
-			{
-				item.StoredLength = null;
-			}
-		}
+		public long AssignedBytes { get; set; }
 
-		return size > BackupArchiveLimits.MaxContentIndexBytes;
-	}
-
-	private sealed record CreateRun(
-		Guid OperationId,
-		BackupTrigger Trigger,
-		Guid BackupId,
-		string StagingDirectory,
-		BackupWorkProgress Work);
-
-	private sealed record WrittenContent(long Size, long StoredLength);
-
-	// Content is taken as stored only when the object has a length some backup that exists recorded
-	// for it. Anything else in the store may be a leftover of an interrupted run.
-	private sealed record StoredContent(
-		HashSet<(string ContentId, long StoredLength)> Recorded,
-		Dictionary<string, long> Objects)
-	{
-		public bool TryGet(string contentId, out long storedLength)
-		{
-			return Objects.TryGetValue(contentId, out storedLength) && Recorded.Contains((contentId, storedLength));
-		}
-	}
-
-	private sealed class ContentItem
-	{
-		public ContentItem(string sourcePath, string relativePath, BackupComponentGroup? component)
-		{
-			SourcePath = sourcePath;
-			RelativePath = relativePath;
-			Component = component;
-		}
-
-		public string SourcePath { get; }
-
-		public string RelativePath { get; }
-
-		public BackupComponentGroup? Component { get; }
-
-		public bool Compress
-			=> Component is null
-				|| BackupEntryCompression.For(RelativePath) != System.IO.Compression.CompressionLevel.NoCompression;
-
-		public long Size { get; set; }
-
-		public string ContentId { get; set; } = string.Empty;
-
-		public long? StoredLength { get; set; }
-
-		public bool Skipped { get; set; }
+		public int LeftOut { get; set; }
 	}
 }

@@ -1,8 +1,8 @@
 using System.Security.Cryptography;
+using MacroDeckHost.Application.Backups;
 using MacroDeckHost.Application.Paths;
 using MacroDeckHost.Application.Security.KeyRing;
 using MacroDeckHost.Domain.Common;
-using MacroDeckHost.Infrastructure.Backups.Crypto;
 using MacroDeckHost.Infrastructure.Backups.Restore;
 using MacroDeckHost.Infrastructure.Security.KeyRing.Crypto;
 using MacroDeckHost.Infrastructure.Security.KeyRing.Escrow;
@@ -239,7 +239,7 @@ public sealed class KeyRingProtectionService : IKeyRingProtectionService, IDispo
 				return Result.Ok<KeyRingProtectionError>();
 			}
 
-			var result = _escrow.PruneExcept(_paths.KeysDirectory, BackupKeyDerivation.DeriveKeyId(recoveryKey.Span));
+			var result = _escrow.PruneExcept(_paths.KeysDirectory, BackupRecoveryKeys.IdOf(recoveryKey.Span));
 			if (result == KekEscrowResult.WouldEmpty)
 			{
 				_logger.Warning("Refusing to prune the key ring escrow: no wrap matches the current recovery key");

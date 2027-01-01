@@ -1,6 +1,6 @@
 using System.Security.Cryptography;
 using System.Text;
-using MacroDeckHost.Infrastructure.Backups.Crypto;
+using MacroDeckHost.Application.Backups;
 using MacroDeckHost.Infrastructure.Persistence;
 using MacroDeckHost.Infrastructure.Security.KeyRing.Crypto;
 using ILogger = Serilog.ILogger;
@@ -94,7 +94,7 @@ public sealed class KekEscrowStore
 			CreatedAt = _timeProvider.GetUtcNow()
 		};
 
-		var recoveryKeyId = BackupKeyDerivation.DeriveKeyId(recoveryKey);
+		var recoveryKeyId = BackupRecoveryKeys.IdOf(recoveryKey);
 		var salt = RandomNumberGenerator.GetBytes(KeyRingKeyDerivation.SaltBytes);
 		var wrappingKey = KeyRingKeyDerivation.DeriveEscrowKey(recoveryKey, salt);
 		try
@@ -145,7 +145,7 @@ public sealed class KekEscrowStore
 			return (KekEscrowResult.Unreadable, null);
 		}
 
-		var recoveryKeyId = BackupKeyDerivation.DeriveKeyId(recoveryKey);
+		var recoveryKeyId = BackupRecoveryKeys.IdOf(recoveryKey);
 
 		// The named wrap first, then the rest: a wrap whose recorded id is wrong is still worth trying,
 		// and the tag decides regardless of what the file claims.

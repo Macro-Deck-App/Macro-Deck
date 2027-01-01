@@ -1,7 +1,7 @@
 using System.Security.Cryptography;
 using System.Text;
 
-namespace MacroDeckHost.Application.Backups;
+namespace MacroDeckHost.Tests.UnitTests.Backups.Reference;
 
 public enum BackupRecoveryKeyParseError
 {

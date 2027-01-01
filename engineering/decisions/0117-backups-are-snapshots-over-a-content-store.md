@@ -36,6 +36,19 @@ yet, reads what it wrote back, and commits by writing the snapshot file last. Co
 when a committed snapshot of the store refers to it **and** the stored object has a length such a
 snapshot recorded for it: a file left behind by an interrupted run is never trusted, it is written again.
 
+### The format lives in SecureSnapshot.NET
+
+The store, the snapshots, the archive and the recovery key text are read and written by the
+[SecureSnapshot.NET](https://github.com/Macro-Deck-App/SecureSnapshot.NET) package, which was extracted from
+the host. Its [format specification](https://github.com/Macro-Deck-App/SecureSnapshot.NET/blob/main/docs/format.md)
+is the reference for every byte on disk and for the cryptographic construction.
+
+What makes the format Macro Deck's own stays here, in `BackupFormat`: the name that separates the derived
+keys, the magic, the key prefix, the file extension and the limits. They are part of every backup users
+already have, so they never change. The host also keeps what is not format: which files belong to which
+component group and may be restored, schedules, retention, storage providers, progress, damage marks and the
+staged restore.
+
 ### Deleting a backup deletes its snapshot, and content goes when nothing refers to it
 
 Retention and manual deletion remove the snapshot file. A cleanup then removes every object no remaining
@@ -98,4 +111,6 @@ Checking takes the recovery key of a backup made with another key, and is loopba
 
 - [Issue #1483](https://github.com/Macro-Deck-App/Macro-Deck/issues/1483)
 - [ADR 0047](0047-secrets-backups-and-restore.md), whose backup format this revises
+- [SecureSnapshot.NET format specification](https://github.com/Macro-Deck-App/SecureSnapshot.NET/blob/main/docs/format.md)
+- `host/src/MacroDeckHost.Application/Backups/BackupFormat.cs`
 - `host/src/MacroDeckHost.Infrastructure/Backups/Store/`

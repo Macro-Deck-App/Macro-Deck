@@ -6,9 +6,11 @@ using System.Text.Json.Serialization;
 using MacroDeckHost.Application.Backups;
 using MacroDeckHost.Domain.Enums;
 using MacroDeckHost.Infrastructure.Backups;
-using MacroDeckHost.Infrastructure.Backups.Crypto;
+using MacroDeckHost.Tests.UnitTests.Backups.Reference;
 using MacroDeckHost.Tests.UnitTests.TestSupport;
 using Microsoft.Data.Sqlite;
+using SecureSnapshot;
+using SecureSnapshot.Archives;
 
 namespace MacroDeckHost.Tests.UnitTests.Backups;
 
@@ -67,16 +69,6 @@ public class BackupArchiveRoundTripTests
 			Assert.That(entries, Has.None.Contains("icons/staging/"));
 			Assert.That(entries, Has.None.Contains(".tmp"), "an unpublished write must not travel to another host");
 		});
-	}
-
-	[Test]
-	public async Task ReportsEveryWrittenEntrySoProgressCanCountFiles()
-	{
-		var reported = new EntryCount();
-
-		await WriteArchive(reported);
-
-		Assert.That(reported.Total, Is.EqualTo(new BackupSnapshotSource(_paths).Plan().Files.Count + 1));
 	}
 
 	[Test]
@@ -188,13 +180,12 @@ public class BackupArchiveRoundTripTests
 	[Test]
 	public async Task ReportsAPayloadThatFailsItsChecksumAsCorrupt()
 	{
-		using var archive = new MemoryStream(WithWrongChecksum(await WriteArchive(), BackupFileNames.PayloadEntry));
-		var payloadPath = Path.Combine(_paths.BaseDirectory, "payload.zip");
+		using var archive = new MemoryStream(WithWrongChecksum(await WriteArchive(), ReferenceFormat.PayloadEntry));
+		using var key = BackupRecoveryKeys.Open(_recoveryKey);
 
-		var thrown = await Assert.ThrowsAsync<BackupCryptoException>(() =>
-			new BackupArchiveReader().DecryptPayload(archive, _recoveryKey, payloadPath));
+		var thrown = await Assert.ThrowsAsync<SecureSnapshotException>(() => BackupArchive.VerifyAsync(archive, key));
 
-		Assert.That(thrown!.Result, Is.EqualTo(BackupDecryptResult.Corrupt));
+		Assert.That(thrown!.Error, Is.EqualTo(SecureSnapshotError.Corrupt));
 	}
 
 	private static byte[] WithWrongChecksum(byte[] archive, string entryName)
@@ -254,12 +245,12 @@ public class BackupArchiveRoundTripTests
 		await new BackupArchiveReader().DecryptPayload(archive, _recoveryKey, payloadPath);
 
 		using var inner = await ZipFile.OpenReadAsync(payloadPath);
-		using var stream = await inner.GetEntry(BackupFileNames.ContentIndexEntry)!.OpenAsync();
+		using var stream = await inner.GetEntry(ReferenceFormat.ContentIndexEntry)!.OpenAsync();
 
 		return JsonSerializer.Deserialize<BackupContentIndex>(stream, PublicJson())!;
 	}
 
-	private async Task<byte[]> WriteArchive(IProgress<int>? entriesProcessed = null)
+	private async Task<byte[]> WriteArchive()
 	{
 		var source = new BackupSnapshotSource(_paths);
 		var plan = source.Plan();
@@ -277,12 +268,7 @@ public class BackupArchiveRoundTripTests
 			Components = [.. BackupComponentGroups.AllIds]
 		};
 
-		using var destination = new MemoryStream();
-		await new BackupArchiveWriter().Write(destination,
-			ArchiveRequests.FromPlan(manifest, plan, databaseCopy) with { EntriesProcessed = entriesProcessed },
-			_recoveryKey);
-
-		return destination.ToArray();
+		return await ArchiveRequests.Write(manifest, plan, databaseCopy, _recoveryKey);
 	}
 
 	private void CreateDatabase()
@@ -313,15 +299,5 @@ public class BackupArchiveRoundTripTests
 	private static JsonSerializerOptions PublicJson()
 	{
 		return new JsonSerializerOptions(JsonSerializerDefaults.Web) { Converters = { new JsonStringEnumConverter() } };
-	}
-
-	private sealed class EntryCount : IProgress<int>
-	{
-		public int Total { get; private set; }
-
-		public void Report(int value)
-		{
-			Total += value;
-		}
 	}
 }

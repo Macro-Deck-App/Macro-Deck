@@ -1,6 +1,6 @@
 using System.Security.Cryptography;
 
-namespace MacroDeckHost.Infrastructure.Backups.Crypto;
+namespace MacroDeckHost.Tests.UnitTests.Backups.Reference;
 
 /// <summary>
 /// Write-only AES-256-GCM STREAM encryptor. A full buffer is only emitted once more data actually

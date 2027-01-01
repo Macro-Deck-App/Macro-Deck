@@ -1,56 +1,105 @@
-using System.IO.Compression;
 using MacroDeckHost.Application.Backups;
 using MacroDeckHost.Application.Backups.Storage;
 using MacroDeckHost.Domain.Common;
 using MacroDeckHost.Domain.Enums;
-using MacroDeckHost.Infrastructure.Backups.Crypto;
 using Microsoft.Extensions.DependencyInjection;
+using SecureSnapshot;
+using SecureSnapshot.Archives;
 
 namespace MacroDeckHost.Infrastructure.Backups.Store;
 
-public interface IBackupContentSource : IAsyncDisposable
+public sealed class BackupContentSource : IAsyncDisposable
 {
-	BackupArchiveManifest Manifest { get; }
+	private readonly BackupContent _content;
+	private readonly Dictionary<string, ContentEntry> _entries;
 
-	BackupContentIndex Index { get; }
+	private BackupContentSource(
+		BackupContent content,
+		BackupArchiveManifest manifest,
+		BackupContentIndex index,
+		byte[] recoveryKey)
+	{
+		_content = content;
+		_entries = content.Index.Entries.ToDictionary(entry => entry.Path, StringComparer.Ordinal);
+		Manifest = manifest;
+		Index = index;
+		RecoveryKey = recoveryKey;
+	}
 
-	byte[] RecoveryKey { get; }
+	public BackupArchiveManifest Manifest { get; }
 
-	long ContentBytes { get; }
+	public BackupContentIndex Index { get; }
 
-	long LengthOf(BackupContentEntry entry);
+	public byte[] RecoveryKey { get; }
 
-	long DatabaseLength { get; }
+	public long ContentBytes => _content.ContentBytes;
 
-	bool VerifiesContentOnRead { get; }
+	public long DatabaseLength => Index.Database?.Size ?? 0;
 
-	Task<Stream> OpenEntry(BackupContentEntry entry, CancellationToken cancellationToken);
+	public Task<Stream> OpenEntry(BackupContentEntry entry, CancellationToken cancellationToken)
+	{
+		return _content.OpenEntryAsync(_entries[entry.Path], cancellationToken);
+	}
 
-	Task<Stream> OpenDatabase(CancellationToken cancellationToken);
+	public Task<Stream> OpenDatabase(CancellationToken cancellationToken)
+	{
+		return _entries.TryGetValue(BackupFileNames.DatabaseEntry, out var database)
+			? _content.OpenEntryAsync(database, cancellationToken)
+			: throw new BackupStoreException(BackupError.IntegrityFailure, "The backup is missing its database.");
+	}
+
+	public ValueTask DisposeAsync()
+	{
+		return _content.DisposeAsync();
+	}
+
+	internal static Result<BackupContentSource, BackupError> Create(
+		BackupContent content,
+		byte[] recoveryKey,
+		string root)
+	{
+		var manifest = BackupDocuments.FromLibrary(content.Manifest);
+		var index = BackupDocuments.FromLibrary(content.Index);
+		if (manifest is null || index is null)
+		{
+			return Result.Fail<BackupContentSource, BackupError>(BackupError.InvalidArchive,
+				"The description of the backup could not be read.");
+		}
+
+		// The library checks that a path is safe. Whether its group may own it is Macro Deck's own rule.
+		foreach (var entry in index.Entries)
+		{
+			if (BackupArchiveLimits.ResolveRestorePath(root, entry.Path, entry.Component) is null)
+			{
+				return Result.Fail<BackupContentSource, BackupError>(BackupError.InvalidArchive,
+					$"The backup entry '{entry.Path}' tagged {entry.Component} cannot be restored safely.");
+			}
+		}
+
+		return Result.Ok<BackupContentSource, BackupError>(new BackupContentSource(content,
+			manifest,
+			index,
+			recoveryKey));
+	}
 }
 
 public sealed class BackupContentSources
 {
-	private const int SupportedEncryptionVersion = 1;
-
 	private readonly IBackupStorageRegistry _storageRegistry;
-	private readonly IBackupArchiveReader _archiveReader;
-	private readonly BackupContentStore _store;
+	private readonly BackupSnapshotStores _stores;
 	private readonly IServiceScopeFactory _scopeFactory;
 
 	public BackupContentSources(
 		IBackupStorageRegistry storageRegistry,
-		IBackupArchiveReader archiveReader,
-		BackupContentStore store,
+		BackupSnapshotStores stores,
 		IServiceScopeFactory scopeFactory)
 	{
 		_storageRegistry = storageRegistry;
-		_archiveReader = archiveReader;
-		_store = store;
+		_stores = stores;
 		_scopeFactory = scopeFactory;
 	}
 
-	public async Task<Result<IBackupContentSource, BackupError>> Open(
+	public async Task<Result<BackupContentSource, BackupError>> Open(
 		BackupDescriptor descriptor,
 		string? typedRecoveryKey,
 		string workDirectory,
@@ -69,38 +118,96 @@ public sealed class BackupContentSources
 			return Fail(opened.Error!.Value, opened.ErrorMessage);
 		}
 
-		var file = opened.Data!;
+		await using var file = opened.Data!;
+		var manifest = await BackupDocuments.ReadManifest(file, cancellationToken);
+		if (manifest is null)
+		{
+			return Fail(BackupError.InvalidArchive, null);
+		}
+
+		if (manifest.FormatVersion > BackupArchiveManifest.CurrentFormatVersion)
+		{
+			return Fail(BackupError.UnsupportedVersion, null);
+		}
+
+		if (manifest.Encryption.Version != ManifestEncryption.CurrentVersion)
+		{
+			return Fail(BackupError.UnsupportedEncryption, null);
+		}
+
+		var key = await ResolveRecoveryKey(manifest, typedRecoveryKey, cancellationToken);
+		if (!key.Success)
+		{
+			return Fail(key.Error!.Value, key.ErrorMessage);
+		}
+
+		var content = BackupSnapshotStores.IsSnapshot(descriptor.StorageId)
+			? await OpenSnapshot(provider, descriptor.StorageId, key.Data!, cancellationToken)
+			: await OpenArchive(file, key.Data!, workDirectory, decrypted, cancellationToken);
+		if (!content.Success)
+		{
+			return Fail(content.Error!.Value, content.ErrorMessage);
+		}
+
+		var source = BackupContentSource.Create(content.Data!, key.Data!, workDirectory);
+		if (!source.Success)
+		{
+			await content.Data!.DisposeAsync();
+		}
+
+		return source;
+	}
+
+	public async Task<Result<BackupContent, BackupError>> OpenSnapshot(
+		IBackupStorageProvider provider,
+		string storageId,
+		byte[] recoveryKey,
+		CancellationToken cancellationToken)
+	{
+		using var key = BackupRecoveryKeys.Open(recoveryKey);
+		using var store = _stores.Open(new BackupStorageAdapter(provider));
 		try
 		{
-			var manifest = _archiveReader.ReadManifest(file);
-			if (manifest is null)
-			{
-				return Fail(BackupError.InvalidArchive, null);
-			}
-
-			if (manifest.FormatVersion > BackupArchiveManifest.CurrentFormatVersion)
-			{
-				return Fail(BackupError.UnsupportedVersion, null);
-			}
-
-			if (manifest.Encryption.Version != SupportedEncryptionVersion)
-			{
-				return Fail(BackupError.UnsupportedEncryption, null);
-			}
-
-			var key = await ResolveRecoveryKey(manifest, typedRecoveryKey, cancellationToken);
-			if (!key.Success)
-			{
-				return Fail(key.Error!.Value, key.ErrorMessage);
-			}
-
-			return BackupContentStore.IsSnapshot(descriptor.StorageId)
-				? await OpenSnapshot(provider, descriptor, manifest, key.Data!, cancellationToken)
-				: await OpenArchive(file, manifest, key.Data!, workDirectory, decrypted, cancellationToken);
+			return Result.Ok<BackupContent, BackupError>(await store.OpenSnapshotAsync(storageId,
+				key,
+				cancellationToken));
 		}
-		finally
+		catch (SecureSnapshotException e)
 		{
-			await file.DisposeAsync();
+			return Result.Fail<BackupContent, BackupError>(BackupErrors.Of(e), e.Message);
+		}
+		catch (ArgumentException e) when (BackupErrors.IsUnaddressable(e))
+		{
+			return Result.Fail<BackupContent, BackupError>(BackupError.IntegrityFailure, e.Message);
+		}
+	}
+
+	public static async Task<Result<BackupContent, BackupError>> OpenArchive(
+		Stream file,
+		byte[] recoveryKey,
+		string workDirectory,
+		IProgress<long>? decrypted,
+		CancellationToken cancellationToken)
+	{
+		using var key = BackupRecoveryKeys.Open(recoveryKey);
+		try
+		{
+			return Result.Ok<BackupContent, BackupError>(await BackupArchive.OpenAsync(file,
+				key,
+				workDirectory,
+				BackupFormat.Limits,
+				decrypted,
+				cancellationToken));
+		}
+		catch (SecureSnapshotException e)
+		{
+			// Content nobody changed was written this way, so it is an invalid archive and not damage.
+			var error = e.Error == SecureSnapshotError.Corrupt
+				&& await IsAuthentic(file, recoveryKey, cancellationToken)
+					? BackupError.InvalidArchive
+					: BackupErrors.Of(e);
+
+			return Result.Fail<BackupContent, BackupError>(error, e.Message);
 		}
 	}
 
@@ -114,7 +221,7 @@ public sealed class BackupContentSources
 
 		var resolved = await recoveryKeyService.Resolve(cancellationToken);
 		var localKey = resolved.Success ? resolved.Data : null;
-		var localKeyId = localKey is not null ? BackupKeyDerivation.DeriveKeyId(localKey) : null;
+		var localKeyId = localKey is not null ? BackupRecoveryKeys.IdOf(localKey) : null;
 
 		if (localKeyId is not null && string.Equals(manifest.RecoveryKeyId, localKeyId, StringComparison.Ordinal))
 		{
@@ -134,9 +241,7 @@ public sealed class BackupContentSources
 		}
 
 		// Told apart here, because past this point a key that does not open the backup reads as damage.
-		if (!string.Equals(manifest.RecoveryKeyId,
-			BackupKeyDerivation.DeriveKeyId(parsedKey),
-			StringComparison.Ordinal))
+		if (!string.Equals(manifest.RecoveryKeyId, BackupRecoveryKeys.IdOf(parsedKey), StringComparison.Ordinal))
 		{
 			return Result.Fail<byte[], BackupError>(BackupError.RecoveryKeyInvalid,
 				"The recovery key is not the one this backup was made with.");
@@ -145,286 +250,26 @@ public sealed class BackupContentSources
 		return Result.Ok<byte[], BackupError>(parsedKey);
 	}
 
-	private async Task<Result<IBackupContentSource, BackupError>> OpenArchive(
+	public static async Task<bool> IsAuthentic(
 		Stream file,
-		BackupArchiveManifest manifest,
-		byte[] recoveryKey,
-		string workDirectory,
-		IProgress<long>? decrypted,
-		CancellationToken cancellationToken)
-	{
-		Directory.CreateDirectory(workDirectory);
-		var payloadPath = Path.Combine(workDirectory, "payload.zip");
-		await _archiveReader.DecryptPayload(file, recoveryKey, payloadPath, decrypted, cancellationToken);
-
-		var payload = ZipFile.OpenRead(payloadPath);
-		try
-		{
-			var index = await BackupContentIndexReader.Read(payload, cancellationToken);
-			if (!index.Success)
-			{
-				payload.Dispose();
-				return Fail(index.Error!.Value, index.ErrorMessage);
-			}
-
-			var source = new ArchiveContentSource(manifest, index.Data!, recoveryKey, payload);
-			var checkedEntries = source.CheckEntries(workDirectory);
-			if (!checkedEntries.Success)
-			{
-				payload.Dispose();
-				return Fail(checkedEntries.Error!.Value, checkedEntries.ErrorMessage);
-			}
-
-			return Result.Ok<IBackupContentSource, BackupError>(source);
-		}
-		catch
-		{
-			payload.Dispose();
-			throw;
-		}
-	}
-
-	private async Task<Result<IBackupContentSource, BackupError>> OpenSnapshot(
-		IBackupStorageProvider provider,
-		BackupDescriptor descriptor,
-		BackupArchiveManifest manifest,
 		byte[] recoveryKey,
 		CancellationToken cancellationToken)
 	{
-		var storeId = BackupContentStore.StoreIdOf(descriptor.StorageId);
-		var location = storeId is null
-			? null
-			: await BackupContentStore.Find(provider, storeId.Value, cancellationToken);
-		if (location?.Document is null)
-		{
-			return Fail(BackupError.IntegrityFailure, "The store this backup belongs to cannot be read.");
-		}
-
-		var store = BackupContentStore.Open(location, recoveryKey);
-		if (store is null)
-		{
-			return Fail(BackupError.IntegrityFailure, "The store this backup belongs to cannot be read.");
-		}
-
+		using var key = BackupRecoveryKeys.Open(recoveryKey);
 		try
 		{
-			var index = await _store.ReadIndex(store, descriptor.StorageId, cancellationToken);
-			var source = new SnapshotContentSource(manifest, index, recoveryKey, store);
-			var checkedEntries = source.CheckEntries();
-			if (!checkedEntries.Success)
-			{
-				store.Dispose();
-				return Fail(checkedEntries.Error!.Value, checkedEntries.ErrorMessage);
-			}
+			await BackupArchive.VerifyAsync(file, key, BackupFormat.Limits, null, cancellationToken);
 
-			return Result.Ok<IBackupContentSource, BackupError>(source);
+			return true;
 		}
-		catch
+		catch (SecureSnapshotException)
 		{
-			store.Dispose();
-			throw;
+			return false;
 		}
 	}
 
-	private static Result<IBackupContentSource, BackupError> Fail(BackupError error, string? message)
+	private static Result<BackupContentSource, BackupError> Fail(BackupError error, string? message)
 	{
-		return Result.Fail<IBackupContentSource, BackupError>(error, message);
-	}
-}
-
-internal sealed class ArchiveContentSource : IBackupContentSource
-{
-	private readonly ZipArchive _payload;
-
-	public ArchiveContentSource(
-		BackupArchiveManifest manifest,
-		BackupContentIndex index,
-		byte[] recoveryKey,
-		ZipArchive payload)
-	{
-		Manifest = manifest;
-		Index = index;
-		RecoveryKey = recoveryKey;
-		_payload = payload;
-	}
-
-	public BackupArchiveManifest Manifest { get; }
-
-	public BackupContentIndex Index { get; }
-
-	public byte[] RecoveryKey { get; }
-
-	public long ContentBytes => Index.Entries.Sum(LengthOf) + DatabaseLength;
-
-	public long DatabaseLength => _payload.GetEntry(BackupFileNames.DatabaseEntry)?.Length ?? 0;
-
-	public bool VerifiesContentOnRead => false;
-
-	public long LengthOf(BackupContentEntry entry)
-	{
-		return _payload.GetEntry(BackupFileNames.FilesPrefix + entry.Path)?.Length ?? entry.Size;
-	}
-
-	public Task<Stream> OpenEntry(BackupContentEntry entry, CancellationToken cancellationToken)
-	{
-		var zipEntry = _payload.GetEntry(BackupFileNames.FilesPrefix + entry.Path)
-			?? throw new BackupStoreException(BackupError.IntegrityFailure,
-				$"The staged file '{entry.Path}' is missing from the archive.");
-
-		return Task.FromResult(zipEntry.Open());
-	}
-
-	public Task<Stream> OpenDatabase(CancellationToken cancellationToken)
-	{
-		var zipEntry = _payload.GetEntry(BackupFileNames.DatabaseEntry)
-			?? throw new BackupStoreException(BackupError.IntegrityFailure, "The archive is missing its database.");
-
-		return Task.FromResult(zipEntry.Open());
-	}
-
-	public Result<BackupError> CheckEntries(string root)
-	{
-		if (_payload.Entries.Count > BackupArchiveLimits.MaxInnerEntries
-			|| Index.Entries.Count > BackupArchiveLimits.MaxInnerEntries)
-		{
-			return Result.Fail(BackupError.TooLarge, "The archive holds more entries than a backup can.");
-		}
-
-		if (DatabaseLength > BackupArchiveLimits.MaxSingleEntryBytes)
-		{
-			return Result.Fail(BackupError.TooLarge, "The archive database is too large.");
-		}
-
-		var seen = new HashSet<string>(StringComparer.Ordinal);
-		var total = 0L;
-
-		foreach (var entry in Index.Entries)
-		{
-			if (!BackupContentEntryRules.IsRestorable(entry, root) || !seen.Add(entry.Path))
-			{
-				return Result.Fail(BackupError.InvalidArchive,
-					$"The archive entry '{entry.Path}' tagged {entry.Component} cannot be restored safely.");
-			}
-
-			// The size stands in for a missing file and feeds the free space check, so a negative one would
-			// hide what the other entries need.
-			if (entry.Size < 0)
-			{
-				return Result.Fail(BackupError.InvalidArchive,
-					$"The archive entry '{entry.Path}' states an impossible size.");
-			}
-
-			var size = Math.Max(entry.Size, LengthOf(entry));
-			total += size;
-			if (size > BackupArchiveLimits.MaxSingleEntryBytes || total > BackupArchiveLimits.MaxTotalPlaintextBytes)
-			{
-				return Result.Fail(BackupError.TooLarge, $"The archive entry '{entry.Path}' is too large to restore.");
-			}
-		}
-
-		return Result.Ok<BackupError>();
-	}
-
-	public ValueTask DisposeAsync()
-	{
-		_payload.Dispose();
-
-		return ValueTask.CompletedTask;
-	}
-}
-
-internal sealed class SnapshotContentSource : IBackupContentSource
-{
-	private readonly OpenBackupStore _store;
-
-	public SnapshotContentSource(
-		BackupArchiveManifest manifest,
-		BackupContentIndex index,
-		byte[] recoveryKey,
-		OpenBackupStore store)
-	{
-		Manifest = manifest;
-		Index = index;
-		RecoveryKey = recoveryKey;
-		_store = store;
-	}
-
-	public BackupArchiveManifest Manifest { get; }
-
-	public BackupContentIndex Index { get; }
-
-	public byte[] RecoveryKey { get; }
-
-	public long ContentBytes => Index.Entries.Sum(entry => entry.Size) + DatabaseLength;
-
-	public long DatabaseLength => Index.Database?.Size ?? 0;
-
-	public bool VerifiesContentOnRead => true;
-
-	public long LengthOf(BackupContentEntry entry)
-	{
-		return entry.Size;
-	}
-
-	public Task<Stream> OpenEntry(BackupContentEntry entry, CancellationToken cancellationToken)
-	{
-		return entry.ContentId is { } contentId
-			? BackupContentStore.OpenObject(_store, contentId, entry.Size, cancellationToken)
-			: throw new BackupStoreException(BackupError.IntegrityFailure,
-				$"The backup does not say where '{entry.Path}' is stored.");
-	}
-
-	public Task<Stream> OpenDatabase(CancellationToken cancellationToken)
-	{
-		return Index.Database is { ContentId: { } contentId } database
-			? BackupContentStore.OpenObject(_store, contentId, database.Size, cancellationToken)
-			: throw new BackupStoreException(BackupError.IntegrityFailure, "The backup is missing its database.");
-	}
-
-	// The limits Create enforces, checked again because a snapshot file is input like any other.
-	public Result<BackupError> CheckEntries()
-	{
-		if (Index.Entries.Count > BackupArchiveLimits.MaxFiles)
-		{
-			return Result.Fail(BackupError.TooLarge, "The backup holds more entries than a backup can.");
-		}
-
-		if (DatabaseLength is < 0 or > BackupArchiveLimits.MaxSingleEntryBytes)
-		{
-			return Result.Fail(BackupError.TooLarge, "The backup database is too large.");
-		}
-
-		var seen = new HashSet<string>(StringComparer.Ordinal);
-
-		foreach (var entry in Index.Entries)
-		{
-			if (!BackupContentEntryRules.IsRestorable(entry, Path.GetTempPath()) || !seen.Add(entry.Path))
-			{
-				return Result.Fail(BackupError.InvalidArchive,
-					$"The backup entry '{entry.Path}' tagged {entry.Component} cannot be restored safely.");
-			}
-
-			if (entry.Size is < 0 or > BackupArchiveLimits.MaxSingleEntryBytes)
-			{
-				return Result.Fail(BackupError.TooLarge, $"The backup entry '{entry.Path}' is too large to restore.");
-			}
-		}
-
-		return Result.Ok<BackupError>();
-	}
-
-	public ValueTask DisposeAsync()
-	{
-		_store.Dispose();
-
-		return ValueTask.CompletedTask;
-	}
-}
-
-internal static class BackupContentEntryRules
-{
-	public static bool IsRestorable(BackupContentEntry entry, string root)
-	{
-		return BackupArchiveLimits.ResolveRestorePath(root, entry.Path, entry.Component) is not null;
+		return Result.Fail<BackupContentSource, BackupError>(error, message);
 	}
 }

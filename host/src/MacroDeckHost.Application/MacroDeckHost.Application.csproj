@@ -45,6 +45,7 @@
   </Target>
   <ItemGroup>
     <PackageReference Include="Scriban" />
+    <PackageReference Include="SecureSnapshot.NET" />
     <PackageReference Include="Mediator.Abstractions" />
     <PackageReference Include="Mediator.SourceGenerator">
       <PrivateAssets>all</PrivateAssets>

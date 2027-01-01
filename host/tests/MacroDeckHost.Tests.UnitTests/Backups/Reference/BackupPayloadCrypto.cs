@@ -1,6 +1,6 @@
 using System.Security.Cryptography;
 
-namespace MacroDeckHost.Infrastructure.Backups.Crypto;
+namespace MacroDeckHost.Tests.UnitTests.Backups.Reference;
 
 /// <summary>
 /// Wraps a per-archive data key under a key derived from the recovery key, using the serialized manifest

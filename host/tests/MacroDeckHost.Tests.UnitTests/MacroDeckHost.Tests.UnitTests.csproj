@@ -10,6 +10,7 @@
     </PropertyGroup>
 
     <ItemGroup>
+    <None Update="Backups/Fixtures/**/*" CopyToOutputDirectory="PreserveNewest" />
     <None Update="Auth/host-identity-vector.json" CopyToOutputDirectory="PreserveNewest" />
     <None Update="Mcp/Fixtures/mcpb-manifest-v0.3.schema.json" CopyToOutputDirectory="PreserveNewest" />
     <EmbeddedResource Include="Architecture/IntegrationBoundary.baseline" LogicalName="IntegrationBoundary.baseline" />

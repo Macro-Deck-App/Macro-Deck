@@ -1,6 +1,6 @@
 using System.IO.Compression;
 
-namespace MacroDeckHost.Infrastructure.Backups;
+namespace MacroDeckHost.Tests.UnitTests.Backups.Reference;
 
 public static class BackupEntryCompression
 {

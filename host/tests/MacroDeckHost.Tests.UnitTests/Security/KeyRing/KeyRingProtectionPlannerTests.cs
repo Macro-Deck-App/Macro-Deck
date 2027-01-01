@@ -1,7 +1,7 @@
 using System.Security.Cryptography;
 using System.Text;
+using MacroDeckHost.Application.Backups;
 using MacroDeckHost.Application.Security.KeyRing;
-using MacroDeckHost.Infrastructure.Backups.Crypto;
 using MacroDeckHost.Infrastructure.Security.KeyRing;
 using MacroDeckHost.Infrastructure.Security.KeyRing.Crypto;
 using MacroDeckHost.Infrastructure.Security.KeyRing.Escrow;
@@ -305,6 +305,6 @@ public class KeyRingProtectionPlannerTests
 	{
 		new KekEscrowStore(Log.Logger, TimeProvider.System).AddWrap(_keysDirectory,
 			kek,
-			RandomNumberGenerator.GetBytes(BackupKeyDerivation.RecoveryKeyBytes));
+			RandomNumberGenerator.GetBytes(BackupRecoveryKeys.KeyBytes));
 	}
 }

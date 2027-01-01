@@ -1,10 +1,9 @@
 using System.IO.Compression;
 using System.Text.Json;
 using MacroDeckHost.Application.Backups;
-using MacroDeckHost.Infrastructure.Backups.Crypto;
 using MacroDeckHost.Infrastructure.Persistence;
 
-namespace MacroDeckHost.Infrastructure.Backups;
+namespace MacroDeckHost.Tests.UnitTests.Backups.Reference;
 
 public sealed class BackupArchiveReader : IBackupArchiveReader
 {
@@ -26,13 +25,13 @@ public sealed class BackupArchiveReader : IBackupArchiveReader
 		{
 			using var outer = new ZipArchive(archive, ZipArchiveMode.Read, true);
 
-			if (outer.Entries.Count > BackupArchiveLimits.MaxOuterEntries)
+			if (outer.Entries.Count > ReferenceFormat.MaxOuterEntries)
 			{
 				return default;
 			}
 
-			var entry = outer.GetEntry(BackupFileNames.ManifestEntry);
-			if (entry is null || entry.Length > BackupArchiveLimits.MaxManifestBytes)
+			var entry = outer.GetEntry(ReferenceFormat.ManifestEntry);
+			if (entry is null || entry.Length > ReferenceFormat.MaxManifestBytes)
 			{
 				return default;
 			}
@@ -94,12 +93,12 @@ public sealed class BackupArchiveReader : IBackupArchiveReader
 	{
 		using var outer = new ZipArchive(archive, ZipArchiveMode.Read, true);
 
-		var manifestEntry = outer.GetEntry(BackupFileNames.ManifestEntry)
+		var manifestEntry = outer.GetEntry(ReferenceFormat.ManifestEntry)
 			?? throw new BackupCryptoException(BackupDecryptResult.Corrupt, "The archive has no manifest.");
-		var payloadEntry = outer.GetEntry(BackupFileNames.PayloadEntry)
+		var payloadEntry = outer.GetEntry(ReferenceFormat.PayloadEntry)
 			?? throw new BackupCryptoException(BackupDecryptResult.Corrupt, "The archive has no payload.");
 
-		if (payloadEntry.Length > BackupArchiveLimits.MaxPayloadBytes)
+		if (payloadEntry.Length > ReferenceFormat.MaxPayloadBytes)
 		{
 			throw new BackupCryptoException(BackupDecryptResult.TooLarge, "The archive payload is too large.");
 		}

@@ -1,6 +1,6 @@
 using System.Security.Cryptography;
 
-namespace MacroDeckHost.Infrastructure.Backups.Crypto;
+namespace MacroDeckHost.Tests.UnitTests.Backups.Reference;
 
 /// <summary>
 /// Read-only counterpart of <see cref="BackupEncryptingStream"/>. One byte of look-ahead is what tells a

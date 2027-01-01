@@ -5,7 +5,7 @@ using MacroDeckHost.Domain.Common;
 using MacroDeckHost.Domain.Enums;
 using MacroDeckHost.Infrastructure.Persistence;
 
-namespace MacroDeckHost.Infrastructure.Backups;
+namespace MacroDeckHost.Tests.UnitTests.Backups.Reference;
 
 internal static class BackupContentIndexReader
 {
@@ -16,7 +16,7 @@ internal static class BackupContentIndexReader
 		ZipArchive payload,
 		CancellationToken cancellationToken)
 	{
-		var entry = payload.GetEntry(BackupFileNames.ContentIndexEntry);
+		var entry = payload.GetEntry(ReferenceFormat.ContentIndexEntry);
 		if (entry is null)
 		{
 			return Result.Fail<BackupContentIndex, BackupError>(BackupError.InvalidArchive,

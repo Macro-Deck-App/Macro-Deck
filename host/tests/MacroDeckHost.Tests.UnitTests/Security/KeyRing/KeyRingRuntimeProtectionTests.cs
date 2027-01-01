@@ -1,9 +1,9 @@
 using System.Security.Cryptography;
 using System.Text;
 using System.Xml.Linq;
+using MacroDeckHost.Application.Backups;
 using MacroDeckHost.Application.Paths;
 using MacroDeckHost.Application.Security.KeyRing;
-using MacroDeckHost.Infrastructure.Backups.Crypto;
 using MacroDeckHost.Infrastructure.Security.KeyRing;
 using MacroDeckHost.Infrastructure.Security.KeyRing.Escrow;
 using MacroDeckHost.Infrastructure.Security.KeyRing.KeyStore;
@@ -24,7 +24,7 @@ public class KeyRingRuntimeProtectionTests
 
 	private static readonly KekStoreIdentity _identity = new("Macro Deck Tests", "key-ring-kek");
 
-	private readonly byte[] _recoveryKey = RandomNumberGenerator.GetBytes(BackupKeyDerivation.RecoveryKeyBytes);
+	private readonly byte[] _recoveryKey = RandomNumberGenerator.GetBytes(BackupRecoveryKeys.KeyBytes);
 
 	private string _dataDir = null!;
 	private string? _previousDataDir;

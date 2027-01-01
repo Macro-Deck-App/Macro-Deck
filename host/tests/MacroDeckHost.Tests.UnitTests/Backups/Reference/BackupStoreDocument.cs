@@ -1,9 +1,8 @@
 using System.Security.Cryptography;
 using System.Text;
-using MacroDeckHost.Infrastructure.Backups.Crypto;
 using MacroDeckHost.Infrastructure.Security.KeyRing.Crypto;
 
-namespace MacroDeckHost.Infrastructure.Backups.Store;
+namespace MacroDeckHost.Tests.UnitTests.Backups.Reference;
 
 public sealed class BackupStoreDocument
 {

@@ -1,10 +1,16 @@
+using System.Globalization;
 using System.IO.Compression;
+using System.Text.Json;
 using System.Text.Json.Nodes;
 using MacroDeckHost.Application.Backups;
+using MacroDeckHost.Application.Events;
 using MacroDeckHost.Domain.Enums;
-using MacroDeckHost.Infrastructure.Backups.Crypto;
 using MacroDeckHost.Infrastructure.Backups.Store;
+using MacroDeckHost.Infrastructure.Persistence;
+using MacroDeckHost.Tests.UnitTests.Backups.Reference;
 using MacroDeckHost.Tests.UnitTests.TestSupport;
+using SecureSnapshot;
+using SecureSnapshot.Store;
 
 namespace MacroDeckHost.Tests.UnitTests.Backups;
 
@@ -298,47 +304,75 @@ public class BackupStoreTests
 		});
 	}
 
+	[TestCase(40, 0, null, TestName = "A_backup_in_the_store_may_be_larger_than_one_archive_file")]
+	[TestCase(1, 1, BackupError.TooLarge, TestName = "A_backup_in_the_store_may_not_hold_an_oversized_file")]
+	public async Task Content_size_is_limited_per_file(int files, long excess, BackupError? expected)
+	{
+		_harness.Seed("data/scripts/a.json", 1024);
+		var backup = await _harness.Backup();
+		await RewriteIndex(backup,
+			index =>
+			{
+				var entry = index.Entries.Single();
+				index.Entries =
+				[
+					.. Enumerable.Range(0, files)
+						.Select(number => new BackupContentEntry
+						{
+							Path = $"data/scripts/{number}.json",
+							Component = entry.Component,
+							ContentId = number.ToString("x64", CultureInfo.InvariantCulture),
+							Sha256 = entry.Sha256,
+							Size = BackupArchiveLimits.MaxSingleEntryBytes + excess
+						})
+				];
+			});
+
+		var opened = await _harness.Sources.Open(backup, null, _harness.Paths.BackupsDirectory, null, default);
+		await using var source = opened.Data;
+
+		Assert.That(opened.Error, Is.EqualTo(expected), opened.ErrorMessage);
+	}
+
 	[Test]
-	public async Task A_backup_in_the_store_may_be_larger_than_one_archive_file_but_not_hold_an_oversized_file()
+	public async Task Checking_a_backup_with_identical_files_reports_progress_to_the_end()
+	{
+		var content = _harness.Seed("data/icons/packs/0.png", 4 * Megabyte);
+		for (var copy = 1; copy < 5; copy++)
+		{
+			_harness.Write($"data/icons/packs/{copy}.png", content);
+		}
+
+		var backup = await _harness.Backup();
+
+		await _harness.Service.Verify(backup.BackupId, null);
+
+		Assert.That(_harness.Progress.Reports
+				.Where(status => status.Kind == BackupOperationKind.Verify
+					&& status.Stage == BackupOperationStage.Validating)
+				.Max(status => status.ProgressFraction),
+			Is.EqualTo(1));
+	}
+
+	[Test]
+	public async Task A_backup_in_a_renamed_store_folder_is_reported_as_unreadable()
 	{
 		_harness.Seed("data/scripts/a.json", 1024);
 		await _harness.Backup();
-		using var store = await _harness.Store.OpenActive(_harness.Provider, _harness.Keys.Current, default);
-		var manifest = new BackupArchiveManifest();
+		var folder = _harness.StoreFolders().Single();
+		Directory.Move(folder, folder + " copy");
+		await _harness.Catalog.Invalidate();
+		var renamed = (await _harness.Catalog.List()).Single();
 
-		var large = new BackupContentIndex
-		{
-			Entries =
-			[
-				.. Enumerable.Range(0, 40)
-					.Select(index => new BackupContentEntry
-					{
-						Path = $"data/scripts/{index}.json",
-						Component = BackupComponentGroup.Scripts,
-						Size = BackupArchiveLimits.MaxSingleEntryBytes
-					})
-			]
-		};
-		var oversized = new BackupContentIndex
-		{
-			Entries =
-			[
-				new BackupContentEntry
-				{
-					Path = "data/scripts/huge.json",
-					Component = BackupComponentGroup.Scripts,
-					Size = BackupArchiveLimits.MaxSingleEntryBytes + 1
-				}
-			]
-		};
+		var opened = await _harness.Sources.Open(renamed, null, _harness.Paths.BackupsDirectory, null, default);
+		var verified = await _harness.Service.Verify(renamed.BackupId, null);
+		var next = await _harness.Backup();
 
 		Assert.Multiple(() =>
 		{
-			Assert.That(large.Entries.Sum(entry => entry.Size),
-				Is.GreaterThan(BackupArchiveLimits.MaxArchiveFileBytes));
-			Assert.That(new SnapshotContentSource(manifest, large, [], store).CheckEntries().Success, Is.True);
-			Assert.That(new SnapshotContentSource(manifest, oversized, [], store).CheckEntries().Error,
-				Is.EqualTo(BackupError.TooLarge));
+			Assert.That(opened.Error, Is.EqualTo(BackupError.IntegrityFailure));
+			Assert.That(verified.Data!.Unreadable, Is.True);
+			Assert.That(next.BackupId, Is.Not.EqualTo(renamed.BackupId), "the next backup starts a new store");
 		});
 	}
 
@@ -353,10 +387,11 @@ public class BackupStoreTests
 
 		var payloadPath = Path.Combine(_harness.Paths.BaseDirectory, "payload.zip");
 		BackupArchiveManifest? manifest;
+		var previousReader = new BackupArchiveReader();
 		await using (var archive = File.OpenRead(archivePath))
 		{
-			manifest = _harness.Reader.ReadManifest(archive);
-			await _harness.Reader.DecryptPayload(archive, _harness.Keys.Current, payloadPath);
+			manifest = previousReader.ReadManifest(archive);
+			await previousReader.DecryptPayload(archive, _harness.Keys.Current, payloadPath);
 		}
 
 		using var payload = ZipFile.OpenRead(payloadPath);
@@ -472,10 +507,10 @@ public class BackupStoreTests
 			Path.Combine(_harness.Paths.BackupsDirectory, "work"),
 			null,
 			default);
-		BackupCryptoException? readFailure;
+		SecureSnapshotException? readFailure;
 		await using (var source = opened.Data!)
 		{
-			readFailure = await Assert.ThrowsAsync<BackupCryptoException>(() => source.OpenEntry(
+			readFailure = await Assert.ThrowsAsync<SecureSnapshotException>(() => source.OpenEntry(
 				source.Index.Entries.Single(entry => entry.Path == "data/scripts/shared.json"),
 				default));
 		}
@@ -490,7 +525,7 @@ public class BackupStoreTests
 			Assert.That(verified.Data.DamagedFiles, Is.EqualTo(1));
 			Assert.That(verified.Data.Unreadable, Is.False, "the next backup can store the content again");
 			Assert.That(damaged.Select(backup => backup.Damaged), Is.All.True, "both backups share the content");
-			Assert.That(readFailure!.Result, Is.EqualTo(BackupDecryptResult.Corrupt), "damage, not a wrong key");
+			Assert.That(readFailure!.Error, Is.EqualTo(SecureSnapshotError.Corrupt), "damage, not a wrong key");
 			Assert.That(healed.Select(backup => backup.Damaged), Is.All.False);
 			Assert.That(healed.Select(backup => backup.BackupId), Does.Contain(third.BackupId));
 			Assert.That(restored["data/scripts/shared.json"], Is.EqualTo(content));
@@ -594,7 +629,7 @@ public class BackupStoreTests
 	{
 		var content = _harness.Seed("data/scripts/a.json", 40 * 1024);
 		var first = await _harness.Backup();
-		File.WriteAllText(Path.Combine(_harness.StoreFolders().Single(), BackupFileNames.StoreDocumentName), "{");
+		File.WriteAllText(Path.Combine(_harness.StoreFolders().Single(), ReferenceFormat.StoreDocumentName), "{");
 
 		var second = await _harness.Backup();
 		var restored = await _harness.ReadAll(first);
@@ -612,7 +647,7 @@ public class BackupStoreTests
 	{
 		var content = _harness.Seed("data/scripts/a.json", 40 * 1024);
 		var first = await _harness.Backup();
-		var description = Path.Combine(_harness.StoreFolders().Single(), BackupFileNames.StoreDocumentName);
+		var description = Path.Combine(_harness.StoreFolders().Single(), ReferenceFormat.StoreDocumentName);
 		var json = JsonNode.Parse(File.ReadAllText(description))!;
 		json["salt"] = null;
 		File.WriteAllText(description, json.ToJsonString());
@@ -658,18 +693,28 @@ public class BackupStoreTests
 
 	private async Task<string> WriteIncompleteCopy(BackupDescriptor backup)
 	{
-		using var store = await _harness.Store.OpenActive(_harness.Provider,
-			_harness.Keys.Current,
-			CancellationToken.None);
-		var manifest = await _harness.Store.ReadManifest(_harness.Provider, backup.StorageId, CancellationToken.None);
-		var index = await _harness.Store.ReadIndex(store, backup.StorageId, CancellationToken.None);
-		manifest!.BackupId = Guid.NewGuid();
-		manifest.Components = null!;
-		var written = await BackupContentStore.WriteSnapshot(store,
-			manifest,
-			index,
-			_harness.Paths.BackupsDirectory,
-			CancellationToken.None);
+		var files = await _harness.ReadAll(backup);
+		var manifest = BackupDocuments.ToLibrary(new BackupArchiveManifest
+		{
+			BackupId = Guid.NewGuid(),
+			CreatedAt = backup.CreatedAt,
+			MacroDeckVersion = backup.MacroDeckVersion
+		});
+		manifest.Properties!["components"] = JsonSerializer.SerializeToElement<object?>(null);
+		using var key = BackupRecoveryKeys.Open(_harness.Keys.Current);
+		using var store = _harness.Stores.Open(new BackupStorageAdapter(_harness.Provider));
+		await using var draft = await store.PrepareSnapshotAsync(new SnapshotRequest
+			{
+				Manifest = manifest,
+				Files =
+				[
+					.. files.Select(file => BackupDocuments.FileSource(file.Key,
+						BackupComponentGroup.Scripts,
+						_ => ValueTask.FromResult<Stream>(new MemoryStream(file.Value))))
+				]
+			},
+			key);
+		var written = await draft.CommitAsync();
 
 		return Path.Combine(_harness.Paths.BackupsDirectory,
 			written.StorageId.Replace('/', Path.DirectorySeparatorChar));
@@ -696,6 +741,244 @@ public class BackupStoreTests
 			Assert.That(export, Is.Ordered);
 			Assert.That(export[^1], Is.EqualTo(1));
 		});
+	}
+
+	[Test]
+	public async Task Healing_one_damaged_content_leaves_the_other_reported()
+	{
+		_harness.Seed("data/scripts/gone.json", 30 * 1024);
+		var first = await _harness.Backup();
+		var gone = LargestObject();
+		File.Delete(Path.Combine(_harness.Paths.BaseDirectory, "data", "scripts", "gone.json"));
+		_harness.Seed("data/scripts/kept.json", 60 * 1024);
+		var second = await _harness.Backup();
+		_harness.Write("data/scripts/gone.json", (await _harness.ReadAll(first))["data/scripts/gone.json"]);
+		var both = await _harness.Backup();
+		Damage(gone, -40);
+		Damage(LargestObject(), -40);
+
+		var verified = await _harness.Service.Verify(both.BackupId, null);
+		var damaged = await _harness.Catalog.List();
+		File.Delete(Path.Combine(_harness.Paths.BaseDirectory, "data", "scripts", "gone.json"));
+		await _harness.Backup();
+		var healed = await _harness.Catalog.List();
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(verified.Data!.DamagedFiles, Is.EqualTo(2));
+			Assert.That(damaged.Select(backup => backup.Damaged), Is.All.True);
+			Assert.That(healed.Single(backup => backup.BackupId == second.BackupId).Damaged, Is.False);
+			Assert.That(healed.Where(backup => backup.Damaged).Select(backup => backup.BackupId),
+				Is.EquivalentTo(new[] { first.BackupId, both.BackupId }));
+		});
+	}
+
+	[Test]
+	public async Task Damage_is_reported_although_the_damaged_content_cannot_be_removed()
+	{
+		_harness.Seed("data/scripts/a.json", 60 * 1024);
+		var backup = await _harness.Backup();
+		Damage(LargestObject(), -40);
+		_harness.Provider.FailDelete = _ => true;
+
+		var verified = await _harness.Service.Verify(backup.BackupId, null);
+		var listed = await _harness.Catalog.List();
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(verified.Success, Is.True, $"{verified.Error}: {verified.ErrorMessage}");
+			Assert.That(verified.Data!.DamagedFiles, Is.EqualTo(1));
+			Assert.That(listed.Single().Damaged, Is.True);
+		});
+	}
+
+	[Test]
+	public async Task A_store_that_cannot_be_cleaned_up_does_not_stop_the_others()
+	{
+		_harness.Seed("data/scripts/a.json", 1024);
+		await _harness.Backup();
+		var failing = Path.GetFileName(_harness.StoreFolders().Single());
+		var leftovers = new[] { new string('0', 31) + "1", new string('f', 32) }
+			.Select(store => Path.Combine(_harness.StoreRoot, store, "objects", new string('a', 64)))
+			.ToList();
+		foreach (var leftover in leftovers)
+		{
+			Directory.CreateDirectory(Path.GetDirectoryName(leftover)!);
+			await File.WriteAllBytesAsync(leftover, [1]);
+		}
+
+		_harness.Provider.FailList = prefix => prefix.Contains(failing);
+		await _harness.Stores.Cleanup(_harness.Provider, _harness.Keys.Current, default);
+
+		Assert.That(leftovers.Where(File.Exists), Is.Empty);
+	}
+
+	[Test]
+	public async Task Backups_of_an_earlier_recovery_key_are_not_reported_as_unreadable()
+	{
+		_harness.Seed("data/scripts/a.json", 1024);
+		var first = await _harness.Backup();
+		_harness.Keys.Replace();
+
+		await _harness.Backup();
+		var listed = await _harness.Catalog.List();
+
+		Assert.That(listed.Single(backup => backup.BackupId == first.BackupId).Damaged, Is.False);
+	}
+
+	[Test]
+	public async Task Backups_of_a_store_that_lost_its_description_are_reported_as_unreadable()
+	{
+		_harness.Seed("data/scripts/a.json", 1024);
+		var first = await _harness.Backup();
+		var folder = _harness.StoreFolders().Single();
+		File.Delete(Path.Combine(folder, ReferenceFormat.StoreDocumentName));
+		File.Delete(Path.Combine(folder, ReferenceFormat.StoreDocumentCopyName));
+
+		var second = await _harness.Backup();
+		var listed = await _harness.Catalog.List();
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(listed.Single(backup => backup.BackupId == first.BackupId).Unreadable, Is.True);
+			Assert.That(listed.Single(backup => backup.BackupId == second.BackupId).Unreadable, Is.False);
+		});
+	}
+
+	[Test]
+	[Platform(Exclude = "Win", Reason = "A backslash cannot be part of a file name there.")]
+	public async Task File_names_a_backup_cannot_hold_are_left_out_and_reported()
+	{
+		_harness.Write("data/scripts/a/b.json", [1]);
+		_harness.Write("data/scripts/a\\b.json", [2]);
+		_harness.Write("data/scripts/c", [3]);
+		_harness.Write("data/scripts/c\\d.json", [4]);
+		_harness.Write("data/scripts/e\\\\f.json", [5]);
+
+		var backup = await _harness.Backup();
+		var files = await _harness.ReadAll(backup);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(files.Keys,
+				Is.EquivalentTo(new[] { "data/scripts/a/b.json", "data/scripts/c/d.json" }));
+			Assert.That(files["data/scripts/c/d.json"], Is.EqualTo(new byte[] { 4 }));
+			Assert.That(_harness.Published.OfType<BackupCompletedIncompleteNotification>().Single().SkippedFileCount,
+				Is.EqualTo(3));
+		});
+	}
+
+	[Test]
+	public async Task A_file_that_could_not_be_planned_is_recorded_as_skipped()
+	{
+		_harness.Seed("data/scripts/a.json", 1024);
+		_harness.Snapshot.Replan = plan => plan with
+		{
+			Skipped = [new BackupSkippedEntry { Path = "plugins/locked.dll", Reason = "in use" }]
+		};
+
+		var backup = await _harness.Backup();
+		var opened = await _harness.Sources.Open(backup, null, _harness.Paths.BackupsDirectory, null, default);
+		await using var source = opened.Data!;
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(source.Index.Skipped.Select(skipped => skipped.Path),
+				Is.EqualTo(new[] { "plugins/locked.dll" }));
+			Assert.That(_harness.Published.OfType<BackupCompletedIncompleteNotification>().Single().SkippedFileCount,
+				Is.EqualTo(1));
+		});
+	}
+
+	[Test]
+	public async Task The_bar_leaves_room_for_storing_everything_again_after_the_recovery_key_changed()
+	{
+		_harness.Seed("data/icons/packs/large.png", 8 * Megabyte);
+		await _harness.Backup();
+		await _harness.Backup();
+		var unchanged = ScanShareOfLastBackup();
+
+		_harness.Keys.Replace();
+		await _harness.Catalog.Invalidate();
+		await _harness.Backup();
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(unchanged, Is.GreaterThan(0.5), "reading is nearly all there is to do");
+			Assert.That(ScanShareOfLastBackup(), Is.LessThan(0.3), "a new key starts a new store");
+		});
+	}
+
+	[Test]
+	public async Task The_bar_leaves_room_for_storing_everything_when_only_a_backup_file_exists()
+	{
+		_harness.Seed("data/icons/packs/large.png", 8 * Megabyte);
+		var backup = await _harness.Backup();
+		var archivePath = await Download(backup);
+		await _harness.Service.Delete(backup.BackupId);
+		await _harness.Service.Import(new BackupSourceRef(null, null, archivePath));
+
+		await _harness.Backup();
+
+		Assert.That(ScanShareOfLastBackup(), Is.LessThan(0.3));
+	}
+
+	[Test]
+	public async Task A_backup_can_be_inspected_while_another_one_is_being_made()
+	{
+		_harness.Seed("data/scripts/a.json", 1024);
+		var first = await _harness.Backup();
+		_harness.Seed("data/scripts/a.json", 1024);
+		Task<Domain.Common.Result<BackupInspection, BackupError>>? inspection = null;
+		var finished = false;
+		_harness.Provider.FailWrite = id =>
+		{
+			if (inspection is null && id.Contains("/objects/"))
+			{
+				inspection = Task.Run(() => _harness.Service.Inspect(
+					new BackupSourceRef(first.ProviderId, first.StorageId, null),
+					null));
+				finished = inspection.Wait(TimeSpan.FromSeconds(20));
+			}
+
+			return false;
+		};
+
+		await _harness.Backup();
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(finished, Is.True);
+			Assert.That(inspection!.Result.Data!.Components.Sum(component => component.EntryCount), Is.EqualTo(1));
+		});
+	}
+
+	private async Task RewriteIndex(BackupDescriptor backup, Action<BackupContentIndex> change)
+	{
+		var document = JsonSerializer.Deserialize<BackupStoreDocument>(await File.ReadAllBytesAsync(Path.Combine(
+				_harness.StoreFolders().Single(),
+				ReferenceFormat.StoreDocumentName)),
+			PersistenceJsonOptions.RejectNulls)!;
+		using var keys = BackupStoreKeys.Derive(document.TryOpen(_harness.Keys.Current)!);
+		var reader = new BackupArchiveReader();
+		var path = _harness.SnapshotFile(backup);
+		using var original = new MemoryStream(await File.ReadAllBytesAsync(path));
+		var manifest = reader.ReadManifest(original)!;
+		original.Position = 0;
+		var index = await Reference.BackupSnapshotFile.ReadIndex(original, keys.SnapshotKey, reader, default);
+		change(index);
+
+		await using var rewritten = File.Create(path);
+		await Reference.BackupSnapshotFile.Write(rewritten, manifest, index, keys.SnapshotKey, default);
+	}
+
+	private double ScanShareOfLastBackup()
+	{
+		return _harness.Progress.Reports
+			.Where(status => status.Kind == BackupOperationKind.Create)
+			.Reverse()
+			.First(status => status.Stage == BackupOperationStage.CreatingSnapshot)
+			.ProgressFraction!.Value;
 	}
 
 	private List<double> Fractions(BackupOperationKind kind)

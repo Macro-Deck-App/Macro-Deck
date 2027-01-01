@@ -5,13 +5,13 @@ using MacroDeckHost.Application.Lifecycle;
 using MacroDeckHost.Application.Paths;
 using MacroDeckHost.Domain.Common;
 using MacroDeckHost.Domain.Enums;
-using MacroDeckHost.Infrastructure.Backups.Crypto;
 using MacroDeckHost.Infrastructure.Backups.Store;
 using MacroDeckHost.Application.Security.KeyRing;
 using MacroDeckHost.Infrastructure.Security.KeyRing.Escrow;
 using MacroDeckHost.Infrastructure.Persistence;
 using Mediator;
 using Microsoft.Extensions.DependencyInjection;
+using SecureSnapshot;
 using ILogger = Serilog.ILogger;
 
 namespace MacroDeckHost.Infrastructure.Backups.Restore;
@@ -148,7 +148,7 @@ public sealed class RestoreService : IRestoreService, IDisposable
 
 			ReportStatus(operationId, BackupOperationStage.Validating, request.BackupId);
 
-			var isSnapshot = BackupContentStore.IsSnapshot(descriptor.StorageId);
+			var isSnapshot = BackupSnapshotStores.IsSnapshot(descriptor.StorageId);
 			if (!isSnapshot && !HasSpaceFor(descriptor.SizeBytes))
 			{
 				return FailForSpace(operationId, request.BackupId);
@@ -192,7 +192,7 @@ public sealed class RestoreService : IRestoreService, IDisposable
 			await using (var source = opened.Data!)
 			{
 				var selected = source.Index.Entries.Where(entry => effective.Contains(entry.Component)).ToList();
-				var total = selected.Sum(source.LengthOf) + (tables.Count > 0 ? source.DatabaseLength : 0);
+				var total = selected.Sum(entry => entry.Size) + (tables.Count > 0 ? source.DatabaseLength : 0);
 				var extracted = 0L;
 
 				var targets = ResolveTargets(selected, stagingDirectory);
@@ -349,9 +349,11 @@ public sealed class RestoreService : IRestoreService, IDisposable
 
 			return cancelled;
 		}
-		catch (BackupCryptoException e)
+		catch (SecureSnapshotException e)
 		{
-			return Fail(operationId, request.BackupId, MapCryptoError(e.Result), e.Message);
+			return BackupErrors.Of(e) is var error and (BackupError.InvalidArchive or BackupError.TooLarge)
+				? Refuse(operationId, request.BackupId, error, e.Message)
+				: Fail(operationId, request.BackupId, BackupErrors.Of(e), e.Message);
 		}
 		catch (BackupStoreException e)
 		{
@@ -593,7 +595,7 @@ public sealed class RestoreService : IRestoreService, IDisposable
 	}
 
 	private static async Task<Result<List<PendingRestoreFile>, BackupError>> ExtractFiles(
-		IBackupContentSource source,
+		BackupContentSource source,
 		List<RestoreTarget> targets,
 		string applyDirectory,
 		Action<long> extracted,
@@ -625,20 +627,13 @@ public sealed class RestoreService : IRestoreService, IDisposable
 			await using (var content = await source.OpenEntry(entry, cancellationToken))
 			await using (var target = new FileStream(targetPath, FileMode.CreateNew, FileAccess.Write, FileShare.None))
 			{
-				digest = await CopyBounded(content, target, source.LengthOf(entry), extracted, cancellationToken);
+				digest = await CopyBounded(content, target, entry.Size, extracted, cancellationToken);
 			}
 
 			if (digest is null)
 			{
 				return Result.Fail<List<PendingRestoreFile>, BackupError>(BackupError.TooLarge,
 					$"The archive entry '{entry.Path}' expands beyond its recorded size.");
-			}
-
-			if (!source.VerifiesContentOnRead
-				&& !string.Equals(digest, entry.Sha256, StringComparison.OrdinalIgnoreCase))
-			{
-				return Result.Fail<List<PendingRestoreFile>, BackupError>(BackupError.IntegrityFailure,
-					$"The staged file '{entry.Path}' does not match its recorded checksum.");
 			}
 
 			files.Add(new PendingRestoreFile
@@ -653,7 +648,7 @@ public sealed class RestoreService : IRestoreService, IDisposable
 	}
 
 	private static async Task<Result<string, BackupError>> ExtractDatabase(
-		IBackupContentSource source,
+		BackupContentSource source,
 		string stagingDirectory,
 		Action<long> extracted,
 		CancellationToken cancellationToken)
@@ -671,14 +666,6 @@ public sealed class RestoreService : IRestoreService, IDisposable
 		{
 			return Result.Fail<string, BackupError>(BackupError.TooLarge,
 				"The archive database expands beyond its recorded size.");
-		}
-
-		var expectedHash = source.Index.Database?.Sha256;
-		if (!string.IsNullOrEmpty(expectedHash)
-			&& !string.Equals(digest, expectedHash, StringComparison.OrdinalIgnoreCase))
-		{
-			return Result.Fail<string, BackupError>(BackupError.IntegrityFailure,
-				"The staged database does not match its recorded checksum.");
 		}
 
 		return Result.Ok<string, BackupError>(databasePath);
@@ -828,18 +815,6 @@ public sealed class RestoreService : IRestoreService, IDisposable
 		_logger.Warning("Refused to restore backup {BackupId}: {Detail}", backupId, detail);
 
 		return Fail(operationId, backupId, error, null);
-	}
-
-	private static BackupError MapCryptoError(BackupDecryptResult result)
-	{
-		return result switch
-		{
-			BackupDecryptResult.WrongKey => BackupError.RecoveryKeyInvalid,
-			BackupDecryptResult.Corrupt or BackupDecryptResult.Truncated => BackupError.IntegrityFailure,
-			BackupDecryptResult.UnsupportedAlgorithm => BackupError.UnsupportedEncryption,
-			BackupDecryptResult.TooLarge => BackupError.TooLarge,
-			_ => BackupError.InvalidArchive
-		};
 	}
 
 	private static void TryDeleteDirectory(string path)

@@ -40,27 +40,23 @@ internal sealed class BackupStoreHarness : IDisposable
 		_services = new ServiceCollection()
 			.AddSingleton<IBackupRecoveryKeyService>(Keys)
 			.AddSingleton(preferences)
-			.AddSingleton<IPublisher>(new NullPublisher())
+			.AddSingleton<IPublisher>(new RecordingPublisher(Published))
 			.AddSingleton(localization ?? new LocalizationResolver(new LocalizationCatalogRegistry()))
 			.BuildServiceProvider();
 		var scopes = _services.GetRequiredService<IServiceScopeFactory>();
 		var logger = new LoggerConfiguration().CreateLogger();
 
 		var registry = new BackupStorageRegistry([Provider]);
-		var reader = new BackupArchiveReader();
-		Reader = reader;
 		Health = new BackupHealthRegistry(Paths, logger);
-		Store = new BackupContentStore(reader, Health, TimeProvider.System, logger);
-		Sources = new BackupContentSources(registry, reader, Store, scopes);
-		Catalog = new BackupCatalog(registry, reader, scopes, Paths, Store, Health, logger);
+		Stores = new BackupSnapshotStores(Health, Paths, logger);
+		Sources = new BackupContentSources(registry, Stores, scopes);
+		Catalog = new BackupCatalog(registry, scopes, Paths, Health, logger);
 		Snapshot = new PlannedSnapshotSource(new BackupSnapshotSource(Paths));
 
 		Service = new BackupService(Gate,
 			new BackupOperationCancellation(),
 			Progress,
 			Snapshot,
-			new BackupArchiveWriter(),
-			reader,
 			registry,
 			Catalog,
 			new BackupRetentionService(scopes,
@@ -69,7 +65,7 @@ internal sealed class BackupStoreHarness : IDisposable
 				[new KeepLatestBackupRetentionPolicy()],
 				Health,
 				logger),
-			Store,
+			Stores,
 			Sources,
 			Health,
 			Paths,
@@ -88,11 +84,9 @@ internal sealed class BackupStoreHarness : IDisposable
 
 	public BackupOperationGate Gate { get; }
 
-	public BackupArchiveReader Reader { get; }
-
 	public BackupHealthRegistry Health { get; }
 
-	public BackupContentStore Store { get; }
+	public BackupSnapshotStores Stores { get; }
 
 	public BackupContentSources Sources { get; }
 
@@ -101,6 +95,8 @@ internal sealed class BackupStoreHarness : IDisposable
 	public PlannedSnapshotSource Snapshot { get; }
 
 	public BackupService Service { get; }
+
+	public ConcurrentQueue<object> Published { get; } = new();
 
 	public int KeepLatest { get; set; } = 100;
 
@@ -222,18 +218,29 @@ internal sealed class BackupStoreHarness : IDisposable
 		}
 	}
 
-	private sealed class NullPublisher : IPublisher
+	private sealed class RecordingPublisher : IPublisher
 	{
+		private readonly ConcurrentQueue<object> _published;
+
+		public RecordingPublisher(ConcurrentQueue<object> published)
+		{
+			_published = published;
+		}
+
 		public ValueTask Publish<TNotification>(
 			TNotification notification,
 			CancellationToken cancellationToken = default)
 			where TNotification : INotification
 		{
+			_published.Enqueue(notification);
+
 			return ValueTask.CompletedTask;
 		}
 
 		public ValueTask Publish(object notification, CancellationToken cancellationToken = default)
 		{
+			_published.Enqueue(notification);
+
 			return ValueTask.CompletedTask;
 		}
 	}
@@ -244,6 +251,11 @@ internal sealed class FakeRecoveryKeys : IBackupRecoveryKeyService
 	public byte[] Current { get; private set; } = RandomNumberGenerator.GetBytes(32);
 
 	public string CurrentText => Convert.ToHexString(Current);
+
+	public void Use(byte[] key)
+	{
+		Current = key;
+	}
 
 	public string Replace()
 	{
@@ -372,6 +384,8 @@ internal sealed class FaultingProvider : IBackupStorageProvider
 
 	public Func<string, bool>? FailDelete { get; set; }
 
+	public Func<string, bool>? FailList { get; set; }
+
 	public List<string> Written { get; } = [];
 
 	public string ProviderId => _inner.ProviderId;
@@ -387,7 +401,9 @@ internal sealed class FaultingProvider : IBackupStorageProvider
 
 	public IAsyncEnumerable<BackupStorageObject> List(string prefix, CancellationToken cancellationToken = default)
 	{
-		return _inner.List(prefix, cancellationToken);
+		return FailList?.Invoke(prefix) == true
+			? throw new IOException("The disk is gone.")
+			: _inner.List(prefix, cancellationToken);
 	}
 
 	public IAsyncEnumerable<string> ListPrefixes(string prefix, CancellationToken cancellationToken = default)

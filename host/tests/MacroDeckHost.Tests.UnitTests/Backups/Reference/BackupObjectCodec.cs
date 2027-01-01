@@ -1,7 +1,6 @@
 using System.IO.Compression;
-using MacroDeckHost.Infrastructure.Backups.Crypto;
 
-namespace MacroDeckHost.Infrastructure.Backups.Store;
+namespace MacroDeckHost.Tests.UnitTests.Backups.Reference;
 
 public static class BackupObjectCodec
 {

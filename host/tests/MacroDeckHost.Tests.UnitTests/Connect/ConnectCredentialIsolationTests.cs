@@ -17,6 +17,7 @@ using MacroDeckHost.Infrastructure.Persistence;
 using MacroDeckHost.Infrastructure.Persistence.Repositories;
 using MacroDeckHost.Infrastructure.Secrets;
 using MacroDeckHost.Tests.UnitTests.Backups;
+using MacroDeckHost.Tests.UnitTests.Backups.Reference;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.Data.Sqlite;
 using Microsoft.Extensions.DependencyInjection;
@@ -145,12 +146,8 @@ public class ConnectCredentialIsolationTests
 			Assert.That(mode.ExecuteScalar(), Is.EqualTo("delete"), "the snapshot kept the live WAL journal");
 		}
 
-		using var destination = new MemoryStream();
-		await new BackupArchiveWriter().Write(destination,
-			ArchiveRequests.FromPlan(Manifest(), source.Plan(), snapshot),
-			recoveryKey);
-
-		using var archive = new MemoryStream(destination.ToArray());
+		using var archive
+			= new MemoryStream(await ArchiveRequests.Write(Manifest(), source.Plan(), snapshot, recoveryKey));
 		var payload = Path.Combine(_dataDir, "payload.zip");
 		await new BackupArchiveReader().DecryptPayload(archive, recoveryKey, payload);
 

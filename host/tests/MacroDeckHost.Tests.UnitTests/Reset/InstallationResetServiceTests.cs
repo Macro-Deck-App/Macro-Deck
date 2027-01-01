@@ -111,13 +111,10 @@ public class InstallationResetServiceTests
 
 	private async Task<UnlockKeyRingResponse> Unlock(IInstallationResetService reset)
 	{
-		var key = new byte[32];
-		var checksum = new byte[BackupRecoveryKeyFormat.ChecksumBytes];
-		BackupRecoveryKeyFormat.DeriveChecksum(key, checksum);
 		var handler = new UnlockKeyRingRequestMessageHandler(_keyRing, new NoRestart(), reset);
 
 		return await handler.Handle(new UnlockKeyRingRequest
-				{ RecoveryKey = BackupRecoveryKeyFormat.Format(key, checksum) },
+				{ RecoveryKey = BackupRecoveryKeys.Export(new byte[BackupRecoveryKeys.KeyBytes]) },
 			CancellationToken.None);
 	}
 

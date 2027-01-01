@@ -12,13 +12,13 @@ using MacroDeckHost.Application.Security.KeyRing;
 using MacroDeckHost.Application.Services;
 using MacroDeckHost.Domain.Enums;
 using MacroDeckHost.Infrastructure.Backups;
-using MacroDeckHost.Infrastructure.Backups.Crypto;
 using MacroDeckHost.Infrastructure.Backups.Restore;
 using MacroDeckHost.Infrastructure.Persistence;
 using MacroDeckHost.Infrastructure.Security.KeyRing;
 using MacroDeckHost.Infrastructure.Security.KeyRing.Crypto;
 using MacroDeckHost.Infrastructure.Security.KeyRing.Escrow;
 using MacroDeckHost.Infrastructure.Security.KeyRing.KeyStore;
+using MacroDeckHost.Tests.UnitTests.Backups.Reference;
 using MacroDeckHost.Tests.UnitTests.Security.KeyRing;
 using MacroDeckHost.Tests.UnitTests.TestSupport;
 using Microsoft.AspNetCore.Builder;
@@ -616,7 +616,7 @@ public class BackupRestoreArchiveSafetyTests
 		const int entries = 4_000_000;
 		using var file = new MemoryStream();
 		using (var zip = new ZipArchive(file, ZipArchiveMode.Create, true))
-		using (var stream = zip.CreateEntry(BackupFileNames.ContentIndexEntry).Open())
+		using (var stream = zip.CreateEntry(ReferenceFormat.ContentIndexEntry).Open())
 		{
 			stream.Write(Encoding.UTF8.GetBytes("{\"entries\":["
 				+ string.Join(',', Enumerable.Repeat("{}", entries))
@@ -668,7 +668,7 @@ public class BackupRestoreArchiveSafetyTests
 
 		using var output = new MemoryStream();
 		using (var outer = new ZipArchive(output, ZipArchiveMode.Create, true))
-		using (var stream = outer.CreateEntry(BackupFileNames.ManifestEntry).Open())
+		using (var stream = outer.CreateEntry(ReferenceFormat.ManifestEntry).Open())
 		{
 			stream.Write(Encoding.UTF8.GetBytes(json.ToJsonString()));
 		}
@@ -765,7 +765,7 @@ public class BackupRestoreArchiveSafetyTests
 			foreach (var entry in original.Entries)
 			{
 				using var stream = entry.Open();
-				if (entry.FullName == BackupFileNames.ContentIndexEntry)
+				if (entry.FullName == ReferenceFormat.ContentIndexEntry)
 				{
 					index = JsonSerializer.Deserialize<BackupContentIndex>(stream, PersistenceJsonOptions.Default);
 					continue;
@@ -785,7 +785,7 @@ public class BackupRestoreArchiveSafetyTests
 
 			foreach (var addition in additions)
 			{
-				var added = repacked.CreateEntry(BackupFileNames.FilesPrefix + addition.Path);
+				var added = repacked.CreateEntry(ReferenceFormat.FilesPrefix + addition.Path);
 				using (var stream = added.Open())
 				{
 					stream.Write(addition.Content);
@@ -806,7 +806,7 @@ public class BackupRestoreArchiveSafetyTests
 				index.Database.Sha256 = Convert.ToHexStringLower(SHA256.HashData(alteredDatabase));
 			}
 
-			var indexEntry = repacked.CreateEntry(BackupFileNames.ContentIndexEntry, CompressionLevel.Optimal);
+			var indexEntry = repacked.CreateEntry(ReferenceFormat.ContentIndexEntry, CompressionLevel.Optimal);
 			using var indexStream = indexEntry.Open();
 			indexStream.Write(indexOverride
 				?? JsonSerializer.SerializeToUtf8Bytes(index, PersistenceJsonOptions.Default));
@@ -817,12 +817,12 @@ public class BackupRestoreArchiveSafetyTests
 		using var output = new MemoryStream();
 		using (var outer = new ZipArchive(output, ZipArchiveMode.Create, true))
 		{
-			using (var manifestStream = outer.CreateEntry(BackupFileNames.ManifestEntry).Open())
+			using (var manifestStream = outer.CreateEntry(ReferenceFormat.ManifestEntry).Open())
 			{
 				manifestStream.Write(manifestBytes);
 			}
 
-			using var payloadStream = outer.CreateEntry(BackupFileNames.PayloadEntry, CompressionLevel.NoCompression)
+			using var payloadStream = outer.CreateEntry(ReferenceFormat.PayloadEntry, CompressionLevel.NoCompression)
 				.Open();
 			using var encryptor = BackupPayloadCrypto.CreateEncryptor(payloadStream, key, manifestBytes, true);
 			payload.Position = 0;

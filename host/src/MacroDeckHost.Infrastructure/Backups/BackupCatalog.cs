@@ -4,7 +4,6 @@ using MacroDeckHost.Application.Backups;
 using MacroDeckHost.Application.Backups.Storage;
 using MacroDeckHost.Application.Paths;
 using MacroDeckHost.Application.Services;
-using MacroDeckHost.Infrastructure.Backups.Crypto;
 using MacroDeckHost.Infrastructure.Backups.Store;
 using MacroDeckHost.Infrastructure.Persistence;
 using Microsoft.Extensions.DependencyInjection;
@@ -29,7 +28,7 @@ internal static class LocalRecoveryKey
 		var resolved = await recoveryKeyService.Resolve(cancellationToken);
 
 		return resolved.Success && resolved.Data is { } key
-			? (BackupKeyDerivation.DeriveKeyId(key), key)
+			? (BackupRecoveryKeys.IdOf(key), key)
 			: (null, null);
 	}
 }
@@ -52,10 +51,8 @@ internal static class ImportedBackupRegistry
 public sealed class BackupCatalog : IBackupCatalog
 {
 	private readonly IBackupStorageRegistry _registry;
-	private readonly IBackupArchiveReader _archiveReader;
 	private readonly IServiceScopeFactory _scopeFactory;
 	private readonly IMacroDeckPaths _paths;
-	private readonly BackupContentStore _store;
 	private readonly BackupHealthRegistry _health;
 	private readonly DurableJsonFile _importedStore;
 	private readonly ILogger _logger;
@@ -65,16 +62,12 @@ public sealed class BackupCatalog : IBackupCatalog
 
 	public BackupCatalog(
 		IBackupStorageRegistry registry,
-		IBackupArchiveReader archiveReader,
 		IServiceScopeFactory scopeFactory,
 		IMacroDeckPaths paths,
-		BackupContentStore store,
 		BackupHealthRegistry health,
 		ILogger logger)
 	{
 		_registry = registry;
-		_archiveReader = archiveReader;
-		_store = store;
 		_health = health;
 		_scopeFactory = scopeFactory;
 		_paths = paths;
@@ -162,7 +155,7 @@ public sealed class BackupCatalog : IBackupCatalog
 		{
 			try
 			{
-				total += await BackupContentStore.MeasureStorage(provider, cancellationToken);
+				total += await BackupSnapshotStores.MeasureStorage(provider, cancellationToken);
 			}
 			catch (Exception e) when (e is IOException or UnauthorizedAccessException)
 			{
@@ -192,11 +185,13 @@ public sealed class BackupCatalog : IBackupCatalog
 
 		await foreach (var storePrefix in provider.ListPrefixes(BackupFileNames.StorePrefix, cancellationToken))
 		{
-			foreach (var snapshot in await BackupContentStore.ListSnapshotFiles(provider,
-				storePrefix,
+			await foreach (var snapshot in provider.List(storePrefix + BackupFileNames.StoreSnapshotsFolder,
 				cancellationToken))
 			{
-				yield return snapshot;
+				if (BackupSnapshotStores.IsSnapshot(snapshot.StorageId))
+				{
+					yield return snapshot;
+				}
 			}
 		}
 	}
@@ -220,7 +215,7 @@ public sealed class BackupCatalog : IBackupCatalog
 			BackupArchiveManifest? manifest;
 			await using (stream)
 			{
-				manifest = _archiveReader.ReadManifest(stream);
+				manifest = await BackupDocuments.ReadManifest(stream, cancellationToken);
 			}
 
 			if (manifest is null)
@@ -231,7 +226,7 @@ public sealed class BackupCatalog : IBackupCatalog
 			var decryptableLocally = localKeyId is not null
 				&& string.Equals(manifest.RecoveryKeyId, localKeyId, StringComparison.Ordinal);
 
-			var isSnapshot = BackupContentStore.IsSnapshot(obj.StorageId);
+			var isSnapshot = BackupSnapshotStores.IsSnapshot(obj.StorageId);
 
 			return new BackupDescriptor(manifest.BackupId,
 				obj.ProviderId,
