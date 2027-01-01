@@ -97,7 +97,7 @@ public sealed class KeyRingMigrator
 		return new KeyRingMigrationOutcome(staged.Count, alreadyWrapped, skipped);
 	}
 
-	private static void Wrap(XDocument document, IXmlEncryptor encryptor)
+	internal static void Wrap(XDocument document, IXmlEncryptor encryptor)
 	{
 		while (true)
 		{

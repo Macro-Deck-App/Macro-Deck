@@ -61,7 +61,8 @@ the replacement has been exported, and a prune that would empty the escrow is re
 reason the ring is not wrapped at all until the recovery key has been exported. Migration writes the
 escrow first, then the keystore entry, then the key files, so from the first write onward the KEK is
 recoverable from the recovery key alone, and every rewritten file is verified by decrypting it back
-before anything on disk is replaced.
+before anything on disk is replaced. From then on the running host wraps every key it creates, without
+waiting for a restart.
 
 The ring is then `Unprotected` (always reported with the reason — no keystore, no exported recovery key,
 or a portable installation), `Protected`, or `Locked`. **A portable installation is never wrapped**:
