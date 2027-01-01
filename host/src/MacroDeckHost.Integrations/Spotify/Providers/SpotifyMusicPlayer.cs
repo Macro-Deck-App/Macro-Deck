@@ -1715,11 +1715,12 @@ internal sealed class SpotifyMusicPlayer : ICatalogMusicPlayer, IMusicPlayerDevi
 				return null;
 			}
 
-			foreach (var uri in (page.Items ?? []).Select(entry => SpotifyPlayingItem.From(entry.Track)?.Uri))
+			foreach (var entry in page.Items ?? [])
 			{
-				if (uri is not null)
+				var item = SpotifyPlayingItem.From(entry.Item) ?? SpotifyPlayingItem.From(entry.Track);
+				if (item is not null)
 				{
-					uris.Add(uri);
+					uris.Add(item.Uri);
 				}
 			}
 
