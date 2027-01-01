@@ -89,7 +89,12 @@ public class PendingResetApplierTests
 			Assert.That(outcome, Is.EqualTo(PendingResetOutcome.Applied));
 			Assert.That(_userFiles.Where(Exists), Is.Empty);
 			Assert.That(_keptFiles.Where(Exists), Is.EqualTo(_keptFiles));
-			Assert.That(_store.Deleted, Is.EqualTo(new[] { new KekStoreIdentity("Macro Deck", "old") }));
+			Assert.That(_store.Deleted,
+				Is.EquivalentTo(new[]
+				{
+					new KekStoreIdentity("Macro Deck", "old"),
+					new KekStoreIdentity("Macro Deck", "old").ForStagedRestore()
+				}));
 			Assert.That(_removedTokens, Is.EqualTo(new[] { token }));
 			Assert.That(Directory.Exists(_paths.ProfilesDirectory), Is.True);
 			AssertNoResetLeftovers();

@@ -2,7 +2,7 @@ import { WritableSignal, provideZonelessChangeDetection, signal } from '@angular
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { EMPTY } from 'rxjs';
 import { GetBackupRecoveryKeyStateResponse } from '@macro-deck/runtime';
-import { ApiService, ToastService } from '@shared';
+import { ApiService, AuthService, ToastService } from '@shared';
 import { BackupService } from '../../../../services/backup.service';
 import { BackupRecoveryKeySettingsComponent } from './backup-recovery-key-settings.component';
 
@@ -24,7 +24,7 @@ describe('BackupRecoveryKeySettingsComponent', () => {
   beforeEach(() => jasmine.clock().install());
   afterEach(() => jasmine.clock().uninstall());
 
-  function configure(initial: GetBackupRecoveryKeyStateResponse | null): void {
+  function configure(initial: GetBackupRecoveryKeyStateResponse | null, trusted = true): void {
     backupServiceSpy = jasmine.createSpyObj<BackupService>(
       'BackupService',
       ['createRecoveryKey', 'revealRecoveryKey', 'acknowledgeRecoveryKey']);
@@ -40,6 +40,7 @@ describe('BackupRecoveryKeySettingsComponent', () => {
         provideZonelessChangeDetection(),
         { provide: BackupService, useValue: backupServiceSpy },
         { provide: ApiService, useValue: apiSpy },
+        { provide: AuthService, useValue: { trusted: signal(trusted) } },
       ],
     });
   }
@@ -206,6 +207,53 @@ describe('BackupRecoveryKeySettingsComponent', () => {
 
       expect(toasts.show).toHaveBeenCalledWith('Refused', jasmine.objectContaining({ variant: 'error' }));
       expect(fixture.nativeElement.querySelector('shared-recovery-key-modal')).toBeNull();
+    });
+  });
+
+  describe('signed in over the network', () => {
+    const none = () => state({ availability: 'None', keyId: undefined, createdAt: undefined, exportedAt: undefined });
+
+    function buttonLabels(): string[] {
+      return Array.from(fixture.nativeElement.querySelectorAll('shared-button button'))
+        .map(el => (el as HTMLElement).textContent!.trim());
+    }
+
+    [
+      { name: 'an exported key', initial: () => state(), buttons: [] as string[] },
+      { name: 'a key nobody has seen', initial: () => state({ exportedAt: undefined }), buttons: [] },
+      { name: 'an unreadable key', initial: () => state({ availability: 'Missing' }), buttons: [] },
+      { name: 'no key', initial: none, buttons: ['Create recovery key'] },
+    ].forEach(({ name, initial, buttons }) => {
+      it(`says where the key can be shown and offers nothing the host refuses, with ${name}`, () => {
+        configure(initial(), false);
+        fixture = create();
+
+        const text = fixture.nativeElement.textContent as string;
+        expect(text).toContain('can only be shown on the computer running Macro Deck');
+        expect(text).not.toContain('Show it now');
+        expect(buttonLabels()).toEqual(buttons);
+      });
+    });
+
+    it('creates a key without a dialog or an error', async () => {
+      configure(none(), false);
+      backupServiceSpy.createRecoveryKey.and.callFake(async () => {
+        const created = state({ exportedAt: undefined });
+        stateSignal.set(created);
+        return { status: 'exists', state: created };
+      });
+      fixture = create();
+      const toasts = TestBed.inject(ToastService);
+      spyOn(toasts, 'show');
+
+      (fixture.nativeElement.querySelector('shared-button button') as HTMLButtonElement).click();
+      await fixture.whenStable();
+      fixture.detectChanges();
+
+      expect(toasts.show).not.toHaveBeenCalled();
+      expect(fixture.nativeElement.querySelector('shared-recovery-key-modal')).toBeNull();
+      expect(fixture.nativeElement.textContent as string).toContain('This key has never been shown.');
+      expect(buttonLabels()).toEqual([]);
     });
   });
 

@@ -36,6 +36,7 @@ describe('OnboardingWizardComponent', () => {
   let fixture: ComponentFixture<OnboardingWizardComponent>;
   let authState: WritableSignal<AuthState>;
   let connectionState: WritableSignal<ConnectionState>;
+  let trusted: WritableSignal<boolean>;
   let api: jasmine.SpyObj<ApiService>;
   let externalLinks: jasmine.SpyObj<ExternalLinkService>;
   let backupService: jasmine.SpyObj<BackupService>;
@@ -84,6 +85,7 @@ describe('OnboardingWizardComponent', () => {
   ): Promise<void> {
     authState = signal<AuthState>('unknown');
     connectionState = signal<ConnectionState>('disconnected');
+    trusted = signal(true);
     api = jasmine.createSpyObj<ApiService>(
       'ApiService', ['getOnboardingState', 'completeOnboarding', 'getConnectionInfo', 'rotatePairingCode', 'getPairingCode']);
     api.getOnboardingState.and.resolveTo({ pending });
@@ -106,7 +108,7 @@ describe('OnboardingWizardComponent', () => {
       providers: [
         provideZonelessChangeDetection(),
         ...provideLocalizationTesting(),
-        { provide: AuthService, useValue: { state: authState.asReadonly() } },
+        { provide: AuthService, useValue: { state: authState.asReadonly(), trusted: trusted.asReadonly() } },
         {
           provide: ApiService,
           useValue: Object.assign(api, {
@@ -584,7 +586,7 @@ describe('OnboardingWizardComponent', () => {
       expect(backupService.acknowledgeRecoveryKey).not.toHaveBeenCalled();
     });
 
-    it('is not a dead end when revealing the key fails because this is not the machine running Macro Deck', async () => {
+    it('is not a dead end when revealing the key fails', async () => {
       await create(true, LAN_ENDPOINT, recoveryKeyState({ exportedAt: undefined }));
       backupService.revealRecoveryKey.and.resolveTo({ status: 'error', message: 'nope' });
       authState.set('authenticated');
@@ -596,10 +598,51 @@ describe('OnboardingWizardComponent', () => {
       await dismissClick(buttonNamed(step, 'Show key'));
       step = (await settle())!;
 
-      expect(step.textContent).toContain('can only be shown on the computer running Macro Deck');
+      expect(step.textContent).toContain('could not be revealed');
+      expect(step.textContent).not.toContain('can only be shown on the computer running Macro Deck');
       expect(step.querySelector('shared-recovery-key-modal')).toBeNull();
       expect(buttonNamed(step, 'Show recovery key')).toBeTruthy();
       expect(buttonNamed(step, 'Next')?.disabled).toBeFalse();
+    });
+
+    describe('signed in over the network', () => {
+      const onlyOnHost = 'can only be shown on the computer running Macro Deck';
+
+      async function openFromNetwork(state: GetBackupRecoveryKeyStateResponse): Promise<HTMLElement> {
+        await create(true, LAN_ENDPOINT, state);
+        trusted.set(false);
+        authState.set('authenticated');
+        connectionState.set('connected');
+        return openRecoveryKeyStep();
+      }
+
+      it('creates a key without showing it and lets the user go on', async () => {
+        const created = recoveryKeyState({ exportedAt: undefined });
+        let step = await openFromNetwork(
+          recoveryKeyState({ availability: 'None', exportedAt: undefined, createdAt: undefined }));
+        backupService.createRecoveryKey.and.callFake(async () => {
+          recoveryKeySignal.set(created);
+          return { status: 'exists', state: created };
+        });
+
+        expect(step.textContent).toContain(onlyOnHost);
+        await click(buttonNamed(step, 'Create recovery key'));
+        step = (await settle())!;
+
+        expect(step.textContent).toContain(onlyOnHost);
+        expect(step.textContent).not.toContain('Show it now');
+        expect(step.querySelector('shared-recovery-key-modal')).toBeNull();
+        expect(buttonNamed(step, 'Show recovery key')).toBeUndefined();
+        expect(buttonNamed(step, 'Next')?.disabled).toBeFalse();
+      });
+
+      it('does not promise to show a key that was saved before', async () => {
+        const step = await openFromNetwork(ALREADY_EXPORTED);
+
+        expect(step.textContent).toContain(onlyOnHost);
+        expect(step.textContent).not.toContain('You can show it again');
+        expect(buttonNamed(step, 'Next')?.disabled).toBeFalse();
+      });
     });
 
     it('is not a dead end when the recovery key state never loads', async () => {

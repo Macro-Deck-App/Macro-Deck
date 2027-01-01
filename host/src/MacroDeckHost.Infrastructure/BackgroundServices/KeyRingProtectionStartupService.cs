@@ -31,8 +31,7 @@ public sealed class KeyRingProtectionStartupService : BackgroundService
 	{
 		var status = _keyRing.Status;
 
-		// A ring that is protected but still holds a readable file - a key Data Protection rotated in
-		// the session that first wrapped it, whose provider was already built without an encryptor -
+		// A ring that is protected but still holds a readable file, because its migration did not finish,
 		// needs finishing rather than a recovery key.
 		if (status.State == KeyRingProtectionState.Protected)
 		{

@@ -54,6 +54,14 @@ public sealed class KeyRingKekHolder : IKeyRingKekAccessor
 		}
 	}
 
+	public void RunWhileKekIsFixed(Action action)
+	{
+		lock (_gate)
+		{
+			action();
+		}
+	}
+
 	public void Set(ReadOnlySpan<byte> kek)
 	{
 		var copy = kek.ToArray();

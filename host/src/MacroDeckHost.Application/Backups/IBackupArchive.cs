@@ -28,9 +28,14 @@ public interface IBackupArchiveReader
 {
 	/// <summary>
 	/// Reads the plaintext manifest without any key material, so a foreign archive can be listed and
-	/// described before the user is asked for its recovery key.
+	/// described before the user is asked for its recovery key. Null when it is missing or incomplete.
 	/// </summary>
 	BackupArchiveManifest? ReadManifest(Stream archive);
+
+	/// <summary>
+	/// Whether there is a manifest at all, even one <see cref="ReadManifest"/> refuses as incomplete.
+	/// </summary>
+	bool HasManifest(Stream archive);
 
 	/// <summary>
 	/// Decrypts and authenticates the whole payload into <paramref name="destinationPath"/>, verifying

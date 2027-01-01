@@ -91,12 +91,16 @@ not fix it, so delete it and create a new one.
   this installation.
 - A `.macroDeckBackup` file of up to 32 GB can be imported. Importing keeps a copy of the file, and
   restoring it unpacks it once more, so plan free disk space for about twice the file's size.
+- Restoring also needs space for the safety backup and for your database while it is being replaced. Macro
+  Deck checks the drive your data folder is on before it unpacks anything, and refuses the restore if there
+  is not enough space.
 
 ## The recovery key
 
 Backups are encrypted with a recovery key. Without it, a backup can only be restored on the installation
 that made it. Show it in **Settings > Backups > Recovery key** with **Show recovery key** and keep it
-somewhere safe, separate from your backups.
+somewhere safe, separate from your backups. The key is only shown in the Macro Deck app on the computer Macro
+Deck runs on, not when you sign in from a browser.
 
 When Macro Deck shows a newly created key, the window stays open until you tick that you have stored the key
 and choose **Done**, also during the first setup.
@@ -110,9 +114,9 @@ installation stay in the list. They still need their own recovery key, and Macro
 automatically. Delete them yourself when you no longer need them.
 
 If Macro Deck can no longer read the stored recovery key, **Recovery key** says so. Choose **Create new
-recovery key** to make a new key and save it right away. Otherwise the next backup creates one, and
-**Recovery key** says that the key has never been shown. Either way, keep the new key as well: backups
-made before still need the key you saved earlier.
+recovery key** in the Macro Deck app on that computer to make a new key and save it right away. Otherwise the
+next backup creates one, and **Recovery key** says that the key has never been shown. Either way, keep the
+new key as well: backups made before still need the key you saved earlier.
 
 ## Restore a backup
 
@@ -155,6 +159,10 @@ A backup from a newer version of Macro Deck that stores its data in a way this v
 be restored. Macro Deck says so while it checks the backup, before anything changes; update Macro Deck
 first, then restore it. A backup whose data this version cannot convert, for example because the backup is
 damaged, is refused the same way and says that it cannot be restored with this version.
+
+A backup made on Linux can hold two files whose names differ only in upper and lower case. On a drive that
+does not tell them apart, which is the normal case on Windows and macOS, one would replace the other, so
+Macro Deck refuses to restore such a backup there. It still restores on Linux.
 
 If the restore cannot finish, for example because Macro Deck was closed while it was being applied, Macro
 Deck puts your data back the way it was before the restore and shows a **Restore failed** notification.

@@ -8,6 +8,9 @@ internal static class PersistenceJsonOptions
 {
 	public static readonly JsonSerializerOptions Default = Create();
 
+	// Applies to members only: a null inside a list still has to be looked for.
+	public static readonly JsonSerializerOptions RejectNulls = new(Default) { RespectNullableAnnotations = true };
+
 	private static JsonSerializerOptions Create()
 	{
 		var options = new JsonSerializerOptions(PluginManifestJson.Options);

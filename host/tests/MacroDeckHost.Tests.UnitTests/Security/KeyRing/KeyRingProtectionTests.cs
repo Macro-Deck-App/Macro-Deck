@@ -116,8 +116,6 @@ public class KeyRingProtectionTests
 		});
 	}
 
-	// Data Protection captures its encryptor when the key manager is built, so a key created after the
-	// ring was wrapped is the case a one-shot migration pass silently misses.
 	[Test]
 	public void A_key_created_after_the_ring_was_wrapped_is_wrapped_too()
 	{

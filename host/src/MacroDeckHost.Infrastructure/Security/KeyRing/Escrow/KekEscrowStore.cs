@@ -29,7 +29,7 @@ public sealed class KekEscrowStore
 	{
 		_logger = logger.ForContext<KekEscrowStore>();
 		_file = new DurableJsonFile("key ring escrow",
-			PersistenceJsonOptions.Default,
+			PersistenceJsonOptions.RejectNulls,
 			_logger,
 			PersistenceBackup.KeepLastKnownGood);
 		_timeProvider = timeProvider;
@@ -45,13 +45,17 @@ public sealed class KekEscrowStore
 		return File.Exists(PathFor(keysDirectory));
 	}
 
-	public KekEscrowDocument? Read(string keysDirectory)
+	public KekEscrowDocument? Read(string keysDirectory, bool repair = true)
 	{
-		var document = _file.Read<KekEscrowDocument>(PathFor(keysDirectory));
+		var document = _file.Read<KekEscrowDocument>(PathFor(keysDirectory), repair);
 
 		// A newer document is refused whole rather than half-understood: silently ignoring wraps a
 		// future version added is how a downgrade drops the only key that still opens the escrow.
-		return document is null || document.Version != KekEscrowDocument.CurrentVersion ? null : document;
+		return document is null
+			|| document.Version != KekEscrowDocument.CurrentVersion
+			|| document.Wraps.Contains(null!)
+				? null
+				: document;
 	}
 
 	/// <summary>
@@ -125,14 +129,17 @@ public sealed class KekEscrowStore
 	/// proof needed that the key is right, which is what makes recovery possible without reading the
 	/// database - whose secrets are exactly what is unreadable at that moment.
 	/// </summary>
-	public (KekEscrowResult Result, byte[]? Kek) TryOpen(string keysDirectory, ReadOnlySpan<byte> recoveryKey)
+	public (KekEscrowResult Result, byte[]? Kek) TryOpen(
+		string keysDirectory,
+		ReadOnlySpan<byte> recoveryKey,
+		bool repair = true)
 	{
 		if (!Exists(keysDirectory))
 		{
 			return (KekEscrowResult.Missing, null);
 		}
 
-		var document = Read(keysDirectory);
+		var document = Read(keysDirectory, repair);
 		if (document is null)
 		{
 			return (KekEscrowResult.Unreadable, null);

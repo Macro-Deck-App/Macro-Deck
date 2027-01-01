@@ -56,6 +56,8 @@ public sealed class BackupStoreContents
 
 	public List<Guid> Undecryptable { get; } = [];
 
+	public bool HasUnknownReferences { get; set; }
+
 	public HashSet<string> Live { get; } = new(StringComparer.Ordinal);
 
 	public HashSet<(string ContentId, long StoredLength)> Recorded { get; } = [];
@@ -65,7 +67,7 @@ public sealed class BackupContentStore
 {
 	private const int MaxStoreDocumentBytes = 64 * 1024;
 
-	private static readonly JsonSerializerOptions _json = PersistenceJsonOptions.Default;
+	private static readonly JsonSerializerOptions _json = PersistenceJsonOptions.RejectNulls;
 
 	private readonly IBackupArchiveReader _archiveReader;
 	private readonly BackupHealthRegistry _health;
@@ -195,7 +197,7 @@ public sealed class BackupContentStore
 		foreach (var file in await ListSnapshotFiles(store.Provider, store.Prefix, cancellationToken))
 		{
 			var manifest = await ReadManifest(store.Provider, file.StorageId, cancellationToken);
-			if (manifest is null)
+			if (manifest is null && !await HasManifest(store.Provider, file.StorageId, cancellationToken))
 			{
 				continue;
 			}
@@ -207,11 +209,19 @@ public sealed class BackupContentStore
 			}
 			catch (BackupCryptoException)
 			{
-				contents.Undecryptable.Add(manifest.BackupId);
+				contents.HasUnknownReferences = true;
+				if (manifest is not null)
+				{
+					contents.Undecryptable.Add(manifest.BackupId);
+				}
+
 				continue;
 			}
 
-			contents.Snapshots.Add(new BackupStoreSnapshot(file.StorageId, manifest, index));
+			if (manifest is not null)
+			{
+				contents.Snapshots.Add(new BackupStoreSnapshot(file.StorageId, manifest, index));
+			}
 
 			foreach (var (contentId, storedLength) in References(index))
 			{
@@ -324,6 +334,16 @@ public sealed class BackupContentStore
 		return _archiveReader.ReadManifest(stream);
 	}
 
+	private async Task<bool> HasManifest(
+		IBackupStorageProvider provider,
+		string storageId,
+		CancellationToken cancellationToken)
+	{
+		await using var stream = await OpenRequired(provider, storageId, cancellationToken);
+
+		return _archiveReader.HasManifest(stream);
+	}
+
 	public async Task<BackupContentIndex> ReadIndex(
 		OpenBackupStore store,
 		string storageId,
@@ -404,7 +424,7 @@ public sealed class BackupContentStore
 
 		foreach (var file in await ListSnapshotFiles(provider, location.Prefix, cancellationToken))
 		{
-			if (await ReadManifest(provider, file.StorageId, cancellationToken) is not null)
+			if (await HasManifest(provider, file.StorageId, cancellationToken))
 			{
 				remaining++;
 				continue;
@@ -439,7 +459,7 @@ public sealed class BackupContentStore
 		}
 
 		// What an unreadable backup refers to is unknown, so nothing may be treated as unreferenced.
-		if (contents.Undecryptable.Count > 0)
+		if (contents.HasUnknownReferences)
 		{
 			return;
 		}

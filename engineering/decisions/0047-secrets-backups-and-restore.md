@@ -61,7 +61,8 @@ the replacement has been exported, and a prune that would empty the escrow is re
 reason the ring is not wrapped at all until the recovery key has been exported. Migration writes the
 escrow first, then the keystore entry, then the key files, so from the first write onward the KEK is
 recoverable from the recovery key alone, and every rewritten file is verified by decrypting it back
-before anything on disk is replaced.
+before anything on disk is replaced. From then on the running host wraps every key it creates, without
+waiting for a restart.
 
 The ring is then `Unprotected` (always reported with the reason — no keystore, no exported recovery key,
 or a portable installation), `Protected`, or `Locked`. **A portable installation is never wrapped**:
@@ -129,8 +130,18 @@ it, run the database migrator against the staged copy so an older archive is mig
 is applied, expand the selection to its dependencies, take a protected safety backup, and only then write
 a pending-restore intent.
 
+Prepare also stores the KEK of the restored ring, recovered from the archive's escrow, in a **second
+keystore entry** beside the current one. The current entry has to open the ring that is on disk until the
+restore really happened, and a restore can still be cancelled, abandoned or rolled back. A key in the
+staging directory is no alternative, because it would lie in plaintext beside the ring it protects.
+
+What an archive may write is decided on the path the file system will use, not only on the text in the
+index. Names that fall on one file are refused; whether two names that differ in case do is a property of
+the volume, so it is probed there, and a backup from a case-sensitive system stays restorable on one.
+
 **Commit (online).** Request a restart through the mechanism
-[ADR 0040](0040-public-listeners-and-tls.md) provides.
+[ADR 0040](0040-public-listeners-and-tls.md) provides. Nothing else depends on it: a host that is simply
+closed and started again applies the restore as well.
 
 **Apply (startup).** Before the database is opened, under the applier's own exclusive lock: file-backed
 groups swap by directory move with a flushed journal and reverse-replay rollback; database-backed groups
@@ -139,6 +150,13 @@ history table is never restored, so a restored installation keeps its own record
 installation id from being overwritten, and the recovery-key pointer from a restore that does not bring the
 secret table. When the secret table is restored, the pointer travels with it: the rows it named are gone,
 and the archive's pointer names the recovery key whose escrow the restored key ring came with.
+
+**Settle (startup).** The planner takes the current keystore entry and, only when that does not open the
+ring on disk, the one of the staged restore. Once no restore is pending any more, the key that opened the
+ring becomes the current entry and the second one is deleted. While the ring is locked or a rollback is
+unfinished, both entries stay, because either of them may be the only one that opens what the next start
+finds on disk. For the same reason a later restore replaces or deletes the second entry only after a
+key in it that opens the ring on disk was written to the current one.
 
 Selection is nine coarse groups, each replaced wholesale rather than merged field by field, with
 dependencies auto-selected.

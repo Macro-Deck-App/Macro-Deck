@@ -9,6 +9,8 @@ namespace MacroDeckHost.Tests.UnitTests.Security.KeyRing;
 /// </summary>
 internal sealed class FakeKekStore : IKekStore
 {
+	private readonly Dictionary<string, byte[]> _staged = [];
+
 	private byte[]? _kek;
 	private int _reads;
 
@@ -34,6 +36,17 @@ internal sealed class FakeKekStore : IKekStore
 
 	public byte[]? Stored => _kek?.ToArray();
 
+	public byte[]? StagedRestore => _staged.Values.SingleOrDefault()?.ToArray();
+
+	public bool StagedUnavailable { get; set; }
+
+	public int StagedCalls { get; private set; }
+
+	private static bool IsStaged(KekStoreIdentity identity)
+	{
+		return identity.Account.EndsWith(":restore", StringComparison.Ordinal);
+	}
+
 	public void Seed(byte[] kek)
 	{
 		_kek = kek.ToArray();
@@ -54,6 +67,19 @@ internal sealed class FakeKekStore : IKekStore
 			return KekStoreReadResult.Unavailable(ReadFailure ?? Availability.Reason ?? "unavailable");
 		}
 
+		if (IsStaged(identity))
+		{
+			StagedCalls++;
+			if (StagedUnavailable)
+			{
+				return KekStoreReadResult.Unavailable("staged entry unavailable");
+			}
+
+			return _staged.TryGetValue(identity.Account, out var staged)
+				? KekStoreReadResult.Found(staged.ToArray())
+				: KekStoreReadResult.NotFound();
+		}
+
 		if (ReadOverride == KekStoreStatus.NotFound || _kek is null)
 		{
 			return KekStoreReadResult.NotFound();
@@ -67,6 +93,14 @@ internal sealed class FakeKekStore : IKekStore
 		if (WriteFails)
 		{
 			return KekStoreWriteResult.Failed("write failed");
+		}
+
+		if (IsStaged(identity))
+		{
+			StagedCalls++;
+			_staged[identity.Account] = kek.ToArray();
+
+			return KekStoreWriteResult.Ok();
 		}
 
 		Writes++;
@@ -83,6 +117,13 @@ internal sealed class FakeKekStore : IKekStore
 		}
 
 		Deleted.Add(identity);
+		if (IsStaged(identity))
+		{
+			StagedCalls++;
+
+			return _staged.Remove(identity.Account) ? KekStoreStatus.Found : KekStoreStatus.NotFound;
+		}
+
 		var existed = _kek is not null;
 		_kek = null;
 

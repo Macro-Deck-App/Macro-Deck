@@ -60,7 +60,7 @@ public class InstallationResetServiceTests
 			Assert.That(beforeRestart, Is.True);
 			Assert.That(outcome, Is.EqualTo(PendingResetOutcome.Applied));
 			Assert.That(File.Exists(_paths.DatabasePath), Is.False);
-			Assert.That(_store.Deleted, Is.EqualTo(new[] { _identity }));
+			Assert.That(_store.Deleted, Is.EquivalentTo(new[] { _identity, _identity.ForStagedRestore() }));
 		});
 	}
 

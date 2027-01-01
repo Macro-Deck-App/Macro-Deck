@@ -306,6 +306,14 @@ internal sealed class ArchiveContentSource : IBackupContentSource
 					$"The archive entry '{entry.Path}' tagged {entry.Component} cannot be restored safely.");
 			}
 
+			// The size stands in for a missing file and feeds the free space check, so a negative one would
+			// hide what the other entries need.
+			if (entry.Size < 0)
+			{
+				return Result.Fail(BackupError.InvalidArchive,
+					$"The archive entry '{entry.Path}' states an impossible size.");
+			}
+
 			var size = Math.Max(entry.Size, LengthOf(entry));
 			total += size;
 			if (size > BackupArchiveLimits.MaxSingleEntryBytes || total > BackupArchiveLimits.MaxTotalPlaintextBytes)
@@ -417,7 +425,6 @@ internal static class BackupContentEntryRules
 {
 	public static bool IsRestorable(BackupContentEntry entry, string root)
 	{
-		return BackupArchiveLimits.IsRestorableEntry(entry.Path, entry.Component)
-			&& BackupArchiveLimits.ResolveInside(root, entry.Path) is not null;
+		return BackupArchiveLimits.ResolveRestorePath(root, entry.Path, entry.Component) is not null;
 	}
 }
