@@ -472,6 +472,7 @@ public class Startup
 		services.AddSingleton<IThemeImageProcessor, ImageSharpThemeImageProcessor>();
 		services.AddSingleton<IThemeAssetStore, ThemeAssetStore>();
 		services.AddSingleton<IThemeCatalog, ThemeCatalog>();
+		services.AddScoped<IThemeManager, ThemeManager>();
 		services.AddSingleton<LabelRenderChannel>();
 		services.AddSingleton<LabelSubscriptionTracker>();
 		services.AddSingleton<LabelRenderFailureLog>();

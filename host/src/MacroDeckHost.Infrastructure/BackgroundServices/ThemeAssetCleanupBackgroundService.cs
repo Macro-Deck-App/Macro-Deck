@@ -1,4 +1,5 @@
 using MacroDeckHost.Application.Themes;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using ILogger = Serilog.ILogger;
 
@@ -7,12 +8,18 @@ namespace MacroDeckHost.Infrastructure.BackgroundServices;
 public class ThemeAssetCleanupBackgroundService : HostReadyBackgroundService
 {
 	private readonly IThemeCatalog _themes;
+	private readonly IServiceScopeFactory _scopes;
 	private readonly ILogger _logger;
 
-	public ThemeAssetCleanupBackgroundService(IHostApplicationLifetime lifetime, IThemeCatalog themes, ILogger logger)
+	public ThemeAssetCleanupBackgroundService(
+		IHostApplicationLifetime lifetime,
+		IThemeCatalog themes,
+		IServiceScopeFactory scopes,
+		ILogger logger)
 		: base(lifetime)
 	{
 		_themes = themes;
+		_scopes = scopes;
 		_logger = logger.ForContext<ThemeAssetCleanupBackgroundService>();
 	}
 
@@ -20,7 +27,11 @@ public class ThemeAssetCleanupBackgroundService : HostReadyBackgroundService
 	{
 		try
 		{
-			_themes.RemoveUnusedAssets();
+			using var scope = _scopes.CreateScope();
+			if (scope.ServiceProvider.GetRequiredService<IThemeAssetHolders>().HeldAssets() is { } held)
+			{
+				_themes.RemoveUnusedAssets(held);
+			}
 		}
 		catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
 		{

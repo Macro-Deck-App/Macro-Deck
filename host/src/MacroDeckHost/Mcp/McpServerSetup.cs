@@ -1,6 +1,8 @@
 using System.Security.Claims;
 using MacroDeckHost.Application.Mcp;
+using MacroDeckHost.Application.Mcp.Assets;
 using MacroDeckHost.Application.Secrets;
+using MacroDeckHost.Application.Themes;
 using MacroDeckHost.Infrastructure.Mcp;
 using MacroDeckHost.Auth;
 using MacroDeckHost.Mcp.Tools;
@@ -33,6 +35,13 @@ public static class McpServerSetup
 		services.AddScoped<IMcpEntityStore, McpEntityStore>();
 		services.AddScoped<IMcpRiskPolicy, McpRiskPolicy>();
 		services.AddSingleton<IMcpRunInspector, McpRunInspector>();
+		services.AddSingleton<IMcpPictureReader, McpPictureReader>();
+		services.AddSingleton<IMcpImageStore, McpImageStore>();
+		services.AddSingleton<IMcpIconArchive, McpIconArchive>();
+		services.AddScoped<IMcpAssetChanges, McpIconChanges>();
+		services.AddScoped<IMcpAssetChanges, McpThemeChanges>();
+		services.AddScoped<IThemeAssetHolders, McpThemeAssetHolders>();
+		services.AddScoped<McpAssetItems>();
 		services.AddScoped<IMcpChangeSet, McpChangeSet>();
 		services.AddHostedService<McpDeferredScrubService>();
 		services.AddHostedService<McpConfirmationNotifier>();
@@ -63,6 +72,7 @@ public static class McpServerSetup
 			.WithTools<McpEntityTools>(McpJson.Options)
 			.WithTools<McpSecretTools>(McpJson.Options)
 			.WithTools<McpWriteTools>(McpJson.Options)
+			.WithTools<McpImageTools>(McpJson.Options)
 			.WithTools<McpRunTools>(McpJson.Options);
 	}
 
@@ -117,5 +127,6 @@ public static class McpServerSetup
 		endpoints.MapMcp(McpPaths.Endpoint).RequireAuthorization(AuthPolicies.Mcp);
 		endpoints.MapMcpSecretEntryPage();
 		endpoints.MapMcpConfirmationPage();
+		endpoints.MapMcpImageUploadPage();
 	}
 }

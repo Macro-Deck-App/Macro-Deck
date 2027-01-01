@@ -106,6 +106,37 @@ public sealed class ImageSharpThemeImageProcessor : IThemeImageProcessor
 		}
 	}
 
+	public byte[]? Preview(ReadOnlyMemory<byte> content, string fileName, int edge)
+	{
+		var bytes = content.ToArray();
+		if (SvgRasterizer.LooksLikeSvg(fileName, bytes))
+		{
+			return SvgRasterizer.TryRasterize(bytes, edge);
+		}
+
+		try
+		{
+			using var image = Image.Load<Rgba32>(_options, bytes);
+			image.Mutate(context => context.AutoOrient());
+			if (Math.Max(image.Width, image.Height) > edge)
+			{
+				image.Mutate(context => context.Resize(new ResizeOptions
+				{
+					Mode = ResizeMode.Max,
+					Size = new Size(edge, edge)
+				}));
+			}
+
+			using var buffer = new MemoryStream();
+			image.SaveAsPng(buffer, new PngEncoder { SkipMetadata = true });
+			return buffer.ToArray();
+		}
+		catch (Exception exception) when (IsUnreadable(exception))
+		{
+			return null;
+		}
+	}
+
 	private static int MaxEdge(ThemeAssetKind kind)
 	{
 		return kind == ThemeAssetKind.Icon ? ThemePackageLimits.MaxIconEdge : ThemePackageLimits.MaxImageEdge;
