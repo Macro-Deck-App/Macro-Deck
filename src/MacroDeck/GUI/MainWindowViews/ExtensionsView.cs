@@ -5,12 +5,14 @@ namespace SuchByte.MacroDeck.GUI.MainWindowViews;
 
 public partial class ExtensionsView : UserControl
 {
-    private ExtensionStoreView extensionStoreView;
+    private readonly bool _showStore;
+    private StoreClosedView storeClosedView;
     private ExtensionZipInstallerView extensionZipInstallerView;
     private InstalledExtensionsView installedExtensionsView;
 
-    public ExtensionsView()
+    public ExtensionsView(bool showStore = false)
     {
+        _showStore = showStore;
         InitializeComponent();
         Dock = DockStyle.Fill;
         Name = LanguageManager.Strings.Extensions;
@@ -21,13 +23,10 @@ public partial class ExtensionsView : UserControl
 
     private void SetExtensionStoreView()
     {
-        if (extensionStoreView == null || extensionStoreView.IsDisposed)
-        {
-            extensionStoreView = new ExtensionStoreView();
-        }
+        storeClosedView ??= new StoreClosedView();
 
         content.Controls.Clear();
-        content.Controls.Add(extensionStoreView);
+        content.Controls.Add(storeClosedView);
     }
 
     private void SetExtensionZipInstallerView()
@@ -58,7 +57,6 @@ public partial class ExtensionsView : UserControl
             installedExtensionsView.RequestZipInstaller += InstalledExtensionsView_RequestZipInstaller;
         }
 
-        extensionStoreView?.Dispose();
         content.Controls.Clear();
         content.Controls.Add(installedExtensionsView);
         installedExtensionsView.ListInstalledExtensions();
@@ -76,6 +74,12 @@ public partial class ExtensionsView : UserControl
 
     private void ExtensionStoreView_Load(object sender, EventArgs e)
     {
+        if (_showStore)
+        {
+            radioOnline.Checked = true;
+            return;
+        }
+
         SetInstalledExtensionsView();
     }
 

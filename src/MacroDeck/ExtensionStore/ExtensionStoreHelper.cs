@@ -1,11 +1,7 @@
 ﻿using System.IO;
-using System.Net.Http;
-using System.Net.Http.Json;
 using SuchByte.MacroDeck.GUI.CustomControls;
-using SuchByte.MacroDeck.GUI.Dialogs;
 using SuchByte.MacroDeck.GUI.MainWindowViews;
 using SuchByte.MacroDeck.Icons;
-using Serilog;
 using SuchByte.MacroDeck.Language;
 using SuchByte.MacroDeck.Models;
 using SuchByte.MacroDeck.Notifications;
@@ -16,11 +12,7 @@ namespace SuchByte.MacroDeck.ExtensionStore;
 
 public class ExtensionStoreHelper
 {
-    private static readonly ILogger Logger = Log.ForContext(typeof(ExtensionStoreHelper));
-
     public static event EventHandler OnUpdateCheckFinished;
-
-    private static ExtensionStoreDownloader extensionStoreDownloader;
 
     public static event EventHandler OnInstallationFinished;
 
@@ -54,11 +46,7 @@ public class ExtensionStoreHelper
 
         MacroDeck.MainWindow.Invoke(() =>
         {
-            extensionStoreDownloader = new ExtensionStoreDownloader(packages)
-            {
-                Owner = MacroDeck.MainWindow
-            };
-            extensionStoreDownloader.ShowDialog();
+            MacroDeck.MainWindow.SetView(new ExtensionsView(true));
             OnInstallationFinished?.Invoke(null, EventArgs.Empty);
         });
     }
@@ -159,31 +147,10 @@ public class ExtensionStoreHelper
         InstallPackages(packages);
     }
 
-    public static async Task<bool> CheckForAvailableUpdate(string packageId, string installedVersion)
+    public static Task<bool> CheckForAvailableUpdate(string packageId, string installedVersion)
     {
-        try
-        {
-            using var httpClient = new HttpClient();
-            var latestFile = await httpClient.GetFromJsonAsync<ApiV2ExtensionFile>(
-                $"{Constants.ExtensionStoreApiBaseUrl}/rest/v2/files" +
-                $"/{packageId}" +
-                $"?apiVersion={MacroDeck.PluginApiVersion}" +
-                $"&macroDeckVersion={MacroDeck.Version}");
-
-            if (latestFile?.Version is null || latestFile.Version.Equals(installedVersion))
-            {
-                return false;
-            }
-
-            Logger.Information("Update available for {PackageId}", packageId);
-            return true;
-        }
-        catch (Exception ex)
-        {
-            Logger.Error(ex, "Failed to check for updates for {PackageId}", packageId);
-        }
-
-        return false;
+        // The store service is offline. Kept because plugins may be compiled against it.
+        return Task.FromResult(false);
     }
 }
 

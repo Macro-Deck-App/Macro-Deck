@@ -118,12 +118,6 @@
     <Compile Update="GUI\CustomControls\DialogForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="GUI\CustomControls\ExtensionStoreDownloader\ExtensionStoreDownloaderItem.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Update="GUI\CustomControls\ExtensionsView\ExtensionStoreView.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
     <Compile Update="GUI\CustomControls\ExtensionsView\ExtensionZipInstallerView.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -215,9 +209,6 @@
       <SubType>Form</SubType>
     </Compile>
     <Compile Update="GUI\Dialogs\ExportIconPackDialog.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Update="GUI\Dialogs\ExtensionStoreDownloader.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Update="GUI\Dialogs\HotkeySelector.cs">

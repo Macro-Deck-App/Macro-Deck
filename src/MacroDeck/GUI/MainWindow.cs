@@ -23,6 +23,8 @@ public partial class MainWindow : Form
 
     private DeckView? _deckView;
 
+    private MacroDeck3UpgradeView? _upgradeView;
+
     public DeckView DeckView
     {
         get
@@ -57,24 +59,51 @@ public partial class MainWindow : Form
 
     private void UpdateTranslation()
     {
+        macroDeck3Banner.UpdateTranslation();
+    }
+
+    public void ShowMacroDeck3Upgrade()
+    {
+        if (_upgradeView is null || _upgradeView.IsDisposed)
+        {
+            _upgradeView = new MacroDeck3UpgradeView();
+        }
+
+        SetView(_upgradeView);
+    }
+
+    private void MacroDeck3Banner_UpgradeRequested(object? sender, EventArgs e)
+    {
+        ShowMacroDeck3Upgrade();
     }
 
     private void LanguageChanged(object? sender, EventArgs e)
     {
         UpdateTranslation();
         DeckView?.UpdateTranslation();
+
+        if (_upgradeView is { IsBusy: false })
+        {
+            _upgradeView.Dispose();
+            _upgradeView = null;
+        }
     }
 
     public void SelectContentButton(Control control)
     {
+        DeselectContentButtons();
+        ((ContentSelectorButton)control).Selected = true;
+    }
+
+    private void DeselectContentButtons()
+    {
         foreach (var contentButton in contentButtonPanel.Controls.OfType<ContentSelectorButton>()
-            .Where(x => x != control && x.Selected))
+            .Where(x => x.Selected))
         {
             contentButton.Selected = false;
         }
 
         btnSettings.Selected = false;
-        ((ContentSelectorButton)control).Selected = true;
     }
 
     public void SetView(Control view)
@@ -84,7 +113,8 @@ public partial class MainWindow : Form
             return;
         }
 
-        foreach (var control in contentPanel.Controls.OfType<Control>().Where(x => x != view && x != DeckView))
+        foreach (var control in contentPanel.Controls.OfType<Control>()
+            .Where(x => x != view && x != DeckView && x != _upgradeView))
         {
             control.Dispose();
         }
@@ -112,6 +142,9 @@ public partial class MainWindow : Form
                 break;
             case VariablesView:
                 SelectContentButton(btnVariables);
+                break;
+            case MacroDeck3UpgradeView:
+                DeselectContentButtons();
                 break;
         }
     }
@@ -155,12 +188,17 @@ public partial class MainWindow : Form
         }
 
         using var dialog = new MacroDeck3NoticeDialog();
-        dialog.ShowDialog(this);
+        var upgradeRequested = dialog.ShowDialog(this) == DialogResult.OK;
 
         if (dialog.DoNotShowAgain)
         {
             MacroDeck.Configuration.HideMacroDeck3Notice = true;
             MacroDeck.Configuration.Save(ApplicationPaths.MainConfigFilePath);
+        }
+
+        if (upgradeRequested)
+        {
+            ShowMacroDeck3Upgrade();
         }
     }
 

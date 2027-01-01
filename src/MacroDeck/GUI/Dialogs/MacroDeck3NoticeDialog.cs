@@ -6,7 +6,6 @@ namespace SuchByte.MacroDeck.GUI.Dialogs;
 
 public class MacroDeck3NoticeDialog : DialogForm
 {
-    private const string WebsiteUrl = "https://macro-deck.app";
     private const string DocsUrl = "https://docs.macro-deck.app/";
 
     private readonly CheckBox _checkDoNotShowAgain;
@@ -19,10 +18,12 @@ public class MacroDeck3NoticeDialog : DialogForm
 
         Text = strings.MacroDeck3IsHere;
         ClientSize = new Size(940, 560);
+        Icon = MacroDeck3Branding.CreateWindowIcon();
+        ShowIcon = true;
 
         var preview = new PictureBox
         {
-            Image = LoadImage("MacroDeck3Preview.png"),
+            Image = MacroDeck3Branding.LoadPreview(),
             SizeMode = PictureBoxSizeMode.Zoom,
             Location = new Point(20, 20),
             Size = new Size(480, 300)
@@ -30,7 +31,7 @@ public class MacroDeck3NoticeDialog : DialogForm
 
         var icon = new PictureBox
         {
-            Image = LoadImage("MacroDeck3Icon.png"),
+            Image = MacroDeck3Branding.LoadLogo(),
             SizeMode = PictureBoxSizeMode.Zoom,
             Location = new Point(520, 20),
             Size = new Size(56, 56)
@@ -97,7 +98,8 @@ public class MacroDeck3NoticeDialog : DialogForm
         };
         btnLearnMore.Click += (_, _) =>
         {
-            Process.Start(new ProcessStartInfo(WebsiteUrl) { UseShellExecute = true });
+            DialogResult = DialogResult.OK;
+            Close();
         };
 
         var linkDocs = new LinkLabel
@@ -115,12 +117,5 @@ public class MacroDeck3NoticeDialog : DialogForm
         };
 
         Controls.AddRange([linkDocs, icon, preview, title, intro, features, sideBySide, _checkDoNotShowAgain, btnLearnMore]);
-    }
-
-    private static Image? LoadImage(string fileName)
-    {
-        using var stream = typeof(MacroDeck).Assembly
-            .GetManifestResourceStream($"SuchByte.MacroDeck.Resources.{fileName}");
-        return stream == null ? null : Image.FromStream(stream);
     }
 }
