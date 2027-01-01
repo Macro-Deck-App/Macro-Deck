@@ -32,5 +32,5 @@ public interface IThemeCatalog
 
 	bool Delete(string id);
 
-	void RemoveUnusedAssets();
+	void RemoveUnusedAssets(IReadOnlySet<string> heldElsewhere);
 }

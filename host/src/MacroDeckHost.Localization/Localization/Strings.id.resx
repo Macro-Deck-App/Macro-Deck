@@ -27937,6 +27937,33 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
   <data name="Mcp.Extension.Description" xml:space="preserve">
     <value>Memungkinkan Claude bekerja dengan pengaturan Macro Deck di komputer ini: melihat dan membuat tombol, folder, dan otomatisasi, serta menjalankan aksi. Claude tidak pernah melihat rahasia.</value>
   </data>
+  <data name="Mcp.ImageUpload.FileLabel" xml:space="preserve">
+    <value>Gambar (SVG, PNG, JPEG, WebP, atau GIF, hingga {max} MB)</value>
+  </data>
+  <data name="Mcp.ImageUpload.InvalidMessage" xml:space="preserve">
+    <value>Tautan sudah dipakai atau kedaluwarsa. Minta tautan baru dari klien AI.</value>
+  </data>
+  <data name="Mcp.ImageUpload.Lead" xml:space="preserve">
+    <value>{client} meminta gambar, misalnya untuk ikon atau tema.</value>
+  </data>
+  <data name="Mcp.ImageUpload.MissingFile" xml:space="preserve">
+    <value>Pilih gambar.</value>
+  </data>
+  <data name="Mcp.ImageUpload.NotStored" xml:space="preserve">
+    <value>Gambar tidak dapat disimpan. Minta klien AI untuk mencoba lagi.</value>
+  </data>
+  <data name="Mcp.ImageUpload.PageTitle" xml:space="preserve">
+    <value>Tambahkan gambar</value>
+  </data>
+  <data name="Mcp.ImageUpload.SavedHeading" xml:space="preserve">
+    <value>Gambar ditambahkan</value>
+  </data>
+  <data name="Mcp.ImageUpload.SubmitAction" xml:space="preserve">
+    <value>Tambahkan gambar</value>
+  </data>
+  <data name="Mcp.ImageUpload.Unusable" xml:space="preserve">
+    <value>Macro Deck tidak dapat menggunakan gambar ini. Pilih file SVG, PNG, JPEG, WebP, atau GIF, atau versi yang lebih sederhana.</value>
+  </data>
   <data name="Mcp.SecretEntry.EmptyValue" xml:space="preserve">
     <value>Masukkan nilai.</value>
   </data>

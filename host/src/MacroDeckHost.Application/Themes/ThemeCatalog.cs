@@ -103,7 +103,7 @@ public sealed class ThemeCatalog : IThemeCatalog
 				name => _assets.Read(name) ?? throw new FileNotFoundException("A theme asset is missing.", name)));
 	}
 
-	public void RemoveUnusedAssets()
+	public void RemoveUnusedAssets(IReadOnlySet<string> heldElsewhere)
 	{
 		lock (_gate)
 		{
@@ -111,6 +111,7 @@ public sealed class ThemeCatalog : IThemeCatalog
 				.Values
 				.SelectMany(entry => ThemeAssets.Uses(entry.Document))
 				.Select(use => use.File)
+				.Concat(heldElsewhere)
 				.ToHashSet(StringComparer.Ordinal);
 			if (_loadedCompletely)
 			{

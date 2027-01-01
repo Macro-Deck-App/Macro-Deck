@@ -27915,6 +27915,33 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
   <data name="Mcp.Extension.Description" xml:space="preserve">
     <value>Permet à Claude de travailler avec ta configuration Macro Deck sur cet ordinateur : consulter et créer des boutons, des dossiers et des automatisations, et exécuter des actions. Claude ne voit jamais tes secrets.</value>
   </data>
+  <data name="Mcp.ImageUpload.FileLabel" xml:space="preserve">
+    <value>Image (SVG, PNG, JPEG, WebP ou GIF, {max} Mo maximum)</value>
+  </data>
+  <data name="Mcp.ImageUpload.InvalidMessage" xml:space="preserve">
+    <value>Il a déjà été utilisé ou a expiré. Demandes-en un nouveau au client IA.</value>
+  </data>
+  <data name="Mcp.ImageUpload.Lead" xml:space="preserve">
+    <value>{client} demande une image, par exemple pour une icône ou un thème.</value>
+  </data>
+  <data name="Mcp.ImageUpload.MissingFile" xml:space="preserve">
+    <value>Choisis une image.</value>
+  </data>
+  <data name="Mcp.ImageUpload.NotStored" xml:space="preserve">
+    <value>L'image n'a pas pu être enregistrée. Demande au client IA de réessayer.</value>
+  </data>
+  <data name="Mcp.ImageUpload.PageTitle" xml:space="preserve">
+    <value>Ajouter une image</value>
+  </data>
+  <data name="Mcp.ImageUpload.SavedHeading" xml:space="preserve">
+    <value>Image ajoutée</value>
+  </data>
+  <data name="Mcp.ImageUpload.SubmitAction" xml:space="preserve">
+    <value>Ajouter l'image</value>
+  </data>
+  <data name="Mcp.ImageUpload.Unusable" xml:space="preserve">
+    <value>Macro Deck ne peut pas utiliser cette image. Choisis un fichier SVG, PNG, JPEG, WebP ou GIF, ou une version plus simple.</value>
+  </data>
   <data name="Mcp.SecretEntry.EmptyValue" xml:space="preserve">
     <value>Saisis une valeur.</value>
   </data>

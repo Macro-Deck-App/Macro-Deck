@@ -27937,6 +27937,33 @@ Macro Deck встановлено з репозиторію APT, тож післ
   <data name="Mcp.Extension.Description" xml:space="preserve">
     <value>Дає Claude змогу працювати з налаштуванням Macro Deck на цьому комп'ютері: переглядати й створювати кнопки, папки та автоматизації, а також виконувати дії. Claude ніколи не бачить секретів.</value>
   </data>
+  <data name="Mcp.ImageUpload.FileLabel" xml:space="preserve">
+    <value>Зображення (SVG, PNG, JPEG, WebP або GIF, до {max} МБ)</value>
+  </data>
+  <data name="Mcp.ImageUpload.InvalidMessage" xml:space="preserve">
+    <value>Посилання вже використано або його строк минув. Попросіть у ШІ-клієнта нове.</value>
+  </data>
+  <data name="Mcp.ImageUpload.Lead" xml:space="preserve">
+    <value>{client} запитує зображення, наприклад для значка або теми.</value>
+  </data>
+  <data name="Mcp.ImageUpload.MissingFile" xml:space="preserve">
+    <value>Виберіть зображення.</value>
+  </data>
+  <data name="Mcp.ImageUpload.NotStored" xml:space="preserve">
+    <value>Не вдалося зберегти зображення. Попросіть ШІ-клієнт повторити спробу.</value>
+  </data>
+  <data name="Mcp.ImageUpload.PageTitle" xml:space="preserve">
+    <value>Додати зображення</value>
+  </data>
+  <data name="Mcp.ImageUpload.SavedHeading" xml:space="preserve">
+    <value>Зображення додано</value>
+  </data>
+  <data name="Mcp.ImageUpload.SubmitAction" xml:space="preserve">
+    <value>Додати зображення</value>
+  </data>
+  <data name="Mcp.ImageUpload.Unusable" xml:space="preserve">
+    <value>Macro Deck не може використати це зображення. Виберіть файл SVG, PNG, JPEG, WebP або GIF чи простіший варіант.</value>
+  </data>
   <data name="Mcp.SecretEntry.EmptyValue" xml:space="preserve">
     <value>Введіть значення.</value>
   </data>

@@ -27937,6 +27937,33 @@ Macro Deck 웹사이트에서 다운로드한 후 설치한 AppImage, DEB 또는
   <data name="Mcp.Extension.Description" xml:space="preserve">
     <value>Claude가 이 컴퓨터의 Macro Deck 설정을 다룰 수 있게 합니다. 버튼, 폴더, 자동화를 확인하고 만들며 작업을 실행할 수 있습니다. Claude는 비밀을 절대 볼 수 없습니다.</value>
   </data>
+  <data name="Mcp.ImageUpload.FileLabel" xml:space="preserve">
+    <value>이미지(SVG, PNG, JPEG, WebP 또는 GIF, 최대 {max}MB)</value>
+  </data>
+  <data name="Mcp.ImageUpload.InvalidMessage" xml:space="preserve">
+    <value>이미 사용되었거나 만료되었습니다. AI 클라이언트에 새 링크를 요청하세요.</value>
+  </data>
+  <data name="Mcp.ImageUpload.Lead" xml:space="preserve">
+    <value>{client}에서 아이콘이나 테마 등에 사용할 이미지를 요청합니다.</value>
+  </data>
+  <data name="Mcp.ImageUpload.MissingFile" xml:space="preserve">
+    <value>이미지를 선택하세요.</value>
+  </data>
+  <data name="Mcp.ImageUpload.NotStored" xml:space="preserve">
+    <value>이미지를 저장할 수 없습니다. AI 클라이언트에 다시 시도하도록 하세요.</value>
+  </data>
+  <data name="Mcp.ImageUpload.PageTitle" xml:space="preserve">
+    <value>이미지 추가</value>
+  </data>
+  <data name="Mcp.ImageUpload.SavedHeading" xml:space="preserve">
+    <value>이미지 추가됨</value>
+  </data>
+  <data name="Mcp.ImageUpload.SubmitAction" xml:space="preserve">
+    <value>이미지 추가</value>
+  </data>
+  <data name="Mcp.ImageUpload.Unusable" xml:space="preserve">
+    <value>Macro Deck에서 이 이미지를 사용할 수 없습니다. SVG, PNG, JPEG, WebP 또는 GIF 파일이나 더 단순한 버전을 선택하세요.</value>
+  </data>
   <data name="Mcp.SecretEntry.EmptyValue" xml:space="preserve">
     <value>값을 입력하세요.</value>
   </data>

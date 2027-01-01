@@ -199,6 +199,9 @@ user:
 - An action that asks first is confirmed by the user in the client's own dialog or, for a client that can
   only open links, on a one-time Macro Deck confirmation page with the same `Origin`, one-time and
   expiry rules as the secret page.
+- Pictures for icons and themes reach the host only as content: inside a call or through a one-time upload link.
+  The host reads no file path and downloads no address a client names, also not one inside an SVG. A picture is
+  checked for its type, size and decoding time before it is used.
 - Revoking the token in **Settings > AI clients** cuts off its open requests and sessions immediately.
 
 ## Signing and install trust

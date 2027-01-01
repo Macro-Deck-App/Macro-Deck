@@ -9,6 +9,9 @@ public interface IMcpStateStore
 	T? Read<T>(string document)
 		where T : class;
 
+	bool TryRead<T>(string document, out T? value)
+		where T : class;
+
 	void Write<T>(string document, T value)
 		where T : class;
 

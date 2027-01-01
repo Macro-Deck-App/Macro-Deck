@@ -31,7 +31,8 @@ public partial class McpEndpointTests
 
 	private static readonly string[] _mcpContractTools =
 	[
-		"catalog", "list", "get", "set_secret", "apply_changes", "undo", "run_action", "run_script", "trigger_event"
+		"catalog", "list", "get", "set_secret", "apply_changes", "undo", "run_action", "run_script", "trigger_event",
+		"add_image", "view_image"
 	];
 
 	private readonly ShiftedClock _clock = new();
@@ -92,6 +93,7 @@ public partial class McpEndpointTests
 	public async Task OneTimeTearDown()
 	{
 		_client.Dispose();
+		await StopIcons();
 		await _host.StopAsync();
 		_host.Dispose();
 		Environment.SetEnvironmentVariable("MACRODECK_DATA_DIR", _previousDataDir);

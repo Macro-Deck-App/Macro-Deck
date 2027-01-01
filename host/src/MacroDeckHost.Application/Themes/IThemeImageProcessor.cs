@@ -9,4 +9,6 @@ public interface IThemeImageProcessor
 		string fileName,
 		ThemeAssetKind kind,
 		CancellationToken cancellationToken);
+
+	byte[]? Preview(ReadOnlyMemory<byte> content, string fileName, int edge);
 }

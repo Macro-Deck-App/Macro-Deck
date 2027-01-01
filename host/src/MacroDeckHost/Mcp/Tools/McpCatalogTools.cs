@@ -17,6 +17,7 @@ public sealed class McpCatalogTools
 	public const string KindActions = "actions";
 	public const string KindEvents = "events";
 	public const string KindWidgetTypes = "widgetTypes";
+	public const string KindTheme = "theme";
 
 	private readonly IUiTransportMessageHandler<GetActionsRequest, GetActionsResponse> _getActions;
 	private readonly IUiTransportMessageHandler<GetEventDefinitionsRequest, GetEventDefinitionsResponse> _getEvents;
@@ -54,19 +55,20 @@ public sealed class McpCatalogTools
 		UseStructuredContent = true)]
 	[Description("Lists what can be built in Macro Deck: actions with their parameter schemas, events that can "
 		+ "start automations, and widget types with their data schemas. Parameters marked secret take a secret "
-		+ "reference created with set_secret, never a value.")]
+		+ "reference created with set_secret, never a value. Kind theme lists what a theme document can set: colors, "
+		+ "metrics with their ranges, layout options, interface icons and picture places, with an example.")]
 	public async Task<McpCatalogResult> Catalog(
 		RequestContext<CallToolRequestParams> context,
-		[Description("Optional: actions, events or widgetTypes. Omit to get all three.")]
+		[Description("Optional: actions, events, widgetTypes or theme. Omit to get the first three.")]
 		string? kind = null,
 		[Description("Optional: only entries of this integration or provider id.")]
 		string? integrationId = null,
 		CancellationToken cancellationToken = default)
 	{
-		if (kind is not null && kind is not (KindActions or KindEvents or KindWidgetTypes))
+		if (kind is not null && kind is not (KindActions or KindEvents or KindWidgetTypes or KindTheme))
 		{
 			throw McpToolErrors.Create(McpToolErrors.InvalidArgument,
-				$"kind must be one of: {KindActions}, {KindEvents}, {KindWidgetTypes}.");
+				$"kind must be one of: {KindActions}, {KindEvents}, {KindWidgetTypes}, {KindTheme}.");
 		}
 
 		var actions = kind is null or KindActions
@@ -75,7 +77,11 @@ public sealed class McpCatalogTools
 		var events = kind is null or KindEvents ? await Events(integrationId, cancellationToken) : null;
 		var widgetTypes = kind is null or KindWidgetTypes ? await WidgetTypes(integrationId, cancellationToken) : null;
 
-		return new McpCatalogResult(McpContract.Version, actions, events, widgetTypes);
+		return new McpCatalogResult(McpContract.Version,
+			actions,
+			events,
+			widgetTypes,
+			kind == KindTheme ? McpThemeCatalog.Current : null);
 	}
 
 	private async Task<IReadOnlyList<McpActionInfo>> Actions(
