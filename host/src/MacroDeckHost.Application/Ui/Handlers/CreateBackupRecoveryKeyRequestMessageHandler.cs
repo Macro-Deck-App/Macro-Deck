@@ -20,9 +20,8 @@ public sealed class CreateBackupRecoveryKeyRequestMessageHandler
 	{
 		var state = await _recoveryKeyService.GetState(cancellationToken);
 
-		// A key is only ever revealed here at the moment it is first minted: nothing has seen it yet, so
-		// the user must be shown it now or lose access to it. Once one already exists, this endpoint - on
-		// the public listener - must behave like a state read, never a repeatable way to fetch the secret.
+		// Create hands a key out only at the moment it is minted, and only to a caller the desktop trusts.
+		// For a key that already exists it is a state read, never a repeatable way to fetch the secret.
 		if (state.Availability == BackupRecoveryKeyAvailability.Available)
 		{
 			return BackupDtoMapper.ToRecoveryKeyResponse(state, null);
@@ -32,6 +31,11 @@ public sealed class CreateBackupRecoveryKeyRequestMessageHandler
 		if (!ensured.Success)
 		{
 			return BackupDtoMapper.ToRecoveryKeyFailure(ensured.Error!.Value, ensured.ErrorMessage);
+		}
+
+		if (!request.IncludeKey)
+		{
+			return BackupDtoMapper.ToRecoveryKeyResponse(await _recoveryKeyService.GetState(cancellationToken), null);
 		}
 
 		var exported = await _recoveryKeyService.Export(cancellationToken);
