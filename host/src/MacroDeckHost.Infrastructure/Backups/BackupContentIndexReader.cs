@@ -9,6 +9,9 @@ namespace MacroDeckHost.Infrastructure.Backups;
 
 internal static class BackupContentIndexReader
 {
+	// Files, skipped files and the component groups with their tables. No backup lists more than this.
+	private const int MaxListItems = 2 * BackupArchiveLimits.MaxInnerEntries + 1024;
+
 	public static async Task<Result<BackupContentIndex, BackupError>> Read(
 		ZipArchive payload,
 		CancellationToken cancellationToken)
@@ -36,28 +39,70 @@ internal static class BackupContentIndexReader
 			}
 		}
 
-		buffer.Position = 0;
-
 		BackupContentIndex? index;
 		try
 		{
-			index = JsonSerializer.Deserialize<BackupContentIndex>(buffer, PersistenceJsonOptions.Default);
+			var json = buffer.GetBuffer().AsSpan(0, (int)buffer.Length);
+			if (ListsMoreThan(json, MaxListItems))
+			{
+				return Result.Fail<BackupContentIndex, BackupError>(BackupError.TooLarge,
+					"The archive content index lists more than a backup can hold.");
+			}
+
+			index = JsonSerializer.Deserialize<BackupContentIndex>(json, PersistenceJsonOptions.RejectNulls);
 		}
 		catch (JsonException)
 		{
 			index = null;
 		}
 
-		if (index?.Entries is null
-			|| index.Components is null
-			|| index.Entries.Any(item => item is null)
-			|| index.Components.Any(item => item is null))
+		if (index is null || !IsComplete(index))
 		{
 			return Result.Fail<BackupContentIndex, BackupError>(BackupError.InvalidArchive,
 				"The archive content index could not be read.");
 		}
 
+		if (index.Entries.Count > BackupArchiveLimits.MaxInnerEntries)
+		{
+			return Result.Fail<BackupContentIndex, BackupError>(BackupError.TooLarge,
+				"The archive content index lists more files than a backup can hold.");
+		}
+
 		return Result.Ok<BackupContentIndex, BackupError>(index);
+	}
+
+	// Counted on the raw text, because millions of empty objects fit into the size limit and each of them
+	// would become an object in memory before anyone could look at the length of the list.
+	private static bool ListsMoreThan(ReadOnlySpan<byte> json, int limit)
+	{
+		var reader = new Utf8JsonReader(json, new JsonReaderOptions { AllowTrailingCommas = true });
+		var items = 0;
+		var isMember = false;
+
+		while (reader.Read())
+		{
+			if (reader.TokenType is JsonTokenType.EndObject or JsonTokenType.EndArray)
+			{
+				continue;
+			}
+
+			if (reader.TokenType != JsonTokenType.PropertyName && !isMember && ++items > limit)
+			{
+				return true;
+			}
+
+			isMember = reader.TokenType == JsonTokenType.PropertyName;
+		}
+
+		return false;
+	}
+
+	private static bool IsComplete(BackupContentIndex index)
+	{
+		return !index.Entries.Contains(null!)
+			&& !index.Skipped.Contains(null!)
+			&& !index.Components.Contains(null!)
+			&& index.Components.DistinctBy(component => component.Id).Count() == index.Components.Count;
 	}
 
 	public static async Task<bool> CopyBounded(

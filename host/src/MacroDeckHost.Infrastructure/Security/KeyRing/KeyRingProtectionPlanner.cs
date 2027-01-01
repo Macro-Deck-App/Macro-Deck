@@ -14,7 +14,10 @@ public sealed record KeyRingProtectionPlan(
 	string? BackendUnavailableReason,
 	byte[]? Kek,
 	string? RingKekId,
-	bool MigrationPending);
+	bool MigrationPending)
+{
+	public bool KekFromStagedRestore { get; init; }
+}
 
 /// <summary>
 /// Decides, before the container exists, whether the ring is readable, wrapped, or wrapped with no way
@@ -59,7 +62,7 @@ public static class KeyRingProtectionPlanner
 
 		// A locked Secret Service collection answers a lookup with a password prompt and waits for it, so
 		// an unanswered prompt would keep the host from ever listening. Past the deadline it starts locked.
-		var pending = Task.Run(() => store.Read(identity));
+		var pending = Task.Run(() => StagedKek.Read(store, identity, ringKekId));
 		if (!pending.Wait(readDeadline))
 		{
 			lateRead = pending;
@@ -88,7 +91,7 @@ public static class KeyRingProtectionPlanner
 					ringKekId,
 					// A ring that still holds readable files is only half converted, which the migrator
 					// finishes on the next pass rather than leaving indefinitely.
-					openable);
+					openable) { KekFromStagedRestore = read.FromStagedRestore };
 
 			case KekStoreStatus.Found:
 				return Locked(store, availability, KeyRingLockReason.KeystoreEntryStale, ringKekId);

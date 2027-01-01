@@ -8,45 +8,67 @@ namespace MacroDeckHost.Infrastructure.Backups;
 
 public sealed class BackupArchiveReader : IBackupArchiveReader
 {
-	private static readonly JsonSerializerOptions _json = PersistenceJsonOptions.Default;
-
 	public BackupArchiveManifest? ReadManifest(Stream archive)
+	{
+		var (manifest, complete) = ReadManifestEntry(archive);
+
+		return complete ? manifest : null;
+	}
+
+	public bool HasManifest(Stream archive)
+	{
+		return ReadManifestEntry(archive).Manifest is not null;
+	}
+
+	private static (BackupArchiveManifest? Manifest, bool Complete) ReadManifestEntry(Stream archive)
 	{
 		try
 		{
-			return ReadManifestEntry(archive);
+			using var outer = new ZipArchive(archive, ZipArchiveMode.Read, true);
+
+			if (outer.Entries.Count > BackupArchiveLimits.MaxOuterEntries)
+			{
+				return default;
+			}
+
+			var entry = outer.GetEntry(BackupFileNames.ManifestEntry);
+			if (entry is null || entry.Length > BackupArchiveLimits.MaxManifestBytes)
+			{
+				return default;
+			}
+
+			using var stream = entry.Open();
+			using var buffer = new MemoryStream();
+			stream.CopyTo(buffer);
+
+			var manifest = JsonSerializer.Deserialize<BackupArchiveManifest>(buffer.ToArray(),
+				PersistenceJsonOptions.Default);
+
+			// A newer format may use null where this one does not. It is refused for its version instead.
+			return (manifest,
+				manifest is not null
+				&& (manifest.FormatVersion > BackupArchiveManifest.CurrentFormatVersion
+					|| IsComplete(manifest, buffer.ToArray())));
 		}
-		catch (InvalidDataException)
+		catch (Exception e) when (e is InvalidDataException or JsonException)
 		{
-			return null;
+			return default;
 		}
 	}
 
-	private static BackupArchiveManifest? ReadManifestEntry(Stream archive)
+	private static bool IsComplete(BackupArchiveManifest manifest, byte[] json)
 	{
-		using var outer = new ZipArchive(archive, ZipArchiveMode.Read, true);
-
-		if (outer.Entries.Count > BackupArchiveLimits.MaxOuterEntries)
-		{
-			return null;
-		}
-
-		var entry = outer.GetEntry(BackupFileNames.ManifestEntry);
-		if (entry is null || entry.Length > BackupArchiveLimits.MaxManifestBytes)
-		{
-			return null;
-		}
-
-		using var stream = entry.Open();
-
 		try
 		{
-			return JsonSerializer.Deserialize<BackupArchiveManifest>(stream, _json);
+			JsonSerializer.Deserialize<BackupArchiveManifest>(json, PersistenceJsonOptions.RejectNulls);
 		}
 		catch (JsonException)
 		{
-			return null;
+			return false;
 		}
+
+		// An enum value written as a number is accepted whatever the number is.
+		return Enum.IsDefined(manifest.Trigger) && manifest.Components.All(Enum.IsDefined);
 	}
 
 	public async Task DecryptPayload(

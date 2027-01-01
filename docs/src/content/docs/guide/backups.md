@@ -91,6 +91,9 @@ not fix it, so delete it and create a new one.
   this installation.
 - A `.macroDeckBackup` file of up to 32 GB can be imported. Importing keeps a copy of the file, and
   restoring it unpacks it once more, so plan free disk space for about twice the file's size.
+- Restoring also needs space for the safety backup and for your database while it is being replaced. Macro
+  Deck checks the drive your data folder is on before it unpacks anything, and refuses the restore if there
+  is not enough space.
 
 ## The recovery key
 
@@ -156,6 +159,10 @@ A backup from a newer version of Macro Deck that stores its data in a way this v
 be restored. Macro Deck says so while it checks the backup, before anything changes; update Macro Deck
 first, then restore it. A backup whose data this version cannot convert, for example because the backup is
 damaged, is refused the same way and says that it cannot be restored with this version.
+
+A backup made on Linux can hold two files whose names differ only in upper and lower case. On a drive that
+does not tell them apart, which is the normal case on Windows and macOS, one would replace the other, so
+Macro Deck refuses to restore such a backup there. It still restores on Linux.
 
 If the restore cannot finish, for example because Macro Deck was closed while it was being applied, Macro
 Deck puts your data back the way it was before the restore and shows a **Restore failed** notification.
