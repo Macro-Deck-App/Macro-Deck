@@ -1,10 +1,34 @@
-name: Release Created
+name: Release Macro Deck 2
 
+# The file name stays because nuget.org trusted publishing can be tied to it.
 on:
-  release:
-    types: [published]
+  push:
+    tags:
+      - 'v2.*.*'
 
 jobs:
+  version:
+    name: Read Version
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Compare the tag with the project version
+        id: version
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          PROJECT=$(sed -n 's/.*<Version>\(.*\)<\/Version>.*/\1/p' src/MacroDeck/MacroDeck.csproj)
+          if [[ ! "$VERSION" =~ ^2\.[0-9]+\.[0-9]+$ || "$VERSION" != "$PROJECT" ]]; then
+            echo "Tag version '$VERSION' must be 2.x.y and match the project version '$PROJECT'."
+            exit 1
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
   tests:
     name: Execute Tests
     uses: ./.github/workflows/tests.yml
@@ -13,33 +37,33 @@ jobs:
   release-windows:
     name: "Build and Push Macro Deck for Windows"
     uses: ./.github/workflows/build-push-windows.yml
-    needs: [tests]
+    needs: [version, tests]
     permissions:
       contents: write
     secrets: inherit
     with:
-      version: ${{ github.event.release.name }}
-      branch: ${{ github.event.release.target_commitish }}
+      version: ${{ needs.version.outputs.version }}
+      branch: ${{ github.ref_name }}
 
   publish-nuget:
     name: "Publish NuGet package"
     uses: ./.github/workflows/publish-nuget.yml
-    needs: [tests, release-windows]
+    needs: [version, tests, release-windows]
     permissions:
       contents: read
       id-token: write
     secrets: inherit
     with:
-      version: ${{ github.event.release.name }}
-      branch: ${{ github.event.release.target_commitish }}
+      version: ${{ needs.version.outputs.version }}
+      branch: ${{ github.ref_name }}
 
   notify:
     name: "Notify"
     runs-on: ubuntu-latest
-    needs: [release-windows]
+    needs: [version, release-windows]
     steps:
       - uses: Macro-Deck-App/Actions/discord-notify-release@main
         with:
-          version: ${{ github.event.release.name }}
-          is-beta: ${{ github.event.release.prerelease }}
+          version: ${{ needs.version.outputs.version }}
+          is-beta: false
           webhook-token: ${{ secrets.WEBHOOK_KEY }}
