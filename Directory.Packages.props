@@ -18,7 +18,7 @@
          Ed25519 over the canonical plugin digest. NSec is libsodium-backed and is what the offline root
          and certificate generator already used to issue the certificates in the field, so the same
          primitive verifies them. -->
-    <PackageVersion Include="ModelContextProtocol.AspNetCore" Version="2.4.1" />
+    <PackageVersion Include="ModelContextProtocol.AspNetCore" Version="2.5.0" />
     <PackageVersion Include="NSec.Cryptography" Version="26.4.0" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore.Relational" Version="11.0.1" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore.Sqlite" Version="11.0.1" />
