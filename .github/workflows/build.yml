@@ -146,7 +146,7 @@ jobs:
         run: dotnet test MacroDeck.slnx -c Release -p:BuildChannel=${{ env.BUILD_CHANNEL }} --no-build --logger trx --results-directory TestResults
 
       - name: Report test results
-        uses: dorny/test-reporter@d1b5dff021aa968b288b02285a8bf47471c5928a # v3.2.0
+        uses: dorny/test-reporter@cfe4f467e06cc05e761e95598cef167f4cdde525 # v3.3.1
         if: always()
         with:
           name: .NET tests (Linux)
@@ -176,7 +176,7 @@ jobs:
         run: dotnet test host/tests/MacroDeckHost.Tests.UnitTests.Windows -c Release -p:BuildChannel=${{ env.BUILD_CHANNEL }} --logger trx --results-directory TestResults
 
       - name: Report test results
-        uses: dorny/test-reporter@d1b5dff021aa968b288b02285a8bf47471c5928a # v3.2.0
+        uses: dorny/test-reporter@cfe4f467e06cc05e761e95598cef167f4cdde525 # v3.3.1
         if: always()
         with:
           name: .NET tests (Windows)
@@ -206,7 +206,7 @@ jobs:
         run: dotnet test host/tests/MacroDeckHost.Tests.UnitTests.MacOS -c Release -p:BuildChannel=${{ env.BUILD_CHANNEL }} --logger trx --results-directory TestResults
 
       - name: Report test results
-        uses: dorny/test-reporter@d1b5dff021aa968b288b02285a8bf47471c5928a # v3.2.0
+        uses: dorny/test-reporter@cfe4f467e06cc05e761e95598cef167f4cdde525 # v3.3.1
         if: always()
         with:
           name: .NET tests (macOS)
@@ -437,7 +437,7 @@ jobs:
           cache: npm
           cache-dependency-path: ui/bootstrapper/package-lock.json
 
-      - uses: dtolnay/rust-toolchain@02cb101ec7c40f2c49e1d9714d64511d8e1b74de # master
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
         with:
           toolchain: ${{ env.RUST_TOOLCHAIN }}
 
@@ -679,7 +679,7 @@ jobs:
           cache: npm
           cache-dependency-path: ui/bootstrapper/package-lock.json
 
-      - uses: dtolnay/rust-toolchain@02cb101ec7c40f2c49e1d9714d64511d8e1b74de # master
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
         with:
           toolchain: ${{ env.RUST_TOOLCHAIN }}
 
@@ -914,7 +914,7 @@ jobs:
           cache: npm
           cache-dependency-path: ui/bootstrapper/package-lock.json
 
-      - uses: dtolnay/rust-toolchain@02cb101ec7c40f2c49e1d9714d64511d8e1b74de # master
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
         with:
           toolchain: ${{ env.RUST_TOOLCHAIN }}
 
