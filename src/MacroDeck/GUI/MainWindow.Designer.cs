@@ -44,6 +44,7 @@ namespace SuchByte.MacroDeck.GUI
                 NotificationManager.OnNotification -= NotificationsChanged;
                 NotificationManager.OnNotificationRemoved -= NotificationsChanged;
                 DeckView?.Dispose();
+                _upgradeView?.Dispose();
             }
             catch { }
             base.Dispose(disposing);
@@ -60,6 +61,7 @@ namespace SuchByte.MacroDeck.GUI
             ComponentResourceManager resources = new ComponentResourceManager(typeof(MainWindow));
             lblVersion = new Label();
             contentPanel = new BufferedPanel();
+            macroDeck3Banner = new MacroDeck3Banner();
             contentButtonPanel = new FlowLayoutPanel();
             btnNotifications = new NotificationButton();
             btnDeck = new ContentSelectorButton();
@@ -89,7 +91,7 @@ namespace SuchByte.MacroDeck.GUI
             lblVersion.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             lblVersion.Font = new Font("Tahoma", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblVersion.ForeColor = Color.White;
-            lblVersion.Location = new Point(60, 613);
+            lblVersion.Location = new Point(60, 657);
             lblVersion.Margin = new Padding(9, 0, 9, 0);
             lblVersion.Name = "lblVersion";
             lblVersion.Size = new Size(154, 20);
@@ -101,11 +103,21 @@ namespace SuchByte.MacroDeck.GUI
             // contentPanel
             // 
             contentPanel.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            contentPanel.Location = new Point(60, 0);
+            contentPanel.Location = new Point(60, 44);
             contentPanel.Margin = new Padding(0);
             contentPanel.Name = "contentPanel";
             contentPanel.Size = new Size(1140, 611);
             contentPanel.TabIndex = 4;
+            // 
+            // macroDeck3Banner
+            // 
+            macroDeck3Banner.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            macroDeck3Banner.Location = new Point(60, 0);
+            macroDeck3Banner.Margin = new Padding(0);
+            macroDeck3Banner.Name = "macroDeck3Banner";
+            macroDeck3Banner.Size = new Size(1140, 44);
+            macroDeck3Banner.TabIndex = 47;
+            macroDeck3Banner.UpgradeRequested += MacroDeck3Banner_UpgradeRequested;
             // 
             // contentButtonPanel
             // 
@@ -121,7 +133,7 @@ namespace SuchByte.MacroDeck.GUI
             contentButtonPanel.Location = new Point(8, 7);
             contentButtonPanel.Margin = new Padding(0);
             contentButtonPanel.Name = "contentButtonPanel";
-            contentButtonPanel.Size = new Size(45, 572);
+            contentButtonPanel.Size = new Size(45, 616);
             contentButtonPanel.TabIndex = 5;
             // 
             // btnNotifications
@@ -244,7 +256,7 @@ namespace SuchByte.MacroDeck.GUI
             btnSettings.Cursor = Cursors.Hand;
             btnSettings.Font = new Font("Tahoma", 9.75F);
             btnSettings.ForeColor = Color.White;
-            btnSettings.Location = new Point(8, 585);
+            btnSettings.Location = new Point(8, 629);
             btnSettings.Margin = new Padding(12, 6, 12, 6);
             btnSettings.Name = "btnSettings";
             btnSettings.Selected = false;
@@ -258,7 +270,7 @@ namespace SuchByte.MacroDeck.GUI
             lblNumClientsConnected.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             lblNumClientsConnected.Font = new Font("Tahoma", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblNumClientsConnected.ForeColor = Color.White;
-            lblNumClientsConnected.Location = new Point(661, 613);
+            lblNumClientsConnected.Location = new Point(661, 657);
             lblNumClientsConnected.Margin = new Padding(9, 0, 9, 0);
             lblNumClientsConnected.Name = "lblNumClientsConnected";
             lblNumClientsConnected.Size = new Size(154, 20);
@@ -276,7 +288,7 @@ namespace SuchByte.MacroDeck.GUI
             navigation.Location = new Point(0, 0);
             navigation.Margin = new Padding(0);
             navigation.Name = "navigation";
-            navigation.Size = new Size(60, 635);
+            navigation.Size = new Size(60, 679);
             navigation.TabIndex = 15;
             // 
             // flowLayoutPanel1
@@ -285,7 +297,7 @@ namespace SuchByte.MacroDeck.GUI
             flowLayoutPanel1.Controls.Add(btnDiscord);
             flowLayoutPanel1.Controls.Add(btnDonate);
             flowLayoutPanel1.FlowDirection = FlowDirection.RightToLeft;
-            flowLayoutPanel1.Location = new Point(824, 611);
+            flowLayoutPanel1.Location = new Point(824, 655);
             flowLayoutPanel1.Margin = new Padding(0);
             flowLayoutPanel1.Name = "flowLayoutPanel1";
             flowLayoutPanel1.Size = new Size(376, 24);
@@ -340,15 +352,16 @@ namespace SuchByte.MacroDeck.GUI
             AutoScaleDimensions = new SizeF(96F, 96F);
             AutoScaleMode = AutoScaleMode.Dpi;
             BackColor = Color.FromArgb(65, 65, 65);
-            ClientSize = new Size(1200, 635);
+            ClientSize = new Size(1200, 679);
             Controls.Add(flowLayoutPanel1);
             Controls.Add(navigation);
             Controls.Add(lblNumClientsConnected);
             Controls.Add(contentPanel);
+            Controls.Add(macroDeck3Banner);
             Controls.Add(lblVersion);
             Icon = (System.Drawing.Icon)resources.GetObject("$this.Icon");
             Margin = new Padding(10, 4, 10, 4);
-            MinimumSize = new Size(1200, 635);
+            MinimumSize = new Size(1200, 679);
             Name = "MainWindow";
             Text = "Macro Deck 2";
             FormClosing += OnFormClosing;
@@ -367,6 +380,7 @@ namespace SuchByte.MacroDeck.GUI
         #endregion
         private Label lblVersion;
         private BufferedPanel contentPanel;
+        private MacroDeck3Banner macroDeck3Banner;
         private ContentSelectorButton btnDeck;
         private ContentSelectorButton btnSettings;
         public FlowLayoutPanel contentButtonPanel;

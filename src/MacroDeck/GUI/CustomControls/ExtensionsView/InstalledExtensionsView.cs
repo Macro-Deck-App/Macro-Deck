@@ -21,7 +21,8 @@ public partial class InstalledExtensionsView : UserControl
         InitializeComponent();
         Dock = DockStyle.Fill;
         btnAddViaZip.Text = LanguageManager.Strings.InstallFromFile;
-        btnCheckUpdates.Text = LanguageManager.Strings.CheckForUpdatesNow;
+        btnCheckUpdates.Visible = false;
+        lblUpdateState.Visible = false;
     }
 
     private void BtnAddExtensions_Click(object sender, EventArgs e)

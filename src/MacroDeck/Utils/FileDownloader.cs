@@ -17,15 +17,18 @@ public class FileDownloader
         IProgress<DownloadProgressInfo>? progress = null,
         CancellationToken? cancellationToken = null)
     {
+        var token = cancellationToken ?? CancellationToken.None;
         if (File.Exists(destinationFileName))
         {
             File.Delete(destinationFileName);
         }
 
-        using var response = await HttpClient.GetAsync(url, HttpCompletionOption.ResponseHeadersRead);
+        using var response = await HttpClient.GetAsync(url,
+            HttpCompletionOption.ResponseHeadersRead,
+            token);
         response.EnsureSuccessStatusCode();
 
-        await using Stream contentStream = await response.Content.ReadAsStreamAsync(),
+        await using Stream contentStream = await response.Content.ReadAsStreamAsync(token),
             fileStream = new FileStream(destinationFileName,
                 FileMode.Create,
                 FileAccess.Write,
@@ -40,10 +43,9 @@ public class FileDownloader
         var stopwatch = new Stopwatch();
         stopwatch.Start();
 
-        while ((bytesRead = await contentStream.ReadAsync(buffer)) != 0 &&
-            cancellationToken?.IsCancellationRequested != true)
+        while ((bytesRead = await contentStream.ReadAsync(buffer, token)) != 0)
         {
-            await fileStream.WriteAsync(buffer.AsMemory(0, bytesRead));
+            await fileStream.WriteAsync(buffer.AsMemory(0, bytesRead), token);
             bytesDownloaded += bytesRead;
 
             if (progress == null || totalBytes == -1)
