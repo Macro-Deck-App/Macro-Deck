@@ -136,13 +136,23 @@ jobs:
         with:
           files: './setup/Result/macro-deck-${{ inputs.version }}-win.exe'
           tag_name: "v${{ inputs.version }}"
+          make_latest: 'false'
 
-      - name: Push Update to the API
-        uses: Macro-Deck-App/Actions/push-to-update-api@main
-        with:
-          version: ${{ inputs.version }}
-          platform: "WinX64"
-          file-name: "macro-deck-${{ inputs.version }}-win.exe"
-          file-hash: ${{ env.FILE_HASH }}
-          file-size: ${{ env.FILE_SIZE }}
-          update-service-token: ${{ secrets.UPDATE_SERVICE_TOKEN }}
+      # The update check is a Cloudflare Worker with the release in its config, so it is updated there by hand.
+      - name: Show the values for the update service
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          {
+            echo "Set these \`vars\` in \`wrangler.jsonc\` of Macro-Deck-App/Macro-Deck-2-UpdateService-Wrangler and deploy it:"
+            echo '```json'
+            jq -n --arg version "$VERSION" --arg hash "$FILE_HASH" --arg size "$FILE_SIZE" --arg repo "https://github.com/$GITHUB_REPOSITORY/releases" '{
+              VERSION: $version,
+              IS_BETA: "false",
+              CHANGE_NOTES_URL: "\($repo)/tag/v\($version)",
+              DOWNLOAD_URL: "\($repo)/download/v\($version)/macro-deck-\($version)-win.exe",
+              FILE_HASH: $hash,
+              FILE_SIZE: $size
+            }'
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
