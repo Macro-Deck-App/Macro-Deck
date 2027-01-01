@@ -152,7 +152,7 @@ pub fn fresh_session_code() -> Option<String> {
 
 // Proxy variables must not apply: every request here goes to 127.0.0.1 and some carry the secret.
 pub fn http_client(timeout: Duration) -> reqwest::Result<reqwest::Client> {
-    reqwest::Client::builder()
+    crate::http::client_builder()
         .timeout(timeout)
         .no_proxy()
         .build()

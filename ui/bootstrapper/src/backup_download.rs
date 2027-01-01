@@ -80,7 +80,7 @@ pub async fn download_to(port: u16, backup_id: &str, target: &Path) -> Result<()
     }
 
     // The archive carries key material, so a proxy from the environment must never see it.
-    let client = reqwest::Client::builder()
+    let client = crate::http::client_builder()
         .no_proxy()
         .connect_timeout(CONNECT_TIMEOUT)
         .read_timeout(READ_TIMEOUT)
