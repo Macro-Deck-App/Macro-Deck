@@ -938,7 +938,7 @@
     <value>Naplánováno</value>
   </data>
   <data name="Backup.Warning.AccountsWithoutIntegrations" xml:space="preserve">
-    <value>Účty a zařízení se obnoví bez integrací a tajných údajů. Pokud záloha pochází z jiného počítače nebo je starší, všichni budou odhlášeni a zařízení bude nutné znovu spárovat.</value>
+    <value>Účty a zařízení se obnoví bez integrací a tajných údajů. Pokud záloha pochází z jiného počítače nebo je starší, bude nutné zařízení znovu spárovat.</value>
   </data>
   <data name="Backup.Warning.AccountsWithoutProfiles" xml:space="preserve">
     <value>Účty a zařízení se obnoví bez profilů. Zařízení odkazující na počáteční profil, který již neexistuje, se vrátí k výchozímu.</value>
@@ -15845,6 +15845,12 @@ Tato přenosná kopie se neaktualizuje sama. Stáhněte přenosný ZIP z webu Ma
     <value>Záloha byla uložena, ale nečitelné soubory v ní chybí (počet: {count}). Zavřete programy, které je používají, a vytvořte zálohu znovu.</value>
     <comment>[plural]</comment>
   </data>
+  <data name="Notifications.Backup.RecoveryKeyChanged" xml:space="preserve">
+    <value>Obnovovací klíč se změnil</value>
+  </data>
+  <data name="Notifications.Backup.RecoveryKeyChangedMessage" xml:space="preserve">
+    <value>Obnovená záloha s sebou přinesla jiný obnovovací klíč. Otevřete nastavení záloh v aplikaci Macro Deck na počítači, na kterém běží, a vytvořte nový klíč nebo ponechte tento.</value>
+  </data>
   <data name="Notifications.Backup.RestoreFailed" xml:space="preserve">
     <value>Obnovení se nezdařilo</value>
   </data>
@@ -17269,6 +17275,9 @@ Tato přenosná kopie se neaktualizuje sama. Stáhněte přenosný ZIP z webu Ma
   <data name="Settings.Backups.KeepLatestLabel" xml:space="preserve">
     <value>Uchovat nejnovější</value>
   </data>
+  <data name="Settings.Backups.KeepRecoveryKeyButton" xml:space="preserve">
+    <value>Ponechat tento klíč</value>
+  </data>
   <data name="Settings.Backups.ListLoading" xml:space="preserve">
     <value>Načítání záloh…</value>
   </data>
@@ -17314,6 +17323,9 @@ Tato přenosná kopie se neaktualizuje sama. Stáhněte přenosný ZIP z webu Ma
   </data>
   <data name="Settings.Backups.PreviousPage" xml:space="preserve">
     <value>Předchozí</value>
+  </data>
+  <data name="Settings.Backups.RecoveryKeyChangedWarning" xml:space="preserve">
+    <value>Obnovená záloha s sebou přinesla jiný obnovovací klíč a nové zálohy používají ten. Naposledy uložený klíč je neotevře. Vytvořte nový obnovovací klíč, nebo ponechte tento, pokud je uložený.</value>
   </data>
   <data name="Settings.Backups.RecoveryKeyDescription" xml:space="preserve">
     <value>Samostatný klíč, který umožňuje obnovit zálohu bez vlastního šifrovacího klíče této instalace.</value>
@@ -17377,6 +17389,9 @@ Tato přenosná kopie se neaktualizuje sama. Stáhněte přenosný ZIP z webu Ma
   </data>
   <data name="Settings.Backups.RestoreConfirmMessage" xml:space="preserve">
     <value>Tímto se vybraná data na této instalaci přepíší daty ze zálohy. Tuto akci nelze vrátit zpět.</value>
+  </data>
+  <data name="Settings.Backups.RestoreSignsOut" xml:space="preserve">
+    <value>Po obnovení budou všechna zařízení a prohlížeče odhlášeny. Přihlaste se znovu uživatelským jménem a heslem ze zálohy.</value>
   </data>
   <data name="Settings.Backups.RevealConfirmHeading" xml:space="preserve">
     <value>Zobrazit obnovovací klíč?</value>

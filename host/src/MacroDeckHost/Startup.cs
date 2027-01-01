@@ -12,6 +12,7 @@ using MacroDeckHost.Application.Batteries;
 using MacroDeckHost.Application.ColorPalette;
 using MacroDeckHost.Application.Feedback;
 using MacroDeckHost.Application.Messaging;
+using System.Globalization;
 using System.Text.Json.Serialization;
 using System.Threading.RateLimiting;
 using MacroDeck.Localization;
@@ -467,6 +468,7 @@ public class Startup
 		services.AddScoped<INetworkRestartNotifier, NetworkRestartNotifier>();
 		services.AddScoped<IPublicListenerUnavailableNotifier, PublicListenerUnavailableNotifier>();
 		services.AddScoped<IRestoreFailureNotifier, RestoreFailureNotifier>();
+		services.AddScoped<IRecoveryKeyChangeNotifier, RecoveryKeyChangeNotifier>();
 		services.AddSingleton<IFontCatalog>(sp => new SkiaFontCatalog(sp.GetRequiredService<IMacroDeckPaths>()));
 		services.AddSingleton<IUserFontLibrary, FileSystemUserFontLibrary>();
 		services.AddSingleton<IThemeImageProcessor, ImageSharpThemeImageProcessor>();
@@ -1301,7 +1303,7 @@ public class Startup
 			.AddHttpMessageHandler<PlatformAccessTokenHandler>();
 	}
 
-	private static void SeedDeviceSessions(IServiceProvider services)
+	private static void SeedSessions(IServiceProvider services)
 	{
 		if (KeyRingStartupState.IsLocked)
 		{
@@ -1314,6 +1316,18 @@ public class Startup
 			.GetAwaiter()
 			.GetResult();
 		services.GetRequiredService<DeviceSessionGuard>().Seed(devices);
+
+		var sessionsEndedAt = scope.ServiceProvider.GetRequiredService<IAppPreferenceRepository>()
+			.GetByKey(AppPreferenceService.SessionsEndedAtKey)
+			.GetAwaiter()
+			.GetResult();
+		if (DateTime.TryParse(sessionsEndedAt?.Value,
+			CultureInfo.InvariantCulture,
+			DateTimeStyles.RoundtripKind,
+			out var endedAt))
+		{
+			services.GetRequiredService<AccessTokenCutoff>().Set(endedAt);
+		}
 	}
 
 	public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
@@ -1329,7 +1343,7 @@ public class Startup
 
 		// Seeded here rather than from a hosted service: those start after the server is already
 		// listening, and an unseeded guard refuses every device token it does not know yet.
-		SeedDeviceSessions(services);
+		SeedSessions(services);
 
 		app.UseExceptionHandler();
 

@@ -277,7 +277,9 @@ internal sealed class InMemoryDeviceRepository : IDeviceRepository
 
 	public Task<IReadOnlyList<DeviceEntity>> GetStale(DateTime lastSeenBefore)
 	{
-		return Task.FromResult<IReadOnlyList<DeviceEntity>>(Devices.Where(d => d.LastSeenAt < lastSeenBefore).ToList());
+		return Task.FromResult<IReadOnlyList<DeviceEntity>>(Devices.Where(d => d.LastSeenAt < lastSeenBefore
+				&& (d.SessionsRevokedAt is null || d.SessionsRevokedAt < lastSeenBefore))
+			.ToList());
 	}
 
 	public Task DeleteMany(IReadOnlyCollection<Guid> ids)

@@ -937,7 +937,7 @@
     <value>スケジュール</value>
   </data>
   <data name="Backup.Warning.AccountsWithoutIntegrations" xml:space="preserve">
-    <value>アカウントとデバイスは、連携とシークレットなしで復元されます。バックアップが別のコンピューターで作成された場合や古い場合は、全員がサインアウトされ、デバイスの再ペアリングが必要になります。</value>
+    <value>アカウントとデバイスは、連携とシークレットなしで復元されます。バックアップが別のコンピューターで作成された場合や古い場合は、デバイスの再ペアリングが必要になります。</value>
   </data>
   <data name="Backup.Warning.AccountsWithoutProfiles" xml:space="preserve">
     <value>アカウントとデバイスは、プロファイルなしで復元されます。存在しなくなったスタートアッププロファイルを指しているデバイスは、既定に戻ります。</value>
@@ -15846,6 +15846,12 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
     <value>バックアップは保存されましたが、{count} 件のファイルを読み取れなかったため、バックアップに含まれていません。対象のファイルを使用しているプログラムを閉じてから、もう一度バックアップを作成してください。</value>
     <comment>[plural]</comment>
   </data>
+  <data name="Notifications.Backup.RecoveryKeyChanged" xml:space="preserve">
+    <value>回復キーが変わりました</value>
+  </data>
+  <data name="Notifications.Backup.RecoveryKeyChangedMessage" xml:space="preserve">
+    <value>復元したバックアップによって別の回復キーに変わりました。Macro Deck を実行しているコンピューターのアプリでバックアップ設定を開き、新しいキーを作成するか、このキーを使い続けてください。</value>
+  </data>
   <data name="Notifications.Backup.RestoreFailed" xml:space="preserve">
     <value>復元に失敗しました</value>
   </data>
@@ -17270,6 +17276,9 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
   <data name="Settings.Backups.KeepLatestLabel" xml:space="preserve">
     <value>最新を保持</value>
   </data>
+  <data name="Settings.Backups.KeepRecoveryKeyButton" xml:space="preserve">
+    <value>このキーを使い続ける</value>
+  </data>
   <data name="Settings.Backups.ListLoading" xml:space="preserve">
     <value>バックアップを読み込んでいます...</value>
   </data>
@@ -17315,6 +17324,9 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
   </data>
   <data name="Settings.Backups.PreviousPage" xml:space="preserve">
     <value>前へ</value>
+  </data>
+  <data name="Settings.Backups.RecoveryKeyChangedWarning" xml:space="preserve">
+    <value>復元したバックアップによって別の回復キーに変わり、新しいバックアップはそのキーを使用します。最後に保存したキーでは開けません。新しい回復キーを作成するか、このキーを保存済みの場合はそのまま使用してください。</value>
   </data>
   <data name="Settings.Backups.RecoveryKeyDescription" xml:space="preserve">
     <value>このインストールの暗号化キーがなくても、バックアップを復元できる別のキーです。</value>
@@ -17378,6 +17390,9 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
   </data>
   <data name="Settings.Backups.RestoreConfirmMessage" xml:space="preserve">
     <value>選択したデータを、バックアップの内容でこのインストールに上書きします。この操作は取り消せません。</value>
+  </data>
+  <data name="Settings.Backups.RestoreSignsOut" xml:space="preserve">
+    <value>復元後、すべてのデバイスとブラウザーがサインアウトされます。バックアップのユーザー名とパスワードでもう一度サインインしてください。</value>
   </data>
   <data name="Settings.Backups.RevealConfirmHeading" xml:space="preserve">
     <value>回復キーを表示しますか？</value>

@@ -8,6 +8,7 @@ import {
   openDesktop,
   openDesktopBackups,
   restoreDesktopBackup,
+  signInWebClient,
   webDeck,
 } from './support/pages.js';
 
@@ -38,7 +39,7 @@ async function createBackup(api) {
 async function waitUntilOnline(api, deviceId) {
   await expect.poll(async () => (await api.devices()).find(device => device.id === deviceId)?.online ?? false, {
     timeout: 60_000,
-    message: 'the paired Web Client reconnects on its own',
+    message: 'the paired Web Client is online again',
   }).toBe(true);
 }
 
@@ -51,9 +52,9 @@ async function restore(api, host, backupId, components) {
   await host.waitForRestart(starts);
 }
 
-// E2E-BAK-01: a restore and its restart bring deleted data back, a partial restore keeps the account
-// and paired devices, and neither leaves a failed restore behind in the data directory.
-test('a full restore brings deleted data back and keeps the paired Web Client signed in', async ({ page, browser, api, host }) => {
+// E2E-BAK-01: a full restore brings deleted data back and asks every client to sign in again, a partial
+// one keeps clients signed in, and neither leaves a failed restore behind in the data directory.
+test('a full restore brings deleted data back and asks the paired Web Client to sign in again', async ({ page, browser, api, host }) => {
   test.setTimeout(240_000);
   // A profile of its own to keep, so deleting the backed-up one is never refused as the last one.
   await api.profile('E2E Keeper');
@@ -77,8 +78,9 @@ test('a full restore brings deleted data back and keeps the paired Web Client si
   expect(await api.variableValue('e2e_backed_up')).toBe('keep me');
   expect(failedLeftovers(host.dataDir)).toEqual([]);
 
+  await expect(web.page.getByText('Sign in to continue')).toBeVisible({ timeout: 60_000 });
+  await signInWebClient(web.page);
   await waitUntilOnline(api, web.device.id);
-  await expect(web.page.getByText('Sign in to continue')).toHaveCount(0);
   await api.openProfileOnDevice(web.device.id, profile.id);
   await expect(webDeck(web.page)).toBeVisible();
   await expectLivePush(web.page, api, button.id, undefined, 30_000);

@@ -25,6 +25,7 @@ public class DeviceServiceTests
 	private InMemoryRefreshTokenRepository _tokens = null!;
 	private DeviceConnectionTracker _tracker = null!;
 	private DeviceSessionGuard _sessionGuard = null!;
+	private AccessTokenCutoff _cutoff = null!;
 	private RecordingUiTransport _transport = null!;
 	private RecordingMediator _mediator = null!;
 	private ManualTimeProvider _time = null!;
@@ -52,6 +53,7 @@ public class DeviceServiceTests
 		_providerPresence = new ProviderDevicePresenceTracker();
 		_readiness.MarkCachesReady();
 		_readiness.MarkVariablesReady();
+		_cutoff = new AccessTokenCutoff();
 		_service = new DeviceService(_devices,
 			_tokens,
 			_tracker,
@@ -64,7 +66,8 @@ public class DeviceServiceTests
 			_providerPresence,
 			new FakeIntegrationRegistry(),
 			TestScreenSaverProviders.Registry(),
-			_sessionGuard);
+			_sessionGuard,
+			_cutoff);
 	}
 
 	private ClaimsPrincipal TokenFor(Guid deviceId)
@@ -600,7 +603,8 @@ public class DeviceServiceTests
 			_providerPresence,
 			new FakeIntegrationRegistry(),
 			TestScreenSaverProviders.Registry(),
-			_sessionGuard);
+			_sessionGuard,
+			_cutoff);
 
 		var result = await notReadyService.ResolveStartupProfileId(device.Id);
 
@@ -758,6 +762,32 @@ public class DeviceServiceTests
 				Is.False);
 			Assert.That(_sessionGuard.Rejects(TokenFor(device.Id)), Is.True);
 			Assert.That(_sessionGuard.Rejects(TokenFor(other.Id)), Is.False);
+		});
+	}
+
+	[TestCase(true)]
+	[TestCase(false)]
+	public async Task Signing_out_ends_tokens_issued_while_the_last_end_of_sessions_was_ahead_of_the_clock(
+		bool deviceWasThere)
+	{
+		var device = await SeedDevice(true);
+		var ahead = _time.GetUtcNow().UtcDateTime.AddHours(2);
+		_cutoff.Set(ahead);
+		_sessionGuard.Track(device.Id, deviceWasThere ? ahead : null);
+		var issuedAt = _sessionGuard.IssuedAtFor(device.Id, _cutoff.IssuedAtFor(_time.GetUtcNow().UtcDateTime));
+		var token = new ClaimsPrincipal(new ClaimsIdentity([
+			new Claim(AuthDefaults.DeviceClaim, device.Id.ToString()),
+			new Claim(AccessTokenIssuedAt.Claim,
+				AccessTokenIssuedAt.UnixSeconds(issuedAt).ToString(CultureInfo.InvariantCulture))
+		]));
+		var rejectedBefore = _sessionGuard.Rejects(token);
+
+		await _service.LogoutDevice(device.Id);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(rejectedBefore, Is.False);
+			Assert.That(_sessionGuard.Rejects(token), Is.True);
 		});
 	}
 

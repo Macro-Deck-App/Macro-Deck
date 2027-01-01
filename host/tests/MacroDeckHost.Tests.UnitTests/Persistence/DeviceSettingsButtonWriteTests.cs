@@ -149,6 +149,7 @@ public class DeviceSettingsButtonWriteTests
 			new ProviderDevicePresenceTracker(),
 			new FakeIntegrationRegistry(),
 			TestScreenSaverProviders.Registry(),
-			new DeviceSessionGuard());
+			new DeviceSessionGuard(),
+			new AccessTokenCutoff());
 	}
 }

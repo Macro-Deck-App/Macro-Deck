@@ -937,7 +937,7 @@
     <value>शेड्यूल किया गया</value>
   </data>
   <data name="Backup.Warning.AccountsWithoutIntegrations" xml:space="preserve">
-    <value>खाते और डिवाइस बिना एकीकरण और सीक्रेट के पुनर्स्थापित होते हैं। अगर बैकअप किसी दूसरे कंप्यूटर पर या कुछ समय पहले बनाया गया था, तो सभी साइन आउट हो जाएँगे और डिवाइस को फिर से पेयर करना होगा।</value>
+    <value>खाते और डिवाइस बिना एकीकरण और सीक्रेट के पुनर्स्थापित होते हैं। अगर बैकअप किसी दूसरे कंप्यूटर पर या कुछ समय पहले बनाया गया था, तो डिवाइस को फिर से पेयर करना होगा।</value>
   </data>
   <data name="Backup.Warning.AccountsWithoutProfiles" xml:space="preserve">
     <value>खाते और डिवाइस बिना प्रोफ़ाइल के पुनर्स्थापित होते हैं। जो डिवाइस किसी ऐसी स्टार्टअप प्रोफ़ाइल की ओर इशारा करता है जो अब मौजूद नहीं है, वह डिफ़ॉल्ट पर लौट जाता है।</value>
@@ -15846,6 +15846,12 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
     <value>बैकअप सहेज लिया गया, लेकिन कुछ फ़ाइलें पढ़ी नहीं जा सकीं और इसमें शामिल नहीं हैं (संख्या: {count})। उन्हें उपयोग कर रहे प्रोग्राम बंद करें, फिर बैकअप दोबारा बनाएं।</value>
     <comment>[plural]</comment>
   </data>
+  <data name="Notifications.Backup.RecoveryKeyChanged" xml:space="preserve">
+    <value>रिकवरी कुंजी बदल गई</value>
+  </data>
+  <data name="Notifications.Backup.RecoveryKeyChangedMessage" xml:space="preserve">
+    <value>पुनर्स्थापित बैकअप अपने साथ दूसरी रिकवरी कुंजी लाया है। नई कुंजी बनाने या इसे बनाए रखने के लिए, जिस कंप्यूटर पर Macro Deck चल रहा है, उस पर Macro Deck ऐप में बैकअप सेटिंग खोलें।</value>
+  </data>
   <data name="Notifications.Backup.RestoreFailed" xml:space="preserve">
     <value>पुनर्स्थापना विफल रही</value>
   </data>
@@ -17270,6 +17276,9 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
   <data name="Settings.Backups.KeepLatestLabel" xml:space="preserve">
     <value>नवीनतम रखें</value>
   </data>
+  <data name="Settings.Backups.KeepRecoveryKeyButton" xml:space="preserve">
+    <value>यह कुंजी बनाए रखें</value>
+  </data>
   <data name="Settings.Backups.ListLoading" xml:space="preserve">
     <value>बैकअप लोड हो रहे हैं...</value>
   </data>
@@ -17315,6 +17324,9 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
   </data>
   <data name="Settings.Backups.PreviousPage" xml:space="preserve">
     <value>पिछला</value>
+  </data>
+  <data name="Settings.Backups.RecoveryKeyChangedWarning" xml:space="preserve">
+    <value>पुनर्स्थापित बैकअप अपने साथ दूसरी रिकवरी कुंजी लाया है और नए बैकअप उसी का उपयोग करते हैं। आपकी पिछली सहेजी गई कुंजी उन्हें नहीं खोलती। नई रिकवरी कुंजी बनाएं, या अगर आपने यह कुंजी सहेजी है तो इसे बनाए रखें।</value>
   </data>
   <data name="Settings.Backups.RecoveryKeyDescription" xml:space="preserve">
     <value>एक अलग कुंजी जो इस इंस्टॉलेशन की अपनी एन्क्रिप्शन कुंजी के बिना बैकअप पुनर्स्थापित करने देती है।</value>
@@ -17378,6 +17390,9 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
   </data>
   <data name="Settings.Backups.RestoreConfirmMessage" xml:space="preserve">
     <value>यह चुने गए डेटा को इस इंस्टॉलेशन पर बैकअप की सामग्री से बदल देगा। इसे वापस नहीं लाया जा सकता।</value>
+  </data>
+  <data name="Settings.Backups.RestoreSignsOut" xml:space="preserve">
+    <value>पुनर्स्थापना के बाद सभी डिवाइस और ब्राउज़र साइन आउट हो जाते हैं। बैकअप के उपयोगकर्ता नाम और पासवर्ड से फिर से साइन इन करें।</value>
   </data>
   <data name="Settings.Backups.RevealConfirmHeading" xml:space="preserve">
     <value>रिकवरी कुंजी दिखाएं?</value>

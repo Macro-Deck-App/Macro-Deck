@@ -1,8 +1,10 @@
+using System.Globalization;
 using System.Security.Cryptography;
 using System.Text.Json;
 using MacroDeckHost.Application.Backups;
 using MacroDeckHost.Application.Paths;
 using MacroDeckHost.Application.Services;
+using MacroDeckHost.Domain.Enums;
 using MacroDeckHost.Infrastructure.Mcp;
 using MacroDeckHost.Infrastructure.Persistence;
 using Microsoft.Data.Sqlite;
@@ -256,6 +258,14 @@ public static class StagedRestoreApplier
 
 		foreach (var file in SelectedFiles(document))
 		{
+			// With the signing key of the backup its old access tokens would be valid again.
+			if (string.Equals(file.RelativePath,
+				BackupComponentGroups.AuthSigningKeyPath,
+				StringComparison.OrdinalIgnoreCase))
+			{
+				continue;
+			}
+
 			var staged = Path.Combine(document.ApplyDirectory, ToNativePath(file.RelativePath));
 			var target = Path.Combine(paths.DataRootDirectory, ToNativePath(file.RelativePath));
 
@@ -343,6 +353,11 @@ public static class StagedRestoreApplier
 				AdoptArchiveRecoveryKeyPointer(connection, transaction, localRecoveryKey);
 			}
 
+			if (document.Components.Contains(BackupComponentGroup.Accounts))
+			{
+				EndSessions(connection, transaction, DateTime.UtcNow);
+			}
+
 			transaction.Commit();
 		}
 		finally
@@ -380,6 +395,33 @@ public static class StagedRestoreApplier
 		Execute(connection,
 			$"INSERT INTO main.app_preference ({list}) SELECT {list} FROM backup.app_preference WHERE {match};",
 			transaction);
+	}
+
+	// Part of the table swap: a host that dies right after it must not start with the restored sessions.
+	private static void EndSessions(SqliteConnection connection, SqliteTransaction transaction, DateTime now)
+	{
+		Execute(connection, "DELETE FROM main.refresh_token;", transaction);
+
+		// This runs before the migrations, so a database from an older host may still lack the column.
+		if (ColumnsOf(connection, "main", "device").Contains("d_sessions_revoked_at"))
+		{
+			using var devices = connection.CreateCommand();
+			devices.Transaction = transaction;
+			devices.CommandText = "UPDATE main.device SET d_sessions_revoked_at = $now;";
+			devices.Parameters.AddWithValue("$now", now);
+			devices.ExecuteNonQuery();
+		}
+
+		using var cutoff = connection.CreateCommand();
+		cutoff.Transaction = transaction;
+		cutoff.CommandText =
+			"INSERT INTO main.app_preference (ap_key, ap_value, ap_created_at, ap_updated_at) "
+			+ "VALUES ($key, $value, $now, $now) "
+			+ "ON CONFLICT (ap_key) DO UPDATE SET ap_value = excluded.ap_value, ap_updated_at = excluded.ap_updated_at;";
+		cutoff.Parameters.AddWithValue("$key", AppPreferenceService.SessionsEndedAtKey);
+		cutoff.Parameters.AddWithValue("$value", now.ToString("O", CultureInfo.InvariantCulture));
+		cutoff.Parameters.AddWithValue("$now", now);
+		cutoff.ExecuteNonQuery();
 	}
 
 	private static bool Same((string Pointer, string Value)? archive, (string Pointer, string Value)? local)
@@ -444,7 +486,7 @@ public static class StagedRestoreApplier
 
 	private static IEnumerable<string> CurrentFilesOwnedBy(
 		IMacroDeckPaths paths,
-		HashSet<Domain.Enums.BackupComponentGroup> selected,
+		HashSet<BackupComponentGroup> selected,
 		PendingRestoreDocument document)
 	{
 		var archived = document.Files.Select(file => file.RelativePath).ToHashSet(StringComparer.OrdinalIgnoreCase);
@@ -634,7 +676,7 @@ public static class StagedRestoreApplier
 		{
 			var failed = document.StagingDirectory
 				+ ".failed-"
-				+ DateTime.UtcNow.ToString("yyyyMMddTHHmmssZ", System.Globalization.CultureInfo.InvariantCulture);
+				+ DateTime.UtcNow.ToString("yyyyMMddTHHmmssZ", CultureInfo.InvariantCulture);
 			try
 			{
 				Directory.Move(document.StagingDirectory, failed);

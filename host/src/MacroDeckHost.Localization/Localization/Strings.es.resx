@@ -938,7 +938,7 @@
     <value>Programada</value>
   </data>
   <data name="Backup.Warning.AccountsWithoutIntegrations" xml:space="preserve">
-    <value>Las cuentas y dispositivos se restauran sin integraciones ni secretos. Si la copia de seguridad se hizo en otro equipo o hace tiempo, se cerrará la sesión de todos y habrá que volver a emparejar los dispositivos.</value>
+    <value>Las cuentas y dispositivos se restauran sin integraciones ni secretos. Si la copia de seguridad se hizo en otro equipo o hace tiempo, habrá que volver a emparejar los dispositivos.</value>
   </data>
   <data name="Backup.Warning.AccountsWithoutProfiles" xml:space="preserve">
     <value>Las cuentas y dispositivos se restauran sin perfiles. Un dispositivo que apunte a un perfil de inicio que ya no existe recurrirá al predeterminado.</value>
@@ -15845,6 +15845,12 @@ Esta copia portátil no se actualiza sola. Descarga el ZIP portátil desde el si
     <value>La copia de seguridad se guardó, pero no se pudieron leer {count} archivos y faltan en ella. Cierra los programas que los estén usando y vuelve a crear la copia de seguridad.</value>
     <comment>[plural]</comment>
   </data>
+  <data name="Notifications.Backup.RecoveryKeyChanged" xml:space="preserve">
+    <value>La clave de recuperación ha cambiado</value>
+  </data>
+  <data name="Notifications.Backup.RecoveryKeyChangedMessage" xml:space="preserve">
+    <value>Una copia de seguridad restaurada ha traído otra clave de recuperación. Abre los ajustes de copias de seguridad en la app Macro Deck del equipo en el que se ejecuta para crear una clave nueva o conservar esta.</value>
+  </data>
   <data name="Notifications.Backup.RestoreFailed" xml:space="preserve">
     <value>Error en la restauración</value>
   </data>
@@ -17269,6 +17275,9 @@ Esta copia portátil no se actualiza sola. Descarga el ZIP portátil desde el si
   <data name="Settings.Backups.KeepLatestLabel" xml:space="preserve">
     <value>Conservar las más recientes</value>
   </data>
+  <data name="Settings.Backups.KeepRecoveryKeyButton" xml:space="preserve">
+    <value>Conservar esta clave</value>
+  </data>
   <data name="Settings.Backups.ListLoading" xml:space="preserve">
     <value>Cargando copias de seguridad...</value>
   </data>
@@ -17314,6 +17323,9 @@ Esta copia portátil no se actualiza sola. Descarga el ZIP portátil desde el si
   </data>
   <data name="Settings.Backups.PreviousPage" xml:space="preserve">
     <value>Anterior</value>
+  </data>
+  <data name="Settings.Backups.RecoveryKeyChangedWarning" xml:space="preserve">
+    <value>Una copia de seguridad restaurada ha traído otra clave de recuperación y las nuevas copias usan esa clave. La última clave que guardaste no las abre. Crea una nueva clave de recuperación o conserva esta si la tienes guardada.</value>
   </data>
   <data name="Settings.Backups.RecoveryKeyDescription" xml:space="preserve">
     <value>Una clave independiente que permite restaurar una copia de seguridad sin la clave de cifrado propia de esta instalación.</value>
@@ -17377,6 +17389,9 @@ Esta copia portátil no se actualiza sola. Descarga el ZIP portátil desde el si
   </data>
   <data name="Settings.Backups.RestoreConfirmMessage" xml:space="preserve">
     <value>Esto sobrescribe los datos seleccionados de esta instalación con los de la copia de seguridad. Esta acción no se puede deshacer.</value>
+  </data>
+  <data name="Settings.Backups.RestoreSignsOut" xml:space="preserve">
+    <value>Después de la restauración se cierra la sesión en todos los dispositivos y navegadores. Vuelve a iniciar sesión con el nombre de usuario y la contraseña de la copia de seguridad.</value>
   </data>
   <data name="Settings.Backups.RevealConfirmHeading" xml:space="preserve">
     <value>¿Mostrar clave de recuperación?</value>

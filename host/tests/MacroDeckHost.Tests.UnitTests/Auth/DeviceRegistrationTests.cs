@@ -36,7 +36,8 @@ public class DeviceRegistrationTests
 			new ProviderDevicePresenceTracker(),
 			new FakeIntegrationRegistry(),
 			TestScreenSaverProviders.Registry(),
-			new DeviceSessionGuard());
+			new DeviceSessionGuard(),
+			new AccessTokenCutoff());
 	}
 
 	private static StartupReadiness CompletedStartupReadiness()

@@ -33,6 +33,7 @@ public class DeviceService : IDeviceService
 	private readonly IIntegrationRegistry _integrationRegistry;
 	private readonly IScreenSaverRegistry _screenSavers;
 	private readonly DeviceSessionGuard _sessionGuard;
+	private readonly AccessTokenCutoff _accessTokenCutoff;
 
 	public DeviceService(
 		IDeviceRepository deviceRepository,
@@ -47,7 +48,8 @@ public class DeviceService : IDeviceService
 		ProviderDevicePresenceTracker providerPresence,
 		IIntegrationRegistry integrationRegistry,
 		IScreenSaverRegistry screenSavers,
-		DeviceSessionGuard sessionGuard)
+		DeviceSessionGuard sessionGuard,
+		AccessTokenCutoff accessTokenCutoff)
 	{
 		_deviceRepository = deviceRepository;
 		_refreshTokenRepository = refreshTokenRepository;
@@ -62,6 +64,7 @@ public class DeviceService : IDeviceService
 		_integrationRegistry = integrationRegistry;
 		_screenSavers = screenSavers;
 		_sessionGuard = sessionGuard;
+		_accessTokenCutoff = accessTokenCutoff;
 	}
 
 	public async Task<DeviceRegistrationResult> RegisterOrReuse(DeviceRegistration registration, DateTime now)
@@ -408,9 +411,11 @@ public class DeviceService : IDeviceService
 
 	private async Task RevokeDeviceSessions(DeviceEntity device, DateTime now)
 	{
-		device.SessionsRevokedAt = now;
+		// A restore can leave an end of sessions ahead of the clock, and tokens issued since carry a later time.
+		var revokedAt = _sessionGuard.IssuedAtFor(device.Id, _accessTokenCutoff.IssuedAtFor(now));
+		device.SessionsRevokedAt = revokedAt;
 		await _deviceRepository.Update(device);
-		_sessionGuard.Revoke(device.Id, now);
+		_sessionGuard.Revoke(device.Id, revokedAt);
 	}
 
 	public async Task<Result<DeviceError>> RemoveDevice(Guid id)

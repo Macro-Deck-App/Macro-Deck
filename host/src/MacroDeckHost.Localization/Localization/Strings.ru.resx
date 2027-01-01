@@ -937,7 +937,7 @@
     <value>По расписанию</value>
   </data>
   <data name="Backup.Warning.AccountsWithoutIntegrations" xml:space="preserve">
-    <value>Учётные записи и устройства восстанавливаются без интеграций и секретов. Если резервная копия создана на другом компьютере или давно, все сеансы будут завершены, а устройства придётся сопрячь заново.</value>
+    <value>Учётные записи и устройства восстанавливаются без интеграций и секретов. Если резервная копия создана на другом компьютере или давно, устройства придётся сопрячь заново.</value>
   </data>
   <data name="Backup.Warning.AccountsWithoutProfiles" xml:space="preserve">
     <value>Учётные записи и устройства восстанавливаются без профилей. Устройство, которое ссылается на несуществующий стартовый профиль, будет использовать профиль по умолчанию.</value>
@@ -15846,6 +15846,12 @@ Macro Deck установлен из репозитория APT, поэтому 
     <value>Резервная копия сохранена, но в ней отсутствуют файлы, которые не удалось прочитать (файлов: {count}). Закройте программы, которые их используют, и создайте резервную копию заново.</value>
     <comment>[plural]</comment>
   </data>
+  <data name="Notifications.Backup.RecoveryKeyChanged" xml:space="preserve">
+    <value>Ключ восстановления изменён</value>
+  </data>
+  <data name="Notifications.Backup.RecoveryKeyChangedMessage" xml:space="preserve">
+    <value>Восстановленная резервная копия принесла другой ключ восстановления. Откройте настройки резервного копирования в приложении Macro Deck на компьютере, где оно работает, чтобы создать новый ключ или оставить этот.</value>
+  </data>
   <data name="Notifications.Backup.RestoreFailed" xml:space="preserve">
     <value>Не удалось выполнить восстановление</value>
   </data>
@@ -17270,6 +17276,9 @@ Macro Deck установлен из репозитория APT, поэтому 
   <data name="Settings.Backups.KeepLatestLabel" xml:space="preserve">
     <value>Хранить последние</value>
   </data>
+  <data name="Settings.Backups.KeepRecoveryKeyButton" xml:space="preserve">
+    <value>Оставить этот ключ</value>
+  </data>
   <data name="Settings.Backups.ListLoading" xml:space="preserve">
     <value>Загрузка резервных копий...</value>
   </data>
@@ -17315,6 +17324,9 @@ Macro Deck установлен из репозитория APT, поэтому 
   </data>
   <data name="Settings.Backups.PreviousPage" xml:space="preserve">
     <value>Назад</value>
+  </data>
+  <data name="Settings.Backups.RecoveryKeyChangedWarning" xml:space="preserve">
+    <value>Восстановленная резервная копия принесла другой ключ восстановления, и новые резервные копии используют его. Последний сохранённый ключ их не откроет. Создайте новый ключ восстановления или оставьте этот, если он у вас сохранён.</value>
   </data>
   <data name="Settings.Backups.RecoveryKeyDescription" xml:space="preserve">
     <value>Отдельный ключ, который позволяет восстановить резервную копию без собственного ключа шифрования этой установки.</value>
@@ -17378,6 +17390,9 @@ Macro Deck установлен из репозитория APT, поэтому 
   </data>
   <data name="Settings.Backups.RestoreConfirmMessage" xml:space="preserve">
     <value>Выбранные данные на этой установке будут перезаписаны содержимым резервной копии. Это нельзя отменить.</value>
+  </data>
+  <data name="Settings.Backups.RestoreSignsOut" xml:space="preserve">
+    <value>После восстановления будут завершены сеансы на всех устройствах и во всех браузерах. Войдите снова с именем пользователя и паролем из резервной копии.</value>
   </data>
   <data name="Settings.Backups.RevealConfirmHeading" xml:space="preserve">
     <value>Показать ключ восстановления?</value>

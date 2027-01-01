@@ -937,7 +937,7 @@
     <value>Scheduled</value>
   </data>
   <data name="Backup.Warning.AccountsWithoutIntegrations" xml:space="preserve">
-    <value>Accounts and devices are restored without integrations and secrets. If the backup was made on another computer or some time ago, everyone is signed out and devices have to be paired again.</value>
+    <value>Accounts and devices are restored without integrations and secrets. If the backup was made on another computer or some time ago, devices have to be paired again.</value>
   </data>
   <data name="Backup.Warning.AccountsWithoutProfiles" xml:space="preserve">
     <value>Accounts and devices are restored without profiles. A device pointing at a startup profile that no longer exists falls back to the default.</value>
@@ -15852,6 +15852,12 @@ This portable copy does not update itself. Download the portable ZIP from the Ma
     <value>The backup was saved, but {count} files could not be read and are missing from it. Close any programs that are using them, then create the backup again.</value>
     <comment>[plural]</comment>
   </data>
+  <data name="Notifications.Backup.RecoveryKeyChanged" xml:space="preserve">
+    <value>Recovery key changed</value>
+  </data>
+  <data name="Notifications.Backup.RecoveryKeyChangedMessage" xml:space="preserve">
+    <value>A restored backup brought another recovery key with it. Open the backup settings in the Macro Deck app on the computer it runs on to create a new key or keep this one.</value>
+  </data>
   <data name="Notifications.Backup.RestoreFailed" xml:space="preserve">
     <value>Restore failed</value>
   </data>
@@ -17277,6 +17283,9 @@ This portable copy does not update itself. Download the portable ZIP from the Ma
   <data name="Settings.Backups.KeepLatestLabel" xml:space="preserve">
     <value>Keep latest</value>
   </data>
+  <data name="Settings.Backups.KeepRecoveryKeyButton" xml:space="preserve">
+    <value>Keep this key</value>
+  </data>
   <data name="Settings.Backups.ListLoading" xml:space="preserve">
     <value>Loading backups...</value>
   </data>
@@ -17322,6 +17331,9 @@ This portable copy does not update itself. Download the portable ZIP from the Ma
   </data>
   <data name="Settings.Backups.PreviousPage" xml:space="preserve">
     <value>Previous</value>
+  </data>
+  <data name="Settings.Backups.RecoveryKeyChangedWarning" xml:space="preserve">
+    <value>A restored backup brought another recovery key with it, and new backups use that key. The key you saved last does not open them. Create a new recovery key, or keep this one if you have saved it.</value>
   </data>
   <data name="Settings.Backups.RecoveryKeyDescription" xml:space="preserve">
     <value>A separate key that lets a backup be restored without this installation's own encryption key.</value>
@@ -17385,6 +17397,9 @@ This portable copy does not update itself. Download the portable ZIP from the Ma
   </data>
   <data name="Settings.Backups.RestoreConfirmMessage" xml:space="preserve">
     <value>This overwrites the selected data on this installation with what's in the backup. This can't be undone.</value>
+  </data>
+  <data name="Settings.Backups.RestoreSignsOut" xml:space="preserve">
+    <value>Every device and browser is signed out after the restore. Sign in again with the username and password from the backup.</value>
   </data>
   <data name="Settings.Backups.RevealConfirmHeading" xml:space="preserve">
     <value>Show recovery key?</value>

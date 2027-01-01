@@ -1,4 +1,5 @@
 using MacroDeckHost.Application.Backups;
+using MacroDeckHost.Application.Notifications;
 using MacroDeckHost.Application.Ui.Transport;
 using MacroDeckHost.Application.Ui.Transport.Messages.Backups;
 using MacroDeckHost.Domain.Enums;
@@ -9,10 +10,14 @@ public sealed class RegenerateBackupRecoveryKeyRequestMessageHandler
 	: IUiTransportMessageHandler<RegenerateBackupRecoveryKeyRequest, BackupRecoveryKeyResponse>
 {
 	private readonly IBackupRecoveryKeyService _recoveryKeyService;
+	private readonly IUserNotificationStore _notifications;
 
-	public RegenerateBackupRecoveryKeyRequestMessageHandler(IBackupRecoveryKeyService recoveryKeyService)
+	public RegenerateBackupRecoveryKeyRequestMessageHandler(
+		IBackupRecoveryKeyService recoveryKeyService,
+		IUserNotificationStore notifications)
 	{
 		_recoveryKeyService = recoveryKeyService;
+		_notifications = notifications;
 	}
 
 	public async ValueTask<BackupRecoveryKeyResponse> Handle(
@@ -31,6 +36,8 @@ public sealed class RegenerateBackupRecoveryKeyRequestMessageHandler
 		{
 			return BackupDtoMapper.ToRecoveryKeyFailure(regenerated.Error!.Value, regenerated.ErrorMessage);
 		}
+
+		_notifications.DismissByKey(RecoveryKeyChangeNotifier.DedupeKey);
 
 		var state = await _recoveryKeyService.GetState(cancellationToken);
 		return BackupDtoMapper.ToRecoveryKeyResponse(state, regenerated.Data);

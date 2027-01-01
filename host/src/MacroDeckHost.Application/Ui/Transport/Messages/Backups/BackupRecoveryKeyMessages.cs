@@ -11,6 +11,8 @@ public sealed class GetBackupRecoveryKeyStateResponse
 	public DateTimeOffset? CreatedAt { get; set; }
 
 	public DateTimeOffset? ExportedAt { get; set; }
+
+	public bool ChangedByRestore { get; set; }
 }
 
 public sealed class CreateBackupRecoveryKeyRequest
@@ -19,6 +21,8 @@ public sealed class CreateBackupRecoveryKeyRequest
 }
 
 public sealed class AcknowledgeBackupRecoveryKeyRequest;
+
+public sealed class KeepBackupRecoveryKeyRequest;
 
 public sealed class RevealBackupRecoveryKeyRequest
 {
@@ -50,6 +54,8 @@ public sealed class BackupRecoveryKeyResponse
 	public DateTimeOffset? CreatedAt { get; set; }
 
 	public DateTimeOffset? ExportedAt { get; set; }
+
+	public bool ChangedByRestore { get; set; }
 
 	public string? Key { get; set; }
 }

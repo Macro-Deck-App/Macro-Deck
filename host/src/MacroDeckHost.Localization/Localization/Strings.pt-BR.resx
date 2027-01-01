@@ -937,7 +937,7 @@
     <value>Agendado</value>
   </data>
   <data name="Backup.Warning.AccountsWithoutIntegrations" xml:space="preserve">
-    <value>Contas e dispositivos são restaurados sem integrações e segredos. Se o backup foi feito em outro computador ou há algum tempo, todos serão desconectados e os dispositivos precisarão ser pareados novamente.</value>
+    <value>Contas e dispositivos são restaurados sem integrações e segredos. Se o backup foi feito em outro computador ou há algum tempo, os dispositivos precisarão ser pareados novamente.</value>
   </data>
   <data name="Backup.Warning.AccountsWithoutProfiles" xml:space="preserve">
     <value>Contas e dispositivos são restaurados sem perfis. Um dispositivo apontando para um perfil de inicialização que não existe mais volta para o padrão.</value>
@@ -15846,6 +15846,12 @@ Esta cópia portátil não se atualiza sozinha. Baixe o ZIP portátil no site do
     <value>O backup foi salvo, mas faltam nele arquivos que não puderam ser lidos (quantidade: {count}). Feche os programas que os estão usando e crie o backup novamente.</value>
     <comment>[plural]</comment>
   </data>
+  <data name="Notifications.Backup.RecoveryKeyChanged" xml:space="preserve">
+    <value>A chave de recuperação mudou</value>
+  </data>
+  <data name="Notifications.Backup.RecoveryKeyChangedMessage" xml:space="preserve">
+    <value>Um backup restaurado trouxe outra chave de recuperação. Abra as configurações de backup no aplicativo Macro Deck, no computador em que ele é executado, para criar uma nova chave ou manter esta.</value>
+  </data>
   <data name="Notifications.Backup.RestoreFailed" xml:space="preserve">
     <value>Falha na restauração</value>
   </data>
@@ -17270,6 +17276,9 @@ Esta cópia portátil não se atualiza sozinha. Baixe o ZIP portátil no site do
   <data name="Settings.Backups.KeepLatestLabel" xml:space="preserve">
     <value>Manter os mais recentes</value>
   </data>
+  <data name="Settings.Backups.KeepRecoveryKeyButton" xml:space="preserve">
+    <value>Manter esta chave</value>
+  </data>
   <data name="Settings.Backups.ListLoading" xml:space="preserve">
     <value>Carregando backups...</value>
   </data>
@@ -17315,6 +17324,9 @@ Esta cópia portátil não se atualiza sozinha. Baixe o ZIP portátil no site do
   </data>
   <data name="Settings.Backups.PreviousPage" xml:space="preserve">
     <value>Anterior</value>
+  </data>
+  <data name="Settings.Backups.RecoveryKeyChangedWarning" xml:space="preserve">
+    <value>Um backup restaurado trouxe outra chave de recuperação, e os novos backups usam essa chave. A última chave que você salvou não os abre. Crie uma nova chave de recuperação ou mantenha esta se ela estiver salva.</value>
   </data>
   <data name="Settings.Backups.RecoveryKeyDescription" xml:space="preserve">
     <value>Uma chave separada que permite restaurar um backup sem a chave de criptografia desta instalação.</value>
@@ -17378,6 +17390,9 @@ Esta cópia portátil não se atualiza sozinha. Baixe o ZIP portátil no site do
   </data>
   <data name="Settings.Backups.RestoreConfirmMessage" xml:space="preserve">
     <value>Isso sobrescreve os dados selecionados nesta instalação com o conteúdo do backup. Não é possível desfazer.</value>
+  </data>
+  <data name="Settings.Backups.RestoreSignsOut" xml:space="preserve">
+    <value>Após a restauração, todos os dispositivos e navegadores são desconectados. Entre novamente com o nome de usuário e a senha do backup.</value>
   </data>
   <data name="Settings.Backups.RevealConfirmHeading" xml:space="preserve">
     <value>Exibir chave de recuperação?</value>
