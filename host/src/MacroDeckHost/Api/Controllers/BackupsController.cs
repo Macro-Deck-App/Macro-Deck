@@ -38,6 +38,9 @@ public class BackupsController : ControllerBase
 	private readonly IUiTransportMessageHandler<RevealBackupRecoveryKeyRequest, BackupRecoveryKeyResponse>
 		_revealRecoveryKey;
 
+	private readonly IUiTransportMessageHandler<KeepBackupRecoveryKeyRequest, BackupRecoveryKeyResponse>
+		_keepRecoveryKey;
+
 	private readonly IUiTransportMessageHandler<RegenerateBackupRecoveryKeyRequest, BackupRecoveryKeyResponse>
 		_regenerateRecoveryKey;
 
@@ -73,6 +76,7 @@ public class BackupsController : ControllerBase
 			acknowledgeRecoveryKey,
 		IUiTransportMessageHandler<RevealBackupRecoveryKeyRequest, BackupRecoveryKeyResponse> revealRecoveryKey,
 		IUiTransportMessageHandler<RegenerateBackupRecoveryKeyRequest, BackupRecoveryKeyResponse> regenerateRecoveryKey,
+		IUiTransportMessageHandler<KeepBackupRecoveryKeyRequest, BackupRecoveryKeyResponse> keepRecoveryKey,
 		IUiTransportMessageHandler<GetBackupStatusRequest, GetBackupStatusResponse> getStatus,
 		IUiTransportMessageHandler<InspectBackupRequest, InspectBackupResponse> inspectBackup,
 		IUiTransportMessageHandler<PrepareRestoreRequest, PrepareRestoreResponse> prepareRestore,
@@ -97,6 +101,7 @@ public class BackupsController : ControllerBase
 		_acknowledgeRecoveryKey = acknowledgeRecoveryKey;
 		_revealRecoveryKey = revealRecoveryKey;
 		_regenerateRecoveryKey = regenerateRecoveryKey;
+		_keepRecoveryKey = keepRecoveryKey;
 		_getStatus = getStatus;
 		_inspectBackup = inspectBackup;
 		_prepareRestore = prepareRestore;
@@ -473,6 +478,17 @@ public class BackupsController : ControllerBase
 		}
 
 		return Ok(await _regenerateRecoveryKey.Handle(body, ct));
+	}
+
+	[HttpPost("recovery-key/keep")]
+	public async Task<IActionResult> KeepRecoveryKey(CancellationToken ct)
+	{
+		if (!LoopbackConnection.IsTrusted(HttpContext))
+		{
+			return NotFound();
+		}
+
+		return Ok(await _keepRecoveryKey.Handle(new KeepBackupRecoveryKeyRequest(), ct));
 	}
 
 	[HttpPost("before-host-update")]

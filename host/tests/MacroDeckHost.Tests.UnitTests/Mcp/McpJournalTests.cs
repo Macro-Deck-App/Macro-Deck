@@ -140,6 +140,13 @@ public class McpJournalTests
 			return _documents.TryGetValue(document, out var json) ? JsonSerializer.Deserialize<T>(json) : null;
 		}
 
+		public bool TryRead<T>(string document, out T? value)
+			where T : class
+		{
+			value = Read<T>(document);
+			return true;
+		}
+
 		public void Write<T>(string document, T value)
 			where T : class
 		{

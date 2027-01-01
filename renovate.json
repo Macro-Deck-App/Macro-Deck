@@ -15,6 +15,9 @@
   "prHourlyLimit": 0,
   "platformAutomerge": false,
   "branchPrefix": "chore/renovate-",
+  "gitIgnoredAuthors": [
+    "41898282+github-actions[bot]@users.noreply.github.com"
+  ],
   "lockFileMaintenance": {
     "enabled": true,
     "schedule": [
@@ -472,7 +475,7 @@
       "automerge": true
     },
     {
-      "description": "Lock file maintenance for every workspace and manager lands in one PR; this has to come after the file-scoped groups above so it overrides them. Merged by hand: it usually needs regenerated third-party notices.",
+      "description": "Lock file maintenance for every workspace and manager lands in one PR; this has to come after the file-scoped groups above so it overrides them. Merged by hand: it moves transitive packages past the minimum release age.",
       "matchUpdateTypes": [
         "lockFileMaintenance"
       ],

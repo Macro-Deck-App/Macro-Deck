@@ -4,9 +4,11 @@ using MacroDeck.Localization;
 using MacroDeckHost.Application.Actions;
 using MacroDeckHost.Application.Caching;
 using MacroDeckHost.Application.Integrations;
+using MacroDeckHost.Application.Mcp.Assets;
 using MacroDeckHost.Application.Secrets;
 using MacroDeckHost.Application.Secrets.Approvals;
 using MacroDeckHost.Application.Services;
+using MacroDeckHost.Application.Themes;
 using MacroDeckHost.Application.Triggers;
 using MacroDeckHost.Application.Ui.Transport;
 using MacroDeckHost.Application.Ui.Transport.Messages;
@@ -21,6 +23,7 @@ using MacroDeckHost.Application.Widgets;
 using MacroDeckHost.Domain.Entities;
 using MacroDeckHost.Domain.Widgets;
 using Microsoft.Extensions.DependencyInjection;
+using static MacroDeckHost.Application.Mcp.McpChangeData;
 
 namespace MacroDeckHost.Application.Mcp;
 
@@ -31,12 +34,12 @@ public interface IMcpChangeSet
 	Task<McpChangeResult> Apply(Guid tokenId, IReadOnlyList<McpChange> changes, string summary);
 
 	Task<IReadOnlyList<McpProblem>> Undo(Guid batchId);
+
+	Task RemoveUnusedArchives();
 }
 
 public sealed class McpChangeSet : IMcpChangeSet
 {
-	private const string RefPrefix = "@";
-
 	private static readonly SemaphoreSlim _writes = new(1, 1);
 
 	private readonly IServiceProvider _services;
@@ -58,6 +61,9 @@ public sealed class McpChangeSet : IMcpChangeSet
 	private readonly SecretWriteAuthority _authority;
 	private readonly SecretScrubDeferral _deferral;
 	private readonly ILocalizationResolver _localization;
+	private readonly IReadOnlyList<IMcpAssetChanges> _assets;
+	private readonly IMcpIconArchive _archive;
+	private readonly IMcpImageStore _images;
 	private readonly TimeProvider _timeProvider;
 
 	public McpChangeSet(
@@ -80,6 +86,9 @@ public sealed class McpChangeSet : IMcpChangeSet
 		SecretWriteAuthority authority,
 		SecretScrubDeferral deferral,
 		ILocalizationResolver localization,
+		IEnumerable<IMcpAssetChanges> assets,
+		IMcpIconArchive archive,
+		IMcpImageStore images,
 		TimeProvider timeProvider)
 	{
 		_services = services;
@@ -101,6 +110,9 @@ public sealed class McpChangeSet : IMcpChangeSet
 		_authority = authority;
 		_deferral = deferral;
 		_localization = localization;
+		_assets = assets.ToList();
+		_archive = archive;
+		_images = images;
 		_timeProvider = timeProvider;
 	}
 
@@ -109,16 +121,23 @@ public sealed class McpChangeSet : IMcpChangeSet
 		var problems = new List<McpProblem>();
 		var confirmations = new List<McpConfirmation>();
 		var declared = new Dictionary<string, string>(StringComparer.Ordinal);
+		var themeDrafts = new Dictionary<string, ThemeDocument>(StringComparer.Ordinal);
 		var protectedVariables = _references.ProtectedVariables();
 
 		for (var index = 0; index < changes.Count; index++)
 		{
 			var change = changes[index];
-			var context = new ValidationContext(index, tokenId, problems, confirmations, declared, protectedVariables);
+			var context = new McpValidationContext(index,
+				tokenId,
+				problems,
+				confirmations,
+				declared,
+				themeDrafts,
+				protectedVariables);
 			await ValidateOne(change, context);
 			if (change is { Op: McpChangeOps.Create, Ref: { Length: > 0 } reference })
 			{
-				if (!declared.TryAdd(reference, change.Entity))
+				if (!declared.TryAdd(reference, McpEntities.Canonical(change.Entity) ?? change.Entity))
 				{
 					problems.Add(new McpProblem(index,
 						"ref",
@@ -157,12 +176,26 @@ public sealed class McpChangeSet : IMcpChangeSet
 		}
 	}
 
+	public async Task RemoveUnusedArchives()
+	{
+		await _writes.WaitAsync();
+		try
+		{
+			PruneArchive();
+		}
+		finally
+		{
+			_writes.Release();
+		}
+	}
+
 	private async Task<McpChangeResult> ApplyLocked(Guid tokenId, IReadOnlyList<McpChange> changes, string summary)
 	{
 		_authority.Use(SecretApprovalWrite.Withhold);
 		_deferral.Activate();
 
 		var created = new Dictionary<string, string>(StringComparer.Ordinal);
+		var assets = new McpAssetBatch(tokenId);
 		var batch = new McpJournalBatch
 		{
 			BatchId = Guid.NewGuid(),
@@ -174,11 +207,70 @@ public sealed class McpChangeSet : IMcpChangeSet
 		for (var index = 0; index < changes.Count; index++)
 		{
 			var change = Resolve(changes[index], created);
+			var problem = NeedsSettledIcons(change) ? await Settle(assets) : null;
+			if (problem is null)
+			{
+				problem = await ApplyInto(batch, assets, index, change, created);
+			}
+
+			if (problem is not null)
+			{
+				await Revert(batch.Items);
+				return new McpChangeResult(false, null, [problem], created);
+			}
+		}
+
+		if (await Settle(assets) is { } unsettled)
+		{
+			await Revert(batch.Items);
+			return new McpChangeResult(false, null, [unsettled], created);
+		}
+
+		foreach (var item in batch.Items)
+		{
+			item.AfterFingerprint ??= await Fingerprint(item);
+			item.StartFoldersAfter = _entities.StartFoldersAfter(item);
+		}
+
+		_secrets.Defer(_deferral.Take());
+		await _journal.Append(batch);
+		PruneArchive();
+		_images.Remove(tokenId, assets.UsedImages);
+
+		return new McpChangeResult(true, batch.BatchId, [], created, assets.Reused);
+	}
+
+	private async Task<McpProblem?> ApplyInto(
+		McpJournalBatch batch,
+		McpAssetBatch assets,
+		int index,
+		McpChange change,
+		Dictionary<string, string> created)
+	{
+		string? createdId;
+		if (AssetsOf(change.Entity) is { } handler)
+		{
+			var outcome = await handler.Apply(assets, index, change);
+			// Taken now, not at the end: several changes of one theme or icon in a batch each undo to the one before.
+			foreach (var item in outcome.Items)
+			{
+				item.AfterFingerprint = await handler.Fingerprint(item);
+				batch.Items.Add(item);
+			}
+
+			if (outcome.Problem is { } assetProblem)
+			{
+				return assetProblem;
+			}
+
+			createdId = outcome.CreatedId;
+		}
+		else
+		{
 			var outcome = await ApplyOne(change);
 			if (outcome.Problem is { } problem)
 			{
-				await Revert(batch.Items);
-				return new McpChangeResult(false, null, [problem with { Index = index }], created);
+				return problem with { Index = index };
 			}
 
 			if (outcome.Item is { } item)
@@ -186,22 +278,59 @@ public sealed class McpChangeSet : IMcpChangeSet
 				batch.Items.Add(item);
 			}
 
-			if (change is { Op: McpChangeOps.Create, Ref: { Length: > 0 } reference } && outcome.CreatedId is { } id)
+			createdId = outcome.CreatedId?.ToString();
+		}
+
+		if (change is { Op: McpChangeOps.Create, Ref: { Length: > 0 } reference } && createdId is not null)
+		{
+			created[reference] = createdId;
+		}
+
+		return null;
+	}
+
+	// New icons process side by side; whatever follows them may already draw them, so it waits for them.
+	private static bool NeedsSettledIcons(McpChange change)
+	{
+		return McpEntities.Canonical(change.Entity) != McpEntities.Icon
+			|| !McpChangeOps.Create.Equals(change.Op.Trim(), StringComparison.OrdinalIgnoreCase);
+	}
+
+	private async Task<McpProblem?> Settle(McpAssetBatch assets)
+	{
+		foreach (var handler in _assets)
+		{
+			if (await handler.Settle(assets) is { } problem)
 			{
-				created[reference] = id.ToString();
+				return problem;
 			}
 		}
 
-		foreach (var item in batch.Items)
+		return null;
+	}
+
+	private void PruneArchive()
+	{
+		if (_journal.TryReadBatches(out var batches))
 		{
-			item.AfterFingerprint = await _entities.CurrentFingerprint(item.Entity, item.Id);
-			item.StartFoldersAfter = _entities.StartFoldersAfter(item);
+			_archive.Prune(batches.Where(batch => !batch.Undone)
+				.SelectMany(batch => batch.Items)
+				.Select(item => item.ArchiveId)
+				.OfType<Guid>()
+				.ToHashSet());
 		}
+	}
 
-		_secrets.Defer(_deferral.Take());
-		await _journal.Append(batch);
+	private IMcpAssetChanges? AssetsOf(string? entity)
+	{
+		return entity is null ? null : _assets.FirstOrDefault(handler => handler.Covers(entity));
+	}
 
-		return new McpChangeResult(true, batch.BatchId, [], created);
+	private async Task<string?> Fingerprint(McpJournalItem item)
+	{
+		return AssetsOf(item.Entity) is { } handler
+			? await handler.Fingerprint(item)
+			: await _entities.CurrentFingerprint(item.Entity, item.Id);
 	}
 
 	private async Task<IReadOnlyList<McpProblem>> UndoLocked(Guid batchId)
@@ -219,35 +348,33 @@ public sealed class McpChangeSet : IMcpChangeSet
 		for (var index = batch.Items.Count - 1; index >= 0; index--)
 		{
 			var item = batch.Items[index];
-			var current = await _entities.CurrentFingerprint(item.Entity, item.Id);
+			var current = await Fingerprint(item);
 			var unchanged = item.Operation == McpJournalOperation.Deleted
 				? current is null
 				: current == item.AfterFingerprint;
 			if (!unchanged)
 			{
 				problems.Add(new McpProblem(index,
-					item.Entity,
+					ClientEntity(item),
 					McpProblemCodes.EntityChangedSince,
-					$"The {item.Entity} {item.Id} changed after this batch and was left as it is."));
+					$"The {Describe(item)} changed after this batch and was left as it is."));
 				continue;
 			}
 
-			var undone = item.Operation == McpJournalOperation.Created
-				? await DeleteCreated(item) ? McpRestoreResult.Restored : McpRestoreResult.Failed
-				: await _entities.Restore(item);
+			var undone = await Restore(item);
 			if (undone == McpRestoreResult.StartFolderKept)
 			{
 				problems.Add(new McpProblem(index,
-					item.Entity,
+					ClientEntity(item),
 					McpProblemCodes.EntityChangedSince,
 					$"The start folder changed after this batch and was left as it is; folder {item.Id} is back."));
 			}
 			else if (undone == McpRestoreResult.Failed)
 			{
 				problems.Add(new McpProblem(index,
-					item.Entity,
+					ClientEntity(item),
 					McpProblemCodes.ApplyFailed,
-					$"The {item.Entity} {item.Id} could not be restored."));
+					$"The {Describe(item)} could not be restored."));
 			}
 		}
 
@@ -256,13 +383,43 @@ public sealed class McpChangeSet : IMcpChangeSet
 		return problems;
 	}
 
-	private async Task ValidateOne(McpChange change, ValidationContext context)
+	private static string ClientEntity(McpJournalItem item)
+	{
+		return item.Entity == McpEntities.ActiveTheme ? McpEntities.Theme : item.Entity;
+	}
+
+	private static string Describe(McpJournalItem item)
+	{
+		return item.Entity == McpEntities.ActiveTheme
+			? "theme in use"
+			: $"{item.Entity} {item.Key ?? item.Id.ToString()}";
+	}
+
+	private async Task<McpRestoreResult> Restore(McpJournalItem item)
+	{
+		if (AssetsOf(item.Entity) is { } handler)
+		{
+			return await handler.Restore(item);
+		}
+
+		return item.Operation == McpJournalOperation.Created
+			? await DeleteCreated(item) ? McpRestoreResult.Restored : McpRestoreResult.Failed
+			: await _entities.Restore(item);
+	}
+
+	private async Task ValidateOne(McpChange change, McpValidationContext context)
 	{
 		var data = change.Data;
 		var op = change.Op?.Trim().ToLowerInvariant();
 		if (op is not (McpChangeOps.Create or McpChangeOps.Update or McpChangeOps.Delete))
 		{
 			context.Problem("op", McpProblemCodes.InvalidArgument, "op must be create, update or delete.");
+			return;
+		}
+
+		if (AssetsOf(change.Entity) is { } assets)
+		{
+			await assets.Validate(op, change, context);
 			return;
 		}
 
@@ -300,12 +457,12 @@ public sealed class McpChangeSet : IMcpChangeSet
 			default:
 				context.Problem("entity",
 					McpProblemCodes.InvalidArgument,
-					"entity must be profile, folder, widget, automation, script or variable.");
+					McpEntities.Unknown);
 				break;
 		}
 	}
 
-	private async Task ValidateWidget(string op, McpChange change, JsonElement? data, ValidationContext context)
+	private async Task ValidateWidget(string op, McpChange change, JsonElement? data, McpValidationContext context)
 	{
 		WidgetEntity? current = null;
 		if (op != McpChangeOps.Create)
@@ -338,7 +495,7 @@ public sealed class McpChangeSet : IMcpChangeSet
 		}
 
 		var type = Str(data, "type") ?? current?.Type ?? WidgetTypeIds.ActionButton;
-		var widgetData = Json(data, "data") ?? current?.Data;
+		var widgetData = RawJson(data, "data") ?? current?.Data;
 		if (widgetData is not null)
 		{
 			ValidateWidgetData(type, widgetData, context);
@@ -356,7 +513,7 @@ public sealed class McpChangeSet : IMcpChangeSet
 		ValidateOutsideBlockReferences(widgetData, current?.Data, flows, context);
 	}
 
-	private void ValidateWidgetData(string type, string widgetData, ValidationContext context)
+	private void ValidateWidgetData(string type, string widgetData, McpValidationContext context)
 	{
 		try
 		{
@@ -385,7 +542,7 @@ public sealed class McpChangeSet : IMcpChangeSet
 		}
 	}
 
-	private void ValidateFolder(string op, McpChange change, JsonElement? data, ValidationContext context)
+	private void ValidateFolder(string op, McpChange change, JsonElement? data, McpValidationContext context)
 	{
 		if (op == McpChangeOps.Create)
 		{
@@ -408,7 +565,7 @@ public sealed class McpChangeSet : IMcpChangeSet
 		}
 	}
 
-	private void ValidateProfile(string op, McpChange change, JsonElement? data, ValidationContext context)
+	private void ValidateProfile(string op, McpChange change, JsonElement? data, McpValidationContext context)
 	{
 		if (op == McpChangeOps.Delete)
 		{
@@ -431,7 +588,7 @@ public sealed class McpChangeSet : IMcpChangeSet
 		string op,
 		McpChange change,
 		JsonElement? data,
-		ValidationContext context,
+		McpValidationContext context,
 		Func<Guid, string?> storedFlows,
 		Func<Guid, FlowOwner> owner)
 	{
@@ -453,7 +610,7 @@ public sealed class McpChangeSet : IMcpChangeSet
 			context.Problem("data.name", McpProblemCodes.InvalidArgument, "name is required.");
 		}
 
-		var flows = Json(data, "flows");
+		var flows = RawJson(data, "flows");
 		if (flows is null)
 		{
 			return;
@@ -482,7 +639,7 @@ public sealed class McpChangeSet : IMcpChangeSet
 		ValidateOutsideBlockReferences(flows, stored, flows, context);
 	}
 
-	private static void ValidateScriptInputs(JsonElement? data, ValidationContext context)
+	private static void ValidateScriptInputs(JsonElement? data, McpValidationContext context)
 	{
 		if (data is not { } value || !value.TryGetProperty("inputs", out var inputs))
 		{
@@ -503,7 +660,7 @@ public sealed class McpChangeSet : IMcpChangeSet
 		}
 	}
 
-	private async Task ValidateVariable(string op, McpChange change, JsonElement? data, ValidationContext context)
+	private async Task ValidateVariable(string op, McpChange change, JsonElement? data, McpValidationContext context)
 	{
 		VariableEntity? current = null;
 		if (op != McpChangeOps.Create)
@@ -554,7 +711,7 @@ public sealed class McpChangeSet : IMcpChangeSet
 		string? storedFlows,
 		FlowOwner? owner,
 		string path,
-		ValidationContext context)
+		McpValidationContext context)
 	{
 		var stored = FlowSecretBlocks.ActionBlocksOfFlows(storedFlows)
 			.Where(block => !string.IsNullOrEmpty(block.Id))
@@ -621,7 +778,7 @@ public sealed class McpChangeSet : IMcpChangeSet
 		}
 	}
 
-	private void ConfirmSteering(FlowBlockContent block, ValidationContext context)
+	private void ConfirmSteering(FlowBlockContent block, McpValidationContext context)
 	{
 		foreach (var parameter in
 			block.Parameters.Where(parameter => parameter.Value.ValueKind == JsonValueKind.String))
@@ -652,7 +809,11 @@ public sealed class McpChangeSet : IMcpChangeSet
 		}
 	}
 
-	private void ValidateOutsideBlockReferences(string? text, string? stored, string? flows, ValidationContext context)
+	private void ValidateOutsideBlockReferences(
+		string? text,
+		string? stored,
+		string? flows,
+		McpValidationContext context)
 	{
 		var inBlocks = FlowSecretBlocks.ActionBlocksOfFlows(flows)
 			.SelectMany(block => SecretReferences.Extract(block.Raw))
@@ -669,7 +830,7 @@ public sealed class McpChangeSet : IMcpChangeSet
 		}
 	}
 
-	private void ValidateEventTriggers(IEnumerable<EventSubscription> subscriptions, ValidationContext context)
+	private void ValidateEventTriggers(IEnumerable<EventSubscription> subscriptions, McpValidationContext context)
 	{
 		foreach (var subscription in subscriptions.Where(subscription => _events.Find(subscription.EventId) is null))
 		{
@@ -721,7 +882,7 @@ public sealed class McpChangeSet : IMcpChangeSet
 					PositionY = Int(data, "positionY") ?? 0,
 					Width = Int(data, "width") ?? 1,
 					Height = Int(data, "height") ?? 1,
-					Data = Json(data, "data")
+					Data = RawJson(data, "data")
 				});
 				return (response.Success ? ParseId(response.Widget?.Id) : null,
 					response.Success ? null : response.Error);
@@ -755,7 +916,7 @@ public sealed class McpChangeSet : IMcpChangeSet
 					{
 						Name = Str(data, "name") ?? string.Empty,
 						Description = Str(data, "description"),
-						Flows = Json(data, "flows")
+						Flows = RawJson(data, "flows")
 					});
 				if (response.Success && Bool(data, "enabled") == false && ParseId(response.Automation?.Id) is { } id)
 				{
@@ -775,7 +936,7 @@ public sealed class McpChangeSet : IMcpChangeSet
 				{
 					Name = Str(data, "name") ?? string.Empty,
 					Description = Str(data, "description"),
-					Flows = Json(data, "flows"),
+					Flows = RawJson(data, "flows"),
 					Inputs = Inputs(data),
 					RunsOnWidget = Bool(data, "runsOnWidget") ?? false
 				});
@@ -814,7 +975,7 @@ public sealed class McpChangeSet : IMcpChangeSet
 					PositionY = Int(data, "positionY") ?? current.PositionY,
 					Width = Int(data, "width") ?? current.Width,
 					Height = Int(data, "height") ?? current.Height,
-					Data = Json(data, "data") ?? current.Data
+					Data = RawJson(data, "data") ?? current.Data
 				});
 				return response.Success ? null : response.Error;
 			}
@@ -848,7 +1009,7 @@ public sealed class McpChangeSet : IMcpChangeSet
 						Id = id.ToString(),
 						Name = Str(data, "name"),
 						Description = Str(data, "description"),
-						Flows = Json(data, "flows"),
+						Flows = RawJson(data, "flows"),
 						Enabled = Bool(data, "enabled")
 					});
 				return response.Success ? null : response.Error;
@@ -860,7 +1021,7 @@ public sealed class McpChangeSet : IMcpChangeSet
 					Id = id.ToString(),
 					Name = Str(data, "name"),
 					Description = Str(data, "description"),
-					Flows = Json(data, "flows"),
+					Flows = RawJson(data, "flows"),
 					Inputs = Inputs(data),
 					RunsOnWidget = Bool(data, "runsOnWidget")
 				});
@@ -948,15 +1109,8 @@ public sealed class McpChangeSet : IMcpChangeSet
 		for (var index = applied.Count - 1; index >= 0; index--)
 		{
 			var item = applied[index];
-			if (item.Operation == McpJournalOperation.Created)
-			{
-				await DeleteCreated(item);
-			}
-			else
-			{
-				item.StartFoldersAfter = _entities.StartFoldersAfter(item);
-				await _entities.Restore(item);
-			}
+			item.StartFoldersAfter = _entities.StartFoldersAfter(item);
+			await Restore(item);
 		}
 
 		_secrets.Defer(_deferral.Take());
@@ -1029,63 +1183,6 @@ public sealed class McpChangeSet : IMcpChangeSet
 		}
 	}
 
-	private static bool TryId(string? id, ValidationContext context, out Guid value)
-	{
-		if (id is { } raw && raw.StartsWith(RefPrefix, StringComparison.Ordinal))
-		{
-			value = Guid.Empty;
-			if (!context.Declared.ContainsKey(raw[RefPrefix.Length..]))
-			{
-				context.Problem("id", McpProblemCodes.RefUnresolved, $"'{raw}' does not name an earlier create.");
-			}
-			else
-			{
-				context.Problem("id",
-					McpProblemCodes.Unsupported,
-					"Changing an object created in the same batch is not supported.");
-			}
-
-			return false;
-		}
-
-		if (!Guid.TryParse(id, out value))
-		{
-			context.Problem("id",
-				McpProblemCodes.InvalidArgument,
-				"id is required and must be an id from list or get.");
-			return false;
-		}
-
-		return true;
-	}
-
-	private static bool Exists(string? id, string entity, ValidationContext context, Func<Guid, bool> lookup)
-	{
-		if (id is { } raw && raw.StartsWith(RefPrefix, StringComparison.Ordinal))
-		{
-			if (context.Declared.TryGetValue(raw[RefPrefix.Length..], out var declared) && declared == entity)
-			{
-				return true;
-			}
-
-			context.Problem("data",
-				McpProblemCodes.RefUnresolved,
-				$"'{raw}' does not name an earlier {entity} create.");
-			return true;
-		}
-
-		return Guid.TryParse(id, out var value) && lookup(value);
-	}
-
-	private static string? Str(JsonElement? data, string name)
-	{
-		return data is { ValueKind: JsonValueKind.Object } value
-			&& value.TryGetProperty(name, out var property)
-			&& property.ValueKind == JsonValueKind.String
-				? property.GetString()
-				: null;
-	}
-
 	private static string? ValueText(JsonElement? data)
 	{
 		if (data is not { ValueKind: JsonValueKind.Object } value || !value.TryGetProperty("value", out var property))
@@ -1103,34 +1200,6 @@ public sealed class McpChangeSet : IMcpChangeSet
 		};
 	}
 
-	private static int? Int(JsonElement? data, string name)
-	{
-		return data is { ValueKind: JsonValueKind.Object } value
-			&& value.TryGetProperty(name, out var property)
-			&& property.ValueKind == JsonValueKind.Number
-			&& property.TryGetInt32(out var number)
-				? number
-				: null;
-	}
-
-	private static bool? Bool(JsonElement? data, string name)
-	{
-		return data is { ValueKind: JsonValueKind.Object } value
-			&& value.TryGetProperty(name, out var property)
-			&& property.ValueKind is JsonValueKind.True or JsonValueKind.False
-				? property.GetBoolean()
-				: null;
-	}
-
-	private static string? Json(JsonElement? data, string name)
-	{
-		return data is { ValueKind: JsonValueKind.Object } value
-			&& value.TryGetProperty(name, out var property)
-			&& property.ValueKind is JsonValueKind.Object or JsonValueKind.Array
-				? property.GetRawText()
-				: null;
-	}
-
 	private static List<ScriptInput>? Inputs(JsonElement? data)
 	{
 		return data is { ValueKind: JsonValueKind.Object } value && value.TryGetProperty("inputs", out var inputs)
@@ -1144,33 +1213,6 @@ public sealed class McpChangeSet : IMcpChangeSet
 	}
 
 	private sealed record Outcome(McpJournalItem? Item, Guid? CreatedId, McpProblem? Problem);
-
-	private sealed record ValidationContext(
-		int Index,
-		Guid TokenId,
-		List<McpProblem> Problems,
-		List<McpConfirmation> Confirmations,
-		Dictionary<string, string> Declared,
-		IReadOnlySet<string> ProtectedVariables)
-	{
-		public void Problem(string path, string code, string message)
-		{
-			Problems.Add(new McpProblem(Index, path, code, message));
-		}
-
-		public void Confirm(
-			string kind,
-			string detail,
-			string? integrationId = null,
-			string? actionId = null,
-			string? name = null)
-		{
-			if (!Confirmations.Any(existing => existing.Kind == kind && existing.Detail == detail))
-			{
-				Confirmations.Add(new McpConfirmation(Index, kind, detail, integrationId, actionId, name));
-			}
-		}
-	}
 }
 
 public static class McpJsonOptions

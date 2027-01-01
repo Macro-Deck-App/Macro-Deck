@@ -768,6 +768,7 @@ export {
   type PrepareRestoreRequest,
   type PrepareRestoreResponse,
   type RestorePendingEvent,
+  type RegenerateBackupRecoveryKeyRequest,
   type RevealBackupRecoveryKeyRequest,
   type UpdateBackupSettingsRequest,
   type UpdateBackupSettingsResponse,

@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using System.Text.Json.Serialization;
 using MacroDeckHost.Application.Mcp;
 using MacroDeckHost.Application.Secrets.Approvals;
 using ModelContextProtocol.Protocol;
@@ -12,7 +13,9 @@ public sealed record McpApplyResult(
 	string? BatchId,
 	IReadOnlyList<McpProblem> Problems,
 	IReadOnlyList<McpConfirmation> Confirmations,
-	IReadOnlyDictionary<string, string> CreatedIds);
+	IReadOnlyDictionary<string, string> CreatedIds,
+	[property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+	IReadOnlyList<McpReusedIcon>? Reused = null);
 
 public sealed record McpUndoResult(bool Undone, string BatchId, IReadOnlyList<McpProblem> Problems);
 
@@ -43,15 +46,21 @@ public sealed class McpWriteTools
 
 	[McpServerTool(Name = "apply_changes", Title = "Apply changes", Destructive = true, UseStructuredContent = true)]
 	[Description("Creates, updates or deletes profiles, folders, widgets (with their action flows), automations, "
-		+ "scripts and variables in one batch. Everything is validated first; with dryRun nothing is written. "
+		+ "scripts, variables, icon packs, icons and themes in one batch. Everything is validated first; with "
+		+ "dryRun nothing is written. "
 		+ "A create may carry a ref such as \"r1\"; a later change in the same batch names it as \"@r1\" in any id "
 		+ "field. Applied batches can be reverted with undo. Blocks that use a secret stay inactive until the user "
-		+ "approves them in Macro Deck.")]
+		+ "approves them in Macro Deck. iconPack takes name, description and author. icon is created with iconPackId, "
+		+ "name and one of svg, base64 or imageId (from add_image), and can be renamed; reused lists icons whose "
+		+ "picture was already in the pack. theme takes name, document (see catalog kind theme; on update a merge "
+		+ "patch, null removes a value), copyOf with a theme id on create, and use: true to switch to it. A theme "
+		+ "document names an added picture by its imageId. Icon packs from the Store or a plugin and built-in themes "
+		+ "are read-only.")]
 	public async Task<McpApplyResult> ApplyChanges(
 		McpServer server,
 		RequestContext<CallToolRequestParams> context,
 		[Description("The changes, applied in order. Each is { op: create|update|delete, entity: "
-			+ "profile|folder|widget|automation|script|variable, id?, ref?, data? }.")]
+			+ "profile|folder|widget|automation|script|variable|iconPack|icon|theme, id?, ref?, data? }.")]
 		List<McpChange> changes,
 		[Description("Validate only and report what would need the user's confirmation.")]
 		bool dryRun = false,
@@ -102,7 +111,8 @@ public sealed class McpWriteTools
 			result.BatchId?.ToString(),
 			result.Problems,
 			validation.Confirmations,
-			result.CreatedIds);
+			result.CreatedIds,
+			result.Reused is { Count: > 0 } reused ? reused : null);
 	}
 
 	[McpServerTool(Name = "undo", Title = "Undo", Destructive = true, UseStructuredContent = true)]

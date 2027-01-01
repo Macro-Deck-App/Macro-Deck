@@ -49,7 +49,7 @@ internal sealed class TestThemes : IThemeCatalog
 		throw new NotSupportedException();
 	}
 
-	public void RemoveUnusedAssets()
+	public void RemoveUnusedAssets(IReadOnlySet<string> heldElsewhere)
 	{
 		throw new NotSupportedException();
 	}

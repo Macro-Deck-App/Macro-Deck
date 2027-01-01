@@ -421,6 +421,35 @@ export class BackupService {
     }
   }
 
+  async regenerateRecoveryKey(): Promise<BackupRecoveryKeyOutcome> {
+    try {
+      const response = await this.api.regenerateBackupRecoveryKey({
+        confirm: true,
+        acknowledgeExistingBackupsBecomeUnreadable: true,
+      });
+      if (!response.success || !response.key) {
+        return { status: 'error', message: this.localization.translateKey(AppStrings.Errors.Backup.RecoveryKeyCreateFailed) };
+      }
+      const state = this.applyRecoveryKeyResponse(response);
+      return { status: 'success', key: response.key, state };
+    } catch (error) {
+      return { status: 'error', message: errorMessage(error, this.localization.translateKey(AppStrings.Errors.Backup.OperationFailed)) };
+    }
+  }
+
+  async keepRecoveryKey(): Promise<BackupOperationResult> {
+    try {
+      const response = await this.api.keepBackupRecoveryKey();
+      if (!response.success) {
+        return { ok: false, error: response.error?.message ?? this.localization.translateKey(AppStrings.Errors.Backup.OperationFailed) };
+      }
+      this.applyRecoveryKeyResponse(response);
+      return { ok: true };
+    } catch (error) {
+      return { ok: false, error: errorMessage(error, this.localization.translateKey(AppStrings.Errors.Backup.OperationFailed)) };
+    }
+  }
+
   async acknowledgeRecoveryKey(): Promise<BackupOperationResult> {
     try {
       const response = await this.api.acknowledgeBackupRecoveryKey();
@@ -453,6 +482,7 @@ export class BackupService {
       keyId: response.keyId,
       createdAt: response.createdAt,
       exportedAt: response.exportedAt,
+      changedByRestore: response.changedByRestore,
     };
     this.recoveryKey.set(state);
     return state;

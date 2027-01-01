@@ -1,4 +1,5 @@
 using MacroDeckHost.Application.Auth;
+using MacroDeckHost.Application.Mcp.Assets;
 using MacroDeckHost.Application.Persistence.Repositories;
 using MacroDeckHost.Domain.Entities;
 
@@ -33,6 +34,7 @@ public class McpTokenService : IMcpTokenService
 	private readonly IMcpRiskPolicy? _policy;
 	private readonly IMcpConfirmationStore? _confirmations;
 	private readonly IMcpExtensionTokenStore? _extensionTokens;
+	private readonly IMcpImageStore? _images;
 
 	public McpTokenService(
 		IMcpAccessTokenRepository repository,
@@ -41,7 +43,8 @@ public class McpTokenService : IMcpTokenService
 		IMcpSecretLedger? secrets = null,
 		IMcpRiskPolicy? policy = null,
 		IMcpConfirmationStore? confirmations = null,
-		IMcpExtensionTokenStore? extensionTokens = null)
+		IMcpExtensionTokenStore? extensionTokens = null,
+		IMcpImageStore? images = null)
 	{
 		_repository = repository;
 		_connections = connections;
@@ -50,6 +53,7 @@ public class McpTokenService : IMcpTokenService
 		_policy = policy;
 		_confirmations = confirmations;
 		_extensionTokens = extensionTokens;
+		_images = images;
 	}
 
 	public async Task<McpAccessTokenCreated> Create(string name)
@@ -115,6 +119,7 @@ public class McpTokenService : IMcpTokenService
 		await _repository.Revoke(id, _timeProvider.GetUtcNow().UtcDateTime);
 		_connections.TerminateForToken(id);
 		_confirmations?.AbandonForToken(id);
+		_images?.ForgetToken(id);
 		if (_policy is not null)
 		{
 			await _policy.ClearAllowances(id);

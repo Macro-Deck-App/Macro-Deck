@@ -42,11 +42,14 @@ internal sealed class InProcessHost : IAsyncDisposable
 
 	public IServiceProvider Services => Host.Services;
 
+	public bool KeepData { get; init; }
+
 	public static async Task<InProcessHost> StartAsync(
 		Action<IServiceCollection>? configureServices = null,
 		IReadOnlyList<Type>? hostedServices = null,
 		string? dataDirectory = null,
-		string? webRoot = null)
+		string? webRoot = null,
+		bool keepData = false)
 	{
 		var directory = dataDirectory
 			?? Path.Combine(Path.GetTempPath(), "macro-deck-tests", Guid.NewGuid().ToString("N"));
@@ -86,7 +89,7 @@ internal sealed class InProcessHost : IAsyncDisposable
 			})
 			.StartAsync();
 
-		return new InProcessHost(host, directory, previous);
+		return new InProcessHost(host, directory, previous) { KeepData = keepData };
 	}
 
 	public async Task SetUpAccountAsync()
@@ -204,6 +207,11 @@ internal sealed class InProcessHost : IAsyncDisposable
 		await Host.StopAsync();
 		Host.Dispose();
 		Environment.SetEnvironmentVariable("MACRODECK_DATA_DIR", _previousDataDir);
+		if (KeepData)
+		{
+			return;
+		}
+
 		try
 		{
 			if (Directory.Exists(DataDirectory))

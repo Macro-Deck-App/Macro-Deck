@@ -938,7 +938,7 @@
     <value>Pianificato</value>
   </data>
   <data name="Backup.Warning.AccountsWithoutIntegrations" xml:space="preserve">
-    <value>Account e dispositivi vengono ripristinati senza integrazioni e credenziali. Se il backup è stato creato su un altro computer o tempo fa, tutti vengono disconnessi e i dispositivi devono essere abbinati di nuovo.</value>
+    <value>Account e dispositivi vengono ripristinati senza integrazioni e credenziali. Se il backup è stato creato su un altro computer o tempo fa, i dispositivi devono essere abbinati di nuovo.</value>
   </data>
   <data name="Backup.Warning.AccountsWithoutProfiles" xml:space="preserve">
     <value>Account e dispositivi vengono ripristinati senza i profili. Un dispositivo che punta a un profilo di avvio non più esistente torna a quello predefinito.</value>
@@ -15845,6 +15845,12 @@ Questa copia portatile non si aggiorna da sola. Scarica lo ZIP portatile dal sit
     <value>Il backup è stato salvato, ma {count} file non sono stati letti e non sono inclusi. Chiudi i programmi che li stanno usando, poi crea di nuovo il backup.</value>
     <comment>[plural]</comment>
   </data>
+  <data name="Notifications.Backup.RecoveryKeyChanged" xml:space="preserve">
+    <value>Chiave di ripristino cambiata</value>
+  </data>
+  <data name="Notifications.Backup.RecoveryKeyChangedMessage" xml:space="preserve">
+    <value>Un backup ripristinato ha portato con sé un'altra chiave di ripristino. Apri le impostazioni dei backup nell'app Macro Deck sul computer su cui è in esecuzione per creare una nuova chiave o mantenere questa.</value>
+  </data>
   <data name="Notifications.Backup.RestoreFailed" xml:space="preserve">
     <value>Ripristino non riuscito</value>
   </data>
@@ -17269,6 +17275,9 @@ Questa copia portatile non si aggiorna da sola. Scarica lo ZIP portatile dal sit
   <data name="Settings.Backups.KeepLatestLabel" xml:space="preserve">
     <value>Mantieni gli ultimi</value>
   </data>
+  <data name="Settings.Backups.KeepRecoveryKeyButton" xml:space="preserve">
+    <value>Mantieni questa chiave</value>
+  </data>
   <data name="Settings.Backups.ListLoading" xml:space="preserve">
     <value>Caricamento backup...</value>
   </data>
@@ -17314,6 +17323,9 @@ Questa copia portatile non si aggiorna da sola. Scarica lo ZIP portatile dal sit
   </data>
   <data name="Settings.Backups.PreviousPage" xml:space="preserve">
     <value>Precedente</value>
+  </data>
+  <data name="Settings.Backups.RecoveryKeyChangedWarning" xml:space="preserve">
+    <value>Un backup ripristinato ha portato con sé un'altra chiave di ripristino e i nuovi backup usano quella. L'ultima chiave che hai salvato non li apre. Crea una nuova chiave di ripristino oppure mantieni questa se l'hai salvata.</value>
   </data>
   <data name="Settings.Backups.RecoveryKeyDescription" xml:space="preserve">
     <value>Una chiave separata che consente di ripristinare un backup senza la chiave di crittografia di questa installazione.</value>
@@ -17377,6 +17389,9 @@ Questa copia portatile non si aggiorna da sola. Scarica lo ZIP portatile dal sit
   </data>
   <data name="Settings.Backups.RestoreConfirmMessage" xml:space="preserve">
     <value>Questa azione sovrascrive i dati selezionati su questa installazione con quelli del backup. Non può essere annullata.</value>
+  </data>
+  <data name="Settings.Backups.RestoreSignsOut" xml:space="preserve">
+    <value>Dopo il ripristino tutti i dispositivi e i browser vengono disconnessi. Accedi di nuovo con il nome utente e la password del backup.</value>
   </data>
   <data name="Settings.Backups.RevealConfirmHeading" xml:space="preserve">
     <value>Mostrare la chiave di ripristino?</value>
@@ -27914,6 +27929,33 @@ Questa copia portatile non si aggiorna da sola. Scarica lo ZIP portatile dal sit
   </data>
   <data name="Mcp.Extension.Description" xml:space="preserve">
     <value>Permette a Claude di lavorare con la tua configurazione di Macro Deck su questo computer: vedere e creare pulsanti, cartelle e automazioni ed eseguire azioni. Claude non vede mai i tuoi segreti.</value>
+  </data>
+  <data name="Mcp.ImageUpload.FileLabel" xml:space="preserve">
+    <value>Immagine (SVG, PNG, JPEG, WebP o GIF, fino a {max} MB)</value>
+  </data>
+  <data name="Mcp.ImageUpload.InvalidMessage" xml:space="preserve">
+    <value>È già stato usato o è scaduto. Chiedine uno nuovo al client IA.</value>
+  </data>
+  <data name="Mcp.ImageUpload.Lead" xml:space="preserve">
+    <value>{client} chiede un'immagine, ad esempio per un'icona o un tema.</value>
+  </data>
+  <data name="Mcp.ImageUpload.MissingFile" xml:space="preserve">
+    <value>Scegli un'immagine.</value>
+  </data>
+  <data name="Mcp.ImageUpload.NotStored" xml:space="preserve">
+    <value>Impossibile salvare l'immagine. Chiedi al client IA di riprovare.</value>
+  </data>
+  <data name="Mcp.ImageUpload.PageTitle" xml:space="preserve">
+    <value>Aggiungi un'immagine</value>
+  </data>
+  <data name="Mcp.ImageUpload.SavedHeading" xml:space="preserve">
+    <value>Immagine aggiunta</value>
+  </data>
+  <data name="Mcp.ImageUpload.SubmitAction" xml:space="preserve">
+    <value>Aggiungi immagine</value>
+  </data>
+  <data name="Mcp.ImageUpload.Unusable" xml:space="preserve">
+    <value>Macro Deck non può usare questa immagine. Scegli un file SVG, PNG, JPEG, WebP o GIF, oppure una versione più semplice.</value>
   </data>
   <data name="Mcp.SecretEntry.EmptyValue" xml:space="preserve">
     <value>Inserisci un valore.</value>

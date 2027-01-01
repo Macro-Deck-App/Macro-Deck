@@ -13,6 +13,24 @@ public static class McpEntities
 	public const string Automation = "automation";
 	public const string Script = "script";
 	public const string Variable = "variable";
+	public const string IconPack = "iconPack";
+	public const string Icon = "icon";
+	public const string Theme = "theme";
+
+	public const string Unknown =
+		"entity must be profile, folder, widget, automation, script, variable, iconPack, icon or theme.";
+
+	// Only in the journal: which theme was in use before a change. Clients never see it.
+	public const string ActiveTheme = "activeTheme";
+
+	private static readonly IReadOnlyList<string> _all =
+		[Profile, Folder, Widget, Automation, Script, Variable, IconPack, Icon, Theme];
+
+	public static string? Canonical(string? entity)
+	{
+		var trimmed = entity?.Trim();
+		return _all.FirstOrDefault(name => name.Equals(trimmed, StringComparison.OrdinalIgnoreCase));
+	}
 }
 
 public enum McpJournalOperation
@@ -27,6 +45,10 @@ public sealed class McpJournalItem
 	public required string Entity { get; init; }
 
 	public required Guid Id { get; init; }
+
+	public string? Key { get; init; }
+
+	public Guid? ArchiveId { get; init; }
 
 	public required McpJournalOperation Operation { get; init; }
 
@@ -143,6 +165,8 @@ public interface IMcpJournal
 	void MarkUndone(Guid batchId);
 
 	void RemoveExpired();
+
+	bool TryReadBatches(out IReadOnlyList<McpJournalBatch> batches);
 }
 
 public sealed class McpJournal : IMcpJournal
@@ -228,6 +252,18 @@ public sealed class McpJournal : IMcpJournal
 			{
 				_store.Write(IMcpStateStore.JournalDocument, document);
 			}
+		}
+	}
+
+	// False when a journal exists but cannot be read: then nobody knows what undo still needs.
+	public bool TryReadBatches(out IReadOnlyList<McpJournalBatch> batches)
+	{
+		lock (_gate)
+		{
+			var readable = _store.TryRead<McpJournalDocument>(IMcpStateStore.JournalDocument, out var document);
+			var now = Now();
+			batches = document?.Batches.Where(batch => !batch.ExpiredAt(now)).ToList() ?? [];
+			return readable;
 		}
 	}
 

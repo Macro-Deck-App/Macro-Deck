@@ -937,7 +937,7 @@
     <value>За розкладом</value>
   </data>
   <data name="Backup.Warning.AccountsWithoutIntegrations" xml:space="preserve">
-    <value>Облікові записи та пристрої відновлюються без інтеграцій і секретів. Якщо резервну копію створено на іншому комп'ютері або давно, усі сеанси буде завершено, а пристрої доведеться сполучити знову.</value>
+    <value>Облікові записи та пристрої відновлюються без інтеграцій і секретів. Якщо резервну копію створено на іншому комп'ютері або давно, пристрої доведеться сполучити знову.</value>
   </data>
   <data name="Backup.Warning.AccountsWithoutProfiles" xml:space="preserve">
     <value>Облікові записи та пристрої відновлюються без профілів. Пристрій, який вказує на стартовий профіль, що більше не існує, переходить до профілю за замовчуванням.</value>
@@ -15846,6 +15846,12 @@ Macro Deck встановлено з репозиторію APT, тож післ
     <value>Резервну копію збережено, але в ній немає файлів, які не вдалося прочитати (файлів: {count}). Закрийте програми, які їх використовують, і створіть резервну копію знову.</value>
     <comment>[plural]</comment>
   </data>
+  <data name="Notifications.Backup.RecoveryKeyChanged" xml:space="preserve">
+    <value>Ключ відновлення змінено</value>
+  </data>
+  <data name="Notifications.Backup.RecoveryKeyChangedMessage" xml:space="preserve">
+    <value>Відновлена резервна копія принесла інший ключ відновлення. Відкрийте налаштування резервного копіювання в застосунку Macro Deck на комп'ютері, де він працює, щоб створити новий ключ або залишити цей.</value>
+  </data>
   <data name="Notifications.Backup.RestoreFailed" xml:space="preserve">
     <value>Не вдалося виконати відновлення</value>
   </data>
@@ -17270,6 +17276,9 @@ Macro Deck встановлено з репозиторію APT, тож післ
   <data name="Settings.Backups.KeepLatestLabel" xml:space="preserve">
     <value>Зберігати останні</value>
   </data>
+  <data name="Settings.Backups.KeepRecoveryKeyButton" xml:space="preserve">
+    <value>Залишити цей ключ</value>
+  </data>
   <data name="Settings.Backups.ListLoading" xml:space="preserve">
     <value>Завантаження резервних копій...</value>
   </data>
@@ -17315,6 +17324,9 @@ Macro Deck встановлено з репозиторію APT, тож післ
   </data>
   <data name="Settings.Backups.PreviousPage" xml:space="preserve">
     <value>Назад</value>
+  </data>
+  <data name="Settings.Backups.RecoveryKeyChangedWarning" xml:space="preserve">
+    <value>Відновлена резервна копія принесла інший ключ відновлення, і нові резервні копії використовують його. Останній збережений ключ їх не відкриє. Створіть новий ключ відновлення або залиште цей, якщо його збережено.</value>
   </data>
   <data name="Settings.Backups.RecoveryKeyDescription" xml:space="preserve">
     <value>Окремий ключ, який дозволяє відновити резервну копію без власного ключа шифрування цього встановлення.</value>
@@ -17378,6 +17390,9 @@ Macro Deck встановлено з репозиторію APT, тож післ
   </data>
   <data name="Settings.Backups.RestoreConfirmMessage" xml:space="preserve">
     <value>Це перезапише вибрані дані на цьому встановленні даними з резервної копії. Цю дію неможливо скасувати.</value>
+  </data>
+  <data name="Settings.Backups.RestoreSignsOut" xml:space="preserve">
+    <value>Після відновлення буде завершено сеанси на всіх пристроях і в усіх браузерах. Увійдіть знову з іменем користувача та паролем із резервної копії.</value>
   </data>
   <data name="Settings.Backups.RevealConfirmHeading" xml:space="preserve">
     <value>Показати ключ відновлення?</value>
@@ -27936,6 +27951,33 @@ Macro Deck встановлено з репозиторію APT, тож післ
   </data>
   <data name="Mcp.Extension.Description" xml:space="preserve">
     <value>Дає Claude змогу працювати з налаштуванням Macro Deck на цьому комп'ютері: переглядати й створювати кнопки, папки та автоматизації, а також виконувати дії. Claude ніколи не бачить секретів.</value>
+  </data>
+  <data name="Mcp.ImageUpload.FileLabel" xml:space="preserve">
+    <value>Зображення (SVG, PNG, JPEG, WebP або GIF, до {max} МБ)</value>
+  </data>
+  <data name="Mcp.ImageUpload.InvalidMessage" xml:space="preserve">
+    <value>Посилання вже використано або його строк минув. Попросіть у ШІ-клієнта нове.</value>
+  </data>
+  <data name="Mcp.ImageUpload.Lead" xml:space="preserve">
+    <value>{client} запитує зображення, наприклад для значка або теми.</value>
+  </data>
+  <data name="Mcp.ImageUpload.MissingFile" xml:space="preserve">
+    <value>Виберіть зображення.</value>
+  </data>
+  <data name="Mcp.ImageUpload.NotStored" xml:space="preserve">
+    <value>Не вдалося зберегти зображення. Попросіть ШІ-клієнт повторити спробу.</value>
+  </data>
+  <data name="Mcp.ImageUpload.PageTitle" xml:space="preserve">
+    <value>Додати зображення</value>
+  </data>
+  <data name="Mcp.ImageUpload.SavedHeading" xml:space="preserve">
+    <value>Зображення додано</value>
+  </data>
+  <data name="Mcp.ImageUpload.SubmitAction" xml:space="preserve">
+    <value>Додати зображення</value>
+  </data>
+  <data name="Mcp.ImageUpload.Unusable" xml:space="preserve">
+    <value>Macro Deck не може використати це зображення. Виберіть файл SVG, PNG, JPEG, WebP або GIF чи простіший варіант.</value>
   </data>
   <data name="Mcp.SecretEntry.EmptyValue" xml:space="preserve">
     <value>Введіть значення.</value>

@@ -185,8 +185,13 @@ describe('BackupService', () => {
       const outcome = await service.createRecoveryKey();
 
       expect(outcome.status).toBe('exists');
-      expect(service.recoveryKey()).toEqual(
-        { availability: 'Available', keyId: 'k-backup', createdAt: '2026-11-01T00:00:00Z', exportedAt: undefined });
+      expect(service.recoveryKey()).toEqual({
+        availability: 'Available',
+        keyId: 'k-backup',
+        createdAt: '2026-11-01T00:00:00Z',
+        exportedAt: undefined,
+        changedByRestore: undefined,
+      });
     });
 
     it('still reports a refused create as a failure', async () => {

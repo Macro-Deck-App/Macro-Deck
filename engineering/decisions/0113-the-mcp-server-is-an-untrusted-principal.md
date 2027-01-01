@@ -57,6 +57,9 @@ revisions still need a session.
   it, and over plain HTTP a token or a secret typed into the secret page can be read in transit on an
   untrusted network. New installs start with that switch off; installs that had a live token before it
   existed keep it on.
+- Pictures travel only as content, in the call or through a one-time upload page whose link is the
+  permission. A tool that takes a file path or an address would let a client use the host's file and
+  network access, so none may.
 - Sessions for pre-`2026-07-28` clients depend on a deprecated SDK mode that can be dropped once those
   clients are gone.
 

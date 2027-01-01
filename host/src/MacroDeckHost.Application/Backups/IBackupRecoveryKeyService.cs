@@ -14,7 +14,8 @@ public sealed record BackupRecoveryKeyState(
 	BackupRecoveryKeyAvailability Availability,
 	string? KeyId,
 	DateTimeOffset? CreatedAt,
-	DateTimeOffset? ExportedAt);
+	DateTimeOffset? ExportedAt,
+	bool ChangedByRestore = false);
 
 public interface IBackupRecoveryKeyService
 {
@@ -29,6 +30,10 @@ public interface IBackupRecoveryKeyService
 	Task<Result<BackupError>> Acknowledge(CancellationToken cancellationToken = default);
 
 	Task<Result<string, BackupError>> Regenerate(CancellationToken cancellationToken = default);
+
+	Task RememberBeforeRestore(CancellationToken cancellationToken = default);
+
+	Task<Result<BackupError>> Keep(CancellationToken cancellationToken = default);
 
 	bool TryParseExportedKey(string? text, out byte[] key);
 }

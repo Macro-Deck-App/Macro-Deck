@@ -15,12 +15,16 @@ namespace MacroDeckHost.Mcp.Tools;
 [McpServerToolType]
 public sealed class McpEntityTools
 {
+	public const int DefaultIconLimit = 100;
+	public const int MaxIconLimit = 500;
+
 	private readonly IUiTransportMessageHandler<GetProfilesRequest, GetProfilesResponse> _getProfiles;
 	private readonly IUiTransportMessageHandler<GetFoldersRequest, GetFoldersResponse> _getFolders;
 	private readonly IUiTransportMessageHandler<GetAutomationsRequest, GetAutomationsResponse> _getAutomations;
 	private readonly IUiTransportMessageHandler<GetScriptsRequest, GetScriptsResponse> _getScripts;
 	private readonly IUiTransportMessageHandler<GetVariablesRequest, GetVariablesResponse> _getVariables;
 	private readonly ISecretApprovals _approvals;
+	private readonly McpAssetItems _assets;
 
 	public McpEntityTools(
 		IUiTransportMessageHandler<GetProfilesRequest, GetProfilesResponse> getProfiles,
@@ -28,8 +32,10 @@ public sealed class McpEntityTools
 		IUiTransportMessageHandler<GetAutomationsRequest, GetAutomationsResponse> getAutomations,
 		IUiTransportMessageHandler<GetScriptsRequest, GetScriptsResponse> getScripts,
 		IUiTransportMessageHandler<GetVariablesRequest, GetVariablesResponse> getVariables,
-		ISecretApprovals approvals)
+		ISecretApprovals approvals,
+		McpAssetItems assets)
 	{
+		_assets = assets;
 		_approvals = approvals;
 		_getProfiles = getProfiles;
 		_getFolders = getFolders;
@@ -39,21 +45,45 @@ public sealed class McpEntityTools
 	}
 
 	[McpServerTool(Name = "list", Title = "List", ReadOnly = true, Idempotent = true, UseStructuredContent = true)]
-	[Description("Lists profiles, folders, widgets, automations, scripts or variables. Widgets and folders can be "
-		+ "narrowed to a profile, widgets also to a folder. Secrets appear only as {\"$secret\":\"<id>\"} "
-		+ "references, never as values.")]
+	[Description("Lists profiles, folders, widgets, automations, scripts, variables, icon packs, icons or themes. "
+		+ "Widgets and folders can be narrowed to a profile, widgets also to a folder, icons to an icon pack or a "
+		+ "part of their name. An icon's reference is what widget data takes as an icon. "
+		+ "Secrets appear only as {\"$secret\":\"<id>\"} references, never as values.")]
 	public async Task<McpListResult> List(
-		[Description("profiles, folders, widgets, automations, scripts or variables.")]
+		[Description("profiles, folders, widgets, automations, scripts, variables, iconPacks, icons or "
+			+ "themes.")]
 		string entity,
 		[Description("Optional: only folders or widgets of this profile.")]
 		string? profileId = null,
 		[Description("Optional: only widgets of this folder.")]
 		string? folderId = null,
+		[Description("Optional: only icons of this icon pack.")]
+		string? iconPackId = null,
+		[Description("Optional: only icons with this text in their name.")]
+		string? search = null,
+		[Description("Optional: how many icons to skip.")]
+		int offset = 0,
+		[Description("Optional: how many icons to return, 1 to 500. total tells how many match.")]
+		int limit = DefaultIconLimit,
 		CancellationToken cancellationToken = default)
 	{
+		if (offset < 0 || limit is < 1 or > MaxIconLimit)
+		{
+			throw McpToolErrors.Create(McpToolErrors.InvalidArgument,
+				$"offset must not be negative and limit must be 1 to {MaxIconLimit}.");
+		}
+
 		var kind = McpEntityKinds.Normalize(entity);
+		if (kind == McpEntityKinds.Icons)
+		{
+			var (icons, total) = _assets.Icons(iconPackId, search, offset, limit);
+			return new McpListResult(kind, icons.Select(McpJson.ToElement).ToList(), total);
+		}
+
 		IReadOnlyList<JsonElement> items = kind switch
 		{
+			McpEntityKinds.IconPacks => _assets.IconPacks().Select(McpJson.ToElement).ToList(),
+			McpEntityKinds.Themes => (await _assets.Themes()).Select(McpJson.ToElement).ToList(),
 			McpEntityKinds.Profiles => (await Profiles(cancellationToken)).Select(McpJson.ToElement).ToList(),
 			McpEntityKinds.Folders => (await Folders(profileId, cancellationToken))
 				.Select(folder => McpJson.ToElement(FolderItem(folder)))
@@ -77,9 +107,11 @@ public sealed class McpEntityTools
 
 	[McpServerTool(Name = "get", Title = "Get", ReadOnly = true, Idempotent = true, UseStructuredContent = true)]
 	[Description("Returns one profile, folder, widget (with its data and action flows), automation or script (with "
-		+ "flows), or variable. Secrets appear only as {\"$secret\":\"<id>\"} references.")]
+		+ "flows), variable, icon pack, icon, or theme (with what its document sets and every resolved value). "
+		+ "Secrets appear only as {\"$secret\":\"<id>\"} references.")]
 	public async Task<McpGetResult> Get(
-		[Description("profiles, folders, widgets, automations, scripts or variables.")]
+		[Description("profiles, folders, widgets, automations, scripts, variables, iconPacks, icons or "
+			+ "themes.")]
 		string entity,
 		[Description("The id from list.")] string id,
 		CancellationToken cancellationToken = default)
@@ -87,6 +119,9 @@ public sealed class McpEntityTools
 		var kind = McpEntityKinds.Normalize(entity);
 		object? item = kind switch
 		{
+			McpEntityKinds.IconPacks => _assets.IconPack(id),
+			McpEntityKinds.Icons => _assets.Icon(id),
+			McpEntityKinds.Themes => await _assets.Theme(id),
 			McpEntityKinds.Profiles => (await Profiles(cancellationToken)).FirstOrDefault(profile => profile.Id == id),
 			McpEntityKinds.Folders => (await Folders(null, cancellationToken))
 				.Where(folder => folder.Id == id)

@@ -34,6 +34,23 @@ public class AccessTokenCutoffTests
 	}
 
 	[Test]
+	public void Ending_the_sessions_again_rejects_tokens_issued_while_the_cutoff_was_ahead_of_the_clock()
+	{
+		var cutoff = new AccessTokenCutoff();
+		cutoff.Set(_resetAt.AddHours(2));
+		var issued = IssuedAt(cutoff.IssuedAtFor(_resetAt));
+		var rejectedBefore = cutoff.Rejects(issued);
+
+		cutoff.Set(_resetAt.AddMinutes(10));
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(rejectedBefore, Is.False);
+			Assert.That(cutoff.Rejects(issued), Is.True);
+		});
+	}
+
+	[Test]
 	public void A_principal_without_an_issue_time_is_never_rejected()
 	{
 		var cutoff = new AccessTokenCutoff();

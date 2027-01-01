@@ -318,6 +318,8 @@ public sealed class RestoreService : IRestoreService, IDisposable
 				Tables = tables
 			};
 
+			await RememberRecoveryKey();
+
 			var info = new PendingRestoreInfo(restoreId, request.BackupId, stagedAt, components);
 			if (!await MakePending(document, info, archiveKek))
 			{
@@ -384,6 +386,13 @@ public sealed class RestoreService : IRestoreService, IDisposable
 				}
 			}
 		}
+	}
+
+	private async Task RememberRecoveryKey()
+	{
+		await using var scope = _scopeFactory.CreateAsyncScope();
+		await scope.ServiceProvider.GetRequiredService<IBackupRecoveryKeyService>()
+			.RememberBeforeRestore(CancellationToken.None);
 	}
 
 	// An earlier restore gives way only here, where nothing but these writes can fail. All restores share

@@ -27,7 +27,7 @@ describe('BackupRecoveryKeySettingsComponent', () => {
   function configure(initial: GetBackupRecoveryKeyStateResponse | null, trusted = true): void {
     backupServiceSpy = jasmine.createSpyObj<BackupService>(
       'BackupService',
-      ['createRecoveryKey', 'revealRecoveryKey', 'acknowledgeRecoveryKey']);
+      ['createRecoveryKey', 'regenerateRecoveryKey', 'keepRecoveryKey', 'revealRecoveryKey', 'acknowledgeRecoveryKey']);
     stateSignal = signal(initial);
     Object.defineProperty(backupServiceSpy, 'recoveryKey', { value: stateSignal });
 
@@ -210,6 +210,60 @@ describe('BackupRecoveryKeySettingsComponent', () => {
     });
   });
 
+  describe('when a restore changed the key', () => {
+    const changed = () => state({ keyId: 'k-from-backup', changedByRestore: true });
+
+    function button(text: string, scope = ''): HTMLButtonElement | undefined {
+      return Array.from(fixture.nativeElement.querySelectorAll(`${scope} shared-button button`))
+        .find(el => (el as HTMLElement).textContent?.trim() === text) as HTMLButtonElement | undefined;
+    }
+
+    it('says nothing while the key is the one the user accepted', () => {
+      configure(state());
+      fixture = create();
+
+      expect(fixture.nativeElement.textContent as string).not.toContain('another recovery key');
+      expect(button('Keep this key')).toBeUndefined();
+    });
+
+    it('replaces the restored key after a confirmation and shows the new one', async () => {
+      configure(changed());
+      backupServiceSpy.regenerateRecoveryKey.and.resolveTo({
+        status: 'success', key: 'MDBK-NEW-0000', state: state({ keyId: 'k2', exportedAt: undefined }),
+      });
+      fixture = create();
+
+      expect(fixture.nativeElement.textContent as string).toContain('another recovery key');
+      button('Create new recovery key')!.click();
+      fixture.detectChanges();
+      expect(backupServiceSpy.regenerateRecoveryKey).not.toHaveBeenCalled();
+      button('Create new recovery key', 'shared-confirmation-modal')!.click();
+      fixture.detectChanges();
+      jasmine.clock().tick(150);
+      await fixture.whenStable();
+      fixture.detectChanges();
+
+      expect(fixture.nativeElement.querySelector('shared-recovery-key-modal').textContent as string)
+        .toContain('MDBK-NEW-0000');
+    });
+
+    it('drops the notice when the user keeps the restored key', async () => {
+      configure(changed());
+      backupServiceSpy.keepRecoveryKey.and.callFake(async () => {
+        stateSignal.set(state({ keyId: 'k-from-backup', changedByRestore: false }));
+        return { ok: true };
+      });
+      fixture = create();
+
+      button('Keep this key')!.click();
+      await fixture.whenStable();
+      fixture.detectChanges();
+
+      expect(button('Keep this key')).toBeUndefined();
+      expect(fixture.nativeElement.textContent as string).not.toContain('another recovery key');
+    });
+  });
+
   describe('signed in over the network', () => {
     const none = () => state({ availability: 'None', keyId: undefined, createdAt: undefined, exportedAt: undefined });
 
@@ -222,6 +276,7 @@ describe('BackupRecoveryKeySettingsComponent', () => {
       { name: 'an exported key', initial: () => state(), buttons: [] as string[] },
       { name: 'a key nobody has seen', initial: () => state({ exportedAt: undefined }), buttons: [] },
       { name: 'an unreadable key', initial: () => state({ availability: 'Missing' }), buttons: [] },
+      { name: 'a key a restore changed', initial: () => state({ changedByRestore: true }), buttons: [] },
       { name: 'no key', initial: none, buttons: ['Create recovery key'] },
     ].forEach(({ name, initial, buttons }) => {
       it(`says where the key can be shown and offers nothing the host refuses, with ${name}`, () => {

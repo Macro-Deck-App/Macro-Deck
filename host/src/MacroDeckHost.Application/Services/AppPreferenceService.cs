@@ -86,6 +86,13 @@ public partial class AppPreferenceService : IAppPreferenceService
 	public const string ConnectCredentialIssuerKey = "connect.credentialIssuer";
 	public const string ConnectSuspensionRetryNotBeforeKey = "connect.suspensionRetryNotBefore";
 
+	// The key id the user last made or kept, never the key. It stays out of a restore, so a key the restore
+	// brought back shows up as a different one.
+	public const string BackupAcceptedRecoveryKeyIdKey = "backups.acceptedRecoveryKeyId";
+
+	// Written by the staged restore in the transaction that brings the accounts back.
+	public const string SessionsEndedAtKey = "auth.sessionsEndedAt";
+
 	public const string BackupScheduleFrequencyKey = "backups.schedule.frequency";
 	public const string BackupScheduleTimeOfDayKey = "backups.schedule.timeOfDay";
 	public const string BackupScheduleDayOfWeekKey = "backups.schedule.dayOfWeek";

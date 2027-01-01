@@ -79,10 +79,13 @@ keeps working; turn it off if all your clients run on this computer.
 ## What an AI client can and cannot do
 
 An AI client can read your setup, create and change widgets, folders, profiles, scripts and automations,
-run actions and scripts, and trigger events. It cannot:
+make [icon packs](/guide/icons/) and [themes](/guide/themes/) and switch to a theme, run actions and
+scripts, and trigger events. It cannot:
 
 - read a secret, a password, a backup or its recovery key, or the settings of an integration;
-- run an action of a provider that is set to **Off**.
+- run an action of a provider that is set to **Off**;
+- change icon packs from the Store or a plugin, or the built-in themes. It can make a copy of a built-in theme;
+- read a file on your computer or load a picture from the internet through Macro Deck.
 
 When the client needs a new secret, for example a webhook URL, Macro Deck opens a page in your browser and
 you type the value there. The client only gets a reference to the stored secret, never the value. The
@@ -90,6 +93,14 @@ page works once and for 10 minutes. A step that uses a stored secret still needs
 [approval](/guide/tips/#approvals) after an AI client changed it, like any other change.
 
 ![The Macro Deck page where you enter a secret an AI client asked for, here a webhook URL](../../../assets/guide/mcp-secret-entry.png)
+
+### Pictures
+
+For an icon or a theme the client can send a picture itself. If it cannot, it gives you a link: open it, choose
+the picture on the page and select **Add picture**. The link works once and for 10 minutes, with SVG, PNG,
+JPEG, WebP and GIF files up to 64 MB.
+
+![The Macro Deck page where you choose a picture an AI client asked for](../../../assets/guide/mcp-image-upload.png)
 
 ## Actions AI clients may run
 
@@ -132,7 +143,7 @@ You can ask the AI client to undo its changes. Macro Deck keeps the last 20 chan
 together. Changes that delete something are kept apart for up to 30 days (the last 100 of them), so
 later changes cannot push a deletion out of reach. Restoring a backup clears them all. Anything you
 edited yourself since the change stays as it
-is. The details are in [the developer reference](/reference/mcp/#undo).
+is. Deleted icons, icon packs and themes come back too. The details are in [the developer reference](/reference/mcp/#undo).
 
 ## Connected clients and revoking a token
 

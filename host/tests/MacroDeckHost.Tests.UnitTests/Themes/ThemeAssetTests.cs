@@ -40,7 +40,7 @@ public partial class ThemeAssetTests
 		var catalog = ThemeTestFiles.Catalog(_paths);
 		catalog.Import(Theme(used));
 
-		catalog.RemoveUnusedAssets();
+		catalog.RemoveUnusedAssets(new HashSet<string>());
 
 		Assert.Multiple(() =>
 		{
@@ -52,13 +52,23 @@ public partial class ThemeAssetTests
 	}
 
 	[Test]
+	public void Clean_up_keeps_what_an_undo_still_needs()
+	{
+		var held = AddOld(1);
+
+		ThemeTestFiles.Catalog(_paths).RemoveUnusedAssets(new HashSet<string> { held });
+
+		Assert.That(_assets.Size(held), Is.Not.Null);
+	}
+
+	[Test]
 	public void Clean_up_keeps_the_preview_of_a_theme()
 	{
 		var preview = AddOld(1);
 		var catalog = ThemeTestFiles.Catalog(_paths);
 		catalog.Import(ThemeTestFiles.Theme("mine", $$""","preview":"{{preview}}" """));
 
-		catalog.RemoveUnusedAssets();
+		catalog.RemoveUnusedAssets(new HashSet<string>());
 
 		Assert.That(_assets.Size(preview), Is.Not.Null);
 	}
@@ -69,7 +79,7 @@ public partial class ThemeAssetTests
 		var unused = AddOld(1);
 		await File.WriteAllTextAsync(Path.Combine(_paths.ThemesDirectory, "broken.json"), "{");
 
-		ThemeTestFiles.Catalog(_paths).RemoveUnusedAssets();
+		ThemeTestFiles.Catalog(_paths).RemoveUnusedAssets(new HashSet<string>());
 
 		Assert.That(_assets.Size(unused), Is.Not.Null);
 	}

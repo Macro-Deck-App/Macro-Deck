@@ -74,7 +74,8 @@ for that. It now sets `AccessTokenCutoff` and runs `EndAllSessions` as well.
   one `EndIssuedAccessTokens`. `AccessTokenCutoff` lives only in memory, so a restart used to bring back
   every access token it had refused; at 60 days that would have been a real hole rather than a 15 minute
   one. The durable half only covers tokens that name a device: an admin or deviceless token issued
-  before the change is accepted again after a restart, which stays bounded by its 15 minute life.
+  before the change is accepted again after a restart, which stays bounded by its 15 minute life. A
+  restore of accounts also stores its cutoff, because the tokens it ends come from another point in time.
 - The access cookie's `Expires` follows the token, so a deck device's `Path=/` cookie is now a 60 day
   persistent cookie rather than a 15 minute one. It is `HttpOnly` and `SameSite=Strict`, it is only
   `Secure` when the session was established over HTTPS, and the guard revokes it with everything else.

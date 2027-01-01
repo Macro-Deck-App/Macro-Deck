@@ -1,14 +1,22 @@
 name: Update third-party notices
 
+# Renovate cannot run the license tool, so its branches get their notices from here.
 on:
   workflow_dispatch:
+  push:
+    branches: ['chore/renovate-**']
+    paths:
+      - ui/package-lock.json
+      - ui/bootstrapper/Cargo.toml
+      - ui/bootstrapper/Cargo.lock
+      - Directory.Packages.props
 
 concurrency:
   group: update-third-party-notices-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 permissions:
-  contents: write
+  contents: read
 
 env:
   NODE_VERSION: '^22.22.3'
@@ -18,14 +26,15 @@ env:
   RUST_TOOLCHAIN: '1.100.1'
 
 jobs:
-  update:
-    name: Regenerate notices and commit
+  # Restoring runs build logic from packages nobody has reviewed yet, so this job gets no write token.
+  generate:
+    name: Regenerate notices
     if: github.ref_type == 'branch'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ github.ref }}
+          persist-credentials: false
 
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
@@ -58,7 +67,35 @@ jobs:
       - name: Generate third-party notices
         run: dotnet run --project tools/src/MacroDeck.LicenseTool -c Release
 
-      - name: Commit and push changes
+      - name: Upload notices
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: third-party-notices
+          path: |
+            NOTICE
+            THIRD-PARTY-NOTICES
+          if-no-files-found: error
+          retention-days: 1
+
+  commit:
+    name: Commit notices
+    needs: generate
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: third-party-notices
+
+      # A push with the workflow token starts no workflows, a dispatch does, so the checks the new
+      # head commit needs are dispatched here.
+      - name: Commit, push and start the checks
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           if git diff --quiet NOTICE THIRD-PARTY-NOTICES; then
             echo "The notices were already up to date." >> "$GITHUB_STEP_SUMMARY"
@@ -71,4 +108,6 @@ jobs:
           git commit -m "Update third-party notices"
           git push origin "HEAD:${GITHUB_REF}"
 
-          echo "Committed regenerated notices. Push or re-run checks to validate the branch." >> "$GITHUB_STEP_SUMMARY"
+          gh workflow run ci.yml --ref "$GITHUB_REF_NAME"
+          gh workflow run bootstrapper-smoke.yml --ref "$GITHUB_REF_NAME"
+          echo "Committed regenerated notices and started the checks." >> "$GITHUB_STEP_SUMMARY"
