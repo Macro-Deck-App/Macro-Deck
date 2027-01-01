@@ -2706,13 +2706,6 @@ windows-sys
   Platforms: Windows
   Texts: [252]
 
-windows-targets
-  License: MIT
-  Declared: MIT OR Apache-2.0
-  URL: https://github.com/microsoft/windows-rs
-  Platforms: Windows
-  Texts: [252]
-
 windows-threading
   License: MIT
   Declared: MIT OR Apache-2.0
@@ -2721,13 +2714,6 @@ windows-threading
   Texts: [252]
 
 windows-version
-  License: MIT
-  Declared: MIT OR Apache-2.0
-  URL: https://github.com/microsoft/windows-rs
-  Platforms: Windows
-  Texts: [252]
-
-windows_x86_64_msvc
   License: MIT
   Declared: MIT OR Apache-2.0
   URL: https://github.com/microsoft/windows-rs
@@ -18517,7 +18503,7 @@ PackageDownloadLocation: git+https://github.com/tauri-apps/window-vibrancy.git
 PackageDownloadLocation: git+ssh://github.com/tauri-apps/window-vibrancy.git
 Creator: Person: Daniel Thompson-Yvetot
 
-[252] windows, windows-collections, windows-core, windows-future, windows-link, windows-numerics, windows-registry, windows-result, windows-strings, windows-sys, windows-targets, windows-threading, windows-version, windows_x86_64_msvc
+[252] windows, windows-collections, windows-core, windows-future, windows-link, windows-numerics, windows-registry, windows-result, windows-strings, windows-sys, windows-threading, windows-version
 --------------------------------------------------------------------------------
     MIT License
 
