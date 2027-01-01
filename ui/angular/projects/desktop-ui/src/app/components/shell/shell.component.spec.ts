@@ -72,6 +72,7 @@ describe('ShellComponent', () => {
   let originalResizeObserver: typeof ResizeObserver;
 
   beforeEach(async () => {
+    localStorage.clear();
     matchMediaSpy = spyOn(window, 'matchMedia').and.callThrough();
 
     originalResizeObserver = window.ResizeObserver;
@@ -100,6 +101,7 @@ describe('ShellComponent', () => {
 
   afterEach(() => {
     window.ResizeObserver = originalResizeObserver;
+    localStorage.clear();
   });
 
   it('never queries a fixed viewport media query for the sidebar breakpoint', () => {
