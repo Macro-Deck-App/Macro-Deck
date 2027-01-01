@@ -162,9 +162,14 @@ internal sealed class MigrationTestHarness : IDisposable
 			return Task.FromResult(Result.Ok<KeyRingProtectionError>());
 		}
 
-		public Result<KeyRingProtectionError> AdoptKek(ReadOnlyMemory<byte> kek)
+		public Task<Result<KeyRingProtectionError>> StageRestoredKek(ReadOnlyMemory<byte> kek)
 		{
-			return Result.Ok<KeyRingProtectionError>();
+			return Task.FromResult(Result.Ok<KeyRingProtectionError>());
+		}
+
+		public Task DiscardRestoredKek()
+		{
+			return Task.CompletedTask;
 		}
 	}
 }

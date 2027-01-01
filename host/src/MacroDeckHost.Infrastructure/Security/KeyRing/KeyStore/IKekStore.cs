@@ -19,6 +19,8 @@ public sealed record KekStoreAvailability(bool Supported, string? Reason);
 
 public readonly record struct KekStoreReadResult(KekStoreStatus Status, byte[]? Kek, string? Reason)
 {
+	public bool FromStagedRestore { get; init; }
+
 	public static KekStoreReadResult Found(byte[] kek)
 	{
 		return new KekStoreReadResult(KekStoreStatus.Found, kek, null);
@@ -59,6 +61,13 @@ public sealed record KekStoreIdentity(string Service, string Account)
 	public static KekStoreIdentity For(string applicationDisplayName, Guid installationId)
 	{
 		return new KekStoreIdentity(applicationDisplayName, $"{AccountPrefix}:{installationId:D}");
+	}
+
+	// The key of a restore that is staged but not applied. It has its own entry, because the key ring on
+	// disk still needs the current one until the restore really happened.
+	public KekStoreIdentity ForStagedRestore()
+	{
+		return this with { Account = Account + ":restore" };
 	}
 }
 

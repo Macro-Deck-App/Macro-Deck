@@ -105,15 +105,16 @@ public interface IKeyRingProtectionService
 
 	/// <summary>
 	/// Wraps any key file still readable on an already-protected ring. Needs no recovery key, because the
-	/// key encryption key is already in hand - which matters, since the usual cause is a key Data
-	/// Protection rotated in a session that became protected after its provider was built.
+	/// key encryption key is already in hand. The usual cause is a migration that did not finish.
 	/// </summary>
 	Task<Result<KeyRingProtectionError>> RewrapPending(CancellationToken cancellationToken = default);
 
 	/// <summary>
-	/// Takes over a key encryption key recovered from a restored archive's escrow, so a restore onto a
-	/// machine that has never seen this installation does not come up locked asking for the recovery key
-	/// the user just supplied for the archive.
+	/// Stores the key of a staged restore beside the current one, so the restored key ring opens after the
+	/// restart. The current entry stays as it is until the restore was applied. A keystore that refuses or
+	/// does not answer is no error of the restore: the next start then asks for the recovery key.
 	/// </summary>
-	Result<KeyRingProtectionError> AdoptKek(ReadOnlyMemory<byte> kek);
+	Task<Result<KeyRingProtectionError>> StageRestoredKek(ReadOnlyMemory<byte> kek);
+
+	Task DiscardRestoredKek();
 }

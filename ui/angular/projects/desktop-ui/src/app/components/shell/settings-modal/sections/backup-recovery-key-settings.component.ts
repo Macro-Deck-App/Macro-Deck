@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { AppStrings, GetBackupRecoveryKeyStateResponse } from '@macro-deck/runtime';
-import { ButtonComponent, LocalizationService, SettingsRowComponent, SettingsSectionComponent, ToastService, TranslatePipe } from '@shared';
+import { AuthService, ButtonComponent, LocalizationService, SettingsRowComponent, SettingsSectionComponent, ToastService, TranslatePipe } from '@shared';
 import { RecoveryKeyModalComponent } from '../../../backup/recovery-key-modal/recovery-key-modal.component';
 import { LoadingStateComponent } from '../../../feedback/loading-state/loading-state.component';
 import { ConfirmationModalComponent } from '../../../overlay/confirmation-modal/confirmation-modal.component';
@@ -33,6 +33,7 @@ export class BackupRecoveryKeySettingsComponent {
   private readonly toastService = inject(ToastService);
   private readonly localization = inject(LocalizationService);
 
+  readonly trusted = inject(AuthService).trusted;
   readonly state = this.backupService.recoveryKey;
   readonly working = signal(false);
   readonly modal = signal<RecoveryKeyModalState>({ kind: 'none' });

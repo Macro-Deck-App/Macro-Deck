@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.DataProtection.KeyManagement;
+using Microsoft.AspNetCore.DataProtection.Repositories;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace MacroDeckHost.Infrastructure.Security.KeyRing;
@@ -37,6 +38,15 @@ public static class KeyRingDataProtection
 
 		switch (mode)
 		{
+			case KeyRingProtectionMode.Unprotected:
+				// The key manager captures its encryptor once and an encryptor cannot leave a key readable,
+				// so a ring that may become protected later is wrapped where its files are written.
+				builder.Services.PostConfigure<KeyManagementOptions>(options =>
+					options.XmlRepository = new KeyRingXmlRepository(options.XmlRepository as IDeletableXmlRepository
+						?? throw new InvalidOperationException("The key ring has no file repository to protect."),
+						holder));
+				break;
+
 			case KeyRingProtectionMode.Protected:
 				builder.Services.Configure<KeyManagementOptions>(options =>
 					options.XmlEncryptor = new KeyRingXmlEncryptor(holder));

@@ -58,6 +58,7 @@ public sealed class BackupCatalog : IBackupCatalog
 	private readonly BackupContentStore _store;
 	private readonly BackupHealthRegistry _health;
 	private readonly DurableJsonFile _importedStore;
+	private readonly ILogger _logger;
 	private readonly ConcurrentDictionary<CacheKey, BackupDescriptor> _cache = new();
 
 	private long? _storageBytes;
@@ -77,9 +78,10 @@ public sealed class BackupCatalog : IBackupCatalog
 		_health = health;
 		_scopeFactory = scopeFactory;
 		_paths = paths;
+		_logger = logger.ForContext<BackupCatalog>();
 		_importedStore = new DurableJsonFile("imported backups",
-			PersistenceJsonOptions.Default,
-			logger.ForContext<BackupCatalog>());
+			PersistenceJsonOptions.RejectNulls,
+			_logger);
 	}
 
 	public async Task<IReadOnlyList<BackupDescriptor>> List(CancellationToken cancellationToken = default)
@@ -252,6 +254,12 @@ public sealed class BackupCatalog : IBackupCatalog
 		}
 		catch (Exception e) when (e is IOException or UnauthorizedAccessException or InvalidDataException)
 		{
+			return null;
+		}
+		catch (Exception e) when (e is not OperationCanceledException)
+		{
+			_logger.Warning(e, "The backup {StorageId} cannot be described and is not listed", obj.StorageId);
+
 			return null;
 		}
 	}
