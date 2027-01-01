@@ -14,6 +14,8 @@ jobs:
     name: "Build and Push Macro Deck for Windows"
     uses: ./.github/workflows/build-push-windows.yml
     needs: [tests]
+    permissions:
+      contents: write
     secrets: inherit
     with:
       version: ${{ github.event.release.name }}
@@ -23,6 +25,9 @@ jobs:
     name: "Publish NuGet package"
     uses: ./.github/workflows/publish-nuget.yml
     needs: [tests, release-windows]
+    permissions:
+      contents: read
+      id-token: write
     secrets: inherit
     with:
       version: ${{ github.event.release.name }}
