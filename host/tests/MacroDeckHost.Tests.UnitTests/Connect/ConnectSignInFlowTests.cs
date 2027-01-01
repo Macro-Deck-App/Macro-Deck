@@ -176,9 +176,19 @@ public class ConnectSignInFlowTests
 	public async Task Cancelling_stops_the_poll()
 	{
 		await using var fixture = new Fixture();
+		var polling = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+		var answered = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+		fixture.Identity.BeforePollAnswer = () =>
+		{
+			polling.TrySetResult();
+			return answered.Task;
+		};
 
 		var attempt = await fixture.Flow.BeginAttempt();
-		await fixture.Flow.Cancel();
+		await polling.Task;
+		var cancelling = fixture.Flow.Cancel();
+		answered.SetResult();
+		await cancelling;
 		var polledWhenCancelled = fixture.Identity.PollCount;
 
 		var outcome = await attempt.Outcome;
