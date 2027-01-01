@@ -46,6 +46,8 @@ public sealed class ConnectSessionService : IConnectSessionService, IAsyncDispos
 	private readonly FailureEpisodeTracker _failures;
 	private readonly Lock _sync = new();
 	private readonly CancellationTokenSource _lifetime = new();
+	private readonly SemaphoreSlim _starting = new(1, 1);
+	private readonly List<ConnectCredential> _replaced = [];
 
 	// Read once, while the source is certainly alive: the token keeps working after the source is
 	// disposed, whereas CancellationTokenSource.Token throws.
@@ -57,7 +59,9 @@ public sealed class ConnectSessionService : IConnectSessionService, IAsyncDispos
 	private DateTimeOffset _accessTokenRefreshAt = DateTimeOffset.MinValue;
 	private Task<RefreshOutcome>? _refresh;
 	private Task? _retryLoop;
-	private Task? _signInObserver;
+	private ConnectSignInAttempt? _lastAttempt;
+	private PendingSignIn? _signIn;
+	private Task _signInObserver = Task.CompletedTask;
 	private TimeSpan? _retryAfter;
 	private bool _frozen;
 	private bool _disposed;
@@ -135,10 +139,13 @@ public sealed class ConnectSessionService : IConnectSessionService, IAsyncDispos
 
 	public async Task<ConnectSignInStart> StartSignIn(CancellationToken cancellationToken = default)
 	{
-		ConnectSignInStart start;
+		await _starting.WaitAsync(cancellationToken);
 		try
 		{
-			start = await _signInFlow.Begin(cancellationToken);
+			var attempt = await _signInFlow.BeginAttempt(cancellationToken);
+			Observe(attempt);
+
+			return attempt.Start;
 		}
 		catch (Exception ex) when (ex is not OperationCanceledException)
 		{
@@ -146,28 +153,27 @@ public sealed class ConnectSessionService : IConnectSessionService, IAsyncDispos
 			// fail before there is anything to show. Published rather than only thrown: the caller's request
 			// fails, but every client learns why instead of watching the button do nothing.
 			_logger.Warning(ex, "Could not start a Macro Deck Connect sign-in");
-			Publish(Current with { SignInFailure = ConnectSignInFailure.Unreachable, Message = null });
+			PublishStartFailure();
 
 			throw;
 		}
-
-		Publish(Current with
+		finally
 		{
-			Status = ConnectAccountStatus.SigningIn,
-			Connectivity = ConnectConnectivity.Ok,
-			Message = null,
-			SignInFailure = null
-		});
+			_starting.Release();
+		}
+	}
 
+	private void PublishStartFailure()
+	{
+		bool changed;
+		ConnectSessionSnapshot next;
 		lock (_sync)
 		{
-			if (_signInObserver is null or { IsCompleted: true })
-			{
-				_signInObserver = Task.Run(ObserveSignIn, CancellationToken.None);
-			}
+			next = HeldSession with { SignInFailure = ConnectSignInFailure.Unreachable, Message = null };
+			changed = SwapSession(next);
 		}
 
-		return start;
+		Notify(changed, next);
 	}
 
 	public Task CancelSignIn(CancellationToken cancellationToken = default)
@@ -177,12 +183,19 @@ public sealed class ConnectSessionService : IConnectSessionService, IAsyncDispos
 
 	public async Task SignOut(CancellationToken cancellationToken = default)
 	{
-		ConnectCredential? credential;
+		List<ConnectCredential> ended;
 		Task<bool> clearing;
 		lock (_sync)
 		{
-			credential = _credential;
+			ended = [.. _replaced];
+			_replaced.Clear();
+			if (_credential is { } credential)
+			{
+				ended.Add(credential);
+			}
+
 			_credential = null;
+			_signIn = null;
 			_accessToken = null;
 			_accessTokenRefreshAt = DateTimeOffset.MinValue;
 			_refresh = null;
@@ -193,24 +206,29 @@ public sealed class ConnectSessionService : IConnectSessionService, IAsyncDispos
 			clearing = _persister.EnqueueClearAndWaitAsync();
 		}
 
-		await _signInFlow.Cancel(cancellationToken);
+		// Nothing here runs on the caller's token: a caller that walks away must not leave anything valid.
+		await _signInFlow.Cancel(CancellationToken.None);
 
-		if (credential is not null)
+		// There is no end-session endpoint for this client; revoking the refresh token is the whole
+		// server-side sign-out.
+		foreach (var credential in ended)
 		{
-			try
-			{
-				// There is no end-session endpoint for this client; revoking the refresh token is the whole
-				// server-side sign-out.
-				await _identityClient.Revoke(credential.RefreshToken, cancellationToken);
-			}
-			catch (Exception ex)
-			{
-				_logger.Warning(ex, "Revoking the Macro Deck Connect credential failed; ending the session locally");
-			}
+			await Revoke(credential);
 		}
 
 		await AwaitRemoval(clearing);
-		Publish(ConnectSessionSnapshot.SignedOut);
+
+		var changed = false;
+		lock (_sync)
+		{
+			// A sign-in started while the revocation was running is what the clients see by now.
+			if (_credential is null && _signIn is null)
+			{
+				changed = SwapSnapshot(ConnectSessionSnapshot.SignedOut);
+			}
+		}
+
+		Notify(changed, ConnectSessionSnapshot.SignedOut);
 	}
 
 	public async Task<string> GetAccessToken(CancellationToken cancellationToken = default)
@@ -283,10 +301,15 @@ public sealed class ConnectSessionService : IConnectSessionService, IAsyncDispos
 		}
 
 		Task? loop;
+		Task observer;
 		lock (_sync)
 		{
 			loop = _retryLoop;
+			observer = _signInObserver;
 		}
+
+		// A sign-in that was just approved has to reach the persister before it stops accepting.
+		await observer.ConfigureAwait(ConfigureAwaitOptions.SuppressThrowing);
 
 		if (loop is not null)
 		{
@@ -324,42 +347,105 @@ public sealed class ConnectSessionService : IConnectSessionService, IAsyncDispos
 		await EnsureRefreshed(cancellationToken);
 	}
 
-	private async Task ObserveSignIn()
+	private void Observe(ConnectSignInAttempt attempt)
 	{
-		var outcome = await _signInFlow.WaitForOutcome(CancellationToken.None);
-
-		if (outcome.Result is not ConnectSignInResult.Completed)
+		bool changed;
+		ConnectSessionSnapshot next;
+		lock (_sync)
 		{
-			await _signInFlow.Cancel(CancellationToken.None);
-
-			if (outcome.Result is ConnectSignInResult.Cancelled)
+			if (ReferenceEquals(_lastAttempt, attempt))
 			{
-				Publish(ConnectSessionSnapshot.SignedOut);
 				return;
 			}
 
+			_lastAttempt = attempt;
+			var pending = new PendingSignIn(attempt, HeldSession);
+			next = pending.Session with
+			{
+				Status = ConnectAccountStatus.SigningIn,
+				Connectivity = ConnectConnectivity.Ok,
+				Message = null,
+				SignInFailure = null
+			};
+			_signIn = pending;
+			changed = SwapSnapshot(next);
+			_signInObserver = Task.WhenAll(_signInObserver,
+				Task.Run(() => ObserveSignIn(pending), CancellationToken.None));
+		}
+
+		Notify(changed, next);
+	}
+
+	private async Task ObserveSignIn(PendingSignIn pending)
+	{
+		ConnectSignInOutcome outcome;
+		try
+		{
+			outcome = await pending.Attempt.Outcome.WaitAsync(_lifetimeToken);
+		}
+		catch (OperationCanceledException)
+		{
+			// Ending the attempt settles its outcome. Tokens that arrived just before are stored, not lost.
+			await _signInFlow.Cancel(CancellationToken.None);
+			outcome = await pending.Attempt.Outcome;
+			if (outcome.Result is not ConnectSignInResult.Completed)
+			{
+				return;
+			}
+		}
+
+		if (outcome.Result is ConnectSignInResult.Completed)
+		{
+			await CompleteSignIn(pending, outcome.Tokens!, outcome.Claims!);
+		}
+		else
+		{
+			EndFailedSignIn(pending, outcome);
+		}
+
+		await _signInFlow.Release(pending.Attempt, _lifetimeToken);
+	}
+
+	private void EndFailedSignIn(PendingSignIn pending, ConnectSignInOutcome outcome)
+	{
+		if (outcome.Result is not ConnectSignInResult.Cancelled)
+		{
 			// The outcome's own message is diagnostic English; clients are told which kind of failure it
 			// was and render that themselves.
 			_logger.Information("A Macro Deck Connect sign-in ended as {Result}: {Reason}",
 				outcome.Result,
 				outcome.Message);
+		}
 
-			Publish(ConnectSessionSnapshot.SignedOut with
+		bool changed;
+		ConnectSessionSnapshot next;
+		lock (_sync)
+		{
+			if (!ReferenceEquals(_signIn, pending))
+			{
+				return;
+			}
+
+			_signIn = null;
+			next = (_credential is null ? ConnectSessionSnapshot.SignedOut : pending.Session) with
 			{
 				SignInFailure = outcome.Result switch
 				{
+					ConnectSignInResult.Cancelled => null,
 					ConnectSignInResult.Denied => ConnectSignInFailure.Denied,
 					ConnectSignInResult.Expired => ConnectSignInFailure.Expired,
 					ConnectSignInResult.Unreachable => ConnectSignInFailure.Unreachable,
 					_ => ConnectSignInFailure.Failed
 				}
-			});
-
-			return;
+			};
+			changed = SwapSnapshot(next);
 		}
 
-		var tokens = outcome.Tokens!;
-		var claims = outcome.Claims!;
+		Notify(changed, next);
+	}
+
+	private async Task CompleteSignIn(PendingSignIn pending, ConnectTokenResponse tokens, ConnectIdTokenClaims claims)
+	{
 		var now = _timeProvider.GetUtcNow();
 		var credential = new ConnectCredential(tokens.RefreshToken,
 			claims.Subject,
@@ -367,26 +453,97 @@ public sealed class ConnectSessionService : IConnectSessionService, IAsyncDispos
 			claims.PictureUrl,
 			now);
 
-		Task<bool> persisting;
+		Task<bool>? persisting = null;
+		List<ConnectCredential> replaced = [];
 		lock (_sync)
 		{
-			_credential = credential;
-			_accessToken = tokens.AccessToken;
-			_accessTokenRefreshAt = now + tokens.ExpiresIn - RefreshMargin;
-			_frozen = false;
-			_retryAfter = null;
-			persisting = _persister.EnqueueAndWaitAsync(credential);
+			if (ReferenceEquals(_signIn, pending))
+			{
+				if (_credential is not null)
+				{
+					_replaced.Add(_credential);
+				}
+
+				_credential = credential;
+				_accessToken = tokens.AccessToken;
+				_accessTokenRefreshAt = now + tokens.ExpiresIn - RefreshMargin;
+				_refresh = null;
+				_frozen = false;
+				_retryAfter = null;
+				pending.Session = new ConnectSessionSnapshot(ConnectAccountStatus.SignedIn,
+					ConnectConnectivity.Ok,
+					ToAccount(claims),
+					null,
+					now,
+					null);
+				persisting = _persister.EnqueueAndWaitAsync(credential);
+				replaced = [.. _replaced];
+			}
+		}
+
+		if (persisting is null)
+		{
+			await Revoke(credential);
+			return;
 		}
 
 		await AwaitDurability(persisting);
-		await _signInFlow.Cancel(CancellationToken.None);
 
-		Publish(new ConnectSessionSnapshot(ConnectAccountStatus.SignedIn,
-			ConnectConnectivity.Ok,
-			ToAccount(claims),
-			null,
-			now,
-			null));
+		var changed = false;
+		ConnectSessionSnapshot next;
+		lock (_sync)
+		{
+			next = pending.Session;
+			if (ReferenceEquals(_signIn, pending))
+			{
+				_signIn = null;
+				changed = SwapSnapshot(next);
+			}
+		}
+
+		Notify(changed, next);
+		await RevokeReplaced(replaced, persisting);
+	}
+
+	// Only once the store no longer holds them: after a failed write a restart still needs the old credential,
+	// and a credential stays listed until a later write finds it revocable.
+	private async Task RevokeReplaced(List<ConnectCredential> replaced, Task<bool> written)
+	{
+		if (!await written)
+		{
+			return;
+		}
+
+		foreach (var credential in replaced)
+		{
+			bool listed;
+			lock (_sync)
+			{
+				listed = _replaced.Remove(credential);
+			}
+
+			if (listed && !await Revoke(credential))
+			{
+				lock (_sync)
+				{
+					_replaced.Add(credential);
+				}
+			}
+		}
+	}
+
+	private async Task<bool> Revoke(ConnectCredential credential)
+	{
+		try
+		{
+			await _identityClient.Revoke(credential.RefreshToken, _lifetimeToken);
+			return true;
+		}
+		catch (Exception ex)
+		{
+			_logger.Warning(ex, "Revoking a Macro Deck Connect credential that is no longer used failed");
+			return false;
+		}
 	}
 
 	private Task<RefreshOutcome> EnsureRefreshed(CancellationToken cancellationToken)
@@ -436,6 +593,7 @@ public sealed class ConnectSessionService : IConnectSessionService, IAsyncDispos
 				now);
 
 			Task<bool>? persisting = null;
+			List<ConnectCredential> replaced = [];
 			lock (_sync)
 			{
 				if (ReferenceEquals(_credential, observed))
@@ -445,15 +603,20 @@ public sealed class ConnectSessionService : IConnectSessionService, IAsyncDispos
 					_accessTokenRefreshAt = now + response.ExpiresIn - RefreshMargin;
 					_retryAfter = null;
 					persisting = _persister.EnqueueAndWaitAsync(rotated);
+					replaced = [.. _replaced];
 					owner = rotated;
 				}
 			}
 
 			if (persisting is null)
 			{
-				await RevokeDiscarded(rotated, cancellationToken);
+				// The session it belongs to ended meanwhile, and whoever ended it only knew the token this
+				// refresh presented.
+				await Revoke(rotated);
 				return _signedOutOutcome;
 			}
+
+			_ = RevokeReplaced(replaced, persisting);
 
 			// The rotated token has to be durable before the access token it came with is handed out: a
 			// crash in between would leave the host holding a token whose predecessor is already redeemed.
@@ -474,7 +637,7 @@ public sealed class ConnectSessionService : IConnectSessionService, IAsyncDispos
 					return _signedOutOutcome;
 				}
 
-				changed = SwapSnapshot(signedIn);
+				changed = SwapSession(signedIn);
 			}
 
 			if (_failures.RecordSuccess() is { } episode)
@@ -509,25 +672,12 @@ public sealed class ConnectSessionService : IConnectSessionService, IAsyncDispos
 		}
 	}
 
-	private async Task RevokeDiscarded(ConnectCredential rotated, CancellationToken cancellationToken)
-	{
-		// The sign-out revoked the token this refresh presented, which the server may already have
-		// redeemed; the rotated successor must not outlive the session it was issued to.
-		try
-		{
-			await _identityClient.Revoke(rotated.RefreshToken, cancellationToken);
-		}
-		catch (Exception ex)
-		{
-			_logger.Warning(ex, "Revoking a Macro Deck Connect credential rotated after sign-out failed");
-		}
-	}
-
 	private async Task<bool> OnRejected(ConnectCredential owner, ConnectAuthRejectedException ex)
 	{
 		ConnectSessionSnapshot next;
 		bool changed;
 		Task<bool> clearing;
+		List<ConnectCredential> replaced;
 		lock (_sync)
 		{
 			if (!ReferenceEquals(_credential, owner))
@@ -540,21 +690,23 @@ public sealed class ConnectSessionService : IConnectSessionService, IAsyncDispos
 			_accessTokenRefreshAt = DateTimeOffset.MinValue;
 			_frozen = true;
 			clearing = _persister.EnqueueClearAndWaitAsync();
+			replaced = [.. _replaced];
 
-			next = _snapshot with
+			next = HeldSession with
 			{
 				Status = ConnectAccountStatus.ReauthenticationRequired,
 				Connectivity = ConnectConnectivity.Ok,
 				OfflineSince = null,
 				Message = ex.Message
 			};
-			changed = SwapSnapshot(next);
+			changed = SwapSession(next);
 		}
 
 		Notify(changed, next);
 		_failures.RecordSuccess();
 		_logger.Warning(ex, "Macro Deck Connect rejected the stored credential; a new sign-in is required");
 
+		_ = RevokeReplaced(replaced, clearing);
 		await AwaitRemoval(clearing);
 		return true;
 	}
@@ -577,14 +729,14 @@ public sealed class ConnectSessionService : IConnectSessionService, IAsyncDispos
 			_accessTokenRefreshAt = DateTimeOffset.MinValue;
 			_frozen = true;
 
-			next = _snapshot with
+			next = HeldSession with
 			{
 				Status = ConnectAccountStatus.Suspended,
 				Connectivity = ConnectConnectivity.Ok,
 				OfflineSince = null,
 				Message = ex.Message
 			};
-			changed = SwapSnapshot(next);
+			changed = SwapSession(next);
 		}
 
 		Notify(changed, next);
@@ -609,11 +761,12 @@ public sealed class ConnectSessionService : IConnectSessionService, IAsyncDispos
 
 			_retryAfter = ex is ConnectAuthTransientException { RetryAfter: { } retryAfter } ? retryAfter : null;
 
-			next = _snapshot with
+			next = HeldSession with
 			{
-				Connectivity = ConnectConnectivity.Offline, OfflineSince = _snapshot.OfflineSince ?? now, Message = null
+				Connectivity = ConnectConnectivity.Offline, OfflineSince = HeldSession.OfflineSince ?? now,
+				Message = null
 			};
-			changed = SwapSnapshot(next);
+			changed = SwapSession(next);
 		}
 
 		var signal = _failures.RecordFailure(ex.Message);
@@ -751,10 +904,34 @@ public sealed class ConnectSessionService : IConnectSessionService, IAsyncDispos
 		bool changed;
 		lock (_sync)
 		{
-			changed = SwapSnapshot(next);
+			changed = SwapSession(next);
 		}
 
 		Notify(changed, next);
+	}
+
+	private ConnectSessionSnapshot HeldSession
+	{
+		get
+		{
+			lock (_sync)
+			{
+				return _signIn?.Session ?? _snapshot;
+			}
+		}
+	}
+
+	// While a sign-in is pending the clients keep showing it; the session behind it is kept current for the
+	// case that the sign-in fails.
+	private bool SwapSession(ConnectSessionSnapshot next)
+	{
+		if (_signIn is { } pending)
+		{
+			pending.Session = next;
+			return false;
+		}
+
+		return SwapSnapshot(next);
 	}
 
 	private bool SwapSnapshot(ConnectSessionSnapshot next)
@@ -802,6 +979,19 @@ public sealed class ConnectSessionService : IConnectSessionService, IAsyncDispos
 	private static TimeSpan DefaultJitter(TimeSpan span)
 	{
 		return span * (0.8 + Random.Shared.NextDouble() * 0.4);
+	}
+
+	private sealed class PendingSignIn
+	{
+		public PendingSignIn(ConnectSignInAttempt attempt, ConnectSessionSnapshot session)
+		{
+			Attempt = attempt;
+			Session = session;
+		}
+
+		public ConnectSignInAttempt Attempt { get; }
+
+		public ConnectSessionSnapshot Session { get; set; }
 	}
 
 	private enum RefreshResult

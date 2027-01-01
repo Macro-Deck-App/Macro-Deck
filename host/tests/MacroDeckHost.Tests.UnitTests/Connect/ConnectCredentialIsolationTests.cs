@@ -173,6 +173,38 @@ public class ConnectCredentialIsolationTests
 		Assert.That(hits, Is.Empty, "the archive carried the Connect credential");
 	}
 
+	[TestCase(false)]
+	[TestCase(true)]
+	public async Task The_archived_database_holds_no_bytes_of_any_credential(bool signedOut)
+	{
+		using var scope = _provider.CreateScope();
+		var secrets = scope.ServiceProvider.GetRequiredService<ISecretService>();
+		var stored = new List<string>();
+		for (var i = 0; i < 40; i++)
+		{
+			// Growing tokens between other secrets move the row, so the live database keeps bytes of earlier ones.
+			await secrets.Create(Marker(), SecretKind.Secret);
+			var token = string.Concat(Enumerable.Repeat(Marker(), i + 1));
+			await _store.Save(new ConnectCredential(token, "sub-1", "Ada", null, DateTimeOffset.UnixEpoch));
+			stored.Add(StoredCredential());
+		}
+
+		if (signedOut)
+		{
+			await _store.Clear();
+		}
+
+		var snapshot = Path.Combine(_dataDir, "snapshot.db");
+		await new BackupSnapshotSource(_paths).CopyDatabase(snapshot);
+
+		var content = await File.ReadAllBytesAsync(snapshot);
+		Assert.Multiple(() =>
+		{
+			Assert.That(stored.Count(value => LeavesTraces(content, value)), Is.Zero);
+			Assert.That(Directory.EnumerateFiles(_dataDir, "snapshot.db*"), Is.EqualTo(new[] { snapshot }));
+		});
+	}
+
 	[Test]
 	public async Task Restoring_an_archive_from_another_machine_does_not_resurrect_a_session()
 	{
@@ -228,6 +260,11 @@ public class ConnectCredentialIsolationTests
 		return haystack.AsSpan().IndexOf(needle) >= 0;
 	}
 
+	private static bool LeavesTraces(byte[] content, string value)
+	{
+		return value.Chunk(48).Any(part => part.Length == 48 && Contains(content, Encoding.UTF8.GetBytes(part)));
+	}
+
 	private static string Marker()
 	{
 		return Convert.ToHexString(RandomNumberGenerator.GetBytes(32)).ToLowerInvariant();
@@ -266,6 +303,19 @@ public class ConnectCredentialIsolationTests
 		}
 
 		return hits;
+	}
+
+	private string StoredCredential()
+	{
+		using var connection = new SqliteConnection(
+			new SqliteConnectionStringBuilder { DataSource = _paths.DatabasePath }.ToString());
+		connection.Open();
+
+		using var command = connection.CreateCommand();
+		command.CommandText
+			= $"SELECT s_encrypted_value FROM secret WHERE s_kind = {(int)SecretKind.ConnectCredential};";
+
+		return (string)command.ExecuteScalar()!;
 	}
 
 	private int ConnectSecretRows()

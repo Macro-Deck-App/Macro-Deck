@@ -121,5 +121,6 @@ seam if a per-credential store is ever wanted. See
 [ADR 0047](../decisions/0047-secrets-backups-and-restore.md).
 
 Backups never carry the credential: it is removed from the database snapshot before the archive is
-written, and `connect.` preference keys are refused on restore, so a restored installation — on this
+written, without leaving bytes in free space, and a backup whose snapshot cannot be cleaned fails.
+`connect.` preference keys are refused on restore, so a restored installation — on this
 machine or another — comes back signed out. See [ADR 0054](../decisions/0054-connect-session-is-a-host-owned-refresh-credential.md).

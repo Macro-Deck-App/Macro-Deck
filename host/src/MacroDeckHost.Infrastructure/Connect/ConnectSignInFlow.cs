@@ -22,6 +22,8 @@ public sealed record ConnectSignInOutcome(
 	public static readonly ConnectSignInOutcome Cancelled = new(ConnectSignInResult.Cancelled, null, null, null);
 }
 
+public sealed record ConnectSignInAttempt(ConnectSignInStart Start, Task<ConnectSignInOutcome> Outcome);
+
 /// <summary>
 /// Signs in with the device code grant (RFC 8628). It carries no redirect URI, which is what lets the
 /// user approve on whichever machine is showing the UI - the loopback callback it replaced could only
@@ -60,12 +62,17 @@ public sealed class ConnectSignInFlow : IConnectSignInFlow, IAsyncDisposable
 
 	public async Task<ConnectSignInStart> Begin(CancellationToken cancellationToken = default)
 	{
+		return (await BeginAttempt(cancellationToken)).Start;
+	}
+
+	public async Task<ConnectSignInAttempt> BeginAttempt(CancellationToken cancellationToken = default)
+	{
 		await _gate.WaitAsync(cancellationToken);
 		try
 		{
 			if (_attempt is { Completion.Task.IsCompleted: false } pending)
 			{
-				return pending.Start;
+				return pending.Handle;
 			}
 
 			await ReleaseCurrent();
@@ -80,22 +87,12 @@ public sealed class ConnectSignInFlow : IConnectSignInFlow, IAsyncDisposable
 			attempt.Poll = Task.Run(() => Poll(attempt), CancellationToken.None);
 
 			_attempt = attempt;
-			return attempt.Start;
+			return attempt.Handle;
 		}
 		finally
 		{
 			_gate.Release();
 		}
-	}
-
-	/// <summary>Resolves when the current attempt finishes, one way or another.</summary>
-	public async Task<ConnectSignInOutcome> WaitForOutcome(CancellationToken cancellationToken = default)
-	{
-		var attempt = Volatile.Read(ref _attempt);
-
-		return attempt is null
-			? ConnectSignInOutcome.Cancelled
-			: await attempt.Completion.Task.WaitAsync(cancellationToken);
 	}
 
 	public async Task Cancel(CancellationToken cancellationToken = default)
@@ -105,6 +102,22 @@ public sealed class ConnectSignInFlow : IConnectSignInFlow, IAsyncDisposable
 		{
 			_attempt?.Completion.TrySetResult(ConnectSignInOutcome.Cancelled);
 			await ReleaseCurrent();
+		}
+		finally
+		{
+			_gate.Release();
+		}
+	}
+
+	public async Task Release(ConnectSignInAttempt finished, CancellationToken cancellationToken = default)
+	{
+		await _gate.WaitAsync(cancellationToken);
+		try
+		{
+			if (ReferenceEquals(_attempt?.Handle, finished))
+			{
+				await ReleaseCurrent();
+			}
 		}
 		finally
 		{
@@ -206,10 +219,13 @@ public sealed class ConnectSignInFlow : IConnectSignInFlow, IAsyncDisposable
 			// No nonce: the device grant has no authorization request to bind one to, so the id token is
 			// validated exactly like the one a refresh returns.
 			var claims = ConnectIdTokenReader.Read(tokens.IdToken, _endpoints, null, _timeProvider);
-			attempt.Completion.TrySetResult(new ConnectSignInOutcome(ConnectSignInResult.Completed,
+			if (!attempt.Completion.TrySetResult(new ConnectSignInOutcome(ConnectSignInResult.Completed,
 				tokens,
 				claims,
-				null));
+				null)))
+			{
+				_ = RevokeUndelivered(tokens);
+			}
 		}
 		catch (Exception ex)
 		{
@@ -217,6 +233,19 @@ public sealed class ConnectSignInFlow : IConnectSignInFlow, IAsyncDisposable
 			Finish(attempt,
 				ConnectSignInResult.Failed,
 				"The id token issued for the device authorization could not be read.");
+			_ = RevokeUndelivered(tokens);
+		}
+	}
+
+	private async Task RevokeUndelivered(ConnectTokenResponse tokens)
+	{
+		try
+		{
+			await _identityClient.Revoke(tokens.RefreshToken, CancellationToken.None);
+		}
+		catch (Exception ex)
+		{
+			_logger.Warning(ex, "Revoking a Macro Deck Connect credential nobody waited for failed");
 		}
 	}
 
@@ -260,11 +289,14 @@ public sealed class ConnectSignInFlow : IConnectSignInFlow, IAsyncDisposable
 		{
 			Authorization = authorization;
 			Start = start;
+			Handle = new ConnectSignInAttempt(start, Completion.Task);
 		}
 
 		public ConnectDeviceAuthorization Authorization { get; }
 
 		public ConnectSignInStart Start { get; }
+
+		public ConnectSignInAttempt Handle { get; }
 
 		public CancellationTokenSource Cancellation { get; } = new();
 
