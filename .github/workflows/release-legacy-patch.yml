@@ -30,9 +30,14 @@ jobs:
           commit_message: Bump Version to ${{ steps.fetch_version.outputs.version }}
 
       - name: Create Release
-        uses: Macro-Deck-App/Actions/create-github-release@main
-        with:
-          github-token: ${{ secrets.PAT }}
-          is-beta: false
-          version: ${{ steps.fetch_version.outputs.version }}
-          target-commitish: legacy/macro-deck-2
+        env:
+          GH_TOKEN: ${{ secrets.PAT }}
+          VERSION: ${{ steps.fetch_version.outputs.version }}
+        # Macro Deck 3 has to stay the latest release, which the shared action cannot express.
+        run: |
+          gh release create "v$VERSION" \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "$VERSION" \
+            --target legacy/macro-deck-2 \
+            --generate-notes \
+            --latest=false
