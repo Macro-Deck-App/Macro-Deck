@@ -25,8 +25,7 @@ public sealed class KeyRingProtectionService : IKeyRingProtectionService, IDispo
 	private readonly TimeSpan _keystoreRetryWait;
 	private readonly object _retryLock = new();
 
-	// The one gate for every escrow and keystore write. BackupRecoveryKeyService cannot serve this
-	// purpose: it is registered scoped, so its own semaphore is per-scope and serialises nothing.
+	// The one gate for every escrow and keystore write, whichever service asks for it.
 	private readonly SemaphoreSlim _gate = new(1, 1);
 
 	private KeyRingProtectionPlan _plan;
@@ -135,11 +134,15 @@ public sealed class KeyRingProtectionService : IKeyRingProtectionService, IDispo
 				if (!stored.Stored)
 				{
 					// Availability only says the backend loaded, not that it can answer - libsecret
-					// installed with no session bus reaches exactly here. The escrow written a moment
-					// ago protects nothing now, so it does not stay on disk.
+					// installed with no session bus reaches exactly here. Without a held key the escrow
+					// written a moment ago protects nothing, so it does not stay on disk.
 					_logger.Error("Could not store the key encryption key ({Reason}); leaving the key ring as it is",
 						stored.Reason);
-					TryDeleteEscrow();
+					if (!_holder.HasKek)
+					{
+						TryDeleteEscrow();
+					}
+
 					_plan = _plan with { UnprotectedReason = KeyRingUnprotectedReason.NoKeystore };
 
 					return Result.Fail(KeyRingProtectionError.KeystoreUnavailable);

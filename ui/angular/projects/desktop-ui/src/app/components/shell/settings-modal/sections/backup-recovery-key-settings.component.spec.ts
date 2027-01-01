@@ -19,17 +19,15 @@ function state(overrides: Partial<GetBackupRecoveryKeyStateResponse> = {}): GetB
 describe('BackupRecoveryKeySettingsComponent', () => {
   let fixture: ComponentFixture<BackupRecoveryKeySettingsComponent>;
   let backupServiceSpy: jasmine.SpyObj<BackupService>;
-  let trusted: WritableSignal<boolean>;
   let stateSignal: WritableSignal<GetBackupRecoveryKeyStateResponse | null>;
 
   beforeEach(() => jasmine.clock().install());
   afterEach(() => jasmine.clock().uninstall());
 
-  function configure(initial: GetBackupRecoveryKeyStateResponse | null): void {
+  function configure(initial: GetBackupRecoveryKeyStateResponse | null, trusted = true): void {
     backupServiceSpy = jasmine.createSpyObj<BackupService>(
       'BackupService',
       ['createRecoveryKey', 'regenerateRecoveryKey', 'keepRecoveryKey', 'revealRecoveryKey', 'acknowledgeRecoveryKey']);
-    trusted = signal(true);
     stateSignal = signal(initial);
     Object.defineProperty(backupServiceSpy, 'recoveryKey', { value: stateSignal });
 
@@ -42,7 +40,7 @@ describe('BackupRecoveryKeySettingsComponent', () => {
         provideZonelessChangeDetection(),
         { provide: BackupService, useValue: backupServiceSpy },
         { provide: ApiService, useValue: apiSpy },
-        { provide: AuthService, useValue: { trusted: trusted.asReadonly() } },
+        { provide: AuthService, useValue: { trusted: signal(trusted) } },
       ],
     });
   }
@@ -264,14 +262,53 @@ describe('BackupRecoveryKeySettingsComponent', () => {
       expect(button('Keep this key')).toBeUndefined();
       expect(fixture.nativeElement.textContent as string).not.toContain('another recovery key');
     });
+  });
 
-    it('offers nothing to a session from the network, where the host refuses it', () => {
-      configure(changed());
-      trusted.set(false);
+  describe('signed in over the network', () => {
+    const none = () => state({ availability: 'None', keyId: undefined, createdAt: undefined, exportedAt: undefined });
+
+    function buttonLabels(): string[] {
+      return Array.from(fixture.nativeElement.querySelectorAll('shared-button button'))
+        .map(el => (el as HTMLElement).textContent!.trim());
+    }
+
+    [
+      { name: 'an exported key', initial: () => state(), buttons: [] as string[] },
+      { name: 'a key nobody has seen', initial: () => state({ exportedAt: undefined }), buttons: [] },
+      { name: 'an unreadable key', initial: () => state({ availability: 'Missing' }), buttons: [] },
+      { name: 'a key a restore changed', initial: () => state({ changedByRestore: true }), buttons: [] },
+      { name: 'no key', initial: none, buttons: ['Create recovery key'] },
+    ].forEach(({ name, initial, buttons }) => {
+      it(`says where the key can be shown and offers nothing the host refuses, with ${name}`, () => {
+        configure(initial(), false);
+        fixture = create();
+
+        const text = fixture.nativeElement.textContent as string;
+        expect(text).toContain('can only be shown on the computer running Macro Deck');
+        expect(text).not.toContain('Show it now');
+        expect(buttonLabels()).toEqual(buttons);
+      });
+    });
+
+    it('creates a key without a dialog or an error', async () => {
+      configure(none(), false);
+      backupServiceSpy.createRecoveryKey.and.callFake(async () => {
+        const created = state({ exportedAt: undefined });
+        stateSignal.set(created);
+        return { status: 'exists', state: created };
+      });
       fixture = create();
+      const toasts = TestBed.inject(ToastService);
+      spyOn(toasts, 'show');
 
-      expect(button('Keep this key')).toBeUndefined();
-      expect(button('Create new recovery key')).toBeUndefined();
+      (fixture.nativeElement.querySelector('shared-button button') as HTMLButtonElement).click();
+      await fixture.whenStable();
+      fixture.detectChanges();
+
+      expect(toasts.show).not.toHaveBeenCalled();
+      expect(fixture.nativeElement.querySelector('shared-recovery-key-modal')).toBeNull();
+      expect(fixture.nativeElement.textContent as string).toContain('This key has never been shown.');
+      expect(buttonLabels()).toEqual([]);
     });
   });
 

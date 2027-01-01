@@ -15,7 +15,10 @@ public sealed class GetBackupRecoveryKeyStateResponse
 	public bool ChangedByRestore { get; set; }
 }
 
-public sealed class CreateBackupRecoveryKeyRequest;
+public sealed class CreateBackupRecoveryKeyRequest
+{
+	public bool IncludeKey { get; set; }
+}
 
 public sealed class AcknowledgeBackupRecoveryKeyRequest;
 

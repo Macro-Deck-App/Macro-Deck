@@ -1,3 +1,4 @@
+using System.Net;
 using System.Runtime.Versioning;
 using System.Security.Cryptography;
 using System.Text.Json;
@@ -28,6 +29,7 @@ public class BackupIntegrityTests
 	public async Task SetUp()
 	{
 		_unreadable.Active = false;
+		_unreadable.BeforeCreate = null;
 		_host = await InProcessHost.StartAsync(services =>
 		{
 			services.RemoveAll<ISecretService>();
@@ -146,6 +148,120 @@ public class BackupIntegrityTests
 		});
 	}
 
+	[TestCase(false)]
+	[TestCase(true)]
+	public async Task A_network_admin_can_have_a_recovery_key_created_but_never_receives_it(bool replacesUnreadableKey)
+	{
+		if (replacesUnreadableKey)
+		{
+			await CreateRecoveryKey();
+			await CorruptStoredRecoveryKey();
+		}
+
+		var token = await NetworkAdminToken();
+		var created = await PostFromNetwork("/api/backups/recovery-key", token);
+		var again = await PostFromNetwork("/api/backups/recovery-key", token);
+		var body = await created.Content.ReadAsStringAsync();
+		var bodyAgain = await again.Content.ReadAsStringAsync();
+		var state = await RecoveryKeyState();
+		var revealed = await RevealRecoveryKey();
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(created.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+			Assert.That(state.GetProperty("availability").GetString(), Is.EqualTo("Available"));
+			Assert.That(IsExported(state), Is.False, "nobody has seen the key yet");
+			Assert.That(KeyOf(revealed), Is.Not.Null, "the desktop user can still see the key");
+			Assert.That(revealed.GetProperty("keyId").GetString(), Is.EqualTo(state.GetProperty("keyId").GetString()));
+			Assert.That(body, Does.Not.Contain(KeyOf(revealed)!));
+			Assert.That(bodyAgain, Does.Not.Contain(KeyOf(revealed)!));
+		});
+	}
+
+	[Test]
+	public async Task A_network_admin_cannot_confirm_that_the_recovery_key_was_saved()
+	{
+		Assert.That((await CreateBackup()).GetProperty("success").GetBoolean(), Is.True);
+
+		var refused = await PostFromNetwork("/api/backups/recovery-key/acknowledge", await NetworkAdminToken());
+		var afterRefusal = await RecoveryKeyState();
+		await _host.SendAsync(HttpMethod.Post, "/api/backups/recovery-key/acknowledge", loopback: true);
+		var afterDesktop = await RecoveryKeyState();
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(refused.StatusCode, Is.EqualTo(HttpStatusCode.NotFound));
+			Assert.That(IsExported(afterRefusal), Is.False);
+			Assert.That(IsExported(afterDesktop), Is.True);
+		});
+	}
+
+	[TestCase(false)]
+	[TestCase(true)]
+	public async Task Overlapping_requests_settle_on_the_key_the_desktop_was_shown(bool replacesUnreadableKey)
+	{
+		if (replacesUnreadableKey)
+		{
+			await CreateRecoveryKey();
+			await CorruptStoredRecoveryKey();
+		}
+
+		var token = await NetworkAdminToken();
+		var firstIsStoring = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+		var secondIsStoring = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+		_unreadable.BeforeCreate = async () =>
+		{
+			if (firstIsStoring.TrySetResult())
+			{
+				await Task.WhenAny(secondIsStoring.Task, Task.Delay(TimeSpan.FromSeconds(1)));
+			}
+			else
+			{
+				secondIsStoring.TrySetResult();
+			}
+		};
+
+		var network = PostFromNetwork("/api/backups/recovery-key", token);
+		await firstIsStoring.Task;
+		var shownToDesktop = await CreateRecoveryKey();
+		var createdFromNetwork = await InProcessHost.ReadJsonAsync(await network);
+		_unreadable.BeforeCreate = null;
+		var stored = await RevealRecoveryKey();
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(secondIsStoring.Task.IsCompleted, Is.False, "a second key was created");
+			Assert.That(KeyOf(shownToDesktop), Is.Null.Or.EqualTo(KeyOf(stored)));
+			Assert.That(createdFromNetwork.GetProperty("keyId").GetString(),
+				Is.EqualTo(stored.GetProperty("keyId").GetString()));
+		});
+	}
+
+	private async Task<string> NetworkAdminToken()
+	{
+		await _host.SetUpAccountAsync();
+
+		return await _host.LoginTokenAsync("admin");
+	}
+
+	private async Task<HttpResponseMessage> PostFromNetwork(string path, string token)
+	{
+		return await _host.SendAsync(HttpMethod.Post, path, new { includeKey = true }, token);
+	}
+
+	private async Task<JsonElement> RevealRecoveryKey()
+	{
+		return await InProcessHost.ReadJsonAsync(await _host.SendAsync(HttpMethod.Post,
+			"/api/backups/recovery-key/reveal",
+			new { confirm = true },
+			loopback: true));
+	}
+
+	private static bool IsExported(JsonElement state)
+	{
+		return state.TryGetProperty("exportedAt", out var exportedAt) && exportedAt.ValueKind == JsonValueKind.String;
+	}
+
 	private async Task<JsonElement> CreateRecoveryKey()
 	{
 		return await InProcessHost.ReadJsonAsync(await _host.SendAsync(HttpMethod.Post,
@@ -228,14 +344,21 @@ public class BackupIntegrityTests
 	private sealed class UnreadableSecrets
 	{
 		public bool Active { get; set; }
+
+		public Func<Task>? BeforeCreate { get; set; }
 	}
 
 	// What a lost DataProtection key looks like to the secret store: the row is there, the value is not.
 	private sealed class FailingSecretService(ISecretService inner, UnreadableSecrets unreadable) : ISecretService
 	{
-		public Task<Guid> Create(string value, SecretKind kind)
+		public async Task<Guid> Create(string value, SecretKind kind)
 		{
-			return inner.Create(value, kind);
+			if (unreadable.BeforeCreate is { } beforeCreate)
+			{
+				await beforeCreate();
+			}
+
+			return await inner.Create(value, kind);
 		}
 
 		public Task<bool> Replace(Guid id, string value)

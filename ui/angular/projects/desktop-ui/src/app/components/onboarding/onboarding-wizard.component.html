@@ -79,6 +79,8 @@
           <shared-button variant="secondary" (click)="retryLoadRecoveryKey()">
             {{ 'macrodeck:Common.Retry' | translate }}
           </shared-button>
+        } @else if (!trusted() && recoveryKeyState()?.availability === 'Available') {
+          <p class="ob-muted">{{ appStrings.Onboarding.RecoveryKey.RevealUnavailable | translate }}</p>
         } @else if (recoveryKeySatisfied()) {
           <p class="ob-success">
             <span class="icon icon-check icon-sm" aria-hidden="true"></span>
@@ -87,7 +89,7 @@
         } @else if (recoveryKeyActionFailed() === 'reveal') {
           <p class="ob-warning">
             <span class="icon icon-alert-triangle icon-sm" aria-hidden="true"></span>
-            <span>{{ appStrings.Onboarding.RecoveryKey.RevealUnavailable | translate }}</span>
+            <span>{{ appStrings.Errors.Backup.RecoveryKeyRevealFailed | translate }}</span>
           </p>
           <shared-button variant="secondary" [disabled]="recoveryKeyWorking()" (click)="requestReveal()">
             {{ appStrings.Settings.Backups.ShowRecoveryKeyButton | translate }}
@@ -105,6 +107,9 @@
             <span class="icon icon-alert-triangle icon-sm" aria-hidden="true"></span>
             <span>{{ appStrings.Settings.Backups.RecoveryKeyNoneWarning | translate }}</span>
           </p>
+          @if (!trusted()) {
+            <p class="ob-muted">{{ appStrings.Onboarding.RecoveryKey.RevealUnavailable | translate }}</p>
+          }
           <shared-button variant="primary" [loading]="recoveryKeyWorking()" (click)="createRecoveryKey()">
             {{ appStrings.Settings.Backups.CreateRecoveryKeyButton | translate }}
           </shared-button>

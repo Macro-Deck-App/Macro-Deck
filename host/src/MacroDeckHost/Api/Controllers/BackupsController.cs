@@ -161,13 +161,20 @@ public class BackupsController : ControllerBase
 	[HttpPost("recovery-key")]
 	public Task<BackupRecoveryKeyResponse> CreateRecoveryKey(CancellationToken ct)
 	{
-		return _createRecoveryKey.Handle(new CreateBackupRecoveryKeyRequest(), ct).AsTask();
+		var request = new CreateBackupRecoveryKeyRequest { IncludeKey = LoopbackConnection.IsTrusted(HttpContext) };
+
+		return _createRecoveryKey.Handle(request, ct).AsTask();
 	}
 
 	[HttpPost("recovery-key/acknowledge")]
-	public Task<BackupRecoveryKeyResponse> AcknowledgeRecoveryKey(CancellationToken ct)
+	public async Task<IActionResult> AcknowledgeRecoveryKey(CancellationToken ct)
 	{
-		return _acknowledgeRecoveryKey.Handle(new AcknowledgeBackupRecoveryKeyRequest(), ct).AsTask();
+		if (!LoopbackConnection.IsTrusted(HttpContext))
+		{
+			return NotFound();
+		}
+
+		return Ok(await _acknowledgeRecoveryKey.Handle(new AcknowledgeBackupRecoveryKeyRequest(), ct));
 	}
 
 	[HttpGet("status")]

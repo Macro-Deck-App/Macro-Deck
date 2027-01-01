@@ -12,14 +12,16 @@ using ILogger = Serilog.ILogger;
 
 namespace MacroDeckHost.Infrastructure.Backups;
 
-public sealed class BackupRecoveryKeyService : IBackupRecoveryKeyService, IDisposable
+public sealed class BackupRecoveryKeyService : IBackupRecoveryKeyService
 {
+	// Static because the service is scoped: overlapping requests and backups must agree on one key.
+	private static readonly SemaphoreSlim _creationGate = new(1, 1);
+
 	private readonly IAppPreferenceRepository _preferences;
 	private readonly ISecretService _secrets;
 	private readonly IKeyRingProtectionService _keyRing;
 	private readonly TimeProvider _timeProvider;
 	private readonly ILogger _logger;
-	private readonly SemaphoreSlim _creationGate = new(1, 1);
 
 	public BackupRecoveryKeyService(
 		IAppPreferenceRepository preferences,
@@ -89,15 +91,20 @@ public sealed class BackupRecoveryKeyService : IBackupRecoveryKeyService, IDispo
 			}
 
 			var key = RandomNumberGenerator.GetBytes(BackupRecoveryKeyFormat.KeyBytes);
+
+			// Cleared before the key is replaced: the user saved the old one, and a failure in between must
+			// not leave a key nobody has seen marked as saved.
+			if (preference is not null)
+			{
+				await _preferences.SetValue(AppPreferenceService.BackupRecoveryKeyExportedAtKey, string.Empty);
+			}
+
 			await StoreNewSecret(FormatKey(key));
 			await _preferences.SetValue(AppPreferenceService.BackupRecoveryKeyCreatedAtKey, FormatTimestamp());
 			await AcceptKey(key);
 
-			// The key the user saved no longer opens new backups, so the replacement must read as never shown
-			// rather than inherit the old key's exported state.
 			if (preference is not null)
 			{
-				await _preferences.SetValue(AppPreferenceService.BackupRecoveryKeyExportedAtKey, string.Empty);
 				_logger.Warning("The stored backup recovery key could not be read and was replaced by {KeyId}",
 					BackupKeyDerivation.DeriveKeyId(key));
 			}
@@ -347,10 +354,5 @@ public sealed class BackupRecoveryKeyService : IBackupRecoveryKeyService, IDispo
 		BackupKeyDerivation.DeriveChecksum(key, checksum);
 
 		return BackupRecoveryKeyFormat.Format(key, checksum);
-	}
-
-	public void Dispose()
-	{
-		_creationGate.Dispose();
 	}
 }
