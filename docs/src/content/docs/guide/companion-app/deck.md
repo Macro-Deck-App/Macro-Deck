@@ -13,8 +13,8 @@ Connections screen.
 | One finger sideways | The folder next to this one, among the folders at the same level. |
 | One finger up or down | Up to the parent folder, or back down into the folder you came from. |
 | Two fingers sideways | The next profile, in the order your [profile list](/guide/profiles-and-folders/#profiles) had when the app connected. |
-| Three fingers sideways | The next computer this device is connected to. |
-| One finger from the edge of the screen | Back to the Connections screen. On Android, the system's back gesture does this. |
+| Three fingers sideways | The next computer this device is connected to. With [two decks side by side](#two-decks-side-by-side), only the side you swipe on changes. |
+| One finger from the edge of the screen | Back to the Connections screen, also from two decks side by side. On Android, the system's back gesture does this. |
 
 A tap on a widget always counts as a press; a swipe only starts once your finger moves. If you would rather
 use folder buttons only, turn off **Navigation gestures** in the [app settings](/guide/companion-app/settings/).
@@ -77,6 +77,37 @@ between them without going back to the list.
 **Connect on opening** in the app settings chooses which computer opens by itself when you start the app: the
 first one in your list that answers. With only one saved computer, the app opens it.
 
+## Two decks side by side
+
+The decks of two computers can share the screen, on phones and tablets: side by side in landscape, one above the
+other in portrait. Both work at the same time, so you can press on one while you hold a slider on the other.
+
+1. Open the deck of the first computer, then go back to the Connections screen.
+2. On Android, open the **⋮** menu of the second computer and choose **Open beside** with the name of the first.
+   On iPhone and iPad, touch and hold the second computer and choose **Open Beside**.
+
+![The menu of a connection on Android with Open beside Office at the top](../../../../assets/guide/companion/android-open-beside.png)
+
+![The decks of two computers side by side on Android in landscape](../../../../assets/guide/companion/android-split-screen.png)
+
+![The decks of two computers one above the other on an iPhone in portrait](../../../../assets/guide/companion/ios-split-screen.png)
+
+A narrow bar above each deck names the computer it belongs to.
+
+Drag the divider to give one deck more room. It settles in the middle when you let it go close to it. To make both
+the same size again, tap the divider and choose **Equal size** (**Equal Size** on iPhone and iPad). To close one of
+them, tap the divider and choose **Close** with the computer's name. The other deck fills the screen again, and the
+closed one stays connected like any deck you leave.
+
+- Each side has its own folder, profile, theme, messages and dialogs. If one computer has to be signed in to again
+  or its connection drops, only its side shows that and you keep using the other.
+- The screen has only one brightness and one rotation, so the first deck, on the left or on top, decides both. What
+  the other computer sets is kept and applies once its deck is open alone.
+- On Android, a hardware button that both computers use runs the script of the side you touched last.
+- The app remembers the two decks. When **Connect on opening** opens one of them, the other comes back beside it,
+  but is not woken if it sleeps. Tapping a computer in the list opens only its deck.
+- It is made for two different computers, and it shows at most two decks.
+
 ## Connection settings
 
 Each connection has its own settings. On Android, open the **⋮** menu of the connection and choose
@@ -91,7 +122,7 @@ deletes its saved sign-in from this device.
 | Name | The name in the list. |
 | Addresses | Every address the computer can be reached at. The app tries all of them each time and uses the one that answers best, for example the LAN address at home and a VPN address elsewhere. **Add address** adds one. |
 | Prefer HTTPS | Connects over HTTPS with the certificate authority you trusted, and over HTTP only when HTTPS does not answer at all. |
-| Deck rotation | Portrait, landscape or automatic for this computer's deck, or **Use app setting**. |
+| Deck rotation | Portrait, landscape or automatic for this computer's deck, or **Use app setting**. With two decks side by side, the setting of the first one applies. |
 | Brightness | Appears once Macro Deck set this device's brightness. **Follow system** gives the brightness back to the device. |
 | Wake this computer when connecting | Sends a Wake-on-LAN packet first when the computer does not answer, and opens the deck once it is awake. The computer and its network card must support Wake-on-LAN. |
 | Turn screen on when connected | Android only. Turns the screen on and opens this computer's deck when the computer comes online. Needs **Background connection** and **Display over other apps** under **Device control** in the app settings. |
@@ -200,5 +231,7 @@ dialog open.
 To leave instead, tap **Close** on the notice, or use Back on Android. The connection keeps trying, and an open
 dialog stays unanswered until you return. Swiping with three fingers to another computer is not available
 while the notice shows.
+
+With two decks side by side, the notice covers only the side of that computer, and **Close** closes that side.
 
 On Android, the **Background connection** keeps trying even while the app is in the background; see [Android](/guide/companion-app/android/).

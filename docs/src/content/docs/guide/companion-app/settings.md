@@ -24,7 +24,7 @@ See [License and trial](/guide/companion-app/license/).
 | --- | --- |
 | Theme | **System**, **Light** or **Dark** for the app's own screens. The deck itself uses the [theme](/guide/companion-app/deck/#themes) of its computer. |
 | Home screen | Rotation of the Connections screen: automatic, portrait or landscape. |
-| Deck | Rotation of every deck, unless a connection sets its own **Deck rotation**. |
+| Deck | Rotation of every deck, unless a connection sets its own **Deck rotation**. With [two decks side by side](/guide/companion-app/deck/#two-decks-side-by-side), the first one decides. |
 
 ## Language
 
@@ -77,7 +77,7 @@ From Android 10 it also needs **Display over other apps**; see
 | --- | --- |
 | Find hosts on the network | Looks for Macro Deck on the local network and lists it under **Found on this network**. Without it, you add a computer by QR code or address. |
 | Detect USB connection | Lets the app reach Macro Deck through a USB cable. See [Connect over USB](/guide/usb-connection/). |
-| Connect on opening | The computers the app opens by itself when it starts, in order: it opens the first that answers. **USB connection** can be one of them. |
+| Connect on opening | The computers the app opens by itself when it starts, in order: it opens the first that answers. **USB connection** can be one of them. If that computer's deck was open beside another one, both open again. |
 
 ## Automation
 
