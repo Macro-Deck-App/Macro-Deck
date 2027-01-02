@@ -1,5 +1,5 @@
 using System.Threading.Channels;
-using MacroDeckHost.Application.Connect;
+using MacroDeckHost.Application.Accounts;
 using MacroDeckHost.Application.Store;
 using MacroDeckHost.Application.Store.Operations;
 using MacroDeckHost.Application.Store.Reviews;
@@ -15,7 +15,7 @@ public sealed class StoreEntitlementSyncBackgroundService : BackgroundService
 	internal static readonly IReadOnlyList<TimeSpan> RetryDelays =
 		[TimeSpan.FromSeconds(30), TimeSpan.FromMinutes(2), TimeSpan.FromMinutes(10), TimeSpan.FromMinutes(30)];
 
-	private readonly IConnectSessionService _session;
+	private readonly IAccountSessionService _session;
 	private readonly IStoreOperationTracker _operations;
 	private readonly IStoreRegistryRefreshTracker _refreshes;
 	private readonly IStoreOfficialPackages _packages;
@@ -25,14 +25,14 @@ public sealed class StoreEntitlementSyncBackgroundService : BackgroundService
 	private readonly Channel<Signal> _signals = Channel.CreateUnbounded<Signal>();
 
 	private bool _signedIn;
-	private ConnectConnectivity _connectivity = ConnectConnectivity.Ok;
+	private AccountConnectivity _connectivity = AccountConnectivity.Ok;
 	private bool _pendingFullClaim;
 	private readonly HashSet<string> _pendingIds = new(StringComparer.OrdinalIgnoreCase);
 	private int _failedAttempts;
 	private DateTimeOffset? _dueAt;
 
 	public StoreEntitlementSyncBackgroundService(
-		IConnectSessionService session,
+		IAccountSessionService session,
 		IStoreOperationTracker operations,
 		IStoreRegistryRefreshTracker refreshes,
 		IStoreOfficialPackages packages,
@@ -139,8 +139,8 @@ public sealed class StoreEntitlementSyncBackgroundService : BackgroundService
 		{
 			case SessionSignal(var snapshot):
 				var wasSignedIn = _signedIn;
-				var wasOffline = _connectivity == ConnectConnectivity.Offline;
-				_signedIn = snapshot.Status == ConnectAccountStatus.SignedIn;
+				var wasOffline = _connectivity == AccountConnectivity.Offline;
+				_signedIn = snapshot.Status == AccountStatus.SignedIn;
 				_connectivity = snapshot.Connectivity;
 
 				if (!_signedIn)
@@ -156,7 +156,7 @@ public sealed class StoreEntitlementSyncBackgroundService : BackgroundService
 					_failedAttempts = 0;
 					_dueAt = _timeProvider.GetUtcNow();
 				}
-				else if (wasOffline && _connectivity == ConnectConnectivity.Ok && HasPending)
+				else if (wasOffline && _connectivity == AccountConnectivity.Ok && HasPending)
 				{
 					_dueAt = _timeProvider.GetUtcNow();
 				}
@@ -244,7 +244,7 @@ public sealed class StoreEntitlementSyncBackgroundService : BackgroundService
 		_dueAt = _timeProvider.GetUtcNow() + delay;
 	}
 
-	private void OnSessionChanged(object? sender, ConnectSessionSnapshot snapshot)
+	private void OnSessionChanged(object? sender, AccountSessionSnapshot snapshot)
 	{
 		_signals.Writer.TryWrite(new SessionSignal(snapshot));
 	}
@@ -267,7 +267,7 @@ public sealed class StoreEntitlementSyncBackgroundService : BackgroundService
 
 	private abstract record Signal;
 
-	private sealed record SessionSignal(ConnectSessionSnapshot Snapshot) : Signal;
+	private sealed record SessionSignal(AccountSessionSnapshot Snapshot) : Signal;
 
 	private sealed record InstalledSignal(string PackageId) : Signal;
 

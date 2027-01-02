@@ -1,6 +1,7 @@
 using System.Text;
 using System.Text.Json;
 using MacroDeckHost.Application.Ui.Sessions;
+using MacroDeckHost.Application.Ui.Transport.Messages.Accounts;
 using MacroDeckHost.Application.Ui.Transport.Messages.UiSessions;
 using MacroDeckHost.Ui;
 
@@ -33,6 +34,18 @@ public sealed class WebSocketUiTransportTests
 			Assert.That(Payloads(b), Is.EqualTo(_allAndDirect));
 			Assert.That(a.Concat(b).All(message => message is { Kind: "message", Type: nameof(Notice) }), Is.True);
 		});
+	}
+
+	[Test]
+	public async Task The_account_notification_keeps_the_type_released_clients_listen_to()
+	{
+		var transport = new WebSocketUiTransport();
+		var messages = new List<UiWebSocketEnvelope>();
+		transport.Add("connection", Record(messages));
+
+		await transport.Send(new AccountSessionChangedNotification());
+
+		Assert.That(messages.Single().Type, Is.EqualTo("ConnectSessionChangedNotification"));
 	}
 
 	[Test]

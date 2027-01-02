@@ -45,7 +45,7 @@ import { StoreMarkdownComponent } from '../../store/store-markdown.component';
 import { StoreReportDialogComponent, StoreReportTarget } from '../../store/store-report-dialog.component';
 import { StoreReviewsSectionComponent } from '../../store/store-reviews-section.component';
 import { cultureDisplayName, sortCulturesForReader } from '../../../localization/culture-display.util';
-import { ConnectAccountService } from '../../../services/connect-account.service';
+import { AccountService } from '../../../services/account.service';
 import { SettingsModalService } from '../../../services/settings-modal.service';
 import { STORE_DETAIL_KINDS, isStoreDetailUrl, isStoreListUrl } from '../../../services/store-browse-state.service';
 import { StoreCategoryService, storeCategoryName } from '../../../services/store-category.service';
@@ -146,7 +146,7 @@ export class StoreDetailPageComponent implements OnInit {
   private readonly localization = inject(LocalizationService);
   private readonly toasts = inject(ToastService);
   private readonly categories = inject(StoreCategoryService);
-  private readonly account = inject(ConnectAccountService);
+  private readonly account = inject(AccountService);
   private readonly settingsModal = inject(SettingsModalService);
   protected readonly operations = inject(StoreOperationService);
   private readonly ratings = inject(StoreRatingsService);

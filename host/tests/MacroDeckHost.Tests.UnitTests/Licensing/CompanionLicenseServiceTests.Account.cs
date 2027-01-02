@@ -1,9 +1,9 @@
 using System.Collections.Concurrent;
-using MacroDeckHost.Application.Connect;
+using MacroDeckHost.Application.Accounts;
 using MacroDeckHost.Application.Licensing;
 using MacroDeckHost.Application.Ui.Transport.Messages.Licensing;
 using MacroDeckHost.Licensing;
-using MacroDeckHost.Tests.UnitTests.Connect;
+using MacroDeckHost.Tests.UnitTests.Accounts;
 using Serilog;
 
 namespace MacroDeckHost.Tests.UnitTests.Licensing;
@@ -305,7 +305,7 @@ internal sealed partial class CompanionLicenseServiceTests
 		await sync.SignInAsync();
 		await Until(() => sync.Account.WaitingPolls > 0);
 
-		sync.Session.Publish(ConnectSessionSnapshot.SignedOut);
+		sync.Session.Publish(AccountSessionSnapshot.SignedOut);
 		await Until(() => sync.Account.WaitingPolls == 0);
 		var calls = sync.Account.Calls;
 		fixture.Time.Advance(TimeSpan.FromMinutes(10));
@@ -330,7 +330,7 @@ internal sealed partial class CompanionLicenseServiceTests
 		await worker.StartAsync(stop.Token);
 		await Until(() => session.Reads > 3);
 
-		Assert.DoesNotThrow(() => session.Publish(FakeConnectSessionService.SignedIn(null)));
+		Assert.DoesNotThrow(() => session.Publish(FakeAccountSessionService.SignedIn(null)));
 		await Until(() => account.WaitingPolls > 0);
 
 		await stop.CancelAsync();
@@ -525,7 +525,7 @@ internal sealed partial class CompanionLicenseServiceTests
 				new LoggerConfiguration().CreateLogger());
 		}
 
-		public FakeConnectSessionService Session { get; } = new();
+		public FakeAccountSessionService Session { get; } = new();
 		public ScriptedAccount Account { get; } = new();
 
 		public async Task StartAsync()
@@ -536,7 +536,7 @@ internal sealed partial class CompanionLicenseServiceTests
 
 		public async Task SignInAsync()
 		{
-			Session.Current = FakeConnectSessionService.SignedIn(null);
+			Session.Current = FakeAccountSessionService.SignedIn(null);
 			Account.Session = Session;
 			await StartAsync();
 		}
@@ -554,30 +554,30 @@ internal sealed partial class CompanionLicenseServiceTests
 		}
 	}
 
-	private sealed class RacingSession(int signOutOnRead) : IConnectSessionService
+	private sealed class RacingSession(int signOutOnRead) : IAccountSessionService
 	{
-		private ConnectSessionSnapshot _current = FakeConnectSessionService.SignedIn(null);
+		private AccountSessionSnapshot _current = FakeAccountSessionService.SignedIn(null);
 		private int _reads;
 
 		public int Reads => Volatile.Read(ref _reads);
 
-		public ConnectSessionSnapshot Current
+		public AccountSessionSnapshot Current
 		{
 			get
 			{
 				var snapshot = _current;
 				if (Interlocked.Increment(ref _reads) == signOutOnRead)
 				{
-					Publish(ConnectSessionSnapshot.SignedOut);
+					Publish(AccountSessionSnapshot.SignedOut);
 				}
 
 				return snapshot;
 			}
 		}
 
-		public event EventHandler<ConnectSessionSnapshot>? SessionChanged;
+		public event EventHandler<AccountSessionSnapshot>? SessionChanged;
 
-		public void Publish(ConnectSessionSnapshot snapshot)
+		public void Publish(AccountSessionSnapshot snapshot)
 		{
 			_current = snapshot;
 			SessionChanged?.Invoke(this, snapshot);
@@ -588,7 +588,7 @@ internal sealed partial class CompanionLicenseServiceTests
 			return Task.CompletedTask;
 		}
 
-		public Task<ConnectSignInStart> StartSignIn(CancellationToken cancellationToken = default)
+		public Task<AccountSignInStart> StartSignIn(CancellationToken cancellationToken = default)
 		{
 			throw new NotSupportedException();
 		}
@@ -617,7 +617,7 @@ internal sealed partial class CompanionLicenseServiceTests
 		private int _calls;
 		private bool _revoked;
 
-		public FakeConnectSessionService? Session { get; set; }
+		public FakeAccountSessionService? Session { get; set; }
 		public string? License { get; private set; }
 		public long Revision { get; set; }
 		public ConcurrentQueue<string> PutLog { get; } = new();

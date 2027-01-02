@@ -1,3 +1,4 @@
+using System.Reflection;
 using MacroDeckHost.Application.Ui.Transport;
 
 namespace MacroDeckHost.Ui;
@@ -142,7 +143,7 @@ public sealed class WebSocketUiTransport : IUiTransport
 	{
 		var envelope = new UiWebSocketEnvelope(UiWebSocketProtocol.Version,
 			"message",
-			typeof(T).Name,
+			MessageType<T>.Name,
 			null,
 			null,
 			message,
@@ -177,6 +178,12 @@ public sealed class WebSocketUiTransport : IUiTransport
 		{
 			return _connections.TryGetValue(connectionId, out var connection) ? [connection] : [];
 		}
+	}
+
+	private static class MessageType<T>
+	{
+		public static readonly string Name = typeof(T).GetCustomAttribute<UiMessageTypeAttribute>()?.Name
+			?? typeof(T).Name;
 	}
 
 	private sealed class Connection(Func<UiWebSocketEnvelope, CancellationToken, ValueTask<bool>> send)

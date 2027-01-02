@@ -1,10 +1,10 @@
-using MacroDeckHost.Application.Connect;
+using MacroDeckHost.Application.Accounts;
 using MacroDeckHost.Application.Store;
 using MacroDeckHost.Application.Store.Model;
 using MacroDeckHost.Application.Store.Operations;
 using MacroDeckHost.Application.Store.Reviews;
 using MacroDeckHost.Infrastructure.BackgroundServices;
-using MacroDeckHost.Tests.UnitTests.Connect;
+using MacroDeckHost.Tests.UnitTests.Accounts;
 using MacroDeckHost.Tests.UnitTests.Delegation;
 
 namespace MacroDeckHost.Tests.UnitTests.Store.Reviews;
@@ -12,7 +12,7 @@ namespace MacroDeckHost.Tests.UnitTests.Store.Reviews;
 [TestFixture]
 internal sealed class StoreEntitlementSyncBackgroundServiceTests
 {
-	private FakeConnectSessionService _session = null!;
+	private FakeAccountSessionService _session = null!;
 	private StoreOperationTracker _operations = null!;
 	private StoreRegistryRefreshTracker _refreshes = null!;
 	private FakeStoreOfficialPackages _packages = null!;
@@ -23,7 +23,7 @@ internal sealed class StoreEntitlementSyncBackgroundServiceTests
 	[SetUp]
 	public void SetUp()
 	{
-		_session = new FakeConnectSessionService();
+		_session = new FakeAccountSessionService();
 		_time = new FakeTimeProvider();
 		_operations = new StoreOperationTracker(new InMemoryStoreOperationStore(), _time);
 		_refreshes = new StoreRegistryRefreshTracker(_time);
@@ -50,7 +50,7 @@ internal sealed class StoreEntitlementSyncBackgroundServiceTests
 	{
 		await _service.StartAsync(CancellationToken.None);
 
-		_session.Publish(FakeConnectSessionService.SignedIn(null));
+		_session.Publish(FakeAccountSessionService.SignedIn(null));
 
 		await WaitForClaims(1);
 		Assert.That(_platform.Claims.Single(), Is.EquivalentTo(new[] { "com.acme.hue", "com.acme.icons" }));
@@ -59,10 +59,10 @@ internal sealed class StoreEntitlementSyncBackgroundServiceTests
 	[Test]
 	public async Task A_host_that_starts_already_signed_in_claims_once()
 	{
-		_session.Current = FakeConnectSessionService.SignedIn(null);
+		_session.Current = FakeAccountSessionService.SignedIn(null);
 		await _service.StartAsync(CancellationToken.None);
 
-		_session.Publish(FakeConnectSessionService.SignedIn(null));
+		_session.Publish(FakeAccountSessionService.SignedIn(null));
 		await WaitForClaims(1);
 		await Task.Delay(200);
 
@@ -73,11 +73,11 @@ internal sealed class StoreEntitlementSyncBackgroundServiceTests
 	public async Task Signing_out_and_in_again_claims_again()
 	{
 		await _service.StartAsync(CancellationToken.None);
-		_session.Publish(FakeConnectSessionService.SignedIn(null));
+		_session.Publish(FakeAccountSessionService.SignedIn(null));
 		await WaitForClaims(1);
 
-		_session.Publish(ConnectSessionSnapshot.SignedOut);
-		_session.Publish(FakeConnectSessionService.SignedIn(null));
+		_session.Publish(AccountSessionSnapshot.SignedOut);
+		_session.Publish(FakeAccountSessionService.SignedIn(null));
 
 		await WaitForClaims(2);
 	}
@@ -87,7 +87,7 @@ internal sealed class StoreEntitlementSyncBackgroundServiceTests
 	{
 		_packages.Installed = [];
 		await _service.StartAsync(CancellationToken.None);
-		_session.Publish(FakeConnectSessionService.SignedIn(null));
+		_session.Publish(FakeAccountSessionService.SignedIn(null));
 		await Task.Delay(100);
 
 		_packages.Installed = ["com.acme.hue"];
@@ -116,7 +116,7 @@ internal sealed class StoreEntitlementSyncBackgroundServiceTests
 	{
 		_packages.CatalogLoaded = false;
 		await _service.StartAsync(CancellationToken.None);
-		_session.Publish(FakeConnectSessionService.SignedIn(null));
+		_session.Publish(FakeAccountSessionService.SignedIn(null));
 		await Task.Delay(200);
 		Assert.That(_platform.Claims, Is.Empty);
 
@@ -131,12 +131,12 @@ internal sealed class StoreEntitlementSyncBackgroundServiceTests
 			=> StorePlatformResult.Fail<IReadOnlyDictionary<string, StoreEntitlementClaimStatus>>(StorePlatformFailure
 				.Unavailable);
 		await _service.StartAsync(CancellationToken.None);
-		_session.Publish(Offline(FakeConnectSessionService.SignedIn(null)));
+		_session.Publish(Offline(FakeAccountSessionService.SignedIn(null)));
 		await WaitForClaims(1);
 
 		_platform.ClaimResult = ids => StorePlatformResult.Ok<IReadOnlyDictionary<string, StoreEntitlementClaimStatus>>(
 			ids.ToDictionary(id => id, _ => StoreEntitlementClaimStatus.Claimed));
-		_session.Publish(FakeConnectSessionService.SignedIn(null));
+		_session.Publish(FakeAccountSessionService.SignedIn(null));
 
 		await WaitForClaims(2);
 		await Task.Delay(200);
@@ -151,7 +151,7 @@ internal sealed class StoreEntitlementSyncBackgroundServiceTests
 			StorePlatformFailure.Cooldown,
 			retryAfter);
 		await _service.StartAsync(CancellationToken.None);
-		_session.Publish(FakeConnectSessionService.SignedIn(null));
+		_session.Publish(FakeAccountSessionService.SignedIn(null));
 		await WaitForClaims(1);
 
 		_time.Advance(TimeSpan.FromMinutes(4));
@@ -167,7 +167,7 @@ internal sealed class StoreEntitlementSyncBackgroundServiceTests
 		_platform.ClaimResult = ids => StorePlatformResult.Ok<IReadOnlyDictionary<string, StoreEntitlementClaimStatus>>(
 			ids.ToDictionary(id => id, _ => StoreEntitlementClaimStatus.Unavailable));
 		await _service.StartAsync(CancellationToken.None);
-		_session.Publish(FakeConnectSessionService.SignedIn(null));
+		_session.Publish(FakeAccountSessionService.SignedIn(null));
 		await WaitForClaims(1);
 
 		_time.Advance(TimeSpan.FromHours(2));
@@ -182,14 +182,14 @@ internal sealed class StoreEntitlementSyncBackgroundServiceTests
 		_operations.Transition(operation.Id, StoreOperationState.Completed);
 	}
 
-	private static ConnectSessionSnapshot Offline(ConnectSessionSnapshot snapshot)
+	private static AccountSessionSnapshot Offline(AccountSessionSnapshot snapshot)
 	{
-		return snapshot with { Connectivity = ConnectConnectivity.Offline, OfflineSince = DateTimeOffset.UnixEpoch };
+		return snapshot with { Connectivity = AccountConnectivity.Offline, OfflineSince = DateTimeOffset.UnixEpoch };
 	}
 
 	private Task WaitForClaims(int count)
 	{
-		return ConnectTestHarness.WaitUntil(() => _platform.Claims.Count >= count, $"expected {count} claims");
+		return AccountTestHarness.WaitUntil(() => _platform.Claims.Count >= count, $"expected {count} claims");
 	}
 
 	private async Task AdvanceUntilClaims(TimeSpan step, int count)

@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, input } from '@an
 import { Router } from '@angular/router';
 import { AppStrings } from '@macro-deck/runtime';
 import { LocalizationService, SegmentedControlComponent, SegmentedOption } from '@shared';
-import { ConnectAccountService } from '../../services/connect-account.service';
+import { AccountService } from '../../services/account.service';
 import { StoreUpdatesService } from '../../services/store-updates.service';
 
 export type StoreView = 'discover' | 'installed' | 'tests';
@@ -31,7 +31,7 @@ export class StoreViewSwitcherComponent {
 
   private readonly router = inject(Router);
   private readonly localization = inject(LocalizationService);
-  private readonly account = inject(ConnectAccountService);
+  private readonly account = inject(AccountService);
   private readonly updates = inject(StoreUpdatesService);
 
   protected readonly ariaLabel = computed(() => this.localization.translateKey(AppStrings.Store.Page.TabsAriaLabel));

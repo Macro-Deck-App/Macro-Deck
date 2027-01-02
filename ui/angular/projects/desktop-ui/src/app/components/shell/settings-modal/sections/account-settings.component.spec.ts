@@ -1,13 +1,13 @@
 import { WritableSignal, provideZonelessChangeDetection, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { EMPTY } from 'rxjs';
-import { GetConnectSessionResponse, StartConnectSignInResponse } from '@macro-deck/runtime';
+import { GetAccountSessionResponse, StartAccountSignInResponse } from '@macro-deck/runtime';
 import { ApiService } from '@shared';
-import { ConnectAccountService } from '../../../../services/connect-account.service';
+import { AccountService } from '../../../../services/account.service';
 import { ExternalLinkService } from '../../../../services/external-link.service';
 import { AccountSettingsComponent } from './account-settings.component';
 
-function session(overrides: Partial<GetConnectSessionResponse> = {}): GetConnectSessionResponse {
+function session(overrides: Partial<GetAccountSessionResponse> = {}): GetAccountSessionResponse {
   return {
     status: 'signedOut',
     connectivity: 'ok',
@@ -25,30 +25,30 @@ const MODAL_EXIT_MS = 250;
 
 describe('AccountSettingsComponent', () => {
   let fixture: ComponentFixture<AccountSettingsComponent>;
-  let connectSpy: jasmine.SpyObj<ConnectAccountService>;
+  let accountSpy: jasmine.SpyObj<AccountService>;
   let externalLinkSpy: jasmine.SpyObj<ExternalLinkService>;
-  let sessionSignal: WritableSignal<GetConnectSessionResponse | null>;
-  let promptSignal: WritableSignal<StartConnectSignInResponse | null>;
+  let sessionSignal: WritableSignal<GetAccountSessionResponse | null>;
+  let promptSignal: WritableSignal<StartAccountSignInResponse | null>;
 
-  function configure(initial: GetConnectSessionResponse): void {
-    connectSpy = jasmine.createSpyObj<ConnectAccountService>(
-      'ConnectAccountService', ['load', 'signIn', 'cancelSignIn', 'signOut']);
-    sessionSignal = signal<GetConnectSessionResponse | null>(initial);
-    Object.defineProperty(connectSpy, 'session', { value: sessionSignal });
-    Object.defineProperty(connectSpy, 'isLoading', { value: signal(false) });
-    Object.defineProperty(connectSpy, 'loadError', { value: signal<string | null>(null) });
-    Object.defineProperty(connectSpy, 'avatarUrl', { value: signal<string | null>(null) });
-    Object.defineProperty(connectSpy, 'statusLabel', { value: signal('') });
-    Object.defineProperty(connectSpy, 'isSignedIn', { value: signal(initial.status === 'signedIn') });
-    Object.defineProperty(connectSpy, 'needsAttention', {
+  function configure(initial: GetAccountSessionResponse): void {
+    accountSpy = jasmine.createSpyObj<AccountService>(
+      'AccountService', ['load', 'signIn', 'cancelSignIn', 'signOut']);
+    sessionSignal = signal<GetAccountSessionResponse | null>(initial);
+    Object.defineProperty(accountSpy, 'session', { value: sessionSignal });
+    Object.defineProperty(accountSpy, 'isLoading', { value: signal(false) });
+    Object.defineProperty(accountSpy, 'loadError', { value: signal<string | null>(null) });
+    Object.defineProperty(accountSpy, 'avatarUrl', { value: signal<string | null>(null) });
+    Object.defineProperty(accountSpy, 'statusLabel', { value: signal('') });
+    Object.defineProperty(accountSpy, 'isSignedIn', { value: signal(initial.status === 'signedIn') });
+    Object.defineProperty(accountSpy, 'needsAttention', {
       value: signal(initial.status === 'suspended' || initial.status === 'reauthenticationRequired'),
     });
-    promptSignal = signal<StartConnectSignInResponse | null>(null);
-    Object.defineProperty(connectSpy, 'signInPrompt', { value: promptSignal });
-    connectSpy.load.and.resolveTo();
-    connectSpy.signIn.and.resolveTo();
-    connectSpy.cancelSignIn.and.resolveTo();
-    connectSpy.signOut.and.resolveTo();
+    promptSignal = signal<StartAccountSignInResponse | null>(null);
+    Object.defineProperty(accountSpy, 'signInPrompt', { value: promptSignal });
+    accountSpy.load.and.resolveTo();
+    accountSpy.signIn.and.resolveTo();
+    accountSpy.cancelSignIn.and.resolveTo();
+    accountSpy.signOut.and.resolveTo();
 
     externalLinkSpy = jasmine.createSpyObj<ExternalLinkService>('ExternalLinkService', ['open']);
 
@@ -59,7 +59,7 @@ describe('AccountSettingsComponent', () => {
       imports: [AccountSettingsComponent],
       providers: [
         provideZonelessChangeDetection(),
-        { provide: ConnectAccountService, useValue: connectSpy },
+        { provide: AccountService, useValue: accountSpy },
         { provide: ExternalLinkService, useValue: externalLinkSpy },
         { provide: ApiService, useValue: apiSpy },
       ],
@@ -91,7 +91,7 @@ describe('AccountSettingsComponent', () => {
     signIn!.click();
     await fixture.whenStable();
 
-    expect(connectSpy.signIn).toHaveBeenCalledTimes(1);
+    expect(accountSpy.signIn).toHaveBeenCalledTimes(1);
   });
 
   it('shows name, status, manage and sign-out when signed in', async () => {
@@ -126,7 +126,7 @@ describe('AccountSettingsComponent', () => {
     await new Promise<void>(resolve => setTimeout(resolve, MODAL_EXIT_MS));
     await fixture.whenStable();
 
-    expect(connectSpy.signOut).toHaveBeenCalledTimes(1);
+    expect(accountSpy.signOut).toHaveBeenCalledTimes(1);
   });
 
   it('keeps showing the account while connectivity is offline', async () => {
@@ -168,7 +168,7 @@ describe('AccountSettingsComponent', () => {
     signIn!.click();
     await fixture.whenStable();
 
-    expect(connectSpy.signIn).toHaveBeenCalledTimes(1);
+    expect(accountSpy.signIn).toHaveBeenCalledTimes(1);
   });
 
   // Everything the user needs to finish on another device, and the states an attempt can end in

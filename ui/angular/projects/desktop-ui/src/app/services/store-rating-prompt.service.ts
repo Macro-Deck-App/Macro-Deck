@@ -1,7 +1,7 @@
 import { Injectable, effect, inject, signal, untracked } from '@angular/core';
 import { StoreRatingPromptCandidateBody } from '@macro-deck/runtime';
 import { ApiService, LocalizationService } from '@shared';
-import { ConnectAccountService } from './connect-account.service';
+import { AccountService } from './account.service';
 import { storeReviewErrorMessage } from '../util/store-review-error';
 
 export const STORE_RATING_PROMPT_RETRY_MS = 60 * 1000;
@@ -13,7 +13,7 @@ export type StoreRatingSubmitResult = { readonly ok: true } | { readonly ok: fal
 @Injectable({ providedIn: 'root' })
 export class StoreRatingPromptService {
   private readonly api = inject(ApiService);
-  private readonly account = inject(ConnectAccountService);
+  private readonly account = inject(AccountService);
   private readonly localization = inject(LocalizationService);
 
   private readonly _pending = signal<StoreRatingPromptCandidateBody | null>(null);

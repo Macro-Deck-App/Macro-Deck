@@ -803,14 +803,14 @@ export {
   type SubmitConfigFlowStepResponse,
 } from './protocol/messages/config-flow';
 export {
-  type ConnectAccount,
-  type ConnectConnectivity,
-  type ConnectSessionChangedNotification,
-  type ConnectSessionStatus,
-  type ConnectSignInFailure,
-  type GetConnectSessionResponse,
-  type StartConnectSignInResponse,
-} from './protocol/messages/connect';
+  type AccountConnectivity,
+  type AccountProfile,
+  type AccountSessionChangedNotification,
+  type AccountSessionStatus,
+  type AccountSignInFailure,
+  type GetAccountSessionResponse,
+  type StartAccountSignInResponse,
+} from './protocol/messages/account';
 export {
   type Device,
   type DeviceChangedEvent,

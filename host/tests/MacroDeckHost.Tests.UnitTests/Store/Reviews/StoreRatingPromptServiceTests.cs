@@ -1,6 +1,6 @@
 using System.Collections.Concurrent;
+using MacroDeckHost.Application.Accounts;
 using MacroDeckHost.Application.Configuration;
-using MacroDeckHost.Application.Connect;
 using MacroDeckHost.Application.Persistence.Repositories;
 using MacroDeckHost.Application.Services;
 using MacroDeckHost.Application.Store;
@@ -11,7 +11,7 @@ using MacroDeckHost.Domain.Entities;
 using MacroDeckHost.Infrastructure.Plugins;
 using MacroDeckHost.Infrastructure.Plugins.Trust;
 using MacroDeckHost.Infrastructure.Store;
-using MacroDeckHost.Tests.UnitTests.Connect;
+using MacroDeckHost.Tests.UnitTests.Accounts;
 using MacroDeckHost.Tests.UnitTests.Delegation;
 using MacroDeckHost.Tests.UnitTests.TestSupport;
 using Microsoft.Extensions.DependencyInjection;
@@ -27,7 +27,7 @@ internal sealed class StoreRatingPromptServiceTests
 	private StoreCatalog _catalog = null!;
 	private JsonStoreInstallationStore _installations = null!;
 	private FakeStorePlatformClient _platform = null!;
-	private FakeConnectSessionService _session = null!;
+	private FakeAccountSessionService _session = null!;
 	private FakeTimeProvider _time = null!;
 	private MemoryPreferences _preferences = null!;
 	private ServiceProvider _services = null!;
@@ -42,7 +42,7 @@ internal sealed class StoreRatingPromptServiceTests
 		_catalog = new StoreCatalog();
 		_installations = new JsonStoreInstallationStore(_paths, Serilog.Core.Logger.None);
 		_platform = new FakeStorePlatformClient();
-		_session = new FakeConnectSessionService { Current = FakeConnectSessionService.SignedIn(null) };
+		_session = new FakeAccountSessionService { Current = FakeAccountSessionService.SignedIn(null) };
 		_time = new FakeTimeProvider();
 		_preferences = new MemoryPreferences();
 		_services = new ServiceCollection()
@@ -65,7 +65,7 @@ internal sealed class StoreRatingPromptServiceTests
 			packages,
 			_session,
 			StorePlatformOptions.Default,
-			ConnectEndpoints.Production,
+			AccountEndpoints.Production,
 			_time);
 		_prompt = new StoreRatingPromptService(packages,
 			query,
@@ -134,11 +134,11 @@ internal sealed class StoreRatingPromptServiceTests
 		var offered = new List<bool>();
 		foreach (var status in new[]
 			{
-				ConnectAccountStatus.SignedOut, ConnectAccountStatus.Suspended,
-				ConnectAccountStatus.ReauthenticationRequired
+				AccountStatus.SignedOut, AccountStatus.Suspended,
+				AccountStatus.ReauthenticationRequired
 			})
 		{
-			_session.Current = FakeConnectSessionService.SignedIn(null) with { Status = status };
+			_session.Current = FakeAccountSessionService.SignedIn(null) with { Status = status };
 			offered.Add((await _prompt.GetPrompt(CancellationToken.None)).Candidate is not null);
 		}
 

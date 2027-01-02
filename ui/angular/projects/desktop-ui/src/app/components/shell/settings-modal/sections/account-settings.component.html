@@ -1,7 +1,7 @@
 <div class="account-settings">
   <shared-settings-section [heading]="'macrodeck.app:Settings.Account.Heading' | translate">
 
-    @if (connect.loadError(); as error) {
+    @if (accountService.loadError(); as error) {
       <shared-error-banner [message]="error" [dismissible]="false" />
     }
 
@@ -64,11 +64,11 @@
               <shared-avatar
                 class="account-settings__avatar"
                 size="lg"
-                [src]="connect.avatarUrl()"
+                [src]="accountService.avatarUrl()"
                 [name]="account()?.displayName ?? ''" />
               <div class="account-settings__profile-info">
                 <span class="account-settings__name">{{ account()?.displayName }}</span>
-                <span class="account-settings__status">{{ connect.statusLabel() }}</span>
+                <span class="account-settings__status">{{ accountService.statusLabel() }}</span>
                 @if (offlineSince(); as since) {
                   <span class="account-settings__offline">
                     <span class="icon icon-alert-triangle icon-xs" aria-hidden="true"></span>

@@ -118,7 +118,7 @@ been saved, where no keystore is available, and in a portable installation, the 
 disk and the host reports that state rather than implying protection it does not have. This is not
 specific to the account credential: the same key ring protects every secret in the installation,
 which is why the ring itself was protected rather than one credential moved into a keystore.
-`IConnectCredentialStore` remains a seam if a per-credential store is ever wanted. See
+`IAccountCredentialStore` remains a seam if a per-credential store is ever wanted. See
 [ADR 0047](../decisions/0047-secrets-backups-and-restore.md).
 
 Backups never carry the credential: it is removed from the database snapshot before the archive is

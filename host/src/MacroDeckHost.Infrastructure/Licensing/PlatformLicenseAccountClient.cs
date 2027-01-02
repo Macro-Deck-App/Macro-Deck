@@ -4,7 +4,7 @@ using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
 using System.Text.RegularExpressions;
-using MacroDeckHost.Application.Connect;
+using MacroDeckHost.Application.Accounts;
 using MacroDeckHost.Application.Licensing;
 using MacroDeckHost.Application.Store.Reviews;
 using ILogger = Serilog.ILogger;
@@ -26,13 +26,13 @@ public sealed partial class PlatformLicenseAccountClient : IPlatformLicenseAccou
 	private readonly HttpClient _http;
 	private readonly bool _ownsClient;
 	private readonly Uri _baseUrl;
-	private readonly IConnectSessionService _session;
+	private readonly IAccountSessionService _session;
 	private readonly ILogger _logger;
 
 	public PlatformLicenseAccountClient(
 		IHttpClientFactory httpClientFactory,
 		StorePlatformOptions options,
-		IConnectSessionService session,
+		IAccountSessionService session,
 		ILogger logger)
 		: this(httpClientFactory.CreateClient(HttpClientName), false, options, session, logger)
 	{
@@ -41,7 +41,7 @@ public sealed partial class PlatformLicenseAccountClient : IPlatformLicenseAccou
 	internal PlatformLicenseAccountClient(
 		HttpMessageHandler handler,
 		StorePlatformOptions options,
-		IConnectSessionService session,
+		IAccountSessionService session,
 		ILogger logger)
 		: this(new HttpClient(handler, false), true, options, session, logger)
 	{
@@ -51,7 +51,7 @@ public sealed partial class PlatformLicenseAccountClient : IPlatformLicenseAccou
 		HttpClient http,
 		bool ownsClient,
 		StorePlatformOptions options,
-		IConnectSessionService session,
+		IAccountSessionService session,
 		ILogger logger)
 	{
 		_http = http;
@@ -165,7 +165,7 @@ public sealed partial class PlatformLicenseAccountClient : IPlatformLicenseAccou
 
 	private async Task<Authorization> AuthorizeAsync(HttpRequestMessage request, CancellationToken cancellationToken)
 	{
-		if (_session.Current.Status != ConnectAccountStatus.SignedIn)
+		if (_session.Current.Status != AccountStatus.SignedIn)
 		{
 			return new Authorization(AuthorizationKind.SignedOut, null);
 		}
@@ -176,15 +176,15 @@ public sealed partial class PlatformLicenseAccountClient : IPlatformLicenseAccou
 				new AuthenticationHeaderValue("Bearer", await _session.GetAccessToken(cancellationToken));
 			return new Authorization(AuthorizationKind.Authorized, null);
 		}
-		catch (ConnectAuthRejectedException)
+		catch (AccountAuthRejectedException)
 		{
 			return new Authorization(AuthorizationKind.SignedOut, null);
 		}
-		catch (ConnectAccountSuspendedException)
+		catch (AccountSuspendedException)
 		{
 			return new Authorization(AuthorizationKind.Suspended, null);
 		}
-		catch (ConnectAuthTransientException ex)
+		catch (AccountAuthTransientException ex)
 		{
 			return new Authorization(AuthorizationKind.Transient, ex.RetryAfter);
 		}

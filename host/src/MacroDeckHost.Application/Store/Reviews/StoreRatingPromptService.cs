@@ -1,6 +1,6 @@
 using System.Globalization;
 using System.Text.Json;
-using MacroDeckHost.Application.Connect;
+using MacroDeckHost.Application.Accounts;
 using MacroDeckHost.Application.Persistence.Repositories;
 using MacroDeckHost.Application.Services;
 using MacroDeckHost.Application.Store.Installation;
@@ -28,7 +28,7 @@ public sealed class StoreRatingPromptService : IStoreRatingPromptService, IDispo
 	private readonly IStoreCatalogQueryService _catalogQuery;
 	private readonly IStoreInstallationStore _installations;
 	private readonly IStoreReviewService _reviews;
-	private readonly IConnectSessionService _session;
+	private readonly IAccountSessionService _session;
 	private readonly IServiceScopeFactory _scopeFactory;
 	private readonly TimeProvider _timeProvider;
 	private readonly SemaphoreSlim _gate = new(1, 1);
@@ -38,7 +38,7 @@ public sealed class StoreRatingPromptService : IStoreRatingPromptService, IDispo
 		IStoreCatalogQueryService catalogQuery,
 		IStoreInstallationStore installations,
 		IStoreReviewService reviews,
-		IConnectSessionService session,
+		IAccountSessionService session,
 		IServiceScopeFactory scopeFactory,
 		TimeProvider timeProvider)
 	{
@@ -59,7 +59,7 @@ public sealed class StoreRatingPromptService : IStoreRatingPromptService, IDispo
 		}
 
 		var response = new GetStoreRatingPromptResponse { Ready = true };
-		if (_session.Current.Status != ConnectAccountStatus.SignedIn)
+		if (_session.Current.Status != AccountStatus.SignedIn)
 		{
 			return response;
 		}

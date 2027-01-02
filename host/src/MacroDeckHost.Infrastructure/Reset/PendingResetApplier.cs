@@ -1,8 +1,8 @@
 using System.Text.Json;
 using MacroDeckHost.Application.Paths;
+using MacroDeckHost.Infrastructure.Accounts;
 using MacroDeckHost.Infrastructure.Adb;
 using MacroDeckHost.Infrastructure.Backups.Restore;
-using MacroDeckHost.Infrastructure.Connect;
 using MacroDeckHost.Infrastructure.Persistence;
 using MacroDeckHost.Infrastructure.Security.KeyRing;
 using MacroDeckHost.Infrastructure.Security.KeyRing.KeyStore;
@@ -40,7 +40,7 @@ public static class PendingResetApplier
 		"plugins",
 		"resources",
 		"store",
-		ConnectAvatarCache.DirectoryName,
+		AccountAvatarCache.DirectoryName,
 		Path.Combine("backups", "restore-staging")
 	];
 

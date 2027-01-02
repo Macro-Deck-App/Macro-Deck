@@ -27,7 +27,7 @@ import { ApiService, ButtonComponent, InputComponent, LocalizationService, Modal
 import { AvatarComponent } from '../account/avatar.component';
 import { SelectComponent, SelectOption } from '../forms/select/select.component';
 import { ConfirmationModalComponent } from '../overlay/confirmation-modal/confirmation-modal.component';
-import { ConnectAccountService } from '../../services/connect-account.service';
+import { AccountService } from '../../services/account.service';
 import { SettingsModalService } from '../../services/settings-modal.service';
 import { StoreRatingsService } from '../../services/store-ratings.service';
 import { formatStoreRating } from '../../util/store-rating-format';
@@ -78,7 +78,7 @@ type ComposeMode = 'signIn' | 'suspended' | 'notEntitled' | 'unavailable' | 'for
 export class StoreReviewsSectionComponent {
   private readonly api = inject(ApiService);
   private readonly localization = inject(LocalizationService);
-  private readonly account = inject(ConnectAccountService);
+  private readonly account = inject(AccountService);
   private readonly settingsModal = inject(SettingsModalService);
   private readonly ratingsService = inject(StoreRatingsService);
   private readonly element = inject<ElementRef<HTMLElement>>(ElementRef);

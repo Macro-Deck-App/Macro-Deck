@@ -9,7 +9,7 @@ import {
   SettingsSectionComponent,
   TranslatePipe,
 } from '@shared';
-import { ConnectAccountService } from '../../../../services/connect-account.service';
+import { AccountService } from '../../../../services/account.service';
 import { PromoCodeModalComponent } from './promo-code-modal.component';
 
 const SOURCE_LABELS: Record<string, string> = {
@@ -32,7 +32,7 @@ export class LicenseSettingsComponent {
   private readonly api = inject(ApiService);
   private readonly localization = inject(LocalizationService);
   private readonly destroyRef = inject(DestroyRef);
-  private readonly connect = inject(ConnectAccountService);
+  private readonly accountService = inject(AccountService);
   private nextAttemptTimer: ReturnType<typeof setTimeout> | undefined;
   private loadRequest = 0;
 
@@ -41,7 +41,7 @@ export class LicenseSettingsComponent {
   readonly nextAttemptPassed = signal(false);
   readonly redeemOpen = signal(false);
   readonly detailsOpen = signal(false);
-  readonly signedIn = this.connect.isSignedIn;
+  readonly signedIn = this.accountService.isSignedIn;
 
   readonly canRedeemEntry = computed(() => {
     const status = this.status();

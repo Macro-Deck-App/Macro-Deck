@@ -5,7 +5,7 @@ import { Observable, Subject } from 'rxjs';
 
 import { AppStrings, StoreAvailableUpdateBody, StoreCatalogItemBody } from '@macro-deck/runtime';
 import { ApiService, LocalizationService } from '@shared';
-import { ConnectAccountService } from '../../../services/connect-account.service';
+import { AccountService } from '../../../services/account.service';
 import { PluginRuntimeService } from '../../../services/plugin-runtime.service';
 import { StoreInstalledPageComponent } from './store-installed-page.component';
 
@@ -75,7 +75,7 @@ describe('StoreInstalledPageComponent', () => {
         provideZonelessChangeDetection(),
         { provide: ApiService, useValue: api },
         {
-          provide: ConnectAccountService,
+          provide: AccountService,
           useValue: {
             isSignedIn: signal(false),
             session: signal(null),

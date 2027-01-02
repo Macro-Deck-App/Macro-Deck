@@ -4,7 +4,7 @@ import { ButtonComponent, ButtonGroupComponent, ErrorBannerComponent, Localizati
 import { AvatarComponent } from '../../../account/avatar.component';
 import { LoadingStateComponent } from '../../../feedback/loading-state/loading-state.component';
 import { ConfirmationModalComponent } from '../../../overlay/confirmation-modal/confirmation-modal.component';
-import { ConnectAccountService } from '../../../../services/connect-account.service';
+import { AccountService } from '../../../../services/account.service';
 import { ExternalLinkService } from '../../../../services/external-link.service';
 import { TextClipboardService, clipboardFailureDetail } from '../../../../services/text-clipboard.service';
 
@@ -33,7 +33,7 @@ const SIGN_IN_FAILURE_KEYS = {
   styleUrls: ['./account-settings.component.scss'],
 })
 export class AccountSettingsComponent implements OnInit {
-  protected readonly connect = inject(ConnectAccountService);
+  protected readonly accountService = inject(AccountService);
   private readonly externalLink = inject(ExternalLinkService);
   private readonly localization = inject(LocalizationService);
   private readonly clipboard = inject(TextClipboardService);
@@ -44,12 +44,12 @@ export class AccountSettingsComponent implements OnInit {
   readonly signOutBusy = signal(false);
   readonly confirmingSignOut = signal(false);
 
-  protected readonly account = computed(() => this.connect.session()?.account ?? null);
-  protected readonly status = computed(() => this.connect.session()?.status ?? 'signedOut');
+  protected readonly account = computed(() => this.accountService.session()?.account ?? null);
+  protected readonly status = computed(() => this.accountService.session()?.status ?? 'signedOut');
 
-  protected readonly initialLoad = computed(() => this.connect.isLoading() && !this.connect.session());
+  protected readonly initialLoad = computed(() => this.accountService.isLoading() && !this.accountService.session());
 
-  protected readonly prompt = this.connect.signInPrompt;
+  protected readonly prompt = this.accountService.signInPrompt;
 
   private readonly now = signal(Date.now());
 
@@ -73,7 +73,7 @@ export class AccountSettingsComponent implements OnInit {
   });
 
   protected readonly signInFailureMessage = computed(() => {
-    const failure = this.connect.session()?.signInFailure;
+    const failure = this.accountService.session()?.signInFailure;
     if (!failure) {
       return null;
     }
@@ -82,12 +82,12 @@ export class AccountSettingsComponent implements OnInit {
   });
 
   protected readonly offlineSince = computed(() => {
-    const session = this.connect.session();
+    const session = this.accountService.session();
     return session?.connectivity === 'offline' ? session.offlineSince : null;
   });
 
   protected readonly attentionMessage = computed(() =>
-    this.connect.session()?.message ?? this.localization.translateKey(AppStrings.Settings.Account.DefaultSuspensionMessage));
+    this.accountService.session()?.message ?? this.localization.translateKey(AppStrings.Settings.Account.DefaultSuspensionMessage));
 
   constructor() {
     const ticker = setInterval(() => this.now.set(Date.now()), 1000);
@@ -95,7 +95,7 @@ export class AccountSettingsComponent implements OnInit {
   }
 
   async ngOnInit(): Promise<void> {
-    await this.connect.load();
+    await this.accountService.load();
   }
 
   async copyCode(): Promise<void> {
@@ -119,7 +119,7 @@ export class AccountSettingsComponent implements OnInit {
     }
     this.signInBusy.set(true);
     try {
-      await this.connect.signIn();
+      await this.accountService.signIn();
     } finally {
       this.signInBusy.set(false);
     }
@@ -131,14 +131,14 @@ export class AccountSettingsComponent implements OnInit {
     }
     this.cancelBusy.set(true);
     try {
-      await this.connect.cancelSignIn();
+      await this.accountService.cancelSignIn();
     } finally {
       this.cancelBusy.set(false);
     }
   }
 
   manageAccount(): void {
-    const url = this.connect.session()?.accountManagementUrl;
+    const url = this.accountService.session()?.accountManagementUrl;
     if (url) {
       this.externalLink.open(url);
     }
@@ -156,7 +156,7 @@ export class AccountSettingsComponent implements OnInit {
     this.confirmingSignOut.set(false);
     this.signOutBusy.set(true);
     try {
-      await this.connect.signOut();
+      await this.accountService.signOut();
     } finally {
       this.signOutBusy.set(false);
     }

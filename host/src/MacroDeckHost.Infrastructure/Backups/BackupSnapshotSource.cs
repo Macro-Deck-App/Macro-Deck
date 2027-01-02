@@ -82,7 +82,7 @@ public sealed class BackupSnapshotSource : IBackupSnapshotSource
 		// The copy inherits WAL; rollback mode writes the strip into the archived file itself instead of a
 		// -wal sidecar only a checkpoint on close would fold in, and keeps archives in their old format.
 		await SetRollbackJournal(destination, cancellationToken);
-		await StripConnectCredential(destination, cancellationToken);
+		await StripAccountCredential(destination, cancellationToken);
 
 		await using var check = destination.CreateCommand();
 		check.CommandText = "PRAGMA integrity_check;";
@@ -98,7 +98,7 @@ public sealed class BackupSnapshotSource : IBackupSnapshotSource
 
 	// The account credential is bound to the machine that signed in. It is removed from the copy, never from
 	// the live database, and a copy that may still hold it must not be archived. No setting may turn this off.
-	private static async Task StripConnectCredential(SqliteConnection destination, CancellationToken ct)
+	private static async Task StripAccountCredential(SqliteConnection destination, CancellationToken ct)
 	{
 		(string Table, string Filter)[] credentialRows =
 		[

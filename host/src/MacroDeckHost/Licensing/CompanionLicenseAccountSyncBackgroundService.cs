@@ -1,5 +1,5 @@
 using System.Threading.Channels;
-using MacroDeckHost.Application.Connect;
+using MacroDeckHost.Application.Accounts;
 using MacroDeckHost.Application.Licensing;
 using MacroDeckHost.Infrastructure.Licensing;
 using ILogger = Serilog.ILogger;
@@ -17,7 +17,7 @@ public sealed class CompanionLicenseAccountSyncBackgroundService : BackgroundSer
 
 	private const string LicenseRevoked = "license-revoked";
 
-	private readonly IConnectSessionService _session;
+	private readonly IAccountSessionService _session;
 	private readonly CompanionLicenseService _licenses;
 	private readonly IPlatformLicenseAccountClient _client;
 	private readonly TimeProvider _time;
@@ -30,7 +30,7 @@ public sealed class CompanionLicenseAccountSyncBackgroundService : BackgroundSer
 	private readonly Lock _lock = new();
 
 	private CancellationTokenSource? _cycle;
-	private ConnectSessionSnapshot? _observed;
+	private AccountSessionSnapshot? _observed;
 	private int _failures;
 	private DateTimeOffset? _retryAt;
 	private string? _retrySubject;
@@ -39,7 +39,7 @@ public sealed class CompanionLicenseAccountSyncBackgroundService : BackgroundSer
 	private string? _cycleSubject;
 
 	public CompanionLicenseAccountSyncBackgroundService(
-		IConnectSessionService session,
+		IAccountSessionService session,
 		CompanionLicenseService licenses,
 		IPlatformLicenseAccountClient client,
 		TimeProvider time,
@@ -49,7 +49,7 @@ public sealed class CompanionLicenseAccountSyncBackgroundService : BackgroundSer
 	}
 
 	internal CompanionLicenseAccountSyncBackgroundService(
-		IConnectSessionService session,
+		IAccountSessionService session,
 		CompanionLicenseService licenses,
 		IPlatformLicenseAccountClient client,
 		TimeProvider time,
@@ -124,10 +124,10 @@ public sealed class CompanionLicenseAccountSyncBackgroundService : BackgroundSer
 			return;
 		}
 
-		if (snapshot.Status != ConnectAccountStatus.SignedIn || snapshot.Account is not { } account)
+		if (snapshot.Status != AccountStatus.SignedIn || snapshot.Account is not { } account)
 		{
 			_cycleSubject = null;
-			if (snapshot.Status == ConnectAccountStatus.SignedOut)
+			if (snapshot.Status == AccountStatus.SignedOut)
 			{
 				await _licenses.ReportAccountSignedOutAsync(stoppingToken);
 			}
@@ -154,7 +154,7 @@ public sealed class CompanionLicenseAccountSyncBackgroundService : BackgroundSer
 
 		try
 		{
-			if (_session.Current is { Status: ConnectAccountStatus.SignedIn, Account.Subject: var current }
+			if (_session.Current is { Status: AccountStatus.SignedIn, Account.Subject: var current }
 				&& current == account.Subject)
 			{
 				await SyncAsync(account.Subject, cycle.Token);
@@ -337,7 +337,7 @@ public sealed class CompanionLicenseAccountSyncBackgroundService : BackgroundSer
 		cancellationToken.ThrowIfCancellationRequested();
 	}
 
-	private void OnSessionChanged(object? sender, ConnectSessionSnapshot snapshot)
+	private void OnSessionChanged(object? sender, AccountSessionSnapshot snapshot)
 	{
 		lock (_lock)
 		{
@@ -346,8 +346,8 @@ public sealed class CompanionLicenseAccountSyncBackgroundService : BackgroundSer
 			var accountChanged = previous is null
 				|| previous.Status != snapshot.Status
 				|| previous.Account?.Subject != snapshot.Account?.Subject;
-			var backOnline = previous is { Connectivity: ConnectConnectivity.Offline }
-				&& snapshot.Connectivity == ConnectConnectivity.Ok;
+			var backOnline = previous is { Connectivity: AccountConnectivity.Offline }
+				&& snapshot.Connectivity == AccountConnectivity.Ok;
 			if (!accountChanged && !backOnline)
 			{
 				return;

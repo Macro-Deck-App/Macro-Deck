@@ -2,7 +2,7 @@ using System.Net;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
-using MacroDeckHost.Application.Connect;
+using MacroDeckHost.Application.Accounts;
 using MacroDeckHost.Application.Store.Reviews;
 using ILogger = Serilog.ILogger;
 
@@ -16,13 +16,13 @@ public sealed class StorePlatformClient : IStorePlatformClient, IDisposable
 
 	private readonly HttpClient _http;
 	private readonly bool _ownsClient;
-	private readonly IConnectSessionService _session;
+	private readonly IAccountSessionService _session;
 	private readonly StorePlatformOptions _options;
 	private readonly ILogger _logger;
 
 	public StorePlatformClient(
 		IHttpClientFactory httpClientFactory,
-		IConnectSessionService session,
+		IAccountSessionService session,
 		StorePlatformOptions options,
 		ILogger logger)
 		: this(httpClientFactory.CreateClient(HttpClientName), false, session, options, logger)
@@ -31,7 +31,7 @@ public sealed class StorePlatformClient : IStorePlatformClient, IDisposable
 
 	internal StorePlatformClient(
 		HttpMessageHandler handler,
-		IConnectSessionService session,
+		IAccountSessionService session,
 		StorePlatformOptions options,
 		ILogger logger)
 		: this(new HttpClient(handler, false), true, session, options, logger)
@@ -41,7 +41,7 @@ public sealed class StorePlatformClient : IStorePlatformClient, IDisposable
 	private StorePlatformClient(
 		HttpClient http,
 		bool ownsClient,
-		IConnectSessionService session,
+		IAccountSessionService session,
 		StorePlatformOptions options,
 		ILogger logger)
 	{
@@ -368,7 +368,7 @@ public sealed class StorePlatformClient : IStorePlatformClient, IDisposable
 
 		if (authenticated)
 		{
-			if (_session.Current.Status != ConnectAccountStatus.SignedIn)
+			if (_session.Current.Status != AccountStatus.SignedIn)
 			{
 				return StorePlatformResult.Fail<T>(StorePlatformFailure.SignInRequired);
 			}
@@ -378,15 +378,15 @@ public sealed class StorePlatformClient : IStorePlatformClient, IDisposable
 				var token = await _session.GetAccessToken(cancellationToken);
 				request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
 			}
-			catch (ConnectAuthRejectedException)
+			catch (AccountAuthRejectedException)
 			{
 				return StorePlatformResult.Fail<T>(StorePlatformFailure.SignInRequired);
 			}
-			catch (ConnectAccountSuspendedException)
+			catch (AccountSuspendedException)
 			{
 				return StorePlatformResult.Fail<T>(StorePlatformFailure.AccountSuspended);
 			}
-			catch (ConnectAuthTransientException ex)
+			catch (AccountAuthTransientException ex)
 			{
 				return StorePlatformResult.Fail<T>(StorePlatformFailure.Unavailable, ex.RetryAfter);
 			}

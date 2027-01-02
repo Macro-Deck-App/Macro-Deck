@@ -16,7 +16,7 @@ import {
   ThemeInfo,
 } from '@macro-deck/runtime';
 import { ApiService, LocalizationService, ThemeService, ToastService } from '@shared';
-import { ConnectAccountService } from '../../../services/connect-account.service';
+import { AccountService } from '../../../services/account.service';
 import { themeInfo } from '../../../../testing/theme-test-support';
 import { IconPackService } from '../../../services/icon-pack.service';
 import { ThemeLibraryService } from '../../../services/theme-library.service';
@@ -182,7 +182,7 @@ describe('StoreDetailPageComponent', () => {
         { provide: IconPackService, useValue: { packs: iconPacks, loadPacks: async () => undefined } },
         { provide: ThemeLibraryService, useValue: themeLibrary },
         { provide: ThemeService, useValue: { theme: activeTheme } },
-        { provide: ConnectAccountService, useValue: { session: signal(null) } },
+        { provide: AccountService, useValue: { session: signal(null) } },
         { provide: Router, useValue: routerSpy },
         {
           provide: ActivatedRoute,

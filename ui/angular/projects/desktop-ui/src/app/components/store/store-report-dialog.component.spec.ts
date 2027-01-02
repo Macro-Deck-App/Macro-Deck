@@ -2,10 +2,10 @@ import { provideZonelessChangeDetection, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Subject } from 'rxjs';
 
-import { AppStrings, GetConnectSessionResponse, StoreReportResponse } from '@macro-deck/runtime';
+import { AppStrings, GetAccountSessionResponse, StoreReportResponse } from '@macro-deck/runtime';
 import { ApiService, LocalizationService, ToastService } from '@shared';
 import { provideLocalizationTesting } from '../../../testing/localization-test-support';
-import { ConnectAccountService } from '../../services/connect-account.service';
+import { AccountService } from '../../services/account.service';
 import { StoreReportDialogComponent } from './store-report-dialog.component';
 
 describe('StoreReportDialogComponent', () => {
@@ -20,7 +20,7 @@ describe('StoreReportDialogComponent', () => {
   });
 
   async function setup(
-    status: GetConnectSessionResponse['status'] = 'signedIn',
+    status: GetAccountSessionResponse['status'] = 'signedIn',
     response?: StoreReportResponse,
   ): Promise<void> {
     api = jasmine.createSpyObj<ApiService>('ApiService', ['reportStoreEntry', 'reportStoreReview', 'onNotification']);
@@ -33,7 +33,7 @@ describe('StoreReportDialogComponent', () => {
         provideZonelessChangeDetection(),
         ...provideLocalizationTesting(),
         { provide: ApiService, useValue: api },
-        { provide: ConnectAccountService, useValue: { session: signal({ status } as GetConnectSessionResponse) } },
+        { provide: AccountService, useValue: { session: signal({ status } as GetAccountSessionResponse) } },
       ],
     });
 
