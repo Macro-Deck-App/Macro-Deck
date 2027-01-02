@@ -19,7 +19,8 @@ the device first. Uninstalling removes the saved connections, so add your comput
 
 ## Full screen
 
-The app hides Android's status and navigation bars, so a deck uses the whole screen. Swipe in from the edge of
+The app hides Android's status and navigation bars while it is open. The widgets still keep clear of the camera,
+unless you turn on [Use the entire screen](/guide/companion-app/settings/#deck). Swipe in from the edge of
 the screen to show them for a moment. The system back gesture leaves a deck.
 
 ## Device control
