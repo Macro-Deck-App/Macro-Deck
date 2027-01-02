@@ -16870,7 +16870,7 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
     <value>無法完成登入。</value>
   </data>
   <data name="Settings.Account.SignInUnreachable" xml:space="preserve">
-    <value>登入時無法連線到 Macro Deck Connect。</value>
+    <value>登入時無法連線到 Macro Deck 帳戶服務。</value>
   </data>
   <data name="Settings.Account.SignOut" xml:space="preserve">
     <value>登出</value>
@@ -19769,7 +19769,7 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
     <value>此擴充功能不支援此平台。</value>
   </data>
   <data name="Store.Error.SignInRequired" xml:space="preserve">
-    <value>請登入您的 Macro Deck Connect 帳戶以安裝此項目。</value>
+    <value>請登入您的 Macro Deck 帳戶以安裝此項目。</value>
   </data>
   <data name="Store.Error.TestBuildUnavailable" xml:space="preserve">
     <value>此測試版本已不再提供。</value>
@@ -25274,10 +25274,10 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
     <value>你的評論</value>
   </data>
   <data name="Store.Reviews.SignInPrompt" xml:space="preserve">
-    <value>登入 Macro Deck Connect 即可為此項目評分與評論。</value>
+    <value>登入 Macro Deck 帳戶即可為此項目評分與評論。</value>
   </data>
   <data name="Store.Reviews.Suspended" xml:space="preserve">
-    <value>你的 Macro Deck Connect 帳戶已被停用，因此無法評分或評論項目。</value>
+    <value>您的 Macro Deck 帳戶已被停用，因此無法評分或評論項目。</value>
   </data>
   <data name="Store.Reviews.NotEntitled" xml:space="preserve">
     <value>請先安裝此項目才能評分。只能評分你已下載的項目。</value>
@@ -25356,13 +25356,13 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
     <value>評論必須介於 3 到 2000 個字元之間。</value>
   </data>
   <data name="Store.Reviews.Error.SignInRequired" xml:space="preserve">
-    <value>請重新登入 Macro Deck Connect 以繼續。</value>
+    <value>請重新登入 Macro Deck 帳戶以繼續。</value>
   </data>
   <data name="Store.Reviews.Error.DownloadRequired" xml:space="preserve">
     <value>請先安裝此項目再評分。</value>
   </data>
   <data name="Store.Reviews.Error.AccountSuspended" xml:space="preserve">
-    <value>你的 Macro Deck Connect 帳戶已被停用。</value>
+    <value>您的 Macro Deck 帳戶已被停用。</value>
   </data>
   <data name="Store.Reviews.Error.Forbidden" xml:space="preserve">
     <value>你無權變更此評論。</value>
@@ -25548,13 +25548,13 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
     <value>登入以查看你的測試版</value>
   </data>
   <data name="Store.Tests.SignInMessage" xml:space="preserve">
-    <value>請重新登入 Macro Deck Connect，以查看你受邀測試的版本。</value>
+    <value>請重新登入 Macro Deck 帳戶，以查看您受邀測試的版本。</value>
   </data>
   <data name="Store.Tests.SuspendedHeading" xml:space="preserve">
     <value>無法使用測試版</value>
   </data>
   <data name="Store.Tests.SuspendedMessage" xml:space="preserve">
-    <value>你的 Macro Deck Connect 帳戶已被停用。</value>
+    <value>您的 Macro Deck 帳戶已被停用。</value>
   </data>
   <data name="Store.Tests.UnavailableHeading" xml:space="preserve">
     <value>無法載入測試版</value>

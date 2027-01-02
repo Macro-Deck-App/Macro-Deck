@@ -89,11 +89,12 @@ When adding or changing an endpoint:
 
 Plugin-process authentication is a separate public protocol contract. See the [plugin protocol documentation](https://docs.macro-deck.app/reference/protocol/) and [ADR 0028](../decisions/0028-plugin-credentials-and-pairing.md).
 
-## Macro Deck Connect
+## Macro Deck Account
 
-Signing in to Macro Deck Connect is separate from the authentication described above. That is the
-host's own account, protecting this installation; Connect is a cloud identity the installation signs
-in to. Neither grants the other anything, and no Connect claim is used to authorize a host request.
+Signing in to a Macro Deck Account is separate from the authentication described above. That is the
+host's own account, protecting this installation; the Macro Deck Account is a cloud identity the
+installation signs in to. Neither grants the other anything, and no claim of the Macro Deck Account is
+used to authorize a host request.
 
 Sign-in uses the device code grant. The host requests a device authorization, hands the client the
 issuer's verification URI and user code, and polls until the authorization resolves; because the
@@ -115,7 +116,7 @@ keychain, or the Secret Service over libsecret - and escrowed under the backup r
 copy of the data directory no longer carries the material that opens it. Until the recovery key has
 been saved, where no keystore is available, and in a portable installation, the ring stays readable on
 disk and the host reports that state rather than implying protection it does not have. This is not
-specific to the Connect credential: the same key ring protects every secret in the installation,
+specific to the account credential: the same key ring protects every secret in the installation,
 which is why the ring itself was protected rather than one credential moved into a keystore.
 `IConnectCredentialStore` remains a seam if a per-credential store is ever wanted. See
 [ADR 0047](../decisions/0047-secrets-backups-and-restore.md).

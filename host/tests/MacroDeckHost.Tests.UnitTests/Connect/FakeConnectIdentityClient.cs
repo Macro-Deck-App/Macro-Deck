@@ -253,7 +253,7 @@ internal sealed class FakeConnectIdentityClient : IConnectIdentityClient
 	public static Func<ConnectTokenResponse> InvalidGrant()
 	{
 		return () => throw new ConnectAuthRejectedException(
-			"Macro Deck Connect rejected the credential: invalid_grant.");
+			"Macro Deck Account rejected the credential: invalid_grant.");
 	}
 
 	public static Func<ConnectTokenResponse> Suspended()

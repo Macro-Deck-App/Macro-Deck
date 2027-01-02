@@ -16870,7 +16870,7 @@ Esta cópia portátil não se atualiza sozinha. Baixe o ZIP portátil no site do
     <value>Não foi possível concluir o login.</value>
   </data>
   <data name="Settings.Account.SignInUnreachable" xml:space="preserve">
-    <value>Não foi possível acessar o Macro Deck Connect durante o login.</value>
+    <value>Não foi possível acessar o serviço de contas do Macro Deck durante o login.</value>
   </data>
   <data name="Settings.Account.SignOut" xml:space="preserve">
     <value>Sair</value>
@@ -19769,7 +19769,7 @@ Esta cópia portátil não se atualiza sozinha. Baixe o ZIP portátil no site do
     <value>Esta extensão não oferece suporte a esta plataforma.</value>
   </data>
   <data name="Store.Error.SignInRequired" xml:space="preserve">
-    <value>Entre na conta do Macro Deck Connect para instalar isto.</value>
+    <value>Entre na conta do Macro Deck para instalar isto.</value>
   </data>
   <data name="Store.Error.TestBuildUnavailable" xml:space="preserve">
     <value>Este build de teste não está mais disponível.</value>
@@ -25274,10 +25274,10 @@ Esta cópia portátil não se atualiza sozinha. Baixe o ZIP portátil no site do
     <value>Sua avaliação</value>
   </data>
   <data name="Store.Reviews.SignInPrompt" xml:space="preserve">
-    <value>Entre com o Macro Deck Connect para classificar e avaliar este item.</value>
+    <value>Entre na conta do Macro Deck para classificar e avaliar este item.</value>
   </data>
   <data name="Store.Reviews.Suspended" xml:space="preserve">
-    <value>Sua conta do Macro Deck Connect está suspensa, por isso não é possível classificar nem avaliar itens.</value>
+    <value>Sua conta do Macro Deck está suspensa, por isso não é possível classificar nem avaliar itens.</value>
   </data>
   <data name="Store.Reviews.NotEntitled" xml:space="preserve">
     <value>Instale este item antes de classificá-lo. Somente itens baixados podem ser classificados.</value>
@@ -25356,13 +25356,13 @@ Esta cópia portátil não se atualiza sozinha. Baixe o ZIP portátil no site do
     <value>A avaliação deve ter entre 3 e 2000 caracteres.</value>
   </data>
   <data name="Store.Reviews.Error.SignInRequired" xml:space="preserve">
-    <value>Entre novamente com o Macro Deck Connect para continuar.</value>
+    <value>Entre novamente na conta do Macro Deck para continuar.</value>
   </data>
   <data name="Store.Reviews.Error.DownloadRequired" xml:space="preserve">
     <value>Instale este item antes de classificá-lo.</value>
   </data>
   <data name="Store.Reviews.Error.AccountSuspended" xml:space="preserve">
-    <value>Sua conta do Macro Deck Connect está suspensa.</value>
+    <value>Sua conta do Macro Deck está suspensa.</value>
   </data>
   <data name="Store.Reviews.Error.Forbidden" xml:space="preserve">
     <value>Não é permitido alterar esta avaliação.</value>
@@ -25548,13 +25548,13 @@ Esta cópia portátil não se atualiza sozinha. Baixe o ZIP portátil no site do
     <value>Entre para ver seus testes</value>
   </data>
   <data name="Store.Tests.SignInMessage" xml:space="preserve">
-    <value>Entre novamente com o Macro Deck Connect para ver as compilações para as quais você foi convidado a testar.</value>
+    <value>Entre novamente na conta do Macro Deck para ver as compilações para as quais você foi convidado a testar.</value>
   </data>
   <data name="Store.Tests.SuspendedHeading" xml:space="preserve">
     <value>Testes indisponíveis</value>
   </data>
   <data name="Store.Tests.SuspendedMessage" xml:space="preserve">
-    <value>Sua conta do Macro Deck Connect está suspensa.</value>
+    <value>Sua conta do Macro Deck está suspensa.</value>
   </data>
   <data name="Store.Tests.UnavailableHeading" xml:space="preserve">
     <value>Não foi possível carregar os testes</value>

@@ -16870,7 +16870,7 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
     <value>Oturum açma tamamlanamadı.</value>
   </data>
   <data name="Settings.Account.SignInUnreachable" xml:space="preserve">
-    <value>Oturum açılırken Macro Deck Connect'e ulaşılamadı.</value>
+    <value>Oturum açılırken Macro Deck hesap hizmetine ulaşılamadı.</value>
   </data>
   <data name="Settings.Account.SignOut" xml:space="preserve">
     <value>Oturumu kapat</value>
@@ -19769,7 +19769,7 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
     <value>Bu eklenti bu platformu desteklemiyor.</value>
   </data>
   <data name="Store.Error.SignInRequired" xml:space="preserve">
-    <value>Bunu yüklemek için Macro Deck Connect hesabınızda oturum açın.</value>
+    <value>Bunu yüklemek için Macro Deck hesabınızda oturum açın.</value>
   </data>
   <data name="Store.Error.TestBuildUnavailable" xml:space="preserve">
     <value>Bu test derlemesi artık kullanılamıyor.</value>
@@ -25274,10 +25274,10 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
     <value>Değerlendirmeniz</value>
   </data>
   <data name="Store.Reviews.SignInPrompt" xml:space="preserve">
-    <value>Bu öğeyi puanlamak ve değerlendirmek için Macro Deck Connect ile oturum açın.</value>
+    <value>Bu öğeyi puanlamak ve değerlendirmek için Macro Deck hesabınızla oturum açın.</value>
   </data>
   <data name="Store.Reviews.Suspended" xml:space="preserve">
-    <value>Macro Deck Connect hesabınız askıya alındığı için öğeleri puanlayamaz veya değerlendiremezsiniz.</value>
+    <value>Macro Deck hesabınız askıya alındığı için öğeleri puanlayamaz veya değerlendiremezsiniz.</value>
   </data>
   <data name="Store.Reviews.NotEntitled" xml:space="preserve">
     <value>Puanlamadan önce bu öğeyi yükleyin. Yalnızca indirdiğiniz öğeler puanlanabilir.</value>
@@ -25356,13 +25356,13 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
     <value>Değerlendirme 3 ile 2000 karakter arasında olmalıdır.</value>
   </data>
   <data name="Store.Reviews.Error.SignInRequired" xml:space="preserve">
-    <value>Devam etmek için Macro Deck Connect ile yeniden oturum açın.</value>
+    <value>Devam etmek için Macro Deck hesabınızla yeniden oturum açın.</value>
   </data>
   <data name="Store.Reviews.Error.DownloadRequired" xml:space="preserve">
     <value>Puanlamadan önce bu öğeyi yükleyin.</value>
   </data>
   <data name="Store.Reviews.Error.AccountSuspended" xml:space="preserve">
-    <value>Macro Deck Connect hesabınız askıya alındı.</value>
+    <value>Macro Deck hesabınız askıya alındı.</value>
   </data>
   <data name="Store.Reviews.Error.Forbidden" xml:space="preserve">
     <value>Bu değerlendirmeyi değiştirme izniniz yok.</value>
@@ -25548,13 +25548,13 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
     <value>Testlerinizi görmek için oturum açın</value>
   </data>
   <data name="Store.Tests.SignInMessage" xml:space="preserve">
-    <value>Test etmeniz için davet edildiğiniz sürümleri görmek üzere Macro Deck Connect ile yeniden oturum açın.</value>
+    <value>Test etmeniz için davet edildiğiniz sürümleri görmek üzere Macro Deck hesabınızla yeniden oturum açın.</value>
   </data>
   <data name="Store.Tests.SuspendedHeading" xml:space="preserve">
     <value>Testler kullanılamıyor</value>
   </data>
   <data name="Store.Tests.SuspendedMessage" xml:space="preserve">
-    <value>Macro Deck Connect hesabınız askıya alındı.</value>
+    <value>Macro Deck hesabınız askıya alındı.</value>
   </data>
   <data name="Store.Tests.UnavailableHeading" xml:space="preserve">
     <value>Testler yüklenemedi</value>

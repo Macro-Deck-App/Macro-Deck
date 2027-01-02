@@ -1,14 +1,17 @@
-# ADR 0054: The Macro Deck Connect session is a host-owned refresh credential
+# ADR 0054: The Macro Deck Account session is a host-owned refresh credential
 
 Status: Accepted
 
 ## Context
 
-Macro Deck Connect is the first cloud identity the application signs in to. Identity is a self-hosted
-ZITADEL instance (the platform's own OpenIddict server until issue #811). It registers Macro Deck 3 as
-a public OIDC client with no secret and issues short-lived access tokens alongside a refresh token that
-rotates on every use. The refresh token's idle and absolute lifetimes are set in the ZITADEL
-configuration, outside this repository.
+Macro Deck Account is the first cloud identity the application signs in to. It was called Macro Deck
+Connect at first, and internal names such as `IConnectSessionService` and the `connect.` preference keys
+come from that time.
+
+Identity is a self-hosted ZITADEL instance (the platform's own OpenIddict server until issue #811). It
+registers Macro Deck 3 as a public OIDC client with no secret and issues short-lived access tokens
+alongside a refresh token that rotates on every use. The refresh token's idle and absolute lifetimes are
+set in the ZITADEL configuration, outside this repository.
 
 The governing requirement is not the login. It is that a user who has not opened Macro Deck for
 several weeks, or who starts it while Identity is unreachable, is not signed out. Refresh failures

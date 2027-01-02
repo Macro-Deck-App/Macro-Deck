@@ -16869,7 +16869,7 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
     <value>Nie udało się zakończyć logowania.</value>
   </data>
   <data name="Settings.Account.SignInUnreachable" xml:space="preserve">
-    <value>Podczas logowania nie udało się połączyć z Macro Deck Connect.</value>
+    <value>Podczas logowania nie udało się połączyć z usługą konta Macro Deck.</value>
   </data>
   <data name="Settings.Account.SignOut" xml:space="preserve">
     <value>Wyloguj się</value>
@@ -19768,7 +19768,7 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
     <value>To rozszerzenie nie obsługuje tej platformy.</value>
   </data>
   <data name="Store.Error.SignInRequired" xml:space="preserve">
-    <value>Do instalacji wymagane jest zalogowanie się na konto Macro Deck Connect.</value>
+    <value>Do instalacji wymagane jest zalogowanie się na konto Macro Deck.</value>
   </data>
   <data name="Store.Error.TestBuildUnavailable" xml:space="preserve">
     <value>Ta kompilacja testowa nie jest już dostępna.</value>
@@ -25252,10 +25252,10 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
     <value>Własna recenzja</value>
   </data>
   <data name="Store.Reviews.SignInPrompt" xml:space="preserve">
-    <value>Aby ocenić i zrecenzować ten element, należy zalogować się przez Macro Deck Connect.</value>
+    <value>Aby ocenić i zrecenzować ten element, należy zalogować się na konto Macro Deck.</value>
   </data>
   <data name="Store.Reviews.Suspended" xml:space="preserve">
-    <value>Konto Macro Deck Connect jest zawieszone, więc ocenianie i recenzowanie jest niedostępne.</value>
+    <value>Konto Macro Deck jest zawieszone, więc ocenianie i recenzowanie jest niedostępne.</value>
   </data>
   <data name="Store.Reviews.NotEntitled" xml:space="preserve">
     <value>Przed oceną należy zainstalować ten element. Można oceniać tylko pobrane elementy.</value>
@@ -25334,13 +25334,13 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
     <value>Recenzja musi mieć od 3 do 2000 znaków.</value>
   </data>
   <data name="Store.Reviews.Error.SignInRequired" xml:space="preserve">
-    <value>Aby kontynuować, należy ponownie zalogować się przez Macro Deck Connect.</value>
+    <value>Aby kontynuować, należy ponownie zalogować się na konto Macro Deck.</value>
   </data>
   <data name="Store.Reviews.Error.DownloadRequired" xml:space="preserve">
     <value>Przed oceną należy zainstalować ten element.</value>
   </data>
   <data name="Store.Reviews.Error.AccountSuspended" xml:space="preserve">
-    <value>Konto Macro Deck Connect jest zawieszone.</value>
+    <value>Konto Macro Deck jest zawieszone.</value>
   </data>
   <data name="Store.Reviews.Error.Forbidden" xml:space="preserve">
     <value>Brak uprawnień do zmiany tej recenzji.</value>
@@ -25526,13 +25526,13 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
     <value>Zaloguj się, aby zobaczyć testy</value>
   </data>
   <data name="Store.Tests.SignInMessage" xml:space="preserve">
-    <value>Aby zobaczyć kompilacje, do których testowania przyszło zaproszenie, należy ponownie zalogować się przez Macro Deck Connect.</value>
+    <value>Aby zobaczyć kompilacje, do których testowania przyszło zaproszenie, należy ponownie zalogować się na konto Macro Deck.</value>
   </data>
   <data name="Store.Tests.SuspendedHeading" xml:space="preserve">
     <value>Testy są niedostępne</value>
   </data>
   <data name="Store.Tests.SuspendedMessage" xml:space="preserve">
-    <value>Konto Macro Deck Connect jest zawieszone.</value>
+    <value>Konto Macro Deck jest zawieszone.</value>
   </data>
   <data name="Store.Tests.UnavailableHeading" xml:space="preserve">
     <value>Nie udało się wczytać testów</value>

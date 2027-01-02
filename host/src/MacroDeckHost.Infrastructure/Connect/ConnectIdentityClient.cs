@@ -137,7 +137,7 @@ public sealed class ConnectIdentityClient : IConnectIdentityClient, IDisposable
 			&& ReadError(body) is ("invalid_request", { } key)
 			&& _deadCredentialErrors.Contains(key))
 		{
-			throw new ConnectAuthRejectedException("Macro Deck Connect rejected the credential.");
+			throw new ConnectAuthRejectedException("Macro Deck Account rejected the credential.");
 		}
 
 		throw Classify(response, body);
@@ -250,8 +250,8 @@ public sealed class ConnectIdentityClient : IConnectIdentityClient, IDisposable
 		if (string.Equals(error, "invalid_grant", StringComparison.Ordinal))
 		{
 			return new ConnectAuthRejectedException(description is { Length: > 0 }
-				? $"Macro Deck Connect rejected the credential: {description}"
-				: "Macro Deck Connect rejected the credential.");
+				? $"Macro Deck Account rejected the credential: {description}"
+				: "Macro Deck Account rejected the credential.");
 		}
 
 		if (response.StatusCode is HttpStatusCode.TooManyRequests)

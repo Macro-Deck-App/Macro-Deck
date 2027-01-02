@@ -16870,7 +16870,7 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
     <value>साइन-इन पूरा नहीं हो सका।</value>
   </data>
   <data name="Settings.Account.SignInUnreachable" xml:space="preserve">
-    <value>साइन इन करते समय Macro Deck Connect तक पहुँच नहीं हो सकी।</value>
+    <value>साइन इन करते समय Macro Deck खाता सेवा तक पहुँच नहीं हो सकी।</value>
   </data>
   <data name="Settings.Account.SignOut" xml:space="preserve">
     <value>साइन आउट करें</value>
@@ -19769,7 +19769,7 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
     <value>यह एक्सटेंशन इस प्लेटफ़ॉर्म को सपोर्ट नहीं करता।</value>
   </data>
   <data name="Store.Error.SignInRequired" xml:space="preserve">
-    <value>इसे इंस्टॉल करने के लिए अपने Macro Deck Connect खाते में साइन इन करें।</value>
+    <value>इसे इंस्टॉल करने के लिए अपने Macro Deck खाते में साइन इन करें।</value>
   </data>
   <data name="Store.Error.TestBuildUnavailable" xml:space="preserve">
     <value>यह परीक्षण बिल्ड अब उपलब्ध नहीं है।</value>
@@ -25274,10 +25274,10 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
     <value>आपकी समीक्षा</value>
   </data>
   <data name="Store.Reviews.SignInPrompt" xml:space="preserve">
-    <value>इस आइटम को रेट और रिव्यू करने के लिए Macro Deck Connect से साइन इन करें।</value>
+    <value>इस आइटम को रेट और रिव्यू करने के लिए अपने Macro Deck खाते से साइन इन करें।</value>
   </data>
   <data name="Store.Reviews.Suspended" xml:space="preserve">
-    <value>आपका Macro Deck Connect खाता निलंबित है, इसलिए आप आइटम रेट या रिव्यू नहीं कर सकते।</value>
+    <value>आपका Macro Deck खाता निलंबित है, इसलिए आप आइटम रेट या रिव्यू नहीं कर सकते।</value>
   </data>
   <data name="Store.Reviews.NotEntitled" xml:space="preserve">
     <value>रेट करने से पहले इस आइटम को इंस्टॉल करें। केवल डाउनलोड किए गए आइटम रेट किए जा सकते हैं।</value>
@@ -25356,13 +25356,13 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
     <value>समीक्षा 3 से 2000 अक्षरों के बीच होनी चाहिए।</value>
   </data>
   <data name="Store.Reviews.Error.SignInRequired" xml:space="preserve">
-    <value>जारी रखने के लिए Macro Deck Connect से फिर से साइन इन करें।</value>
+    <value>जारी रखने के लिए अपने Macro Deck खाते से फिर से साइन इन करें।</value>
   </data>
   <data name="Store.Reviews.Error.DownloadRequired" xml:space="preserve">
     <value>रेट करने से पहले इस आइटम को इंस्टॉल करें।</value>
   </data>
   <data name="Store.Reviews.Error.AccountSuspended" xml:space="preserve">
-    <value>आपका Macro Deck Connect खाता निलंबित है।</value>
+    <value>आपका Macro Deck खाता निलंबित है।</value>
   </data>
   <data name="Store.Reviews.Error.Forbidden" xml:space="preserve">
     <value>आपको यह समीक्षा बदलने की अनुमति नहीं है।</value>
@@ -25548,13 +25548,13 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
     <value>अपने टेस्ट देखने के लिए साइन इन करें</value>
   </data>
   <data name="Store.Tests.SignInMessage" xml:space="preserve">
-    <value>जिन बिल्ड को टेस्ट करने के लिए आपको आमंत्रित किया गया था, उन्हें देखने के लिए Macro Deck Connect से फिर से साइन इन करें।</value>
+    <value>जिन बिल्ड को टेस्ट करने के लिए आपको आमंत्रित किया गया था, उन्हें देखने के लिए अपने Macro Deck खाते से फिर से साइन इन करें।</value>
   </data>
   <data name="Store.Tests.SuspendedHeading" xml:space="preserve">
     <value>टेस्ट उपलब्ध नहीं हैं</value>
   </data>
   <data name="Store.Tests.SuspendedMessage" xml:space="preserve">
-    <value>आपका Macro Deck Connect खाता निलंबित है।</value>
+    <value>आपका Macro Deck खाता निलंबित है।</value>
   </data>
   <data name="Store.Tests.UnavailableHeading" xml:space="preserve">
     <value>टेस्ट लोड नहीं हो सके</value>

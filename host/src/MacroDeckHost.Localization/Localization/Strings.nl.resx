@@ -16870,7 +16870,7 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
     <value>Het aanmelden kon niet worden voltooid.</value>
   </data>
   <data name="Settings.Account.SignInUnreachable" xml:space="preserve">
-    <value>Macro Deck Connect kon tijdens het aanmelden niet worden bereikt.</value>
+    <value>De Macro Deck-accountservice kon tijdens het aanmelden niet worden bereikt.</value>
   </data>
   <data name="Settings.Account.SignOut" xml:space="preserve">
     <value>Afmelden</value>
@@ -19769,7 +19769,7 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
     <value>Deze extensie ondersteunt dit platform niet.</value>
   </data>
   <data name="Store.Error.SignInRequired" xml:space="preserve">
-    <value>Meld je aan bij je Macro Deck Connect-account om dit te installeren.</value>
+    <value>Meld je aan bij je Macro Deck-account om dit te installeren.</value>
   </data>
   <data name="Store.Error.TestBuildUnavailable" xml:space="preserve">
     <value>Deze testbuild is niet langer beschikbaar.</value>
@@ -25274,10 +25274,10 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
     <value>Jouw beoordeling</value>
   </data>
   <data name="Store.Reviews.SignInPrompt" xml:space="preserve">
-    <value>Meld je aan met Macro Deck Connect om dit item te waarderen en te beoordelen.</value>
+    <value>Meld je aan met je Macro Deck-account om dit item te waarderen en te beoordelen.</value>
   </data>
   <data name="Store.Reviews.Suspended" xml:space="preserve">
-    <value>Je Macro Deck Connect-account is geschorst, dus je kunt geen items waarderen of beoordelen.</value>
+    <value>Je Macro Deck-account is geschorst, dus je kunt geen items waarderen of beoordelen.</value>
   </data>
   <data name="Store.Reviews.NotEntitled" xml:space="preserve">
     <value>Installeer dit item voordat je het waardeert. Alleen items die je hebt gedownload, kunnen worden gewaardeerd.</value>
@@ -25356,13 +25356,13 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
     <value>De beoordeling moet tussen 3 en 2000 tekens lang zijn.</value>
   </data>
   <data name="Store.Reviews.Error.SignInRequired" xml:space="preserve">
-    <value>Meld je opnieuw aan met Macro Deck Connect om door te gaan.</value>
+    <value>Meld je opnieuw aan met je Macro Deck-account om door te gaan.</value>
   </data>
   <data name="Store.Reviews.Error.DownloadRequired" xml:space="preserve">
     <value>Installeer dit item voordat je het waardeert.</value>
   </data>
   <data name="Store.Reviews.Error.AccountSuspended" xml:space="preserve">
-    <value>Je Macro Deck Connect-account is geschorst.</value>
+    <value>Je Macro Deck-account is geschorst.</value>
   </data>
   <data name="Store.Reviews.Error.Forbidden" xml:space="preserve">
     <value>Je mag deze beoordeling niet wijzigen.</value>
@@ -25548,13 +25548,13 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
     <value>Meld je aan om je tests te bekijken</value>
   </data>
   <data name="Store.Tests.SignInMessage" xml:space="preserve">
-    <value>Meld je opnieuw aan met Macro Deck Connect om de builds te zien die je hebt gekregen om te testen.</value>
+    <value>Meld je opnieuw aan met je Macro Deck-account om de builds te zien die je hebt gekregen om te testen.</value>
   </data>
   <data name="Store.Tests.SuspendedHeading" xml:space="preserve">
     <value>Tests zijn niet beschikbaar</value>
   </data>
   <data name="Store.Tests.SuspendedMessage" xml:space="preserve">
-    <value>Je Macro Deck Connect-account is geschorst.</value>
+    <value>Je Macro Deck-account is geschorst.</value>
   </data>
   <data name="Store.Tests.UnavailableHeading" xml:space="preserve">
     <value>Tests konden niet worden geladen</value>

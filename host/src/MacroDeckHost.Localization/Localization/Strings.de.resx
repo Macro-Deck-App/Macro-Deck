@@ -16867,7 +16867,7 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
     <value>Die Anmeldung konnte nicht abgeschlossen werden.</value>
   </data>
   <data name="Settings.Account.SignInUnreachable" xml:space="preserve">
-    <value>Macro Deck Connect war während der Anmeldung nicht erreichbar.</value>
+    <value>Der Dienst für das Macro Deck-Konto war während der Anmeldung nicht erreichbar.</value>
   </data>
   <data name="Settings.Account.SignOut" xml:space="preserve">
     <value>Abmelden</value>
@@ -19766,7 +19766,7 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
     <value>Diese Erweiterung unterstützt diese Plattform nicht.</value>
   </data>
   <data name="Store.Error.SignInRequired" xml:space="preserve">
-    <value>Melde dich mit deinem Macro Deck Connect-Konto an, um das zu installieren.</value>
+    <value>Melde dich mit deinem Macro Deck-Konto an, um das zu installieren.</value>
   </data>
   <data name="Store.Error.TestBuildUnavailable" xml:space="preserve">
     <value>Dieser Test-Build ist nicht mehr verfügbar.</value>
@@ -25250,10 +25250,10 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
     <value>Deine Rezension</value>
   </data>
   <data name="Store.Reviews.SignInPrompt" xml:space="preserve">
-    <value>Melde dich mit Macro Deck Connect an, um dieses Element zu bewerten und zu rezensieren.</value>
+    <value>Melde dich mit deinem Macro Deck-Konto an, um dieses Element zu bewerten und zu rezensieren.</value>
   </data>
   <data name="Store.Reviews.Suspended" xml:space="preserve">
-    <value>Dein Macro Deck Connect-Konto ist gesperrt, daher kannst du keine Elemente bewerten oder rezensieren.</value>
+    <value>Dein Macro Deck-Konto ist gesperrt, daher kannst du keine Elemente bewerten oder rezensieren.</value>
   </data>
   <data name="Store.Reviews.NotEntitled" xml:space="preserve">
     <value>Installiere dieses Element, bevor du es bewertest. Nur heruntergeladene Elemente können bewertet werden.</value>
@@ -25332,13 +25332,13 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
     <value>Die Rezension muss zwischen 3 und 2000 Zeichen lang sein.</value>
   </data>
   <data name="Store.Reviews.Error.SignInRequired" xml:space="preserve">
-    <value>Melde dich erneut mit Macro Deck Connect an, um fortzufahren.</value>
+    <value>Melde dich erneut mit deinem Macro Deck-Konto an, um fortzufahren.</value>
   </data>
   <data name="Store.Reviews.Error.DownloadRequired" xml:space="preserve">
     <value>Installiere dieses Element, bevor du es bewertest.</value>
   </data>
   <data name="Store.Reviews.Error.AccountSuspended" xml:space="preserve">
-    <value>Dein Macro Deck Connect-Konto ist gesperrt.</value>
+    <value>Dein Macro Deck-Konto ist gesperrt.</value>
   </data>
   <data name="Store.Reviews.Error.Forbidden" xml:space="preserve">
     <value>Du darfst diese Rezension nicht ändern.</value>
@@ -25524,13 +25524,13 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
     <value>Melde dich an, um deine Tests zu sehen</value>
   </data>
   <data name="Store.Tests.SignInMessage" xml:space="preserve">
-    <value>Melde dich erneut mit Macro Deck Connect an, um die Builds zu sehen, zu deren Test du eingeladen wurdest.</value>
+    <value>Melde dich erneut mit deinem Macro Deck-Konto an, um die Builds zu sehen, zu deren Test du eingeladen wurdest.</value>
   </data>
   <data name="Store.Tests.SuspendedHeading" xml:space="preserve">
     <value>Tests sind nicht verfügbar</value>
   </data>
   <data name="Store.Tests.SuspendedMessage" xml:space="preserve">
-    <value>Dein Macro Deck Connect-Konto ist gesperrt.</value>
+    <value>Dein Macro Deck-Konto ist gesperrt.</value>
   </data>
   <data name="Store.Tests.UnavailableHeading" xml:space="preserve">
     <value>Tests konnten nicht geladen werden</value>
