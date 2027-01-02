@@ -18101,7 +18101,7 @@ Macro Deck 웹사이트에서 다운로드한 후 설치한 AppImage, DEB 또는
     <value>확장 기능 자동 업데이트</value>
   </data>
   <data name="Settings.Extensions.AutoUpdateDescription" xml:space="preserve">
-    <value>스토어에서 설치한 플러그인과 아이콘 팩의 새 버전이 나오면 바로 설치하고, 설치 후 알려 줍니다.</value>
+    <value>스토어에서 설치한 플러그인, 아이콘 팩, 테마의 새 버전이 나오면 바로 설치하고, 설치 후 알려 줍니다.</value>
   </data>
   <data name="Settings.Extensions.Heading" xml:space="preserve">
     <value>스토어</value>
@@ -19687,7 +19687,7 @@ Macro Deck 웹사이트에서 다운로드한 후 설치한 AppImage, DEB 또는
     <value>커뮤니티가 만든 항목</value>
   </data>
   <data name="Store.CommunityNotice.NoMacroDeckIssues" xml:space="preserve">
-    <value>플러그인이나 아이콘 팩에 관한 이슈는 공식 Macro Deck 저장소에 등록하지 마세요.</value>
+    <value>플러그인, 아이콘 팩 또는 테마에 관한 이슈는 공식 Macro Deck 저장소에 등록하지 마세요.</value>
   </data>
   <data name="Store.CommunityNotice.Responsibility" xml:space="preserve">
     <value>스토어의 모든 항목은 커뮤니티가 만듭니다. 문제가 발생하거나 작동하지 않으면 만든 사람이 책임을 집니다.</value>
@@ -19806,7 +19806,7 @@ Macro Deck 웹사이트에서 다운로드한 후 설치한 AppImage, DEB 또는
     <value>법적 정보</value>
   </data>
   <data name="Store.Footer.PublishBody" xml:space="preserve">
-    <value>플러그인이나 아이콘 팩을 만드셨나요? Creator Portal로 제출하고 Macro Deck을 사용하는 모든 사람과 공유하세요.</value>
+    <value>플러그인, 아이콘 팩 또는 테마를 만드셨나요? Creator Portal로 제출하고 Macro Deck을 사용하는 모든 사람과 공유하세요.</value>
   </data>
   <data name="Store.Footer.PublishHeading" xml:space="preserve">
     <value>Macro Deck에 게시</value>
@@ -19891,6 +19891,9 @@ Macro Deck 웹사이트에서 다운로드한 후 설치한 AppImage, DEB 또는
   </data>
   <data name="Store.KindLabel.ProfileTemplate" xml:space="preserve">
     <value>프로필 템플릿</value>
+  </data>
+  <data name="Store.KindLabel.Theme" xml:space="preserve">
+    <value>테마</value>
   </data>
   <data name="Store.NotSupportedOnPlatform" xml:space="preserve">
     <value>이 플랫폼에서 지원되지 않음</value>
@@ -19981,7 +19984,7 @@ Macro Deck 웹사이트에서 다운로드한 후 설치한 AppImage, DEB 또는
     <value>스토어에 아직 항목이 없습니다</value>
   </data>
   <data name="Store.Page.EmptyCatalogMessage" xml:space="preserve">
-    <value>레지스트리에 아직 게시된 플러그인이나 아이콘 팩이 없습니다.</value>
+    <value>레지스트리에 아직 게시된 플러그인, 아이콘 팩 또는 테마가 없습니다.</value>
   </data>
   <data name="Store.Page.ExtensionNotFound" xml:space="preserve">
     <value>이 확장 기능을 찾을 수 없습니다.</value>
@@ -19999,7 +20002,7 @@ Macro Deck 웹사이트에서 다운로드한 후 설치한 AppImage, DEB 또는
     <value>Macro Deck을 확장하세요</value>
   </data>
   <data name="Store.Page.HeroSubheading" xml:space="preserve">
-    <value>덱에 새로운 액션, 위젯, 스타일을 더해 주는 플러그인과 아이콘 팩을 찾아보세요.</value>
+    <value>덱에 새로운 액션, 위젯, 스타일을 더해 주는 플러그인, 아이콘 팩, 테마를 찾아보세요.</value>
   </data>
   <data name="Store.Page.HiddenUnsupported.One" xml:space="preserve">
     <value>{count}개 항목이 이 플랫폼에서 사용할 수 없어 숨겨져 있습니다.</value>
@@ -20025,7 +20028,7 @@ Macro Deck 웹사이트에서 다운로드한 후 설치한 AppImage, DEB 또는
     <value>설치된 확장 기능이 없습니다</value>
   </data>
   <data name="Store.Page.InstalledEmptyMessage" xml:space="preserve">
-    <value>스토어에서 설치한 플러그인과 아이콘 팩이 여기에 표시됩니다.</value>
+    <value>스토어에서 설치한 플러그인, 아이콘 팩, 테마가 여기에 표시됩니다.</value>
   </data>
   <data name="Store.Page.InstalledUpToDate" xml:space="preserve">
     <value>모든 항목이 최신 상태입니다</value>
@@ -20267,7 +20270,7 @@ Macro Deck 웹사이트에서 다운로드한 후 설치한 AppImage, DEB 또는
     <value>스토어 검색</value>
   </data>
   <data name="Store.Page.SearchPlaceholder" xml:space="preserve">
-    <value>플러그인과 아이콘 팩 검색…</value>
+    <value>플러그인, 아이콘 팩, 테마 검색…</value>
   </data>
   <data name="Store.Page.SearchResultsFor" xml:space="preserve">
     <value>“{query}” 검색 결과</value>
@@ -20312,7 +20315,7 @@ Macro Deck 웹사이트에서 다운로드한 후 설치한 AppImage, DEB 또는
     <value>스토어 설정</value>
   </data>
   <data name="Store.Page.Subtitle" xml:space="preserve">
-    <value>Macro Deck 레지스트리의 플러그인과 아이콘 팩을 둘러보세요</value>
+    <value>Macro Deck 레지스트리의 플러그인, 아이콘 팩, 테마를 둘러보세요</value>
   </data>
   <data name="Store.Page.SupportedOnPlatform" xml:space="preserve">
     <value>이 플랫폼에서 사용 가능</value>
@@ -20615,6 +20618,10 @@ Macro Deck 웹사이트에서 다운로드한 후 설치한 AppImage, DEB 또는
   </data>
   <data name="Store.UninstallMessageProfileTemplate" xml:space="preserve">
     <value>“{name}”을(를) 설치 제거하시겠습니까? 이 설치로 만들어진 프로필을 삭제하며, 그 프로필에서 변경한 내용도 모두 삭제됩니다.</value>
+    <comment>[name:string]</comment>
+  </data>
+  <data name="Store.UninstallMessageTheme" xml:space="preserve">
+    <value>“{name}”을(를) 설치 제거하시겠습니까? 사용 중인 테마라면 Macro Deck이 기본 테마로 전환합니다.</value>
     <comment>[name:string]</comment>
   </data>
   <data name="Store.UninstallNotInstalled" xml:space="preserve">

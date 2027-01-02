@@ -1,5 +1,6 @@
 using MacroDeckHost.Application.Logging;
 using MacroDeckHost.Application.Paths;
+using MacroDeckHost.Application.Store.Model;
 using Serilog;
 
 namespace MacroDeckHost.Application.Themes;
@@ -7,10 +8,12 @@ namespace MacroDeckHost.Application.Themes;
 public sealed class ThemeCatalog : IThemeCatalog
 {
 	private const string FileExtension = ".json";
+	private const string StoreIdPrefix = "store.";
 
 	private static readonly TimeSpan _unusedAssetAge = TimeSpan.FromDays(7);
 
 	private readonly string _directory;
+	private readonly string _storeDirectory;
 	private readonly IThemeAssetStore _assets;
 	private readonly ILogger _logger;
 	private readonly Lock _gate = new();
@@ -20,6 +23,7 @@ public sealed class ThemeCatalog : IThemeCatalog
 	public ThemeCatalog(IMacroDeckPaths paths, IThemeAssetStore assets, ILogger logger)
 	{
 		_directory = paths.ThemesDirectory;
+		_storeDirectory = Path.Combine(paths.ThemesDirectory, "store", "packages");
 		_assets = assets;
 		_logger = logger.ForContext<ThemeCatalog>();
 	}
@@ -34,7 +38,10 @@ public sealed class ThemeCatalog : IThemeCatalog
 					.Values
 					.OrderBy(entry => entry.Theme.Name, StringComparer.OrdinalIgnoreCase)
 					.ThenBy(entry => entry.Theme.Id, StringComparer.Ordinal)
-					.Select(entry => new ThemeListEntry(entry.Theme, false, entry.Document.Preview)))
+					.Select(entry => new ThemeListEntry(entry.Theme,
+						false,
+						entry.Document.Preview,
+						entry.StorePackageId)))
 				.ToList();
 		}
 	}
@@ -75,7 +82,7 @@ public sealed class ThemeCatalog : IThemeCatalog
 		lock (_gate)
 		{
 			return Custom().TryGetValue(id, out var entry)
-				? new ThemeSource(entry.Document, entry.IgnoredPaths, false)
+				? new ThemeSource(entry.Document, entry.IgnoredPaths, false, entry.StorePackageId)
 				: null;
 		}
 	}
@@ -90,7 +97,7 @@ public sealed class ThemeCatalog : IThemeCatalog
 		ThemeDocument document;
 		lock (_gate)
 		{
-			if (!Custom().TryGetValue(id, out var entry))
+			if (!Custom().TryGetValue(id, out var entry) || entry.StorePackageId is not null)
 			{
 				return null;
 			}
@@ -146,7 +153,7 @@ public sealed class ThemeCatalog : IThemeCatalog
 	{
 		lock (_gate)
 		{
-			if (!Custom().TryGetValue(id, out var entry))
+			if (!Custom().TryGetValue(id, out var entry) || entry.StorePackageId is not null)
 			{
 				return false;
 			}
@@ -157,35 +164,96 @@ public sealed class ThemeCatalog : IThemeCatalog
 		}
 	}
 
+	public ThemeImportResult InstallFromStore(string packageId, string version, ReadOnlyMemory<byte> content)
+	{
+		if (StoreId(packageId) is not { } id)
+		{
+			return Failed(ThemeRejection.InvalidId);
+		}
+
+		var read = ReadPackage(content);
+		if (read.Document is not { } document)
+		{
+			return Failed(read.Rejection);
+		}
+
+		// The file keeps the author's id, which the reader accepts; its name decides the id in use.
+		var stored = document with { Version = version };
+		return Store(read with { Document = stored with { Id = id } },
+			ThemeDocumentWriter.Write(stored),
+			[],
+			id[StoreIdPrefix.Length..]);
+	}
+
+	public bool RemoveFromStore(string packageId)
+	{
+		if (StoreId(packageId) is not { } id)
+		{
+			return false;
+		}
+
+		lock (_gate)
+		{
+			var path = Path.Combine(_storeDirectory, id + FileExtension);
+			var existed = File.Exists(path);
+			if (existed)
+			{
+				File.Delete(path);
+			}
+
+			Custom().Remove(id);
+			return existed;
+		}
+	}
+
+	public bool HasStoreFile(string packageId)
+	{
+		return StoreId(packageId) is { } id && File.Exists(Path.Combine(_storeDirectory, id + FileExtension));
+	}
+
+	private static string? StoreId(string packageId)
+	{
+		var id = packageId.ToLowerInvariant();
+		return StorePackageIds.IsValid(id) ? StoreIdPrefix + id : null;
+	}
+
 	private ThemeImportResult ImportPackage(ReadOnlyMemory<byte> content)
+	{
+		var read = ReadPackage(content);
+		return read.Document is { } document
+			? Store(read, ThemeDocumentWriter.Write(document), [])
+			: Failed(read.Rejection);
+	}
+
+	private ThemeReadResult ReadPackage(ReadOnlyMemory<byte> content)
 	{
 		var package = ThemePackage.Read(content.ToArray());
 		if (package.Content is not { Document: var document, Files: var files })
 		{
-			return Failed(package.Rejection);
+			return ThemeReadResult.Rejected(package.Rejection ?? ThemeRejection.InvalidPackage);
 		}
 
 		if (BuiltInThemes.IsBuiltIn(document.Id))
 		{
-			return Failed(ThemeRejection.ReservedId);
+			return ThemeReadResult.Rejected(ThemeRejection.ReservedId);
 		}
 
 		if (ThemeAssets.Uses(document).Sum(use => (long)(files.GetValueOrDefault(use.File)?.Length ?? 0))
 			> ThemePackageLimits.MaxThemeAssetBytes)
 		{
-			return Failed(ThemeRejection.AssetsTooLarge);
+			return ThemeReadResult.Rejected(ThemeRejection.AssetsTooLarge);
 		}
 
-		var read = Resolved(document,
+		return Resolved(document,
 			package.IgnoredPaths,
 			use => files.TryGetValue(use.File, out var file) ? _assets.Add(file, use.Kind) : null);
-		return Store(read, ThemeDocumentWriter.Write(read.Document!), []);
 	}
 
 	private ThemeImportResult Store(
 		ThemeReadResult read,
 		ReadOnlyMemory<byte> content,
-		IReadOnlyList<string> storedIgnoredPaths)
+		IReadOnlyList<string> storedIgnoredPaths,
+		string? storePackageId = null)
 	{
 		if (read.Document is not { } document)
 		{
@@ -201,8 +269,9 @@ public sealed class ThemeCatalog : IThemeCatalog
 		lock (_gate)
 		{
 			var replaced = Custom().TryGetValue(document.Id, out var existing);
-			var path = existing?.Path ?? Path.Combine(_directory, document.Id + FileExtension);
-			Directory.CreateDirectory(_directory);
+			var directory = storePackageId is null ? _directory : _storeDirectory;
+			var path = existing?.Path ?? Path.Combine(directory, document.Id + FileExtension);
+			Directory.CreateDirectory(directory);
 			var temporary = $"{path}.{Guid.NewGuid():N}.tmp";
 			try
 			{
@@ -214,7 +283,7 @@ public sealed class ThemeCatalog : IThemeCatalog
 				File.Delete(temporary);
 			}
 
-			Custom()[document.Id] = new CustomTheme(document, theme, storedIgnoredPaths, path);
+			Custom()[document.Id] = new CustomTheme(document, theme, storedIgnoredPaths, path, storePackageId);
 			return new ThemeImportResult(theme, null, read.IgnoredPaths, replaced);
 		}
 	}
@@ -269,8 +338,10 @@ public sealed class ThemeCatalog : IThemeCatalog
 	private Dictionary<string, CustomTheme> Load()
 	{
 		var themes = new Dictionary<string, CustomTheme>(StringComparer.Ordinal);
-		var files = Files();
-		foreach (var path in files ?? [])
+		var files = Files(_directory);
+		var storeFiles = Files(_storeDirectory);
+		foreach (var (path, fromStore) in (files ?? []).Select(path => (path, false))
+			.Concat((storeFiles ?? []).Select(path => (path, true))))
 		{
 			try
 			{
@@ -287,6 +358,22 @@ public sealed class ThemeCatalog : IThemeCatalog
 					continue;
 				}
 
+				string? storePackageId = null;
+				if (fromStore)
+				{
+					var id = Path.GetFileNameWithoutExtension(path);
+					storePackageId = id.StartsWith(StoreIdPrefix, StringComparison.Ordinal)
+						? id[StoreIdPrefix.Length..]
+						: null;
+					if (!StorePackageIds.IsValid(storePackageId))
+					{
+						_logger.Warning("Theme file {File} is skipped: {Reason}", path, ThemeRejection.InvalidId);
+						continue;
+					}
+
+					document = document with { Id = id };
+				}
+
 				if (result.IgnoredPaths.Count > 0)
 				{
 					_logger.Warning("Theme file {File} has values that are ignored: {Paths}",
@@ -295,7 +382,11 @@ public sealed class ThemeCatalog : IThemeCatalog
 				}
 
 				if (!themes.TryAdd(document.Id,
-					new CustomTheme(document, BuiltInThemes.Resolve(document), result.IgnoredPaths, path)))
+					new CustomTheme(document,
+						BuiltInThemes.Resolve(document),
+						result.IgnoredPaths,
+						path,
+						storePackageId)))
 				{
 					_logger.Warning("Theme file {File} is skipped: the id {Id} is already used", path, document.Id);
 				}
@@ -306,21 +397,23 @@ public sealed class ThemeCatalog : IThemeCatalog
 			}
 		}
 
-		_loadedCompletely = files is not null && themes.Count == files.Length;
+		_loadedCompletely = files is not null
+			&& storeFiles is not null
+			&& themes.Count == files.Length + storeFiles.Length;
 		return themes;
 	}
 
-	private string[]? Files()
+	private string[]? Files(string directory)
 	{
 		try
 		{
-			return Directory.Exists(_directory)
-				? Directory.GetFiles(_directory, "*" + FileExtension).Order(StringComparer.Ordinal).ToArray()
+			return Directory.Exists(directory)
+				? Directory.GetFiles(directory, "*" + FileExtension).Order(StringComparer.Ordinal).ToArray()
 				: [];
 		}
 		catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
 		{
-			_logger.Warning(exception, "The themes folder {Directory} cannot be read", _directory);
+			_logger.Warning(exception, "The themes folder {Directory} cannot be read", directory);
 			return null;
 		}
 	}
@@ -329,5 +422,6 @@ public sealed class ThemeCatalog : IThemeCatalog
 		ThemeDocument Document,
 		ResolvedTheme Theme,
 		IReadOnlyList<string> IgnoredPaths,
-		string Path);
+		string Path,
+		string? StorePackageId);
 }

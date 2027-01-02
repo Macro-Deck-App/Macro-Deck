@@ -155,7 +155,8 @@ Imported fonts belong to **Icons, icon packs and fonts**. Restoring that group f
 Macro Deck could import fonts removes the fonts you imported since.
 
 Imported [themes](/guide/themes/) belong to **App settings**. A version of Macro Deck without themes can't
-restore a backup that contains an imported theme.
+restore a backup that contains an imported theme. Themes you installed from the Store belong to **App settings** too
+and come back as Store themes.
 
 What you installed from the Store is restored when you restore **Icons, icon packs and fonts**, **Plugins**
 and **Profiles and decks** together, so icon packs from the Store come back as Store packs. If you clear one

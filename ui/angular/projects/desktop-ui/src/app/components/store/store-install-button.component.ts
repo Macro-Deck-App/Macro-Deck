@@ -8,7 +8,7 @@ import { StoreOperationService } from '../../services/store-operation.service';
 import { TooltipDirective } from '../overlay/tooltip/tooltip.directive';
 import { backupEta, backupPercent, storeOperationBackup } from '../../util/backup-progress-display';
 import { compareVersions, sameVersion } from '../../util/semver-compare';
-import { formatEta, storeOperationByteReadout, storeOperationErrorKey, storeOperationPercent } from '../../util/store-operation-display';
+import { formatEta, storeKindIcon, storeOperationByteReadout, storeOperationErrorKey, storeOperationPercent } from '../../util/store-operation-display';
 
 type EffectiveState =
   | 'install' | 'installVersion' | 'installed' | 'update' | 'downgrade' | 'testBuild' | 'unsupported' | 'unavailable'
@@ -16,7 +16,7 @@ type EffectiveState =
 
 type BlockedAction = 'checkForUpdates' | 'chooseVersion' | 'viewDetails' | null;
 
-export type StoreManageAction = 'settings' | 'library';
+export type StoreManageAction = 'settings' | 'library' | 'use';
 
 @Component({
   selector: 'shared-store-install-button',
@@ -78,6 +78,22 @@ export class StoreInstallButtonComponent {
 
   private readonly targetsLatest = computed(() => sameVersion(this.target(), this.item().latestVersion));
 
+  protected readonly manageIcon = computed(() => {
+    switch (this.manageAction()) {
+      case 'settings': return 'settings';
+      case 'use': return 'check';
+      default: return storeKindIcon(this.item().kind);
+    }
+  });
+
+  protected readonly manageLabel = computed(() => {
+    switch (this.manageAction()) {
+      case 'settings': return this.localization.translateKey(AppStrings.Store.Page.OpenSettingsAction);
+      case 'use': return this.localization.translateKey(AppStrings.Library.Themes.Use);
+      default: return this.localization.translateKey(AppStrings.Store.Page.OpenInLibraryAction);
+    }
+  });
+
   private readonly interactiveFailure = computed(() => {
     const op = this.operation();
     return !!op && (op.canRetry || this.canInstallUnsigned());
@@ -110,7 +126,7 @@ export class StoreInstallButtonComponent {
           break;
         case 'Completed':
           if (sameVersion(op.version, this.target())) {
-            return 'completed';
+            return this.canManage(op.version) ? 'installed' : 'completed';
           }
           break;
         case 'Cancelled': break;
@@ -227,6 +243,10 @@ export class StoreInstallButtonComponent {
   protected readonly unsignedWarningOpen = signal(false);
 
   protected readonly detailsOpen = signal(false);
+
+  private canManage(version: string): boolean {
+    return this.prominent() && this.manageAction() !== null && sameVersion(this.item().installedVersion, version);
+  }
 
   protected openDetails(): void {
     this.detailsOpen.set(true);

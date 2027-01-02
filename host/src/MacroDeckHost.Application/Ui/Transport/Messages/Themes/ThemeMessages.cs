@@ -28,11 +28,13 @@ public class ThemeModel
 
 	public bool BuiltIn { get; set; }
 
+	public string? StorePackageId { get; set; }
+
 	public string? Preview { get; set; }
 
 	public Dictionary<string, Dictionary<string, ThemeColor>> PreviewColors { get; set; } = [];
 
-	public static ThemeModel From(ResolvedTheme theme, bool builtIn, string? preview)
+	public static ThemeModel From(ResolvedTheme theme, bool builtIn, string? preview, string? storePackageId = null)
 	{
 		return new ThemeModel
 		{
@@ -42,6 +44,7 @@ public class ThemeModel
 			Version = theme.Version,
 			Description = builtIn ? BuiltInThemes.Description(theme.Id) : theme.Description,
 			BuiltIn = builtIn,
+			StorePackageId = storePackageId,
 			Preview = preview,
 			PreviewColors = theme.Variants.ToDictionary(variant => variant.Key,
 				variant => _previewColors.ToDictionary(name => name, name => variant.Value.Colors[name])

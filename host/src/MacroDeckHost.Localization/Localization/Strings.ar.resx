@@ -18101,7 +18101,7 @@
     <value>تحديث الإضافات تلقائيًا</value>
   </data>
   <data name="Settings.Extensions.AutoUpdateDescription" xml:space="preserve">
-    <value>يثبّت الإصدارات الجديدة من الإضافات وحزم الأيقونات التي ثبّتّها من المتجر فور توفرها، ثم يُبلغك بذلك.</value>
+    <value>يثبّت الإصدارات الجديدة من الإضافات وحزم الأيقونات والسمات التي ثبّتّها من المتجر فور توفرها، ثم يُبلغك بذلك.</value>
   </data>
   <data name="Settings.Extensions.Heading" xml:space="preserve">
     <value>المتجر</value>
@@ -19687,7 +19687,7 @@
     <value>من صنع المجتمع</value>
   </data>
   <data name="Store.CommunityNotice.NoMacroDeckIssues" xml:space="preserve">
-    <value>يرجى عدم فتح مشكلات تخص الإضافات أو حزم الأيقونات في مستودع Macro Deck الرسمي.</value>
+    <value>يرجى عدم فتح مشكلات تخص الإضافات أو حزم الأيقونات أو السمات في مستودع Macro Deck الرسمي.</value>
   </data>
   <data name="Store.CommunityNotice.Responsibility" xml:space="preserve">
     <value>كل ما في المتجر من صنع المجتمع. إذا فشل شيء أو لم يعمل، فصانعه مسؤول عنه.</value>
@@ -19806,7 +19806,7 @@
     <value>قانوني</value>
   </data>
   <data name="Store.Footer.PublishBody" xml:space="preserve">
-    <value>صنعت إضافة أو حزمة أيقونات؟ أرسلها عبر بوابة المبدعين وشاركها مع كل من يستخدم Macro Deck.</value>
+    <value>صنعت إضافة أو حزمة أيقونات أو سمة؟ أرسلها عبر بوابة المبدعين وشاركها مع كل من يستخدم Macro Deck.</value>
   </data>
   <data name="Store.Footer.PublishHeading" xml:space="preserve">
     <value>انشر على Macro Deck</value>
@@ -19891,6 +19891,9 @@
   </data>
   <data name="Store.KindLabel.ProfileTemplate" xml:space="preserve">
     <value>قالب ملف تعريف</value>
+  </data>
+  <data name="Store.KindLabel.Theme" xml:space="preserve">
+    <value>سمة</value>
   </data>
   <data name="Store.NotSupportedOnPlatform" xml:space="preserve">
     <value>غير مدعوم على هذه المنصة</value>
@@ -19981,7 +19984,7 @@
     <value>لا يوجد شيء في المتجر بعد</value>
   </data>
   <data name="Store.Page.EmptyCatalogMessage" xml:space="preserve">
-    <value>لم يُنشر بعد أي مكوّنات إضافية أو حزم أيقونات في السجل.</value>
+    <value>لم يُنشر بعد أي مكوّنات إضافية أو حزم أيقونات أو سمات في السجل.</value>
   </data>
   <data name="Store.Page.ExtensionNotFound" xml:space="preserve">
     <value>تعذّر العثور على هذه الإضافة.</value>
@@ -19999,7 +20002,7 @@
     <value>وسّع Macro Deck الخاص بك</value>
   </data>
   <data name="Store.Page.HeroSubheading" xml:space="preserve">
-    <value>اعثر على مكوّنات إضافية وحزم أيقونات تضيف إجراءات وأدوات ومظاهر جديدة إلى لوحتك.</value>
+    <value>اعثر على مكوّنات إضافية وحزم أيقونات وسمات تضيف إجراءات وأدوات ومظاهر جديدة إلى لوحتك.</value>
   </data>
   <data name="Store.Page.HiddenUnsupported.One" xml:space="preserve">
     <value>{count} عنصر مخفي لأنه غير متاح لهذه المنصة.</value>
@@ -20025,7 +20028,7 @@
     <value>لم يتم تثبيت أي إضافات</value>
   </data>
   <data name="Store.Page.InstalledEmptyMessage" xml:space="preserve">
-    <value>تظهر هنا المكوّنات الإضافية وحزم الأيقونات التي تثبّتها من المتجر.</value>
+    <value>تظهر هنا المكوّنات الإضافية وحزم الأيقونات والسمات التي تثبّتها من المتجر.</value>
   </data>
   <data name="Store.Page.InstalledUpToDate" xml:space="preserve">
     <value>كل شيء محدّث</value>
@@ -20267,7 +20270,7 @@
     <value>البحث في المتجر</value>
   </data>
   <data name="Store.Page.SearchPlaceholder" xml:space="preserve">
-    <value>ابحث في المكوّنات الإضافية وحزم الأيقونات…</value>
+    <value>ابحث في المكوّنات الإضافية وحزم الأيقونات والسمات…</value>
   </data>
   <data name="Store.Page.SearchResultsFor" xml:space="preserve">
     <value>نتائج “{query}”</value>
@@ -20312,7 +20315,7 @@
     <value>إعدادات المتجر</value>
   </data>
   <data name="Store.Page.Subtitle" xml:space="preserve">
-    <value>تصفّح المكوّنات الإضافية وحزم الأيقونات من سجل Macro Deck</value>
+    <value>تصفّح المكوّنات الإضافية وحزم الأيقونات والسمات من سجل Macro Deck</value>
   </data>
   <data name="Store.Page.SupportedOnPlatform" xml:space="preserve">
     <value>متاح على هذه المنصة</value>
@@ -20615,6 +20618,10 @@
   </data>
   <data name="Store.UninstallMessageProfileTemplate" xml:space="preserve">
     <value>هل تريد إلغاء تثبيت “{name}”؟ سيتم حذف ملف التعريف الذي أنشأه، بما في ذلك أي تغييرات أجريتها عليه.</value>
+    <comment>[name:string]</comment>
+  </data>
+  <data name="Store.UninstallMessageTheme" xml:space="preserve">
+    <value>هل تريد إلغاء تثبيت “{name}”؟ إذا كانت السمة مستخدمة حاليًا، ينتقل Macro Deck إلى سمته الافتراضية.</value>
     <comment>[name:string]</comment>
   </data>
   <data name="Store.UninstallNotInstalled" xml:space="preserve">

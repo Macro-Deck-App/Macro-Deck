@@ -49,6 +49,21 @@ internal sealed class TestThemes : IThemeCatalog
 		throw new NotSupportedException();
 	}
 
+	public ThemeImportResult InstallFromStore(string packageId, string version, ReadOnlyMemory<byte> content)
+	{
+		throw new NotSupportedException();
+	}
+
+	public bool RemoveFromStore(string packageId)
+	{
+		throw new NotSupportedException();
+	}
+
+	public bool HasStoreFile(string packageId)
+	{
+		throw new NotSupportedException();
+	}
+
 	public void RemoveUnusedAssets(IReadOnlySet<string> heldElsewhere)
 	{
 		throw new NotSupportedException();

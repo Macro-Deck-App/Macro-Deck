@@ -4,7 +4,7 @@ using System.Text.Json.Nodes;
 namespace MacroDeck.Signing.Packages;
 
 /// <summary>A manifest's embedded <c>signature</c> object, read directly from the <see cref="JsonNode"/>
-/// since three of the four signable formats have no typed manifest model in the SDK.</summary>
+/// since only the plugin format has a typed manifest model in the SDK.</summary>
 internal readonly record struct EmbeddedPackageSignature(
 	string Algorithm,
 	string KeyId,

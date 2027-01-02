@@ -18,6 +18,14 @@ public interface IThemeManager
 
 	Task<bool> Delete(string id, CancellationToken cancellationToken);
 
+	Task<ThemeImportResult> InstallFromStore(
+		string packageId,
+		string version,
+		ReadOnlyMemory<byte> content,
+		CancellationToken cancellationToken);
+
+	Task<bool> RemoveFromStore(string packageId, CancellationToken cancellationToken);
+
 	Task<AppearanceSettings?> Use(string id, CancellationToken cancellationToken);
 
 	Task<ThemeAssetResult> AddAsset(

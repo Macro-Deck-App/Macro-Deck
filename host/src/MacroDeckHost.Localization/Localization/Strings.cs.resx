@@ -18100,7 +18100,7 @@ Tato přenosná kopie se neaktualizuje sama. Stáhněte přenosný ZIP z webu Ma
     <value>Automaticky aktualizovat rozšíření</value>
   </data>
   <data name="Settings.Extensions.AutoUpdateDescription" xml:space="preserve">
-    <value>Nové verze pluginů a sad ikon nainstalovaných ze Store se nainstalují, jakmile jsou k dispozici, a poté se zobrazí oznámení.</value>
+    <value>Nové verze pluginů, sad ikon a motivů nainstalovaných ze Store se nainstalují, jakmile jsou k dispozici, a poté se zobrazí oznámení.</value>
   </data>
   <data name="Settings.Extensions.Heading" xml:space="preserve">
     <value>Store</value>
@@ -19686,7 +19686,7 @@ Tato přenosná kopie se neaktualizuje sama. Stáhněte přenosný ZIP z webu Ma
     <value>Vytvořeno komunitou</value>
   </data>
   <data name="Store.CommunityNotice.NoMacroDeckIssues" xml:space="preserve">
-    <value>Issues k pluginům a sadám ikon nepatří do oficiálního repozitáře Macro Deck.</value>
+    <value>Issues k pluginům, sadám ikon a motivům nepatří do oficiálního repozitáře Macro Deck.</value>
   </data>
   <data name="Store.CommunityNotice.Responsibility" xml:space="preserve">
     <value>Vše ve Store vytváří komunita. Pokud se objeví chyba nebo něco nefunguje, odpovídá za to autor dané položky.</value>
@@ -19805,7 +19805,7 @@ Tato přenosná kopie se neaktualizuje sama. Stáhněte přenosný ZIP z webu Ma
     <value>Právní informace</value>
   </data>
   <data name="Store.Footer.PublishBody" xml:space="preserve">
-    <value>Plugin nebo sadu ikon lze odeslat přes Creator Portal a sdílet se všemi uživateli Macro Deck.</value>
+    <value>Plugin, sadu ikon nebo motiv lze odeslat přes Creator Portal a sdílet se všemi uživateli Macro Deck.</value>
   </data>
   <data name="Store.Footer.PublishHeading" xml:space="preserve">
     <value>Publikování na Macro Deck</value>
@@ -19890,6 +19890,9 @@ Tato přenosná kopie se neaktualizuje sama. Stáhněte přenosný ZIP z webu Ma
   </data>
   <data name="Store.KindLabel.ProfileTemplate" xml:space="preserve">
     <value>Šablona profilu</value>
+  </data>
+  <data name="Store.KindLabel.Theme" xml:space="preserve">
+    <value>Motiv</value>
   </data>
   <data name="Store.NotSupportedOnPlatform" xml:space="preserve">
     <value>Na této platformě není podporováno</value>
@@ -19980,7 +19983,7 @@ Tato přenosná kopie se neaktualizuje sama. Stáhněte přenosný ZIP z webu Ma
     <value>Ve Store zatím nic není</value>
   </data>
   <data name="Store.Page.EmptyCatalogMessage" xml:space="preserve">
-    <value>V registru zatím nebyly zveřejněny žádné pluginy ani sady ikon.</value>
+    <value>V registru zatím nebyly zveřejněny žádné pluginy, sady ikon ani motivy.</value>
   </data>
   <data name="Store.Page.ExtensionNotFound" xml:space="preserve">
     <value>Toto rozšíření se nepodařilo najít.</value>
@@ -19998,7 +20001,7 @@ Tato přenosná kopie se neaktualizuje sama. Stáhněte přenosný ZIP z webu Ma
     <value>Rozšíření pro Macro Deck</value>
   </data>
   <data name="Store.Page.HeroSubheading" xml:space="preserve">
-    <value>Pluginy a sady ikon, které do decku přidávají nové akce, widgety a vzhledy.</value>
+    <value>Pluginy, sady ikon a motivy, které do decku přidávají nové akce, widgety a vzhledy.</value>
   </data>
   <data name="Store.Page.HiddenUnsupported.One" xml:space="preserve">
     <value>Skryto kvůli nedostupnosti pro tuto platformu: {count}</value>
@@ -20024,7 +20027,7 @@ Tato přenosná kopie se neaktualizuje sama. Stáhněte přenosný ZIP z webu Ma
     <value>Nejsou nainstalována žádná rozšíření</value>
   </data>
   <data name="Store.Page.InstalledEmptyMessage" xml:space="preserve">
-    <value>Zde se zobrazí pluginy a sady ikon nainstalované ze Store.</value>
+    <value>Zde se zobrazí pluginy, sady ikon a motivy nainstalované ze Store.</value>
   </data>
   <data name="Store.Page.InstalledUpToDate" xml:space="preserve">
     <value>Vše je aktuální</value>
@@ -20266,7 +20269,7 @@ Tato přenosná kopie se neaktualizuje sama. Stáhněte přenosný ZIP z webu Ma
     <value>Hledat ve Store</value>
   </data>
   <data name="Store.Page.SearchPlaceholder" xml:space="preserve">
-    <value>Hledat pluginy a sady ikon…</value>
+    <value>Hledat pluginy, sady ikon a motivy…</value>
   </data>
   <data name="Store.Page.SearchResultsFor" xml:space="preserve">
     <value>Výsledky pro „{query}“</value>
@@ -20311,7 +20314,7 @@ Tato přenosná kopie se neaktualizuje sama. Stáhněte přenosný ZIP z webu Ma
     <value>Nastavení Store</value>
   </data>
   <data name="Store.Page.Subtitle" xml:space="preserve">
-    <value>Procházejte pluginy a sady ikon z registru Macro Deck</value>
+    <value>Procházejte pluginy, sady ikon a motivy z registru Macro Deck</value>
   </data>
   <data name="Store.Page.SupportedOnPlatform" xml:space="preserve">
     <value>K dispozici pro tuto platformu</value>
@@ -20614,6 +20617,10 @@ Tato přenosná kopie se neaktualizuje sama. Stáhněte přenosný ZIP z webu Ma
   </data>
   <data name="Store.UninstallMessageProfileTemplate" xml:space="preserve">
     <value>Odinstalovat „{name}“? Profil, který vytvořil, bude odstraněn, včetně všech provedených změn.</value>
+    <comment>[name:string]</comment>
+  </data>
+  <data name="Store.UninstallMessageTheme" xml:space="preserve">
+    <value>Odinstalovat „{name}“? Pokud se motiv právě používá, Macro Deck přejde na výchozí motiv.</value>
     <comment>[name:string]</comment>
   </data>
   <data name="Store.UninstallNotInstalled" xml:space="preserve">

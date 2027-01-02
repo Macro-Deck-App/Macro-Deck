@@ -138,7 +138,14 @@ export class StoreOperationService {
     this.operationsById.set(next);
   }
 
-  uninstall(kind: StoreExtensionKind, packageId: string): Promise<UninstallStoreExtensionResponse> {
-    return this.api.uninstallStoreExtension(kind, packageId);
+  async uninstall(kind: StoreExtensionKind, packageId: string): Promise<UninstallStoreExtensionResponse> {
+    const response = await this.api.uninstallStoreExtension(kind, packageId);
+    if (response.success) {
+      // A finished install would keep saying the package is installed.
+      const finished = this.all().filter(operation => operation.extensionKind === kind
+        && operation.packageId === packageId && isTerminalStoreOperationState(operation.state));
+      await Promise.allSettled(finished.map(operation => this.dismiss(operation.id)));
+    }
+    return response;
   }
 }

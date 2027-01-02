@@ -3,7 +3,6 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using MacroDeck.Plugin.Packaging.Artifacts;
-using MacroDeck.Plugin.Packaging.IconPacks;
 using MacroDeck.Plugin.Packaging.Manifest;
 using MacroDeck.Signing.Certificates;
 using MacroDeck.Signing.Keys;
@@ -11,7 +10,7 @@ using MacroDeck.Signing.Keys;
 namespace MacroDeck.Signing.Packages;
 
 /// <summary>
-/// Signs any of the four <see cref="SignablePackageFormat"/> archives. Every format carries its signature
+/// Signs an archive of any <see cref="SignablePackageFormat"/>. Every format carries its signature
 /// the same way: validated, embedded in its manifest as a <c>signature</c> object, with
 /// <c>certificate.json</c> and <c>certificate.sig</c> (plus <c>issuer.json</c> and <c>issuer.sig</c> for a
 /// certificate an issuer signed) written verbatim into the archive root so a signed
@@ -122,15 +121,15 @@ public static class PackageSigner
 					$"The manifest exceeds the {maxManifestBytes}-byte limit.");
 			}
 
-			if (format == SignablePackageFormat.IconPack)
+			if (PackageEntryLimit.For(format) is { } maxEntries)
 			{
 				var signedEntries = source.Entries.Count(entry =>
 						!PackageSigningFiles.IsSignatureMaterial(entry.FullName, issuerCertificateBytes is not null))
 					+ (issuerCertificateBytes is null ? 2 : 4);
-				if (signedEntries > IconPackArchiveLimits.MaxEntries)
+				if (signedEntries > maxEntries)
 				{
 					return PackageSignResult.Fail(SigningError.TooManyEntries,
-						$"The signed icon pack would have {signedEntries} entries; the limit is {IconPackArchiveLimits.MaxEntries}.");
+						$"The signed package would have {signedEntries} entries; the limit is {maxEntries}.");
 				}
 			}
 

@@ -40,7 +40,8 @@ describe('StoreOperationService', () => {
     connectionState = signal<string>('disconnected');
     notifications = new Map();
     const apiSpy = jasmine.createSpyObj<ApiService>('ApiService',
-      ['onNotification', 'getStoreOperations', 'retryStoreOperation', 'uninstallStoreExtension', 'installStoreExtension']);
+      ['onNotification', 'getStoreOperations', 'retryStoreOperation', 'uninstallStoreExtension', 'installStoreExtension',
+        'dismissStoreOperation']);
     apiSpy.onNotification.and.callFake((method: string) => {
       let subject = notifications.get(method);
       if (!subject) {
@@ -90,6 +91,18 @@ describe('StoreOperationService', () => {
     await service.load();
 
     expect(api.getStoreOperations.calls.count()).toBeGreaterThan(afterFirst);
+  });
+
+  it('forgets a finished install once the package is uninstalled, so it no longer counts as installed', async () => {
+    api.uninstallStoreExtension.and.resolveTo({ success: true });
+    api.dismissStoreOperation.and.resolveTo({ success: true });
+    push('StoreOperationChangedEvent', { operation: operation({ state: 'Completed' }) });
+    push('StoreOperationChangedEvent', { operation: operation({ id: 'op-2', packageId: 'app.example.other', state: 'Completed' }) });
+
+    await service.uninstall('Plugin', 'app.example.plugin');
+
+    expect(service.operationFor('Plugin', 'app.example.plugin')()).toBeNull();
+    expect(service.operationFor('Plugin', 'app.example.other')()).not.toBeNull();
   });
 
   it('uninstall calls the host with the exact kind and package id, and returns its response as-is', async () => {

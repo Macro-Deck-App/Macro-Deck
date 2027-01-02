@@ -18101,7 +18101,7 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
     <value>拡張機能を自動で更新</value>
   </data>
   <data name="Settings.Extensions.AutoUpdateDescription" xml:space="preserve">
-    <value>ストアからインストールしたプラグインとアイコンパックの新しいバージョンが利用可能になり次第インストールし、後で通知します。</value>
+    <value>ストアからインストールしたプラグイン、アイコンパック、テーマの新しいバージョンが利用可能になり次第インストールし、後で通知します。</value>
   </data>
   <data name="Settings.Extensions.Heading" xml:space="preserve">
     <value>ストア</value>
@@ -19687,7 +19687,7 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
     <value>コミュニティによる作品</value>
   </data>
   <data name="Store.CommunityNotice.NoMacroDeckIssues" xml:space="preserve">
-    <value>プラグインやアイコンパックに関する Issue は、Macro Deck の公式リポジトリに作成しないでください。</value>
+    <value>プラグイン、アイコンパック、テーマに関する Issue は、Macro Deck の公式リポジトリに作成しないでください。</value>
   </data>
   <data name="Store.CommunityNotice.Responsibility" xml:space="preserve">
     <value>ストア内のすべてはコミュニティが作成しています。うまく動作しない場合や不具合がある場合は、作成者が責任を負います。</value>
@@ -19806,7 +19806,7 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
     <value>法的情報</value>
   </data>
   <data name="Store.Footer.PublishBody" xml:space="preserve">
-    <value>プラグインやアイコンパックを作成しましたか？ Creator Portal から提出して、Macro Deck を使うすべての人と共有しましょう。</value>
+    <value>プラグイン、アイコンパック、テーマを作成しましたか？ Creator Portal から提出して、Macro Deck を使うすべての人と共有しましょう。</value>
   </data>
   <data name="Store.Footer.PublishHeading" xml:space="preserve">
     <value>Macro Deck で公開</value>
@@ -19891,6 +19891,9 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
   </data>
   <data name="Store.KindLabel.ProfileTemplate" xml:space="preserve">
     <value>プロファイルテンプレート</value>
+  </data>
+  <data name="Store.KindLabel.Theme" xml:space="preserve">
+    <value>テーマ</value>
   </data>
   <data name="Store.NotSupportedOnPlatform" xml:space="preserve">
     <value>このプラットフォームではサポートされていません</value>
@@ -19981,7 +19984,7 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
     <value>ストアにはまだ何もありません</value>
   </data>
   <data name="Store.Page.EmptyCatalogMessage" xml:space="preserve">
-    <value>レジストリにはまだプラグインもアイコンパックも公開されていません。</value>
+    <value>レジストリにはまだプラグイン、アイコンパック、テーマのいずれも公開されていません。</value>
   </data>
   <data name="Store.Page.ExtensionNotFound" xml:space="preserve">
     <value>この拡張機能は見つかりませんでした。</value>
@@ -19999,7 +20002,7 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
     <value>Macro Deck を拡張しましょう</value>
   </data>
   <data name="Store.Page.HeroSubheading" xml:space="preserve">
-    <value>新しいアクション、ウィジェット、外観をデッキに追加するプラグインとアイコンパックを探せます。</value>
+    <value>新しいアクション、ウィジェット、外観をデッキに追加するプラグイン、アイコンパック、テーマを探せます。</value>
   </data>
   <data name="Store.Page.HiddenUnsupported.One" xml:space="preserve">
     <value>このプラットフォームで利用できないため、{count} 件のアイテムが非表示になっています。</value>
@@ -20025,7 +20028,7 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
     <value>インストールされている拡張機能はありません</value>
   </data>
   <data name="Store.Page.InstalledEmptyMessage" xml:space="preserve">
-    <value>ストアからインストールしたプラグインとアイコンパックがここに表示されます。</value>
+    <value>ストアからインストールしたプラグイン、アイコンパック、テーマがここに表示されます。</value>
   </data>
   <data name="Store.Page.InstalledUpToDate" xml:space="preserve">
     <value>すべて最新です</value>
@@ -20267,7 +20270,7 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
     <value>ストアを検索</value>
   </data>
   <data name="Store.Page.SearchPlaceholder" xml:space="preserve">
-    <value>プラグインとアイコンパックを検索…</value>
+    <value>プラグイン、アイコンパック、テーマを検索…</value>
   </data>
   <data name="Store.Page.SearchResultsFor" xml:space="preserve">
     <value>「{query}」の検索結果</value>
@@ -20312,7 +20315,7 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
     <value>ストアの設定</value>
   </data>
   <data name="Store.Page.Subtitle" xml:space="preserve">
-    <value>Macro Deck レジストリのプラグインとアイコンパックを閲覧</value>
+    <value>Macro Deck レジストリのプラグイン、アイコンパック、テーマを閲覧</value>
   </data>
   <data name="Store.Page.SupportedOnPlatform" xml:space="preserve">
     <value>このプラットフォームで利用可能</value>
@@ -20615,6 +20618,10 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
   </data>
   <data name="Store.UninstallMessageProfileTemplate" xml:space="preserve">
     <value>「{name}」をアンインストールしますか？作成されたプロファイルは、加えた変更を含めて削除されます。</value>
+    <comment>[name:string]</comment>
+  </data>
+  <data name="Store.UninstallMessageTheme" xml:space="preserve">
+    <value>「{name}」をアンインストールしますか？テーマが使用中の場合、Macro Deck は既定のテーマに切り替わります。</value>
     <comment>[name:string]</comment>
   </data>
   <data name="Store.UninstallNotInstalled" xml:space="preserve">

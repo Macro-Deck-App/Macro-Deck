@@ -55,6 +55,8 @@ export interface ThemeInfo {
   preview?: string | null;
   previewColors: Partial<Record<ThemeVariantMode, Record<string, ThemeColorValue | undefined>>>;
   builtIn: boolean;
+  // Set for a theme the Store installed. Absent from an older host.
+  storePackageId?: string | null;
 }
 
 export interface GetThemesResponse {
@@ -117,6 +119,7 @@ export interface ThemeDocument {
 
 export interface GetThemeResponse {
   builtIn: boolean;
+  storePackageId?: string | null;
   document: ThemeDocument;
   ignoredValues: string[];
   theme: HostTheme;

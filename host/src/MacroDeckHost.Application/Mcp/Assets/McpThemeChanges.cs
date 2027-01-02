@@ -585,10 +585,17 @@ public sealed partial class McpThemeChanges : IMcpAssetChanges
 			return new DraftProblem("id", McpProblemCodes.NotFound, "No theme with that id.");
 		}
 
-		return BuiltInThemes.IsBuiltIn(id)
+		if (BuiltInThemes.IsBuiltIn(id))
+		{
+			return new DraftProblem("id",
+				McpProblemCodes.ReadOnly,
+				"Built-in themes cannot be changed or deleted, only used. Create a copy with copyOf.");
+		}
+
+		return Own(id) is null
 			? new DraftProblem("id",
 				McpProblemCodes.ReadOnly,
-				"Built-in themes cannot be changed or deleted, only used. Create a copy with copyOf.")
+				"Themes from the Store cannot be changed or deleted, only used. Create a copy with copyOf.")
 			: null;
 	}
 
@@ -605,7 +612,9 @@ public sealed partial class McpThemeChanges : IMcpAssetChanges
 
 	private ThemeDocument? Own(string? id)
 	{
-		return id is not null && _themes.Source(id) is { BuiltIn: false } source ? source.Document : null;
+		return id is not null && _themes.Source(id) is { BuiltIn: false, StorePackageId: null } source
+			? source.Document
+			: null;
 	}
 
 	private async Task<string> ActiveId()

@@ -5,6 +5,7 @@ using MacroDeckHost.Application.Services;
 using MacroDeckHost.Application.Store.Model;
 using MacroDeckHost.Application.Store.Operations;
 using MacroDeckHost.Application.Store.Updates;
+using MacroDeckHost.Application.Themes;
 using MacroDeckHost.Application.Ui.Transport;
 using MacroDeckHost.Application.Ui.Transport.Messages.Store;
 using MacroDeckHost.Domain.Common;
@@ -21,6 +22,7 @@ public sealed class StoreUninstallService : IStoreUninstallService
 	private readonly IPluginInstaller _pluginInstaller;
 	private readonly IIconPackService _iconPackService;
 	private readonly IProfileService _profileService;
+	private readonly IThemeManager _themeManager;
 	private readonly IStoreUpdateDetector _updateDetector;
 	private readonly IStoreOperationTracker _operationTracker;
 	private readonly IUiTransport _transport;
@@ -31,6 +33,7 @@ public sealed class StoreUninstallService : IStoreUninstallService
 		IPluginInstaller pluginInstaller,
 		IIconPackService iconPackService,
 		IProfileService profileService,
+		IThemeManager themeManager,
 		IStoreUpdateDetector updateDetector,
 		IStoreOperationTracker operationTracker,
 		IUiTransport transport,
@@ -40,6 +43,7 @@ public sealed class StoreUninstallService : IStoreUninstallService
 		_pluginInstaller = pluginInstaller;
 		_iconPackService = iconPackService;
 		_profileService = profileService;
+		_themeManager = themeManager;
 		_updateDetector = updateDetector;
 		_operationTracker = operationTracker;
 		_transport = transport;
@@ -63,6 +67,7 @@ public sealed class StoreUninstallService : IStoreUninstallService
 			StoreExtensionKind.Plugin => await UninstallPlugin(packageId, cancellationToken),
 			StoreExtensionKind.IconPack => await UninstallIconPack(packageId),
 			StoreExtensionKind.ProfileTemplate => await UninstallProfileTemplate(packageId),
+			StoreExtensionKind.Theme => await UninstallTheme(packageId, cancellationToken),
 			_ => Result.Fail<StoreUninstallError>(StoreUninstallError.Failed)
 		};
 
@@ -165,6 +170,28 @@ public sealed class StoreUninstallService : IStoreUninstallService
 		// Nothing else prunes a ProfileTemplate installation record, so it is deleted here once the
 		// profile it created is confirmed gone.
 		_installations.Delete(StoreExtensionKind.ProfileTemplate, packageId);
+		return Result.Ok<StoreUninstallError>();
+	}
+
+	private async Task<Result<StoreUninstallError>> UninstallTheme(
+		string packageId,
+		CancellationToken cancellationToken)
+	{
+		var recorded = _installations.Find(StoreExtensionKind.Theme, packageId) is not null;
+		try
+		{
+			if (!await _themeManager.RemoveFromStore(packageId, cancellationToken) && !recorded)
+			{
+				return Result.Fail<StoreUninstallError>(StoreUninstallError.NotInstalled);
+			}
+		}
+		catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+		{
+			_logger.Warning(ex, "Failed to uninstall theme {PackageId}", packageId);
+			return Result.Fail<StoreUninstallError>(StoreUninstallError.Failed);
+		}
+
+		_installations.Delete(StoreExtensionKind.Theme, packageId);
 		return Result.Ok<StoreUninstallError>();
 	}
 

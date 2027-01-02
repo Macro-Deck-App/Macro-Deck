@@ -1,6 +1,7 @@
 import { ApiError } from './common';
+import type { ThemeVariantMode } from './themes';
 
-export type StoreExtensionKind = 'Plugin' | 'IconPack' | 'ProfileTemplate';
+export type StoreExtensionKind = 'Plugin' | 'IconPack' | 'ProfileTemplate' | 'Theme';
 
 export type StoreInstallState = 'NotInstalled' | 'Installed' | 'UpdateAvailable' | 'Unsupported';
 
@@ -49,6 +50,8 @@ export interface StoreCatalogItemBody {
   previewScreenshotSha256?: string | null;
   // Absent from an older host.
   signingRevoked?: boolean;
+  // Absent from an older host; empty for everything but a theme.
+  themeModes?: ThemeVariantMode[];
 }
 
 export interface StoreVersionWithdrawalBody {

@@ -78,6 +78,7 @@ const KIND_LABEL_KEYS: Record<StoreExtensionKind, string> = {
   Plugin: AppStrings.Store.KindLabel.Plugin,
   IconPack: AppStrings.Store.KindLabel.IconPack,
   ProfileTemplate: AppStrings.Store.KindLabel.ProfileTemplate,
+  Theme: AppStrings.Store.KindLabel.Theme,
 };
 
 export function storeKindLabelKey(kind: StoreExtensionKind): string | null {
@@ -88,6 +89,7 @@ const KIND_ICONS: Record<StoreExtensionKind, string> = {
   Plugin: 'puzzle',
   IconPack: 'image',
   ProfileTemplate: 'layers',
+  Theme: 'paintbrush',
 };
 
 export function storeKindIcon(kind: StoreExtensionKind): string {
@@ -159,6 +161,7 @@ const UNINSTALL_MESSAGE_KEYS: Record<StoreExtensionKind, string> = {
   Plugin: AppStrings.Store.UninstallMessagePlugin,
   IconPack: AppStrings.Store.UninstallMessageIconPack,
   ProfileTemplate: AppStrings.Store.UninstallMessageProfileTemplate,
+  Theme: AppStrings.Store.UninstallMessageTheme,
 };
 
 export function storeUninstallMessageKey(kind: StoreExtensionKind): string {

@@ -97,12 +97,12 @@ describe('StoreInstalledPageComponent', () => {
       .find(button => button.textContent?.includes(label))!;
   }
 
-  it('lists the installed plugins and icon packs', async () => {
+  it('lists the installed plugins, icon packs and themes', async () => {
     await createFixture([item('com.acme.hue', 'UpdateAvailable'), item('com.acme.deck', 'Installed')], []);
 
     expect(api.getStoreCatalog).toHaveBeenCalledWith(jasmine.objectContaining({
       installed: true,
-      kinds: ['Plugin', 'IconPack'],
+      kinds: ['Plugin', 'IconPack', 'Theme'],
     }));
     expect(fixture.nativeElement.querySelectorAll('shared-store-extension-card').length).toBe(2);
   });

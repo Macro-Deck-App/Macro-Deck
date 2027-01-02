@@ -210,9 +210,10 @@ export class ThemeEditorService {
     await this.load(themeId, copy);
   }
 
-  private async load(themeId: string, copy: boolean): Promise<void> {
+  private async load(themeId: string, asCopy: boolean): Promise<void> {
     try {
       const source = await this.api.getTheme(themeId);
+      const copy = asCopy || !!source.storePackageId;
       const document: ThemeDocument = source.builtIn
         ? {
           schemaVersion: source.document.schemaVersion,

@@ -25,7 +25,8 @@ internal static class VerifyCommand
 		};
 		var outputFormatOption = GlobalOptions.CreateOutputFormatOption();
 
-		var command = new Command("verify", "Verify a signed plugin, icon pack, profile, folder or widget package.");
+		var command = new Command("verify",
+			"Verify a signed plugin, icon pack, profile, folder, widget or theme package.");
 		command.Add(packageArgument);
 		command.Add(rootPublicOption);
 		command.Add(outputFormatOption);

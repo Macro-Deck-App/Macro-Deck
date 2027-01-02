@@ -18100,7 +18100,7 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
     <value>Mettre à jour les extensions automatiquement</value>
   </data>
   <data name="Settings.Extensions.AutoUpdateDescription" xml:space="preserve">
-    <value>Installe les nouvelles versions des extensions et packs d'icônes installés depuis le Store dès qu'elles sont disponibles, puis te prévient.</value>
+    <value>Installe les nouvelles versions des extensions, packs d'icônes et thèmes installés depuis le Store dès qu'elles sont disponibles, puis te prévient.</value>
   </data>
   <data name="Settings.Extensions.Heading" xml:space="preserve">
     <value>Store</value>
@@ -19686,7 +19686,7 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
     <value>Créé par la communauté</value>
   </data>
   <data name="Store.CommunityNotice.NoMacroDeckIssues" xml:space="preserve">
-    <value>N'ouvre pas de tickets concernant des extensions ou des packs d'icônes dans le dépôt officiel de Macro Deck.</value>
+    <value>N'ouvre pas de tickets concernant des extensions, des packs d'icônes ou des thèmes dans le dépôt officiel de Macro Deck.</value>
   </data>
   <data name="Store.CommunityNotice.Responsibility" xml:space="preserve">
     <value>Tout ce qui se trouve dans le Store est créé par la communauté. Si quelque chose plante ou ne fonctionne pas, c'est son créateur qui en est responsable.</value>
@@ -19805,7 +19805,7 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
     <value>Informations légales</value>
   </data>
   <data name="Store.Footer.PublishBody" xml:space="preserve">
-    <value>Tu as créé une extension ou un pack d'icônes ? Soumets-le via le Creator Portal et partage-le avec tous ceux qui utilisent Macro Deck.</value>
+    <value>Tu as créé une extension, un pack d'icônes ou un thème ? Soumets-le via le Creator Portal et partage-le avec tous ceux qui utilisent Macro Deck.</value>
   </data>
   <data name="Store.Footer.PublishHeading" xml:space="preserve">
     <value>Publie sur Macro Deck</value>
@@ -19890,6 +19890,9 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
   </data>
   <data name="Store.KindLabel.ProfileTemplate" xml:space="preserve">
     <value>Modèle de profil</value>
+  </data>
+  <data name="Store.KindLabel.Theme" xml:space="preserve">
+    <value>Thème</value>
   </data>
   <data name="Store.NotSupportedOnPlatform" xml:space="preserve">
     <value>Non pris en charge sur cette plateforme</value>
@@ -19980,7 +19983,7 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
     <value>Rien dans le Store pour l'instant</value>
   </data>
   <data name="Store.Page.EmptyCatalogMessage" xml:space="preserve">
-    <value>Aucune extension ni pack d'icônes n'a encore été publié dans le registre.</value>
+    <value>Aucune extension, aucun pack d'icônes ni aucun thème n'a encore été publié dans le registre.</value>
   </data>
   <data name="Store.Page.ExtensionNotFound" xml:space="preserve">
     <value>Cette extension est introuvable.</value>
@@ -19998,7 +20001,7 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
     <value>Enrichis ton Macro Deck</value>
   </data>
   <data name="Store.Page.HeroSubheading" xml:space="preserve">
-    <value>Trouve des extensions et des packs d'icônes qui apportent de nouvelles actions, des widgets et des styles à ton deck.</value>
+    <value>Trouve des extensions, des packs d'icônes et des thèmes qui apportent de nouvelles actions, des widgets et des styles à ton deck.</value>
   </data>
   <data name="Store.Page.HiddenUnsupported.One" xml:space="preserve">
     <value>{count} élément est masqué car il n'est pas disponible pour cette plateforme.</value>
@@ -20024,7 +20027,7 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
     <value>Aucune extension installée</value>
   </data>
   <data name="Store.Page.InstalledEmptyMessage" xml:space="preserve">
-    <value>Les extensions et packs d'icônes que tu installes depuis le Store apparaissent ici.</value>
+    <value>Les extensions, packs d'icônes et thèmes que tu installes depuis le Store apparaissent ici.</value>
   </data>
   <data name="Store.Page.InstalledUpToDate" xml:space="preserve">
     <value>Tout est à jour</value>
@@ -20266,7 +20269,7 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
     <value>Rechercher dans le Store</value>
   </data>
   <data name="Store.Page.SearchPlaceholder" xml:space="preserve">
-    <value>Rechercher des extensions et packs d'icônes…</value>
+    <value>Rechercher des extensions, packs d'icônes et thèmes…</value>
   </data>
   <data name="Store.Page.SearchResultsFor" xml:space="preserve">
     <value>Résultats pour « {query} »</value>
@@ -20311,7 +20314,7 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
     <value>Paramètres du Store</value>
   </data>
   <data name="Store.Page.Subtitle" xml:space="preserve">
-    <value>Parcours les extensions et packs d'icônes du registre Macro Deck</value>
+    <value>Parcours les extensions, packs d'icônes et thèmes du registre Macro Deck</value>
   </data>
   <data name="Store.Page.SupportedOnPlatform" xml:space="preserve">
     <value>Disponible sur cette plateforme</value>
@@ -20614,6 +20617,10 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
   </data>
   <data name="Store.UninstallMessageProfileTemplate" xml:space="preserve">
     <value>Désinstaller « {name} » ? Le profil qu'il a créé est supprimé, y compris les modifications que tu y as apportées.</value>
+    <comment>[name:string]</comment>
+  </data>
+  <data name="Store.UninstallMessageTheme" xml:space="preserve">
+    <value>Désinstaller « {name} » ? Si le thème est utilisé, Macro Deck passera à son thème par défaut.</value>
     <comment>[name:string]</comment>
   </data>
   <data name="Store.UninstallNotInstalled" xml:space="preserve">

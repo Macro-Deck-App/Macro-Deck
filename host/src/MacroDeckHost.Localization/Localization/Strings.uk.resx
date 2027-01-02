@@ -18101,7 +18101,7 @@ Macro Deck встановлено з репозиторію APT, тож післ
     <value>Оновлювати розширення автоматично</value>
   </data>
   <data name="Settings.Extensions.AutoUpdateDescription" xml:space="preserve">
-    <value>Одразу встановлює нові версії плагінів і наборів значків, які ви встановили з магазину, а потім повідомляє вас про це.</value>
+    <value>Одразу встановлює нові версії плагінів, наборів значків і тем, які ви встановили з магазину, а потім повідомляє вас про це.</value>
   </data>
   <data name="Settings.Extensions.Heading" xml:space="preserve">
     <value>Магазин</value>
@@ -19687,7 +19687,7 @@ Macro Deck встановлено з репозиторію APT, тож післ
     <value>Створено спільнотою</value>
   </data>
   <data name="Store.CommunityNotice.NoMacroDeckIssues" xml:space="preserve">
-    <value>Будь ласка, не відкривайте в офіційному репозиторії Macro Deck запитів щодо плагінів або наборів значків.</value>
+    <value>Будь ласка, не відкривайте в офіційному репозиторії Macro Deck запитів щодо плагінів, наборів значків або тем.</value>
   </data>
   <data name="Store.CommunityNotice.Responsibility" xml:space="preserve">
     <value>Усе в магазині створює спільнота. Якщо щось не працює, за це відповідає його творець.</value>
@@ -19806,7 +19806,7 @@ Macro Deck встановлено з репозиторію APT, тож післ
     <value>Юридична інформація</value>
   </data>
   <data name="Store.Footer.PublishBody" xml:space="preserve">
-    <value>Створили плагін або набір значків? Надішліть його через Creator Portal і поділіться з усіма, хто користується Macro Deck.</value>
+    <value>Створили плагін, набір значків або тему? Надішліть свою роботу через Creator Portal і поділіться з усіма, хто користується Macro Deck.</value>
   </data>
   <data name="Store.Footer.PublishHeading" xml:space="preserve">
     <value>Опублікувати в Macro Deck</value>
@@ -19891,6 +19891,9 @@ Macro Deck встановлено з репозиторію APT, тож післ
   </data>
   <data name="Store.KindLabel.ProfileTemplate" xml:space="preserve">
     <value>Шаблон профілю</value>
+  </data>
+  <data name="Store.KindLabel.Theme" xml:space="preserve">
+    <value>Тема</value>
   </data>
   <data name="Store.NotSupportedOnPlatform" xml:space="preserve">
     <value>Не підтримується на цій платформі</value>
@@ -19981,7 +19984,7 @@ Macro Deck встановлено з репозиторію APT, тож післ
     <value>У магазині ще нічого немає</value>
   </data>
   <data name="Store.Page.EmptyCatalogMessage" xml:space="preserve">
-    <value>До реєстру ще не опубліковано жодного плагіна чи набору значків.</value>
+    <value>До реєстру ще не опубліковано жодного плагіна, набору значків чи теми.</value>
   </data>
   <data name="Store.Page.ExtensionNotFound" xml:space="preserve">
     <value>Це розширення не знайдено.</value>
@@ -19999,7 +20002,7 @@ Macro Deck встановлено з репозиторію APT, тож післ
     <value>Розширте Macro Deck</value>
   </data>
   <data name="Store.Page.HeroSubheading" xml:space="preserve">
-    <value>Знаходьте плагіни та набори значків, які додають до вашої панелі нові дії, віджети й оформлення.</value>
+    <value>Знаходьте плагіни, набори значків і теми, які додають до вашої панелі нові дії, віджети й оформлення.</value>
   </data>
   <data name="Store.Page.HiddenUnsupported.One" xml:space="preserve">
     <value>{count} елемент приховано, оскільки він недоступний для цієї платформи.</value>
@@ -20025,7 +20028,7 @@ Macro Deck встановлено з репозиторію APT, тож післ
     <value>Розширень не встановлено</value>
   </data>
   <data name="Store.Page.InstalledEmptyMessage" xml:space="preserve">
-    <value>Плагіни та набори значків, які ви встановите з магазину, з'являтимуться тут.</value>
+    <value>Плагіни, набори значків і теми, які ви встановите з магазину, з'являтимуться тут.</value>
   </data>
   <data name="Store.Page.InstalledUpToDate" xml:space="preserve">
     <value>Усе актуально</value>
@@ -20267,7 +20270,7 @@ Macro Deck встановлено з репозиторію APT, тож післ
     <value>Пошук у магазині</value>
   </data>
   <data name="Store.Page.SearchPlaceholder" xml:space="preserve">
-    <value>Пошук плагінів і наборів значків…</value>
+    <value>Пошук плагінів, наборів значків і тем…</value>
   </data>
   <data name="Store.Page.SearchResultsFor" xml:space="preserve">
     <value>Результати для “{query}”</value>
@@ -20312,7 +20315,7 @@ Macro Deck встановлено з репозиторію APT, тож післ
     <value>Налаштування магазину</value>
   </data>
   <data name="Store.Page.Subtitle" xml:space="preserve">
-    <value>Переглядайте плагіни та набори значків з реєстру Macro Deck</value>
+    <value>Переглядайте плагіни, набори значків і теми з реєстру Macro Deck</value>
   </data>
   <data name="Store.Page.SupportedOnPlatform" xml:space="preserve">
     <value>Доступно на цій платформі</value>
@@ -20615,6 +20618,10 @@ Macro Deck встановлено з репозиторію APT, тож післ
   </data>
   <data name="Store.UninstallMessageProfileTemplate" xml:space="preserve">
     <value>Видалити “{name}”? Профіль, який він створив, буде видалено разом з усіма внесеними змінами.</value>
+    <comment>[name:string]</comment>
+  </data>
+  <data name="Store.UninstallMessageTheme" xml:space="preserve">
+    <value>Видалити “{name}”? Якщо тема використовується, Macro Deck перейде на типову тему.</value>
     <comment>[name:string]</comment>
   </data>
   <data name="Store.UninstallNotInstalled" xml:space="preserve">

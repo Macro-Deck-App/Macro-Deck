@@ -18101,7 +18101,7 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
     <value>एक्सटेंशन अपने आप अपडेट करें</value>
   </data>
   <data name="Settings.Extensions.AutoUpdateDescription" xml:space="preserve">
-    <value>स्टोर से इंस्टॉल किए गए प्लगइन और आइकन पैक के नए संस्करण उपलब्ध होते ही इंस्टॉल कर देता है, और बाद में आपको सूचित करता है।</value>
+    <value>स्टोर से इंस्टॉल किए गए प्लगइन, आइकन पैक और थीम के नए संस्करण उपलब्ध होते ही इंस्टॉल कर देता है, और बाद में आपको सूचित करता है।</value>
   </data>
   <data name="Settings.Extensions.Heading" xml:space="preserve">
     <value>स्टोर</value>
@@ -19687,7 +19687,7 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
     <value>समुदाय द्वारा बनाया गया</value>
   </data>
   <data name="Store.CommunityNotice.NoMacroDeckIssues" xml:space="preserve">
-    <value>कृपया प्लगइन या आइकन पैक के बारे में Macro Deck के आधिकारिक रिपॉज़िटरी में इश्यू न खोलें।</value>
+    <value>कृपया प्लगइन, आइकन पैक या थीम के बारे में Macro Deck के आधिकारिक रिपॉज़िटरी में इश्यू न खोलें।</value>
   </data>
   <data name="Store.CommunityNotice.Responsibility" xml:space="preserve">
     <value>स्टोर की हर चीज़ समुदाय द्वारा बनाई जाती है। कुछ विफल हो या काम न करे, तो उसका निर्माता उसके लिए ज़िम्मेदार है।</value>
@@ -19806,7 +19806,7 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
     <value>कानूनी जानकारी</value>
   </data>
   <data name="Store.Footer.PublishBody" xml:space="preserve">
-    <value>प्लगइन या आइकन पैक बनाया है? उसे क्रिएटर पोर्टल से जमा करें और Macro Deck के हर उपयोगकर्ता के साथ साझा करें।</value>
+    <value>प्लगइन, आइकन पैक या थीम तैयार है? उसे क्रिएटर पोर्टल से जमा करें और Macro Deck के हर उपयोगकर्ता के साथ साझा करें।</value>
   </data>
   <data name="Store.Footer.PublishHeading" xml:space="preserve">
     <value>Macro Deck पर प्रकाशित करें</value>
@@ -19891,6 +19891,9 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
   </data>
   <data name="Store.KindLabel.ProfileTemplate" xml:space="preserve">
     <value>प्रोफ़ाइल टेम्पलेट</value>
+  </data>
+  <data name="Store.KindLabel.Theme" xml:space="preserve">
+    <value>थीम</value>
   </data>
   <data name="Store.NotSupportedOnPlatform" xml:space="preserve">
     <value>इस प्लेटफ़ॉर्म पर समर्थित नहीं</value>
@@ -19981,7 +19984,7 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
     <value>स्टोर में अभी कुछ नहीं है</value>
   </data>
   <data name="Store.Page.EmptyCatalogMessage" xml:space="preserve">
-    <value>रजिस्ट्री में अभी तक कोई प्लगइन या आइकन पैक प्रकाशित नहीं हुआ है।</value>
+    <value>रजिस्ट्री में अभी तक कोई प्लगइन, आइकन पैक या थीम प्रकाशित नहीं हुआ है।</value>
   </data>
   <data name="Store.Page.ExtensionNotFound" xml:space="preserve">
     <value>यह एक्सटेंशन नहीं मिला।</value>
@@ -19999,7 +20002,7 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
     <value>अपने Macro Deck को विस्तार दें</value>
   </data>
   <data name="Store.Page.HeroSubheading" xml:space="preserve">
-    <value>ऐसे प्लगइन और आइकन पैक खोजें जो आपके डेक में नई क्रियाएँ, विजेट और रूप जोड़ें।</value>
+    <value>ऐसे प्लगइन, आइकन पैक और थीम खोजें जो आपके डेक में नई क्रियाएँ, विजेट और रूप जोड़ें।</value>
   </data>
   <data name="Store.Page.HiddenUnsupported.One" xml:space="preserve">
     <value>{count} आइटम छिपा है, क्योंकि यह इस प्लेटफ़ॉर्म पर उपलब्ध नहीं है।</value>
@@ -20025,7 +20028,7 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
     <value>कोई एक्सटेंशन इंस्टॉल नहीं है</value>
   </data>
   <data name="Store.Page.InstalledEmptyMessage" xml:space="preserve">
-    <value>स्टोर से इंस्टॉल किए गए प्लगइन और आइकन पैक यहाँ दिखते हैं।</value>
+    <value>स्टोर से इंस्टॉल किए गए प्लगइन, आइकन पैक और थीम यहाँ दिखते हैं।</value>
   </data>
   <data name="Store.Page.InstalledUpToDate" xml:space="preserve">
     <value>सब कुछ अप टू डेट है</value>
@@ -20267,7 +20270,7 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
     <value>स्टोर में खोजें</value>
   </data>
   <data name="Store.Page.SearchPlaceholder" xml:space="preserve">
-    <value>प्लगइन और आइकन पैक खोजें…</value>
+    <value>प्लगइन, आइकन पैक और थीम खोजें…</value>
   </data>
   <data name="Store.Page.SearchResultsFor" xml:space="preserve">
     <value>“{query}” के परिणाम</value>
@@ -20312,7 +20315,7 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
     <value>स्टोर सेटिंग्स</value>
   </data>
   <data name="Store.Page.Subtitle" xml:space="preserve">
-    <value>Macro Deck रजिस्ट्री से प्लगइन और आइकन पैक देखें</value>
+    <value>Macro Deck रजिस्ट्री से प्लगइन, आइकन पैक और थीम देखें</value>
   </data>
   <data name="Store.Page.SupportedOnPlatform" xml:space="preserve">
     <value>इस प्लेटफ़ॉर्म पर उपलब्ध</value>
@@ -20615,6 +20618,10 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
   </data>
   <data name="Store.UninstallMessageProfileTemplate" xml:space="preserve">
     <value>“{name}” अनइंस्टॉल करें? इसके बनाए प्रोफ़ाइल को, उसमें किए गए सभी बदलावों सहित, हटा दिया जाएगा।</value>
+    <comment>[name:string]</comment>
+  </data>
+  <data name="Store.UninstallMessageTheme" xml:space="preserve">
+    <value>“{name}” अनइंस्टॉल करें? अगर यह थीम उपयोग में है, तो Macro Deck अपनी डिफ़ॉल्ट थीम पर चला जाएगा।</value>
     <comment>[name:string]</comment>
   </data>
   <data name="Store.UninstallNotInstalled" xml:space="preserve">

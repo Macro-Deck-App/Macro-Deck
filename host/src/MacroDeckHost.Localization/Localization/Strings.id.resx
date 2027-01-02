@@ -18101,7 +18101,7 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
     <value>Perbarui ekstensi secara otomatis</value>
   </data>
   <data name="Settings.Extensions.AutoUpdateDescription" xml:space="preserve">
-    <value>Memasang versi baru plugin dan paket ikon yang Anda pasang dari toko segera setelah tersedia, lalu memberi tahu Anda.</value>
+    <value>Memasang versi baru plugin, paket ikon, dan tema yang Anda pasang dari toko segera setelah tersedia, lalu memberi tahu Anda.</value>
   </data>
   <data name="Settings.Extensions.Heading" xml:space="preserve">
     <value>Toko</value>
@@ -19687,7 +19687,7 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
     <value>Dibuat oleh komunitas</value>
   </data>
   <data name="Store.CommunityNotice.NoMacroDeckIssues" xml:space="preserve">
-    <value>Jangan buka isu tentang plugin atau paket ikon di repositori resmi Macro Deck.</value>
+    <value>Jangan buka isu tentang plugin, paket ikon, atau tema di repositori resmi Macro Deck.</value>
   </data>
   <data name="Store.CommunityNotice.Responsibility" xml:space="preserve">
     <value>Semua yang ada di Toko dibuat oleh komunitas. Jika ada yang gagal atau tidak berfungsi, pembuatnya yang bertanggung jawab.</value>
@@ -19806,7 +19806,7 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
     <value>Hukum</value>
   </data>
   <data name="Store.Footer.PublishBody" xml:space="preserve">
-    <value>Membuat plugin atau paket ikon? Kirim melalui Creator Portal dan bagikan kepada semua pengguna Macro Deck.</value>
+    <value>Membuat plugin, paket ikon, atau tema? Kirim melalui Creator Portal dan bagikan kepada semua pengguna Macro Deck.</value>
   </data>
   <data name="Store.Footer.PublishHeading" xml:space="preserve">
     <value>Terbitkan di Macro Deck</value>
@@ -19891,6 +19891,9 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
   </data>
   <data name="Store.KindLabel.ProfileTemplate" xml:space="preserve">
     <value>Templat profil</value>
+  </data>
+  <data name="Store.KindLabel.Theme" xml:space="preserve">
+    <value>Tema</value>
   </data>
   <data name="Store.NotSupportedOnPlatform" xml:space="preserve">
     <value>Tidak didukung di platform ini</value>
@@ -19981,7 +19984,7 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
     <value>Belum ada apa pun di toko</value>
   </data>
   <data name="Store.Page.EmptyCatalogMessage" xml:space="preserve">
-    <value>Belum ada plugin atau paket ikon yang diterbitkan ke registri.</value>
+    <value>Belum ada plugin, paket ikon, atau tema yang diterbitkan ke registri.</value>
   </data>
   <data name="Store.Page.ExtensionNotFound" xml:space="preserve">
     <value>Ekstensi ini tidak dapat ditemukan.</value>
@@ -19999,7 +20002,7 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
     <value>Perluas Macro Deck Anda</value>
   </data>
   <data name="Store.Page.HeroSubheading" xml:space="preserve">
-    <value>Temukan plugin dan paket ikon yang menghadirkan aksi, widget, dan tampilan baru ke deck Anda.</value>
+    <value>Temukan plugin, paket ikon, dan tema yang menghadirkan aksi, widget, dan tampilan baru ke deck Anda.</value>
   </data>
   <data name="Store.Page.HiddenUnsupported.One" xml:space="preserve">
     <value>{count} item disembunyikan karena tidak tersedia untuk platform ini.</value>
@@ -20025,7 +20028,7 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
     <value>Belum ada ekstensi yang terpasang</value>
   </data>
   <data name="Store.Page.InstalledEmptyMessage" xml:space="preserve">
-    <value>Plugin dan paket ikon yang Anda pasang dari toko akan muncul di sini.</value>
+    <value>Plugin, paket ikon, dan tema yang Anda pasang dari toko akan muncul di sini.</value>
   </data>
   <data name="Store.Page.InstalledUpToDate" xml:space="preserve">
     <value>Semuanya sudah mutakhir</value>
@@ -20267,7 +20270,7 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
     <value>Cari di toko</value>
   </data>
   <data name="Store.Page.SearchPlaceholder" xml:space="preserve">
-    <value>Cari plugin dan paket ikon…</value>
+    <value>Cari plugin, paket ikon, dan tema…</value>
   </data>
   <data name="Store.Page.SearchResultsFor" xml:space="preserve">
     <value>Hasil untuk “{query}”</value>
@@ -20312,7 +20315,7 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
     <value>Pengaturan toko</value>
   </data>
   <data name="Store.Page.Subtitle" xml:space="preserve">
-    <value>Jelajahi plugin dan paket ikon dari registri Macro Deck</value>
+    <value>Jelajahi plugin, paket ikon, dan tema dari registri Macro Deck</value>
   </data>
   <data name="Store.Page.SupportedOnPlatform" xml:space="preserve">
     <value>Tersedia untuk platform ini</value>
@@ -20615,6 +20618,10 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
   </data>
   <data name="Store.UninstallMessageProfileTemplate" xml:space="preserve">
     <value>Copot “{name}”? Profil yang dibuatnya akan dihapus, termasuk perubahan yang Anda buat padanya.</value>
+    <comment>[name:string]</comment>
+  </data>
+  <data name="Store.UninstallMessageTheme" xml:space="preserve">
+    <value>Copot “{name}”? Jika tema sedang digunakan, Macro Deck beralih ke tema default.</value>
     <comment>[name:string]</comment>
   </data>
   <data name="Store.UninstallNotInstalled" xml:space="preserve">

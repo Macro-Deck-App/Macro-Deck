@@ -1,0 +1,50 @@
+[
+	{
+		"name": "minimal-document-only",
+		"manifest": {
+			"formatVersion": 1,
+			"id": "midnight",
+			"name": "Midnight",
+			"files": [
+				{
+					"path": "theme.json",
+					"sha256": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+					"size": 5
+				}
+			]
+		},
+		"digestUtf8": "macro-deck-theme/1\nmidnight\nMidnight\n\n\nf\ttheme.json\tsha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\t5\n",
+		"digestSha256": "8e3a3d127161f3d45a743d1e5a71ba13fcb03932fc1b138ee315330aa8bdc1d3"
+	},
+	{
+		"name": "full-unsorted-with-unknown-property",
+		"manifest": {
+			"files": [
+				{
+					"path": "theme.json",
+					"sha256": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+					"size": 300
+				},
+				{
+					"path": "icons/play.png",
+					"sha256": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+					"size": 200
+				},
+				{
+					"path": "Preview.png",
+					"sha256": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+					"size": 100
+				}
+			],
+			"version": "1.2.0",
+			"author": "Jane Doe",
+			"description": "Not covered",
+			"futureField": "ignored",
+			"name": "Midnight",
+			"id": "midnight",
+			"formatVersion": 1
+		},
+		"digestUtf8": "macro-deck-theme/1\nmidnight\nMidnight\nJane Doe\n1.2.0\nf\tPreview.png\tsha256:1111111111111111111111111111111111111111111111111111111111111111\t100\nf\ticons/play.png\tsha256:2222222222222222222222222222222222222222222222222222222222222222\t200\nf\ttheme.json\tsha256:3333333333333333333333333333333333333333333333333333333333333333\t300\n",
+		"digestSha256": "949aac949f9816694a3728083243af8f9899680fa81b01e61f7cf02c558e65ab"
+	}
+]

@@ -4,7 +4,7 @@ import { StoreExtensionKind } from '@macro-deck/runtime';
 
 export type StoreBrowseView = 'discover' | 'installed';
 
-export const STORE_DETAIL_KINDS: readonly StoreExtensionKind[] = ['Plugin', 'IconPack', 'ProfileTemplate'];
+export const STORE_DETAIL_KINDS: readonly StoreExtensionKind[] = ['Plugin', 'IconPack', 'ProfileTemplate', 'Theme'];
 
 const STORE_DETAIL_URL = new RegExp(`^/store/(${STORE_DETAIL_KINDS.join('|')})/`);
 const STORE_LIST_URL = /^\/store(\/installed|\/tests)?(\?|$)/;

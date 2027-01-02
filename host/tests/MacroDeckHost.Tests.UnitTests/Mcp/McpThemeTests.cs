@@ -104,6 +104,46 @@ public partial class McpEndpointTests
 	}
 
 	[Test]
+	public async Task A_theme_from_the_store_can_be_used_and_copied_but_not_changed()
+	{
+		await using var client = await ConnectWithToken();
+		var before = await ActiveTheme();
+		var id = Themes()
+			.InstallFromStore("com.acme.midnight",
+				"1.0.0",
+				ThemeTestFiles.Package("midnight", ThemeTestFiles.Theme("midnight"), []))
+			.Theme!.Id;
+
+		try
+		{
+			var read = await Get(client, "themes", id);
+			var changed = await Apply(client,
+				[Change("update", "theme", id, data: new { document = Dark("#112233") })]);
+			var deleted = await Apply(client, [Change("delete", "theme", id)]);
+			var copied = await Apply(client,
+				[Change("create", "theme", reference: "t", data: new { name = "Copy", copyOf = id })]);
+			var used = await Apply(client, [Change("update", "theme", id, data: new { use = true })]);
+			var active = await ActiveTheme();
+			await Undo(client, used);
+			await Undo(client, copied);
+
+			await Assert.MultipleAsync(async () =>
+			{
+				Assert.That(read.GetProperty("storePackageId").GetString(), Is.EqualTo("com.acme.midnight"));
+				Assert.That(Codes(changed), Is.EqualTo(new[] { "READ_ONLY" }));
+				Assert.That(Codes(deleted), Is.EqualTo(new[] { "READ_ONLY" }));
+				Assert.That(copied.GetProperty("applied").GetBoolean(), Is.True, copied.GetRawText());
+				Assert.That(active, Is.EqualTo(id));
+				Assert.That(await ActiveTheme(), Is.EqualTo(before));
+			});
+		}
+		finally
+		{
+			Themes().RemoveFromStore("com.acme.midnight");
+		}
+	}
+
+	[Test]
 	public async Task A_built_in_theme_can_be_used_but_not_changed()
 	{
 		await using var client = await ConnectWithToken();

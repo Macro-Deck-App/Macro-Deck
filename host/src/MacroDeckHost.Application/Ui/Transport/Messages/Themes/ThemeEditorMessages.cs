@@ -7,6 +7,8 @@ public class GetThemeResponse
 {
 	public bool BuiltIn { get; set; }
 
+	public string? StorePackageId { get; set; }
+
 	public JsonElement Document { get; set; }
 
 	public List<string> IgnoredValues { get; set; } = [];

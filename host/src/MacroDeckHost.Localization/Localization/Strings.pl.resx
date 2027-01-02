@@ -18100,7 +18100,7 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
     <value>Automatycznie aktualizuj rozszerzenia</value>
   </data>
   <data name="Settings.Extensions.AutoUpdateDescription" xml:space="preserve">
-    <value>Nowe wersje wtyczek i pakietów ikon zainstalowanych ze Store są instalowane, gdy tylko są dostępne, a następnie wyświetlane jest powiadomienie.</value>
+    <value>Nowe wersje wtyczek, pakietów ikon i motywów zainstalowanych ze Store są instalowane, gdy tylko są dostępne, a następnie wyświetlane jest powiadomienie.</value>
   </data>
   <data name="Settings.Extensions.Heading" xml:space="preserve">
     <value>Store</value>
@@ -19686,7 +19686,7 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
     <value>Tworzone przez społeczność</value>
   </data>
   <data name="Store.CommunityNotice.NoMacroDeckIssues" xml:space="preserve">
-    <value>Problemów z wtyczkami i pakietami ikon nie należy zgłaszać w oficjalnym repozytorium Macro Deck.</value>
+    <value>Problemów z wtyczkami, pakietami ikon i motywami nie należy zgłaszać w oficjalnym repozytorium Macro Deck.</value>
   </data>
   <data name="Store.CommunityNotice.Responsibility" xml:space="preserve">
     <value>Wszystko w Store tworzy społeczność. Jeśli wystąpi błąd lub coś nie działa, odpowiada za to twórca danego elementu.</value>
@@ -19805,7 +19805,7 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
     <value>Informacje prawne</value>
   </data>
   <data name="Store.Footer.PublishBody" xml:space="preserve">
-    <value>Wtyczkę lub pakiet ikon można przesłać przez Creator Portal i udostępnić wszystkim użytkownikom Macro Deck.</value>
+    <value>Wtyczkę, pakiet ikon lub motyw można przesłać przez Creator Portal i udostępnić wszystkim użytkownikom Macro Deck.</value>
   </data>
   <data name="Store.Footer.PublishHeading" xml:space="preserve">
     <value>Publikowanie w Macro Deck</value>
@@ -19890,6 +19890,9 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
   </data>
   <data name="Store.KindLabel.ProfileTemplate" xml:space="preserve">
     <value>Szablon profilu</value>
+  </data>
+  <data name="Store.KindLabel.Theme" xml:space="preserve">
+    <value>Motyw</value>
   </data>
   <data name="Store.NotSupportedOnPlatform" xml:space="preserve">
     <value>Nieobsługiwane na tej platformie</value>
@@ -19980,7 +19983,7 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
     <value>W Store nie ma jeszcze niczego</value>
   </data>
   <data name="Store.Page.EmptyCatalogMessage" xml:space="preserve">
-    <value>W rejestrze nie opublikowano jeszcze żadnych wtyczek ani pakietów ikon.</value>
+    <value>W rejestrze nie opublikowano jeszcze żadnych wtyczek, pakietów ikon ani motywów.</value>
   </data>
   <data name="Store.Page.ExtensionNotFound" xml:space="preserve">
     <value>Nie znaleziono tego rozszerzenia.</value>
@@ -19998,7 +20001,7 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
     <value>Rozszerzenia dla Macro Deck</value>
   </data>
   <data name="Store.Page.HeroSubheading" xml:space="preserve">
-    <value>Wtyczki i pakiety ikon, które dodają do decku nowe akcje, widżety i wygląd.</value>
+    <value>Wtyczki, pakiety ikon i motywy, które dodają do decku nowe akcje, widżety i wygląd.</value>
   </data>
   <data name="Store.Page.HiddenUnsupported.One" xml:space="preserve">
     <value>Ukryte z powodu niedostępności na tej platformie: {count}</value>
@@ -20024,7 +20027,7 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
     <value>Brak zainstalowanych rozszerzeń</value>
   </data>
   <data name="Store.Page.InstalledEmptyMessage" xml:space="preserve">
-    <value>Tutaj pojawiają się wtyczki i pakiety ikon zainstalowane ze Store.</value>
+    <value>Tutaj pojawiają się wtyczki, pakiety ikon i motywy zainstalowane ze Store.</value>
   </data>
   <data name="Store.Page.InstalledUpToDate" xml:space="preserve">
     <value>Wszystko jest aktualne</value>
@@ -20266,7 +20269,7 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
     <value>Przeszukaj Store</value>
   </data>
   <data name="Store.Page.SearchPlaceholder" xml:space="preserve">
-    <value>Szukaj wtyczek i pakietów ikon…</value>
+    <value>Szukaj wtyczek, pakietów ikon i motywów…</value>
   </data>
   <data name="Store.Page.SearchResultsFor" xml:space="preserve">
     <value>Wyniki dla „{query}”</value>
@@ -20311,7 +20314,7 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
     <value>Ustawienia Store</value>
   </data>
   <data name="Store.Page.Subtitle" xml:space="preserve">
-    <value>Przeglądaj wtyczki i pakiety ikon z rejestru Macro Deck</value>
+    <value>Przeglądaj wtyczki, pakiety ikon i motywy z rejestru Macro Deck</value>
   </data>
   <data name="Store.Page.SupportedOnPlatform" xml:space="preserve">
     <value>Dostępne na tej platformie</value>
@@ -20614,6 +20617,10 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
   </data>
   <data name="Store.UninstallMessageProfileTemplate" xml:space="preserve">
     <value>Odinstalować „{name}”? Utworzony przez niego profil zostanie usunięty, wraz ze wszystkimi wprowadzonymi w nim zmianami.</value>
+    <comment>[name:string]</comment>
+  </data>
+  <data name="Store.UninstallMessageTheme" xml:space="preserve">
+    <value>Odinstalować „{name}”? Jeśli motyw jest używany, Macro Deck przełączy się na motyw domyślny.</value>
     <comment>[name:string]</comment>
   </data>
   <data name="Store.UninstallNotInstalled" xml:space="preserve">

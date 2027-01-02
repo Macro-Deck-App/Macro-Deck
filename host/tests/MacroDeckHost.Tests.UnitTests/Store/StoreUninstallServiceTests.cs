@@ -82,6 +82,7 @@ internal sealed class StoreUninstallServiceTests
 			_pluginInstaller,
 			_iconPackService,
 			_profileService,
+			null!,
 			_updateDetector,
 			_operationTracker,
 			_transport,

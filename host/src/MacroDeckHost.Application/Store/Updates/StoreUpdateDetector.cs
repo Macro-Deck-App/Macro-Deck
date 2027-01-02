@@ -91,7 +91,9 @@ public sealed class StoreUpdateDetector : IStoreUpdateDetector
 	{
 		foreach (var record in _installations.LoadAll())
 		{
-			if (record.Kind is not (StoreExtensionKind.Plugin or StoreExtensionKind.IconPack)
+			if (record.Kind is not (StoreExtensionKind.Plugin
+					or StoreExtensionKind.IconPack
+					or StoreExtensionKind.Theme)
 				|| !SameOrigin(record.Origin)
 				|| snapshot.Entries.Any(entry =>
 					entry.Kind == record.Kind

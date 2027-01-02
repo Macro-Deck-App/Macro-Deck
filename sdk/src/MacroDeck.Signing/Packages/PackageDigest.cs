@@ -5,9 +5,9 @@ using MacroDeck.Plugin.Packaging.Manifest;
 namespace MacroDeck.Signing.Packages;
 
 /// <summary>Dispatches canonical digest computation to the format that owns it: <see cref="PluginArtifactDigest"/>
-/// for a plugin (which needs the typed <see cref="PluginManifest"/> model), or <see cref="IconPackDigest"/>
-/// / <see cref="PortablePackageDigest"/> directly from the manifest's <see cref="JsonNode"/> for the three
-/// formats with no typed model in the SDK.</summary>
+/// for a plugin (which needs the typed <see cref="PluginManifest"/> model), or <see cref="IconPackDigest"/>,
+/// <see cref="ThemeDigest"/> or <see cref="PortablePackageDigest"/> directly from the manifest's
+/// <see cref="JsonNode"/> for the formats with no typed model in the SDK.</summary>
 internal static class PackageDigest
 {
 	public static PackageDigestResult Compute(
@@ -18,9 +18,12 @@ internal static class PackageDigest
 	{
 		if (format != SignablePackageFormat.Plugin)
 		{
-			return format == SignablePackageFormat.IconPack
-				? IconPackDigest.Compute(manifestNode)
-				: PortablePackageDigest.Compute(manifestNode);
+			return format switch
+			{
+				SignablePackageFormat.IconPack => IconPackDigest.Compute(manifestNode),
+				SignablePackageFormat.Theme => ThemeDigest.Compute(manifestNode),
+				_ => PortablePackageDigest.Compute(manifestNode)
+			};
 		}
 
 		if (!TryProbeIdAndVersion(manifestNode, out var id, out var version))
