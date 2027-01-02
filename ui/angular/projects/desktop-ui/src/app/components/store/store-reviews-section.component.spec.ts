@@ -6,7 +6,7 @@ import { Observable, Subject } from 'rxjs';
 
 import {
   AppStrings,
-  GetConnectSessionResponse,
+  GetAccountSessionResponse,
   GetStoreOwnReviewResponse,
   GetStoreRatingResponse,
   GetStoreReviewsResponse,
@@ -15,13 +15,13 @@ import {
 } from '@macro-deck/runtime';
 import { ApiService, LocalizationService, ToastService } from '@shared';
 import { provideLocalizationTesting } from '../../../testing/localization-test-support';
-import { ConnectAccountService } from '../../services/connect-account.service';
+import { AccountService } from '../../services/account.service';
 import { SettingsModalService } from '../../services/settings-modal.service';
 import { StoreRatingsService } from '../../services/store-ratings.service';
 import { ConfirmationModalComponent } from '../overlay/confirmation-modal/confirmation-modal.component';
 import { StoreReviewsSectionComponent } from './store-reviews-section.component';
 
-type SessionStatus = GetConnectSessionResponse['status'];
+type SessionStatus = GetAccountSessionResponse['status'];
 
 function review(overrides: Partial<StoreReviewBody> = {}): StoreReviewBody {
   return {
@@ -67,7 +67,7 @@ describe('StoreReviewsSectionComponent', () => {
   let api: jasmine.SpyObj<ApiService>;
   let settingsModal: jasmine.SpyObj<SettingsModalService>;
   let ratings: jasmine.SpyObj<StoreRatingsService>;
-  let session: ReturnType<typeof signal<GetConnectSessionResponse | null>>;
+  let session: ReturnType<typeof signal<GetAccountSessionResponse | null>>;
 
   beforeEach(() => {
     for (const key of Object.keys(localStorage).filter(key => key.startsWith('md.localization.'))) {
@@ -109,7 +109,7 @@ describe('StoreReviewsSectionComponent', () => {
     api.getOwnStoreReview.and.resolveTo(scenario.own ?? { state: 'Entitled', review: null });
     api.getStoreReviewAvatarUrl.and.callFake(path => `http://host${path}`);
 
-    session = signal<GetConnectSessionResponse | null>({ status: scenario.status ?? 'signedIn' } as GetConnectSessionResponse);
+    session = signal<GetAccountSessionResponse | null>({ status: scenario.status ?? 'signedIn' } as GetAccountSessionResponse);
     settingsModal = jasmine.createSpyObj<SettingsModalService>('SettingsModalService', ['open']);
     ratings = jasmine.createSpyObj<StoreRatingsService>('StoreRatingsService', ['invalidate']);
 
@@ -119,7 +119,7 @@ describe('StoreReviewsSectionComponent', () => {
         provideZonelessChangeDetection(),
         ...provideLocalizationTesting(),
         { provide: ApiService, useValue: api },
-        { provide: ConnectAccountService, useValue: { session } },
+        { provide: AccountService, useValue: { session } },
         { provide: SettingsModalService, useValue: settingsModal },
         { provide: StoreRatingsService, useValue: ratings },
       ],
@@ -217,7 +217,7 @@ describe('StoreReviewsSectionComponent', () => {
     expect(settingsModal.open).toHaveBeenCalledOnceWith('account');
   });
 
-  it('prompts for sign-in again when the Connect session needs reauthentication', async () => {
+  it('prompts for sign-in again when the account session needs reauthentication', async () => {
     await setup({ status: 'reauthenticationRequired', own: { state: 'SignedOut' } });
 
     expect(host().textContent).toContain(text(AppStrings.Store.Reviews.SignInPrompt));
@@ -340,7 +340,7 @@ describe('StoreReviewsSectionComponent', () => {
     body.dispatchEvent(new Event('input'));
     await settle();
 
-    session.set({ status: 'signedIn' } as GetConnectSessionResponse);
+    session.set({ status: 'signedIn' } as GetAccountSessionResponse);
     await settle();
 
     expect(api.getOwnStoreReview).toHaveBeenCalledTimes(2);

@@ -4,9 +4,9 @@ import { By } from '@angular/platform-browser';
 import { ActivatedRoute, Navigation, ParamMap, Router, convertToParamMap } from '@angular/router';
 import { BehaviorSubject, Observable, Subject } from 'rxjs';
 
-import { AppStrings, GetConnectSessionResponse, GetStoreCatalogResponse, StoreCatalogItemBody, StoreCategoryBody } from '@macro-deck/runtime';
+import { AppStrings, GetAccountSessionResponse, GetStoreCatalogResponse, StoreCatalogItemBody, StoreCategoryBody } from '@macro-deck/runtime';
 import { ApiService, LocalizationService, ToastService } from '@shared';
-import { ConnectAccountService } from '../../../services/connect-account.service';
+import { AccountService } from '../../../services/account.service';
 import { PluginRuntimeService } from '../../../services/plugin-runtime.service';
 import { SelectComponent } from '../../forms/select/select.component';
 import { StoreExtensionCardComponent } from '../../store/store-extension-card.component';
@@ -58,7 +58,7 @@ describe('StorePageComponent', () => {
   let routerSpy: jasmine.SpyObj<Router>;
   let notifications: Map<string, Subject<unknown>>;
   let catalog: Catalog;
-  let account: { isSignedIn: WritableSignal<boolean>; session: WritableSignal<GetConnectSessionResponse | null> };
+  let account: { isSignedIn: WritableSignal<boolean>; session: WritableSignal<GetAccountSessionResponse | null> };
 
   function push(method: string, payload: unknown): void {
     notifications.get(method)?.next(payload);
@@ -181,7 +181,7 @@ describe('StorePageComponent', () => {
       providers: [
         provideZonelessChangeDetection(),
         { provide: ApiService, useValue: api },
-        { provide: ConnectAccountService, useValue: account },
+        { provide: AccountService, useValue: account },
         { provide: PluginRuntimeService, useValue: { plugins: signal([]) } },
         { provide: Router, useValue: routerSpy },
         {

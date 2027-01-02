@@ -1,4 +1,4 @@
-using MacroDeckHost.Application.Connect;
+using MacroDeckHost.Application.Accounts;
 using MacroDeckHost.Application.Store.Reviews;
 using ILogger = Serilog.ILogger;
 
@@ -16,7 +16,7 @@ public sealed class StoreReviewAvatarProxy : IStoreReviewAvatarProxy, IDisposabl
 
 	private readonly HttpClient _http;
 	private readonly bool _ownsClient;
-	private readonly ConnectEndpoints _endpoints;
+	private readonly AccountEndpoints _endpoints;
 	private readonly TimeProvider _timeProvider;
 	private readonly ILogger _logger;
 	private readonly Lock _sync = new();
@@ -29,7 +29,7 @@ public sealed class StoreReviewAvatarProxy : IStoreReviewAvatarProxy, IDisposabl
 
 	public StoreReviewAvatarProxy(
 		IHttpClientFactory httpClientFactory,
-		ConnectEndpoints endpoints,
+		AccountEndpoints endpoints,
 		TimeProvider timeProvider,
 		ILogger logger)
 		: this(httpClientFactory.CreateClient(HttpClientName), false, endpoints, timeProvider, logger)
@@ -38,7 +38,7 @@ public sealed class StoreReviewAvatarProxy : IStoreReviewAvatarProxy, IDisposabl
 
 	internal StoreReviewAvatarProxy(
 		HttpMessageHandler handler,
-		ConnectEndpoints endpoints,
+		AccountEndpoints endpoints,
 		TimeProvider timeProvider,
 		ILogger logger)
 		: this(new HttpClient(handler, false), true, endpoints, timeProvider, logger)
@@ -48,7 +48,7 @@ public sealed class StoreReviewAvatarProxy : IStoreReviewAvatarProxy, IDisposabl
 	private StoreReviewAvatarProxy(
 		HttpClient http,
 		bool ownsClient,
-		ConnectEndpoints endpoints,
+		AccountEndpoints endpoints,
 		TimeProvider timeProvider,
 		ILogger logger)
 	{
@@ -69,7 +69,7 @@ public sealed class StoreReviewAvatarProxy : IStoreReviewAvatarProxy, IDisposabl
 
 	public async Task<StoreReviewAvatar?> Fetch(string? sourceUrl, CancellationToken cancellationToken)
 	{
-		if (!ConnectAssetUrls.IsTrusted(_endpoints, sourceUrl))
+		if (!AccountAssetUrls.IsTrusted(_endpoints, sourceUrl))
 		{
 			return null;
 		}

@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { AppStrings } from '@macro-deck/runtime';
 import { LocalizationService } from '@shared';
-import { ConnectAccountService } from '../../services/connect-account.service';
+import { AccountService } from '../../services/account.service';
 import { StoreUpdatesService } from '../../services/store-updates.service';
 import { provideLocalizationTesting } from '../../../testing/localization-test-support';
 import { StoreViewSwitcherComponent } from './store-view-switcher.component';
@@ -24,7 +24,7 @@ describe('StoreViewSwitcherComponent', () => {
         provideZonelessChangeDetection(),
         provideLocalizationTesting(),
         { provide: Router, useValue: router },
-        { provide: ConnectAccountService, useValue: { isSignedIn } },
+        { provide: AccountService, useValue: { isSignedIn } },
         { provide: StoreUpdatesService, useValue: { count: updateCount } },
       ],
     });

@@ -1,5 +1,5 @@
 using System.Collections.Concurrent;
-using MacroDeckHost.Application.Connect;
+using MacroDeckHost.Application.Accounts;
 using MacroDeckHost.Application.Store.Model;
 using MacroDeckHost.Application.Ui.Transport.Messages.Store;
 
@@ -84,9 +84,9 @@ public sealed class StoreReviewService : IStoreReviewService
 
 	private readonly IStorePlatformClient _platform;
 	private readonly IStoreOfficialPackages _packages;
-	private readonly IConnectSessionService _session;
+	private readonly IAccountSessionService _session;
 	private readonly StorePlatformOptions _options;
-	private readonly ConnectEndpoints _endpoints;
+	private readonly AccountEndpoints _endpoints;
 	private readonly TimeProvider _timeProvider;
 	private readonly ConcurrentDictionary<string, CachedRating> _ratings = new(StringComparer.Ordinal);
 	private long _ratingsUnavailableUntilTicks;
@@ -98,9 +98,9 @@ public sealed class StoreReviewService : IStoreReviewService
 	public StoreReviewService(
 		IStorePlatformClient platform,
 		IStoreOfficialPackages packages,
-		IConnectSessionService session,
+		IAccountSessionService session,
 		StorePlatformOptions options,
-		ConnectEndpoints endpoints,
+		AccountEndpoints endpoints,
 		TimeProvider timeProvider)
 	{
 		_platform = platform;
@@ -324,7 +324,7 @@ public sealed class StoreReviewService : IStoreReviewService
 			return new GetStoreOwnReviewResponse { State = StoreReviewComposeState.Unavailable };
 		}
 
-		if (_session.Current.Status != ConnectAccountStatus.SignedIn)
+		if (_session.Current.Status != AccountStatus.SignedIn)
 		{
 			return new GetStoreOwnReviewResponse { State = StoreReviewComposeState.SignedOut };
 		}
@@ -361,7 +361,7 @@ public sealed class StoreReviewService : IStoreReviewService
 			return Failure(StorePlatformResult.Fail<bool>(StorePlatformFailure.NotFound));
 		}
 
-		if (_session.Current.Status != ConnectAccountStatus.SignedIn)
+		if (_session.Current.Status != AccountStatus.SignedIn)
 		{
 			return Failure(StorePlatformResult.Fail<bool>(StorePlatformFailure.SignInRequired));
 		}
@@ -424,7 +424,7 @@ public sealed class StoreReviewService : IStoreReviewService
 			return Failure(StorePlatformResult.Fail<bool>(StorePlatformFailure.NotFound));
 		}
 
-		if (_session.Current.Status != ConnectAccountStatus.SignedIn)
+		if (_session.Current.Status != AccountStatus.SignedIn)
 		{
 			return Failure(StorePlatformResult.Fail<bool>(StorePlatformFailure.SignInRequired));
 		}
@@ -561,9 +561,9 @@ public sealed class StoreReviewService : IStoreReviewService
 
 		switch (_session.Current.Status)
 		{
-			case ConnectAccountStatus.Suspended:
+			case AccountStatus.Suspended:
 				return Refuse(StorePlatformFailure.AccountSuspended);
-			case not ConnectAccountStatus.SignedIn:
+			case not AccountStatus.SignedIn:
 				return Refuse(StorePlatformFailure.SignInRequired);
 		}
 
@@ -657,7 +657,7 @@ public sealed class StoreReviewService : IStoreReviewService
 			Title = review.Title,
 			Body = review.Body,
 			AuthorDisplayName = review.Author.DisplayName,
-			AuthorAvatarUrl = ConnectAssetUrls.IsTrusted(_endpoints, review.Author.AvatarUrl)
+			AuthorAvatarUrl = AccountAssetUrls.IsTrusted(_endpoints, review.Author.AvatarUrl)
 				? $"{AvatarRoute}?src={Uri.EscapeDataString(review.Author.AvatarUrl!)}"
 				: null,
 			CreatedAt = review.CreatedAt,

@@ -30,11 +30,11 @@
         <shared-avatar
           class="settings-modal__account-avatar"
           size="sm"
-          [src]="connect.avatarUrl()"
+          [src]="accountService.avatarUrl()"
           [name]="accountName()" />
         <span class="settings-modal__account-info">
           <span class="settings-modal__account-name">{{ accountName() }}</span>
-          <span class="settings-modal__account-status">{{ connect.statusLabel() }}</span>
+          <span class="settings-modal__account-status">{{ accountService.statusLabel() }}</span>
         </span>
       </button>
       <shared-settings-nav

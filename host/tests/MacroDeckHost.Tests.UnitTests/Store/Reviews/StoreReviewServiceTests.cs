@@ -1,8 +1,8 @@
-using MacroDeckHost.Application.Connect;
+using MacroDeckHost.Application.Accounts;
 using MacroDeckHost.Application.Store.Model;
 using MacroDeckHost.Application.Store.Reviews;
 using MacroDeckHost.Application.Ui.Transport.Messages.Store;
-using MacroDeckHost.Tests.UnitTests.Connect;
+using MacroDeckHost.Tests.UnitTests.Accounts;
 using MacroDeckHost.Tests.UnitTests.Delegation;
 
 namespace MacroDeckHost.Tests.UnitTests.Store.Reviews;
@@ -14,7 +14,7 @@ internal sealed class StoreReviewServiceTests
 
 	private FakeStorePlatformClient _platform = null!;
 	private FakeStoreOfficialPackages _packages = null!;
-	private FakeConnectSessionService _session = null!;
+	private FakeAccountSessionService _session = null!;
 	private FakeTimeProvider _time = null!;
 	private StoreReviewService _service = null!;
 
@@ -24,13 +24,13 @@ internal sealed class StoreReviewServiceTests
 		_platform = new FakeStorePlatformClient();
 		_packages = new FakeStoreOfficialPackages();
 		_packages.Listed.Add(PackageId);
-		_session = new FakeConnectSessionService { Current = FakeConnectSessionService.SignedIn(null) };
+		_session = new FakeAccountSessionService { Current = FakeAccountSessionService.SignedIn(null) };
 		_time = new FakeTimeProvider();
 		_service = new StoreReviewService(_platform,
 			_packages,
 			_session,
 			StorePlatformOptions.Default,
-			ConnectEndpoints.Production,
+			AccountEndpoints.Production,
 			_time);
 	}
 
@@ -250,7 +250,7 @@ internal sealed class StoreReviewServiceTests
 	[Test]
 	public async Task Signed_out_users_can_read_but_are_asked_to_sign_in_to_review()
 	{
-		_session.Current = ConnectSessionSnapshot.SignedOut;
+		_session.Current = AccountSessionSnapshot.SignedOut;
 		_platform.ReviewPage = new StorePlatformReviewPage([], 1, 20, 0, null, 0, 0);
 
 		var reviews = await _service.GetReviews(StoreExtensionKind.Plugin,
@@ -512,12 +512,12 @@ internal sealed class StoreReviewServiceTests
 	[Test]
 	public async Task A_report_needs_a_signed_in_account_that_is_not_suspended()
 	{
-		_session.Current = ConnectSessionSnapshot.SignedOut;
+		_session.Current = AccountSessionSnapshot.SignedOut;
 		var signedOut = await _service.ReportEntry(StoreExtensionKind.Plugin,
 			PackageId,
 			new ReportStoreContentRequest { Category = "Spam" },
 			CancellationToken.None);
-		_session.Current = FakeConnectSessionService.SignedIn(null) with { Status = ConnectAccountStatus.Suspended };
+		_session.Current = FakeAccountSessionService.SignedIn(null) with { Status = AccountStatus.Suspended };
 		var suspended = await _service.ReportReview(StoreExtensionKind.Plugin,
 			PackageId,
 			Guid.NewGuid(),

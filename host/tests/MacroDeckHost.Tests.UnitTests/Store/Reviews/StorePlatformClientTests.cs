@@ -1,10 +1,10 @@
 using System.Net;
 using System.Text;
 using System.Text.Json;
-using MacroDeckHost.Application.Connect;
+using MacroDeckHost.Application.Accounts;
 using MacroDeckHost.Application.Store.Reviews;
 using MacroDeckHost.Infrastructure.Store;
-using MacroDeckHost.Tests.UnitTests.Connect;
+using MacroDeckHost.Tests.UnitTests.Accounts;
 
 namespace MacroDeckHost.Tests.UnitTests.Store.Reviews;
 
@@ -21,7 +21,7 @@ internal sealed class StorePlatformClientTests
 	public void SetUp()
 	{
 		_handler = new RecordingHandler();
-		_session = new TokenSession { Current = FakeConnectSessionService.SignedIn(null) };
+		_session = new TokenSession { Current = FakeAccountSessionService.SignedIn(null) };
 		_client = new StorePlatformClient(_handler, _session, StorePlatformOptions.Default, Serilog.Core.Logger.None);
 	}
 
@@ -343,7 +343,7 @@ internal sealed class StorePlatformClientTests
 	[Test]
 	public async Task A_report_is_never_sent_while_signed_out()
 	{
-		_session.Current = ConnectSessionSnapshot.SignedOut;
+		_session.Current = AccountSessionSnapshot.SignedOut;
 
 		var result = await _client.ReportReview("com.acme.hue", Guid.NewGuid(), "Spam", null);
 
@@ -400,17 +400,17 @@ internal sealed class StorePlatformClientTests
 	[Test]
 	public async Task Account_requests_are_never_sent_without_a_usable_session()
 	{
-		_session.Current = ConnectSessionSnapshot.SignedOut;
+		_session.Current = AccountSessionSnapshot.SignedOut;
 		var signedOut = await _client.GetEntitlements(["com.acme.hue"]);
 
-		_session.Current = FakeConnectSessionService.SignedIn(null);
-		_session.Failure = new ConnectAuthRejectedException("revoked");
+		_session.Current = FakeAccountSessionService.SignedIn(null);
+		_session.Failure = new AccountAuthRejectedException("revoked");
 		var rejected = await _client.ClaimEntitlements(["com.acme.hue"]);
 
-		_session.Failure = new ConnectAuthTransientException("offline");
+		_session.Failure = new AccountAuthTransientException("offline");
 		var transient = await _client.DeleteOwnReview("com.acme.hue");
 
-		_session.Failure = new ConnectAccountSuspendedException("suspended");
+		_session.Failure = new AccountSuspendedException("suspended");
 		var suspended = await _client.PutOwnReview("com.acme.hue", 5, null, null);
 
 		Assert.Multiple(() =>
@@ -556,7 +556,7 @@ internal sealed class StorePlatformClientTests
 		});
 
 		var link = await _client.GetTestBuildDownload("com.acme.hue", buildId);
-		_session.Current = ConnectSessionSnapshot.SignedOut;
+		_session.Current = AccountSessionSnapshot.SignedOut;
 		var signedOut = await _client.GetTestBuildDownload("com.acme.hue", buildId);
 
 		Assert.Multiple(() =>
@@ -609,20 +609,20 @@ internal sealed class StorePlatformClientTests
 		}
 	}
 
-	private sealed class TokenSession : IConnectSessionService
+	private sealed class TokenSession : IAccountSessionService
 	{
-		public ConnectSessionSnapshot Current { get; set; } = ConnectSessionSnapshot.SignedOut;
+		public AccountSessionSnapshot Current { get; set; } = AccountSessionSnapshot.SignedOut;
 
 		public Exception? Failure { get; set; }
 
-		public event EventHandler<ConnectSessionSnapshot>? SessionChanged;
+		public event EventHandler<AccountSessionSnapshot>? SessionChanged;
 
 		public Task Initialize(CancellationToken cancellationToken = default)
 		{
 			return Task.CompletedTask;
 		}
 
-		public Task<ConnectSignInStart> StartSignIn(CancellationToken cancellationToken = default)
+		public Task<AccountSignInStart> StartSignIn(CancellationToken cancellationToken = default)
 		{
 			throw new NotSupportedException();
 		}
@@ -634,7 +634,7 @@ internal sealed class StorePlatformClientTests
 
 		public Task SignOut(CancellationToken cancellationToken = default)
 		{
-			SessionChanged?.Invoke(this, ConnectSessionSnapshot.SignedOut);
+			SessionChanged?.Invoke(this, AccountSessionSnapshot.SignedOut);
 			return Task.CompletedTask;
 		}
 

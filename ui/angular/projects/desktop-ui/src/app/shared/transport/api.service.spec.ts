@@ -436,6 +436,23 @@ describe('ApiService', () => {
       api.disconnect();
     });
 
+    it('reports an account session change sent under the wire name of the host', async () => {
+      acceptTickets();
+      const api = configure(async () => 'http://localhost:5191');
+      let changes = 0;
+      api.onAccountSessionChanged().subscribe(() => changes++);
+      api.connect();
+      await flushMicrotasks();
+      await completeUiSocket(FakeWebSocket.instances[0]);
+
+      FakeWebSocket.instances[0].receive({
+        protocolVersion: 1, kind: 'message', type: 'ConnectSessionChangedNotification', payload: {},
+      });
+
+      expect(changes).toBe(1);
+      api.disconnect();
+    });
+
     it('reconnects once two seconds after a connected socket closes', async () => {
       jasmine.clock().install();
       try {

@@ -1,5 +1,5 @@
 using System.Net;
-using MacroDeckHost.Application.Connect;
+using MacroDeckHost.Application.Accounts;
 using MacroDeckHost.Infrastructure.Store;
 using MacroDeckHost.Tests.UnitTests.Http;
 
@@ -16,7 +16,7 @@ internal sealed class StoreReviewAvatarProxyTests
 	public async Task A_trusted_raster_avatar_is_served_with_the_type_its_bytes_have()
 	{
 		using var proxy = new StoreReviewAvatarProxy(new FakeHttpMessageHandler(_png, contentType: "text/html"),
-			ConnectEndpoints.Production,
+			AccountEndpoints.Production,
 			TimeProvider.System,
 			Serilog.Core.Logger.None);
 
@@ -37,7 +37,7 @@ internal sealed class StoreReviewAvatarProxyTests
 	{
 		var handler = new CountingHandler(_png);
 		using var proxy = new StoreReviewAvatarProxy(handler,
-			ConnectEndpoints.Production,
+			AccountEndpoints.Production,
 			TimeProvider.System,
 			Serilog.Core.Logger.None);
 
@@ -56,7 +56,7 @@ internal sealed class StoreReviewAvatarProxyTests
 		using var proxy = new StoreReviewAvatarProxy(new FakeHttpMessageHandler(
 				"<svg xmlns=\"http://www.w3.org/2000/svg\"><script/></svg>"u8.ToArray(),
 				contentType: "image/png"),
-			ConnectEndpoints.Production,
+			AccountEndpoints.Production,
 			TimeProvider.System,
 			Serilog.Core.Logger.None);
 
@@ -68,7 +68,7 @@ internal sealed class StoreReviewAvatarProxyTests
 	{
 		using var proxy = new StoreReviewAvatarProxy(new FakeHttpMessageHandler(status: HttpStatusCode.Redirect,
 				headers: [("Location", "https://tracker.example/pixel.png")]),
-			ConnectEndpoints.Production,
+			AccountEndpoints.Production,
 			TimeProvider.System,
 			Serilog.Core.Logger.None);
 

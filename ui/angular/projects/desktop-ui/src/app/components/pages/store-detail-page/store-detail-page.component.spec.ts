@@ -15,7 +15,7 @@ import {
   StoreVersionHistoryBody,
 } from '@macro-deck/runtime';
 import { ApiService, LocalizationService, ToastService } from '@shared';
-import { ConnectAccountService } from '../../../services/connect-account.service';
+import { AccountService } from '../../../services/account.service';
 import { IconPackService } from '../../../services/icon-pack.service';
 import { IntegrationService } from '../../../services/integration.service';
 import { PluginRuntimeService } from '../../../services/plugin-runtime.service';
@@ -168,7 +168,7 @@ describe('StoreDetailPageComponent', () => {
         { provide: PluginRuntimeService, useValue: { plugins: signal([]) } },
         { provide: IntegrationService, useValue: { integrations, loadIntegrations: async () => undefined } },
         { provide: IconPackService, useValue: { packs: iconPacks, loadPacks: async () => undefined } },
-        { provide: ConnectAccountService, useValue: { session: signal(null) } },
+        { provide: AccountService, useValue: { session: signal(null) } },
         { provide: Router, useValue: routerSpy },
         {
           provide: ActivatedRoute,

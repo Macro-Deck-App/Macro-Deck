@@ -28,8 +28,8 @@ using MacroDeckHost.Application.Calendar;
 using MacroDeckHost.Application.Email;
 using MacroDeckHost.Application.Caching;
 using MacroDeckHost.Application.Configuration;
-using MacroDeckHost.Application.Connect;
-using MacroDeckHost.Infrastructure.Connect;
+using MacroDeckHost.Application.Accounts;
+using MacroDeckHost.Infrastructure.Accounts;
 using MacroDeckHost.Application.Deck;
 using MacroDeckHost.Application.Devices;
 using MacroDeck.Sdk.Http;
@@ -902,38 +902,38 @@ public class Startup
 
 		services.AddSingleton(platformEnvironment);
 		services.AddSingleton(sp => sp.GetRequiredService<PlatformEnvironment>().Platform);
-		services.AddSingleton(sp => sp.GetRequiredService<PlatformEnvironment>().Connect);
+		services.AddSingleton(sp => sp.GetRequiredService<PlatformEnvironment>().Account);
 		services.AddTransient<PlatformAccessTokenHandler>();
 
-		services.AddHttpClient(ConnectIdentityClient.HttpClientName,
+		services.AddHttpClient(AccountIdentityClient.HttpClientName,
 				client =>
 				{
 				})
 			.ConfigureHttpClient(client => client.Timeout = TimeSpan.FromSeconds(15));
-		services.AddHttpClient(ConnectAvatarCache.HttpClientName)
+		services.AddHttpClient(AccountAvatarCache.HttpClientName)
 			.ConfigureHttpClient(client => client.Timeout = TimeSpan.FromSeconds(15))
 			.ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler { AllowAutoRedirect = false });
-		services.AddSingleton<IConnectIdentityClient, ConnectIdentityClient>();
-		services.AddSingleton<IConnectCredentialStore, SecretServiceConnectCredentialStore>();
-		services.AddSingleton<IConnectSuspensionFloor, ConnectSuspensionFloor>();
-		services.AddSingleton<ConnectTokenPersister>();
-		services.AddSingleton(sp => new ConnectSignInFlow(sp.GetRequiredService<IConnectIdentityClient>(),
-			sp.GetRequiredService<ConnectEndpoints>(),
+		services.AddSingleton<IAccountIdentityClient, AccountIdentityClient>();
+		services.AddSingleton<IAccountCredentialStore, SecretServiceAccountCredentialStore>();
+		services.AddSingleton<IAccountSuspensionFloor, AccountSuspensionFloor>();
+		services.AddSingleton<AccountTokenPersister>();
+		services.AddSingleton(sp => new AccountSignInFlow(sp.GetRequiredService<IAccountIdentityClient>(),
+			sp.GetRequiredService<AccountEndpoints>(),
 			sp.GetRequiredService<TimeProvider>(),
 			sp.GetRequiredService<Serilog.ILogger>()));
-		services.AddSingleton<IConnectSignInFlow>(sp => sp.GetRequiredService<ConnectSignInFlow>());
-		services.AddSingleton(sp => new ConnectSessionService(sp.GetRequiredService<IConnectIdentityClient>(),
-			sp.GetRequiredService<ConnectEndpoints>(),
-			sp.GetRequiredService<IConnectCredentialStore>(),
-			sp.GetRequiredService<ConnectTokenPersister>(),
-			sp.GetRequiredService<ConnectSignInFlow>(),
-			sp.GetRequiredService<IConnectSuspensionFloor>(),
+		services.AddSingleton<IAccountSignInFlow>(sp => sp.GetRequiredService<AccountSignInFlow>());
+		services.AddSingleton(sp => new AccountSessionService(sp.GetRequiredService<IAccountIdentityClient>(),
+			sp.GetRequiredService<AccountEndpoints>(),
+			sp.GetRequiredService<IAccountCredentialStore>(),
+			sp.GetRequiredService<AccountTokenPersister>(),
+			sp.GetRequiredService<AccountSignInFlow>(),
+			sp.GetRequiredService<IAccountSuspensionFloor>(),
 			sp.GetRequiredService<TimeProvider>(),
 			sp.GetRequiredService<Serilog.ILogger>()));
-		services.AddSingleton<IConnectSessionService>(sp => sp.GetRequiredService<ConnectSessionService>());
-		services.AddSingleton<IConnectAvatarCache, ConnectAvatarCache>();
-		services.AddHostedService<ConnectSessionBackgroundService>();
-		services.AddHostedService<Connect.ConnectSessionNotifier>();
+		services.AddSingleton<IAccountSessionService>(sp => sp.GetRequiredService<AccountSessionService>());
+		services.AddSingleton<IAccountAvatarCache, AccountAvatarCache>();
+		services.AddHostedService<AccountSessionBackgroundService>();
+		services.AddHostedService<Accounts.AccountSessionNotifier>();
 
 		AddPlatformHttpClient(services, StorePlatformClient.HttpClientName);
 		services.AddHttpClient(StoreReviewAvatarProxy.HttpClientName)

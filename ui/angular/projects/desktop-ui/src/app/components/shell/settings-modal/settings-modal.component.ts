@@ -7,7 +7,7 @@ import { LoadingStateComponent } from '../../feedback/loading-state/loading-stat
 import { TooltipDirective } from '../../overlay/tooltip/tooltip.directive';
 import { SettingsNavComponent } from '../../settings/settings-nav/settings-nav.component';
 import { NavItem, NavItemGroup } from '../../../domain/navigation.interface';
-import { ConnectAccountService } from '../../../services/connect-account.service';
+import { AccountService } from '../../../services/account.service';
 import { DeveloperModeService } from '../../../services/developer-mode.service';
 import { RestartNoticeService } from '../../../services/restart-notice.service';
 import { SettingsCategory, SettingsModalService } from '../../../services/settings-modal.service';
@@ -80,7 +80,7 @@ const PINNED_CATEGORY_LABEL_KEYS: Partial<Record<SettingsCategory, string>> = {
 export class SettingsModalComponent {
   private readonly settingsModal = inject(SettingsModalService);
   protected readonly restartNotice = inject(RestartNoticeService);
-  protected readonly connect = inject(ConnectAccountService);
+  protected readonly accountService = inject(AccountService);
   private readonly developerMode = inject(DeveloperModeService);
   private readonly router = inject(Router);
 
@@ -165,7 +165,7 @@ export class SettingsModalComponent {
   });
 
   readonly accountName = computed(() =>
-    this.connect.session()?.account?.displayName ?? this.localization.translateKey(AppStrings.Settings.Modal.AccountDefaultName));
+    this.accountService.session()?.account?.displayName ?? this.localization.translateKey(AppStrings.Settings.Modal.AccountDefaultName));
 
   constructor() {
     void this.restartNotice.refresh();

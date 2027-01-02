@@ -10,7 +10,7 @@ import {
   TranslatePipe,
   dismissModal,
 } from '@shared';
-import { ConnectAccountService } from '../../../../services/connect-account.service';
+import { AccountService } from '../../../../services/account.service';
 
 const RESULT_KEYS: Record<CompanionPromoCodeStatus, string> = {
   redeemed: AppStrings.Settings.License.Redeem.Result.Redeemed,
@@ -44,13 +44,13 @@ interface RedeemOutcome {
 export class PromoCodeModalComponent {
   private readonly api = inject(ApiService);
   private readonly localization = inject(LocalizationService);
-  private readonly connect = inject(ConnectAccountService);
+  private readonly accountService = inject(AccountService);
 
   readonly closed = output<void>();
 
   @ViewChild(ModalComponent) private modal?: ModalComponent;
 
-  readonly signedIn = this.connect.isSignedIn;
+  readonly signedIn = this.accountService.isSignedIn;
   readonly code = signal('');
   readonly redeeming = signal(false);
   readonly outcome = signal<RedeemOutcome | null>(null);

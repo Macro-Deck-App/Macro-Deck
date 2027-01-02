@@ -17,7 +17,7 @@ import {
   ToastService,
   TranslatePipe,
 } from '@shared';
-import { ConnectAccountService } from '../../services/connect-account.service';
+import { AccountService } from '../../services/account.service';
 
 export const STORE_REPORT_DETAIL_MAX = 1000;
 
@@ -55,7 +55,7 @@ const REASON_KEYS: Record<ReportReason, string> = {
 export class StoreReportDialogComponent {
   private readonly api = inject(ApiService);
   private readonly localization = inject(LocalizationService);
-  private readonly account = inject(ConnectAccountService);
+  private readonly account = inject(AccountService);
   private readonly toasts = inject(ToastService);
   private destroyed = false;
 

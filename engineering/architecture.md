@@ -91,7 +91,7 @@ missing, or any value is invalid or names a production host, the host logs a war
 for everything, so a production sign-in never reaches another Platform. Changing the issuer signs the
 account out; a separate data directory (`MACRO_DECK_DATA_DIRECTORY`) keeps both sign-ins. Store packages
 always come from the configured registry, not from the Platform. The rules live in
-[`PlatformEnvironment`](../host/src/MacroDeckHost.Application/Connect/PlatformEnvironment.cs).
+[`PlatformEnvironment`](../host/src/MacroDeckHost.Application/Accounts/PlatformEnvironment.cs).
 
 ## Background work
 

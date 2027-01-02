@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace MacroDeckHost.Infrastructure.Mcp;
 
-// Integration config entries, the Connect credential, the backup recovery key and any other preference
+// Integration config entries, the account credential, the backup recovery key and any other preference
 // hold secrets by id outside flows; a secret one of them names is never scrubbed for the MCP.
 public sealed class McpSecretHolders : IMcpSecretHolders
 {

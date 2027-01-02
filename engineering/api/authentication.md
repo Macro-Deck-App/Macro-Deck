@@ -117,7 +117,7 @@ copy of the data directory no longer carries the material that opens it. Where n
 available, and in a portable installation, the ring stays readable on disk and the host reports that
 state rather than implying protection it does not have. This is not specific to the account
 credential: the same key ring protects every secret in the installation, which is why the ring itself
-was protected rather than one credential moved into a keystore. `IConnectCredentialStore` remains a
+was protected rather than one credential moved into a keystore. `IAccountCredentialStore` remains a
 seam if a per-credential store is ever wanted. See
 [ADR 0047](../decisions/0047-secrets-backups-and-restore.md).
 

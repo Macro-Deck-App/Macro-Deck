@@ -103,18 +103,18 @@ describe('SettingsModalComponent', () => {
       'getBackupSettings',
       'getBackupRecoveryKeyState',
       'getBackupStatus',
-      'getConnectSession',
-      'getConnectAvatarUrl',
-      'onConnectSessionChanged',
+      'getAccountSession',
+      'getAccountAvatarUrl',
+      'onAccountSessionChanged',
       'getLocalization',
       'updateLocalizationSettings',
       'getMigrationSources',
     ]);
-    // ConnectAccountService reads this in a constructor effect, so every category in the modal
+    // AccountService reads this in a constructor effect, so every category in the modal
     // needs it - createSpyObj only stubs methods, never signal-valued properties.
     Object.defineProperty(api, 'connectionStateSignal', { value: signal('disconnected') });
     api.onNotification.and.returnValue(EMPTY);
-    api.onConnectSessionChanged.and.returnValue(EMPTY);
+    api.onAccountSessionChanged.and.returnValue(EMPTY);
     api.onAdbStateChanged.and.returnValue(EMPTY);
     api.getWebClientTargets.and.resolveTo([]);
     api.getBackups.and.resolveTo({ backups: [], retentionKeepLatest: 7, storageBytes: 0 });
@@ -161,7 +161,7 @@ describe('SettingsModalComponent', () => {
     api.getDeveloperSettings.and.resolveTo({ enabled: false });
     api.getStoreStatus.and.resolveTo({ developerMode: false } as Awaited<ReturnType<ApiService['getStoreStatus']>>);
     api.updateDeveloperSettings.and.resolveTo({ enabled: false });
-    api.getConnectSession.and.resolveTo({
+    api.getAccountSession.and.resolveTo({
       status: 'signedOut',
       connectivity: 'ok',
       offlineSince: null,
@@ -171,7 +171,7 @@ describe('SettingsModalComponent', () => {
       signInFailure: null,
       accountManagementUrl: 'https://accounts.macro-deck.app/',
     });
-    api.getConnectAvatarUrl.and.returnValue('http://localhost/api/connect/avatar');
+    api.getAccountAvatarUrl.and.returnValue('http://localhost/api/connect/avatar');
     api.getLocalization.and.resolveTo({
       culture: 'en', fallbackCulture: 'en', translations: {}, availableCultures: ['en'], followSystem: false,
     });

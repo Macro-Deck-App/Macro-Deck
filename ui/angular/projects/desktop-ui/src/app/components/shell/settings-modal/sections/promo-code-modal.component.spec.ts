@@ -3,7 +3,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { RedeemCompanionPromoCodeResponse } from '@macro-deck/runtime';
 import { ApiService } from '@shared';
 import { EMPTY } from 'rxjs';
-import { ConnectAccountService } from '../../../../services/connect-account.service';
+import { AccountService } from '../../../../services/account.service';
 import { PromoCodeModalComponent } from './promo-code-modal.component';
 
 describe('PromoCodeModalComponent', () => {
@@ -20,7 +20,7 @@ describe('PromoCodeModalComponent', () => {
       providers: [
         provideZonelessChangeDetection(),
         { provide: ApiService, useValue: api },
-        { provide: ConnectAccountService, useValue: { isSignedIn: signedIn } },
+        { provide: AccountService, useValue: { isSignedIn: signedIn } },
       ],
     }).compileComponents();
   });

@@ -3,6 +3,7 @@ import { BehaviorSubject, Subject, Observable, filter, map } from 'rxjs';
 import { ConnectionDiagnosticsService, ConnectionStep } from '../services/connection-diagnostics.service';
 import { HOST_URL_RESOLVER } from './host-url';
 import {
+  AccountSessionChangedNotification,
   ActiveNotificationsEvent,
   AdbStateChangedEvent,
   AdvanceWebClientTargetProvisioningRequest,
@@ -37,7 +38,6 @@ import {
   CommitRestoreResponse,
   CompleteUiModalRequest,
   CompleteUiModalResponse,
-  ConnectSessionChangedNotification,
   CopyWidgetStyleResponse,
   CreateAutomationRequest,
   CreateAutomationResponse,
@@ -117,6 +117,7 @@ import {
   GetSecretApprovalsResponse,
   GetAboutInfoResponse,
   GetThirdPartyNoticesResponse,
+  GetAccountSessionResponse,
   GetActionButtonStateOptionsRequest,
   GetActionButtonStateOptionsResponse,
   GetActionParameterOptionsRequest,
@@ -135,7 +136,6 @@ import {
   GetBackupStatusResponse,
   GetConfigEntriesResponse,
   GetConnectionInfoResponse,
-  GetConnectSessionResponse,
   GetDataDirectoryResponse,
   CompleteOnboardingResponse,
   CompanionLicenseStatus,
@@ -337,8 +337,8 @@ import {
   SetWidgetPinnedResponse,
   SetWidgetsPinnedRequest,
   SetWidgetsPinnedResponse,
+  StartAccountSignInResponse,
   StartConfigFlowResponse,
-  StartConnectSignInResponse,
   StoreCatalogSection,
   StoreExtensionKind,
   StoreOperationActionResponse,
@@ -2585,30 +2585,30 @@ export class ApiService {
     return this.onNotification<HostLockStateChangedEvent>('HostLockStateChangedEvent');
   }
 
-  // Macro Deck Connect (issue #524)
-  getConnectSession(): Promise<GetConnectSessionResponse> {
+  // Macro Deck account
+  getAccountSession(): Promise<GetAccountSessionResponse> {
     return this.http('GET', '/api/connect/session');
   }
 
   // The returned authorizeUrl must be opened in the system browser, never navigated to in-app.
-  startConnectSignIn(): Promise<StartConnectSignInResponse> {
+  startAccountSignIn(): Promise<StartAccountSignInResponse> {
     return this.http('POST', '/api/connect/signin/start');
   }
 
-  cancelConnectSignIn(): Promise<void> {
+  cancelAccountSignIn(): Promise<void> {
     return this.http('POST', '/api/connect/signin/cancel');
   }
 
-  signOutConnect(): Promise<void> {
+  signOutAccount(): Promise<void> {
     return this.http('POST', '/api/connect/signout');
   }
 
-  getConnectAvatarUrl(): string {
+  getAccountAvatarUrl(): string {
     return `${this.baseUrl}/api/connect/avatar`;
   }
 
-  onConnectSessionChanged(): Observable<ConnectSessionChangedNotification> {
-    return this.onNotification<ConnectSessionChangedNotification>('ConnectSessionChangedNotification');
+  onAccountSessionChanged(): Observable<AccountSessionChangedNotification> {
+    return this.onNotification<AccountSessionChangedNotification>('ConnectSessionChangedNotification');
   }
 
   getLogs(request: GetLogsRequest = {}): Promise<GetLogsResponse> {

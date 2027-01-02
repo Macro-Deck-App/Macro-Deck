@@ -5,8 +5,8 @@ Status: Accepted
 ## Context
 
 Macro Deck Account is the first cloud identity the application signs in to. It was called Macro Deck
-Connect at first, and internal names such as `IConnectSessionService` and the `connect.` preference keys
-come from that time.
+Connect at first. Names that are stored or sent, such as the `connect.` preference keys and the
+`/api/connect` routes, come from that time and stay as they are.
 
 Identity is a self-hosted ZITADEL instance (the platform's own OpenIddict server until issue #811). It
 registers Macro Deck 3 as a public OIDC client with no secret and issues short-lived access tokens
@@ -31,7 +31,7 @@ expire nor are single-use. Its `IOAuthSession` is also a public SDK contract wit
 
 ## Decision
 
-The session is owned by the host, exposed through one `IConnectSessionService`, and surfaced to
+The session is owned by the host, exposed through one `IAccountSessionService`, and surfaced to
 clients as a snapshot. Future cloud features consume that service rather than adding a second login.
 
 Sign-in runs the **device code grant** (RFC 8628). It carries no redirect URI at all, which is what
@@ -73,7 +73,7 @@ Rotation is persisted through a single serialized queue. A write that exceeds it
 queued rather than abandoned; abandoning a rotation mid-write is how a session is permanently lost.
 
 The refresh token is stored through `ISecretService`, which protects it with ASP.NET Data Protection.
-`IConnectCredentialStore` is a narrow seam so an OS-keychain implementation can replace it without
+`IAccountCredentialStore` is a narrow seam so an OS-keychain implementation can replace it without
 touching the flow.
 
 The whole account surface - reading the session and the avatar as much as signing in, cancelling and
@@ -99,7 +99,7 @@ running, but not after a restart.
 
 ## Consequences
 
-- Storage is only as strong as the Data Protection key ring. `IConnectCredentialStore` is a seam for
+- Storage is only as strong as the Data Protection key ring. `IAccountCredentialStore` is a seam for
   a per-credential keystore, but the key ring is the shared root of every secret in the installation,
   so protecting *it* is the better fix. That is what
   [ADR 0047](0047-secrets-backups-and-restore.md) does: the ring is wrapped by a key held in

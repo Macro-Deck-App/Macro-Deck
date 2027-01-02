@@ -75,16 +75,16 @@ public partial class AppPreferenceService : IAppPreferenceService
 	public const string BackupRecoveryKeyCreatedAtKey = "backups.recoveryKeyCreatedAt";
 	public const string BackupRecoveryKeyExportedAtKey = "backups.recoveryKeyExportedAt";
 
-	// Written and read only by the Connect credential store. Deliberately kept out of every backup
+	// Written and read only by the account credential store. Deliberately kept out of every backup
 	// archive (see BackupComponentGroups.PreferenceKeyDenyPrefixes and BackupSnapshotSource) so a cloud
 	// credential never travels inside one.
-	public const string ConnectCredentialSecretIdKey = "connect.credentialSecretId";
-	public const string ConnectCredentialSubjectKey = "connect.credentialSubject";
-	public const string ConnectCredentialCachedDisplayNameKey = "connect.credentialCachedDisplayName";
-	public const string ConnectCredentialCachedPictureUrlKey = "connect.credentialCachedPictureUrl";
-	public const string ConnectCredentialIssuedAtKey = "connect.credentialIssuedAt";
-	public const string ConnectCredentialIssuerKey = "connect.credentialIssuer";
-	public const string ConnectSuspensionRetryNotBeforeKey = "connect.suspensionRetryNotBefore";
+	public const string AccountCredentialSecretIdKey = "connect.credentialSecretId";
+	public const string AccountCredentialSubjectKey = "connect.credentialSubject";
+	public const string AccountCredentialCachedDisplayNameKey = "connect.credentialCachedDisplayName";
+	public const string AccountCredentialCachedPictureUrlKey = "connect.credentialCachedPictureUrl";
+	public const string AccountCredentialIssuedAtKey = "connect.credentialIssuedAt";
+	public const string AccountCredentialIssuerKey = "connect.credentialIssuer";
+	public const string AccountSuspensionRetryNotBeforeKey = "connect.suspensionRetryNotBefore";
 
 	// The key id the user last made or kept, never the key. It stays out of a restore, so a key the restore
 	// brought back shows up as a different one.

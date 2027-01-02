@@ -6,8 +6,8 @@ using System.Text.Json;
 using MacroDeckHost.Application.Licensing;
 using MacroDeckHost.Application.Store.Reviews;
 using MacroDeckHost.Infrastructure.Licensing;
+using MacroDeckHost.Tests.UnitTests.Accounts;
 using MacroDeckHost.Tests.UnitTests.Companion;
-using MacroDeckHost.Tests.UnitTests.Connect;
 using Serilog;
 
 namespace MacroDeckHost.Tests.UnitTests.Licensing;
@@ -61,7 +61,7 @@ internal sealed class PlatformLicenseAccountClientTests
 	public async Task A_signed_out_host_sends_nothing()
 	{
 		var handler = new ScriptedHandler(_ => Json(HttpStatusCode.OK, """{ "license": null, "revision": 0 }"""));
-		var session = new FakeConnectSessionService();
+		var session = new FakeAccountSessionService();
 		using var client =
 			new PlatformLicenseAccountClient(handler, _options, session, new LoggerConfiguration().CreateLogger());
 
@@ -157,7 +157,7 @@ internal sealed class PlatformLicenseAccountClientTests
 		var handler = new ScriptedHandler(_ => Json(HttpStatusCode.OK, "{}"));
 		using var client = new PlatformLicenseAccountClient(handler,
 			_options,
-			new FakeConnectSessionService(),
+			new FakeAccountSessionService(),
 			new LoggerConfiguration().CreateLogger());
 
 		var result = await client.RedeemPromoCodeAsync("ABCD", CancellationToken.None);
@@ -257,7 +257,7 @@ internal sealed class PlatformLicenseAccountClientTests
 	private static PlatformLicenseAccountClient Client(ScriptedHandler handler, out CompanionHarness.CapturingSink sink)
 	{
 		sink = new CompanionHarness.CapturingSink();
-		var session = new FakeConnectSessionService { Current = FakeConnectSessionService.SignedIn(null) };
+		var session = new FakeAccountSessionService { Current = FakeAccountSessionService.SignedIn(null) };
 		return new PlatformLicenseAccountClient(handler,
 			_options,
 			session,

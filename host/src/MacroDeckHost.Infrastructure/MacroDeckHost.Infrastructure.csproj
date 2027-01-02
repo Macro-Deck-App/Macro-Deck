@@ -21,8 +21,6 @@
     </ItemGroup>
 
     <ItemGroup>
-      <!-- The Macro Deck Connect sign-in flow binds its own throwaway Kestrel listener for the OAuth
-           callback, so this layer needs the ASP.NET Core framework itself, not just abstractions. -->
       <FrameworkReference Include="Microsoft.AspNetCore.App" />
     </ItemGroup>
 

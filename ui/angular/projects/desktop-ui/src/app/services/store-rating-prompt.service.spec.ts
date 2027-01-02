@@ -4,7 +4,7 @@ import { EMPTY } from 'rxjs';
 import { GetStoreRatingPromptResponse, StoreOwnReviewWriteResponse, StoreRatingPromptCandidateBody } from '@macro-deck/runtime';
 import { ApiService } from '@shared';
 import { provideLocalizationTesting } from '../../testing/localization-test-support';
-import { ConnectAccountService } from './connect-account.service';
+import { AccountService } from './account.service';
 import {
   STORE_RATING_PROMPT_MAX_RETRIES,
   STORE_RATING_PROMPT_RECHECK_MS,
@@ -42,7 +42,7 @@ describe('StoreRatingPromptService', () => {
             putOwnStoreReview: putReview,
           },
         },
-        { provide: ConnectAccountService, useValue: { isSignedIn: signedIn } },
+        { provide: AccountService, useValue: { isSignedIn: signedIn } },
       ],
     });
   });

@@ -2,7 +2,7 @@ import { WritableSignal, provideZonelessChangeDetection, signal } from '@angular
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { CompanionLicenseStatus } from '@macro-deck/runtime';
 import { ApiService } from '@shared';
-import { ConnectAccountService } from '../../../../services/connect-account.service';
+import { AccountService } from '../../../../services/account.service';
 import { EMPTY, Subject } from 'rxjs';
 import { LicenseSettingsComponent } from './license-settings.component';
 
@@ -61,7 +61,7 @@ describe('LicenseSettingsComponent', () => {
       providers: [
         provideZonelessChangeDetection(),
         { provide: ApiService, useValue: api },
-        { provide: ConnectAccountService, useValue: { isSignedIn: signedIn } },
+        { provide: AccountService, useValue: { isSignedIn: signedIn } },
       ],
     }).compileComponents();
   });
