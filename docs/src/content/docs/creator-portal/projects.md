@@ -30,6 +30,7 @@ A Project starts as **Draft**. Nothing is public until a review is approved.
 | Author link | `https://github.com/example` |
 | Licence | `MIT` |
 | Tags | `utilities`, `home-automation` (up to ten) |
+| AI | `No AI`. Needed before you submit, unless the package declares it. A theme file can't, so a theme always needs it here |
 
 - **Save** stages the changes. They go live with your next approved submission.
 - A plugin's description, publisher and licence come from its `manifest.json`, so the portal only asks
@@ -38,12 +39,12 @@ A Project starts as **Draft**. Nothing is public until a review is approved.
 
 ## Images
 
-| Image | Plugin | Icon pack |
+| Image | Plugin | Icon pack or theme |
 | --- | --- | --- |
 | Icon | From `manifest.json`, added when you create a release | Uploaded under **Images** |
 | Screenshots | Up to ten | Up to ten |
 
-A Project cannot be submitted without an icon. New images wait for review like the listing text.
+A Project cannot be submitted without an icon and at least one screenshot. New images wait for review like the listing text.
 Reordering screenshots that were already approved takes effect immediately.
 
 ## Transfer a Project
