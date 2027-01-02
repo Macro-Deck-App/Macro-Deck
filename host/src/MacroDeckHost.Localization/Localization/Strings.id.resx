@@ -16864,7 +16864,7 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
     <value>Proses masuk tidak dapat diselesaikan.</value>
   </data>
   <data name="Settings.Account.SignInUnreachable" xml:space="preserve">
-    <value>Macro Deck Connect tidak dapat dijangkau saat masuk.</value>
+    <value>Layanan akun Macro Deck tidak dapat dijangkau saat masuk.</value>
   </data>
   <data name="Settings.Account.SignOut" xml:space="preserve">
     <value>Keluar</value>
@@ -19763,7 +19763,7 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
     <value>Ekstensi ini tidak mendukung platform ini.</value>
   </data>
   <data name="Store.Error.SignInRequired" xml:space="preserve">
-    <value>Masuk ke akun Macro Deck Connect Anda untuk memasang ini.</value>
+    <value>Masuk ke akun Macro Deck Anda untuk memasang ini.</value>
   </data>
   <data name="Store.Error.TestBuildUnavailable" xml:space="preserve">
     <value>Build uji ini tidak lagi tersedia.</value>
@@ -25268,10 +25268,10 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
     <value>Ulasan Anda</value>
   </data>
   <data name="Store.Reviews.SignInPrompt" xml:space="preserve">
-    <value>Masuk dengan Macro Deck Connect untuk memberi peringkat dan ulasan pada item ini.</value>
+    <value>Masuk ke akun Macro Deck Anda untuk memberi peringkat dan ulasan pada item ini.</value>
   </data>
   <data name="Store.Reviews.Suspended" xml:space="preserve">
-    <value>Akun Macro Deck Connect ditangguhkan, sehingga tidak dapat memberi peringkat atau ulasan pada item.</value>
+    <value>Akun Macro Deck ditangguhkan, sehingga tidak dapat memberi peringkat atau ulasan pada item.</value>
   </data>
   <data name="Store.Reviews.NotEntitled" xml:space="preserve">
     <value>Pasang item ini sebelum memberi peringkat. Hanya item yang sudah diunduh yang dapat diberi peringkat.</value>
@@ -25350,13 +25350,13 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
     <value>Ulasan harus terdiri dari 3 sampai 2000 karakter.</value>
   </data>
   <data name="Store.Reviews.Error.SignInRequired" xml:space="preserve">
-    <value>Masuk lagi dengan Macro Deck Connect untuk melanjutkan.</value>
+    <value>Masuk lagi ke akun Macro Deck Anda untuk melanjutkan.</value>
   </data>
   <data name="Store.Reviews.Error.DownloadRequired" xml:space="preserve">
     <value>Pasang item ini sebelum memberi peringkat.</value>
   </data>
   <data name="Store.Reviews.Error.AccountSuspended" xml:space="preserve">
-    <value>Akun Macro Deck Connect ditangguhkan.</value>
+    <value>Akun Macro Deck ditangguhkan.</value>
   </data>
   <data name="Store.Reviews.Error.Forbidden" xml:space="preserve">
     <value>Anda tidak diizinkan mengubah ulasan ini.</value>
@@ -25542,13 +25542,13 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
     <value>Masuk untuk melihat pengujian</value>
   </data>
   <data name="Store.Tests.SignInMessage" xml:space="preserve">
-    <value>Masuk lagi dengan Macro Deck Connect untuk melihat build yang Anda diundang untuk diuji.</value>
+    <value>Masuk lagi ke akun Macro Deck Anda untuk melihat build yang Anda diundang untuk diuji.</value>
   </data>
   <data name="Store.Tests.SuspendedHeading" xml:space="preserve">
     <value>Pengujian tidak tersedia</value>
   </data>
   <data name="Store.Tests.SuspendedMessage" xml:space="preserve">
-    <value>Akun Macro Deck Connect ditangguhkan.</value>
+    <value>Akun Macro Deck ditangguhkan.</value>
   </data>
   <data name="Store.Tests.UnavailableHeading" xml:space="preserve">
     <value>Pengujian tidak dapat dimuat</value>

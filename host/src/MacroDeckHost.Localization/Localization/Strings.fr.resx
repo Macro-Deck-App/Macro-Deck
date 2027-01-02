@@ -16863,7 +16863,7 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
     <value>La connexion n'a pas pu aboutir.</value>
   </data>
   <data name="Settings.Account.SignInUnreachable" xml:space="preserve">
-    <value>Macro Deck Connect était injoignable pendant la connexion.</value>
+    <value>Le service de compte Macro Deck était injoignable pendant la connexion.</value>
   </data>
   <data name="Settings.Account.SignOut" xml:space="preserve">
     <value>Se déconnecter</value>
@@ -19762,7 +19762,7 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
     <value>Cette extension ne prend pas en charge cette plateforme.</value>
   </data>
   <data name="Store.Error.SignInRequired" xml:space="preserve">
-    <value>Connecte-toi à ton compte Macro Deck Connect pour l'installer.</value>
+    <value>Connecte-toi à ton compte Macro Deck pour l'installer.</value>
   </data>
   <data name="Store.Error.TestBuildUnavailable" xml:space="preserve">
     <value>Cette build de test n'est plus disponible.</value>
@@ -25246,10 +25246,10 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
     <value>Ton avis</value>
   </data>
   <data name="Store.Reviews.SignInPrompt" xml:space="preserve">
-    <value>Connecte-toi avec Macro Deck Connect pour noter cet élément et donner ton avis.</value>
+    <value>Connecte-toi à ton compte Macro Deck pour noter cet élément et donner ton avis.</value>
   </data>
   <data name="Store.Reviews.Suspended" xml:space="preserve">
-    <value>Ton compte Macro Deck Connect est suspendu, tu ne peux donc ni noter ni donner d'avis.</value>
+    <value>Ton compte Macro Deck est suspendu, tu ne peux donc ni noter ni donner d'avis.</value>
   </data>
   <data name="Store.Reviews.NotEntitled" xml:space="preserve">
     <value>Installe cet élément avant de le noter. Seuls les éléments téléchargés peuvent être notés.</value>
@@ -25328,13 +25328,13 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
     <value>L'avis doit contenir entre 3 et 2000 caractères.</value>
   </data>
   <data name="Store.Reviews.Error.SignInRequired" xml:space="preserve">
-    <value>Reconnecte-toi avec Macro Deck Connect pour continuer.</value>
+    <value>Reconnecte-toi à ton compte Macro Deck pour continuer.</value>
   </data>
   <data name="Store.Reviews.Error.DownloadRequired" xml:space="preserve">
     <value>Installe cet élément avant de le noter.</value>
   </data>
   <data name="Store.Reviews.Error.AccountSuspended" xml:space="preserve">
-    <value>Ton compte Macro Deck Connect est suspendu.</value>
+    <value>Ton compte Macro Deck est suspendu.</value>
   </data>
   <data name="Store.Reviews.Error.Forbidden" xml:space="preserve">
     <value>Tu n'as pas le droit de modifier cet avis.</value>
@@ -25520,13 +25520,13 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
     <value>Connecte-toi pour voir tes tests</value>
   </data>
   <data name="Store.Tests.SignInMessage" xml:space="preserve">
-    <value>Reconnecte-toi avec Macro Deck Connect pour voir les builds que tu as été invité à tester.</value>
+    <value>Reconnecte-toi à ton compte Macro Deck pour voir les builds que tu as été invité à tester.</value>
   </data>
   <data name="Store.Tests.SuspendedHeading" xml:space="preserve">
     <value>Les tests ne sont pas disponibles</value>
   </data>
   <data name="Store.Tests.SuspendedMessage" xml:space="preserve">
-    <value>Ton compte Macro Deck Connect est suspendu.</value>
+    <value>Ton compte Macro Deck est suspendu.</value>
   </data>
   <data name="Store.Tests.UnavailableHeading" xml:space="preserve">
     <value>Impossible de charger les tests</value>

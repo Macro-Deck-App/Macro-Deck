@@ -16864,7 +16864,7 @@ Macro Deck установлен из репозитория APT, поэтому 
     <value>Не удалось завершить вход.</value>
   </data>
   <data name="Settings.Account.SignInUnreachable" xml:space="preserve">
-    <value>Не удалось связаться с Macro Deck Connect при входе.</value>
+    <value>Не удалось связаться со службой учётных записей Macro Deck при входе.</value>
   </data>
   <data name="Settings.Account.SignOut" xml:space="preserve">
     <value>Выйти</value>
@@ -19763,7 +19763,7 @@ Macro Deck установлен из репозитория APT, поэтому 
     <value>Это расширение не поддерживает эту платформу.</value>
   </data>
   <data name="Store.Error.SignInRequired" xml:space="preserve">
-    <value>Войдите в учётную запись Macro Deck Connect, чтобы установить это.</value>
+    <value>Войдите в учётную запись Macro Deck, чтобы установить это.</value>
   </data>
   <data name="Store.Error.TestBuildUnavailable" xml:space="preserve">
     <value>Эта тестовая сборка больше недоступна.</value>
@@ -25268,10 +25268,10 @@ Macro Deck установлен из репозитория APT, поэтому 
     <value>Ваш отзыв</value>
   </data>
   <data name="Store.Reviews.SignInPrompt" xml:space="preserve">
-    <value>Войдите в Macro Deck Connect, чтобы оценить этот элемент и оставить отзыв.</value>
+    <value>Войдите в учётную запись Macro Deck, чтобы оценить этот элемент и оставить отзыв.</value>
   </data>
   <data name="Store.Reviews.Suspended" xml:space="preserve">
-    <value>Ваша учётная запись Macro Deck Connect заблокирована, поэтому оценивать элементы и оставлять отзывы нельзя.</value>
+    <value>Ваша учётная запись Macro Deck заблокирована, поэтому оценивать элементы и оставлять отзывы нельзя.</value>
   </data>
   <data name="Store.Reviews.NotEntitled" xml:space="preserve">
     <value>Установите этот элемент, прежде чем его оценивать. Оценить можно только загруженные элементы.</value>
@@ -25350,13 +25350,13 @@ Macro Deck установлен из репозитория APT, поэтому 
     <value>Отзыв должен содержать от 3 до 2000 символов.</value>
   </data>
   <data name="Store.Reviews.Error.SignInRequired" xml:space="preserve">
-    <value>Войдите в Macro Deck Connect снова, чтобы продолжить.</value>
+    <value>Войдите в учётную запись Macro Deck снова, чтобы продолжить.</value>
   </data>
   <data name="Store.Reviews.Error.DownloadRequired" xml:space="preserve">
     <value>Установите этот элемент, прежде чем его оценивать.</value>
   </data>
   <data name="Store.Reviews.Error.AccountSuspended" xml:space="preserve">
-    <value>Ваша учётная запись Macro Deck Connect заблокирована.</value>
+    <value>Ваша учётная запись Macro Deck заблокирована.</value>
   </data>
   <data name="Store.Reviews.Error.Forbidden" xml:space="preserve">
     <value>Вам не разрешено изменять этот отзыв.</value>
@@ -25542,13 +25542,13 @@ Macro Deck установлен из репозитория APT, поэтому 
     <value>Войдите, чтобы увидеть ваши тесты</value>
   </data>
   <data name="Store.Tests.SignInMessage" xml:space="preserve">
-    <value>Войдите в Macro Deck Connect снова, чтобы увидеть сборки, для тестирования которых вас пригласили.</value>
+    <value>Войдите в учётную запись Macro Deck снова, чтобы увидеть сборки, для тестирования которых вас пригласили.</value>
   </data>
   <data name="Store.Tests.SuspendedHeading" xml:space="preserve">
     <value>Тесты недоступны</value>
   </data>
   <data name="Store.Tests.SuspendedMessage" xml:space="preserve">
-    <value>Ваша учётная запись Macro Deck Connect заблокирована.</value>
+    <value>Ваша учётная запись Macro Deck заблокирована.</value>
   </data>
   <data name="Store.Tests.UnavailableHeading" xml:space="preserve">
     <value>Не удалось загрузить тесты</value>

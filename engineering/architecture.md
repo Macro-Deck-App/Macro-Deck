@@ -59,7 +59,7 @@ Portable import/export formats are public/versioned contracts and remain indepen
 
 ## Cloud identity
 
-The Macro Deck Connect session is host-owned like any other durable state. Its contracts live in the
+The Macro Deck Account session is host-owned like any other durable state. Its contracts live in the
 Application layer, its OIDC client, credential store and refresh state machine in Infrastructure, and
 clients read a snapshot over REST and re-read it when the host says the state changed.
 
@@ -71,7 +71,7 @@ cached profile data, and refreshes in the background; an unreachable Identity ma
 offline and changes nothing else. See [ADR 0054](decisions/0054-connect-session-is-a-host-owned-refresh-credential.md).
 
 Store ratings, reviews and review entitlements come from the Macro Deck Platform API, and only for
-packages from the official registry. The host is the only Platform client: it attaches the Connect
+packages from the official registry. The host is the only Platform client: it attaches the account
 token, and it claims the entitlements for installed official packages whenever the account signs in
 and after each install. The desktop UI reads ratings through the host's REST API, separately from
 the catalog, so an unreachable Platform hides ratings without affecting browsing or installing.
@@ -82,7 +82,7 @@ variables:
 | Variable | Value |
 | --- | --- |
 | `MACRO_DECK_PLATFORM_URL` | Address of the Platform API |
-| `MACRO_DECK_CONNECT_ISSUER` | Issuer of Macro Deck Connect |
+| `MACRO_DECK_CONNECT_ISSUER` | Issuer of the Macro Deck Account sign-in |
 | `MACRO_DECK_CONNECT_CLIENT_ID` | Client ID of the host at that issuer |
 | `MACRO_DECK_PLATFORM_ACCESS_TOKEN` | Optional. Sent as a header with every request to that Platform, and nowhere else |
 

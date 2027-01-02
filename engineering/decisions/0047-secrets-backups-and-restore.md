@@ -4,7 +4,7 @@ Status: Accepted
 
 ## Context
 
-Every secret in an installation — integration credentials, OAuth tokens, the Connect refresh token — is
+Every secret in an installation — integration credentials, OAuth tokens, the account refresh token — is
 an ASP.NET Data Protection ciphertext in the `secret` table. The key that opens all of them is the Data
 Protection key ring under `<data>/keys/`. The auth signing key and the public listener's TLS private key
 are protected by that same ring without being `secret` rows, so the ring is the single root of the

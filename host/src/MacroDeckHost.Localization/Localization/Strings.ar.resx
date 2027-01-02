@@ -16864,7 +16864,7 @@
     <value>تعذّر إكمال تسجيل الدخول.</value>
   </data>
   <data name="Settings.Account.SignInUnreachable" xml:space="preserve">
-    <value>تعذّر الوصول إلى Macro Deck Connect أثناء تسجيل الدخول.</value>
+    <value>تعذّر الوصول إلى خدمة حساب Macro Deck أثناء تسجيل الدخول.</value>
   </data>
   <data name="Settings.Account.SignOut" xml:space="preserve">
     <value>تسجيل الخروج</value>
@@ -19763,7 +19763,7 @@
     <value>هذه الإضافة لا تدعم هذه المنصة.</value>
   </data>
   <data name="Store.Error.SignInRequired" xml:space="preserve">
-    <value>سجّل الدخول إلى حساب Macro Deck Connect لتثبيت هذا.</value>
+    <value>سجّل الدخول إلى حساب Macro Deck لتثبيت هذا.</value>
   </data>
   <data name="Store.Error.TestBuildUnavailable" xml:space="preserve">
     <value>لم تعد نسخة الاختبار هذه متاحة.</value>
@@ -25268,10 +25268,10 @@
     <value>مراجعتك</value>
   </data>
   <data name="Store.Reviews.SignInPrompt" xml:space="preserve">
-    <value>سجّل الدخول باستخدام Macro Deck Connect لتقييم هذا العنصر ومراجعته.</value>
+    <value>سجّل الدخول باستخدام حسابك في Macro Deck لتقييم هذا العنصر ومراجعته.</value>
   </data>
   <data name="Store.Reviews.Suspended" xml:space="preserve">
-    <value>حسابك في Macro Deck Connect موقوف، لذلك لا يمكنك تقييم العناصر أو مراجعتها.</value>
+    <value>حسابك في Macro Deck موقوف، لذلك لا يمكنك تقييم العناصر أو مراجعتها.</value>
   </data>
   <data name="Store.Reviews.NotEntitled" xml:space="preserve">
     <value>ثبّت هذا العنصر قبل تقييمه. يمكن تقييم العناصر التي نزّلتها فقط.</value>
@@ -25350,13 +25350,13 @@
     <value>يجب أن تكون المراجعة بين 3 و 2000 حرف.</value>
   </data>
   <data name="Store.Reviews.Error.SignInRequired" xml:space="preserve">
-    <value>سجّل الدخول باستخدام Macro Deck Connect مرة أخرى للمتابعة.</value>
+    <value>سجّل الدخول باستخدام حسابك في Macro Deck مرة أخرى للمتابعة.</value>
   </data>
   <data name="Store.Reviews.Error.DownloadRequired" xml:space="preserve">
     <value>ثبّت هذا العنصر قبل تقييمه.</value>
   </data>
   <data name="Store.Reviews.Error.AccountSuspended" xml:space="preserve">
-    <value>حسابك في Macro Deck Connect موقوف.</value>
+    <value>حسابك في Macro Deck موقوف.</value>
   </data>
   <data name="Store.Reviews.Error.Forbidden" xml:space="preserve">
     <value>غير مسموح لك بتغيير هذه المراجعة.</value>
@@ -25542,13 +25542,13 @@
     <value>سجّل الدخول لعرض اختباراتك</value>
   </data>
   <data name="Store.Tests.SignInMessage" xml:space="preserve">
-    <value>سجّل الدخول باستخدام Macro Deck Connect مرة أخرى لعرض الإصدارات التي دُعيت لاختبارها.</value>
+    <value>سجّل الدخول باستخدام حسابك في Macro Deck مرة أخرى لعرض الإصدارات التي دُعيت لاختبارها.</value>
   </data>
   <data name="Store.Tests.SuspendedHeading" xml:space="preserve">
     <value>الاختبارات غير متاحة</value>
   </data>
   <data name="Store.Tests.SuspendedMessage" xml:space="preserve">
-    <value>حسابك في Macro Deck Connect موقوف.</value>
+    <value>حسابك في Macro Deck موقوف.</value>
   </data>
   <data name="Store.Tests.UnavailableHeading" xml:space="preserve">
     <value>تعذّر تحميل الاختبارات</value>

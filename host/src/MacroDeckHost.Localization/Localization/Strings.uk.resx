@@ -16864,7 +16864,7 @@ Macro Deck встановлено з репозиторію APT, тож післ
     <value>Не вдалося завершити вхід.</value>
   </data>
   <data name="Settings.Account.SignInUnreachable" xml:space="preserve">
-    <value>Не вдалося звернутися до Macro Deck Connect під час входу.</value>
+    <value>Не вдалося звернутися до служби облікових записів Macro Deck під час входу.</value>
   </data>
   <data name="Settings.Account.SignOut" xml:space="preserve">
     <value>Вийти</value>
@@ -19763,7 +19763,7 @@ Macro Deck встановлено з репозиторію APT, тож післ
     <value>Це розширення не підтримує цю платформу.</value>
   </data>
   <data name="Store.Error.SignInRequired" xml:space="preserve">
-    <value>Увійдіть в обліковий запис Macro Deck Connect, щоб встановити це.</value>
+    <value>Увійдіть в обліковий запис Macro Deck, щоб встановити це.</value>
   </data>
   <data name="Store.Error.TestBuildUnavailable" xml:space="preserve">
     <value>Ця тестова збірка більше недоступна.</value>
@@ -25268,10 +25268,10 @@ Macro Deck встановлено з репозиторію APT, тож післ
     <value>Ваш відгук</value>
   </data>
   <data name="Store.Reviews.SignInPrompt" xml:space="preserve">
-    <value>Увійдіть за допомогою Macro Deck Connect, щоб оцінити цей елемент і залишити відгук.</value>
+    <value>Увійдіть в обліковий запис Macro Deck, щоб оцінити цей елемент і залишити відгук.</value>
   </data>
   <data name="Store.Reviews.Suspended" xml:space="preserve">
-    <value>Ваш обліковий запис Macro Deck Connect призупинено, тому ви не можете оцінювати елементи чи залишати відгуки.</value>
+    <value>Ваш обліковий запис Macro Deck призупинено, тому ви не можете оцінювати елементи чи залишати відгуки.</value>
   </data>
   <data name="Store.Reviews.NotEntitled" xml:space="preserve">
     <value>Перш ніж оцінювати елемент, встановіть його. Оцінювати можна лише завантажені елементи.</value>
@@ -25350,13 +25350,13 @@ Macro Deck встановлено з репозиторію APT, тож післ
     <value>Відгук має містити від 3 до 2000 символів.</value>
   </data>
   <data name="Store.Reviews.Error.SignInRequired" xml:space="preserve">
-    <value>Увійдіть за допомогою Macro Deck Connect ще раз, щоб продовжити.</value>
+    <value>Увійдіть в обліковий запис Macro Deck ще раз, щоб продовжити.</value>
   </data>
   <data name="Store.Reviews.Error.DownloadRequired" xml:space="preserve">
     <value>Перш ніж оцінювати, встановіть цей елемент.</value>
   </data>
   <data name="Store.Reviews.Error.AccountSuspended" xml:space="preserve">
-    <value>Ваш обліковий запис Macro Deck Connect призупинено.</value>
+    <value>Ваш обліковий запис Macro Deck призупинено.</value>
   </data>
   <data name="Store.Reviews.Error.Forbidden" xml:space="preserve">
     <value>Вам не дозволено змінювати цей відгук.</value>
@@ -25542,13 +25542,13 @@ Macro Deck встановлено з репозиторію APT, тож післ
     <value>Увійдіть, щоб побачити свої тести</value>
   </data>
   <data name="Store.Tests.SignInMessage" xml:space="preserve">
-    <value>Увійдіть за допомогою Macro Deck Connect ще раз, щоб побачити збірки, які вам запропонували протестувати.</value>
+    <value>Увійдіть в обліковий запис Macro Deck ще раз, щоб побачити збірки, які вам запропонували протестувати.</value>
   </data>
   <data name="Store.Tests.SuspendedHeading" xml:space="preserve">
     <value>Тести недоступні</value>
   </data>
   <data name="Store.Tests.SuspendedMessage" xml:space="preserve">
-    <value>Ваш обліковий запис Macro Deck Connect призупинено.</value>
+    <value>Ваш обліковий запис Macro Deck призупинено.</value>
   </data>
   <data name="Store.Tests.UnavailableHeading" xml:space="preserve">
     <value>Не вдалося завантажити тести</value>
