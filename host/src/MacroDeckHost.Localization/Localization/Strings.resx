@@ -16871,7 +16871,7 @@ This portable copy does not update itself. Download the portable ZIP from the Ma
     <value>The sign-in could not be completed.</value>
   </data>
   <data name="Settings.Account.SignInUnreachable" xml:space="preserve">
-    <value>Macro Deck Connect could not be reached while signing in.</value>
+    <value>The Macro Deck Account service could not be reached while signing in.</value>
   </data>
   <data name="Settings.Account.SignOut" xml:space="preserve">
     <value>Sign out</value>
@@ -19771,7 +19771,7 @@ This portable copy does not update itself. Download the portable ZIP from the Ma
     <value>This extension does not support this platform.</value>
   </data>
   <data name="Store.Error.SignInRequired" xml:space="preserve">
-    <value>Sign in to your Macro Deck Connect account to install this.</value>
+    <value>Sign in to your Macro Deck Account to install this.</value>
   </data>
   <data name="Store.Error.TestBuildUnavailable" xml:space="preserve">
     <value>This test build is no longer available.</value>
@@ -25279,10 +25279,10 @@ This portable copy does not update itself. Download the portable ZIP from the Ma
     <value>Your review</value>
   </data>
   <data name="Store.Reviews.SignInPrompt" xml:space="preserve">
-    <value>Sign in with Macro Deck Connect to rate and review this item.</value>
+    <value>Sign in with your Macro Deck Account to rate and review this item.</value>
   </data>
   <data name="Store.Reviews.Suspended" xml:space="preserve">
-    <value>Your Macro Deck Connect account is suspended, so you cannot rate or review items.</value>
+    <value>Your Macro Deck Account is suspended, so you cannot rate or review items.</value>
   </data>
   <data name="Store.Reviews.NotEntitled" xml:space="preserve">
     <value>Install this item before rating it. Only items you have downloaded can be rated.</value>
@@ -25361,13 +25361,13 @@ This portable copy does not update itself. Download the portable ZIP from the Ma
     <value>The review must be between 3 and 2000 characters long.</value>
   </data>
   <data name="Store.Reviews.Error.SignInRequired" xml:space="preserve">
-    <value>Sign in with Macro Deck Connect again to continue.</value>
+    <value>Sign in with your Macro Deck Account again to continue.</value>
   </data>
   <data name="Store.Reviews.Error.DownloadRequired" xml:space="preserve">
     <value>Install this item before rating it.</value>
   </data>
   <data name="Store.Reviews.Error.AccountSuspended" xml:space="preserve">
-    <value>Your Macro Deck Connect account is suspended.</value>
+    <value>Your Macro Deck Account is suspended.</value>
   </data>
   <data name="Store.Reviews.Error.Forbidden" xml:space="preserve">
     <value>You are not allowed to change this review.</value>
@@ -25553,13 +25553,13 @@ This portable copy does not update itself. Download the portable ZIP from the Ma
     <value>Sign in to see your tests</value>
   </data>
   <data name="Store.Tests.SignInMessage" xml:space="preserve">
-    <value>Sign in with Macro Deck Connect again to see the builds you were invited to test.</value>
+    <value>Sign in with your Macro Deck Account again to see the builds you were invited to test.</value>
   </data>
   <data name="Store.Tests.SuspendedHeading" xml:space="preserve">
     <value>Tests are not available</value>
   </data>
   <data name="Store.Tests.SuspendedMessage" xml:space="preserve">
-    <value>Your Macro Deck Connect account is suspended.</value>
+    <value>Your Macro Deck Account is suspended.</value>
   </data>
   <data name="Store.Tests.UnavailableHeading" xml:space="preserve">
     <value>Tests could not be loaded</value>

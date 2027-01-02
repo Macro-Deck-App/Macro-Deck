@@ -16864,7 +16864,7 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
     <value>サインインを完了できませんでした。</value>
   </data>
   <data name="Settings.Account.SignInUnreachable" xml:space="preserve">
-    <value>サインイン中に Macro Deck Connect に接続できませんでした。</value>
+    <value>サインイン中に Macro Deck アカウントサービスに接続できませんでした。</value>
   </data>
   <data name="Settings.Account.SignOut" xml:space="preserve">
     <value>サインアウト</value>
@@ -19763,7 +19763,7 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
     <value>この拡張機能はこのプラットフォームに対応していません。</value>
   </data>
   <data name="Store.Error.SignInRequired" xml:space="preserve">
-    <value>インストールするには、Macro Deck Connect アカウントにサインインしてください。</value>
+    <value>インストールするには、Macro Deck アカウントにサインインしてください。</value>
   </data>
   <data name="Store.Error.TestBuildUnavailable" xml:space="preserve">
     <value>このテストビルドは、もう利用できません。</value>
@@ -25268,10 +25268,10 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
     <value>あなたのレビュー</value>
   </data>
   <data name="Store.Reviews.SignInPrompt" xml:space="preserve">
-    <value>この項目を評価してレビューするには、Macro Deck Connect にサインインしてください。</value>
+    <value>この項目を評価してレビューするには、Macro Deck アカウントにサインインしてください。</value>
   </data>
   <data name="Store.Reviews.Suspended" xml:space="preserve">
-    <value>Macro Deck Connect アカウントが停止されているため、項目を評価・レビューできません。</value>
+    <value>Macro Deck アカウントが停止されているため、項目を評価・レビューできません。</value>
   </data>
   <data name="Store.Reviews.NotEntitled" xml:space="preserve">
     <value>評価する前に、この項目をインストールしてください。ダウンロードした項目のみ評価できます。</value>
@@ -25350,13 +25350,13 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
     <value>レビューは 3 文字以上 2000 文字以内で入力してください。</value>
   </data>
   <data name="Store.Reviews.Error.SignInRequired" xml:space="preserve">
-    <value>続行するには、Macro Deck Connect に再度サインインしてください。</value>
+    <value>続行するには、Macro Deck アカウントに再度サインインしてください。</value>
   </data>
   <data name="Store.Reviews.Error.DownloadRequired" xml:space="preserve">
     <value>評価する前に、この項目をインストールしてください。</value>
   </data>
   <data name="Store.Reviews.Error.AccountSuspended" xml:space="preserve">
-    <value>Macro Deck Connect アカウントが停止されています。</value>
+    <value>Macro Deck アカウントが停止されています。</value>
   </data>
   <data name="Store.Reviews.Error.Forbidden" xml:space="preserve">
     <value>このレビューを変更する権限がありません。</value>
@@ -25542,13 +25542,13 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
     <value>サインインしてテストを表示</value>
   </data>
   <data name="Store.Tests.SignInMessage" xml:space="preserve">
-    <value>テストに招待されたビルドを表示するには、Macro Deck Connect に再度サインインしてください。</value>
+    <value>テストに招待されたビルドを表示するには、Macro Deck アカウントに再度サインインしてください。</value>
   </data>
   <data name="Store.Tests.SuspendedHeading" xml:space="preserve">
     <value>テストは利用できません</value>
   </data>
   <data name="Store.Tests.SuspendedMessage" xml:space="preserve">
-    <value>Macro Deck Connect アカウントが停止されています。</value>
+    <value>Macro Deck アカウントが停止されています。</value>
   </data>
   <data name="Store.Tests.UnavailableHeading" xml:space="preserve">
     <value>テストを読み込めませんでした</value>

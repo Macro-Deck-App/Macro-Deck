@@ -37,7 +37,7 @@ license per user, not per device.
 **Platform client and developer mode.** `PlatformLicenseClient` posts a purchase proof to
 `api.macro-deck.app` (`POST api/v1/companion-licenses`). `google-play` and `app-store` proofs are sent, and
 `app-store-legacy` proofs of kind `appTransaction` (with `legacyKind`), which only the Macro Deck 2 app submits. The base URL can be redirected with `MACRO_DECK_PLATFORM_URL`,
-together with the Connect sign-in settings ([architecture](../architecture.md#cloud-identity)), in Development-channel builds only, for example to Platform mock mode or staging, which sign with `test-2026`.
+together with the account sign-in settings ([architecture](../architecture.md#cloud-identity)), in Development-channel builds only, for example to Platform mock mode or staging, which sign with `test-2026`.
 A promo code is redeemed in the desktop app: the host posts it to `POST api/v1/companion-licenses/promo-code` with the
 signed-in account's token and stores the returned `promo-code` license like any other. The host does not call it while a
 purchased license is stored, so a code is never spent without effect.
@@ -123,7 +123,7 @@ over. An upload the Platform answered without storing (conflict, refusal, unchan
 the account, the local license, the account revision and the account license stay the same. An upload refused
 as `license-revoked` drops the local license at once. Unexpected answers back off from 5 seconds to 5
 minutes; an upload refused because the account is suspended or unknown stops uploads for 30 minutes while
-the long poll goes on, and a session Connect itself reports as suspended stops the sync like a sign-out. A license newly
+the long poll goes on, and a session the sign-in itself reports as suspended stops the sync like a sign-out. A license newly
 stored from a Companion, a purchase proof or the account raises an informational user notification, one at a
 time (dedupe key `companionLicense.received`). The License page says when the license is saved to the
 account, or asks a signed-out owner to sign in.

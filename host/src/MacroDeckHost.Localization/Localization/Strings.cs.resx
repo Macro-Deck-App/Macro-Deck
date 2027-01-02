@@ -16863,7 +16863,7 @@ Tato přenosná kopie se neaktualizuje sama. Stáhněte přenosný ZIP z webu Ma
     <value>Přihlášení se nepodařilo dokončit.</value>
   </data>
   <data name="Settings.Account.SignInUnreachable" xml:space="preserve">
-    <value>Při přihlašování se nepodařilo spojit se s Macro Deck Connect.</value>
+    <value>Služba účtu Macro Deck nebyla při přihlašování dostupná.</value>
   </data>
   <data name="Settings.Account.SignOut" xml:space="preserve">
     <value>Odhlásit se</value>
@@ -19762,7 +19762,7 @@ Tato přenosná kopie se neaktualizuje sama. Stáhněte přenosný ZIP z webu Ma
     <value>Toto rozšíření tuto platformu nepodporuje.</value>
   </data>
   <data name="Store.Error.SignInRequired" xml:space="preserve">
-    <value>Pro instalaci je nutné se přihlásit k účtu Macro Deck Connect.</value>
+    <value>Pro instalaci je nutné se přihlásit k účtu Macro Deck.</value>
   </data>
   <data name="Store.Error.TestBuildUnavailable" xml:space="preserve">
     <value>Toto testovací sestavení již není k dispozici.</value>
@@ -25246,10 +25246,10 @@ Tato přenosná kopie se neaktualizuje sama. Stáhněte přenosný ZIP z webu Ma
     <value>Vlastní recenze</value>
   </data>
   <data name="Store.Reviews.SignInPrompt" xml:space="preserve">
-    <value>Pro hodnocení a recenzi této položky je nutné se přihlásit přes Macro Deck Connect.</value>
+    <value>Pro hodnocení a recenzi této položky je nutné se přihlásit k účtu Macro Deck.</value>
   </data>
   <data name="Store.Reviews.Suspended" xml:space="preserve">
-    <value>Účet Macro Deck Connect je pozastaven, hodnocení a recenze proto nejsou možné.</value>
+    <value>Účet Macro Deck je pozastaven, hodnocení a recenze proto nejsou možné.</value>
   </data>
   <data name="Store.Reviews.NotEntitled" xml:space="preserve">
     <value>Před hodnocením je nutné tuto položku nainstalovat. Hodnotit lze jen stažené položky.</value>
@@ -25328,13 +25328,13 @@ Tato přenosná kopie se neaktualizuje sama. Stáhněte přenosný ZIP z webu Ma
     <value>Recenze musí mít 3 až 2000 znaků.</value>
   </data>
   <data name="Store.Reviews.Error.SignInRequired" xml:space="preserve">
-    <value>Pro pokračování je nutné se znovu přihlásit přes Macro Deck Connect.</value>
+    <value>Pro pokračování je nutné se znovu přihlásit k účtu Macro Deck.</value>
   </data>
   <data name="Store.Reviews.Error.DownloadRequired" xml:space="preserve">
     <value>Před hodnocením je nutné tuto položku nainstalovat.</value>
   </data>
   <data name="Store.Reviews.Error.AccountSuspended" xml:space="preserve">
-    <value>Účet Macro Deck Connect je pozastaven.</value>
+    <value>Účet Macro Deck je pozastaven.</value>
   </data>
   <data name="Store.Reviews.Error.Forbidden" xml:space="preserve">
     <value>Chybí oprávnění ke změně této recenze.</value>
@@ -25520,13 +25520,13 @@ Tato přenosná kopie se neaktualizuje sama. Stáhněte přenosný ZIP z webu Ma
     <value>Pro zobrazení testů je nutné přihlášení</value>
   </data>
   <data name="Store.Tests.SignInMessage" xml:space="preserve">
-    <value>Pro zobrazení sestavení, k jejichž testování přišla pozvánka, je nutné se znovu přihlásit přes Macro Deck Connect.</value>
+    <value>Pro zobrazení sestavení, k jejichž testování přišla pozvánka, je nutné se znovu přihlásit k účtu Macro Deck.</value>
   </data>
   <data name="Store.Tests.SuspendedHeading" xml:space="preserve">
     <value>Testy nejsou k dispozici</value>
   </data>
   <data name="Store.Tests.SuspendedMessage" xml:space="preserve">
-    <value>Účet Macro Deck Connect je pozastaven.</value>
+    <value>Účet Macro Deck je pozastaven.</value>
   </data>
   <data name="Store.Tests.UnavailableHeading" xml:space="preserve">
     <value>Testy se nepodařilo načíst</value>
