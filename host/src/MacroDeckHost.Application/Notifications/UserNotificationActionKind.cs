@@ -26,5 +26,7 @@ public enum UserNotificationActionKind
 
 	EnablePluginCompanionDevices,
 
-	OpenSecretApprovals
+	OpenSecretApprovals,
+
+	OpenBackupSettings
 }

@@ -15852,6 +15852,12 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
   <data name="Notifications.Backup.RecoveryKeyChangedMessage" xml:space="preserve">
     <value>Geri yüklenen bir yedek başka bir kurtarma anahtarı getirdi. Yeni bir anahtar oluşturmak veya bunu korumak için Macro Deck'in çalıştığı bilgisayardaki uygulamada yedekleme ayarlarını açın.</value>
   </data>
+  <data name="Notifications.Backup.RecoveryKeyNotSaved" xml:space="preserve">
+    <value>Kurtarma anahtarınızı kaydedin</value>
+  </data>
+  <data name="Notifications.Backup.RecoveryKeyNotSavedMessage" xml:space="preserve">
+    <value>Kaydedilene kadar, Macro Deck'in sakladığı parolaları ve oturum bilgilerini okumak için veri klasörünün bir kopyası yeterlidir. Kurtarma anahtarını, Macro Deck'in çalıştığı bilgisayardaki uygulamanın yedekleme ayarlarında oluşturun veya gösterin.</value>
+  </data>
   <data name="Notifications.Backup.RestoreFailed" xml:space="preserve">
     <value>Geri yükleme başarısız oldu</value>
   </data>

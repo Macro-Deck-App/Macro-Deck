@@ -15851,6 +15851,12 @@ Ta przenośna kopia nie aktualizuje się samodzielnie. Pobierz przenośny plik Z
   <data name="Notifications.Backup.RecoveryKeyChangedMessage" xml:space="preserve">
     <value>Przywrócona kopia zapasowa przyniosła inny klucz odzyskiwania. Otwórz ustawienia kopii zapasowych w aplikacji Macro Deck na komputerze, na którym działa, aby utworzyć nowy klucz lub zachować ten.</value>
   </data>
+  <data name="Notifications.Backup.RecoveryKeyNotSaved" xml:space="preserve">
+    <value>Zapisz klucz odzyskiwania</value>
+  </data>
+  <data name="Notifications.Backup.RecoveryKeyNotSavedMessage" xml:space="preserve">
+    <value>Dopóki nie zostanie zapisany, kopia folderu danych wystarczy, aby odczytać hasła i dane logowania przechowywane przez Macro Deck. Utwórz lub pokaż klucz odzyskiwania w ustawieniach kopii zapasowych aplikacji Macro Deck na komputerze, na którym działa.</value>
+  </data>
   <data name="Notifications.Backup.RestoreFailed" xml:space="preserve">
     <value>Przywracanie nie powiodło się</value>
   </data>

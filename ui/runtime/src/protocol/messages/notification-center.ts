@@ -25,7 +25,8 @@ export type UserNotificationActionKind =
   | 'OpenDownloadPage'
   | 'OpenTroubleshootingGuide'
   | 'EnablePluginCompanionDevices'
-  | 'OpenSecretApprovals';
+  | 'OpenSecretApprovals'
+  | 'OpenBackupSettings';
 
 export interface UserNotificationAction {
   kind: UserNotificationActionKind;

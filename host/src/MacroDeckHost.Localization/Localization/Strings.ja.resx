@@ -15852,6 +15852,12 @@ Macro Deck の Web サイトからダウンロードし、インストールし�
   <data name="Notifications.Backup.RecoveryKeyChangedMessage" xml:space="preserve">
     <value>復元したバックアップによって別の回復キーに変わりました。Macro Deck を実行しているコンピューターのアプリでバックアップ設定を開き、新しいキーを作成するか、このキーを使い続けてください。</value>
   </data>
+  <data name="Notifications.Backup.RecoveryKeyNotSaved" xml:space="preserve">
+    <value>回復キーを保存してください</value>
+  </data>
+  <data name="Notifications.Backup.RecoveryKeyNotSavedMessage" xml:space="preserve">
+    <value>保存するまでは、データフォルダーのコピーだけで、Macro Deck が保存しているパスワードやサインイン情報を読み取れます。Macro Deck を実行しているコンピューターのアプリでバックアップ設定を開き、回復キーを作成または表示してください。</value>
+  </data>
   <data name="Notifications.Backup.RestoreFailed" xml:space="preserve">
     <value>復元に失敗しました</value>
   </data>

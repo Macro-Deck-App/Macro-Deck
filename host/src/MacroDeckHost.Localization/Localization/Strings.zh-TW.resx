@@ -15852,6 +15852,12 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
   <data name="Notifications.Backup.RecoveryKeyChangedMessage" xml:space="preserve">
     <value>還原的備份帶來了另一個復原金鑰。請在執行 Macro Deck 的電腦上開啟 Macro Deck 應用程式的備份設定，建立新金鑰或保留此金鑰。</value>
   </data>
+  <data name="Notifications.Backup.RecoveryKeyNotSaved" xml:space="preserve">
+    <value>儲存復原金鑰</value>
+  </data>
+  <data name="Notifications.Backup.RecoveryKeyNotSavedMessage" xml:space="preserve">
+    <value>在儲存之前，只要有資料資料夾的副本，就能讀取 Macro Deck 儲存的密碼和登入資訊。請在執行 Macro Deck 的電腦上開啟 Macro Deck 應用程式的備份設定，建立或顯示復原金鑰。</value>
+  </data>
   <data name="Notifications.Backup.RestoreFailed" xml:space="preserve">
     <value>還原失敗</value>
   </data>

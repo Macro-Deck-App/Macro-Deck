@@ -8,9 +8,10 @@ Every secret in an installation — integration credentials, OAuth tokens, the a
 an ASP.NET Data Protection ciphertext in the `secret` table. The key that opens all of them is the Data
 Protection key ring under `<data>/keys/`. The auth signing key and the public listener's TLS private key
 are protected by that same ring without being `secret` rows, so the ring is the single root of the
-installation's credentials. It was configured with no `ProtectKeysWith*` call: on Windows that still
-means DPAPI, but on macOS and Linux it meant plaintext XML carrying raw key material, with file
-permissions as the only protection ([#672](https://github.com/Macro-Deck-App/Macro-Deck/issues/672)).
+installation's credentials. It was configured with an explicit key directory and no `ProtectKeysWith*`
+call, which turns the framework's default encryption at rest off on every platform, DPAPI on Windows
+included: plaintext XML carrying raw key material, with file permissions as the only protection
+([#672](https://github.com/Macro-Deck-App/Macro-Deck/issues/672)).
 
 Full-installation backups ([#36](https://github.com/Macro-Deck-App/Macro-Deck/issues/36)) must carry the
 whole installation including that key ring, because the ring is what makes the `secret` rows readable at
@@ -58,8 +59,9 @@ The KEK is escrowed under the backup recovery key, as a **list** of wraps each n
 that opens it. It is a list because regenerating a recovery key must not open a window in which the
 installation is unrecoverable: a regeneration adds a wrap and keeps the previous one, pruned only once
 the replacement has been exported, and a prune that would empty the escrow is refused. For the same
-reason the ring is not wrapped at all until the recovery key has been exported. Migration writes the
-escrow first, then the keystore entry, then the key files, so from the first write onward the KEK is
+reason the ring is not wrapped at all until the recovery key has been exported; until then, every start
+of an installation that could wrap it raises a notification that asks for the export. Migration writes
+the escrow first, then the keystore entry, then the key files, so from the first write onward the KEK is
 recoverable from the recovery key alone, and every rewritten file is verified by decrypting it back
 before anything on disk is replaced. From then on the running host wraps every key it creates, without
 waiting for a restart.
