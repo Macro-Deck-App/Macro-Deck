@@ -44,7 +44,7 @@ internal static class SignCommand
 				+ "root. Not for production use."
 		};
 
-		var command = new Command("sign", "Sign a plugin, icon pack, profile, folder or widget package.");
+		var command = new Command("sign", "Sign a plugin, icon pack, profile, folder, widget or theme package.");
 		command.Add(packageArgument);
 		command.Add(outputOption);
 		command.Add(certificateOption);

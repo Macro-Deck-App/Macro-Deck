@@ -39,6 +39,8 @@ public sealed record StoreCatalogEntry
 
 	public IReadOnlyList<string> Tags { get; init; } = [];
 
+	public IReadOnlyList<string> ThemeModes { get; init; } = [];
+
 	public required StoreReleaseManifest LatestRelease { get; init; }
 
 	public string? Changelog { get; init; }

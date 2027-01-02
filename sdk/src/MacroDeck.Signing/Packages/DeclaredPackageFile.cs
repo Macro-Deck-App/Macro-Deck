@@ -2,12 +2,12 @@ using System.Text.Json.Nodes;
 
 namespace MacroDeck.Signing.Packages;
 
-/// <summary>One entry of a manifest's <c>files</c> array, common to all four signable formats.</summary>
+/// <summary>One entry of a manifest's <c>files</c> array, common to all signable formats.</summary>
 internal readonly record struct DeclaredPackageFile(string Path, string Sha256, long Size);
 
 /// <summary>
 /// Parses a manifest's <c>files</c> array directly from its <see cref="JsonNode"/> - never through a typed
-/// model, since three of the four signable formats have none in the SDK. Used both for canonical digest
+/// model, since every signable format except the plugin has none in the SDK. Used both for canonical digest
 /// computation and for checking declared files against the archive.
 /// </summary>
 internal static class DeclaredPackageFiles

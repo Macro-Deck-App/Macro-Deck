@@ -94,5 +94,5 @@ More about this in [Profiles and folders](/guide/profiles-and-folders/).
   shows the mic state, OBS scenes, a volume slider, smart home lights and more.
 - Connect your apps under **Integrations**, for example [OBS Studio](/guide/obs-studio/),
   [Spotify](/guide/spotify/) or [Home Assistant](/guide/home-assistant/).
-- Get more plugins and icon packs from the [Store](/guide/store/).
+- Get more plugins, icon packs and themes from the [Store](/guide/store/).
 - Stuck? The [FAQ](/guide/faq/) answers the questions people ask most on Discord.

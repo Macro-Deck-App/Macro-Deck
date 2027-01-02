@@ -8,8 +8,10 @@ namespace MacroDeck.Signing.Packages;
 internal static class PackageManifestEntry
 {
 	/// <summary>The icon pack format's manifest is <c>pack.json</c>, not <c>manifest.json</c> - the only
-	/// one of the four formats that differs.</summary>
+	/// one of the formats that differs.</summary>
 	public const string IconPackManifestFileName = "pack.json";
+
+	public const int MaxThemeManifestBytes = 256 * 1024;
 
 	public static string NameFor(SignablePackageFormat format)
 	{
@@ -25,6 +27,7 @@ internal static class PackageManifestEntry
 		return format switch
 		{
 			SignablePackageFormat.IconPack => IconPackArchiveLimits.MaxManifestBytes,
+			SignablePackageFormat.Theme => MaxThemeManifestBytes,
 			_ => PluginArtifactLimits.MaxManifestBytes
 		};
 	}

@@ -2,6 +2,7 @@ import { provideZonelessChangeDetection, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import type { ImportThemeResponse, ThemeInfo } from '@macro-deck/runtime';
+import { Router } from '@angular/router';
 import { ApiService, ThemeService, ToastService } from '@shared';
 import { Subject } from 'rxjs';
 import { provideLocalizationTesting } from '../../../../testing/localization-test-support';
@@ -16,6 +17,10 @@ const BUILT_IN = themeInfo({
 });
 const OWN = themeInfo({
   name: 'Sunset', author: 'Me', version: '1.0.0', description: 'Warm', previewColors: { dark: {} },
+});
+
+const FROM_STORE = themeInfo({
+  id: 'store.com.acme.midnight', name: 'Midnight', author: 'Acme', version: '2.0.0', storePackageId: 'com.acme.midnight',
 });
 
 describe('ThemesLibraryPageComponent', () => {
@@ -56,7 +61,7 @@ describe('ThemesLibraryPageComponent', () => {
     changed = new Subject();
     api = jasmine.createSpyObj<ApiService>('ApiService', [
       'getThemes', 'importTheme', 'exportTheme', 'deleteTheme', 'getAppearanceSettings', 'updateAppearanceSettings',
-      'getSystemFonts', 'getThemeAssetUrl', 'onNotification',
+      'getSystemFonts', 'getThemeAssetUrl', 'onNotification', 'uninstallStoreExtension',
     ], { connectionStateSignal: signal('disconnected') });
     api.onNotification.and.callFake((type: string) =>
       (type === 'ThemesChangedEvent' ? changed : new Subject()) as never);
@@ -203,6 +208,31 @@ describe('ThemesLibraryPageComponent', () => {
 
     expect(api.deleteTheme).toHaveBeenCalledOnceWith('mine');
     expect(card('Sunset')).toBeUndefined();
+  });
+
+  it('offers a copy, the Store page and uninstalling for a theme from the Store', async () => {
+    await render([BUILT_IN, FROM_STORE]);
+    const navigate = spyOn(TestBed.inject(Router), 'navigate').and.resolveTo(true);
+
+    expect(Array.from(card('Midnight').querySelectorAll('button[aria-label]')).map(button => button.getAttribute('aria-label')))
+      .toEqual(['Duplicate', 'View in Store', 'Uninstall']);
+    press('Midnight', 'View in Store');
+
+    expect(navigate).toHaveBeenCalledOnceWith(['/store', 'Theme', 'com.acme.midnight']);
+  });
+
+  it('uninstalls a theme from the Store only after a confirmation and says when that fails', async () => {
+    await render([BUILT_IN, FROM_STORE]);
+    api.uninstallStoreExtension.and.resolveTo({ success: false, error: { code: 'OperationInProgress', message: '' } });
+
+    press('Midnight', 'Uninstall');
+    expect(api.uninstallStoreExtension).not.toHaveBeenCalled();
+    fixture.debugElement.query(By.css('shared-confirmation-modal')).triggerEventHandler('confirm');
+    await settle();
+
+    expect(api.uninstallStoreExtension).toHaveBeenCalledOnceWith('Theme', 'com.acme.midnight');
+    expect(api.deleteTheme).not.toHaveBeenCalled();
+    expect(show.calls.mostRecent().args[1].variant).toBe('error');
   });
 
   it('follows a change made in another window', async () => {

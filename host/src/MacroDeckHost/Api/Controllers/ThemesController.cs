@@ -48,7 +48,7 @@ public class ThemesController : ControllerBase
 		return new GetThemesResponse
 		{
 			Themes = _themes.List()
-				.Select(entry => ThemeModel.From(entry.Theme, entry.BuiltIn, entry.Preview))
+				.Select(entry => ThemeModel.From(entry.Theme, entry.BuiltIn, entry.Preview, entry.StorePackageId))
 				.ToList()
 		};
 	}
@@ -71,6 +71,7 @@ public class ThemesController : ControllerBase
 		return new GetThemeResponse
 		{
 			BuiltIn = source.BuiltIn,
+			StorePackageId = source.StorePackageId,
 			Document = JsonSerializer.Deserialize<JsonElement>(ThemeDocumentWriter.Write(source.Document)),
 			IgnoredValues = source.IgnoredPaths.ToList(),
 			Theme = theme,

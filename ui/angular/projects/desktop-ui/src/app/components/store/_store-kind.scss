@@ -20,6 +20,11 @@
     color: var(--type-system-fg);
     background-color: var(--type-system-bg);
   }
+
+  &[data-kind='Theme'] {
+    color: var(--type-widget-fg);
+    background-color: var(--type-widget-bg);
+  }
 }
 
 @mixin store-badge {

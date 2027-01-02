@@ -45,5 +45,7 @@ public class StoreCatalogItemBody
 
 	public string? PreviewScreenshotSha256 { get; set; }
 
+	public List<string> ThemeModes { get; set; } = [];
+
 	public Guid? ActiveOperationId { get; set; }
 }

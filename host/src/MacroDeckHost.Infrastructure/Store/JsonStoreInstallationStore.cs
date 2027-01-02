@@ -13,6 +13,7 @@ public sealed class JsonStoreInstallationStore : IStoreInstallationStore
 
 	private readonly Lock _gate = new();
 	private readonly string _path;
+	private readonly string _themesPath;
 	private readonly ILogger _logger;
 	private readonly DurableJsonFile _files;
 
@@ -22,6 +23,8 @@ public sealed class JsonStoreInstallationStore : IStoreInstallationStore
 		IPersistenceRecoveryReporter? recoveryReporter = null)
 	{
 		_path = Path.Combine(paths.StoreDirectory, FileName);
+		// An older host cannot read a record of a kind it does not know and would lose the whole file.
+		_themesPath = Path.Combine(paths.ThemesDirectory, "store", FileName);
 		_logger = logger;
 		_files = new DurableJsonFile("store installations",
 			PersistenceJsonOptions.Default,
@@ -34,7 +37,7 @@ public sealed class JsonStoreInstallationStore : IStoreInstallationStore
 	{
 		lock (_gate)
 		{
-			return Read();
+			return [.. Read(_path), .. Read(_themesPath)];
 		}
 	}
 
@@ -42,7 +45,7 @@ public sealed class JsonStoreInstallationStore : IStoreInstallationStore
 	{
 		lock (_gate)
 		{
-			return Read().FirstOrDefault(record => Same(record, kind, packageId));
+			return Read(PathOf(kind)).FirstOrDefault(record => Same(record, kind, packageId));
 		}
 	}
 
@@ -52,7 +55,8 @@ public sealed class JsonStoreInstallationStore : IStoreInstallationStore
 
 		lock (_gate)
 		{
-			if (ReadForWrite() is not { } records)
+			var path = PathOf(record.Kind);
+			if (ReadForWrite(path) is not { } records)
 			{
 				return;
 			}
@@ -64,7 +68,7 @@ public sealed class JsonStoreInstallationStore : IStoreInstallationStore
 				&& string.Equals(previous.Origin, record.Origin, StringComparison.OrdinalIgnoreCase)
 					? record with { InstalledAt = previous.InstalledAt }
 					: record);
-			_files.Write(_path, records);
+			_files.Write(path, records);
 		}
 	}
 
@@ -72,32 +76,38 @@ public sealed class JsonStoreInstallationStore : IStoreInstallationStore
 	{
 		lock (_gate)
 		{
-			if (ReadForWrite() is { } records && records.RemoveAll(record => Same(record, kind, packageId)) > 0)
+			var path = PathOf(kind);
+			if (ReadForWrite(path) is { } records && records.RemoveAll(record => Same(record, kind, packageId)) > 0)
 			{
-				_files.Write(_path, records);
+				_files.Write(path, records);
 			}
 		}
 	}
 
-	private List<StoreInstallationRecord> Read()
+	private string PathOf(StoreExtensionKind kind)
 	{
-		return _files.Read<List<StoreInstallationRecord>>(_path) ?? [];
+		return kind == StoreExtensionKind.Theme ? _themesPath : _path;
 	}
 
-	private List<StoreInstallationRecord>? ReadForWrite()
+	private List<StoreInstallationRecord> Read(string path)
 	{
-		if (_files.Read<List<StoreInstallationRecord>>(_path) is { } records)
+		return _files.Read<List<StoreInstallationRecord>>(path) ?? [];
+	}
+
+	private List<StoreInstallationRecord>? ReadForWrite(string path)
+	{
+		if (_files.Read<List<StoreInstallationRecord>>(path) is { } records)
 		{
 			return records;
 		}
 
-		if (!File.Exists(_path) && !File.Exists(_path + DurableJsonFile.BackupSuffix))
+		if (!File.Exists(path) && !File.Exists(path + DurableJsonFile.BackupSuffix))
 		{
 			return [];
 		}
 
 		_logger.Warning("The store installation file {Path} could not be read; it is not saved until it is repaired",
-			_path);
+			path);
 		return null;
 	}
 

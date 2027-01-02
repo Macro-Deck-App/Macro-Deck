@@ -18107,7 +18107,7 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
     <value>自動更新擴充功能</value>
   </data>
   <data name="Settings.Extensions.AutoUpdateDescription" xml:space="preserve">
-    <value>一旦有新版本可用，就會自動安裝您從商店安裝的外掛和圖示包的新版本，並在事後通知您。</value>
+    <value>一旦有新版本可用，就會自動安裝您從商店安裝的外掛、圖示包和佈景主題的新版本，並在事後通知您。</value>
   </data>
   <data name="Settings.Extensions.Heading" xml:space="preserve">
     <value>商店</value>
@@ -19693,7 +19693,7 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
     <value>由社群製作</value>
   </data>
   <data name="Store.CommunityNotice.NoMacroDeckIssues" xml:space="preserve">
-    <value>請勿在 Macro Deck 官方存放庫中回報外掛或圖示包的問題。</value>
+    <value>請勿在 Macro Deck 官方存放庫中回報外掛、圖示包或佈景主題的問題。</value>
   </data>
   <data name="Store.CommunityNotice.Responsibility" xml:space="preserve">
     <value>商店中的所有內容皆由社群製作。若發生故障或無法運作，製作者須負責。</value>
@@ -19812,7 +19812,7 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
     <value>法律資訊</value>
   </data>
   <data name="Store.Footer.PublishBody" xml:space="preserve">
-    <value>製作了外掛或圖示包嗎？請透過創作者入口網站提交，與所有使用 Macro Deck 的人分享。</value>
+    <value>製作了外掛、圖示包或佈景主題嗎？請透過創作者入口網站提交，與所有使用 Macro Deck 的人分享。</value>
   </data>
   <data name="Store.Footer.PublishHeading" xml:space="preserve">
     <value>在 Macro Deck 上發布</value>
@@ -19897,6 +19897,9 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
   </data>
   <data name="Store.KindLabel.ProfileTemplate" xml:space="preserve">
     <value>設定檔範本</value>
+  </data>
+  <data name="Store.KindLabel.Theme" xml:space="preserve">
+    <value>佈景主題</value>
   </data>
   <data name="Store.NotSupportedOnPlatform" xml:space="preserve">
     <value>此平台不支援</value>
@@ -19987,7 +19990,7 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
     <value>商店中還沒有內容</value>
   </data>
   <data name="Store.Page.EmptyCatalogMessage" xml:space="preserve">
-    <value>登錄庫中尚未發布任何外掛或圖示包。</value>
+    <value>登錄庫中尚未發布任何外掛、圖示包或佈景主題。</value>
   </data>
   <data name="Store.Page.ExtensionNotFound" xml:space="preserve">
     <value>找不到此項目。</value>
@@ -20005,7 +20008,7 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
     <value>擴充您的 Macro Deck</value>
   </data>
   <data name="Store.Page.HeroSubheading" xml:space="preserve">
-    <value>尋找外掛與圖示包，為您的面板帶來新的動作、小工具與外觀。</value>
+    <value>尋找外掛、圖示包與佈景主題，為您的面板帶來新的動作、小工具與外觀。</value>
   </data>
   <data name="Store.Page.HiddenUnsupported.One" xml:space="preserve">
     <value>{count} 個項目因不適用於此平台而隱藏。</value>
@@ -20031,7 +20034,7 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
     <value>尚未安裝任何項目</value>
   </data>
   <data name="Store.Page.InstalledEmptyMessage" xml:space="preserve">
-    <value>您從商店安裝的外掛與圖示包會顯示在這裡。</value>
+    <value>您從商店安裝的外掛、圖示包與佈景主題會顯示在這裡。</value>
   </data>
   <data name="Store.Page.InstalledUpToDate" xml:space="preserve">
     <value>所有項目都是最新的</value>
@@ -20273,7 +20276,7 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
     <value>搜尋商店</value>
   </data>
   <data name="Store.Page.SearchPlaceholder" xml:space="preserve">
-    <value>搜尋外掛與圖示包…</value>
+    <value>搜尋外掛、圖示包與佈景主題…</value>
   </data>
   <data name="Store.Page.SearchResultsFor" xml:space="preserve">
     <value>「{query}」的搜尋結果</value>
@@ -20318,7 +20321,7 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
     <value>商店設定</value>
   </data>
   <data name="Store.Page.Subtitle" xml:space="preserve">
-    <value>瀏覽 Macro Deck 登錄庫中的外掛與圖示包</value>
+    <value>瀏覽 Macro Deck 登錄庫中的外掛、圖示包與佈景主題</value>
   </data>
   <data name="Store.Page.SupportedOnPlatform" xml:space="preserve">
     <value>適用於此平台</value>
@@ -20621,6 +20624,10 @@ Macro Deck 是從其 APT 套件庫安裝的，因此新版本發佈至該套件�
   </data>
   <data name="Store.UninstallMessageProfileTemplate" xml:space="preserve">
     <value>要解除安裝「{name}」嗎？它建立的設定檔將被刪除，包括您對其所做的任何變更。</value>
+    <comment>[name:string]</comment>
+  </data>
+  <data name="Store.UninstallMessageTheme" xml:space="preserve">
+    <value>要解除安裝「{name}」嗎？如果正在使用該佈景主題，Macro Deck 會切換為預設佈景主題。</value>
     <comment>[name:string]</comment>
   </data>
   <data name="Store.UninstallNotInstalled" xml:space="preserve">

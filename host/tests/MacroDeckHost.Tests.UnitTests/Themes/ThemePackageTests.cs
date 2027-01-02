@@ -1,6 +1,3 @@
-using System.IO.Compression;
-using System.Security.Cryptography;
-using System.Text;
 using System.Text.Json.Nodes;
 using MacroDeckHost.Application.Themes;
 using MacroDeckHost.Tests.UnitTests.TestSupport;
@@ -75,7 +72,7 @@ public class ThemePackageTests
 				"undeclared file");
 			Assert.That(Rejection(Package(Assets,
 					intact,
-					manifest => manifest["files"]!.AsArray().Add(Digest("x.png", icon)))),
+					manifest => manifest["files"]!.AsArray().Add(ThemeTestFiles.Digest("x.png", icon)))),
 				Is.EqualTo(ThemeRejection.InvalidPackage),
 				"missing file");
 			Assert.That(Rejection(Package(Assets, intact, manifest => manifest.Remove("files"))),
@@ -105,9 +102,9 @@ public class ThemePackageTests
 		{
 			Assert.That(Rejection(package[..(package.Length / 2)]), Is.EqualTo(ThemeRejection.InvalidPackage));
 			Assert.That(Rejection("PK"u8.ToArray()), Is.EqualTo(ThemeRejection.InvalidPackage));
-			Assert.That(Rejection(Zip(("manifest.json", "{}"u8.ToArray()))),
+			Assert.That(Rejection(ThemeTestFiles.Zip(("manifest.json", "{}"u8.ToArray()))),
 				Is.EqualTo(ThemeRejection.InvalidPackage));
-			Assert.That(Rejection(Zip(("manifest.json", "null"u8.ToArray()))),
+			Assert.That(Rejection(ThemeTestFiles.Zip(("manifest.json", "null"u8.ToArray()))),
 				Is.EqualTo(ThemeRejection.InvalidPackage));
 		});
 	}
@@ -294,40 +291,6 @@ public class ThemePackageTests
 		Action<JsonObject> change,
 		string id = "mine")
 	{
-		var all = files.Append(("theme.json", ThemeTestFiles.Theme(id, rest))).ToArray();
-		var manifest = new JsonObject
-		{
-			["formatVersion"] = 1,
-			["id"] = id,
-			["name"] = "Test",
-			["files"] = new JsonArray(all.Select(file => (JsonNode)Digest(file.Item1, file.Item2)).ToArray())
-		};
-		change(manifest);
-		return Zip(all.Prepend(("manifest.json", Encoding.UTF8.GetBytes(manifest.ToJsonString()))).ToArray());
-	}
-
-	private static JsonObject Digest(string path, byte[] content)
-	{
-		return new JsonObject
-		{
-			["path"] = path,
-			["sha256"] = "sha256:" + Convert.ToHexStringLower(SHA256.HashData(content)),
-			["size"] = content.Length
-		};
-	}
-
-	private static byte[] Zip(params (string Name, byte[] Content)[] entries)
-	{
-		using var buffer = new MemoryStream();
-		using (var archive = new ZipArchive(buffer, ZipArchiveMode.Create, true))
-		{
-			foreach (var (name, content) in entries)
-			{
-				using var stream = archive.CreateEntry(name).Open();
-				stream.Write(content);
-			}
-		}
-
-		return buffer.ToArray();
+		return ThemeTestFiles.Package(id, ThemeTestFiles.Theme(id, rest), files, change);
 	}
 }

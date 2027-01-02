@@ -1,10 +1,13 @@
 using MacroDeck.Plugin.Packaging.Artifacts;
+using MacroDeck.Plugin.Packaging.Manifest;
 using MacroDeck.Plugin.Protocol.Assets;
+using MacroDeck.Signing.Packages;
 using MacroDeckHost.Application.Caching;
 using MacroDeckHost.Application.Events;
 using MacroDeckHost.Application.Icons;
 using MacroDeckHost.Application.Paths;
 using MacroDeckHost.Application.Plugins.Installation;
+using MacroDeckHost.Application.Plugins.Trust;
 using MacroDeckHost.Application.Portable;
 using MacroDeckHost.Application.Services;
 using MacroDeckHost.Application.Store;
@@ -13,8 +16,10 @@ using MacroDeckHost.Application.Store.Model;
 using MacroDeckHost.Application.Store.Operations;
 using MacroDeckHost.Application.Store.Reviews;
 using MacroDeckHost.Application.Store.Testing;
+using MacroDeckHost.Application.Themes;
 using MacroDeckHost.Domain.Entities;
 using MacroDeckHost.Domain.Enums;
+using MacroDeckHost.Infrastructure.Plugins.Trust;
 using Mediator;
 using Microsoft.Extensions.DependencyInjection;
 using ILogger = Serilog.ILogger;
@@ -23,6 +28,8 @@ namespace MacroDeckHost.Infrastructure.Store;
 
 public sealed class StoreInstallExecutor : IStoreInstallExecutor
 {
+	private static readonly PluginManifestReader _manifestReader = new();
+
 	private readonly IStoreCatalog _catalog;
 	private readonly IStoreCatalogQueryService _catalogQuery;
 	private readonly IStoreOperationTracker _tracker;
@@ -174,6 +181,15 @@ public sealed class StoreInstallExecutor : IStoreInstallExecutor
 						held,
 						downloadMetadata,
 						snapshot.Sequence,
+						cancellationToken);
+					break;
+				case StoreExtensionKind.Theme:
+					await ExecuteTheme(operationId,
+						item.Entry,
+						release,
+						held,
+						downloadMetadata,
+						snapshot,
 						cancellationToken);
 					break;
 				default:
@@ -578,6 +594,116 @@ public sealed class StoreInstallExecutor : IStoreInstallExecutor
 		{
 			DeleteStagingDirectory(operationId);
 		}
+	}
+
+	private async Task ExecuteTheme(
+		Guid operationId,
+		StoreCatalogEntry entry,
+		StoreReleaseManifest release,
+		bool held,
+		StoreDownloadMetadata? downloadMetadata,
+		StoreCatalogSnapshot snapshot,
+		CancellationToken cancellationToken)
+	{
+		try
+		{
+			_tracker.Transition(operationId, StoreOperationState.Downloading);
+			var progress = new Progress<StoreArtifactDownloadProgress>(sample =>
+				_tracker.ReportProgress(operationId, sample.BytesRead, sample.TotalBytes));
+			var download = await _downloader.Download(release.ArtifactUrl,
+				release.Sha256,
+				release.Size,
+				operationId,
+				downloadMetadata,
+				progress,
+				cancellationToken);
+			if (!download.Success)
+			{
+				_tracker.Transition(operationId,
+					StoreOperationState.Failed,
+					MapDownloadError(download.Error!.Value),
+					download.ErrorMessage ?? "The artifact could not be downloaded.");
+				return;
+			}
+
+			_tracker.Transition(operationId, StoreOperationState.Installing);
+
+			// The verifier tells the package format from the file extension.
+			var path = Path.ChangeExtension(download.FilePath!, SignablePackageFormats.ThemeExtension);
+			File.Move(download.FilePath!, path);
+			if (await RefuseSignature(path, snapshot, cancellationToken) is { } refusal)
+			{
+				_tracker.Transition(operationId, StoreOperationState.Failed, refusal.Error, refusal.Message);
+				return;
+			}
+
+			var content = await File.ReadAllBytesAsync(path, cancellationToken);
+			using var scope = _scopeFactory.CreateScope();
+			var themes = scope.ServiceProvider.GetRequiredService<IThemeManager>();
+			var installed = await themes.InstallFromStore(entry.Id,
+				release.Version,
+				content,
+				CancellationToken.None);
+			if (installed.Theme is null)
+			{
+				_tracker.Transition(operationId,
+					StoreOperationState.Failed,
+					installed.Rejection is ThemeRejection.NewerPackageVersion or ThemeRejection.NewerSchemaVersion
+						? StoreOperationError.RequiresNewerMacroDeck
+						: StoreOperationError.MalformedPackage,
+					$"The theme could not be installed: {installed.Rejection}.");
+				return;
+			}
+
+			_installations.Save(new StoreInstallationRecord
+			{
+				Origin = _options.BaseUrl.ToString(),
+				Kind = StoreExtensionKind.Theme,
+				PackageId = entry.Id,
+				Version = release.Version,
+				ArtifactSha256 = release.Sha256,
+				DisplayName = entry.Name,
+				RegistrySequence = snapshot.Sequence,
+				InstalledAt = _timeProvider.GetUtcNow(),
+				TargetIds = [],
+				Held = held
+			});
+
+			_tracker.Transition(operationId, StoreOperationState.Completed);
+		}
+		finally
+		{
+			DeleteStagingDirectory(operationId);
+		}
+	}
+
+	private async Task<(StoreOperationError Error, string Message)?> RefuseSignature(
+		string path,
+		StoreCatalogSnapshot snapshot,
+		CancellationToken cancellationToken)
+	{
+		var verified = await PackageVerifier.VerifyAsync(path,
+			_manifestReader,
+			_options.RootPublicKeyOverride,
+			cancellationToken);
+		if (verified is { Success: true, CertificateId: { } certificateId })
+		{
+			return StoreRevocations.IsRevoked(snapshot, certificateId, verified.IssuerCertificateId)
+				? (StoreOperationError.SignatureUntrusted, "The certificate that signed this theme was revoked.")
+				: null;
+		}
+
+		var error = verified.Error!.Value.ToVerdict() switch
+		{
+			PluginTrustVerdict.SignatureInvalid
+				or PluginTrustVerdict.ContentMismatch => StoreOperationError.SignatureInvalid,
+			PluginTrustVerdict.UntrustedRoot
+				or PluginTrustVerdict.WrongCertificatePurpose
+				or PluginTrustVerdict.CertificateNotValidAtSignature => StoreOperationError.SignatureUntrusted,
+			PluginTrustVerdict.Malformed => StoreOperationError.MalformedPackage,
+			_ => StoreOperationError.SignatureUnverifiable
+		};
+		return (error, verified.Message ?? "The signature of this theme could not be verified.");
 	}
 
 	private async Task<bool> DeveloperModeEnabled()

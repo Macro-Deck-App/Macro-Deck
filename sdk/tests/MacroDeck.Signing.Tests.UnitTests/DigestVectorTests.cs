@@ -23,6 +23,8 @@ internal sealed class DigestVectorTests
 	private static IEnumerable<DigestVector> PortableVectors =>
 		SigningVectorFixtures.Load("portable-digest-vectors.json");
 
+	private static IEnumerable<DigestVector> ThemeVectors => SigningVectorFixtures.Load("theme-digest-vectors.json");
+
 	[TestCaseSource(nameof(PluginVectors))]
 	public void Plugin_vector_digest_matches(DigestVector vector)
 	{
@@ -41,6 +43,22 @@ internal sealed class DigestVectorTests
 		var manifest = (JsonObject)JsonNode.Parse(vector.ManifestJson)!;
 
 		var result = IconPackDigest.Compute(manifest);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(result.Success, Is.True, $"vector '{vector.Name}'");
+			Assert.That(Encoding.UTF8.GetString(result.Digest!),
+				Is.EqualTo(vector.DigestUtf8),
+				$"vector '{vector.Name}'");
+		});
+	}
+
+	[TestCaseSource(nameof(ThemeVectors))]
+	public void Theme_vector_digest_matches(DigestVector vector)
+	{
+		var manifest = (JsonObject)JsonNode.Parse(vector.ManifestJson)!;
+
+		var result = ThemeDigest.Compute(manifest);
 
 		Assert.Multiple(() =>
 		{

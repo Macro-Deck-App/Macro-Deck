@@ -37,6 +37,8 @@ public sealed record McpThemeItem(
 	bool BuiltIn,
 	bool InUse,
 	[property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+	string? StorePackageId = null,
+	[property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
 	JsonElement? Document = null,
 	[property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
 	ResolvedTheme? Resolved = null);

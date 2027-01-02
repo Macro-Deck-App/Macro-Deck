@@ -97,8 +97,8 @@ Exit codes: 0 on success, 2 for `output-exists` or `reserved-key-name`.
 
 ## `sign`
 
-Signs a `.macroDeckPlugin`, `.macroDeckIconPack`, `.macroDeckProfile`, `.macroDeckFolder` or
-`.macroDeckWidget` package. There is no detached signature: the signature goes into the artifact's own
+Signs a `.macroDeckPlugin`, `.macroDeckIconPack`, `.macroDeckProfile`, `.macroDeckFolder`,
+`.macroDeckWidget` or `.macroDeckTheme` package. There is no detached signature: the signature goes into the artifact's own
 manifest, and the certificate into the archive root as `certificate.json` and `certificate.sig`, plus
 `issuer.json` and `issuer.sig` when an issuer certificate signed it, so the signed artifact verifies on its
 own.
@@ -122,8 +122,8 @@ own.
    certificate when the certificate names one. The certificate needs exclusive `package` key usage, and it
    and its issuer must be valid now. See [the certificate chain](/policies/security/#signing-the-creator-portal-signs-and-the-host-verifies-before-install-and-before-every-load).
 3. The certificate's public key must match `--private-key`.
-4. The format's canonical digest (`macro-deck-plugin/1`, `macro-deck-iconpack/1` or
-   `macro-deck-portable/1`), then the signature.
+4. The format's canonical digest (`macro-deck-plugin/1`, `macro-deck-iconpack/1`,
+   `macro-deck-portable/1` or `macro-deck-theme/1`), then the signature.
 5. Write `--output`, then re-verify it exactly as [`verify`](#verify) would. An artifact that does not
    verify is a failure.
 
@@ -136,7 +136,7 @@ error certificate-untrusted: The certificate signature does not verify against t
 
 | Exit code | Failures |
 | --- | --- |
-| 1 | Certificate malformed, untrusted, wrong-purpose, not yet valid or expired; issuer certificate missing (`certificate-issuer-missing`), not the one the certificate names (`certificate-issuer-mismatch`), or ending before the certificate (`certificate-outlives-issuer`). Private key malformed or not matching the certificate. Package already signed; manifest missing, malformed or too large (8 MiB, or 32 MiB for an icon pack's `pack.json`); an icon pack with more than 30,000 entries once signed (`too-many-entries`); declared files not matching (digest or size mismatch, undeclared file, missing declared file, unsafe entry). |
+| 1 | Certificate malformed, untrusted, wrong-purpose, not yet valid or expired; issuer certificate missing (`certificate-issuer-missing`), not the one the certificate names (`certificate-issuer-mismatch`), or ending before the certificate (`certificate-outlives-issuer`). Private key malformed or not matching the certificate. Package already signed; manifest missing, malformed or too large (8 MiB, 32 MiB for an icon pack's `pack.json`, or 256 KiB for a theme); an icon pack with more than 30,000 entries or a theme with more than 512 once signed (`too-many-entries`); declared files not matching (digest or size mismatch, undeclared file, missing declared file, unsafe entry). |
 | 2 | Unsupported package format, `--output` already exists, or only one of the two `--issuer-certificate` options given (`issuer-options-incomplete`). |
 | 3 | The package, certificate, certificate signature, issuer certificate, issuer signature, private key or `--root-public` file could not be read. |
 | 4 | Ctrl-C. |

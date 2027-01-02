@@ -197,6 +197,15 @@ describe('ThemeEditorService', () => {
     expect(editor.document()!.name.length).toBe(100);
   });
 
+  it('only ever opens a copy of a theme from the Store, which an update would overwrite', async () => {
+    api.getTheme.and.resolveTo({ ...stored(MINE), storePackageId: 'com.acme.midnight' });
+
+    const document = (await open()).document()!;
+
+    expect(document.id).toBe('');
+    expect(document.name).not.toBe(MINE.name);
+  });
+
   it('keeps the library picture of an edited theme but not in a copy, which will look different', async () => {
     api.getTheme.and.resolveTo(stored({ ...MINE, preview: 'shot.png' }));
 

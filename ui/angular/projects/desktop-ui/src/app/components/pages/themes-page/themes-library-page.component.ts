@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { Router } from '@angular/router';
 import { Strings, AppStrings, type ThemeInfo } from '@macro-deck/runtime';
 import { ButtonComponent, LocalizationService, LocalizedTextPipe, ThemeService, TranslatePipe } from '@shared';
 import { DEFAULT_THEME_ID } from '../../../domain/theme-document';
@@ -8,6 +9,14 @@ import { FileDropDirective } from '../../file-drop/file-drop.directive';
 import { ConfirmationModalComponent } from '../../overlay/confirmation-modal/confirmation-modal.component';
 import { type ShellDrop, ShellDropTargetDirective } from '../../shell-drop/shell-drop-target.directive';
 import { ThemeSwatchComponent } from './theme-swatch.component';
+
+function isFromStore(theme: ThemeInfo): boolean {
+  return !!theme.storePackageId;
+}
+
+function isOwn(theme: ThemeInfo): boolean {
+  return !theme.builtIn && !isFromStore(theme);
+}
 
 @Component({
   selector: 'app-themes-library-page',
@@ -25,35 +34,48 @@ export class ThemesLibraryPageComponent {
   protected readonly editor = inject(ThemeEditorService);
   private readonly appearance = inject(ThemeService);
   private readonly localization = inject(LocalizationService);
+  private readonly router = inject(Router);
 
   protected readonly defaultThemeId = DEFAULT_THEME_ID;
   protected readonly activeThemeId = computed(() => this.appearance.theme()?.id ?? null);
   protected readonly applyingThemeId = signal<string | null>(null);
-  protected readonly themePendingDeletion = signal<ThemeInfo | null>(null);
+  protected readonly themePendingRemoval = signal<ThemeInfo | null>(null);
   protected readonly actions = computed(() => [
     {
       icon: 'pencil',
       label: this.localization.translateKey(Strings.Common.Edit),
-      builtIn: false,
+      offeredFor: isOwn,
       run: (theme: ThemeInfo) => void this.editor.edit(theme.id),
     },
     {
       icon: 'copy',
       label: this.localization.translateKey(AppStrings.Widgets.Folder.Duplicate),
-      builtIn: true,
+      offeredFor: () => true,
       run: (theme: ThemeInfo) => void this.editor.duplicate(theme.id),
     },
     {
       icon: 'download',
       label: this.localization.translateKey(Strings.Common.Export),
-      builtIn: false,
+      offeredFor: isOwn,
       run: (theme: ThemeInfo) => void this.library.export(theme.id),
+    },
+    {
+      icon: 'store',
+      label: this.localization.translateKey(AppStrings.Integrations.Detail.ViewInStoreAction),
+      offeredFor: isFromStore,
+      run: (theme: ThemeInfo) => void this.router.navigate(['/store', 'Theme', theme.storePackageId]),
     },
     {
       icon: 'trash',
       label: this.localization.translateKey(Strings.Common.Delete),
-      builtIn: false,
-      run: (theme: ThemeInfo) => this.themePendingDeletion.set(theme),
+      offeredFor: isOwn,
+      run: (theme: ThemeInfo) => this.themePendingRemoval.set(theme),
+    },
+    {
+      icon: 'trash',
+      label: this.localization.translateKey(AppStrings.Store.Uninstall),
+      offeredFor: isFromStore,
+      run: (theme: ThemeInfo) => this.themePendingRemoval.set(theme),
     },
   ]);
 
@@ -83,8 +105,8 @@ export class ThemesLibraryPageComponent {
     void this.library.importFromPath(drop.path);
   }
 
-  protected confirmDelete(theme: ThemeInfo): void {
-    this.themePendingDeletion.set(null);
-    void this.library.delete(theme.id);
+  protected confirmRemoval(theme: ThemeInfo): void {
+    this.themePendingRemoval.set(null);
+    void (theme.storePackageId ? this.library.uninstall(theme.storePackageId) : this.library.delete(theme.id));
   }
 }

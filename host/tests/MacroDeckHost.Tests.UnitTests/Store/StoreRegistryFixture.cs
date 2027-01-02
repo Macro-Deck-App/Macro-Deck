@@ -46,6 +46,8 @@ internal sealed class StoreRegistryFixture
 
 	public List<string> ProfileTemplateIds { get; } = [];
 
+	public List<string> ThemeIds { get; } = [];
+
 	public List<string> WidgetTemplateIds { get; } = [];
 
 	public List<string> AutomationTemplateIds { get; } = [];
@@ -100,7 +102,8 @@ internal sealed class StoreRegistryFixture
 		object? ai = null,
 		object? tags = null,
 		DateTimeOffset? createdAt = null,
-		DateTimeOffset? updatedAt = null)
+		DateTimeOffset? updatedAt = null,
+		object? themeModes = null)
 	{
 		var segment = kind switch
 		{
@@ -108,6 +111,7 @@ internal sealed class StoreRegistryFixture
 			"icon-pack" => "icon-packs",
 			"profile" => "templates/profiles",
 			"widget" => "templates/widgets",
+			"theme" => "themes",
 			_ => throw new ArgumentOutOfRangeException(nameof(kind))
 		};
 
@@ -117,6 +121,7 @@ internal sealed class StoreRegistryFixture
 			case "icon-pack": IconPackIds.Add(id); break;
 			case "profile": ProfileTemplateIds.Add(id); break;
 			case "widget": WidgetTemplateIds.Add(id); break;
+			case "theme": ThemeIds.Add(id); break;
 		}
 
 		Write($"{segment}/{id}/manifest.json",
@@ -135,7 +140,8 @@ internal sealed class StoreRegistryFixture
 				languages,
 				additionalLinks,
 				ai,
-				tags
+				tags,
+				themeModes
 			});
 
 		Write($"{segment}/{id}/versions/{version}/manifest.json",
@@ -216,6 +222,11 @@ internal sealed class StoreRegistryFixture
 				widgets = WidgetTemplateIds
 			}
 		};
+
+		if (ThemeIds.Count > 0)
+		{
+			index["themes"] = ThemeIds;
+		}
 
 		if (Featured is not null)
 		{

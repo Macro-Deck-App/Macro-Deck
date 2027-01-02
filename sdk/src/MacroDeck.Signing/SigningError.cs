@@ -114,8 +114,8 @@ public enum SigningError
 	CertificateOutlivesIssuer,
 
 	/// <summary>The package has more entries than its format allows - for an icon pack,
-	/// <see cref="MacroDeck.Plugin.Packaging.IconPacks.IconPackArchiveLimits.MaxEntries"/>, signature files
-	/// included.</summary>
+	/// <see cref="MacroDeck.Plugin.Packaging.IconPacks.IconPackArchiveLimits.MaxEntries"/>, for a theme 512,
+	/// signature files included.</summary>
 	TooManyEntries
 }
 

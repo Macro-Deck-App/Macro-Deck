@@ -18107,7 +18107,7 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
     <value>Extensies automatisch bijwerken</value>
   </data>
   <data name="Settings.Extensions.AutoUpdateDescription" xml:space="preserve">
-    <value>Installeert nieuwe versies van plug-ins en pictogrammenpakketten die je uit de store hebt geïnstalleerd zodra ze beschikbaar zijn, en meldt dat achteraf.</value>
+    <value>Installeert nieuwe versies van plug-ins, pictogrammenpakketten en thema's die je uit de store hebt geïnstalleerd zodra ze beschikbaar zijn, en meldt dat achteraf.</value>
   </data>
   <data name="Settings.Extensions.Heading" xml:space="preserve">
     <value>Store</value>
@@ -19693,7 +19693,7 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
     <value>Gemaakt door de community</value>
   </data>
   <data name="Store.CommunityNotice.NoMacroDeckIssues" xml:space="preserve">
-    <value>Open geen meldingen over plug-ins of pictogrammenpakketten in de officiële Macro Deck-repository.</value>
+    <value>Open geen meldingen over plug-ins, pictogrammenpakketten of thema's in de officiële Macro Deck-repository.</value>
   </data>
   <data name="Store.CommunityNotice.Responsibility" xml:space="preserve">
     <value>Alles in de Store is gemaakt door de community. Als iets mislukt of niet werkt, is de maker daarvoor verantwoordelijk.</value>
@@ -19812,7 +19812,7 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
     <value>Juridisch</value>
   </data>
   <data name="Store.Footer.PublishBody" xml:space="preserve">
-    <value>Een plug-in of pictogrammenpakket gemaakt? Dien het in via de Creator Portal en deel het met iedereen die Macro Deck gebruikt.</value>
+    <value>Een plug-in, pictogrammenpakket of thema gemaakt? Dien het in via de Creator Portal en deel het met iedereen die Macro Deck gebruikt.</value>
   </data>
   <data name="Store.Footer.PublishHeading" xml:space="preserve">
     <value>Publiceren op Macro Deck</value>
@@ -19897,6 +19897,9 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
   </data>
   <data name="Store.KindLabel.ProfileTemplate" xml:space="preserve">
     <value>Profielsjabloon</value>
+  </data>
+  <data name="Store.KindLabel.Theme" xml:space="preserve">
+    <value>Thema</value>
   </data>
   <data name="Store.NotSupportedOnPlatform" xml:space="preserve">
     <value>Niet ondersteund op dit platform</value>
@@ -19987,7 +19990,7 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
     <value>Nog niets in de store</value>
   </data>
   <data name="Store.Page.EmptyCatalogMessage" xml:space="preserve">
-    <value>Er zijn nog geen plug-ins of pictogrammenpakketten in het register gepubliceerd.</value>
+    <value>Er zijn nog geen plug-ins, pictogrammenpakketten of thema's in het register gepubliceerd.</value>
   </data>
   <data name="Store.Page.ExtensionNotFound" xml:space="preserve">
     <value>Deze extensie kon niet worden gevonden.</value>
@@ -20005,7 +20008,7 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
     <value>Breid je Macro Deck uit</value>
   </data>
   <data name="Store.Page.HeroSubheading" xml:space="preserve">
-    <value>Vind plug-ins en pictogrammenpakketten die nieuwe acties, widgets en looks aan je deck toevoegen.</value>
+    <value>Vind plug-ins, pictogrammenpakketten en thema's die nieuwe acties, widgets en looks aan je deck toevoegen.</value>
   </data>
   <data name="Store.Page.HiddenUnsupported.One" xml:space="preserve">
     <value>{count} item is verborgen omdat het niet beschikbaar is voor dit platform.</value>
@@ -20031,7 +20034,7 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
     <value>Geen extensies geïnstalleerd</value>
   </data>
   <data name="Store.Page.InstalledEmptyMessage" xml:space="preserve">
-    <value>Plug-ins en pictogrammenpakketten die je uit de store installeert, verschijnen hier.</value>
+    <value>Plug-ins, pictogrammenpakketten en thema's die je uit de store installeert, verschijnen hier.</value>
   </data>
   <data name="Store.Page.InstalledUpToDate" xml:space="preserve">
     <value>Alles is up-to-date</value>
@@ -20273,7 +20276,7 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
     <value>Store doorzoeken</value>
   </data>
   <data name="Store.Page.SearchPlaceholder" xml:space="preserve">
-    <value>Zoek plug-ins en pictogrammenpakketten…</value>
+    <value>Zoek plug-ins, pictogrammenpakketten en thema's…</value>
   </data>
   <data name="Store.Page.SearchResultsFor" xml:space="preserve">
     <value>Resultaten voor “{query}”</value>
@@ -20318,7 +20321,7 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
     <value>Store-instellingen</value>
   </data>
   <data name="Store.Page.Subtitle" xml:space="preserve">
-    <value>Blader door plug-ins en pictogrammenpakketten uit het Macro Deck-register</value>
+    <value>Blader door plug-ins, pictogrammenpakketten en thema's uit het Macro Deck-register</value>
   </data>
   <data name="Store.Page.SupportedOnPlatform" xml:space="preserve">
     <value>Beschikbaar op dit platform</value>
@@ -20621,6 +20624,10 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
   </data>
   <data name="Store.UninstallMessageProfileTemplate" xml:space="preserve">
     <value>“{name}” verwijderen? Het profiel dat het heeft aangemaakt wordt verwijderd, inclusief alle wijzigingen die je erin hebt aangebracht.</value>
+    <comment>[name:string]</comment>
+  </data>
+  <data name="Store.UninstallMessageTheme" xml:space="preserve">
+    <value>“{name}” verwijderen? Als het thema in gebruik is, schakelt Macro Deck over op het standaardthema.</value>
     <comment>[name:string]</comment>
   </data>
   <data name="Store.UninstallNotInstalled" xml:space="preserve">

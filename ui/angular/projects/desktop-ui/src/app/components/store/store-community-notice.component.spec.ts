@@ -49,7 +49,7 @@ describe('StoreCommunityNoticeComponent', () => {
     expect(text).toContain('made by the community');
     expect(text).toContain('its creator is responsible');
     expect(text).toContain('rate it, open an issue in its repository or report it');
-    expect(text).toContain("don't open issues about plugins or icon packs in the official Macro Deck repository");
+    expect(text).toContain("don't open issues about plugins, icon packs or themes in the official Macro Deck repository");
     expect(text).toContain('The Store guidelines apply');
   });
 

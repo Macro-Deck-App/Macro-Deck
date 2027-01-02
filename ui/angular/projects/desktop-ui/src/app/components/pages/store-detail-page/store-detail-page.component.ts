@@ -31,6 +31,7 @@ import {
   LocalizationService,
   SegmentedControlComponent,
   SegmentedOption,
+  ThemeService,
   ToastService,
   TranslatePipe,
 } from '@shared';
@@ -54,6 +55,7 @@ import { StoreRatingsService } from '../../../services/store-ratings.service';
 import { ExternalLinkService } from '../../../services/external-link.service';
 import { IconPackService } from '../../../services/icon-pack.service';
 import { IntegrationService } from '../../../services/integration.service';
+import { ThemeLibraryService } from '../../../services/theme-library.service';
 import { UpdateModalService } from '../../../services/update-modal.service';
 import { UpdateService } from '../../../services/update.service';
 import { formatBytes } from '../../../util/format-bytes';
@@ -154,6 +156,8 @@ export class StoreDetailPageComponent implements OnInit {
   private readonly externalLinks = inject(ExternalLinkService);
   private readonly integrations = inject(IntegrationService);
   private readonly iconPacks = inject(IconPackService);
+  private readonly themeLibrary = inject(ThemeLibraryService);
+  private readonly appearance = inject(ThemeService);
   private readonly location = inject(Location);
   private openedInStore = false;
   private readonly appUpdates = inject(UpdateService);
@@ -253,6 +257,18 @@ export class StoreDetailPageComponent implements OnInit {
       : null;
   });
 
+  private readonly installedTheme = computed(() => {
+    const extension = this.extension();
+    return extension?.kind === 'Theme'
+      ? this.themeLibrary.themes().find(theme => theme.storePackageId === extension.id) ?? null
+      : null;
+  });
+
+  protected readonly themeModes = computed(() => (this.extension()?.themeModes ?? [])
+    .map(mode => this.localization.translateKey(
+      mode === 'dark' ? AppStrings.Settings.Appearance.Dark : AppStrings.Settings.Appearance.Light))
+    .join(', '));
+
   protected readonly manageAction = computed<StoreManageAction | null>(() => {
     const extension = this.extension();
     if (!extension || (extension.installState !== 'Installed' && extension.installState !== 'UpdateAvailable')) {
@@ -260,6 +276,10 @@ export class StoreDetailPageComponent implements OnInit {
     }
     if (extension.kind === 'Plugin' && this.integrations.integrations().some(integration => integration.id === extension.id)) {
       return 'settings';
+    }
+    const theme = this.installedTheme();
+    if (theme) {
+      return this.appearance.theme()?.id === theme.id ? 'library' : 'use';
     }
     return this.installedIconPackId() ? 'library' : null;
   });
@@ -519,6 +539,9 @@ export class StoreDetailPageComponent implements OnInit {
     if (kindParam === 'IconPack' && this.iconPacks.packs().length === 0) {
       void this.iconPacks.loadPacks();
     }
+    if (kindParam === 'Theme') {
+      void this.themeLibrary.load();
+    }
     await this.loadExtension();
     void this.loadIssues();
     await this.loadSimilar();
@@ -662,6 +685,11 @@ export class StoreDetailPageComponent implements OnInit {
   protected onManage(action: StoreManageAction): void {
     if (action === 'settings') {
       void this.router.navigate(['/integrations', this.extensionId()]);
+      return;
+    }
+    const theme = this.installedTheme();
+    if (theme) {
+      void (action === 'use' ? this.themeLibrary.use(theme.id) : this.router.navigate(['/library/themes']));
       return;
     }
     const packId = this.installedIconPackId();

@@ -3,6 +3,7 @@ using MacroDeck.Plugin.Packaging.Manifest;
 using MacroDeck.Plugin.Packaging.Versioning;
 using MacroDeckHost.Application.Store;
 using MacroDeckHost.Application.Store.Model;
+using MacroDeckHost.Application.Themes;
 using ILogger = Serilog.ILogger;
 
 namespace MacroDeckHost.Infrastructure.Store;
@@ -47,6 +48,7 @@ public sealed class StoreRegistryReader
 		var entries = new List<StoreCatalogEntry>();
 		if (!Collect(registryRoot, "plugins", index.Plugins, StoreExtensionKind.Plugin, entries)
 			|| !Collect(registryRoot, "icon-packs", index.IconPacks, StoreExtensionKind.IconPack, entries)
+			|| !Collect(registryRoot, "themes", index.Themes, StoreExtensionKind.Theme, entries)
 			|| !Collect(registryRoot,
 				"templates/profiles",
 				index.Templates.Profiles,
@@ -148,6 +150,9 @@ public sealed class StoreRegistryReader
 			case "profiletemplate":
 				parsed = StoreExtensionKind.ProfileTemplate;
 				return true;
+			case "theme":
+				parsed = StoreExtensionKind.Theme;
+				return true;
 			default:
 				parsed = default;
 				return false;
@@ -161,6 +166,7 @@ public sealed class StoreRegistryReader
 			StoreExtensionKind.Plugin => "plugins",
 			StoreExtensionKind.IconPack => "icon-packs",
 			StoreExtensionKind.ProfileTemplate => "templates/profiles",
+			StoreExtensionKind.Theme => "themes",
 			_ => throw new ArgumentOutOfRangeException(nameof(kind), kind, null)
 		};
 	}
@@ -227,6 +233,7 @@ public sealed class StoreRegistryReader
 				Languages = package.Languages ?? [],
 				Ai = package.Ai,
 				Tags = StoreTags.Normalize(package.Tags),
+				ThemeModes = ReadThemeModes(package.ThemeModes),
 				Changelog = ReadText(Path.Combine(versionDirectory, "changelog.md")),
 				LongDescription = ReadText(Path.Combine(versionDirectory, "description.md")),
 				History = history,
@@ -236,6 +243,16 @@ public sealed class StoreRegistryReader
 		}
 
 		return true;
+	}
+
+	private static List<string> ReadThemeModes(JsonElement? modes)
+	{
+		return modes is { ValueKind: JsonValueKind.Array } declared
+			? ThemeModes.All
+				.Where(mode => declared.EnumerateArray()
+					.Any(element => element.ValueKind == JsonValueKind.String && element.ValueEquals(mode)))
+				.ToList()
+			: [];
 	}
 
 	// Every published version of a package lives in the signed tree, so the release notes for older

@@ -136,6 +136,12 @@
                     <dd>{{ extension.license }}</dd>
                   </div>
                 }
+                @if (themeModes(); as modes) {
+                  <div class="detail-row">
+                    <dt>{{ 'macrodeck.app:ThemeEditor.Modes' | translate }}</dt>
+                    <dd>{{ modes }}</dd>
+                  </div>
+                }
               </dl>
             </div>
 
