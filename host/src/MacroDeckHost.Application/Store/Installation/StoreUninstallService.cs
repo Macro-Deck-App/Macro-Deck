@@ -1,5 +1,6 @@
 using MacroDeck.Plugin.Packaging.Artifacts;
 using MacroDeckHost.Application.Icons;
+using MacroDeckHost.Application.Logging;
 using MacroDeckHost.Application.Plugins.Installation;
 using MacroDeckHost.Application.Services;
 using MacroDeckHost.Application.Store.Model;
@@ -187,7 +188,7 @@ public sealed class StoreUninstallService : IStoreUninstallService
 		}
 		catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
 		{
-			_logger.Warning(ex, "Failed to uninstall theme {PackageId}", packageId);
+			_logger.Warning(ex, "Failed to uninstall theme {PackageId}", LogText.Neutralize(packageId));
 			return Result.Fail<StoreUninstallError>(StoreUninstallError.Failed);
 		}
 
