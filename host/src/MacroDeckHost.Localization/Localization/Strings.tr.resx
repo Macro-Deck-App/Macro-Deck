@@ -18107,7 +18107,7 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
     <value>Eklentileri otomatik güncelle</value>
   </data>
   <data name="Settings.Extensions.AutoUpdateDescription" xml:space="preserve">
-    <value>Mağazadan yüklediğiniz eklenti ve simge paketlerinin yeni sürümlerini hazır olur olmaz yükler ve sonradan bildirir.</value>
+    <value>Mağazadan yüklediğiniz eklenti, simge paketi ve temaların yeni sürümlerini hazır olur olmaz yükler ve sonradan bildirir.</value>
   </data>
   <data name="Settings.Extensions.Heading" xml:space="preserve">
     <value>Mağaza</value>
@@ -19693,7 +19693,7 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
     <value>Topluluk tarafından yapıldı</value>
   </data>
   <data name="Store.CommunityNotice.NoMacroDeckIssues" xml:space="preserve">
-    <value>Lütfen eklentiler veya simge paketleri hakkında resmi Macro Deck deposunda sorun açmayın.</value>
+    <value>Lütfen eklentiler, simge paketleri veya temalar hakkında resmi Macro Deck deposunda sorun açmayın.</value>
   </data>
   <data name="Store.CommunityNotice.Responsibility" xml:space="preserve">
     <value>Mağazadaki her şey topluluk tarafından yapılır. Bir şey başarısız olursa ya da çalışmazsa, oluşturanı sorumludur.</value>
@@ -19812,7 +19812,7 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
     <value>Yasal bilgiler</value>
   </data>
   <data name="Store.Footer.PublishBody" xml:space="preserve">
-    <value>Bir eklenti veya simge paketi mi yaptınız? Creator Portal üzerinden gönderin ve Macro Deck kullanan herkesle paylaşın.</value>
+    <value>Bir eklenti, simge paketi veya tema mı yaptınız? Creator Portal üzerinden gönderin ve Macro Deck kullanan herkesle paylaşın.</value>
   </data>
   <data name="Store.Footer.PublishHeading" xml:space="preserve">
     <value>Macro Deck'te yayımlayın</value>
@@ -19897,6 +19897,9 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
   </data>
   <data name="Store.KindLabel.ProfileTemplate" xml:space="preserve">
     <value>Profil şablonu</value>
+  </data>
+  <data name="Store.KindLabel.Theme" xml:space="preserve">
+    <value>Tema</value>
   </data>
   <data name="Store.NotSupportedOnPlatform" xml:space="preserve">
     <value>Bu platformda desteklenmiyor</value>
@@ -19987,7 +19990,7 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
     <value>Mağazada henüz bir şey yok</value>
   </data>
   <data name="Store.Page.EmptyCatalogMessage" xml:space="preserve">
-    <value>Kayıt defterine henüz hiçbir eklenti veya simge paketi yayımlanmadı.</value>
+    <value>Kayıt defterine henüz hiçbir eklenti, simge paketi veya tema yayımlanmadı.</value>
   </data>
   <data name="Store.Page.ExtensionNotFound" xml:space="preserve">
     <value>Bu öğe bulunamadı.</value>
@@ -20005,7 +20008,7 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
     <value>Macro Deck'inizi genişletin</value>
   </data>
   <data name="Store.Page.HeroSubheading" xml:space="preserve">
-    <value>Deck'inize yeni eylemler, widget'lar ve görünümler getiren eklentileri ve simge paketlerini bulun.</value>
+    <value>Deck'inize yeni eylemler, widget'lar ve görünümler getiren eklentileri, simge paketlerini ve temaları bulun.</value>
   </data>
   <data name="Store.Page.HiddenUnsupported.One" xml:space="preserve">
     <value>{count} öğe, bu platform için kullanılamadığı için gizlendi.</value>
@@ -20031,7 +20034,7 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
     <value>Yüklü öğe yok</value>
   </data>
   <data name="Store.Page.InstalledEmptyMessage" xml:space="preserve">
-    <value>Mağazadan yüklediğiniz eklentiler ve simge paketleri burada görünür.</value>
+    <value>Mağazadan yüklediğiniz eklentiler, simge paketleri ve temalar burada görünür.</value>
   </data>
   <data name="Store.Page.InstalledUpToDate" xml:space="preserve">
     <value>Her şey güncel</value>
@@ -20273,7 +20276,7 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
     <value>Mağazada ara</value>
   </data>
   <data name="Store.Page.SearchPlaceholder" xml:space="preserve">
-    <value>Eklenti ve simge paketi ara…</value>
+    <value>Eklenti, simge paketi ve tema ara…</value>
   </data>
   <data name="Store.Page.SearchResultsFor" xml:space="preserve">
     <value>“{query}” için sonuçlar</value>
@@ -20318,7 +20321,7 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
     <value>Mağaza ayarları</value>
   </data>
   <data name="Store.Page.Subtitle" xml:space="preserve">
-    <value>Macro Deck kayıt defterindeki eklentilere ve simge paketlerine göz atın</value>
+    <value>Macro Deck kayıt defterindeki eklentilere, simge paketlerine ve temalara göz atın</value>
   </data>
   <data name="Store.Page.SupportedOnPlatform" xml:space="preserve">
     <value>Bu platformda kullanılabilir</value>
@@ -20621,6 +20624,10 @@ Bu taşınabilir kopya kendini güncellemez. Taşınabilir ZIP dosyasını Macro
   </data>
   <data name="Store.UninstallMessageProfileTemplate" xml:space="preserve">
     <value>“{name}” kaldırılsın mı? Oluşturduğu profil, üzerinde yaptığınız değişiklikler dahil silinir.</value>
+    <comment>[name:string]</comment>
+  </data>
+  <data name="Store.UninstallMessageTheme" xml:space="preserve">
+    <value>“{name}” kaldırılsın mı? Tema kullanılıyorsa Macro Deck varsayılan temasına geçer.</value>
     <comment>[name:string]</comment>
   </data>
   <data name="Store.UninstallNotInstalled" xml:space="preserve">

@@ -7,7 +7,7 @@ public static class StoreUpdateScope
 	// A profile template "update" imports a second copy of the profile, so it is never batched or announced.
 	public static bool IsUpdatable(StoreExtensionKind kind)
 	{
-		return kind is StoreExtensionKind.Plugin or StoreExtensionKind.IconPack;
+		return kind is StoreExtensionKind.Plugin or StoreExtensionKind.IconPack or StoreExtensionKind.Theme;
 	}
 
 	public static string Key(StoreAvailableUpdate update)

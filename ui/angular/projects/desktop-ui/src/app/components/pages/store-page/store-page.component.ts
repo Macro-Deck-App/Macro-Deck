@@ -28,12 +28,13 @@ interface KindOption {
   labelKey: string;
 }
 
-const BROWSE_KINDS: StoreExtensionKind[] = ['Plugin', 'IconPack'];
+const BROWSE_KINDS: StoreExtensionKind[] = ['Plugin', 'IconPack', 'Theme'];
 
 const KIND_OPTIONS: KindOption[] = [
   { value: 'all', icon: 'grid', labelKey: AppStrings.Store.Page.KindAll },
   { value: 'Plugin', icon: storeKindIcon('Plugin'), labelKey: AppStrings.Store.Page.KindPlugins },
   { value: 'IconPack', icon: storeKindIcon('IconPack'), labelKey: AppStrings.Store.Page.KindIconPacks },
+  { value: 'Theme', icon: storeKindIcon('Theme'), labelKey: AppStrings.Nav.Themes },
 ];
 
 const DISCOVERY_TAKE = 6;
@@ -222,6 +223,7 @@ export class StorePageComponent implements OnInit, OnDestroy {
     switch (this.kind()) {
       case 'Plugin': return this.localization.translateKey(AppStrings.Store.Page.KindPlugins);
       case 'IconPack': return this.localization.translateKey(AppStrings.Store.Page.KindIconPacks);
+      case 'Theme': return this.localization.translateKey(AppStrings.Nav.Themes);
       default: return this.localization.translateKey(AppStrings.Store.Page.AllSectionHeading);
     }
   });

@@ -9,5 +9,6 @@ public enum StoreExtensionKind
 {
 	Plugin,
 	IconPack,
-	ProfileTemplate
+	ProfileTemplate,
+	Theme
 }

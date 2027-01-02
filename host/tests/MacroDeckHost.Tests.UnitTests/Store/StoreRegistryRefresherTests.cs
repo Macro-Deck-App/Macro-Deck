@@ -718,6 +718,32 @@ internal sealed class StoreRegistryRefresherTests
 	}
 
 	[Test]
+	public async Task Themes_reach_the_catalog_with_the_modes_the_host_knows_and_bad_modes_never_cost_the_refresh()
+	{
+		var fixture = Registry();
+		fixture.AddPackage("theme", "com.acme.both", themeModes: new[] { "light", "dark", "sepia" });
+		fixture.AddPackage("theme", "com.acme.dark", themeModes: new object[] { "dark", 5 });
+		fixture.AddPackage("theme", "com.acme.malformed", themeModes: "dark");
+		fixture.AddPackage("theme", "com.acme.silent");
+		fixture.Featured = [new { kind = "theme", id = "com.acme.both" }];
+
+		var result = await Create(fixture).Refresh();
+
+		var themes = _catalog.Snapshot.Entries
+			.Where(entry => entry.Kind == StoreExtensionKind.Theme)
+			.ToDictionary(entry => entry.Id, entry => string.Join(",", entry.ThemeModes));
+		Assert.Multiple(() =>
+		{
+			Assert.That(result.Success, Is.True);
+			Assert.That(themes["com.acme.both"], Is.EqualTo("dark,light"));
+			Assert.That(themes["com.acme.dark"], Is.EqualTo("dark"));
+			Assert.That(themes["com.acme.malformed"], Is.Empty);
+			Assert.That(themes["com.acme.silent"], Is.Empty);
+			Assert.That(_catalog.Snapshot.Featured.Single().Kind, Is.EqualTo(StoreExtensionKind.Theme));
+		});
+	}
+
+	[Test]
 	public async Task A_registry_that_publishes_no_featured_list_refreshes_and_features_nothing()
 	{
 		var result = await Create(Registry()).Refresh();

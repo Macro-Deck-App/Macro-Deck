@@ -1,7 +1,6 @@
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using MacroDeck.Plugin.Packaging.Artifacts;
-using MacroDeck.Plugin.Packaging.IconPacks;
 using MacroDeck.Plugin.Packaging.Manifest;
 using MacroDeck.Signing.Certificates;
 using MacroDeck.Signing.Keys;
@@ -100,10 +99,10 @@ public static class PackageVerifier
 					$"The package contains no root '{manifestEntryName}'.");
 			}
 
-			if (format == SignablePackageFormat.IconPack && source.RawEntryCount > IconPackArchiveLimits.MaxEntries)
+			if (PackageEntryLimit.For(format) is { } maxEntries && source.RawEntryCount > maxEntries)
 			{
 				return PackageVerifyResult.Fail(SigningError.TooManyEntries,
-					$"The icon pack has {source.RawEntryCount} entries; the limit is {IconPackArchiveLimits.MaxEntries}.");
+					$"The package has {source.RawEntryCount} entries; the limit is {maxEntries}.");
 			}
 
 			var maxManifestBytes = PackageManifestEntry.MaxBytesFor(format);

@@ -18104,7 +18104,7 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
     <value>Erweiterungen automatisch aktualisieren</value>
   </data>
   <data name="Settings.Extensions.AutoUpdateDescription" xml:space="preserve">
-    <value>Installiert neue Versionen von Plugins und Icon-Packs aus dem Store, sobald sie verfügbar sind, und benachrichtigt dich danach.</value>
+    <value>Installiert neue Versionen von Plugins, Icon-Packs und Designs aus dem Store, sobald sie verfügbar sind, und benachrichtigt dich danach.</value>
   </data>
   <data name="Settings.Extensions.Heading" xml:space="preserve">
     <value>Store</value>
@@ -19690,7 +19690,7 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
     <value>Von der Community gemacht</value>
   </data>
   <data name="Store.CommunityNotice.NoMacroDeckIssues" xml:space="preserve">
-    <value>Bitte erstelle keine Issues zu Plugins oder Icon-Packs im offiziellen Macro-Deck-Repository.</value>
+    <value>Bitte erstelle keine Issues zu Plugins, Icon-Packs oder Designs im offiziellen Macro-Deck-Repository.</value>
   </data>
   <data name="Store.CommunityNotice.Responsibility" xml:space="preserve">
     <value>Alles im Store wird von der Community erstellt. Wenn Fehler auftreten oder etwas nicht funktioniert, ist der jeweilige Ersteller dafür zuständig.</value>
@@ -19809,7 +19809,7 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
     <value>Rechtliches</value>
   </data>
   <data name="Store.Footer.PublishBody" xml:space="preserve">
-    <value>Du hast ein Plugin oder ein Symbolpaket gebaut? Reiche es über das Creator Portal ein und teile es mit allen, die Macro Deck nutzen.</value>
+    <value>Du hast ein Plugin, ein Symbolpaket oder ein Design gebaut? Reiche es über das Creator Portal ein und teile es mit allen, die Macro Deck nutzen.</value>
   </data>
   <data name="Store.Footer.PublishHeading" xml:space="preserve">
     <value>Auf Macro Deck veröffentlichen</value>
@@ -19894,6 +19894,9 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
   </data>
   <data name="Store.KindLabel.ProfileTemplate" xml:space="preserve">
     <value>Profilvorlage</value>
+  </data>
+  <data name="Store.KindLabel.Theme" xml:space="preserve">
+    <value>Design</value>
   </data>
   <data name="Store.NotSupportedOnPlatform" xml:space="preserve">
     <value>Auf dieser Plattform nicht unterstützt</value>
@@ -19984,7 +19987,7 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
     <value>Noch nichts im Store</value>
   </data>
   <data name="Store.Page.EmptyCatalogMessage" xml:space="preserve">
-    <value>Es wurden noch keine Plugins oder Icon-Packs in der Registry veröffentlicht.</value>
+    <value>Es wurden noch keine Plugins, Icon-Packs oder Designs in der Registry veröffentlicht.</value>
   </data>
   <data name="Store.Page.ExtensionNotFound" xml:space="preserve">
     <value>Diese Erweiterung wurde nicht gefunden.</value>
@@ -20002,7 +20005,7 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
     <value>Erweitere dein Macro Deck</value>
   </data>
   <data name="Store.Page.HeroSubheading" xml:space="preserve">
-    <value>Finde Plugins und Symbolpakete, die deinem Deck neue Aktionen, Widgets und Looks geben.</value>
+    <value>Finde Plugins, Symbolpakete und Designs, die deinem Deck neue Aktionen, Widgets und Looks geben.</value>
   </data>
   <data name="Store.Page.HiddenUnsupported.One" xml:space="preserve">
     <value>{count} Element ist ausgeblendet, weil es für diese Plattform nicht verfügbar ist.</value>
@@ -20028,7 +20031,7 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
     <value>Keine Erweiterungen installiert</value>
   </data>
   <data name="Store.Page.InstalledEmptyMessage" xml:space="preserve">
-    <value>Plugins und Icon-Packs, die du aus dem Store installierst, erscheinen hier.</value>
+    <value>Plugins, Icon-Packs und Designs, die du aus dem Store installierst, erscheinen hier.</value>
   </data>
   <data name="Store.Page.InstalledUpToDate" xml:space="preserve">
     <value>Alles ist aktuell</value>
@@ -20270,7 +20273,7 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
     <value>Store durchsuchen</value>
   </data>
   <data name="Store.Page.SearchPlaceholder" xml:space="preserve">
-    <value>Plugins und Icon-Packs durchsuchen…</value>
+    <value>Plugins, Icon-Packs und Designs durchsuchen…</value>
   </data>
   <data name="Store.Page.SearchResultsFor" xml:space="preserve">
     <value>Ergebnisse für „{query}“</value>
@@ -20315,7 +20318,7 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
     <value>Store-Einstellungen</value>
   </data>
   <data name="Store.Page.Subtitle" xml:space="preserve">
-    <value>Durchsuche Plugins und Icon-Packs aus der Macro-Deck-Registry</value>
+    <value>Durchsuche Plugins, Icon-Packs und Designs aus der Macro-Deck-Registry</value>
   </data>
   <data name="Store.Page.SupportedOnPlatform" xml:space="preserve">
     <value>Auf dieser Plattform verfügbar</value>
@@ -20618,6 +20621,10 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
   </data>
   <data name="Store.UninstallMessageProfileTemplate" xml:space="preserve">
     <value>„{name}“ deinstallieren? Das dadurch erstellte Profil wird gelöscht, einschließlich aller Änderungen, die du daran vorgenommen hast.</value>
+    <comment>[name:string]</comment>
+  </data>
+  <data name="Store.UninstallMessageTheme" xml:space="preserve">
+    <value>„{name}“ deinstallieren? Falls das Design gerade verwendet wird, wechselt Macro Deck zum Standarddesign.</value>
     <comment>[name:string]</comment>
   </data>
   <data name="Store.UninstallNotInstalled" xml:space="preserve">

@@ -10,8 +10,9 @@ using MacroDeckHost.Application.Ui.Transport.Messages.Icons;
 using MacroDeckHost.Domain.Entities;
 using MacroDeckHost.Domain.Enums;
 using MacroDeckHost.Infrastructure.Plugins;
-using MacroDeckHost.Infrastructure.Store;
 using MacroDeckHost.Infrastructure.Plugins.Trust;
+using MacroDeckHost.Infrastructure.Store;
+using MacroDeckHost.Tests.UnitTests.TestSupport;
 
 namespace MacroDeckHost.Tests.UnitTests.Icons;
 
@@ -263,7 +264,7 @@ internal sealed class IconPackOwnershipTests
 			TargetIds = [livePack.Id]
 		});
 
-		var reconciler = new StoreInstallationReconciler(_installations, _harness.Cache);
+		var reconciler = new StoreInstallationReconciler(_installations, _harness.Cache, new TestThemes());
 		reconciler.PruneOrphanedIconPackRecords();
 
 		Assert.Multiple(() =>
@@ -328,7 +329,7 @@ internal sealed class IconPackOwnershipTests
 			TargetIds = [realPack.Id]
 		});
 
-		var reconciler = new StoreInstallationReconciler(_installations, _harness.Cache);
+		var reconciler = new StoreInstallationReconciler(_installations, _harness.Cache, new TestThemes());
 		reconciler.PruneOrphanedIconPackRecords();
 
 		var updates = _updateDetector.Check();

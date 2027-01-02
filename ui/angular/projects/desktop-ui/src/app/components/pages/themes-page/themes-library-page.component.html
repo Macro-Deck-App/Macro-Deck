@@ -33,6 +33,9 @@
             @if (theme.id === defaultThemeId) {
               <span class="theme-tag">{{ 'macrodeck.app:IconPacks.DefaultTag' | translate }}</span>
             }
+            @if (theme.storePackageId) {
+              <span class="theme-tag">{{ 'macrodeck.app:IconPacks.SourceStore' | translate }}</span>
+            }
           </div>
           <p class="theme-origin">{{ origin(theme) }}</p>
           @if (theme.description) {
@@ -55,8 +58,8 @@
             </shared-button>
           }
           <span class="theme-actions-gap"></span>
-          @for (action of actions(); track action.icon) {
-            @if (action.builtIn || !theme.builtIn) {
+          @for (action of actions(); track action.label) {
+            @if (action.offeredFor(theme)) {
               <shared-button
                 variant="ghost"
                 size="icon-compact"
@@ -86,12 +89,17 @@
   accept=".macroDeckTheme,.macrodecktheme,.json"
   (change)="importPicked(fileInput)" />
 
-@if (themePendingDeletion(); as theme) {
+@if (themePendingRemoval(); as theme) {
+  @let fromStore = !!theme.storePackageId;
   <shared-confirmation-modal
-    [heading]="'macrodeck.app:Settings.Appearance.ThemeDeleteConfirmHeading' | translate"
-    [message]="'macrodeck.app:Settings.Appearance.ThemeDeleteConfirmMessage' | translate: { name: theme.name }"
-    [confirmText]="'macrodeck:Common.Delete' | translate"
+    [heading]="(fromStore
+      ? 'macrodeck.app:Store.UninstallHeading'
+      : 'macrodeck.app:Settings.Appearance.ThemeDeleteConfirmHeading') | translate"
+    [message]="(fromStore
+      ? 'macrodeck.app:Store.UninstallMessageTheme'
+      : 'macrodeck.app:Settings.Appearance.ThemeDeleteConfirmMessage') | translate: { name: theme.name }"
+    [confirmText]="(fromStore ? 'macrodeck.app:Store.Uninstall' : 'macrodeck:Common.Delete') | translate"
     [danger]="true"
-    (confirm)="confirmDelete(theme)"
-    (cancel)="themePendingDeletion.set(null)" />
+    (confirm)="confirmRemoval(theme)"
+    (cancel)="themePendingRemoval.set(null)" />
 }

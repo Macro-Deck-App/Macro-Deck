@@ -18114,7 +18114,7 @@ This portable copy does not update itself. Download the portable ZIP from the Ma
     <value>Update extensions automatically</value>
   </data>
   <data name="Settings.Extensions.AutoUpdateDescription" xml:space="preserve">
-    <value>Installs new versions of plugins and icon packs you installed from the store as soon as they are available, and notifies you afterwards.</value>
+    <value>Installs new versions of plugins, icon packs and themes you installed from the store as soon as they are available, and notifies you afterwards.</value>
   </data>
   <data name="Settings.Extensions.Heading" xml:space="preserve">
     <value>Store</value>
@@ -19701,7 +19701,7 @@ This portable copy does not update itself. Download the portable ZIP from the Ma
     <value>Made by the community</value>
   </data>
   <data name="Store.CommunityNotice.NoMacroDeckIssues" xml:space="preserve">
-    <value>Please don't open issues about plugins or icon packs in the official Macro Deck repository.</value>
+    <value>Please don't open issues about plugins, icon packs or themes in the official Macro Deck repository.</value>
   </data>
   <data name="Store.CommunityNotice.Responsibility" xml:space="preserve">
     <value>Everything in the Store is made by the community. If something fails or doesn't work, its creator is responsible for it.</value>
@@ -19820,7 +19820,7 @@ This portable copy does not update itself. Download the portable ZIP from the Ma
     <value>Legal</value>
   </data>
   <data name="Store.Footer.PublishBody" xml:space="preserve">
-    <value>Made a plugin or an icon pack? Submit it through the Creator Portal and share it with everyone who uses Macro Deck.</value>
+    <value>Made a plugin, an icon pack or a theme? Submit it through the Creator Portal and share it with everyone who uses Macro Deck.</value>
   </data>
   <data name="Store.Footer.PublishHeading" xml:space="preserve">
     <value>Publish on Macro Deck</value>
@@ -19905,6 +19905,9 @@ This portable copy does not update itself. Download the portable ZIP from the Ma
   </data>
   <data name="Store.KindLabel.ProfileTemplate" xml:space="preserve">
     <value>Profile template</value>
+  </data>
+  <data name="Store.KindLabel.Theme" xml:space="preserve">
+    <value>Theme</value>
   </data>
   <data name="Store.NotSupportedOnPlatform" xml:space="preserve">
     <value>Not supported on this platform</value>
@@ -19995,7 +19998,7 @@ This portable copy does not update itself. Download the portable ZIP from the Ma
     <value>Nothing in the store yet</value>
   </data>
   <data name="Store.Page.EmptyCatalogMessage" xml:space="preserve">
-    <value>No plugins or icon packs have been published to the registry yet.</value>
+    <value>No plugins, icon packs or themes have been published to the registry yet.</value>
   </data>
   <data name="Store.Page.ExtensionNotFound" xml:space="preserve">
     <value>This extension could not be found.</value>
@@ -20013,7 +20016,7 @@ This portable copy does not update itself. Download the portable ZIP from the Ma
     <value>Extend your Macro Deck</value>
   </data>
   <data name="Store.Page.HeroSubheading" xml:space="preserve">
-    <value>Find plugins and icon packs that bring new actions, widgets and looks to your deck.</value>
+    <value>Find plugins, icon packs and themes that bring new actions, widgets and looks to your deck.</value>
   </data>
   <data name="Store.Page.HiddenUnsupported.One" xml:space="preserve">
     <value>{count} item is hidden because it isn't available for this platform.</value>
@@ -20039,7 +20042,7 @@ This portable copy does not update itself. Download the portable ZIP from the Ma
     <value>No extensions installed</value>
   </data>
   <data name="Store.Page.InstalledEmptyMessage" xml:space="preserve">
-    <value>Plugins and icon packs you install from the store appear here.</value>
+    <value>Plugins, icon packs and themes you install from the store appear here.</value>
   </data>
   <data name="Store.Page.InstalledUpToDate" xml:space="preserve">
     <value>Everything is up to date</value>
@@ -20281,7 +20284,7 @@ This portable copy does not update itself. Download the portable ZIP from the Ma
     <value>Search the store</value>
   </data>
   <data name="Store.Page.SearchPlaceholder" xml:space="preserve">
-    <value>Search plugins and icon packs…</value>
+    <value>Search plugins, icon packs and themes…</value>
   </data>
   <data name="Store.Page.SearchResultsFor" xml:space="preserve">
     <value>Results for “{query}”</value>
@@ -20326,7 +20329,7 @@ This portable copy does not update itself. Download the portable ZIP from the Ma
     <value>Store settings</value>
   </data>
   <data name="Store.Page.Subtitle" xml:space="preserve">
-    <value>Browse plugins and icon packs from the Macro Deck registry</value>
+    <value>Browse plugins, icon packs and themes from the Macro Deck registry</value>
   </data>
   <data name="Store.Page.SupportedOnPlatform" xml:space="preserve">
     <value>Available on this platform</value>
@@ -20629,6 +20632,10 @@ This portable copy does not update itself. Download the portable ZIP from the Ma
   </data>
   <data name="Store.UninstallMessageProfileTemplate" xml:space="preserve">
     <value>Uninstall “{name}”? The profile it created is deleted, including any changes you made to it.</value>
+    <comment>[name:string]</comment>
+  </data>
+  <data name="Store.UninstallMessageTheme" xml:space="preserve">
+    <value>Uninstall “{name}”? If the theme is in use, Macro Deck switches to its default theme.</value>
     <comment>[name:string]</comment>
   </data>
   <data name="Store.UninstallNotInstalled" xml:space="preserve">

@@ -16,7 +16,7 @@ import { UpdateModalService } from '../../../services/update-modal.service';
 import { UpdateService } from '../../../services/update.service';
 import { storeUninstallErrorKey, storeUninstallMessageKey } from '../../../util/store-operation-display';
 
-const INSTALLED_KINDS: StoreExtensionKind[] = ['Plugin', 'IconPack'];
+const INSTALLED_KINDS: StoreExtensionKind[] = ['Plugin', 'IconPack', 'Theme'];
 
 const PAGE_SIZE = 100;
 

@@ -56,10 +56,26 @@ reference becomes the stored file name. One that does not is reported and left o
 
 `preview` is the picture the library shows instead of the drawn preview. A `preview.png`, `preview.jpg` or
 `preview.jpeg` at the root of the package is used when the document does not name one. It is not part of the
-resolved theme, so only the library sees it. The host accepts a `signature` and the certificate files but does
-not check them yet, the same as for icon packs. An export is packed again and carries no signature.
+resolved theme, so only the library sees it. Importing a file accepts a `signature` and the certificate files but
+does not check them, the same as for icon packs. An export is packed again and carries no signature.
 
-What the Store still needs is in the ADR.
+## Store themes
+
+A theme from the Store is installed only after `PackageVerifier` accepted its signature
+([`ThemeDigest`](../../sdk/src/MacroDeck.Signing/Packages/ThemeDigest.cs)) and its certificate is not revoked.
+It is kept apart from the themes of the user, so neither can replace the other:
+
+- The document is `data/themes/store/packages/store.<package id>.json`, and the theme's id is `store.<package id>`
+  whatever id its author gave it. Ids of the user have no dot. Its version is the version of the release.
+- The record of the installation is in `data/themes/store/installations.json` and not with those of the other kinds.
+  A host that does not know themes can then still read the others, and a backup holds themes and records together.
+- Nothing edits, exports or deletes it except the Store. Editing opens a copy.
+
+The registry lists them under `themes` in `index.json`, with `themes/<package id>/manifest.json` and its versions laid
+out like those of an icon pack. The manifest has `kind` `theme` and `themeModes`, a subset of `dark` and `light`, which
+the Store page shows. A host that does not know the kind ignores the list. A package id is unique across all kinds
+without regard to case. Publishing has to refuse what installing would: the limits in `ThemePackageLimits.cs` and
+everything `ThemePackage` and `ThemeDocumentReader` check.
 
 ## Icons and images
 

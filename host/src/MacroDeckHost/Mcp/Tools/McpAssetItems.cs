@@ -73,7 +73,7 @@ public sealed class McpAssetItems
 		var items = new List<McpThemeItem>();
 		foreach (var entry in _themes.List())
 		{
-			items.Add(await ThemeItem(entry.Theme, entry.BuiltIn, active));
+			items.Add(await ThemeItem(entry.Theme, entry.BuiltIn, entry.StorePackageId, active));
 		}
 
 		return items;
@@ -87,7 +87,7 @@ public sealed class McpAssetItems
 		}
 
 		var resolved = BuiltInThemes.Resolve(source.Document);
-		var item = await ThemeItem(resolved, source.BuiltIn, await ActiveTheme());
+		var item = await ThemeItem(resolved, source.BuiltIn, source.StorePackageId, await ActiveTheme());
 		return item with { Document = DocumentOf(source.Document), Resolved = resolved };
 	}
 
@@ -100,7 +100,11 @@ public sealed class McpAssetItems
 		return JsonSerializer.SerializeToElement(json);
 	}
 
-	private async Task<McpThemeItem> ThemeItem(ResolvedTheme theme, bool builtIn, string active)
+	private async Task<McpThemeItem> ThemeItem(
+		ResolvedTheme theme,
+		bool builtIn,
+		string? storePackageId,
+		string active)
 	{
 		return new McpThemeItem(theme.Id,
 			theme.Name,
@@ -108,7 +112,8 @@ public sealed class McpAssetItems
 			theme.Version,
 			builtIn ? await _text.Resolve(BuiltInThemes.Description(theme.Id)) : theme.Description,
 			builtIn,
-			theme.Id == active);
+			theme.Id == active,
+			storePackageId);
 	}
 
 	private async Task<string> ActiveTheme()

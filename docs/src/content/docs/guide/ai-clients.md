@@ -84,7 +84,8 @@ scripts, and trigger events. It cannot:
 
 - read a secret, a password, a backup or its recovery key, or the settings of an integration;
 - run an action of a provider that is set to **Off**;
-- change icon packs from the Store or a plugin, or the built-in themes. It can make a copy of a built-in theme;
+- change icon packs from the Store or a plugin, themes from the Store or the built-in themes. It can make a copy of
+  such a theme;
 - read a file on your computer or load a picture from the internet through Macro Deck.
 
 When the client needs a new secret, for example a webhook URL, Macro Deck opens a page in your browser and

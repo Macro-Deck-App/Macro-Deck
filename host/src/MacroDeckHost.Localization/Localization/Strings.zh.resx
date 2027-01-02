@@ -18107,7 +18107,7 @@ Macro Deck 是通过 APT 软件源安装的，因此新版本在那里发布后�
     <value>自动更新扩展</value>
   </data>
   <data name="Settings.Extensions.AutoUpdateDescription" xml:space="preserve">
-    <value>对于你从商店安装的插件和图标包，新版本一旦可用就会立即安装，并在之后通知你。</value>
+    <value>对于你从商店安装的插件、图标包和主题，新版本一旦可用就会立即安装，并在之后通知你。</value>
   </data>
   <data name="Settings.Extensions.Heading" xml:space="preserve">
     <value>Store</value>
@@ -19693,7 +19693,7 @@ Macro Deck 是通过 APT 软件源安装的，因此新版本在那里发布后�
     <value>由社区制作</value>
   </data>
   <data name="Store.CommunityNotice.NoMacroDeckIssues" xml:space="preserve">
-    <value>请不要在官方 Macro Deck 仓库中提交有关插件或图标包的问题。</value>
+    <value>请不要在官方 Macro Deck 仓库中提交有关插件、图标包或主题的问题。</value>
   </data>
   <data name="Store.CommunityNotice.Responsibility" xml:space="preserve">
     <value>商店中的所有内容都由社区制作。如果出现故障或无法工作，由其创作者负责。</value>
@@ -19812,7 +19812,7 @@ Macro Deck 是通过 APT 软件源安装的，因此新版本在那里发布后�
     <value>法律信息</value>
   </data>
   <data name="Store.Footer.PublishBody" xml:space="preserve">
-    <value>做了插件或图标包？通过创作者门户提交，与所有使用 Macro Deck 的人分享。</value>
+    <value>做了插件、图标包或主题？通过创作者门户提交，与所有使用 Macro Deck 的人分享。</value>
   </data>
   <data name="Store.Footer.PublishHeading" xml:space="preserve">
     <value>在 Macro Deck 上发布</value>
@@ -19897,6 +19897,9 @@ Macro Deck 是通过 APT 软件源安装的，因此新版本在那里发布后�
   </data>
   <data name="Store.KindLabel.ProfileTemplate" xml:space="preserve">
     <value>配置文件模板</value>
+  </data>
+  <data name="Store.KindLabel.Theme" xml:space="preserve">
+    <value>主题</value>
   </data>
   <data name="Store.NotSupportedOnPlatform" xml:space="preserve">
     <value>不支持此平台</value>
@@ -19987,7 +19990,7 @@ Macro Deck 是通过 APT 软件源安装的，因此新版本在那里发布后�
     <value>商店里还没有内容</value>
   </data>
   <data name="Store.Page.EmptyCatalogMessage" xml:space="preserve">
-    <value>注册表中还没有发布任何插件或图标包。</value>
+    <value>注册表中还没有发布任何插件、图标包或主题。</value>
   </data>
   <data name="Store.Page.ExtensionNotFound" xml:space="preserve">
     <value>找不到此扩展。</value>
@@ -20005,7 +20008,7 @@ Macro Deck 是通过 APT 软件源安装的，因此新版本在那里发布后�
     <value>扩展你的 Macro Deck</value>
   </data>
   <data name="Store.Page.HeroSubheading" xml:space="preserve">
-    <value>发现插件和图标包，为你的面板带来新的动作、组件和外观。</value>
+    <value>发现插件、图标包和主题，为你的面板带来新的动作、组件和外观。</value>
   </data>
   <data name="Store.Page.HiddenUnsupported.One" xml:space="preserve">
     <value>有 {count} 个项目已被隐藏，因为它不适用于此平台。</value>
@@ -20031,7 +20034,7 @@ Macro Deck 是通过 APT 软件源安装的，因此新版本在那里发布后�
     <value>尚未安装扩展</value>
   </data>
   <data name="Store.Page.InstalledEmptyMessage" xml:space="preserve">
-    <value>你从商店安装的插件和图标包会显示在这里。</value>
+    <value>你从商店安装的插件、图标包和主题会显示在这里。</value>
   </data>
   <data name="Store.Page.InstalledUpToDate" xml:space="preserve">
     <value>一切都是最新的</value>
@@ -20273,7 +20276,7 @@ Macro Deck 是通过 APT 软件源安装的，因此新版本在那里发布后�
     <value>搜索商店</value>
   </data>
   <data name="Store.Page.SearchPlaceholder" xml:space="preserve">
-    <value>搜索插件和图标包…</value>
+    <value>搜索插件、图标包和主题…</value>
   </data>
   <data name="Store.Page.SearchResultsFor" xml:space="preserve">
     <value>“{query}”的结果</value>
@@ -20318,7 +20321,7 @@ Macro Deck 是通过 APT 软件源安装的，因此新版本在那里发布后�
     <value>商店设置</value>
   </data>
   <data name="Store.Page.Subtitle" xml:space="preserve">
-    <value>浏览 Macro Deck 注册表中的插件和图标包</value>
+    <value>浏览 Macro Deck 注册表中的插件、图标包和主题</value>
   </data>
   <data name="Store.Page.SupportedOnPlatform" xml:space="preserve">
     <value>适用于此平台</value>
@@ -20621,6 +20624,10 @@ Macro Deck 是通过 APT 软件源安装的，因此新版本在那里发布后�
   </data>
   <data name="Store.UninstallMessageProfileTemplate" xml:space="preserve">
     <value>要卸载“{name}”吗？它创建的配置文件会被删除，包括你对其所做的任何更改。</value>
+    <comment>[name:string]</comment>
+  </data>
+  <data name="Store.UninstallMessageTheme" xml:space="preserve">
+    <value>要卸载“{name}”吗？如果正在使用该主题，Macro Deck 会切换到默认主题。</value>
     <comment>[name:string]</comment>
   </data>
   <data name="Store.UninstallNotInstalled" xml:space="preserve">

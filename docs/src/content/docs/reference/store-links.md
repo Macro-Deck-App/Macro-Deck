@@ -3,7 +3,7 @@ title: Store links
 description: The address every Store entry can be shared under, the macrodeck:// link that opens it in the app, where it works, and what it refuses.
 ---
 
-Every entry in the official Store, whether a plugin, an icon pack or a template, has one address you can
+Every entry in the official Store, whether a plugin, an icon pack, a theme or a template, has one address you can
 share, for example in a README, a Discord message or a video description.
 
 ## Sharing an entry

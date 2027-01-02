@@ -1,7 +1,9 @@
 import { Injectable, effect, inject, signal, untracked } from '@angular/core';
 import { AppStrings, type ImportThemeResponse, type ThemeInfo, type ThemesChangedEvent } from '@macro-deck/runtime';
 import { ApiService, LocalizationService, ThemeService, ToastService } from '@shared';
+import { storeUninstallErrorKey } from '../util/store-operation-display';
 import { FileSaveService } from './file-save.service';
+import { StoreOperationService } from './store-operation.service';
 
 @Injectable({ providedIn: 'root' })
 export class ThemeLibraryService {
@@ -10,6 +12,7 @@ export class ThemeLibraryService {
   private readonly toasts = inject(ToastService);
   private readonly localization = inject(LocalizationService);
   private readonly fileSave = inject(FileSaveService);
+  private readonly storeOperations = inject(StoreOperationService);
   private wanted = false;
   private latestLoad = 0;
 
@@ -72,6 +75,23 @@ export class ThemeLibraryService {
       this.showError(undefined, AppStrings.Errors.Themes.NotDeleted);
     }
     await this.load();
+  }
+
+  async uninstall(packageId: string): Promise<void> {
+    try {
+      const response = await this.storeOperations.uninstall('Theme', packageId);
+      if (!response.success) this.showUninstallError(storeUninstallErrorKey(response.error?.code));
+    } catch {
+      this.showUninstallError(null);
+    }
+    await this.load();
+  }
+
+  private showUninstallError(detailKey: string | null): void {
+    this.toasts.show(this.localization.translateKey(AppStrings.Store.UninstallFailed), {
+      detail: detailKey ? this.localization.translateKey(detailKey) : undefined,
+      variant: 'error',
+    });
   }
 
   private async importAll(imports: ReadonlyArray<() => Promise<ImportThemeResponse>>): Promise<void> {

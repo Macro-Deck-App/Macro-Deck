@@ -18106,7 +18106,7 @@ Esta copia portátil no se actualiza sola. Descarga el ZIP portátil desde el si
     <value>Actualizar extensiones automáticamente</value>
   </data>
   <data name="Settings.Extensions.AutoUpdateDescription" xml:space="preserve">
-    <value>Instala las nuevas versiones de los complementos y paquetes de iconos que instalaste desde la Store en cuanto están disponibles y después te avisa.</value>
+    <value>Instala las nuevas versiones de los complementos, paquetes de iconos y temas que instalaste desde la Store en cuanto están disponibles y después te avisa.</value>
   </data>
   <data name="Settings.Extensions.Heading" xml:space="preserve">
     <value>Store</value>
@@ -19692,7 +19692,7 @@ Esta copia portátil no se actualiza sola. Descarga el ZIP portátil desde el si
     <value>Hecho por la comunidad</value>
   </data>
   <data name="Store.CommunityNotice.NoMacroDeckIssues" xml:space="preserve">
-    <value>No abras incidencias sobre complementos o paquetes de iconos en el repositorio oficial de Macro Deck.</value>
+    <value>No abras incidencias sobre complementos, paquetes de iconos o temas en el repositorio oficial de Macro Deck.</value>
   </data>
   <data name="Store.CommunityNotice.Responsibility" xml:space="preserve">
     <value>Todo lo que hay en la Store lo crea la comunidad. Si algo falla o no funciona, el responsable es su creador.</value>
@@ -19811,7 +19811,7 @@ Esta copia portátil no se actualiza sola. Descarga el ZIP portátil desde el si
     <value>Información legal</value>
   </data>
   <data name="Store.Footer.PublishBody" xml:space="preserve">
-    <value>¿Has creado un complemento o un paquete de iconos? Envíalo a través del Creator Portal y compártelo con todos los que usan Macro Deck.</value>
+    <value>¿Has creado un complemento, un paquete de iconos o un tema? Envíalo a través del Creator Portal y compártelo con todos los que usan Macro Deck.</value>
   </data>
   <data name="Store.Footer.PublishHeading" xml:space="preserve">
     <value>Publica en Macro Deck</value>
@@ -19896,6 +19896,9 @@ Esta copia portátil no se actualiza sola. Descarga el ZIP portátil desde el si
   </data>
   <data name="Store.KindLabel.ProfileTemplate" xml:space="preserve">
     <value>Plantilla de perfil</value>
+  </data>
+  <data name="Store.KindLabel.Theme" xml:space="preserve">
+    <value>Tema</value>
   </data>
   <data name="Store.NotSupportedOnPlatform" xml:space="preserve">
     <value>No compatible con esta plataforma</value>
@@ -19986,7 +19989,7 @@ Esta copia portátil no se actualiza sola. Descarga el ZIP portátil desde el si
     <value>Todavía no hay nada en la Store</value>
   </data>
   <data name="Store.Page.EmptyCatalogMessage" xml:space="preserve">
-    <value>Todavía no se han publicado complementos ni paquetes de iconos en el registro.</value>
+    <value>Todavía no se han publicado complementos, paquetes de iconos ni temas en el registro.</value>
   </data>
   <data name="Store.Page.ExtensionNotFound" xml:space="preserve">
     <value>No se pudo encontrar esta extensión.</value>
@@ -20004,7 +20007,7 @@ Esta copia portátil no se actualiza sola. Descarga el ZIP portátil desde el si
     <value>Amplía tu Macro Deck</value>
   </data>
   <data name="Store.Page.HeroSubheading" xml:space="preserve">
-    <value>Encuentra complementos y paquetes de iconos que añaden nuevas acciones, widgets y estilos a tu deck.</value>
+    <value>Encuentra complementos, paquetes de iconos y temas que añaden nuevas acciones, widgets y estilos a tu deck.</value>
   </data>
   <data name="Store.Page.HiddenUnsupported.One" xml:space="preserve">
     <value>{count} elemento está oculto porque no está disponible para esta plataforma.</value>
@@ -20030,7 +20033,7 @@ Esta copia portátil no se actualiza sola. Descarga el ZIP portátil desde el si
     <value>No hay extensiones instaladas</value>
   </data>
   <data name="Store.Page.InstalledEmptyMessage" xml:space="preserve">
-    <value>Los complementos y paquetes de iconos que instales desde la Store aparecen aquí.</value>
+    <value>Los complementos, paquetes de iconos y temas que instales desde la Store aparecen aquí.</value>
   </data>
   <data name="Store.Page.InstalledUpToDate" xml:space="preserve">
     <value>Todo está al día</value>
@@ -20272,7 +20275,7 @@ Esta copia portátil no se actualiza sola. Descarga el ZIP portátil desde el si
     <value>Buscar en la Store</value>
   </data>
   <data name="Store.Page.SearchPlaceholder" xml:space="preserve">
-    <value>Busca complementos y paquetes de iconos…</value>
+    <value>Busca complementos, paquetes de iconos y temas…</value>
   </data>
   <data name="Store.Page.SearchResultsFor" xml:space="preserve">
     <value>Resultados para «{query}»</value>
@@ -20317,7 +20320,7 @@ Esta copia portátil no se actualiza sola. Descarga el ZIP portátil desde el si
     <value>Ajustes del Store</value>
   </data>
   <data name="Store.Page.Subtitle" xml:space="preserve">
-    <value>Explora complementos y paquetes de iconos del registro de Macro Deck</value>
+    <value>Explora complementos, paquetes de iconos y temas del registro de Macro Deck</value>
   </data>
   <data name="Store.Page.SupportedOnPlatform" xml:space="preserve">
     <value>Disponible en esta plataforma</value>
@@ -20620,6 +20623,10 @@ Esta copia portátil no se actualiza sola. Descarga el ZIP portátil desde el si
   </data>
   <data name="Store.UninstallMessageProfileTemplate" xml:space="preserve">
     <value>¿Desinstalar “{name}”? Se elimina el perfil que creó, incluidos los cambios que hayas hecho en él.</value>
+    <comment>[name:string]</comment>
+  </data>
+  <data name="Store.UninstallMessageTheme" xml:space="preserve">
+    <value>¿Desinstalar “{name}”? Si el tema está en uso, Macro Deck cambiará a su tema predeterminado.</value>
     <comment>[name:string]</comment>
   </data>
   <data name="Store.UninstallNotInstalled" xml:space="preserve">

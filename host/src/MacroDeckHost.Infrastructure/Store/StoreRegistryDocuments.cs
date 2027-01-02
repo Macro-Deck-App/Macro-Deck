@@ -44,6 +44,8 @@ internal sealed record RegistryIndexDocument
 
 	public List<string> IconPacks { get; init; } = [];
 
+	public List<string> Themes { get; init; } = [];
+
 	public RegistryTemplateIndex Templates { get; init; } = new();
 
 	public List<RegistryFeaturedEntry> Featured { get; init; } = [];
@@ -135,6 +137,8 @@ internal sealed record RegistryPackageDocument
 	public PackageAiDeclaration? Ai { get; init; }
 
 	public JsonElement? Tags { get; init; }
+
+	public JsonElement? ThemeModes { get; init; }
 }
 
 internal sealed record RegistryReleaseDocument

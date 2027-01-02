@@ -322,16 +322,16 @@ describe('StorePageComponent', () => {
     const gridCalls = calls().filter(call => call.take !== 1);
     expect(gridCalls.length).toBeGreaterThan(0);
     for (const call of gridCalls) {
-      expect(call.kinds).toEqual(['Plugin', 'IconPack']);
+      expect(call.kinds).toEqual(['Plugin', 'IconPack', 'Theme']);
     }
     for (const call of calls().filter(call => call.take === 1)) {
       expect(call.kinds!.length).toBeGreaterThan(0);
-      expect(call.kinds!.every(kind => kind === 'Plugin' || kind === 'IconPack')).toBeTrue();
+      expect(call.kinds!.every(kind => kind !== 'ProfileTemplate')).toBeTrue();
     }
 
     const chips = Array.from<HTMLElement>(fixture.nativeElement.querySelectorAll('.category-chip'))
       .map(chip => chip.getAttribute('data-kind'));
-    expect(chips).toEqual(['all', 'Plugin', 'IconPack']);
+    expect(chips).toEqual(['all', 'Plugin', 'IconPack', 'Theme']);
   });
 
   it('re-issues the discovery queries and reflects updated install state when the catalog changes', async () => {
@@ -592,7 +592,7 @@ describe('StorePageComponent', () => {
       await settle();
 
       expect(api.getStoreCatalog).toHaveBeenCalledWith(jasmine.objectContaining({
-        kinds: ['Plugin', 'IconPack'], search: undefined, publisher: 'PyFlat',
+        kinds: ['Plugin', 'IconPack', 'Theme'], search: undefined, publisher: 'PyFlat',
       }));
     });
   });
@@ -705,7 +705,7 @@ describe('StorePageComponent', () => {
       localStorage.removeItem(STORE_SUPPORTED_ONLY_STORAGE_KEY);
       await createFixture({ categories: [music] });
       const supportedOnly = api.getStoreCategories.calls.mostRecent().args[1];
-      expect(api.getStoreCategories.calls.mostRecent().args[0]).toEqual(['Plugin', 'IconPack']);
+      expect(api.getStoreCategories.calls.mostRecent().args[0]).toEqual(['Plugin', 'IconPack', 'Theme']);
 
       chooseKind('IconPack');
       await settle();

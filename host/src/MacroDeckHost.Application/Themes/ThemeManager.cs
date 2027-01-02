@@ -41,15 +41,35 @@ public sealed class ThemeManager : IThemeManager
 		return Stored(_themes.Import(content), cancellationToken);
 	}
 
-	public async Task<bool> Delete(string id, CancellationToken cancellationToken)
+	public Task<ThemeImportResult> InstallFromStore(
+		string packageId,
+		string version,
+		ReadOnlyMemory<byte> content,
+		CancellationToken cancellationToken)
+	{
+		return Stored(_themes.InstallFromStore(packageId, version, content), cancellationToken);
+	}
+
+	public Task<bool> Delete(string id, CancellationToken cancellationToken)
+	{
+		return Remove(() => _themes.Delete(id), cancellationToken);
+	}
+
+	public Task<bool> RemoveFromStore(string packageId, CancellationToken cancellationToken)
+	{
+		return Remove(() => _themes.RemoveFromStore(packageId), cancellationToken);
+	}
+
+	private async Task<bool> Remove(Func<bool> remove, CancellationToken cancellationToken)
 	{
 		var active = (await _preferences.GetAppearance()).Theme?.Id;
-		if (!_themes.Delete(id))
+		var wasKnown = _themes.Contains(active);
+		if (!remove())
 		{
 			return false;
 		}
 
-		if (active == id)
+		if (wasKnown && !_themes.Contains(active))
 		{
 			await Publish(await _preferences.SetTheme(BuiltInThemes.MacroDeck3), cancellationToken);
 		}

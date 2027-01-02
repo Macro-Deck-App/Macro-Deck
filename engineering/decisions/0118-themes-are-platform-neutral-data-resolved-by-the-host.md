@@ -60,10 +60,8 @@ follow the same data without CSS.
 - Nothing checks the contrast of a custom theme.
 - The names of the interface icons are a contract as well. An icon that goes away in the UI keeps its name in
   the format.
-- The package is ready for the Store, distributing it is not built. That needs a theme kind in the signing tool
-  with a digest over id, name, author, version and files, verification on installation, the kind in the registry
-  and in the Creator Portal, and a Store page. Themes run no code, but a listing still needs a review of its
-  pictures and names.
+- The Store distributes the same package, signed over id, name, author, version and files and verified on
+  installation. Themes run no code, but a listing still needs a review of its pictures and names.
 - An imported theme is part of a backup's app settings. An older host refuses to restore a backup that
   contains one, because it does not know the folder.
 - The Companion can take over the deck colors one to one, but needs more roles first (see the mapping).

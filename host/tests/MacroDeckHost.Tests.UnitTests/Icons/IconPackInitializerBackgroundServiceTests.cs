@@ -8,6 +8,7 @@ using MacroDeckHost.Infrastructure.BackgroundServices;
 using MacroDeckHost.Infrastructure.IconPacks;
 using MacroDeckHost.Infrastructure.Icons;
 using MacroDeckHost.Infrastructure.Store;
+using MacroDeckHost.Tests.UnitTests.TestSupport;
 using Mediator;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -66,7 +67,7 @@ internal sealed class IconPackInitializerBackgroundServiceTests
 			TargetIds = [livePack.Id]
 		});
 
-		var reconciler = new StoreInstallationReconciler(_installations, _harness.Cache);
+		var reconciler = new StoreInstallationReconciler(_installations, _harness.Cache, new TestThemes());
 		var service = new IconPackInitializerBackgroundService(new StartedHostLifetime(),
 			_harness.Cache,
 			reconciler,
@@ -137,7 +138,7 @@ internal sealed class IconPackInitializerBackgroundServiceTests
 	{
 		var service = new IconPackInitializerBackgroundService(new StartedHostLifetime(),
 			_harness.Cache,
-			new StoreInstallationReconciler(_installations, _harness.Cache),
+			new StoreInstallationReconciler(_installations, _harness.Cache, new TestThemes()),
 			sync,
 			_harness.Paths,
 			readiness,

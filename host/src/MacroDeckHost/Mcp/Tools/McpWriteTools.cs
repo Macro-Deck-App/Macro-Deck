@@ -54,8 +54,8 @@ public sealed class McpWriteTools
 		+ "name and one of svg, base64 or imageId (from add_image), and can be renamed; reused lists icons whose "
 		+ "picture was already in the pack. theme takes name, document (see catalog kind theme; on update a merge "
 		+ "patch, null removes a value), copyOf with a theme id on create, and use: true to switch to it. A theme "
-		+ "document names an added picture by its imageId. Icon packs from the Store or a plugin and built-in themes "
-		+ "are read-only.")]
+		+ "document names an added picture by its imageId. Icon packs from the Store or a plugin, themes from the "
+		+ "Store and built-in themes are read-only.")]
 	public async Task<McpApplyResult> ApplyChanges(
 		McpServer server,
 		RequestContext<CallToolRequestParams> context,

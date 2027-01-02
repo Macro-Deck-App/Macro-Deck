@@ -13,10 +13,13 @@ import {
   StoreExtensionDetailBody,
   StoreOperationBody,
   StoreVersionHistoryBody,
+  ThemeInfo,
 } from '@macro-deck/runtime';
-import { ApiService, LocalizationService, ToastService } from '@shared';
+import { ApiService, LocalizationService, ThemeService, ToastService } from '@shared';
 import { AccountService } from '../../../services/account.service';
+import { themeInfo } from '../../../../testing/theme-test-support';
 import { IconPackService } from '../../../services/icon-pack.service';
+import { ThemeLibraryService } from '../../../services/theme-library.service';
 import { IntegrationService } from '../../../services/integration.service';
 import { PluginRuntimeService } from '../../../services/plugin-runtime.service';
 import { ExternalLinkService } from '../../../services/external-link.service';
@@ -72,6 +75,9 @@ describe('StoreDetailPageComponent', () => {
   let previousUrl: string | null = null;
   let iconPacks: ReturnType<typeof signal<{ id: string; storePackageId?: string | null }[]>>;
 
+  let activeTheme: ReturnType<typeof signal<{ id: string } | null>>;
+  let themeLibrary: { themes: ReturnType<typeof signal<ThemeInfo[]>>; load: () => Promise<void>; use: jasmine.Spy };
+
   function push(method: string, payload: unknown): void {
     notifications.get(method)?.next(payload);
   }
@@ -83,6 +89,12 @@ describe('StoreDetailPageComponent', () => {
   beforeEach(() => {
     integrations = signal<{ id: string }[]>([]);
     iconPacks = signal<{ id: string; storePackageId?: string | null }[]>([]);
+    activeTheme = signal<{ id: string } | null>(null);
+    themeLibrary = {
+      themes: signal([themeInfo({ id: 'store.app.example.plugin', storePackageId: 'app.example.plugin' })]),
+      load: async () => undefined,
+      use: jasmine.createSpy('use').and.resolveTo(true),
+    };
     for (const key of [
       'md.localization.culture',
       'md.localization.fallbackCulture',
@@ -168,6 +180,8 @@ describe('StoreDetailPageComponent', () => {
         { provide: PluginRuntimeService, useValue: { plugins: signal([]) } },
         { provide: IntegrationService, useValue: { integrations, loadIntegrations: async () => undefined } },
         { provide: IconPackService, useValue: { packs: iconPacks, loadPacks: async () => undefined } },
+        { provide: ThemeLibraryService, useValue: themeLibrary },
+        { provide: ThemeService, useValue: { theme: activeTheme } },
         { provide: AccountService, useValue: { session: signal(null) } },
         { provide: Router, useValue: routerSpy },
         {
@@ -175,7 +189,7 @@ describe('StoreDetailPageComponent', () => {
           useValue: {
             snapshot: {
               paramMap: {
-                get: (key: string) => (key === 'kind' ? 'Plugin' : 'app.example.plugin'),
+                get: (key: string) => (key === 'kind' ? extensionOverrides.kind ?? 'Plugin' : 'app.example.plugin'),
               },
             },
           },
@@ -1294,6 +1308,43 @@ describe('StoreDetailPageComponent', () => {
       button.click();
 
       expect(TestBed.inject(Router).navigate).toHaveBeenCalledWith(['/library/icon-packs'], { queryParams: { pack: 'pack-7' } });
+    });
+
+    describe('for a theme', () => {
+      const theme = { kind: 'Theme' as const, installState: 'Installed' as const, installedVersion: '1.1.0', latestVersion: '1.1.0' };
+      const press = (key: string) => {
+        const label = TestBed.inject(LocalizationService).translateKey(key);
+        Array.from<HTMLElement>((fixture.nativeElement as HTMLElement).querySelectorAll('app-store-detail-header button'))
+          .find(button => button.textContent?.trim() === label)!.click();
+      };
+
+      it('uses the installed theme, also right after the install finished', async () => {
+        await createFixture(operation({ state: 'Completed', extensionKind: 'Theme' }), theme);
+
+        press(AppStrings.Library.Themes.Use);
+
+        expect(themeLibrary.use).toHaveBeenCalledOnceWith('store.app.example.plugin');
+      });
+
+      it('opens the Library once the theme is in use', async () => {
+        activeTheme.set({ id: 'store.app.example.plugin' });
+        await createFixture(null, theme);
+
+        press(AppStrings.Store.Page.OpenInLibraryAction);
+
+        expect(TestBed.inject(Router).navigate).toHaveBeenCalledWith(['/library/themes']);
+      });
+
+      it('says which modes it is made for, and nothing when the registry does not know', async () => {
+        const modes = () => Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('.detail-row'))
+          .find(row => row.querySelector('dt')?.textContent === 'Modes')?.querySelector('dd')?.textContent;
+        await createFixture(null, { ...theme, themeModes: ['dark', 'light'] });
+        expect(modes()).toBe('Dark, Light');
+
+        TestBed.resetTestingModule();
+        await createFixture(null, theme);
+        expect(modes()).toBeUndefined();
+      });
     });
 
     it('offers no settings for a plugin that is not installed', async () => {

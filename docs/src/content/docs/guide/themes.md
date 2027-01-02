@@ -1,6 +1,6 @@
 ---
 title: Themes
-description: Change the look of Macro Deck with a built-in theme or make your own in the theme editor.
+description: Change the look of Macro Deck with a built-in theme, get one from the Store or make your own in the theme editor.
 ---
 
 A theme sets the colors, corners, shadows, font and layout of Macro Deck. Choose one under
@@ -20,6 +20,12 @@ with a theme that has both.
 Your own accent color and app font win over the theme. To use the theme's font, set the font to **Theme
 default**. A font that is not installed on this computer is skipped, for example Tahoma on most Linux
 systems.
+
+## Get a theme from the Store
+
+Choose **Themes** in the [Store](/guide/store/#the-store), open a theme and install it. Its page shows what it looks
+like and whether it is made for dark mode, light mode or both. Once it is installed, **Use** on the same page switches
+to it. Updates work [like those of icon packs](/guide/updates/#extension-updates).
 
 ## Make your own theme
 
@@ -64,6 +70,10 @@ your own theme under **Image in the library** in the editor, for example a scree
 theme starts without that picture. **Use** applies one. You can edit, duplicate,
 export and delete your own themes. A theme that comes with Macro Deck can only be duplicated, and you edit
 the copy.
+
+A theme from the Store is marked **Store** and can't be edited or exported, because its next update would replace your
+changes. Duplicate it to make a version of your own. **View in Store** opens its Store page, and the trash icon
+uninstalls it.
 
 Deleting a theme removes its file. If it is in use, Macro Deck switches to its default theme. Pictures that no theme
 uses any more are removed when Macro Deck starts, once they are a week old.

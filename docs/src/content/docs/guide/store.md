@@ -1,6 +1,6 @@
 ---
 title: Integrations, plugins and the Store
-description: Connect Macro Deck to your apps and get more plugins and icon packs from the Store.
+description: Connect Macro Deck to your apps and get more plugins, icon packs and themes from the Store.
 ---
 
 Integrations connect Macro Deck to other apps and services. Many are built in, more come as plugins from
@@ -49,17 +49,17 @@ the **Devices** page.
 
 ## The Store
 
-The **Store** offers more plugins and icon packs. Everything published there is reviewed and signed
+The **Store** offers more plugins, icon packs and themes. Everything published there is reviewed and signed
 first.
 
-Plugins and icon packs in the Store are made by the community. The first time you open the Store, a notice
+Plugins, icon packs and themes in the Store are made by the community. The first time you open the Store, a notice
 explains that the creator of an item is responsible for it when something fails or doesn't work: rate the item,
 open an issue in its repository or report it, using the links on its page, and don't open issues about Store items
 in the Macro Deck repository. Everything in the Store is subject to the **Store guidelines**; the notice and the
 bottom of every Store page open them, next to the imprint and privacy policy. **Got it** hides the notice for good.
 
-**Discover** opens with a search box and a chip for each kind of item (**All**, **Plugins**, **Icon packs**)
-with how many there are. Under those, a chip for each Store category that has items of that kind, such as
+**Discover** opens with a search box and a chip for each kind of item (**All**, **Plugins**, **Icon packs**,
+**Themes**) with how many there are. Under those, a chip for each Store category that has items of that kind, such as
 **Music** or **Streaming**, lists only that category; choose it again to see everything. Below it, every item
 is listed as a card showing its kind, rating, installs, quality score and whether it is **New** (published in
 the last 30 days) or recently **Updated**. The list is sorted by **Most popular** unless you pick another order or search.
@@ -80,8 +80,8 @@ the log discards the copy of the catalog on your computer and downloads it again
 shows entries that look outdated. The old copy stays in use until the new one has been checked. **Store
 settings** opens **Settings > Store**.
 
-**Installed** at the top of the Store lists the Store's plugins and icon packs you have installed, with their
-version and any update waiting for them. While updates are waiting, **Installed** shows how many. Update one
+**Installed** at the top of the Store lists the Store's plugins, icon packs and themes you have installed, with
+their version and any update waiting for them. While updates are waiting, **Installed** shows how many. Update one
 at a time from its card, or all at once with **Update all**. After an update downloads, the card shows
 **Installing…** while Macro Deck backs up, installs and restarts the plugin, then the version that is now
 installed. See [Updates](/guide/updates/#extension-updates) for update notifications and automatic updates.
@@ -91,11 +91,16 @@ and export the pack, but you can't rename, import, or delete icons in it, or edi
 Deleting the pack there uninstalls it from the Store. To change the icons, export the pack and import the
 copy as a pack of your own.
 
+Themes from the Store are read-only under **Library > Themes** as well. To change one, duplicate it and edit the
+copy. An update replaces only the Store theme, never your copy or a theme you made or imported. If you uninstall the
+theme in use, Macro Deck switches to its default theme. See [Themes](/guide/themes/).
+
 An exported pack has a size limit: at most 29,995 icons, and only so much text
 for the icons' names and details. When a pack is larger, Macro Deck tells you it is too large to export; split
 it into smaller packs.
 
-An item's page shows its screenshots and, in the details beside it, whether it runs on your platform. Below the
+An item's page shows its screenshots and, in the details beside it, whether it runs on your platform. A theme's
+details also say whether it is made for dark mode, light mode or both. Below the
 screenshots, tabs show more about it:
 
 - **Description** is the creator's description of the item.
@@ -141,8 +146,9 @@ if it needs a newer Macro Deck, the Store says so and offers **Check for updates
 
 Select the publisher's name on a card or an item's page to see everything that publisher offers. An installed
 plugin's page has **Open settings**, which opens its integration; its back arrow returns to the Store page. An
-installed icon pack's page has **Open in Library**. The other way round, a plugin's page under
-**Integrations** and a Store icon pack under **Library > Icon Packs** have **View in Store**, for the
+installed icon pack's page has **Open in Library**. An installed theme's page has **Use**, which switches to the
+theme, and **Open in Library** once it is in use. The other way round, a plugin's page under
+**Integrations** and a Store icon pack or theme under **Library** have **View in Store**, for the
 description and release notes. An installed plugin is uninstalled from the **General** details of its page
 under **Integrations**, or from its Store page. Uninstalling a plugin also removes the variables it provided.
 On its **Integrations** page you can also tick **Also delete the plugin's stored data**: that deletes the
@@ -154,7 +160,7 @@ plugin stays installed and a message says its data could not be deleted; close w
 A `macrodeck://` link to an item opens its page in Macro Deck, and a message appears if the item is no longer
 in the Store. See [Store links](/reference/store-links/) for the details, including the AppImage limitation.
 
-The Store footer links to the **Creator Portal**, where you can publish your own plugins and icon packs, and to
+The Store footer links to the **Creator Portal**, where you can publish your own plugins, icon packs and themes, and to
 the imprint and privacy policy.
 
 Store items show their star rating and how many times they have been installed. The install count

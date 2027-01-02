@@ -11,7 +11,7 @@ export class StoreUpdatesService {
   private readonly all = signal<StoreAvailableUpdateBody[]>([]);
 
   readonly updates = computed(() =>
-    this.all().filter(update => update.kind === 'Plugin' || update.kind === 'IconPack'));
+    this.all().filter(update => update.kind !== 'ProfileTemplate'));
 
   readonly count = computed(() => this.updates().length);
 

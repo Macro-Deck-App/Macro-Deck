@@ -14,9 +14,9 @@ What is in here:
   which verifies a certificate's **exact file bytes** against the Macro Deck root public key, directly or
   through exactly one root-signed issuer certificate, requires an exclusive key usage, and evaluates the
   validity windows at a caller-supplied instant.
-- `MacroDeck.Signing.Packages` - `PackageSigner` and `PackageVerifier` over the five signable
+- `MacroDeck.Signing.Packages` - `PackageSigner` and `PackageVerifier` over the six signable
   extensions, and the canonical digest of each format (`macro-deck-plugin/1`, `macro-deck-iconpack/1`,
-  `macro-deck-portable/1`).
+  `macro-deck-portable/1`, `macro-deck-theme/1`).
 - `MacroDeck.Signing.Registry` - verification of a signed Store Registry manifest.
 - `MacroDeckRootKey` - the pinned trust anchor. Verification only; the private half exists offline.
 

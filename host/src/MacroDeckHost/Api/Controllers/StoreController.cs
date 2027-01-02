@@ -537,6 +537,7 @@ public class StoreController : ControllerBase
 			HasIcon = item.Entry.LatestRelease.Icon is not null,
 			IconSha256 = item.Entry.LatestRelease.Icon?.Sha256.ToLowerInvariant(),
 			PreviewScreenshotSha256 = PreviewScreenshotSha256(item.Entry),
+			ThemeModes = [.. item.Entry.ThemeModes],
 			ActiveOperationId = _operationTracker.FindLive(item.Entry.Kind, item.Entry.Id)?.Id
 		};
 	}
@@ -564,6 +565,7 @@ public class StoreController : ControllerBase
 			HasIcon = item.Entry.LatestRelease.Icon is not null,
 			IconSha256 = item.Entry.LatestRelease.Icon?.Sha256.ToLowerInvariant(),
 			PreviewScreenshotSha256 = PreviewScreenshotSha256(item.Entry),
+			ThemeModes = [.. item.Entry.ThemeModes],
 			ActiveOperationId = _operationTracker.FindLive(item.Entry.Kind, item.Entry.Id)?.Id,
 			LongDescription = item.Entry.LongDescription,
 			Changelog = item.Entry.Changelog,

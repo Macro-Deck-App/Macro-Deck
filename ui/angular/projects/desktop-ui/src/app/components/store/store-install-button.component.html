@@ -312,13 +312,8 @@
   <div class="manage-row">
     @if (manageAction(); as action) {
       <shared-button class="manage-main" variant="secondary" size="md" [fill]="true" (click)="manage.emit(action)">
-        @if (action === 'settings') {
-          <span class="icon icon-settings icon-sm" aria-hidden="true"></span>
-          {{ 'macrodeck.app:Store.Page.OpenSettingsAction' | translate }}
-        } @else {
-          <span class="icon icon-image icon-sm" aria-hidden="true"></span>
-          {{ 'macrodeck.app:Store.Page.OpenInLibraryAction' | translate }}
-        }
+        <span class="icon icon-sm" [class]="'icon-' + manageIcon()" aria-hidden="true"></span>
+        {{ manageLabel() }}
       </shared-button>
       <shared-button
         class="manage-uninstall"
