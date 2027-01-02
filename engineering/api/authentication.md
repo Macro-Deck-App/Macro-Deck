@@ -113,12 +113,12 @@ The refresh token is stored through `ISecretService` and is therefore protected 
 Protection, never written as plaintext into configuration or data files. The key ring behind that is
 itself wrapped by a key held in the platform keystore - the Windows Credential Manager, the macOS
 keychain, or the Secret Service over libsecret - and escrowed under the backup recovery key, so a
-copy of the data directory no longer carries the material that opens it. Where no keystore is
-available, and in a portable installation, the ring stays readable on disk and the host reports that
-state rather than implying protection it does not have. This is not specific to the account
-credential: the same key ring protects every secret in the installation, which is why the ring itself
-was protected rather than one credential moved into a keystore. `IAccountCredentialStore` remains a
-seam if a per-credential store is ever wanted. See
+copy of the data directory no longer carries the material that opens it. Until the recovery key has
+been saved, where no keystore is available, and in a portable installation, the ring stays readable on
+disk and the host reports that state rather than implying protection it does not have. This is not
+specific to the account credential: the same key ring protects every secret in the installation,
+which is why the ring itself was protected rather than one credential moved into a keystore.
+`IAccountCredentialStore` remains a seam if a per-credential store is ever wanted. See
 [ADR 0047](../decisions/0047-secrets-backups-and-restore.md).
 
 Backups never carry the credential: it is removed from the database snapshot before the archive is

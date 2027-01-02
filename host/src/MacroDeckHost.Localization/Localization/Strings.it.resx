@@ -15851,6 +15851,12 @@ Questa copia portatile non si aggiorna da sola. Scarica lo ZIP portatile dal sit
   <data name="Notifications.Backup.RecoveryKeyChangedMessage" xml:space="preserve">
     <value>Un backup ripristinato ha portato con sé un'altra chiave di ripristino. Apri le impostazioni dei backup nell'app Macro Deck sul computer su cui è in esecuzione per creare una nuova chiave o mantenere questa.</value>
   </data>
+  <data name="Notifications.Backup.RecoveryKeyNotSaved" xml:space="preserve">
+    <value>Salva la tua chiave di ripristino</value>
+  </data>
+  <data name="Notifications.Backup.RecoveryKeyNotSavedMessage" xml:space="preserve">
+    <value>Finché non la salvi, una copia della cartella dati basta per leggere le password e gli accessi memorizzati da Macro Deck. Crea o mostra la chiave di ripristino nelle impostazioni dei backup dell'app Macro Deck, sul computer su cui è in esecuzione.</value>
+  </data>
   <data name="Notifications.Backup.RestoreFailed" xml:space="preserve">
     <value>Ripristino non riuscito</value>
   </data>

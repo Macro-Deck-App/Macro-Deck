@@ -101,6 +101,9 @@ export class NotificationPanelComponent {
       case 'OpenUpdateSettings':
         this.settingsModal.open('about');
         break;
+      case 'OpenBackupSettings':
+        this.settingsModal.open('backups');
+        break;
       case 'OpenExtensionStore':
         void this.router.navigate(action.target === 'installed' ? ['/store', 'installed'] : ['/store']);
         break;

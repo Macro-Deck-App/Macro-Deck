@@ -105,6 +105,14 @@ Deck runs on, not when you sign in from a browser.
 When Macro Deck shows a newly created key, the window stays open until you tick that you have stored the key
 and choose **Done**, also during the first setup.
 
+Saving the recovery key also lets Macro Deck protect the passwords and sign-ins it stores with your system's
+password storage. Until then, a copy of the data folder is enough to read them, and Macro Deck shows **Save
+your recovery key** under notifications each time it starts. Choose **Open settings** there to get to the key.
+
+Saving the key does not protect the data folder of a portable installation, which stays readable so that it
+works on another computer, or on a system where no password storage is running. Portable installations, and
+Linux systems without libsecret, do not show the reminder.
+
 When you regenerate the recovery key, backups made before that still need the old key. The first backup
 after that stores everything once more, because backups made with different keys share no content. The
 older backups keep their disk space until the last of them is deleted.

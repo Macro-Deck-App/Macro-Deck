@@ -15852,6 +15852,12 @@ Macro Deck वेबसाइट से डाउनलोड करें औ�
   <data name="Notifications.Backup.RecoveryKeyChangedMessage" xml:space="preserve">
     <value>पुनर्स्थापित बैकअप अपने साथ दूसरी रिकवरी कुंजी लाया है। नई कुंजी बनाने या इसे बनाए रखने के लिए, जिस कंप्यूटर पर Macro Deck चल रहा है, उस पर Macro Deck ऐप में बैकअप सेटिंग खोलें।</value>
   </data>
+  <data name="Notifications.Backup.RecoveryKeyNotSaved" xml:space="preserve">
+    <value>अपनी रिकवरी कुंजी सहेजें</value>
+  </data>
+  <data name="Notifications.Backup.RecoveryKeyNotSavedMessage" xml:space="preserve">
+    <value>जब तक यह सहेजी नहीं जाती, Macro Deck में संग्रहीत पासवर्ड और साइन-इन पढ़ने के लिए डेटा फ़ोल्डर की कॉपी ही काफ़ी है। जिस कंप्यूटर पर Macro Deck चल रहा है, उस पर Macro Deck ऐप की बैकअप सेटिंग में रिकवरी कुंजी बनाएं या दिखाएं।</value>
+  </data>
   <data name="Notifications.Backup.RestoreFailed" xml:space="preserve">
     <value>पुनर्स्थापना विफल रही</value>
   </data>

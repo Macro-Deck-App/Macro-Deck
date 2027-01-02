@@ -469,6 +469,7 @@ public class Startup
 		services.AddScoped<IPublicListenerUnavailableNotifier, PublicListenerUnavailableNotifier>();
 		services.AddScoped<IRestoreFailureNotifier, RestoreFailureNotifier>();
 		services.AddScoped<IRecoveryKeyChangeNotifier, RecoveryKeyChangeNotifier>();
+		services.AddScoped<IKeyRingReminderNotifier, KeyRingReminderNotifier>();
 		services.AddSingleton<IFontCatalog>(sp => new SkiaFontCatalog(sp.GetRequiredService<IMacroDeckPaths>()));
 		services.AddSingleton<IUserFontLibrary, FileSystemUserFontLibrary>();
 		services.AddSingleton<IThemeImageProcessor, ImageSharpThemeImageProcessor>();

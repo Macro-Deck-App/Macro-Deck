@@ -15852,6 +15852,12 @@ Esta cópia portátil não se atualiza sozinha. Baixe o ZIP portátil no site do
   <data name="Notifications.Backup.RecoveryKeyChangedMessage" xml:space="preserve">
     <value>Um backup restaurado trouxe outra chave de recuperação. Abra as configurações de backup no aplicativo Macro Deck, no computador em que ele é executado, para criar uma nova chave ou manter esta.</value>
   </data>
+  <data name="Notifications.Backup.RecoveryKeyNotSaved" xml:space="preserve">
+    <value>Salve a chave de recuperação</value>
+  </data>
+  <data name="Notifications.Backup.RecoveryKeyNotSavedMessage" xml:space="preserve">
+    <value>Até que ela seja salva, uma cópia da pasta de dados basta para ler as senhas e os logins que o Macro Deck armazena. Crie ou exiba a chave de recuperação nas configurações de backup do aplicativo Macro Deck, no computador em que ele é executado.</value>
+  </data>
   <data name="Notifications.Backup.RestoreFailed" xml:space="preserve">
     <value>Falha na restauração</value>
   </data>

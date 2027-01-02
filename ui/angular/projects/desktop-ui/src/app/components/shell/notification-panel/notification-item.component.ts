@@ -56,6 +56,7 @@ const ACTION_LABEL: Record<Exclude<UserNotificationActionKind, 'None'>, string> 
   OpenTroubleshootingGuide: AppStrings.Shell.Notifications.Action.OpenTroubleshootingGuide,
   EnablePluginCompanionDevices: AppStrings.Shell.Notifications.Action.EnablePluginAdb,
   OpenSecretApprovals: AppStrings.Shell.Notifications.Action.OpenSecretApprovals,
+  OpenBackupSettings: AppStrings.Store.Page.OpenSettingsAction,
 };
 
 const ATTENTION_ACTIONS: ReadonlySet<UserNotificationActionKind> = new Set<UserNotificationActionKind>([

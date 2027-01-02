@@ -443,6 +443,12 @@ describe('NotificationPanelComponent', () => {
     expect(settingsOpenSpy).toHaveBeenCalledWith('about');
   });
 
+  it('opens the Backups settings section for a recovery key that was not saved', () => {
+    fireAction(notification(), { kind: 'OpenBackupSettings' });
+
+    expect(settingsOpenSpy).toHaveBeenCalledWith('backups');
+  });
+
   it('restarts through the shared notice', async () => {
     fireAction(notification(), { kind: 'RestartApplication' });
     await fixture.whenStable();
