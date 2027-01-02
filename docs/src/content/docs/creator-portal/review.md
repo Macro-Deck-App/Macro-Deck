@@ -28,7 +28,10 @@ The portal runs automated checks on every submission and shows the findings in t
 - the package is unchanged since upload,
 - `manifest.json` can be read and signed.
 
-The moderator also sees the build's [conformance report](/creator-portal/conformance/) and its warnings.
+For an icon pack or a theme there is no repository to check. The checks then cover the uploaded package, and the moderator sees
+its pictures.
+
+For a plugin, the moderator also sees the build's [conformance report](/creator-portal/conformance/) and its warnings.
 
 A check that could not run, for example because GitHub was unavailable, is a warning, never an error.
 

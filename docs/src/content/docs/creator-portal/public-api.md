@@ -82,7 +82,7 @@ One Project, with the fields above.
 
 | Field | Meaning |
 | --- | --- |
-| `type` | `PluginIntegration` or `IconPack` |
+| `type` | `PluginIntegration`, `IconPack` or `Theme` |
 | `status` | `Draft`, `InReview`, `Published` or `Declined`. A published Project reads `InReview` while a new submission is in review; `hasPublishedVersion` tells you whether it is in the Store. |
 | `publishedVersion` | The newest version in the Store, or `null` |
 | `latestVersion` | The newest version you started, with its status: `Draft`, `InReview`, `Approved`, `Published`, `Declined`, `Withdrawn` or `Removed` |

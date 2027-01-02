@@ -424,6 +424,7 @@ export default defineConfig({
 									items: [
 										'creator-portal/publish-plugin',
 										'creator-portal/publish-icon-pack',
+										'creator-portal/publish-theme',
 										'creator-portal/review',
 										'creator-portal/conformance',
 										'creator-portal/testers',
