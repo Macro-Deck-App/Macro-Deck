@@ -22,7 +22,7 @@ internal sealed class AccountTestHarness : IAsyncDisposable
 		SignInDelayHandler = (_, ct) => Task.Delay(Timeout.Infinite,
 			CancellationTokenSource.CreateLinkedTokenSource(ct, _parked.Token).Token);
 		Flow = new AccountSignInFlow(Identity,
-			AccountEndpoints.Production,
+			CreateVerifier(Identity, Time),
 			Time,
 			Log.Logger,
 			(span, ct) => SignInDelayHandler(span, ct));
@@ -57,10 +57,17 @@ internal sealed class AccountTestHarness : IAsyncDisposable
 
 	public Func<TimeSpan, CancellationToken, Task> SignInDelayHandler { get; set; }
 
+	public static AccountIdTokenVerifier CreateVerifier(FakeAccountIdentityClient identity, TimeProvider time)
+	{
+		return new AccountIdTokenVerifier(new AccountSigningKeys(identity, time, Log.Logger),
+			AccountEndpoints.Production,
+			time);
+	}
+
 	public AccountSessionService CreateService()
 	{
 		var service = new AccountSessionService(Identity,
-			AccountEndpoints.Production,
+			CreateVerifier(Identity, Time),
 			Store,
 			Persister,
 			Flow,

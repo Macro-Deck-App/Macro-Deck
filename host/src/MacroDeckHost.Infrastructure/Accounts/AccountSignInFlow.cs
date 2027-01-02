@@ -38,7 +38,7 @@ public sealed class AccountSignInFlow : IAccountSignInFlow, IAsyncDisposable
 	private const int TransientFailureBudget = 5;
 
 	private readonly IAccountIdentityClient _identityClient;
-	private readonly AccountEndpoints _endpoints;
+	private readonly AccountIdTokenVerifier _idTokenVerifier;
 	private readonly TimeProvider _timeProvider;
 	private readonly Func<TimeSpan, CancellationToken, Task> _delay;
 	private readonly ILogger _logger;
@@ -48,13 +48,13 @@ public sealed class AccountSignInFlow : IAccountSignInFlow, IAsyncDisposable
 
 	public AccountSignInFlow(
 		IAccountIdentityClient identityClient,
-		AccountEndpoints endpoints,
+		AccountIdTokenVerifier idTokenVerifier,
 		TimeProvider timeProvider,
 		ILogger logger,
 		Func<TimeSpan, CancellationToken, Task>? delay = null)
 	{
 		_identityClient = identityClient;
-		_endpoints = endpoints;
+		_idTokenVerifier = idTokenVerifier;
 		_timeProvider = timeProvider;
 		_logger = logger.ForContext<AccountSignInFlow>();
 		_delay = delay ?? ((span, ct) => Task.Delay(span, ct));
@@ -76,6 +76,9 @@ public sealed class AccountSignInFlow : IAccountSignInFlow, IAsyncDisposable
 			}
 
 			await ReleaseCurrent();
+
+			// First, so that nobody confirms a sign-in whose id token could not be verified afterwards.
+			await _idTokenVerifier.EnsureKeys(cancellationToken);
 
 			var authorization = await _identityClient.RequestDeviceAuthorization(cancellationToken);
 			var attempt = new Attempt(authorization,
@@ -187,7 +190,7 @@ public sealed class AccountSignInFlow : IAccountSignInFlow, IAsyncDisposable
 			switch (poll.Status)
 			{
 				case AccountDevicePollStatus.Success when poll.Tokens is not null:
-					Complete(attempt, poll.Tokens);
+					await Complete(attempt, poll.Tokens, cancellationToken);
 					return;
 
 				case AccountDevicePollStatus.Denied:
@@ -212,13 +215,14 @@ public sealed class AccountSignInFlow : IAccountSignInFlow, IAsyncDisposable
 		}
 	}
 
-	private void Complete(Attempt attempt, AccountTokenResponse tokens)
+	private async Task Complete(
+		Attempt attempt,
+		AccountTokenResponse tokens,
+		CancellationToken cancellationToken)
 	{
 		try
 		{
-			// No nonce: the device grant has no authorization request to bind one to, so the id token is
-			// validated exactly like the one a refresh returns.
-			var claims = AccountIdTokenReader.Read(tokens.IdToken, _endpoints, null, _timeProvider);
+			var claims = await _idTokenVerifier.Verify(tokens.IdToken, null, cancellationToken);
 			if (!attempt.Completion.TrySetResult(new AccountSignInOutcome(AccountSignInResult.Completed,
 				tokens,
 				claims,
@@ -227,12 +231,24 @@ public sealed class AccountSignInFlow : IAccountSignInFlow, IAsyncDisposable
 				_ = RevokeUndelivered(tokens);
 			}
 		}
+		catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+		{
+			_ = RevokeUndelivered(tokens);
+		}
+		catch (AccountAuthTransientException ex)
+		{
+			_logger.Warning(ex, "A freshly issued Macro Deck account id token could not be verified");
+			Finish(attempt,
+				AccountSignInResult.Unreachable,
+				"The signing keys for the id token of the device authorization could not be read.");
+			_ = RevokeUndelivered(tokens);
+		}
 		catch (Exception ex)
 		{
-			_logger.Warning(ex, "A freshly issued Macro Deck account id token could not be read");
+			_logger.Warning(ex, "A freshly issued Macro Deck account id token was refused");
 			Finish(attempt,
 				AccountSignInResult.Failed,
-				"The id token issued for the device authorization could not be read.");
+				"The id token issued for the device authorization was refused.");
 			_ = RevokeUndelivered(tokens);
 		}
 	}

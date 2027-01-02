@@ -1,4 +1,5 @@
 using System.Net;
+using System.Net.Http.Headers;
 using System.Text;
 using MacroDeckHost.Application.Accounts;
 using MacroDeckHost.Infrastructure.Accounts;
@@ -41,13 +42,16 @@ public class AccountZitadelTests
 			"Ada Lovelace",
 			Picture,
 			"ada",
-			audiences: [AccountEndpoints.Production.ClientId, ProjectId]);
+			audiences: [AccountEndpoints.Production.ClientId, ProjectId],
+			authorizedParty: AccountEndpoints.Production.ClientId);
 		var handler = new StubHandler(HttpStatusCode.OK,
 			$$"""{"access_token":"access-2","token_type":"Bearer","refresh_token":"refresh-2","expires_in":43199,"id_token":"{{idToken}}"}""");
 		using var client = Client(handler);
 
 		var tokens = await client.Refresh("refresh-1", CancellationToken.None);
-		var claims = AccountIdTokenReader.Read(tokens.IdToken, AccountEndpoints.Production, null, TimeProvider.System);
+		var claims = await AccountTestHarness
+			.CreateVerifier(new FakeAccountIdentityClient(TimeProvider.System), TimeProvider.System)
+			.Verify(tokens.IdToken, "user-1", CancellationToken.None);
 
 		Assert.Multiple(() =>
 		{
@@ -85,24 +89,6 @@ public class AccountZitadelTests
 	}
 
 	[Test]
-	public void An_id_token_issued_for_another_client_is_refused()
-	{
-		var idToken = AccountJwt.Create("user-1", audiences: [ProjectId]);
-
-		Assert.Throws<AccountAuthTransientException>(() =>
-			AccountIdTokenReader.Read(idToken, AccountEndpoints.Production, null, TimeProvider.System));
-	}
-
-	[Test]
-	public void An_id_token_from_the_previous_issuer_is_refused()
-	{
-		var idToken = AccountJwt.Create("user-1", issuer: "https://accounts.macro-deck.app/");
-
-		Assert.Throws<AccountAuthTransientException>(() =>
-			AccountIdTokenReader.Read(idToken, AccountEndpoints.Production, null, TimeProvider.System));
-	}
-
-	[Test]
 	public async Task Every_sign_in_request_goes_to_the_configured_issuer_and_client()
 	{
 		var handler = new StubHandler(HttpStatusCode.OK,
@@ -113,6 +99,7 @@ public class AccountZitadelTests
 		await client.PollDeviceToken("device-1", CancellationToken.None);
 		await client.Refresh("refresh-1", CancellationToken.None);
 		await client.Revoke("refresh-1", CancellationToken.None);
+		await client.FetchSigningKeys(CancellationToken.None);
 
 		Assert.Multiple(() =>
 		{
@@ -120,19 +107,39 @@ public class AccountZitadelTests
 				Is.EqualTo(new[]
 				{
 					"https://auth.test/oauth/v2/device_authorization", "https://auth.test/oauth/v2/token",
-					"https://auth.test/oauth/v2/token", "https://auth.test/oauth/v2/revoke"
+					"https://auth.test/oauth/v2/token", "https://auth.test/oauth/v2/revoke",
+					"https://auth.test/oauth/v2/keys"
 				}));
-			Assert.That(handler.Bodies, Has.All.Contains("client_id=client-1"));
+			Assert.That(handler.Bodies.SkipLast(1), Has.All.Contains("client_id=client-1"));
 		});
 	}
 
-	[Test]
-	public void A_production_id_token_is_refused_by_another_issuer()
+	[TestCase(HttpStatusCode.BadRequest, "invalid_grant")]
+	[TestCase(HttpStatusCode.Forbidden, "access_denied")]
+	[TestCase(HttpStatusCode.ServiceUnavailable, "server_error")]
+	public async Task A_failed_request_for_the_signing_keys_says_nothing_about_the_credential(
+		HttpStatusCode status,
+		string error)
 	{
-		var idToken = AccountJwt.Create("user-1", audiences: ["client-1"]);
+		using var client = Client(new StubHandler(status, Error(error, "Errors.User.NotActive")));
 
-		Assert.Throws<AccountAuthTransientException>(() =>
-			AccountIdTokenReader.Read(idToken, _otherIssuer, null, TimeProvider.System));
+		await Assert.ThrowsAsync<AccountAuthTransientException>(() =>
+			client.FetchSigningKeys(CancellationToken.None));
+	}
+
+	[Test]
+	public async Task A_rate_limit_on_the_signing_keys_says_when_to_come_back()
+	{
+		using var client = Client(new StubHandler(HttpStatusCode.TooManyRequests, "", TimeSpan.FromMinutes(5)));
+
+		var limit = await Assert.ThrowsAsync<AccountAuthTransientException>(() =>
+			client.FetchSigningKeys(CancellationToken.None));
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(limit!.IsRateLimit, Is.True);
+			Assert.That(limit.RetryAfter, Is.EqualTo(TimeSpan.FromMinutes(5)));
+		});
 	}
 
 	[TestCase("http://localhost:8080", "http://localhost:8080/device", true)]
@@ -173,9 +180,11 @@ public class AccountZitadelTests
 	{
 		private readonly HttpStatusCode _status;
 		private readonly string _body;
+		private readonly TimeSpan? _retryAfter;
 
-		public StubHandler(HttpStatusCode status, string body)
+		public StubHandler(HttpStatusCode status, string body, TimeSpan? retryAfter = null)
 		{
+			_retryAfter = retryAfter;
 			_status = status;
 			_body = body;
 		}
@@ -193,8 +202,14 @@ public class AccountZitadelTests
 				? string.Empty
 				: await request.Content.ReadAsStringAsync(cancellationToken));
 
-			return new HttpResponseMessage(_status)
+			var response = new HttpResponseMessage(_status)
 				{ Content = new StringContent(_body, Encoding.UTF8, "application/json") };
+			if (_retryAfter is { } retryAfter)
+			{
+				response.Headers.RetryAfter = new RetryConditionHeaderValue(retryAfter);
+			}
+
+			return response;
 		}
 	}
 }

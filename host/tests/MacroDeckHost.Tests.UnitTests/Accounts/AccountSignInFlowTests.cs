@@ -249,13 +249,98 @@ public class AccountSignInFlowTests
 		});
 	}
 
+	[Test]
+	public async Task A_sign_in_with_a_manipulated_id_token_is_refused_and_its_tokens_are_revoked()
+	{
+		await using var fixture = new Fixture();
+		fixture.Identity.AlterIdToken = token => AccountJwt.WithSubject(token, "someone-else");
+		fixture.Identity.PollResults.Enqueue(new AccountDevicePollResult(AccountDevicePollStatus.Success));
+
+		var attempt = await fixture.Flow.BeginAttempt();
+		var outcome = await attempt.Outcome;
+		await AccountTestHarness.WaitUntil(() => fixture.Identity.RevokeCount > 0,
+			"the refused credential stayed valid");
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(outcome.Result, Is.EqualTo(AccountSignInResult.Failed));
+			Assert.That(outcome.Claims, Is.Null);
+			Assert.That(outcome.Tokens, Is.Null);
+			Assert.That(fixture.Identity.RevokedTokens, Is.EqualTo(new[] { fixture.Identity.CurrentRefreshToken }));
+		});
+	}
+
+	[Test]
+	public async Task A_sign_in_does_not_start_while_its_result_could_not_be_verified()
+	{
+		await using var fixture = new Fixture();
+		fixture.Identity.KeysFailure = new AccountAuthTransientException("unreachable");
+
+		await Assert.ThrowsAsync<AccountAuthTransientException>(() => fixture.Flow.Begin());
+
+		Assert.That(fixture.Identity.DeviceAuthorizationCount, Is.Zero);
+	}
+
+	[Test]
+	public async Task Keys_that_become_unreachable_during_a_rollover_end_the_sign_in_as_unreachable()
+	{
+		await using var fixture = new Fixture();
+		fixture.Identity.PollResults.Enqueue(new AccountDevicePollResult(AccountDevicePollStatus.Success));
+		fixture.Identity.BeforePollAnswer = () =>
+		{
+			fixture.Time.Advance(TimeSpan.FromMinutes(6));
+			fixture.Identity.SigningKey = AccountTestKey.NextIssuer;
+			fixture.Identity.KeysFailure = new AccountAuthTransientException("unreachable");
+			return Task.CompletedTask;
+		};
+
+		var attempt = await fixture.Flow.BeginAttempt();
+		var outcome = await attempt.Outcome;
+		await AccountTestHarness.WaitUntil(() => fixture.Identity.RevokeCount > 0,
+			"the unverified credential stayed valid");
+
+		Assert.That(outcome.Result, Is.EqualTo(AccountSignInResult.Unreachable));
+	}
+
+	[Test]
+	public async Task Cancelling_while_the_keys_are_read_ends_at_once_and_revokes_the_tokens()
+	{
+		await using var fixture = new Fixture();
+		var reading = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+		fixture.Identity.PollResults.Enqueue(new AccountDevicePollResult(AccountDevicePollStatus.Success));
+		fixture.Identity.BeforePollAnswer = () =>
+		{
+			fixture.Time.Advance(TimeSpan.FromMinutes(6));
+			fixture.Identity.SigningKey = AccountTestKey.NextIssuer;
+			fixture.Identity.BeforeKeys = cancellationToken =>
+			{
+				reading.TrySetResult();
+				return Task.Delay(Timeout.InfiniteTimeSpan, cancellationToken);
+			};
+			return Task.CompletedTask;
+		};
+
+		var attempt = await fixture.Flow.BeginAttempt();
+		await reading.Task;
+		await fixture.Flow.Cancel().WaitAsync(TimeSpan.FromSeconds(10));
+		var outcome = await attempt.Outcome;
+		await AccountTestHarness.WaitUntil(() => fixture.Identity.RevokeCount > 0,
+			"the credential nobody waited for stayed valid");
+
+		Assert.That(outcome.Result, Is.EqualTo(AccountSignInResult.Cancelled));
+	}
+
 	private sealed class Fixture : IAsyncDisposable
 	{
 		public Fixture()
 		{
 			Time = new ManualTimeProvider();
 			Identity = new FakeAccountIdentityClient(Time) { DeviceAuthorization = _authorization };
-			Flow = new AccountSignInFlow(Identity, AccountEndpoints.Production, Time, Log.Logger, Delay);
+			Flow = new AccountSignInFlow(Identity,
+				AccountTestHarness.CreateVerifier(Identity, Time),
+				Time,
+				Log.Logger,
+				Delay);
 		}
 
 		public ManualTimeProvider Time { get; }

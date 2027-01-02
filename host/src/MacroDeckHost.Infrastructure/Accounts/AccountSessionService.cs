@@ -33,7 +33,7 @@ public sealed class AccountSessionService : IAccountSessionService, IAsyncDispos
 		new(RefreshResult.Rejected, null, "No Macro Deck account is signed in.");
 
 	private readonly IAccountIdentityClient _identityClient;
-	private readonly AccountEndpoints _endpoints;
+	private readonly AccountIdTokenVerifier _idTokenVerifier;
 	private readonly IAccountCredentialStore _store;
 	private readonly AccountTokenPersister _persister;
 	private readonly AccountSignInFlow _signInFlow;
@@ -68,7 +68,7 @@ public sealed class AccountSessionService : IAccountSessionService, IAsyncDispos
 
 	public AccountSessionService(
 		IAccountIdentityClient identityClient,
-		AccountEndpoints endpoints,
+		AccountIdTokenVerifier idTokenVerifier,
 		IAccountCredentialStore store,
 		AccountTokenPersister persister,
 		AccountSignInFlow signInFlow,
@@ -79,7 +79,7 @@ public sealed class AccountSessionService : IAccountSessionService, IAsyncDispos
 		Func<TimeSpan, TimeSpan>? jitter = null)
 	{
 		_identityClient = identityClient;
-		_endpoints = endpoints;
+		_idTokenVerifier = idTokenVerifier;
 		_store = store;
 		_persister = persister;
 		_signInFlow = signInFlow;
@@ -583,15 +583,15 @@ public sealed class AccountSessionService : IAccountSessionService, IAsyncDispos
 
 		try
 		{
-			var response = await _identityClient.Refresh(observed.RefreshToken, cancellationToken);
-			var claims = AccountIdTokenReader.Read(response.IdToken, _endpoints, null, _timeProvider);
-			var now = _timeProvider.GetUtcNow();
-			var rotated = new AccountCredential(response.RefreshToken,
-				claims.Subject,
-				claims.DisplayName,
-				claims.PictureUrl,
-				now);
+			// Before the refresh: unreachable keys must not cost a rotation.
+			await _idTokenVerifier.EnsureKeys(cancellationToken);
 
+			var response = await _identityClient.Refresh(observed.RefreshToken, cancellationToken);
+			var now = _timeProvider.GetUtcNow();
+			var rotated = observed with { RefreshToken = response.RefreshToken, IssuedAtUtc = now };
+
+			// Stored before the id token is looked at: the previous refresh token is already redeemed, so a
+			// refused id token must not cost the credential. The known profile stays until the new one is verified.
 			Task<bool>? persisting = null;
 			List<AccountCredential> replaced = [];
 			lock (_sync)
@@ -599,8 +599,6 @@ public sealed class AccountSessionService : IAccountSessionService, IAsyncDispos
 				if (ReferenceEquals(_credential, observed))
 				{
 					_credential = rotated;
-					_accessToken = response.AccessToken;
-					_accessTokenRefreshAt = now + response.ExpiresIn - RefreshMargin;
 					_retryAfter = null;
 					persisting = _persister.EnqueueAndWaitAsync(rotated);
 					replaced = [.. _replaced];
@@ -618,6 +616,29 @@ public sealed class AccountSessionService : IAccountSessionService, IAsyncDispos
 
 			_ = RevokeReplaced(replaced, persisting);
 
+			var claims = await _idTokenVerifier.Verify(response.IdToken, observed.Subject, cancellationToken);
+			var verified = rotated with
+			{
+				CachedDisplayName = claims.DisplayName, CachedPictureUrl = claims.PictureUrl
+			};
+
+			lock (_sync)
+			{
+				if (!ReferenceEquals(_credential, rotated))
+				{
+					return _signedOutOutcome;
+				}
+
+				_accessToken = response.AccessToken;
+				_accessTokenRefreshAt = now + response.ExpiresIn - RefreshMargin;
+				if (verified != rotated)
+				{
+					_credential = verified;
+					persisting = _persister.EnqueueAndWaitAsync(verified);
+					owner = verified;
+				}
+			}
+
 			// The rotated token has to be durable before the access token it came with is handed out: a
 			// crash in between would leave the host holding a token whose predecessor is already redeemed.
 			await AwaitDurability(persisting);
@@ -632,7 +653,7 @@ public sealed class AccountSessionService : IAccountSessionService, IAsyncDispos
 			bool changed;
 			lock (_sync)
 			{
-				if (!ReferenceEquals(_credential, rotated))
+				if (!ReferenceEquals(_credential, owner))
 				{
 					return _signedOutOutcome;
 				}
@@ -773,11 +794,12 @@ public sealed class AccountSessionService : IAccountSessionService, IAsyncDispos
 		switch (signal.Kind)
 		{
 			case FailureEpisodeSignalKind.Onset:
-				_logger.Warning(ex, "The Macro Deck account service is unreachable; keeping the session and retrying");
+				_logger.Warning(ex,
+					"Refreshing the Macro Deck account session failed; keeping the session and retrying");
 				break;
 			case FailureEpisodeSignalKind.SummaryDue:
 				_logger.Information(
-					"Macro Deck account still unreachable after {Duration} ({Failures} attempts; last: {LastError})",
+					"Macro Deck account session still not refreshed after {Duration} ({Failures} attempts; last: {LastError})",
 					signal.Duration,
 					signal.ConsecutiveFailures,
 					signal.LastError);
