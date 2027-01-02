@@ -918,13 +918,15 @@ public class Startup
 		services.AddSingleton<IAccountCredentialStore, SecretServiceAccountCredentialStore>();
 		services.AddSingleton<IAccountSuspensionFloor, AccountSuspensionFloor>();
 		services.AddSingleton<AccountTokenPersister>();
+		services.AddSingleton<AccountSigningKeys>();
+		services.AddSingleton<AccountIdTokenVerifier>();
 		services.AddSingleton(sp => new AccountSignInFlow(sp.GetRequiredService<IAccountIdentityClient>(),
-			sp.GetRequiredService<AccountEndpoints>(),
+			sp.GetRequiredService<AccountIdTokenVerifier>(),
 			sp.GetRequiredService<TimeProvider>(),
 			sp.GetRequiredService<Serilog.ILogger>()));
 		services.AddSingleton<IAccountSignInFlow>(sp => sp.GetRequiredService<AccountSignInFlow>());
 		services.AddSingleton(sp => new AccountSessionService(sp.GetRequiredService<IAccountIdentityClient>(),
-			sp.GetRequiredService<AccountEndpoints>(),
+			sp.GetRequiredService<AccountIdTokenVerifier>(),
 			sp.GetRequiredService<IAccountCredentialStore>(),
 			sp.GetRequiredService<AccountTokenPersister>(),
 			sp.GetRequiredService<AccountSignInFlow>(),

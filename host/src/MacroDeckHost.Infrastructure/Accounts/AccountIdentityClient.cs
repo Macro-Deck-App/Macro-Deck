@@ -163,6 +163,25 @@ public sealed class AccountIdentityClient : IAccountIdentityClient, IDisposable
 		}
 	}
 
+	public async Task<string> FetchSigningKeys(CancellationToken cancellationToken)
+	{
+		using var request = new HttpRequestMessage(HttpMethod.Get, _endpoints.KeysEndpoint);
+		using var response = await Send(request, cancellationToken);
+
+		// Deliberately not Classify: no answer about the keys says anything about the credential.
+		if (!response.IsSuccessStatusCode)
+		{
+			throw new AccountAuthTransientException(
+				$"The Macro Deck account service answered {(int)response.StatusCode} to a request for its signing keys.")
+			{
+				IsRateLimit = response.StatusCode is HttpStatusCode.TooManyRequests,
+				RetryAfter = ReadRetryAfter(response)
+			};
+		}
+
+		return await ReadBody(response, cancellationToken);
+	}
+
 	public void Dispose()
 	{
 		if (_ownsClient)
@@ -214,6 +233,11 @@ public sealed class AccountIdentityClient : IAccountIdentityClient, IDisposable
 		// in any header or any field.
 		using var request = new HttpRequestMessage(HttpMethod.Post, url) { Content = new FormUrlEncodedContent(form) };
 
+		return await Send(request, cancellationToken);
+	}
+
+	private async Task<HttpResponseMessage> Send(HttpRequestMessage request, CancellationToken cancellationToken)
+	{
 		try
 		{
 			return await _http.SendAsync(request, cancellationToken);

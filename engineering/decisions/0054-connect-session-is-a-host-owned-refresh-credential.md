@@ -84,9 +84,25 @@ that one policy, and neither needs a loopback-only exception any more. The web c
 rather than being shown an account it cannot act on. The state-change notification broadcast to
 clients carries no fields at all; clients re-read the session rather than trusting a payload.
 
-Identity claims are read from the ID token without validating its signature against JWKS. The token
-arrives over a direct TLS channel from the issuer's token endpoint, and it is used only to render a
-name and an avatar.
+Identity claims are taken only from an ID token that passed validation: its signature against the issuer's
+JWKS with an asymmetric algorithm and the key its `kid` names, its issuer, audience, authorized party and
+expiry, and on a refresh also its subject, which must be the account that is signed in.
+
+No nonce is checked. A nonce binds an ID token to the authorization request that sent it, and the device
+authorization request of RFC 8628 has no such parameter, so there is no value to compare with. A refreshed
+ID token repeats the nonce of the original one at most (OpenID Connect Core §12.2), which here is none. A
+flow that can send a nonce has to send and check one.
+
+The keys are cached in memory and read again after a day, or earlier when a token names an unknown key, but
+then not within five minutes of the last successful read. A failed read keeps the known keys. The keys are
+read before the request that needs them, so unreachable keys neither spend a refresh token nor waste a
+confirmed sign-in.
+
+A failed validation never ends a session. The rotated refresh token is stored before the ID token that came
+with it is validated, because its predecessor is already redeemed. If the ID token is then refused or cannot be
+validated, its claims and the access token are not used, and the refresh counts as transient: the account
+stays signed in with its last known profile and the refresh is retried. A new sign-in whose ID token is
+refused fails, and its tokens are revoked.
 
 Backups never carry the credential. It is removed from the database snapshot before the archive is
 written, the snapshot is rebuilt so that no bytes of it stay in free space, and a snapshot that cannot be
@@ -119,8 +135,10 @@ running, but not after a restart.
 - Copying a data directory to a second installation gives both the same refresh token. They rotate it
   independently, and the second use is a reuse that revokes the authorization for both.
 - A restore comes back signed out, including a same-machine restore.
-- The moment a cloud feature makes an authorization decision from these claims rather than displaying
-  them, JWKS validation stops being optional.
+- The issuer has to publish a new signing key before it signs with it. A key that appears within five minutes
+  of the last read is not known yet, and a sign-in completed in that window fails.
+- A system clock that is ahead by more than the lifetime of an ID token makes every ID token look expired. The
+  session then stays signed in but offline until the clock is corrected.
 - Amended, then reverted: a Store tester gate once read JWKS-verified project roles and cached them with
   the credential. The gate is gone, the host no longer requests or reads roles, and a migration drops
   the cached copy. ZITADEL may still assert roles in the ID token; nothing reads them.
@@ -143,4 +161,5 @@ running, but not after a restart.
   replacing the loopback callback
 - [RFC 8628 - OAuth 2.0 Device Authorization Grant](https://www.rfc-editor.org/rfc/rfc8628)
 - [ADR 0003 - Loopback trust, token scopes, and device identity](0003-loopback-trust-token-scopes-and-device-identity.md)
+- [OpenID Connect Core 1.0 - ID Token validation](https://openid.net/specs/openid-connect-core-1_0.html#IDTokenValidation)
 - [RFC 8252 - OAuth 2.0 for Native Apps](https://www.rfc-editor.org/rfc/rfc8252)

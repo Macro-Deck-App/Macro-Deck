@@ -1063,6 +1063,162 @@ public class AccountSessionServiceTests
 			"the sign-in never ended");
 	}
 
+	[Test]
+	public async Task Unreachable_signing_keys_keep_the_session_and_spend_no_refresh_token()
+	{
+		await using var harness = new AccountTestHarness();
+		var credential = await SignedIn(harness);
+		harness.Identity.KeysFailure = new AccountAuthTransientException("unreachable");
+
+		await Assert.ThrowsAsync<AccountAuthTransientException>(() => harness.Service.GetAccessToken());
+
+		var offline = harness.Service.Current;
+		var stored = await harness.Store.Load();
+		harness.Identity.KeysFailure = null;
+		var token = await harness.Service.GetAccessToken();
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(offline.Status, Is.EqualTo(AccountStatus.SignedIn));
+			Assert.That(offline.Connectivity, Is.EqualTo(AccountConnectivity.Offline));
+			Assert.That(offline.Account!.Subject, Is.EqualTo(credential.Subject));
+			Assert.That(stored, Is.EqualTo(credential));
+			Assert.That(harness.Identity.PresentedRefreshTokens, Is.EqualTo(new[] { credential.RefreshToken }));
+			Assert.That(token, Is.Not.Empty);
+			Assert.That(harness.Service.Current.Connectivity, Is.EqualTo(AccountConnectivity.Ok));
+		});
+	}
+
+	[Test]
+	public async Task A_host_that_starts_offline_is_signed_in_without_asking_for_signing_keys()
+	{
+		await using var harness = new AccountTestHarness();
+		harness.Identity.KeysFailure = new AccountAuthTransientException("unreachable");
+
+		await SignedIn(harness);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(harness.Service.Current.Status, Is.EqualTo(AccountStatus.SignedIn));
+			Assert.That(harness.Service.Current.Account!.DisplayName, Is.EqualTo("Ada Lovelace"));
+			Assert.That(harness.Identity.KeyFetchCount, Is.Zero);
+		});
+	}
+
+	[TestCase(true)]
+	[TestCase(false)]
+	public async Task A_refused_id_token_gives_out_nothing_and_costs_no_credential(bool tampered)
+	{
+		await using var harness = new AccountTestHarness();
+		await SignedIn(harness);
+		harness.Identity.DisplayName = "Mallory";
+		if (tampered)
+		{
+			harness.Identity.AlterIdToken = AccountJwt.WithTamperedSignature;
+		}
+		else
+		{
+			harness.Identity.Subject = "another-account";
+		}
+
+		await Assert.ThrowsAsync<AccountAuthTransientException>(() => harness.Service.GetAccessToken());
+
+		var refused = harness.Service.Current;
+		await harness.Persister.FlushAsync();
+		var stored = await harness.Store.Load();
+		harness.Identity.AlterIdToken = null;
+		harness.Identity.Subject = "connect-subject";
+		harness.Identity.DisplayName = "Ada Lovelace";
+		var restarted = harness.CreateService();
+		await restarted.Initialize();
+		var token = await restarted.GetAccessToken();
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(refused.Status, Is.EqualTo(AccountStatus.SignedIn));
+			Assert.That(refused.Connectivity, Is.EqualTo(AccountConnectivity.Offline));
+			Assert.That(refused.Account!.Subject, Is.EqualTo("connect-subject"));
+			Assert.That(refused.Account.DisplayName, Is.EqualTo("Ada Lovelace"));
+			Assert.That(stored!.Subject, Is.EqualTo("connect-subject"));
+			Assert.That(stored.CachedDisplayName, Is.EqualTo("Ada Lovelace"));
+			Assert.That(token, Is.Not.Empty);
+			Assert.That(harness.Identity.PresentedRefreshTokens, Is.Unique);
+			Assert.That(harness.Identity.ChainIsAlive, Is.True);
+			Assert.That(harness.Store.ClearCount, Is.Zero);
+		});
+	}
+
+	[Test]
+	public async Task A_rollover_of_the_signing_key_goes_unnoticed()
+	{
+		await using var harness = new AccountTestHarness();
+		await SignedIn(harness);
+		await harness.Service.GetAccessToken();
+
+		harness.Time.Advance(TimeSpan.FromMinutes(11));
+		harness.Identity.SigningKey = AccountTestKey.NextIssuer;
+		harness.Identity.PublishedKeys = AccountTestKey.Jwks(AccountTestKey.Issuer, AccountTestKey.NextIssuer);
+		await harness.Service.GetAccessToken();
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(harness.Service.Current.Connectivity, Is.EqualTo(AccountConnectivity.Ok));
+			Assert.That(harness.Identity.KeyFetchCount, Is.EqualTo(2));
+		});
+	}
+
+	[Test]
+	public async Task A_verified_profile_change_is_shown_and_stored()
+	{
+		await using var harness = new AccountTestHarness();
+		await SignedIn(harness);
+		harness.Identity.DisplayName = "Ada King";
+
+		await harness.Service.GetAccessToken();
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(harness.Service.Current.Account!.DisplayName, Is.EqualTo("Ada King"));
+			Assert.That(harness.Store.Saved[^1].CachedDisplayName, Is.EqualTo("Ada King"));
+			Assert.That(harness.Store.Saved[^1].RefreshToken, Is.EqualTo(harness.Identity.CurrentRefreshToken));
+		});
+	}
+
+	[Test]
+	public async Task Signing_out_while_an_id_token_is_verified_leaves_nothing_behind()
+	{
+		await using var harness = new AccountTestHarness();
+		await SignedIn(harness);
+		await harness.Service.GetAccessToken();
+
+		harness.Time.Advance(TimeSpan.FromMinutes(11));
+		var reading = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+		var answered = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+		harness.Identity.SigningKey = AccountTestKey.NextIssuer;
+		harness.Identity.PublishedKeys = AccountTestKey.Jwks(AccountTestKey.NextIssuer);
+		harness.Identity.DisplayName = "Ada King";
+		harness.Identity.BeforeKeys = _ =>
+		{
+			reading.TrySetResult();
+			return answered.Task;
+		};
+
+		var refreshing = harness.Service.GetAccessToken();
+		await reading.Task;
+		await harness.Service.SignOut();
+		answered.SetResult();
+		await Assert.ThrowsAsync<AccountAuthRejectedException>(() => refreshing);
+		await harness.Persister.FlushAsync();
+		var stored = await harness.Store.Load();
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(stored, Is.Null);
+			Assert.That(harness.Service.Current.Status, Is.EqualTo(AccountStatus.SignedOut));
+			Assert.That(harness.Identity.RevokedTokens, Does.Contain(harness.Identity.CurrentRefreshToken));
+		});
+	}
+
 	private static async Task StillSignedIn(AccountTestHarness harness)
 	{
 		var stored = await harness.Store.Load();

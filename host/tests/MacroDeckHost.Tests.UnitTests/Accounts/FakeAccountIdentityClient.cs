@@ -16,6 +16,7 @@ internal sealed class FakeAccountIdentityClient : IAccountIdentityClient
 	private int _polls;
 	private int _revokes;
 	private int _minted;
+	private int _keyFetches;
 
 	public FakeAccountIdentityClient(TimeProvider time)
 	{
@@ -29,6 +30,18 @@ internal sealed class FakeAccountIdentityClient : IAccountIdentityClient
 	public string? Picture { get; set; }
 
 	public string? CreatorUsername { get; set; }
+
+	public AccountTestKey SigningKey { get; set; } = AccountTestKey.Issuer;
+
+	public string PublishedKeys { get; set; } = AccountTestKey.Jwks(AccountTestKey.Issuer);
+
+	public Exception? KeysFailure { get; set; }
+
+	public Func<CancellationToken, Task>? BeforeKeys { get; set; }
+
+	public int KeyFetchCount => Volatile.Read(ref _keyFetches);
+
+	public Func<string, string>? AlterIdToken { get; set; }
 
 	public Queue<Func<AccountTokenResponse>> Results { get; } = new();
 
@@ -233,6 +246,17 @@ internal sealed class FakeAccountIdentityClient : IAccountIdentityClient
 		}
 	}
 
+	public async Task<string> FetchSigningKeys(CancellationToken cancellationToken)
+	{
+		Interlocked.Increment(ref _keyFetches);
+		if (BeforeKeys is { } hook)
+		{
+			await hook(cancellationToken);
+		}
+
+		return KeysFailure is { } failure ? throw failure : PublishedKeys;
+	}
+
 	public static Func<AccountTokenResponse> Unreachable()
 	{
 		return () => throw new AccountAuthTransientException("The Macro Deck account service could not be reached.",
@@ -305,14 +329,16 @@ internal sealed class FakeAccountIdentityClient : IAccountIdentityClient
 		_issued[token] = new Issued(authorization, now + _refreshTokenLifetime);
 		IssuedRefreshTokens.Add(token);
 
+		var idToken = AccountJwt.Create(Subject,
+			DisplayName,
+			Picture,
+			CreatorUsername,
+			now + TimeSpan.FromHours(1),
+			key: SigningKey);
+
 		return new AccountTokenResponse($"access-{_minted}",
 			token,
-			AccountJwt.Create(Subject,
-				DisplayName,
-				Picture,
-				CreatorUsername,
-				null,
-				now + TimeSpan.FromHours(1)),
+			AlterIdToken?.Invoke(idToken) ?? idToken,
 			_accessTokenLifetime);
 	}
 

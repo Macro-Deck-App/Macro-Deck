@@ -15,5 +15,7 @@ public sealed record AccountEndpoints(string Issuer, string ClientId)
 
 	public string RevokeEndpoint => Issuer + "/oauth/v2/revoke";
 
+	public string KeysEndpoint => Issuer + "/oauth/v2/keys";
+
 	public string AccountManagementUrl => Issuer + "/ui/console/users/me";
 }
