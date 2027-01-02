@@ -15852,6 +15852,12 @@ Macro Deck установлен из репозитория APT, поэтому 
   <data name="Notifications.Backup.RecoveryKeyChangedMessage" xml:space="preserve">
     <value>Восстановленная резервная копия принесла другой ключ восстановления. Откройте настройки резервного копирования в приложении Macro Deck на компьютере, где оно работает, чтобы создать новый ключ или оставить этот.</value>
   </data>
+  <data name="Notifications.Backup.RecoveryKeyNotSaved" xml:space="preserve">
+    <value>Сохраните ключ восстановления</value>
+  </data>
+  <data name="Notifications.Backup.RecoveryKeyNotSavedMessage" xml:space="preserve">
+    <value>Пока он не сохранён, копии папки данных достаточно, чтобы прочитать пароли и данные входа, которые хранит Macro Deck. Создайте или покажите ключ восстановления в настройках резервного копирования в приложении Macro Deck на компьютере, где оно работает.</value>
+  </data>
   <data name="Notifications.Backup.RestoreFailed" xml:space="preserve">
     <value>Не удалось выполнить восстановление</value>
   </data>

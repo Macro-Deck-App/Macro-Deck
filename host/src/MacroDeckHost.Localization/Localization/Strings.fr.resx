@@ -15851,6 +15851,12 @@ Cette copie portable ne se met pas à jour toute seule. Télécharge le ZIP port
   <data name="Notifications.Backup.RecoveryKeyChangedMessage" xml:space="preserve">
     <value>Une sauvegarde restaurée a apporté une autre clé de récupération. Ouvre les paramètres de sauvegarde dans l'application Macro Deck sur l'ordinateur où elle s'exécute pour créer une nouvelle clé ou garder celle-ci.</value>
   </data>
+  <data name="Notifications.Backup.RecoveryKeyNotSaved" xml:space="preserve">
+    <value>Enregistre ta clé de récupération</value>
+  </data>
+  <data name="Notifications.Backup.RecoveryKeyNotSavedMessage" xml:space="preserve">
+    <value>Tant qu'elle n'est pas enregistrée, une copie du dossier de données suffit pour lire les mots de passe et les connexions stockés par Macro Deck. Crée ou affiche la clé de récupération dans les paramètres de sauvegarde de l'application Macro Deck, sur l'ordinateur où elle s'exécute.</value>
+  </data>
   <data name="Notifications.Backup.RestoreFailed" xml:space="preserve">
     <value>Échec de la restauration</value>
   </data>

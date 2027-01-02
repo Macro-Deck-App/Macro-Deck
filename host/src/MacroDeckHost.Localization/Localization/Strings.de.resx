@@ -15849,6 +15849,12 @@ Diese portable Kopie aktualisiert sich nicht selbst. Lade die portable ZIP-Datei
   <data name="Notifications.Backup.RecoveryKeyChangedMessage" xml:space="preserve">
     <value>Eine wiederhergestellte Sicherung hat einen anderen Wiederherstellungsschlüssel mitgebracht. Öffne die Sicherungseinstellungen in der Macro Deck-App auf dem Computer, auf dem sie läuft, um einen neuen Schlüssel zu erstellen oder diesen zu behalten.</value>
   </data>
+  <data name="Notifications.Backup.RecoveryKeyNotSaved" xml:space="preserve">
+    <value>Speichere deinen Wiederherstellungsschlüssel</value>
+  </data>
+  <data name="Notifications.Backup.RecoveryKeyNotSavedMessage" xml:space="preserve">
+    <value>Bis dahin reicht eine Kopie des Datenordners aus, um die in Macro Deck gespeicherten Passwörter und Anmeldungen zu lesen. Erstelle den Wiederherstellungsschlüssel oder zeige ihn an: in den Sicherungseinstellungen der Macro Deck-App auf dem Computer, auf dem sie läuft.</value>
+  </data>
   <data name="Notifications.Backup.RestoreFailed" xml:space="preserve">
     <value>Wiederherstellung fehlgeschlagen</value>
   </data>

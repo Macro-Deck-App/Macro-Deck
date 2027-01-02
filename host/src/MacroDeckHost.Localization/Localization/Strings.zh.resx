@@ -15852,6 +15852,12 @@ Macro Deck 是通过 APT 软件源安装的，因此新版本在那里发布后�
   <data name="Notifications.Backup.RecoveryKeyChangedMessage" xml:space="preserve">
     <value>还原的备份带来了另一个恢复密钥。请在运行 Macro Deck 的电脑上打开 Macro Deck 应用的备份设置，创建新密钥或保留此密钥。</value>
   </data>
+  <data name="Notifications.Backup.RecoveryKeyNotSaved" xml:space="preserve">
+    <value>保存恢复密钥</value>
+  </data>
+  <data name="Notifications.Backup.RecoveryKeyNotSavedMessage" xml:space="preserve">
+    <value>在保存之前，仅凭数据文件夹的副本就能读取 Macro Deck 存储的密码和登录信息。请在运行 Macro Deck 的电脑上打开 Macro Deck 应用的备份设置，创建或显示恢复密钥。</value>
+  </data>
   <data name="Notifications.Backup.RestoreFailed" xml:space="preserve">
     <value>恢复失败</value>
   </data>

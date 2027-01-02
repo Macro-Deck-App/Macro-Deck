@@ -15852,6 +15852,12 @@
   <data name="Notifications.Backup.RecoveryKeyChangedMessage" xml:space="preserve">
     <value>جلبت نسخة احتياطية مستعادة مفتاح استعادة آخر. افتح إعدادات النسخ الاحتياطي في تطبيق Macro Deck على الكمبيوتر الذي يعمل عليه لإنشاء مفتاح جديد أو الاحتفاظ بهذا المفتاح.</value>
   </data>
+  <data name="Notifications.Backup.RecoveryKeyNotSaved" xml:space="preserve">
+    <value>احفظ مفتاح الاستعادة</value>
+  </data>
+  <data name="Notifications.Backup.RecoveryKeyNotSavedMessage" xml:space="preserve">
+    <value>إلى أن يُحفظ، تكفي نسخة من مجلد البيانات لقراءة كلمات المرور وبيانات تسجيل الدخول التي يخزّنها Macro Deck. أنشئ مفتاح الاستعادة أو اعرضه في إعدادات النسخ الاحتياطي في تطبيق Macro Deck على الكمبيوتر الذي يعمل عليه.</value>
+  </data>
   <data name="Notifications.Backup.RestoreFailed" xml:space="preserve">
     <value>فشلت الاستعادة</value>
   </data>

@@ -15851,6 +15851,12 @@ Esta copia portátil no se actualiza sola. Descarga el ZIP portátil desde el si
   <data name="Notifications.Backup.RecoveryKeyChangedMessage" xml:space="preserve">
     <value>Una copia de seguridad restaurada ha traído otra clave de recuperación. Abre los ajustes de copias de seguridad en la app Macro Deck del equipo en el que se ejecuta para crear una clave nueva o conservar esta.</value>
   </data>
+  <data name="Notifications.Backup.RecoveryKeyNotSaved" xml:space="preserve">
+    <value>Guarda tu clave de recuperación</value>
+  </data>
+  <data name="Notifications.Backup.RecoveryKeyNotSavedMessage" xml:space="preserve">
+    <value>Hasta que la guardes, basta una copia de la carpeta de datos para leer las contraseñas y los inicios de sesión que almacena Macro Deck. Crea o muestra la clave de recuperación en los ajustes de copias de seguridad de la app Macro Deck, en el equipo en el que se ejecuta.</value>
+  </data>
   <data name="Notifications.Backup.RestoreFailed" xml:space="preserve">
     <value>Error en la restauración</value>
   </data>

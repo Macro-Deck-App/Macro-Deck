@@ -1,4 +1,5 @@
 using MacroDeckHost.Application.Backups;
+using MacroDeckHost.Application.Notifications;
 using MacroDeckHost.Application.Persistence.Repositories;
 using MacroDeckHost.Application.Paths;
 using MacroDeckHost.Application.Secrets;
@@ -6,6 +7,7 @@ using MacroDeckHost.Application.Security.KeyRing;
 using MacroDeckHost.Application.Ui.Handlers;
 using MacroDeckHost.Application.Ui.Transport.Messages.Backups;
 using MacroDeckHost.Infrastructure.Backups;
+using MacroDeckHost.Infrastructure.Notifications;
 using MacroDeckHost.Infrastructure.Persistence;
 using MacroDeckHost.Infrastructure.Persistence.Repositories;
 using MacroDeckHost.Infrastructure.Secrets;
@@ -13,6 +15,7 @@ using MacroDeckHost.Infrastructure.Security.KeyRing;
 using MacroDeckHost.Infrastructure.Security.KeyRing.Crypto;
 using MacroDeckHost.Infrastructure.Security.KeyRing.Escrow;
 using MacroDeckHost.Infrastructure.Security.KeyRing.KeyStore;
+using MacroDeckHost.Tests.UnitTests.TestSupport;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.Extensions.DependencyInjection;
 using Serilog;
@@ -37,6 +40,7 @@ public class KeyRingWrapTriggerTests
 	private FakeKekStore _store = null!;
 	private KeyRingProtectionService _keyRing = null!;
 	private KekEscrowStore _escrow = null!;
+	private UserNotificationStore _notifications = null!;
 
 	[SetUp]
 	public void SetUp()
@@ -68,8 +72,11 @@ public class KeyRingWrapTriggerTests
 			TimeProvider.System,
 			Log.Logger);
 
+		_notifications = new UserNotificationStore();
+
 		var services = new ServiceCollection();
 		services.AddSingleton<ILogger>(Log.Logger);
+		services.AddSingleton<IUserNotificationStore>(_notifications);
 		services.AddSingleton<IMacroDeckPaths>(_paths);
 		services.AddSingleton(TimeProvider.System);
 		services.AddSingleton<IKeyRingProtectionService>(_keyRing);
@@ -148,6 +155,40 @@ public class KeyRingWrapTriggerTests
 			Assert.That(_escrow.TryOpen(_paths.KeysDirectory, key).Result, Is.EqualTo(KekEscrowResult.Ok));
 			Assert.That(_store.Stored, Is.Not.Null);
 		});
+	}
+
+	[Test]
+	public async Task The_reminder_stays_while_the_recovery_key_was_only_created()
+	{
+		await Remind();
+
+		await Recovery().EnsureCreated();
+
+		Assert.That(HasReminder(), Is.True);
+	}
+
+	[Test]
+	public async Task The_reminder_disappears_once_the_recovery_key_is_exported()
+	{
+		var recovery = Recovery();
+		await recovery.EnsureCreated();
+		await Remind();
+
+		await recovery.Export();
+
+		Assert.That(HasReminder(), Is.False);
+	}
+
+	[Test]
+	public async Task The_reminder_disappears_once_a_regenerated_recovery_key_is_acknowledged()
+	{
+		var recovery = Recovery();
+		await recovery.Regenerate();
+		await Remind();
+
+		await recovery.Acknowledge();
+
+		Assert.That(HasReminder(), Is.False);
 	}
 
 	// The window this closes: the replacement has been minted but the user has not written it down yet,
@@ -317,6 +358,22 @@ public class KeyRingWrapTriggerTests
 		Assert.That(BackupRecoveryKeys.TryParse(exported, out var key), Is.True);
 
 		return key;
+	}
+
+	private async Task Remind()
+	{
+		await new KeyRingReminderNotifier(_keyRing,
+			_notifications,
+			TestLocalization.Preferences,
+			TestLocalization.Resolver).RemindIfUnprotected();
+
+		Assert.That(HasReminder(), Is.True, "the reminder was never raised");
+	}
+
+	private bool HasReminder()
+	{
+		return _notifications.Snapshot()
+			.Any(item => item.Action?.Kind == UserNotificationActionKind.OpenBackupSettings);
 	}
 
 	private IBackupRecoveryKeyService Recovery()

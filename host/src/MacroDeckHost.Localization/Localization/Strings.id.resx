@@ -15852,6 +15852,12 @@ Salinan portabel ini tidak memperbarui dirinya sendiri. Unduh ZIP portabel dari 
   <data name="Notifications.Backup.RecoveryKeyChangedMessage" xml:space="preserve">
     <value>Cadangan yang dipulihkan membawa kunci pemulihan lain. Buka pengaturan cadangan di aplikasi Macro Deck pada komputer tempat aplikasi berjalan untuk membuat kunci baru atau mempertahankan kunci ini.</value>
   </data>
+  <data name="Notifications.Backup.RecoveryKeyNotSaved" xml:space="preserve">
+    <value>Simpan kunci pemulihan</value>
+  </data>
+  <data name="Notifications.Backup.RecoveryKeyNotSavedMessage" xml:space="preserve">
+    <value>Sebelum kunci disimpan, salinan folder data saja cukup untuk membaca kata sandi dan info masuk yang disimpan Macro Deck. Buat atau tampilkan kunci pemulihan di pengaturan cadangan aplikasi Macro Deck, pada komputer tempat aplikasi berjalan.</value>
+  </data>
   <data name="Notifications.Backup.RestoreFailed" xml:space="preserve">
     <value>Pemulihan gagal</value>
   </data>

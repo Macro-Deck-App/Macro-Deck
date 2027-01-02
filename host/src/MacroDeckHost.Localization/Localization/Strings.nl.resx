@@ -15852,6 +15852,12 @@ Deze draagbare kopie werkt zichzelf niet bij. Download de draagbare ZIP van de M
   <data name="Notifications.Backup.RecoveryKeyChangedMessage" xml:space="preserve">
     <value>Een herstelde back-up heeft een andere herstelsleutel meegebracht. Open de back-upinstellingen in de Macro Deck-app op de computer waarop die draait om een nieuwe sleutel te maken of deze te behouden.</value>
   </data>
+  <data name="Notifications.Backup.RecoveryKeyNotSaved" xml:space="preserve">
+    <value>Bewaar je herstelsleutel</value>
+  </data>
+  <data name="Notifications.Backup.RecoveryKeyNotSavedMessage" xml:space="preserve">
+    <value>Tot je hem bewaart, is een kopie van de datamap genoeg om de wachtwoorden en aanmeldingen te lezen die Macro Deck opslaat. Maak of toon de herstelsleutel in de back-upinstellingen van de Macro Deck-app, op de computer waarop die draait.</value>
+  </data>
   <data name="Notifications.Backup.RestoreFailed" xml:space="preserve">
     <value>Terugzetten mislukt</value>
   </data>

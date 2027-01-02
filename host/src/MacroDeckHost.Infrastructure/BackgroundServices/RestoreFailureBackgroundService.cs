@@ -21,5 +21,7 @@ public sealed class RestoreFailureBackgroundService : HostReadyBackgroundService
 		await notifier.NotifyIfFailed(stoppingToken);
 
 		await scope.ServiceProvider.GetRequiredService<IRecoveryKeyChangeNotifier>().NotifyIfChanged(stoppingToken);
+
+		await scope.ServiceProvider.GetRequiredService<IKeyRingReminderNotifier>().RemindIfUnprotected(stoppingToken);
 	}
 }

@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Security.Cryptography;
 using MacroDeckHost.Application.Backups;
+using MacroDeckHost.Application.Notifications;
 using MacroDeckHost.Application.Persistence.Repositories;
 using MacroDeckHost.Application.Secrets;
 using MacroDeckHost.Application.Security.KeyRing;
@@ -19,6 +20,7 @@ public sealed class BackupRecoveryKeyService : IBackupRecoveryKeyService
 	private readonly IAppPreferenceRepository _preferences;
 	private readonly ISecretService _secrets;
 	private readonly IKeyRingProtectionService _keyRing;
+	private readonly IUserNotificationStore _notifications;
 	private readonly TimeProvider _timeProvider;
 	private readonly ILogger _logger;
 
@@ -26,12 +28,14 @@ public sealed class BackupRecoveryKeyService : IBackupRecoveryKeyService
 		IAppPreferenceRepository preferences,
 		ISecretService secrets,
 		IKeyRingProtectionService keyRing,
+		IUserNotificationStore notifications,
 		TimeProvider timeProvider,
 		ILogger logger)
 	{
 		_preferences = preferences;
 		_secrets = secrets;
 		_keyRing = keyRing;
+		_notifications = notifications;
 		_timeProvider = timeProvider;
 		_logger = logger.ForContext<BackupRecoveryKeyService>();
 	}
@@ -259,6 +263,8 @@ public sealed class BackupRecoveryKeyService : IBackupRecoveryKeyService
 
 	private async Task ProtectKeyRing(byte[] key, CancellationToken cancellationToken)
 	{
+		_notifications.DismissByKey(KeyRingReminderNotifier.DedupeKey);
+
 		var protection = await _keyRing.EnsureProtected(key, cancellationToken);
 		if (protection.Success)
 		{

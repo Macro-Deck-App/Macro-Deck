@@ -15858,6 +15858,12 @@ This portable copy does not update itself. Download the portable ZIP from the Ma
   <data name="Notifications.Backup.RecoveryKeyChangedMessage" xml:space="preserve">
     <value>A restored backup brought another recovery key with it. Open the backup settings in the Macro Deck app on the computer it runs on to create a new key or keep this one.</value>
   </data>
+  <data name="Notifications.Backup.RecoveryKeyNotSaved" xml:space="preserve">
+    <value>Save your recovery key</value>
+  </data>
+  <data name="Notifications.Backup.RecoveryKeyNotSavedMessage" xml:space="preserve">
+    <value>Until you save it, a copy of the data folder is enough to read the passwords and sign-ins Macro Deck stores. Create or show the recovery key in the backup settings of the Macro Deck app, on the computer it runs on.</value>
+  </data>
   <data name="Notifications.Backup.RestoreFailed" xml:space="preserve">
     <value>Restore failed</value>
   </data>
